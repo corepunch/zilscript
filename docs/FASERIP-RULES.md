@@ -54,8 +54,7 @@ boolean. `LAST-FEAT-RAW`, `LAST-FEAT-KARMA`, `LAST-FEAT-REQUIRED`, and
 `LAST-FEAT-RANK` describe the check; `LAST-ROLL` and `LAST-TIER` describe
 the adjusted roll and achieved result. Required tier 0 means automatic,
 4 means impossible; both have a zero roll and spend. Future scenes should
-decide whether a blow, retreat, clue, or cost follows. The ruleset knows
-nothing about rooms or objects.
+decide whether a blow, retreat, clue, or cost follows. Those choices belong to Meridian's scene logic.
 
 Meridian's first rescue still requires green for each profile. The guarded
 relay console discloses its target before the player tries it: Reason 40 for
@@ -67,8 +66,7 @@ without making any profile unable to complete the adventure.
 ## Sheet export
 
 The existing live name, profile and `SHEET-ROW(label, value, maximum)`
-remain usable. The generic kernel accepts an optional row emitter for rulesets
-that need a richer sheet. Meridian's emitter appends two optional fields:
+remain usable. Meridian's book-local sheet emitter appends two optional fields:
 
 - `group`: stable ID, `abilities`, `powers` or `resources`.
 - `rankLabel`: plain text, attached to rank-based fields only.
@@ -83,6 +81,6 @@ original artwork and form did not enter the project.
 Not implemented: a full combat effects matrix, stunts, manual post-roll
 Karma bidding, campaign advancement, Resources/Popularity mechanics or
 arbitrary character generation. Add these only when a published scenario
-uses them; don't make them mandatory for the shared RPG kernel.
+uses them; keep them in the story.
 
 See [module structure and the recommendation for Meridian](FASERIP-ADVENTURE-MODULES.md).

@@ -33,10 +33,10 @@ case-file prompt before entering the pump room.
   no automatic forfeiture of the core evidence. Nothing rerolls on LOOK,
   a repeated command, or a choice preview.
 
-`rulesets/investigator/system.zil` owns numeric outcomes, bounded resources
-and the one-retry state machine. The book owns the conditions, consequences
-and choice text. Separately, Blackwood's exposure module still owns cold
-ticks, and neither ruleset imports the other.
+[The book's character code](../books/the-water-that-answers/character.zil)
+owns the numeric outcomes, composure and one-retry state. Its scene code owns
+the circumstances, consequences and choice text. Blackwood's cold mechanic is
+separate and lives in Blackwood.
 
 Historical references: [Beyond Zork manual, pp. 4–5](https://www.mocagh.org/infocom/beyondzork-manual.pdf)
 for preset-first setup before the first room description; [Chaosium's skill-roll

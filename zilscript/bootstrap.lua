@@ -2984,6 +2984,11 @@ function RESTORE(filename)
 		return false
 	end
 
+	-- Saved addresses and action IDs are only valid for the matching story layout.
+	if _G.SNAPSHOT_LAYOUT ~= globals.SNAPSHOT_LAYOUT then
+		TELL("This save belongs to a different version of the story.", CR)
+		return false
+	end
 	for i = #data + 1, mem.size do mem[i] = nil end
 	for i = 1, #data do mem[i] = data:byte(i) end
 	mem.size = #data

@@ -23,10 +23,9 @@ local function until_success(command, text, tries)
 end
 
 expect("north", "Choose a profile first")
--- The superhero rules stand on the English base alone: Zork's verbs are not
--- vocabulary, and the ruleset's own words answer when no object does.
-expect("dig", 'I don\'t know the word "dig"')
-expect("pray", 'I don\'t know the word "pray"')
+-- Meridian uses the Zork vocabulary and handles its own hero actions.
+expect("dig", "What do you want to dig?")
+expect("pray", "your prayers may be answered")
 expect("attack rain", "That is not a target.")
 expect("rescue window", "Nobody needs rescuing there.")
 expect("disable board", "That is not a control system.")

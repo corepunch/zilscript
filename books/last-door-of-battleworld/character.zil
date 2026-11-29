@@ -1,11 +1,12 @@
-;"Shared character, dice, sheet and action machinery for tabletop systems."
+;"Battleworld character mechanics, status and setup.
+   The reader only consumes the exported character cards and sheet."
 
 <CONSTANT CHARACTER-SIZE 32>
 <CONSTANT MAX-OFFSET 16>
 ;"A resource with this maximum has no ceiling and is shown without one."
 <CONSTANT NO-LIMIT 9999>
 
-;"The player. Opponents are characters too: <GLOBAL OGRE-STATS <ITABLE 32 0>>."
+;"Live character data. The active profile is copied once."
 <GLOBAL HERO <ITABLE 32 0>>
 <GLOBAL HERO-NAME <ITABLE 33 (BYTE) 0>>
 <GLOBAL LAST-ROLL 0>
@@ -21,11 +22,6 @@
  <PUT .TBL <+ .ATTR ,MAX-OFFSET> .MAX>
  <PUT .TBL .ATTR .MAX>
  .MAX>
-
-;"Spending refuses (false) when the resource is short or N is not positive."
-<ROUTINE SPEND (TBL ATTR N)
- <COND (<OR <L? .N 1> <L? <STAT .TBL .ATTR> .N>> <RFALSE>)
-       (T <SET-STAT .TBL .ATTR <- <STAT .TBL .ATTR> .N>> <RTRUE>)>>
 
 ;"Gaining stops at the maximum and returns what was gained."
 <ROUTINE GAIN (TBL ATTR N "AUX" ROOM)
@@ -43,27 +39,8 @@
  <SET-STAT .TBL .ATTR <- .HAVE .N>>
  .N>
 
-;"Dice: COUNT rolls of a SIDES-sided die, summed. RANDOM keeps seeded play
-  replayable."
-<ROUTINE ROLL (COUNT SIDES "AUX" (TOTAL 0))
- <REPEAT ()
-  <COND (<L? .COUNT 1> <RETURN>)>
-  <SET TOTAL <+ .TOTAL <RANDOM .SIDES>>>
-  <SET COUNT <- .COUNT 1>>>
- .TOTAL>
-
-;"The system rolls and grades; the system reports; the check is true when
-  the tier reaches REQUIRED. DIFFICULTY means what the system says it means."
-<ROUTINE CHECK (TBL ATTR DIFFICULTY REQUIRED "AUX" ROLL TIER)
- <SET ROLL <SYSTEM-ROLL .TBL .ATTR .DIFFICULTY>>
- <SET TIER <SYSTEM-GRADE .TBL .ATTR .DIFFICULTY .ROLL>>
- <SETG LAST-ROLL .ROLL>
- <SETG LAST-TIER .TIER>
- <REPORT-CHECK .TBL .ATTR .DIFFICULTY .ROLL .TIER>
- <COND (<L? .TIER .REQUIRED> <RFALSE>) (T <RTRUE>)>>
-
-;"The system's report of a check, e.g. 'Rank 30; d100 57; success.': the
-  system's names for what was rolled against (CHECK-TERMS), the roll, and the
+;"The book's report of a check, e.g. 'Rank 30; d100 57; success.': the
+  story's labels for what was rolled against (CHECK-TERMS), the roll, and the
   tier's name (TIER-NAME)."
 <ROUTINE REPORT-CHECK (TBL ATTR DIFFICULTY ROLL TIER)
  <CHECK-TERMS .TBL .ATTR .DIFFICULTY>
@@ -72,7 +49,7 @@
  <TELL "." CR>>
 
 ;"An archetype is an LTABLE of starting values for attributes 1, 2, ...
-  BECOME copies them, remembers the archetype, and lets the system derive the
+  BECOME copies them, remembers the archetype, and then derives the
   rest (resources, maxima)."
 <ROUTINE BECOME (TBL KIND "AUX" (I 1) N)
  <SET N <GET .KIND 0>>
@@ -81,14 +58,13 @@
   <PUT .TBL .I <GET .KIND .I>>
   <SET I <+ .I 1>>>
  <PUT .TBL 0 .KIND>
- <SYSTEM-DERIVE .TBL>
+ <DERIVE-CHARACTER .TBL>
  .TBL>
 
 <ROUTINE BECAME? (TBL) <NOT <0? <GET .TBL 0>>>>
-<ROUTINE KIND-OF (TBL) <GET .TBL 0>>
 
 ;"The sheet shows SHEET-LAYOUT's attributes, two to a line, by the
-  system's names. A resource with a ceiling shows 'now/max'."
+  story's labels. A resource with a ceiling shows 'now/max'."
 ;"An attribute with a maximum, below NO-LIMIT, is a resource with a ceiling."
 <ROUTINE CEILING? (TBL ATTR)
  <AND <G? <MAX-STAT .TBL .ATTR> 0> <L? <MAX-STAT .TBL .ATTR> ,NO-LIMIT>>>
@@ -160,7 +136,7 @@
  <REPEAT () <SET C <GETB ,HERO-NAME .I>> <COND (<0? .C> <RETURN>)>
   <PRINTC .C> <SET I <+ .I 1>>>>
 
-;"Asks for a name (the system's prompt), stores it, and returns 0 when the
+;"Asks for a name (the book's prompt), stores it, and returns 0 when the
   line was refused, 1 when it was blank and 2 when the name was stored."
 <ROUTINE ASK-NAME ("AUX" STATUS)
  <NAME-PROMPT>
@@ -169,8 +145,7 @@
  <COND (<==? .STATUS 2> <COPY-NAME> <SETG RPG-PRESET-NAME <>>)>
  .STATUS>
 
-;"The generic actions. A story's objects answer them in their ACTION
-  routines; these run when no object does, with the system's reply."
+;"Objects handle story actions first; these are fallback replies."
 <ROUTINE V-RPG-ATTACK () <SAY-NO-TARGET>>
 <ROUTINE V-RPG-POWER () <SAY-NO-POWER>>
 <ROUTINE V-RPG-RESCUE () <SAY-NO-RESCUE>>
@@ -218,15 +193,12 @@
 
 ;"Report the same ordered rows and live resources used by PRINT-SHEET.
   The host owns the export format and escaping."
-<ROUTINE EXPORT-SHEET-RANKS (TBL "OPTIONAL" ROW "AUX" (I 1) N A)
+<ROUTINE EXPORT-SHEET-RANKS (TBL "AUX" (I 1) N A)
  <SET N <GET ,SHEET-LAYOUT 0>>
  <REPEAT ()
   <COND (<G? .I .N> <RETURN>)>
   <SET A <GET ,SHEET-LAYOUT .I>>
-  <COND (.ROW <APPLY .ROW .TBL .A>)
-        (T <ATTR-NAME .A>
-           <SHEET-ROW <TAKE-OUTPUT> <STAT .TBL .A>
-             <COND (<CEILING? .TBL .A> <MAX-STAT .TBL .A>) (T 0)>>)>
+  <FASERIP-SHEET-ROW .TBL .A>
   <SET I <+ .I 1>>>>
 
 ;"Optional pre-game contract. Books define stable IDs and archetype tables,
@@ -250,10 +222,6 @@
   <PUT ,RPG-PREVIEW .I 0>
   <SET I <+ .I 1>>>>
 
-;"Systems can override this callback to give the preview the same
-  grouping and rank descriptions as the live sheet."
-<GLOBAL RPG-PRESET-ROW <>>
-
 <ROUTINE RPG-EXPORT-PRESETS ("AUX" (I 1) ENTRY ID TITLE DESC)
  <REPEAT ()
   <SET ENTRY <RPG-PRESET-AT .I>>
@@ -264,7 +232,7 @@
   <SETUP-PRESET .ID .TITLE .DESC>
   <RPG-CLEAR-PREVIEW>
   <BECOME ,RPG-PREVIEW <GET .ENTRY 1>>
-  <EXPORT-SHEET-RANKS ,RPG-PREVIEW ,RPG-PRESET-ROW>
+  <EXPORT-SHEET-RANKS ,RPG-PREVIEW>
   <SET I <+ .I 1>>>
  <RPG-CLEAR-PREVIEW>>
 
@@ -277,3 +245,168 @@
  <SETG RPG-PRESET-INDEX .INDEX>
  <SETG RPG-PRESET-NAME .NAME>
  <RTRUE>>
+
+;"Story parser vocabulary. Objects can handle each action before these defaults."
+
+<ROUTINE OF-WORD () <TELL " of ">>
+<ROUTINE NAME-PROMPT () <TELL "Type your hero name (up to 32 plain letters, digits or punctuation)." CR>>
+
+<SYNTAX STRIKE OBJECT = V-RPG-ATTACK>
+<SYNTAX STRIKE OBJECT WITH OBJECT = V-RPG-ATTACK>
+<VOC-EXACT-FIRST "attack" "strike">
+<VOC-EXACT-FIRST "hit" "strike">
+<VOC-EXACT-FIRST "punch" "strike">
+<VOC-EXACT-FIRST "fight" "strike">
+<VOC-EXACT-FIRST "kill" "strike">
+;"In this story, breaking scenery uses the hero attack action."
+<SYNTAX DESTROY OBJECT = V-RPG-ATTACK>
+<SYNTAX RESCUE OBJECT = V-RPG-RESCUE>
+<SYNTAX DISABLE OBJECT = V-RPG-DISABLE>
+<SYNONYM DISABLE BYPASS HACK>
+<SYNTAX CHOOSE OBJECT = V-RPG-CHOOSE>
+<SYNONYM CHOOSE SELECT>
+<SYNTAX FOCUS OBJECT = V-RPG-POWER>
+
+<SYNTAX NAME OBJECT = V-RPG-NAME>
+<SYNTAX DIAGNOSE = V-RPG-DIAGNOSE>
+<SYNONYM DIAGNOSE HEALTH>
+
+<ROUTINE STATUS-PROFILE () <TELL "Profile: ">>
+
+<ROUTINE SAY-NO-TARGET () <TELL "That is not a target." CR>>
+<ROUTINE SAY-NO-RESCUE () <TELL "Nobody needs rescuing there." CR>>
+<ROUTINE SAY-NO-CONTROL () <TELL "That is not a control system." CR>>
+<ROUTINE SAY-NO-PROFILE () <TELL "That is not a profile." CR>>
+<ROUTINE SAY-NO-POWER () <TELL "That does not help." CR>>
+<ROUTINE SAY-NO-NAME () <TELL "That has no name to give." CR>>
+<ROUTINE SAY-NO-STATUS () <TELL "You have no ranks yet, so there is no Health or Karma to count." CR>>
+<ROUTINE SAY-NO-CHARACTER () <TELL "Choose a character first." CR>>
+
+;"Seven rank attributes and power, health from the physical ranks,
+  and karma from the mental ones."
+
+<CONSTANT A-FIGHTING 1>
+<CONSTANT A-AGILITY 2>
+<CONSTANT A-STRENGTH 3>
+<CONSTANT A-ENDURANCE 4>
+<CONSTANT A-REASON 5>
+<CONSTANT A-INTUITION 6>
+<CONSTANT A-PSYCHE 7>
+<CONSTANT A-POWER 8>
+<CONSTANT A-HEALTH 9>
+<CONSTANT A-KARMA 10>
+
+<GLOBAL SHEET-LAYOUT <LTABLE A-FIGHTING A-AGILITY A-STRENGTH A-ENDURANCE A-REASON A-INTUITION A-PSYCHE A-POWER A-HEALTH A-KARMA>>
+<GLOBAL STATUS-LAYOUT <LTABLE A-HEALTH A-KARMA>>
+
+;"Health is the sum of the physical ranks and starts full; karma is the sum
+  of the mental ranks and has no ceiling."
+<ROUTINE DERIVE-CHARACTER (TBL)
+ <SET-RESOURCE .TBL ,A-HEALTH
+  <+ <+ <STAT .TBL ,A-FIGHTING> <STAT .TBL ,A-AGILITY>> <+ <STAT .TBL ,A-STRENGTH> <STAT .TBL ,A-ENDURANCE>>>>
+ <SET-RESOURCE .TBL ,A-KARMA ,NO-LIMIT>
+ <SET-STAT .TBL ,A-KARMA
+  <+ <+ <STAT .TBL ,A-REASON> <STAT .TBL ,A-INTUITION>> <STAT .TBL ,A-PSYCHE>>>>
+
+;"Minimum and nominal rank, then cumulative green, yellow and red
+  thresholds. The mortal rank ranges and odds come from the Advanced
+  Players' Book; the cosmic entries are explicit, unshiftable bands.
+  Rows are ordered from Shift 0 to Beyond. The original chart is not an
+  asset of this project."
+<CONSTANT FASERIP-ROW-SIZE 5>
+<CONSTANT FASERIP-LAST-COLUMN 17>
+<CONSTANT FASERIP-BEYOND 10000>
+<GLOBAL FASERIP-RANKS <TABLE
+  0       0     66  95 100
+  1       2     61  91 100
+  3       4     56  86 100
+  5       6     51  81  98
+  8      10     46  76  98
+  16     20     41  71  95
+  26     30     36  66  95
+  37     40     31  61  91
+  46     50     26  56  91
+  63     75     21  51  86
+  88    100     16  46  86
+  126   150     11  41  81
+  176   200      7  41  81
+  351   500      4  36  76
+  1000 1000      2  36  76
+  3000 3000      2  31  71
+  5000 5000      2  26  66
+  FASERIP-BEYOND FASERIP-BEYOND 2 21 61>>
+
+<ROUTINE FASERIP-RANK-CELL (COLUMN FIELD)
+ <GET ,FASERIP-RANKS <+ <* .COLUMN ,FASERIP-ROW-SIZE> .FIELD>>>
+
+<ROUTINE FASERIP-COLUMN (RANK "AUX" (COLUMN ,FASERIP-LAST-COLUMN))
+ <REPEAT ()
+  <COND (<OR <0? .COLUMN> <NOT <L? .RANK <FASERIP-RANK-CELL .COLUMN 0>>>> <RETURN>)>
+  <SET COLUMN <- .COLUMN 1>>>
+ .COLUMN>
+
+<ROUTINE FASERIP-CUTOFF (COLUMN TIER)
+ <FASERIP-RANK-CELL .COLUMN <+ .TIER 1>>>
+
+<ROUTINE FASERIP-TIER (COLUMN ROLL)
+ <COND (<OR <L? .ROLL 1> <G? .ROLL 100>> 0)
+       (<NOT <L? .ROLL <FASERIP-CUTOFF .COLUMN 3>>> 3)
+       (<NOT <L? .ROLL <FASERIP-CUTOFF .COLUMN 2>>> 2)
+       (<NOT <L? .ROLL <FASERIP-CUTOFF .COLUMN 1>>> 1)
+       (T 0)>>
+
+;"Both risky rescues use a rank-30 challenge. The winch always works
+  without dice, so a missed power check never blocks the route."
+<ROUTINE BW-RESCUE-CHECK (ATTR "AUX" COLUMN REQUIRED)
+ <SET COLUMN <FASERIP-COLUMN <STAT ,HERO .ATTR>>>
+ <SET REQUIRED <COND (<G? .COLUMN <FASERIP-COLUMN 30>> 1)
+                     (<==? .COLUMN <FASERIP-COLUMN 30>> 2)
+                     (T 3)>>
+ <SETG LAST-ROLL <RANDOM 100>>
+ <SETG LAST-TIER <FASERIP-TIER .COLUMN ,LAST-ROLL>>
+ <REPORT-CHECK ,HERO .ATTR 30 ,LAST-ROLL ,LAST-TIER>
+ <TELL "Challenge 30; needs "> <TIER-NAME .REQUIRED> <TELL "." CR>
+ <NOT <L? ,LAST-TIER .REQUIRED>>>
+
+<ROUTINE FASERIP-RANK-NAME (COLUMN)
+ <TELL <GET ,FASERIP-RANK-NAMES .COLUMN>>
+ <TAKE-OUTPUT>>
+
+;"Export only ranks and resources this story tracks."
+<ROUTINE FASERIP-SHEET-ROW (TBL ATTR "AUX" LABEL VALUE)
+ <ATTR-NAME .ATTR>
+ <SET LABEL <TAKE-OUTPUT>>
+ <SET VALUE <STAT .TBL .ATTR>>
+ <COND (<L? .ATTR ,A-POWER>
+        <SHEET-ROW .LABEL .VALUE 0 "abilities" <FASERIP-RANK-NAME <FASERIP-COLUMN .VALUE>>>)
+       (<==? .ATTR ,A-POWER>
+        <SHEET-ROW .LABEL .VALUE 0 "powers" <FASERIP-RANK-NAME <FASERIP-COLUMN .VALUE>>>)
+       (T <SHEET-ROW .LABEL .VALUE
+                  <COND (<CEILING? .TBL .ATTR> <MAX-STAT .TBL .ATTR>) (T 0)>
+                  "resources">)>>
+
+<ROUTINE ATTR-NAME (ATTR)
+ <COND (<==? .ATTR ,A-FIGHTING> <TELL "Fighting">)
+       (<==? .ATTR ,A-AGILITY> <TELL "Agility">)
+       (<==? .ATTR ,A-STRENGTH> <TELL "Strength">)
+       (<==? .ATTR ,A-ENDURANCE> <TELL "Endurance">)
+       (<==? .ATTR ,A-REASON> <TELL "Reason">)
+       (<==? .ATTR ,A-INTUITION> <TELL "Intuition">)
+       (<==? .ATTR ,A-PSYCHE> <TELL "Psyche">)
+       (<==? .ATTR ,A-POWER> <TELL "Power">)
+       (<==? .ATTR ,A-HEALTH> <TELL "Health">)
+       (T <TELL "Karma">)>>
+
+<ROUTINE TIER-NAME (TIER)
+ <COND (<==? .TIER 0> <TELL "failure">)
+       (<==? .TIER 1> <TELL "success">)
+       (<==? .TIER 2> <TELL "strong success">)
+       (T <TELL "exceptional success">)>>
+
+<ROUTINE CHECK-TERMS (TBL ATTR DIFFICULTY)
+ <TELL "Rank " N <STAT .TBL .ATTR> "; d100">>
+
+<GLOBAL FASERIP-RANK-NAMES <TABLE
+ "Shift 0" "Feeble" "Poor" "Typical" "Good" "Excellent"
+ "Remarkable" "Incredible" "Amazing" "Monstrous" "Unearthly" "Shift X"
+ "Shift Y" "Shift Z" "Class 1000" "Class 3000" "Class 5000" "Beyond">>

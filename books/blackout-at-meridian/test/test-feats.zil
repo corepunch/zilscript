@@ -1,8 +1,4 @@
-<INSERT-FILE "rulesets.rpg.kernel">
-<INSERT-FILE "rulesets.superhero.system">
-<ROUTINE REPORT-CHECK (TBL ATTR DIFFICULTY ROLL TIER) <RTRUE>>
-<ROUTINE ATTR-NAME (ATTR) <RTRUE>>
-<ROUTINE OF-WORD () <RTRUE>>
+<INSERT-FILE "books.blackout-at-meridian.character">
 <GLOBAL BULWARK <LTABLE 30 10 40 40 6 10 10 30>>
 ;"Independently checked interval starts and odds, including the ordinary
   rank ranges and the special columns on the back of the 1986 Players' Book."

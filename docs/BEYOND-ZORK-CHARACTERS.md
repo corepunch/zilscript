@@ -49,21 +49,22 @@ without a dedicated screen.
 | RPG adventures | `STATUS`, `STAT`, `STATS` | `DIAGNOSE`, `HEALTH` |
 
 Full status shows a chosen character name (if entered), a separate profile
-label, and the ruleset's ordered rows. Both commands leave the world, turn
+label, and the book's ordered rows. Both commands leave the world, turn
 counter, scheduled events and dice alone. Before selection they tell the
 player to choose a character. The books' existing `SCORE` behavior and end
 reports are unchanged.
 
 ## Ownership and verification
 
-Books declare their presets and starting scenes. The
-[RPG kernel](../rulesets/rpg/kernel.zil) previews from a scratch character and
-reads live values from the active character; system layouts define which
-values are reported and the RPG actions provide verbs and labels.
-Preview and live export share the ruleset's row formatter, including
-groups, rank names and optional maxima. Name validation, layout
-and printing in the host do not invent or change ranks, roll dice, or
-submit a parser action just to obtain data.
+Books declare their presets, stats and starting scenes. Preview and live
+export share a book-local row formatter. The reader does not invent or
+change ranks, roll dice, or submit a parser action just to obtain data.
+
+Meridian borrows Beyond Zork's player-facing pattern, not its six-stat schema.
+For example, Bulwark's Strength suits the bridge rescue, while Lens's Reason
+makes bypassing the guarded relay easier. These are Meridian's existing
+attributes; no second set of stats or selectable game system is required.
+See [Meridian's character code](../books/blackout-at-meridian/character.zil).
 
 In Elsewhere, **Quick Start** uses the first authored preset and default
 name. Selecting a different profile updates the comparison immediately;
@@ -74,5 +75,5 @@ to the normal score/turn line when the player hides the monitor.
 
 Run `lua5.4 tests/test_rpg_status.lua` for typed status and diagnosis
 after taking damage, including a scheduled event that must not fire until the
-next real action. The test also checks the investigator ruleset and its
+next real action. The test also checks the investigator book and its
 existing score command.

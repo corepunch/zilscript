@@ -11,7 +11,8 @@
 
 ;"Substrate"
 
-<INSERT-FILE "rulesets.horror.init">
+<INSERT-FILE "rulesets.classic.init">
+<INSERT-FILE "exposure">
 
 ;"Book-specific overrides"
 

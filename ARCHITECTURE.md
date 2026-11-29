@@ -1,6 +1,6 @@
 # Architecture Overview
 
-For the staged extraction of reusable ZIL adventure modules and RPG rules, see [Adventure packages](docs/ADVENTURE-PACKAGES.md).
+For the shared Zork base and book-local mechanics, see [Adventure packages](docs/ADVENTURE-PACKAGES.md).
 
 This repository is a Lua implementation of a ZIL toolchain and runtime for Infocom-style text adventures. It has two main responsibilities:
 
@@ -122,16 +122,16 @@ The repository contains both engine code and adventure content.
 
 ### Adventure content
 
-- [books](books) holds the original adventures. Each book loads its ruleset
-  before its own rooms and actions, and carries its catalog ID in `game.json`.
-- [rulesets](rulesets), [world](world), and [core](core) provide reusable
-  mechanics and commands.
-- [infocom](infocom) holds imported games and their tests.
-- [Blackwood Horror](books/blackwood-horror/blackwood-horror.zil) loads the
-  [horror ruleset](rulesets/horror/init.zil). The
-  [cold exposure routine](rulesets/horror/exposure.zil) handles accumulation,
-  warnings, recovery, and the fatal threshold. The book supplies conditions,
-  thresholds, and the warning text.
+- [books](books) holds the original adventures. Each book loads the same
+  [classic Zork base](rulesets/classic/init.zil) and has a catalog ID in `game.json`.
+- [world](world) and [core](core) provide the parser, turn clock, room,
+  object and verb behavior. The classic module adds the Zork verb library.
+- Each book implements its own extra mechanics in ZIL. For example,
+  [Blackwood's exposure code](books/blackwood-horror/exposure.zil) runs on the
+  standard clock. [Meridian's character code](books/blackout-at-meridian/character.zil)
+  handles hero ranks and prints/exports the active character sheet.
+- The host's optional picker and sheet contracts carry data, not rules.
+  [infocom](infocom) holds the independent original games and their tests.
 
 ## Testing Architecture
 
