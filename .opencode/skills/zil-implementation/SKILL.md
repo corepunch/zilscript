@@ -169,5 +169,7 @@ Every mechanical clock daemon must have visible feedback at each stage threshold
 Each portable item type (knife, key, rope, etc.) must exist as exactly one object instance. Do not implement functionally identical items in multiple locations (e.g. a knife in the kitchen drawer AND a knife in the workshop). If a puzzle requires an item, place it in one reachable location. If the same item type appears in multiple rooms for worldbuilding, either (a) make them distinct objects with different `DESC`, states, and puzzle roles, or (b) use scenery with `NDESCBIT` for non-interactive duplicates and document why only one is interactive.
 
 ## Reference Sources
+
+- [Beyond Zork: things that behave like things](../../../docs/BEYOND-ZORK-THINGS.md) for tested book-local patterns with physical props, operand roles, dynamic listing and reversible placement.
 - `skills/source_zil_text_adventure_agents.md`: section 4
 - `skills/source_writing_adventures.md`: Game Structure, ZIL Syntax Reference, Advanced Techniques, Complete Example

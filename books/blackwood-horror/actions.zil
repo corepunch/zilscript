@@ -1313,6 +1313,8 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
 <ROUTINE V-LISTEN-AROUND ()
     <COND (,GAME-WON
            <TELL "For the first time, the building is quiet: no whispers, no footsteps, only wind moving through broken glass." CR>)
+          (<EQUAL? ,HERE ,BH-BOUNDARY-BELL>
+           <PERFORM ,V?LISTEN ,BH-BOUNDARY-BELL-PROP>)
           (<EQUAL? ,HERE ,BOILER-ROOM>
            <TELL "Water ticks in the pipes and coal shifts softly in the bin." CR>)
           (<EQUAL? ,HERE ,OVERGROWN-GARDEN ,SANITARIUM-GATE>

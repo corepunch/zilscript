@@ -111,6 +111,45 @@ answer.
 ENDING: OUTSIDE THE TIMETABLE
 The station register is closed.
 
+OPTIONAL SCENE: The contact under the grate
+-------------------------------------------
+Start a new game for this separate route.
+
+> east
+This is the gauge room, where the station weighs whatever stands on its track. It is
+bitterly cold, and the floor hums at the edge of hearing. Frost furs the old dials and
+pipes. Only two things on the console are clear of it: a round receiver cradle, and a
+square calibration stud beside it. The ticket hall is back to the west. The cradle and
+stud offer a way to weigh the caller before you commit the platform controls. East
+lies Acoustic Walk.
+
+> east
+A floor grate sags a little at the middle. It gives a low hum; the worn middle looks
+just loose enough to move under a boot. Ways lead west to Gauge Room and east to Bell
+Wire Desk.
+
+> look under floor grate
+A contact lies a finger's breadth below the grate. A wire runs from it east under the
+wall.
+
+> walk across floor grate
+At the middle of the grate your weight lowers it just enough. A contact clicks shut.
+The sound stops underfoot and starts again on the other side of the east wall.
+
+> east
+Three measured curves are scratched around the wire clamp on the desk. The room smells
+of graphite and hot solder. Ways lead west to Acoustic Walk, north to Anechoic Stair,
+southwest to Cloak Gallery and east to Signal Valve.
+
+> listen
+A high note comes from the clamp's bare conductor, above the steady buzz.
+
+> turn wire clamp
+You lift the jaw and swing it onto the bare conductor. The buzz at the desk stops;
+something unmistakably metallic keeps ringing down the rail.
+For a moment the wire carries the sound of your boots on the grate. A single step
+comes back a beat later, from far below. Whoever answered waited for you to stop.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -661,12 +700,13 @@ short the return path.
 Acoustic Walk
 ~~~~~~~~~~~~~
 > west
-The floor grate makes a low hum as you step on it, then drops a note under your full
-weight. Ways lead west to Gauge Room and east to Bell Wire Desk.
+A floor grate sags a little at the middle. It gives a low hum; the worn middle looks
+just loose enough to move under a boot. Ways lead west to Gauge Room and east to Bell
+Wire Desk.
 
 > examine floor grate
 The grate is hung on two steel straps, leaving room underneath for the old signalling
-conduit.
+conduit. The near strap has a flat patch polished by boots.
 
 Calibration Drain
 ~~~~~~~~~~~~~~~~~
@@ -972,5 +1012,6 @@ can speak without lifting anything up.
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_companion.lua
   books/station-minus-one/test/test_walkthrough_districts.lua
+  books/station-minus-one/test/test_walkthrough_grate.lua
   books/station-minus-one/test/test_walkthrough_overheard.lua
   books/station-minus-one/test/test_walkthrough_reader.lua

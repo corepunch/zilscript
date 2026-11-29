@@ -15,9 +15,18 @@
         <TELL "You lever the seam with a thumb. Beneath it, a stamped metal label records the transfer van as unloaded on the very night its travel sheet says loaded." CR> <RTRUE>)>>
 
 <ROUTINE BH-COVERED-WALK-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The hood swung forward to keep rain off the ticket checker. It can be drawn clear." CR> <RTRUE>)
-       (<VERB? MOVE>
-        <TELL "The fabric comes away in one piece. It is lined in bright red and bears a sewn name: Nell. Somebody made a cheerful thing for a place no one liked." CR> <RTRUE>)>>
+ <COND (<EQUAL? ,PRSO ,BH-COVERED-WALK-PROP>
+        <COND (<VERB? EXAMINE>
+               <TELL "The hood swung forward to keep rain off the ticket checker. It can be drawn clear. The red lining is thick enough to muffle a bell." CR>)
+              (<VERB? MOVE TAKE>
+               <COND (<HELD? ,BH-COVERED-WALK-PROP>
+                      <TELL "You've already got the hood." CR>)
+                     (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
+                      <COND (<ITAKE>
+                             <TELL "You pull the hood free. The branch taps the clapper again, faint as a spoon against a cup." CR>)>)
+                     (<ITAKE>
+                      <TELL "The fabric comes away in one piece. It is lined in bright red and bears a sewn name: Nell. Somebody made a cheerful thing for a place no one liked." CR>)>
+               <RTRUE>)>)>>
 
 <ROUTINE BH-WAITING-SHELTER-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "One end of the front bench has been carved with a shallow cup just large enough for a walking stick." CR> <RTRUE>)
@@ -44,10 +53,36 @@
        (<AND <VERB? TAKE> <NOT <IN? ,BH-STABLE-STORE-PROP ,WINNER>>>
         <TELL "The tag shifts in the light. This side was worn on a jacket, rather than nailed to the lodge door." CR> <RFALSE>)>>
 
+<ROUTINE BH-BOUNDARY-BELL-F (CTX)
+ <COND (<EQUAL? .CTX ,M-LOOK>
+        <TELL "Buddleia has grown into the mouth of the boundary bell. ">
+        <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
+               <TELL "A strip of red lining shows where the canvas hood cushions the clapper. ">)
+              (T <TELL "Its longest branch brushes the clapper in the wind. ">)>
+        <TELL "Paths: west to Stable Store; north to Stile Yard; northeast to Wood Pile." CR>
+        <RTRUE>)>>
+
 <ROUTINE BH-BOUNDARY-BELL-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The bell hangs over the last stretch of wall. The tongue is barely clear of the budding branch." CR> <RTRUE>)
-       (<VERB? LISTEN>
-        <TELL "Two soft ringing strokes carry inland. You hear nothing back. Perhaps the tree has been calling with that bell for years." CR> <RTRUE>)>>
+ <COND (<AND <EQUAL? ,PRSI ,BH-BOUNDARY-BELL-PROP> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,BH-COVERED-WALK-PROP>>
+               <TELL "You need something soft enough to wrap around the clapper." CR>)
+              (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
+               <TELL "The hood is already wrapped around the clapper." CR>)
+              (<NOT <HELD? ,BH-COVERED-WALK-PROP>>
+               <TELL "You'll need to pick up the hood first." CR>)
+              (T <MOVE ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
+                 <TELL "You fold the hood around the clapper. The branch still moves, but the bell can't ring." CR>)>
+        <RTRUE>)
+       (<EQUAL? ,PRSO ,BH-BOUNDARY-BELL-PROP>
+        <COND (<VERB? EXAMINE>
+               <TELL "The bell hangs over the last stretch of wall. The tongue is barely clear of the budding branch. ">
+               <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
+                      <TELL "The hood is tucked between the tongue and the rim." CR>)
+                     (T <TELL "A fold of thick cloth between the tongue and the rim would keep them from touching." CR>)>)
+              (<VERB? LISTEN>
+               <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
+                      <TELL "With the bell muffled, you hear three small knocks from below the wall. Then a child's voice, too low to make out. The pause after it is long enough for someone to answer." CR>)
+                     (T <TELL "Two soft ringing strokes carry inland. You hear nothing back. Perhaps the tree has been calling with that bell for years." CR>)>)>)>>
 
 <ROUTINE BH-WOOD-PILE-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The bottom block was cut from the old gatepost; a different stain appears at one edge." CR> <RTRUE>)
@@ -225,8 +260,9 @@
    <CHOICE "bh-vehicle-wash.south" "Go south to Lamp Niche" "south" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move"> <RTRUE>)
   (<EQUAL? ,HERE ,BH-COVERED-WALK>
-   <CHOICE "bh-covered-walk.observe" "Examine the canvas hood" "examine canvas hood" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-covered-walk.act" "Pull the canvas hood" "pull canvas hood" ,CHOICE-PROGRESS 85>
+   <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-COVERED-WALK>
+          <CHOICE "bh-covered-walk.observe" "Examine the canvas hood" "examine canvas hood" ,CHOICE-INVESTIGATE 72>
+          <CHOICE "bh-covered-walk.act" "Pull the canvas hood off the hook" "pull canvas hood" ,CHOICE-PROGRESS 85>)>
    <CHOICE "bh-covered-walk.west" "Go west to Vehicle Wash" "west" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move">
    <CHOICE "bh-covered-walk.south" "Go south to Stile Yard" "south" ,CHOICE-RETURN 68>
@@ -283,6 +319,10 @@
   (<EQUAL? ,HERE ,BH-BOUNDARY-BELL>
    <CHOICE "bh-boundary-bell.observe" "Examine the boundary bell" "examine boundary bell" ,CHOICE-INVESTIGATE 72>
    <CHOICE "bh-boundary-bell.act" "Listen to the boundary bell" "listen to boundary bell" ,CHOICE-PROGRESS 85>
+   <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
+          <CHOICE "bh-boundary-bell.unmuffle" "Take the hood off the bell" "take canvas hood" ,CHOICE-INTERACT 71>)
+         (<HELD? ,BH-COVERED-WALK-PROP>
+          <CHOICE "bh-boundary-bell.muffle" "Muffle the bell with the canvas hood" "put canvas hood on boundary bell" ,CHOICE-INTERACT 71>)>
    <CHOICE "bh-boundary-bell.west" "Go west to Stable Store" "west" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move">
    <CHOICE "bh-boundary-bell.north" "Go north to Stile Yard" "north" ,CHOICE-RETURN 68>

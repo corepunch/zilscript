@@ -181,7 +181,7 @@
 ;"The bypass and acoustic circuit"
 
 <ROOM SN-GRATE (IN ROOMS) (DESC "Acoustic Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The floor grate makes a low hum as you step on it, then drops a note under your full weight. Ways lead west to Gauge Room and east to Bell Wire Desk.")
+ (ACTION SN-GRATE-F)
  (WEST TO GAUGE-ROOM)
  (EAST TO SN-LENGTH)>
 
