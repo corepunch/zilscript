@@ -38,6 +38,37 @@ OPTIONAL_SCENES = {
         "three small knocks"),
 }
 
+# Editorial cuts of existing native playtests, not alternative scripted routes.
+# Markers are inclusive: select a continuous stretch of the real transcript.
+PLAYTEST_EXCERPTS = {
+    "blackout-at-meridian": (
+        ("A cot over the tool hatch", "underbridge", "look under cot", "get off cot"),
+    ),
+    "pocket-weather": (
+        ("Give Curl room to choose", "curl_garden", "look under packet roof", "examine woodlouse"),
+    ),
+    "station-minus-one": (
+        ("A ticket at the window", "shared_pane", "show puck to Nella", "ask Nella about goodbye"),
+        ("Say it through the sash", "shared_pane", "open low sash", "listen to buckle"),
+    ),
+    "last-broadcast": (
+        ("Whose name travels with the parcel?", "relief", "ask bess about relief", "read embroidered strip"),
+    ),
+    "bell-grew-leaves": (
+        ("Somebody else’s first try", "crooked_leaf", "knock on signal tile", "look under signal tile"),
+    ),
+    "borrowed-tomorrows": (
+        ("A day read for one person", "first_listener", "tell Ivo about leaf", "give leaf to Ivo"),
+        ("Open the day wide", "first_listener", "open leaf", "give leaf to Ivo"),
+    ),
+    "museum-unsent-signals": (
+        ("Mira recognizes the fold", "mira_bench", "show loan case to Mira", "show spool to Mira"),
+    ),
+    "house-of-the-ebb": (
+        ("The impression of another hand", "witness_words", "look behind tally sheet", "tell Kit about tally sheet"),
+    ),
+}
+
 PROTOTYPES = {
     "mh3": ("Murderworld! — Behind the Sky", "test_walkthrough.lua",
             ["north", "listen to outlet", "squeeze through outlet", "turn cue dial", "down",
@@ -88,6 +119,24 @@ def atlas(traces):
                     and not any(desc.lower().startswith(line) for line in GENERIC)):
                 rooms[dst["id"]][3] = (event["command"], desc)
     return rooms
+
+
+def playtest_excerpt(traces, name, filename, first, last):
+    basename = f"test_walkthrough_{filename}.lua"
+    for trace in traces:
+        if Path(trace["source"]).name != basename:
+            continue
+        for i, start in enumerate(trace["events"]):
+            if start["command"].lower() != first.lower():
+                continue
+            clip = []
+            for event in trace["events"][i:]:
+                if event["epoch"] != start["epoch"]:
+                    break  # Never splice commands across a save/restore.
+                clip.append(event)
+                if event["command"].lower() == last.lower():
+                    return name, clip
+    raise ValueError(f"{basename}: no continuous excerpt {first!r} through {last!r}")
 
 
 def title_count(directory):
@@ -162,6 +211,13 @@ def generate(lua, directory, measured):
         name, events = optional_scene
         lines.extend(["OPTIONAL SCENE: " + name, "-" * (16 + len(name)),
                       "Start a new game for this separate route.", ""])
+        for event in events:
+            lines.extend(["> " + event["command"], pretty(event["response"]), ""])
+    for spec in PLAYTEST_EXCERPTS.get(directory.name, ()):
+        name, events = playtest_excerpt(core + observations, *spec)
+        where = events[0]["before"]["title"]
+        lines.extend(["PLAYTEST EXCERPT: " + name, "-" * (18 + len(name)),
+                      f"This excerpt starts in {where}, not at the start of a new game.", ""])
         for event in events:
             lines.extend(["> " + event["command"], pretty(event["response"]), ""])
     lines.extend(["ROOM SAMPLER", "------------",

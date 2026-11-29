@@ -34,6 +34,10 @@ w:play({"west", "north"})
 at(w, "SN_WINDOW")
 quiet(w.output)
 quiet(w:command("examine window catch"))
+local idle = w:command("listen")
+assert(idle:match("^%s*(.-)%s*$") ==
+  "The blind rustles. If someone were speaking on the other side, you'd hear them through the slit.", idle)
+assert(w:command("listen to window catch") == idle)
 quiet(w:command("wait"))
 assert(e.SN_VOICES_HEARD == 0)
 w:play({"east", "east", "east", "east"})
@@ -44,6 +48,8 @@ assert(not e.SN_COIN_CADENCE)
 
 -- Prove the train the usual way; isolate the old circuit for a later call.
 w:play({"west", "west", "west", "west", "south", "take puck", "east", "east",
+  {"examine instruments", expect = "Old dials and pressure pipes"},
+  {"read gauge", expect = "The cradle and the stud on the console do the real work now"},
   "put puck in cradle", {"push stud", expect = "Someone is aboard."},
   "east", "east", "east", {"turn contact screw", expect = "outer pickup goes quiet"},
   "west", "west", "west", "west", "west", "north"})
@@ -66,7 +72,9 @@ local ok, failure = pcall(function()
   assert(e.SN_VOICES_HEARD == 1)
   assert(e.RESTORE(save) and e.SN_VOICES_HEARD == 0)
   at(w, "SN_WINDOW")
-  assert(contains(w:command("examine window catch"), first))
+  local listened = w:command("listen")
+  assert(contains(listened, "like a low voice before you can make out the words.") and
+    contains(listened, first) and not contains(listened, second), listened)
 end)
 os.remove(save)
 assert(ok, failure)
@@ -84,7 +92,8 @@ quiet(w:command("wait"))
 quiet(w:command("east"))
 quiet(w:command("west"))
 quiet(w:command("examine window catch")) -- don't replay after return
-w:play({{"listen to window catch", expect = "voices have passed down the line"}})
+w:play({{"listen to window catch", expect = "voices have passed down the line"},
+  {"listen", expect = "The voices have passed down the line. The wood still hums against your ear."}})
 assert(e.SN_VOICES_HEARD == 2)
 
 -- The overheard clue is not an unlock by itself. The object encounter is

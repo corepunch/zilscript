@@ -131,3 +131,10 @@ says("shower nimbus cloud", "THE END -- A FORECAST YOU CAN KEEP")
 check(walk.finishes == 1 and not walk:running(), "the shower ending is terminal")
 
 print("ok - pocket-weather walkthrough regressions: " .. checks .. " checks")
+
+-- The visible stove and the flour are not interchangeable parser targets.
+local stove = require("tests.story_walk").new("books.pocket-weather.pocket-weather")
+stove:play({"take weather card", "west",
+  {"examine iron stove", expect = "iron is hot enough"},
+  {"put weather card on stove", expect = "hot iron"}})
+assert(stove.env.INQ(stove.env.CARD, stove.env.WINNER))

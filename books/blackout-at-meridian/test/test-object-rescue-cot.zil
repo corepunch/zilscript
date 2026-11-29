@@ -7,7 +7,8 @@
  <ASSERT-TEXT "passengers need you" <CO-RESUME ,CO "down">>
  <CO-RESUME ,CO "take rescue strap"><CO-RESUME ,CO "tie strap to rails">
  <CO-RESUME ,CO "rescue passengers"><CO-RESUME ,CO "down">
- <CO-RESUME ,CO "east"><CO-RESUME ,CO "north">
+ <CO-RESUME ,CO "east">
+ <ASSERT-NOT-TEXT "A red handwheel is in the recessed hatch" <CO-RESUME ,CO "north">>
  <ASSERT-TEXT "make out three spokes" <CO-RESUME ,CO "examine wheel">>
  <ASSERT-TEXT "mouth of the hatch is too narrow" <CO-RESUME ,CO "take wheel">>
  <ASSERT-TEXT "don't have the red handwheel" <CO-RESUME ,CO "put wheel on cot">>

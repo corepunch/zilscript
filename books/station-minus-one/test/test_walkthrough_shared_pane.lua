@@ -12,6 +12,9 @@ early:play({"west", "north", "up", {"feel worn mitten", expect = "a new grey sti
             {"talk to Nella", expect = "can't see any"}, "down", "up"})
 assert(early.env.HERE == early.env.SN_GOODBYE_PANE)
 assert(not early.env.SN_GOODBYE_MET and early.env.SN_GOODBYE_CHOICE == 0)
+local before_proof = early:command("look")
+has(before_proof, "Your coat is the only movement in the glass")
+lacks(before_proof, "Nella is waiting")
 
 local function ready(stamp)
   local w = Walk.new(story)
@@ -26,6 +29,9 @@ local function ready(stamp)
   w:play({"west", "west", "north", "up", "east", "north",
           {"east", expect = "so the child can go on holding it"}})
   assert(w.env.HERE == w.env.SN_GOODBYE_PANE and w.env.SN_GOODBYE_MET)
+  local arrival = w:command("look")
+  has(arrival, "Nella is waiting beside a child whose schoolbag has one buckle done up and one undone")
+  lacks(arrival, "Your coat is the only movement")
   return w
 end
 

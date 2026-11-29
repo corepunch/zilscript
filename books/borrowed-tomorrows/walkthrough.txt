@@ -116,6 +116,60 @@ the square.
 THE END -- ROOM FOR EVERY NAME
 Library record: a day shared.
 
+PLAYTEST EXCERPT: A day read for one person
+-------------------------------------------
+This excerpt starts in Scribes' Step, not at the start of a new game.
+
+> tell Ivo about leaf
+Ivo tilts his head until you say the word. He leans round to look into the little box,
+then straightens. “I heard you,” he says. “But there's only room for your name. Did
+you mean to read it just for you?”
+
+> give leaf to Ivo
+Ivo puts both hands in his pockets. “Then it would be just me, wouldn't it?” He keeps
+his hands there. You keep the page.
+
+PLAYTEST EXCERPT: Open the day wide
+-----------------------------------
+This excerpt starts in Folding Room, not at the start of a new game.
+
+> open leaf
+You lay the tomorrow leaf on the board, gold side up, and smooth the old folds open
+with your palm. Fold after fold lets go, and the little square opens out to the width
+of your arms. Your name is still there in its corner, with plenty of room alongside it
+now. You lift it back up carefully.
+
+> west
+You are in the Lending Hall of the library, a hushed room whose shelves climb out of
+sight into the rafters. Someone has pushed a wooden lending cabinet right up against
+the big window. Only one stripe of sunlight falls across the floor now, today's, and
+beside it the boards have gone grey and still. An arch to the east opens into the
+folding room, and a passage leads north to the dry basin. West leads to Witness Porch.
+Down leads to Flour Stair.
+
+> west
+The name rack is low enough that small visitors can reach it without asking. South
+leads to Copying Alcove. West leads to Petition Niche. East leads to Lending Hall.
+
+> south
+A carbon book lies face down and flattened from use. North leads to Witness Porch.
+South leads to Scribes' Step. West leads to Witness Rail.
+
+> south
+A short stool bears two little shoe prints on its seat. Ivo, a boy with a pencil
+behind one ear, traces the letters in his name on his sleeve. The last letter has
+turned into a small wheel. North leads to Copying Alcove. South leads to Index Bridge.
+West leads to Page Turn.
+
+> tell Ivo about leaf
+Ivo waits until you say the word. He spreads one hand in the space beside your name,
+then takes it away so you can see the space again. “Will you say it that slowly when
+they can all hear? Then I'll know when to answer.”
+
+> give leaf to Ivo
+Ivo steadies a corner when you hold it out. “I can help you carry it,” he says, “but
+don't put my name over yours.” He lets the corner go. You keep the page.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.

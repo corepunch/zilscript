@@ -2,9 +2,16 @@ local Hero = require("books.blackout-at-meridian.test.hero")
 local h = Hero.new(73)
 local w,e = h.w,h.env
 w:play({"north",{"down", expect="passengers need you"},
-  "take rescue strap","tie strap to rails","rescue tram","down",
-  {"examine foil",expect="one little shoulder"},"east",
-  {"talk to boy",expect="hold mine"},{"read handover slate",expect="RELEASE FOOT BRAKE"},"north",
+  {"examine boy",expect="wet yellow sleeve"},
+  {"ask chief about boy",expect="yellow sleeves"},
+  "take rescue strap","tie strap to rails","rescue tram",
+  {"look under bridge",expect="stair runs down"},
+  {"ask chief about boy",expect="down the stair"},"down",
+  {"examine foil",expect="one little shoulder"},
+  {"take foil",expect="rung pins one corner"},{"east",expect="trying to turn his wet sleeve"},
+  {"talk to boy",expect="hold mine"},
+  {"ask boy about tram",expect="I could see your glove"},
+  {"read handover slate",expect="RELEASE FOOT BRAKE"},"north",
   {"look under cot",expect="one red spoke"},
   {"examine red handwheel",expect="make out three spokes"},
   {"take red handwheel",expect="mouth of the hatch is too narrow"},
@@ -47,7 +54,7 @@ assert(ok, failure)
 w:play({"west","south","south","west","south","west","up","east",
   "turn inspection lamp","pull lever","west","down","east","south","east",
   "north","northwest","east",{"turn handwheel",expect="dry way to River Stairs is open"},
-  {"talk to boy",expect="low handhold"},{"look",expect="held open against the wall"},"northwest",
+  {"talk to boy",expect="low handhold"},{"look",expect="practising offering a hand"},"northwest",
   {"examine door",expect="bar is clipped upright"},"southeast",
   {"turn square stem",expect="already clipped open"},"northwest","east","east"})
 assert(e.HERE == e.RELAY and e.MD_UNDERBRIDGE_OPEN)

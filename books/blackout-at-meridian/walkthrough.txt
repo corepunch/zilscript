@@ -1,7 +1,7 @@
 Blackout at Meridian
 ====================
 
-111 playable rooms; 193 objects exercised through the parser (116 with two or more verbs).
+111 playable rooms; 194 objects exercised through the parser (117 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -138,7 +138,7 @@ the bay intercom to coordinate the lift.
 > south
 Rain ticks on the roof of the quay shelter. A quay manifest is clipped up out of the
 spray. The cabin is north, the stairs east and the footway west.
-There is a deckhand here.
+Inez is wringing the river out of one mitt, waiting for a call from the cabin.
 
 The last pair of boots leaves the quay. Inez walks at the head, following the white
 side of the detour board.
@@ -152,7 +152,7 @@ something to bridge the last gap below the stalls.
 The footway arch is just high enough to walk under. A detour board is propped where
 the paving starts to tilt. The shelter is east and the triage junction west. A stair
 goes down to a covered cut.
-There is a deckhand here.
+Inez walks with a hand just off the wall, close enough for the others to follow.
 
 A wet sleeve brushes the incident board. Inez checks that the last of the crew has
 made the junction before she points north.
@@ -174,7 +174,8 @@ Crew: clinic. Clinic roof: unconfirmed. Market roof: unconfirmed.
 The clinic bay has an intercom and a hand pump. Inez is waiting to hear from the
 intercom before her crew lifts the ramp north. Triage Junction is south. The rain
 porch is east.
-There is a deckhand here.
+Inez puts a shoulder beneath the ramp's lifting rail and waits for a voice on the
+intercom.
 
 > use bay intercom
 Inez answers through the intercom. The crew raises the ramp together. You hear Mara
@@ -245,7 +246,7 @@ now.
 The city drops away behind a roof plate bolted to the parapet. From here the market
 looks as close as the clinic's other wing. The stairs are south. The roof annex is
 west, beyond the crossing.
-There is a deckhand here.
+Inez is folding the ward blankets with their dry sides in.
 
 > read roof plate
 The roof plate lists an insulated link for the Heights booster. A stud beside the
@@ -516,6 +517,52 @@ The console wakes. The guard's last order was to hold the relay until the street
 clear. The crews need to clear both district feeds before the city can take power. The
 rescue crew opens the river stairs west from the bridge.
 
+PLAYTEST EXCERPT: A cot over the tool hatch
+-------------------------------------------
+This excerpt starts in Cot Room, not at the start of a new game.
+
+> look under cot
+From this side, you can see one red spoke through the frame. The cot is flush with the
+hatch and your hand won't fit.
+
+> examine red handwheel
+Between the rails of the cot, you can make out three spokes. There isn't room for a
+hand.
+
+> take red handwheel
+The occupied mouth of the hatch is too narrow. Release the foot brake and roll the cot
+clear, then you can reach the red handwheel.
+
+> put wheel on cot
+You don't have the red handwheel.
+
+> push cot
+The nearest wheel tries to turn and the foot brake checks it.
+
+> stand on cot
+You put one foot on the rail and step on. The canvas slowly stops shaking.
+
+> look
+A rescue cot stands on old railway casters. In the floor nearby is a recessed hatch.
+The cot is parked across the recess. The canvas takes your weight. You are on the cot,
+not on the floor. Wool Store is west, the pump shelf east, and the handover porch
+south.
+
+> east
+Step off the cot before walking into the next room.
+
+> pull foot brake
+The pedal comes up with a hard click. The cot is ready to roll.
+
+> push cot
+You can't move the cot while standing on it. Step off first.
+
+> walk across cot
+You take two careful steps and the canvas barely gives. You're still on the cot.
+
+> get off cot
+You step down onto the dry boards.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -615,7 +662,7 @@ Quay Shelter
 > south
 Rain ticks on the roof of the quay shelter. A quay manifest is clipped up out of the
 spray. The cabin is north, the stairs east and the footway west.
-There is a deckhand here.
+Inez is wringing the river out of one mitt, waiting for a call from the cabin.
 
 The last pair of boots leaves the quay. Inez walks at the head, following the white
 side of the detour board.
@@ -631,7 +678,7 @@ Footway Arch
 The footway arch is just high enough to walk under. A detour board is propped where
 the paving starts to tilt. The shelter is east and the triage junction west. A stair
 goes down to a covered cut.
-There is a deckhand here.
+Inez walks with a hand just off the wall, close enough for the others to follow.
 
 A wet sleeve brushes the incident board. Inez checks that the last of the crew has
 made the junction before she points north.
@@ -657,7 +704,8 @@ Ambulance Bay
 The clinic bay has an intercom and a hand pump. Inez is waiting to hear from the
 intercom before her crew lifts the ramp north. Triage Junction is south. The rain
 porch is east.
-There is a deckhand here.
+Inez puts a shoulder beneath the ramp's lifting rail and waits for a voice on the
+intercom.
 
 Receiving Ramp
 ~~~~~~~~~~~~~~
@@ -705,7 +753,7 @@ Clinic Roof
 The city drops away behind a roof plate bolted to the parapet. From here the market
 looks as close as the clinic's other wing. The stairs are south. The roof annex is
 west, beyond the crossing.
-There is a deckhand here.
+Inez is folding the ward blankets with their dry sides in.
 
 > read roof plate
 The roof plate lists an insulated link for the Heights booster. A stud beside the
@@ -1283,9 +1331,11 @@ the cradle is stopped.
 Beam Walk
 ~~~~~~~~~
 > east
-There is just room to turn sideways and still see the river past your elbow. A safety
-net slung under the beam makes this the one good place to drop a tool. The hoist is
-west; the signal balcony is north.
+There is just room to turn sideways and still see the river past your elbow. A loop of
+tarred rope holds the outer rail to the beam. The hoist is west; the signal balcony is
+north.
+The safety net hangs loose from the beam. Wind lifts the bottom, an empty pocket in
+the mesh.
 
 > examine safety net
 One knot makes a little cup where the lowest part of the net has sagged. Nothing is in
@@ -1482,7 +1532,8 @@ Handover Porch
 One side of the porch has been used for names, the other for wet coats. Someone has
 wiped the chalk clean for whoever comes after you. The cot room is north, the sill
 balcony south and Foil Landing west.
-There is a boy in the yellow raincoat here.
+The boy in yellow is trying to turn his wet sleeve back without letting go of the
+rail.
 
 > read handover slate
 Under the erased names someone wrote: COT STOPS ON THE HATCH TO KEEP IT DRY. RELEASE
@@ -1494,7 +1545,6 @@ Cot Room
 A rescue cot stands on old railway casters. In the floor nearby is a recessed hatch.
 The cot is parked across the recess. Wool Store is west, the pump shelf east, and the
 handover porch south.
-A red handwheel is in the recessed hatch.
 
 > look under cot
 From this side, you can see one red spoke through the frame. The cot is flush with the
