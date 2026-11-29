@@ -1,4 +1,8 @@
 "The Silent Vector"
+<CONSTANT BOOK-TITLE "The Silent Vector">
+<CONSTANT BOOK-SUBTITLE "A science fiction horror story">
+<CONSTANT BOOK-CREDIT "Studio Null">
+<CONSTANT BOOK-YEAR 2026>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -20,5 +24,6 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

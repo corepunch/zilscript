@@ -1,4 +1,8 @@
 "The Last Toymaker's Apprentice - A Zork Adventure"
+<CONSTANT BOOK-TITLE "The Last Toymaker's Apprentice">
+<CONSTANT BOOK-SUBTITLE "A fantasy adventure">
+<CONSTANT BOOK-CREDIT "Studio Null">
+<CONSTANT BOOK-YEAR 2024>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -23,6 +27,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 
 ;"Book-specific overrides"
 

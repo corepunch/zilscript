@@ -7,7 +7,8 @@ infocom/zork1/  Zork I’s own rooms, objects and puzzle actions
 ```
 
 Each entry file, including Zork I, loads the same Zork files directly,
-in this order, before loading its own code:
+in this order, before loading its own code. The original books then load
+`zork.book-banner` for their shared [opening credits](WRITING_ADVENTURES.md#the-go-routine-game-entry-point).
 
 ```zil
 <INSERT-FILE "zork.main">

@@ -29,9 +29,6 @@
 			(T <TELL " The sealed recorder rings on its feet beside the mass ledger.">)>
 		<TELL " The galley is west. A bore opens north into the old instrument ring." CR> <RTRUE>)>>
 
-<ROUTINE V-VERSION ()
-	<TELL "The Silent Vector|Studio Null, 2026|Release " N ,RELEASEID CR>>
-
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
 	<SETG COMPACT-ROOM-LISTS T>

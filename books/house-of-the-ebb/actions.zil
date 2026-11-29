@@ -1,8 +1,5 @@
 <SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-EBB-SHOW>
 
-<ROUTINE V-VERSION ()
- <TELL "House of the Ebb|Studio Null, 2026|Release " N ,RELEASEID CR>>
-
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T)) <TELL "There is no score and no deadline." CR>>
 
 <ROUTINE GO ()

@@ -1,7 +1,5 @@
 <INSERT-FILE "books/blackwood-horror/blackwood-horror">
 
-<CONSTANT RELEASEID 1>
-
 <GLOBAL CO <CO-CREATE GO>>
 
 <ROUTINE RUN-TEST ()

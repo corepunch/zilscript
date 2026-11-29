@@ -1,4 +1,8 @@
 "The Library of Borrowed Tomorrows"
+<CONSTANT BOOK-TITLE "The Library of Borrowed Tomorrows">
+<CONSTANT BOOK-SUBTITLE "A fantasy adventure">
+<CONSTANT BOOK-CREDIT "Studio Null">
+<CONSTANT BOOK-YEAR 2026>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -20,6 +24,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

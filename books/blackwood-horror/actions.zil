@@ -2188,12 +2188,9 @@ test of whether the points were given; the VALUE, zeroed, is."
 
 ; === ENTRY POINT ===
 
-<ROUTINE V-VERSION ()
-	<TELL "Sanitarium|Studio Null, 2024|Release " N ,RELEASEID CR>>
-
 <ROUTINE GO ()
-	<TELL "For three weeks you've dreamed of these gates and a voice asking you to remember." CR CR>
 	<V-VERSION> <CRLF>
+	<TELL "For three weeks you've dreamed of these gates and a voice asking you to remember." CR CR>
 	<SETG COMPACT-ROOM-LISTS T>
 	<SETG HERE ,SANITARIUM-GATE>
 	<SETG VERBOSE T>

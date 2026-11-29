@@ -18,9 +18,6 @@
  <COND (<EQUAL? ,PRSO ,HOLLOW> <TELL "You cup your hands and call. The fog gives your voice back, a little smaller. The neighbors do not answer." CR>)
        (T <TELL "Your voice carries as far as the nearest stone, then disappears into the fog." CR>)>>
 <SYNONYM HINT HINTS HELP>
-<ROUTINE V-VERSION ()
- <TELL "The Bell That Grew Leaves|Studio Null, 2026|Release " N ,RELEASEID CR>>
-
 <ROUTINE V-SOAK ()
  <COND (<NOT <EQUAL? ,PRSO ,WICK>> <TELL "There's no need to get that wet." CR>)
        (<NOT <HELD? ,WICK>> <TELL "You'd need to be holding the wick first." CR>)

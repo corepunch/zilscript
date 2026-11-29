@@ -38,9 +38,6 @@
 
 ; === ENTRY POINT ===
 
-<ROUTINE V-VERSION ()
-	<TELL "The Last Toymaker's Apprentice|Studio Null, 2024|Release " N ,RELEASEID CR>>
-
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
 	<SETG COMPACT-ROOM-LISTS T>

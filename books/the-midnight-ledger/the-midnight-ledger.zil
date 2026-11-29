@@ -1,4 +1,8 @@
 "The Midnight Ledger"
+<CONSTANT BOOK-TITLE "The Midnight Ledger">
+<CONSTANT BOOK-SUBTITLE "A historical detective story">
+<CONSTANT BOOK-CREDIT "Studio Null">
+<CONSTANT BOOK-YEAR 2026>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -19,6 +23,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 <GLOBAL SNAPSHOT-LAYOUT "the-midnight-ledger:witness-passage-1">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

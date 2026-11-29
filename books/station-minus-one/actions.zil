@@ -336,9 +336,6 @@
        (<VERB? MOVE>
   <TELL "The latch only presses in. Once pressed, it would lock." CR>)>>
 
-<ROUTINE V-VERSION ()
- <TELL "The Station at Minus One|AdventureArena, 2026|Release " N ,RELEASEID CR>>
-
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
  <SETG HERE ,TICKET-HALL> <SETG VERBOSE T> <SETG LIT T>

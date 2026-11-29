@@ -68,8 +68,6 @@
 <ROUTINE MSG-LISTEN-RELAY ()
  <TELL "The deep hum of the console and the high whine of the drone's rotors." CR>>
 
-<ROUTINE V-VERSION () <MSG-VERSION>>
-
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
  <COND (<AND ,MD-CLEAR <0? ,LAST-ROLL> <NOT <VERB? SCORE>>> <RTRUE>)
        (T <V-RPG-STATUS>)>>

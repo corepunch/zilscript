@@ -1,6 +1,3 @@
-<ROUTINE V-VERSION ()
- <TELL "The Midnight Ledger|Studio Null, 2026|Release " N ,RELEASEID CR>>
-
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T)) <TELL "There is no score and no deadline." CR>>
 
 <ROUTINE GO ()

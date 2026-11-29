@@ -28,27 +28,30 @@ local zork_files = {
  "main", "clock", "parser", "syntax", "macros", "objects", "movement",
  "verbs", "globals", "helpers", "extra-syntax", "extra-verbs", "scenery",
 }
-local function check_zork_imports(entry)
+local function check_zork_imports(entry, book)
+ local expected_count = #zork_files + (book and 1 or 0)
  local index = 0
  for target in read(entry):gmatch('<INSERT%-FILE%s+"([^"]+)"') do
   if target:match("^zork[.]") then
    index = index + 1
-   assert(target == "zork." .. (zork_files[index] or ""), entry .. ": unexpected Zork import " .. target)
+   local expected = zork_files[index] or (book and index == expected_count and "book-banner")
+   assert(expected and target == "zork." .. expected, entry .. ": unexpected Zork import " .. target)
   else
-   assert(index == #zork_files, entry .. ": book content loads before the Zork files")
+   assert(index == expected_count, entry .. ": book content loads before the Zork files")
   end
  end
- assert(index == #zork_files, entry .. ": missing direct Zork imports")
+ assert(index == expected_count, entry .. ": missing direct Zork imports")
 end
 
 local books = {}
 local paths = assert(io.popen("find books -mindepth 2 -maxdepth 2 -type f -name game.json | sort", "r"))
 for path in paths:lines() do
  local book = assert(path:match("books/([^/]+)/game.json"))
- local start = assert(read(path):match('"startFile"%s*:%s*"([^"]+)%.zil"'), path)
+ local manifest = read(path)
+ local start = assert(manifest:match('"startFile"%s*:%s*"([^"]+)%.zil"'), path)
  local graph = {}
  local entry = "books/" .. book .. "/" .. start .. ".zil"
- check_zork_imports(entry)
+ check_zork_imports(entry, book)
  check(entry, graph)
  local folder = "books/" .. book .. "/"
  local by_role = book == "blackout-at-meridian"
@@ -83,7 +86,13 @@ for path in paths:lines() do
    end
   end
  end
- books[#books + 1] = "books." .. book .. "." .. start
+ table.insert(books, {
+  module = "books." .. book .. "." .. start,
+  title = assert(manifest:match('"title"%s*:%s*"([^"]+)"'), path),
+  credit = assert(manifest:match('"author"%s*:%s*"([^"]+)"'), path)
+   .. ", " .. assert(manifest:match('"year"%s*:%s*(%d+)'), path),
+  release = assert(read(entry):match("<CONSTANT RELEASEID (%d+)>"), entry),
+ })
 end
 assert(paths:close())
 assert(#books > 0, "no adventure packages found")
@@ -120,23 +129,32 @@ end
 
 -- Exercise a real compiler load and the new package graph without historical sources.
 local runtime = require("zilscript.runtime")
+local setup = require("zilscript.rpg_setup")
 local originalOpen = io.open
 io.open = function(path, ...)
  if type(path) == "string" and path:find("infocom/",1,true) then error("unexpected historical dependency: " .. path) end
  return originalOpen(path,...)
 end
 local ok,err=pcall(function()
- for _, module in ipairs(books) do
+ for _, book in ipairs(books) do
+  local module = book.module
   local env = runtime.create_game_env()
   assert(runtime.init(env, true))
   env.require("zilscript")
   assert(runtime.load_modules(env, {module}, {silent=true}), module)
+  local profile = setup.profiles(env)[1]
+  if profile then assert(setup.select(env, {id = profile.id})) end
   local game = runtime.create_game(env, true)
   local opening = game:start()
-  assert(type(opening) == "string" and opening:match("%S"), module .. " has an empty opening")
+  local banner = assert(opening:match("^(.-)\n\n"), module .. " has no separate opening banner")
+  local title, subtitle, credit, release = banner:match("^([^\n]+)\n([^\n]+)\n([^\n]+)\n([^\n]+)$")
+  assert(title == book.title and credit == book.credit, module .. " has incorrect title or credits\n" .. banner)
+  assert(subtitle:match("^An? .+") and subtitle ~= title, module .. " has no story subtitle")
+  assert(release == "Release " .. book.release, module .. " has incorrect release")
+  assert(game:resume("version"):match("^%s*(.-)%s*$") == banner, module .. " prints different credits for VERSION")
   assert(game:is_running(), module .. " stopped during startup")
  end
 end)
 io.open=originalOpen
 assert(ok,err)
-print("ok - " .. #books .. " independent book packages on the same Zork base")
+print("ok - " .. #books .. " independent book packages and matching opening/VERSION banners")

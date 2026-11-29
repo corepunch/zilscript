@@ -243,8 +243,6 @@
  <MSG-CHECK-AGILITY>
  <FASERIP-FEAT ,HERO ,A-AGILITY ,TRAM-INTENSITY>>
 
-<ROUTINE MSG-VERSION () <TELL "Blackout at Meridian|An original superhero adventure, AdventureArena 2026|Release " N ,RELEASEID CR>>
-
 ;"What an English reader's world needs besides words: room lists run together
   and the way to each room is a compass word."
 <ROUTINE SETUP-ROOM-LISTS () <SETG COMPACT-ROOM-LISTS T>>

@@ -1,4 +1,8 @@
 "Blackout at Meridian"
+<CONSTANT BOOK-TITLE "Blackout at Meridian">
+<CONSTANT BOOK-SUBTITLE "A superhero adventure">
+<CONSTANT BOOK-CREDIT "AdventureArena">
+<CONSTANT BOOK-YEAR 2026>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -21,6 +25,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 
 ;"Book-local sources in Beyond Zork order. Parser and macros come from the shared Zork substrate."
 <INSERT-FILE "constants">

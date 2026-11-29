@@ -1,5 +1,9 @@
 "The Limehouse Killings - A Victorian Mystery Zork Adventure"
 
+<CONSTANT BOOK-TITLE "The Limehouse Killings">
+<CONSTANT BOOK-SUBTITLE "A Victorian detective story">
+<CONSTANT BOOK-CREDIT "Studio Null">
+<CONSTANT BOOK-YEAR 2024>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -24,6 +28,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 
 ;"Book-specific overrides"
 

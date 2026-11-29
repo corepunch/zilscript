@@ -1,4 +1,8 @@
 "The Station at Minus One"
+<CONSTANT BOOK-TITLE "The Station at Minus One">
+<CONSTANT BOOK-SUBTITLE "A science fiction story">
+<CONSTANT BOOK-CREDIT "AdventureArena">
+<CONSTANT BOOK-YEAR 2026>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -20,5 +24,6 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

@@ -1,4 +1,8 @@
 "House of the Ebb"
+<CONSTANT BOOK-TITLE "House of the Ebb">
+<CONSTANT BOOK-SUBTITLE "A supernatural mystery">
+<CONSTANT BOOK-CREDIT "Studio Null">
+<CONSTANT BOOK-YEAR 2026>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -19,6 +23,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 <GLOBAL SNAPSHOT-LAYOUT "house-of-the-ebb:night-return-1">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

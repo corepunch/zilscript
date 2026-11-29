@@ -1,4 +1,8 @@
 "The Water That Answers"
+<CONSTANT BOOK-TITLE "The Water That Answers">
+<CONSTANT BOOK-SUBTITLE "An investigative horror story">
+<CONSTANT BOOK-CREDIT "AdventureArena">
+<CONSTANT BOOK-YEAR 2026>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
 <FREQUENT-WORDS?>
@@ -21,5 +25,6 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<INSERT-FILE "zork.book-banner">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

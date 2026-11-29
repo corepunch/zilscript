@@ -253,9 +253,6 @@
        (<VERB? RUB>
   <TELL "The memorial key is cool and almost new. It was hardly ever used." CR>)>>
 
-<ROUTINE V-VERSION ()
- <TELL "The Museum of Unsent Signals|AdventureArena, 2026|Release " N ,RELEASEID CR>>
-
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
  <SETG HERE ,ADMISSIONS> <SETG VERBOSE T> <SETG LIT T>

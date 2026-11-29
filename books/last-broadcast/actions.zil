@@ -715,9 +715,6 @@
 		<TELL "Notes record observations, not verdicts. Reconstructing the casebook organizes established facts. Its hint gives optional, explicit next-step guidance." CR> <RTRUE>)
 		(<VERB? HINT> <LB-NEXT> <RTRUE>)
 		(<VERB? RECONSTRUCT> <LB-RECONSTRUCT>)>>
-<ROUTINE V-VERSION ()
-	<TELL "The Last Broadcast|Studio Null, 2026|Release " N ,RELEASEID CR>>
-
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
 	<SETG COMPACT-ROOM-LISTS T>

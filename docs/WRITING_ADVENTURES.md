@@ -908,15 +908,27 @@ The number is how many turns between firings. After it fires, it requeues automa
 
 ### The GO Routine (Game Entry Point)
 
-Every game must have a `GO` routine. Define its credits in `V-VERSION` so
-startup and the VERSION command print the same text. End the credits with the
-release line and separate them from the story with a blank line. The synopsis
-belongs on the game’s info page.
+Declare the title, short genre subtitle, credited studio or author, year, and
+release in the book's entry file. Load `zork.book-banner` after
+`zork.scenery`. It defines `V-VERSION`, which prints the title, genre
+subtitle, credit with year, and release on separate lines. Keep the title,
+credit, and year aligned with `game.json`. The synopsis belongs on the
+game’s info page.
 
 ```zil
-<ROUTINE V-VERSION ()
-    <TELL "Story Title|Studio Null, 2026|Release " N ,RELEASEID CR>>
+<CONSTANT BOOK-TITLE "The Bell That Grew Leaves">
+<CONSTANT BOOK-SUBTITLE "A fantasy adventure">
+<CONSTANT BOOK-CREDIT "Studio Null">
+<CONSTANT BOOK-YEAR 2026>
+<CONSTANT RELEASEID 1>
+```
 
+Call `V-VERSION` once at the start of `GO`, followed by a blank line and
+then the prologue or setup prompt. The typed VERSION command prints the same
+banner during play. After character selection, continue with the prologue and
+first room without reprinting the banner.
+
+```zil
 <ROUTINE GO ()
     <V-VERSION> <CRLF>
     <SETG HERE ,STARTING-ROOM>

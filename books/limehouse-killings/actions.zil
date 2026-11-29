@@ -2306,9 +2306,6 @@ had been pressed correctly."
            <TELL "Beeswax, old oak, and damp wool: a lived-in house holding its breath." CR>)>
     <RTRUE>>
 
-<ROUTINE V-VERSION ()
-	<TELL "The Limehouse Killings|Studio Null, 2024|Release " N ,RELEASEID CR>>
-
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
 	<SETG COMPACT-ROOM-LISTS T>

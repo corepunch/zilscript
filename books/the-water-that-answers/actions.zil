@@ -1346,7 +1346,6 @@
        (<==? .INDEX 2> <TELL "Catch a voice contradicting its own story. Skilled at interviews.">)
        (T <TELL "Hear the difference between a working pump and a recording. Skilled at repair.">)>>
 
-<ROUTINE V-VERSION () <TELL "THE WATER THAT ANSWERS" CR>>
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
  <SETG HERE ,PROFILE-DESK> <SETG VERBOSE T> <SETG LIT T>
@@ -1371,7 +1370,7 @@
 <ROUTINE OPEN-CASE ()
  <SETG HERE ,PUMP-ROOM> <MOVE ,WINNER ,HERE>
  <TELL "At 02:13 Noor forwarded a call asking you to open Gate Four. It was bricked up nineteen years ago." CR CR>
- <V-LOOK>>
+ <TELL D ,HERE CR> <V-LOOK>>
 
 <ROUTINE PUMP-ROOM-F (RARG)
  <COND (<==? .RARG ,M-LOOK>

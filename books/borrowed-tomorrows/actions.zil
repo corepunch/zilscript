@@ -7,9 +7,6 @@
 <SYNTAX ATTACK OBJECT = V-ATTACK>
 <SYNTAX HINT = V-BOOK-HINT>
 <SYNONYM HINT HINTS HELP>
-<ROUTINE V-VERSION ()
- <TELL "The Library of Borrowed Tomorrows|Studio Null, 2026|Release " N ,RELEASEID CR>>
-
 <ROUTINE V-UNFOLD ()
  <COND (<NOT <EQUAL? ,PRSO ,LEAF>> <TELL "That doesn't unfold." CR>)
        (,WIDE-LOAN <TELL "It's already opened out as wide as your arms." CR>)
