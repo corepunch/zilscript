@@ -3,7 +3,8 @@
 <ROOM MD-AMBULANCE-BAY (IN ROOMS) (DESC "Ambulance Bay") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-BAY-LOOK-F)
  (SOUTH TO MD-TRIAGE)
- (NORTH TO MD-RECEIVING-RAMP IF MD-RAMP ELSE "The receiving ramp is down. Try the intercom or the hand pump.")>
+ (NORTH TO MD-RECEIVING-RAMP IF MD-RAMP ELSE "The receiving ramp is down. Try the intercom or the hand pump.")
+ (EAST TO MD-X-RAIN-PORCH)>
 
 <ROOM MD-RECEIVING-RAMP (IN ROOMS) (DESC "Receiving Ramp") (FLAGS RLANDBIT ONBIT)
  (LDESC "The receiving ramp is wide enough for two stretchers to pass. The ramp rail rattles whenever someone steps on it. The switch hall is north and the bay south.")
@@ -31,13 +32,15 @@
  (NORTH TO MD-CLINIC-ROOF)>
 
 <ROOM MD-CLINIC-ROOF (IN ROOMS) (DESC "Clinic Roof") (FLAGS RLANDBIT ONBIT)
- (LDESC "The city drops away behind a roof plate bolted to the parapet. From here the market looks as close as the clinic's other wing. The stairs are south.")
- (SOUTH TO MD-CLINIC-STAIRS)>
+ (LDESC "The city drops away behind a roof plate bolted to the parapet. From here the market looks as close as the clinic's other wing. The stairs are south. The roof annex is west, beyond the crossing.")
+ (SOUTH TO MD-CLINIC-STAIRS)
+ (WEST TO MD-X-ROOF-ANNEX IF MD-X-CLINIC-OPEN ELSE "The roof slider still holds the crossing shut.")>
 
 <ROOM MD-MARKET-ARCADE (IN ROOMS) (DESC "Market Arcade") (FLAGS RLANDBIT ONBIT)
- (LDESC "Each gust shakes water off the market roofs. A load board hangs near the doorway to the service court north. The junction is east.")
+ (LDESC "Each gust shakes water off the market roofs. A load board hangs near the doorway to the service court north. The junction is east. A flight runs up to the sign rail.")
  (EAST TO MD-TRIAGE)
- (NORTH TO MD-SERVICE-COURT)>
+ (NORTH TO MD-SERVICE-COURT)
+ (UP TO MD-X-SIGN-RAIL)>
 
 <ROOM MD-SERVICE-COURT (IN ROOMS) (DESC "Service Court") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-COURT-LOOK-F)
@@ -61,8 +64,9 @@
  (NORTH TO MD-MARKET-ROOF)>
 
 <ROOM MD-COLD-STORE (IN ROOMS) (DESC "Cold Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ice has begun to soften in the corners. A battery locker gives off the faint warmth of a sleeping animal. The market hall is east.")
- (EAST TO MD-MARKET-HALL)>
+ (LDESC "Ice has begun to soften in the corners. A battery locker gives off the faint warmth of a sleeping animal. The market hall is east. A cold gallery lies south, beyond the painted catch.")
+ (EAST TO MD-MARKET-HALL)
+ (SOUTH TO MD-X-COLD-GALLERY IF MD-X-MARKET-OPEN ELSE "The painted catch still holds the cold-store crossing.")>
 
 <ROOM MD-MARKET-ROOF (IN ROOMS) (DESC "Market Roof") (FLAGS RLANDBIT ONBIT)
  (LDESC "There is room to crouch behind the roof beacon. Across the junction the clinic roof is at the same height. The market hall is south.")

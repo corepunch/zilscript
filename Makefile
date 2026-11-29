@@ -39,6 +39,7 @@ help:
 	@echo "  test-limehouse-walkthrough - Run Limehouse golden-path LLM test"
 	@echo "  test-wondertown-descriptions - Run Wondertown rendered description regressions"
 	@echo "  test-book-walkthroughs - Run story walkthroughs and companion tests"
+	@echo "  test-meridian-scope - Check room and item coverage in Blackout at Meridian"
 	@echo "  lint-zil          - Check vocabulary and command responses"
 	@echo ""
 	@echo "Horror game tests:"
@@ -229,6 +230,10 @@ test-book-walkthroughs:
 	@set -e; for test in books/*/test/test_walkthrough_*.lua; do \
 		lua5.4 "$$test"; \
 	done
+
+.PHONY: test-meridian-scope
+test-meridian-scope:
+	@lua5.4 tests/test_meridian_scope.lua
 
 test-pure-zil: test-adventure-packages test-new-books test-book-playtests test-book-walkthroughs
 	@lua5.4 run-zil-test.lua tests/test-rpg-kernel

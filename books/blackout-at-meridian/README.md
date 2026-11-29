@@ -21,7 +21,7 @@ Historical references: TSR Marvel Super Heroes (1984), seven attributes, Health 
 
 ## Play
 
-Meridian has 32 playable rooms. The first call runs from Dispatch to the
+Meridian has 70 playable rooms. The first call runs from Dispatch to the
 bridge and relay station. Choose Bulwark, Arc or Lens on the duty board (EXAMINE a card to
 compare; one choice per game). NAME SHEET asks for a hero name: READ stores it
 lowercase, so each word is capitalised; spaces are collapsed, a name longer
@@ -42,6 +42,12 @@ Rescue the deckhand and decide which district her crew should help. The
 clinic and market each have a manual route for the hero to use if the crew
 is elsewhere. Follow both rescues through to the roof reports. In the Heights,
 the two districts have to answer before the city can take power again.
+Five optional wings offer 38 more rooms and 76 distinct physical things to
+investigate or use. Follow local signs from the river stairs, ambulance bay,
+market arcade, footway, and Heights steps. The wings loop back to existing
+districts rather than branching away into dead ends. Read their instructions,
+look for things you can carry, and listen to what the city has to say when the
+lights come back. You can still take the direct rescue route.
 [Story design](DESIGN.md)
 
 Adventure Arena and the story tests keep the game
@@ -67,9 +73,17 @@ a toy d20 system. `make test-book-walkthroughs` runs the book's tests in
   targets, the typed name, exits and scenery in each state.
 * `test_walkthrough_story.lua`: every profile by typed commands, and
   the companion's first card to an ending.
-* `test_walkthrough_city.lua`: both crew choices, all 32 rooms, the
+* `test_walkthrough_city.lua`: both crew choices, all 32 main-route rooms, the
   district gates, and a companion-only victory.
+* `test_walkthrough_exploration.lua`: all 70 rooms, 228 distinct authored
+  verb responses across the 76 new objects, bidirectional authored links,
+  five shortcuts, two carried-object combinations, a VM save/restore, and
+  the corresponding finale. It also checks that premature exploration
+  cannot bypass the ferry-platform gate.
 
 `test/hero.lua` holds their shared helpers. The CLI plays the book with
 `lua5.4 llm.lua --new-game --game blackout-at-meridian`.
 [Interaction audit and commands](test/TESTING.md)
+
+Start a fresh binary VM checkpoint after updating from an earlier map.
+Existing same-version checkpoints keep room state, gates, and object positions.
