@@ -285,8 +285,8 @@ zip:
 	trap 'rm -rf "$$tmpdir"' EXIT; \
 	mkdir -p "$$tmpdir/books/$$game" "$(CURDIR)/publish"; \
 	cp books/$$game/*.zil books/$$game/game.json "$$tmpdir/books/$$game/"; \
-	cp -R core world rulesets "$$tmpdir/"; \
-	cd "$$tmpdir" && zip -qr "$$game.zip" books core world rulesets; \
+	cp -R zork "$$tmpdir/"; \
+	cd "$$tmpdir" && zip -qr "$$game.zip" books zork; \
 	mv "$$game.zip" "$(CURDIR)/publish/$$game.zip"; \
 	echo "Created publish/$$game.zip"
 

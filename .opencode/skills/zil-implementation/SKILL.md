@@ -33,8 +33,8 @@ Implement game logic in ZIL with clean split between world data and routines.
 ## Critical Implementation Rules
 
 ### 0. Never redefine V-LOOK or standard SYNTAX
-Books load `rulesets.classic.init`. Check `world/syntax.zil` and
-`rulesets/classic/syntax.zil` for standard SYNTAX before adding a form.
+Books load the Zork files directly. Check `zork/syntax.zil` and
+`zork/extra-syntax.zil` for standard SYNTAX before adding a form.
 
 ### 0a. Make parser vocabulary explicit
 Object IDs and `DESC` strings are not automatically usable nouns. Every player-reachable object needs explicit SYNONYM and ADJECTIVE entries. Include the

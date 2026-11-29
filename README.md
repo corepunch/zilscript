@@ -139,7 +139,7 @@ lua5.4 main.lua                                   # infocom.zork1.zork1
 lua5.4 main.lua books.the-midnight-ledger.the-midnight-ledger
 ```
 
-Each book loads the shared Zork base with `<INSERT-FILE "rulesets.classic.init">`.
+Each book imports the shared [Zork source files](zork) directly, in the same order as Zork I.
 Special mechanics live in the individual book.
 See [Adventure packages](docs/ADVENTURE-PACKAGES.md).
 

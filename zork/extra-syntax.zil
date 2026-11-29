@@ -1,4 +1,4 @@
-;"Syntax for the classic rules: the verbs of rulesets/classic/verbs.zil.
+;"Zork vocabulary for combat, magic, treasure and puzzle actions.
   (c) Copyright 1983 Infocom, Inc. See LICENSE-ZORK-MIT."
 
 <SYNTAX ATTACK OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM)

@@ -1,4 +1,4 @@
-;"Classic combat, magic, treasure and puzzle verbs. rulesets/classic/init.zil composes them over world/base.zil.
+;"Zork combat, magic, treasure and puzzle verbs.
   (c) Copyright 1983 Infocom, Inc. See LICENSE-ZORK-MIT."
 
 <ROUTINE V-ADVENT ()

@@ -122,10 +122,10 @@ The repository contains both engine code and adventure content.
 
 ### Adventure content
 
-- [books](books) holds the original adventures. Each book loads the same
-  [classic Zork base](rulesets/classic/init.zil) and has a catalog ID in `game.json`.
-- [world](world) and [core](core) provide the parser, turn clock, room,
-  object and verb behavior. The classic module adds the Zork verb library.
+- [books](books) holds the original adventures. Each book has a catalog ID
+  in `game.json` and loads the same [Zork files](zork) directly.
+- Those files provide the parser, turn clock, room, object and verb behavior.
+  [Zork I](infocom/zork1/zork1.zil) uses the same files and adds its own world and puzzles.
 - Each book implements its own extra mechanics in ZIL. For example,
   [Blackwood's exposure code](books/blackwood-horror/exposure.zil) runs on the
   standard clock. [Meridian's character code](books/blackout-at-meridian/character.zil)

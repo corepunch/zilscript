@@ -215,7 +215,7 @@ A grid of which objects deliberately respond to which non-default verbs. Blank c
 | FRESNEL-LENS | ✓ | — | ✓ | — |
 | FIREPLACE | ✓ | — | — | ✓ |
 
-The grid must use the substrate's action names, not just the surface words. For example, Zork I parses `PULL` as the `MOVE` action, so a pullable object's row records `PULL → MOVE`. A `V-*` routine alone does not register vocabulary: every desired typed verb absent from `world/syntax.zil` (world verbs) and the classic Zork syntax (`rulesets/classic/syntax.zil`) also needs a narrow game-specific `SYNTAX` declaration and a literal parser test.
+The grid must use the substrate's action names, not just the surface words. For example, Zork I parses `PULL` as the `MOVE` action, so a pullable object's row records `PULL → MOVE`. A `V-*` routine alone does not register vocabulary: every desired typed verb absent from both `zork/syntax.zil` and `zork/extra-syntax.zil` also needs a narrow game-specific `SYNTAX` declaration and a literal parser test.
 
 For conversation, `ASK` is a parser synonym for the `TELL` action. NPC routines test `<VERB? TELL>`, keep the actor in `PRSO`, and read the topic from `PRSI`. Default verb routines must end in a response; they must never call `PERFORM` with their own action, because `PERFORM` has already tried the object handlers and will recurse back to the same default.
 
@@ -272,7 +272,7 @@ The walkthrough (`walkthrough.zil`) also serves as the entry point that wires th
 
 ```zil
 ; books/<name>/test/test-walkthrough.zil
-; The book's entry file imports rulesets.classic.init, the common Zork base.
+; The book's entry file imports the shared Zork files directly.
 ; Special mechanics belong to the book.
 <INSERT-FILE "books/<name>/<name>">
 
@@ -1807,7 +1807,7 @@ A walkthrough test is itself a ZIL file. It includes the standard engine files a
 
 ```zil
 ; books/<name>/test/test-walkthrough.zil
-; The book's entry file imports rulesets.classic.init, the common Zork base.
+; The book's entry file imports the shared Zork files directly.
 ; Special mechanics belong to the book.
 <INSERT-FILE "books/<name>/<name>">
 

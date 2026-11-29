@@ -58,10 +58,9 @@ and authoring format are specified in
 
 ## One Zork base
 
-Every book starts with `rulesets.classic.init`. It loads the shared Zork
-world from `world/base.zil` and the engine routines in `core/`. Put special
-mechanics, vocabulary, rooms and objects in the book. Do not build a common
-RPG, combat or horror framework to support one story.
+Every book imports the same `zork/` source files directly, in the same order
+as Zork I. Do not add a ruleset or init wrapper. Put special mechanics,
+vocabulary, rooms and objects in the book.
 See [Adventure packages](docs/ADVENTURE-PACKAGES.md).
 
 ## Illustrating Adventures

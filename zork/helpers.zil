@@ -1,4 +1,5 @@
-;"Death, treasure counting and other classic rules."
+;"Small Zork verb helpers and death state.
+  (c) Copyright 1983 Infocom, Inc. See LICENSE-ZORK-MIT."
 
 <GLOBAL HS 0> ;"counts occurences of HELLO, SAILOR"
 

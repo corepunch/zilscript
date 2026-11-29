@@ -2,7 +2,7 @@
 			    The ZORK Trilogy
 		       started on 7/28/83 by MARC"
 
-<INSERT-FILE "core.loop">
+<INSERT-FILE "zork.turn-state">
 
 
 ;"GO now lives in SPECIAL.ZIL"    

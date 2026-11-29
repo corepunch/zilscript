@@ -1,4 +1,5 @@
-;"Global scenery and characters for the classic rules."
+;"Shared Zork scenery and stock characters.
+  (c) Copyright 1983 Infocom, Inc. See LICENSE-ZORK-MIT."
 
 <OBJECT BLESSINGS
 	(IN GLOBAL-OBJECTS)
