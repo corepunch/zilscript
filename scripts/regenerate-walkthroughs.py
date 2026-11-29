@@ -46,6 +46,7 @@ PLAYTEST_EXCERPTS = {
     ),
     "pocket-weather": (
         ("Give Curl room to choose", "curl_garden", "look under packet roof", "examine woodlouse"),
+        ("Make one stripe of shade", "curl_garden", "examine bug", "walk across stone"),
     ),
     "station-minus-one": (
         ("A ticket at the window", "shared_pane", "show puck to Nella", "ask Nella about goodbye"),
@@ -56,10 +57,12 @@ PLAYTEST_EXCERPTS = {
     ),
     "bell-grew-leaves": (
         ("Somebody else’s first try", "crooked_leaf", "knock on signal tile", "look under signal tile"),
+        ("Share the middle through the wicket", "bread_wicket", "gran, hello", "pass middle through wicket"),
     ),
     "borrowed-tomorrows": (
         ("A day read for one person", "first_listener", "tell Ivo about leaf", "give leaf to Ivo"),
         ("Open the day wide", "first_listener", "open leaf", "give leaf to Ivo"),
+        ("All Edda needs is a steady bench", "last_fitting", "tell Edda about leaf", "look under leg"),
     ),
     "museum-unsent-signals": (
         ("Mira recognizes the fold", "mira_bench", "show loan case to Mira", "show spool to Mira"),

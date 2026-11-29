@@ -120,11 +120,11 @@
  (FLAGS NDESCBIT) (ACTION BT-HINGED-LEAFREST-F)>
 
 <ROOM BT-APPEALS-SEAT (IN ROOMS) (DESC "Appeals Seat") (FLAGS RLANDBIT ONBIT)
- (EAST TO BT-INDEX-BRIDGE)  (NORTH TO BT-PAGE-TURN)
- (LDESC "A waiting cushion has been sewn from pieces of different coats. East leads to Index Bridge. North leads to Page Turn.")>
+ (EAST TO BT-INDEX-BRIDGE)  (NORTH TO BT-PAGE-TURN)  (SOUTH TO BT-FITTING-DOOR)
+ (ACTION BT-APPEALS-SEAT-F)>
 
 <OBJECT BT-WAITING-CUSHION (IN BT-APPEALS-SEAT) (DESC "waiting cushion") (SYNONYM CUSHION) (ADJECTIVE WAITING)
- (FLAGS NDESCBIT) (ACTION BT-WAITING-CUSHION-F)>
+ (SIZE 2) (FLAGS NDESCBIT TAKEBIT) (ACTION BT-WAITING-CUSHION-F)>
 
 <ROOM BT-SEAL-PASSAGE (IN ROOMS) (DESC "Seal Passage") (FLAGS RLANDBIT ONBIT)
  (EAST TO BT-PETITION-NICHE)  (SOUTH TO BT-WITNESS-DESK)
@@ -166,8 +166,8 @@
  (FLAGS NDESCBIT) (ACTION BT-RISING-BOWL-F)>
 
 <ROOM BT-EMBER-SHELF (IN ROOMS) (DESC "Ember Shelf") (FLAGS RLANDBIT ONBIT)
- (NORTH TO BT-FLOUR-STAIR)  (EAST TO BT-LOAF-WALK)  (SOUTH TO BT-OVERBURNT-OVEN)
- (LDESC "The ember rake rests just beyond the warm edge of the shelf. North leads to Flour Stair. East leads to Loaf Walk. South leads to Overburnt Oven.")>
+ (NORTH TO BT-FLOUR-STAIR)  (EAST TO BT-LOAF-WALK)  (SOUTH TO BT-OVERBURNT-OVEN)  (WEST TO BT-AWL-TURN)
+ (LDESC "The ember rake rests just beyond the warm edge of the shelf. North leads to Flour Stair. East leads to Loaf Walk. South leads to Overburnt Oven. The heel of an old boot marks the fitting passage west.")>
 
 <OBJECT BT-EMBER-RAKE (IN BT-EMBER-SHELF) (DESC "ember rake") (SYNONYM RAKE) (ADJECTIVE EMBER)
  (FLAGS NDESCBIT) (ACTION BT-EMBER-RAKE-F)>
@@ -593,3 +593,66 @@
 <OBJECT BT-LOW-REPLY (IN BT-RETURN-BASKET) (DESC "little reply slip")
  (SYNONYM SLIP REPLY NOTE) (ADJECTIVE LITTLE REPLY PENCIL)
  (FLAGS TAKEBIT READBIT INVISIBLE) (ACTION BT-LOW-REPLY-F)>
+
+;"The old fittings passage joins the appeals bench to the bakery stairs."
+
+<ROOM BT-FITTING-DOOR (IN ROOMS) (DESC "Ticket Step") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BT-APPEALS-SEAT) (EAST TO BT-LAST-FITTING) (SOUTH TO BT-GLUE-SHELF)
+ (LDESC "One half of the step is worn through the paint: people waited on the same side unless someone made room. To the east is the fitting bench. The glue shelf is south and the appeals seat is back to the north.")>
+
+<OBJECT BT-FITTING-SLATE (IN BT-FITTING-DOOR) (DESC "appointment slate")
+ (SYNONYM SLATE APPOINTMENT) (ADJECTIVE APPOINTMENT CHALK)
+ (FLAGS NDESCBIT READBIT) (ACTION BT-FITTING-SLATE-F)>
+
+<ROOM BT-LAST-FITTING (IN ROOMS) (DESC "Last Fitting") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BT-FITTING-DOOR) (EAST TO BT-AWL-TURN) (SOUTH TO BT-QUIET-END)
+ (ACTION BT-LAST-FITTING-F)>
+
+<OBJECT BT-FIT-BENCH (IN BT-LAST-FITTING) (DESC "fitting bench")
+ (SYNONYM BENCH SEAT) (ADJECTIVE FITTING LONG SHORT WOODEN)
+ (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 5)
+ (ACTION BT-FIT-BENCH-F)>
+
+<OBJECT BT-FIT-FOOT (IN BT-LAST-FITTING) (DESC "short bench leg")
+ (SYNONYM LEG FOOT) (ADJECTIVE SHORT BENCH)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 3) (ACTION BT-FIT-FOOT-F)>
+
+<OBJECT BT-EDDA (IN BT-LAST-FITTING) (DESC "Edda")
+ (SYNONYM EDDA COBBLER REPAIRER) (ADJECTIVE PATIENT)
+ (FLAGS NDESCBIT ACTORBIT OPENBIT) (ACTION BT-EDDA-F)>
+
+<OBJECT BT-RED-BOOT (IN BT-FIT-BENCH) (DESC "red boot")
+ (SYNONYM BOOT SHOE) (ADJECTIVE RED CHILD'S SMALL)
+ (FLAGS NDESCBIT) (ACTION BT-RED-BOOT-F)>
+
+<ROOM BT-GLUE-SHELF (IN ROOMS) (DESC "Glue Shelf") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BT-FITTING-DOOR) (EAST TO BT-QUIET-END)
+ (LDESC "A glue pot stands on a saucer cut from the bottom of a broken cup. There are no drops on the saucer. Someone knows exactly how much to use, and still left it there just in case. The step is north; the quiet end of the passage is east.")>
+
+<OBJECT BT-FIT-GLUE (IN BT-GLUE-SHELF) (DESC "glue pot")
+ (SYNONYM GLUE POT SAUCER) (ADJECTIVE GLUE)
+ (FLAGS NDESCBIT) (ACTION BT-FIT-GLUE-F)>
+
+<ROOM BT-QUIET-END (IN ROOMS) (DESC "Quiet End") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BT-LAST-FITTING) (WEST TO BT-GLUE-SHELF) (EAST TO BT-BRUSH-RAIL)
+ (LDESC "A square of old felt hangs across the wall below an open transom. It takes the clack out of a working day without stopping the little ordinary sounds. The fitting bench is north, the glue shelf west, and the brush rail east.")>
+
+<OBJECT BT-FIT-FELT (IN BT-QUIET-END) (DESC "felt curtain")
+ (SYNONYM FELT CURTAIN) (ADJECTIVE OLD FELT)
+ (FLAGS NDESCBIT) (ACTION BT-FIT-FELT-F)>
+
+<ROOM BT-BRUSH-RAIL (IN ROOMS) (DESC "Brush Rail") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BT-QUIET-END) (NORTH TO BT-AWL-TURN)
+ (LDESC "The boot brush is screwed to a plank so even somebody holding a bag can use it with one foot. Its bristles are worn to a stripe. The quiet end is west; the passage turns north around the awl stand.")>
+
+<OBJECT BT-FIT-BRUSH (IN BT-BRUSH-RAIL) (DESC "boot brush")
+ (SYNONYM BRUSH BRISTLES) (ADJECTIVE BOOT)
+ (FLAGS NDESCBIT) (ACTION BT-FIT-BRUSH-F)>
+
+<ROOM BT-AWL-TURN (IN ROOMS) (DESC "Awl Turn") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BT-LAST-FITTING) (EAST TO BT-EMBER-SHELF) (SOUTH TO BT-BRUSH-RAIL)
+ (ACTION BT-AWL-TURN-F)>
+
+<OBJECT BT-FIT-AWL-STAND (IN BT-AWL-TURN) (DESC "awl stand")
+ (SYNONYM STAND AWL) (ADJECTIVE AWL WOODEN)
+ (FLAGS NDESCBIT) (ACTION BT-FIT-AWL-STAND-F)>

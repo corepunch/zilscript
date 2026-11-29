@@ -1334,3 +1334,95 @@
         <SETG BL-TAP-HEARD T>
         <TELL CR "A low reply comes through the reeds, followed by the beginning of a laugh." CR> <RTRUE>)>
  <RFALSE>>
+
+<SYNTAX SPLIT OBJECT = V-SPLIT-BREAD>
+<SYNTAX BREAK OBJECT = V-SPLIT-BREAD>
+<SYNTAX PASS OBJECT (HELD HAVE) WITH OBJECT = V-PASS-THROUGH>
+
+<ROUTINE V-PASS-THROUGH ()
+ <COND (<EQUAL? ,PRSI ,BL-SILL-WICKET>
+        <PERFORM ,V?PUT-ON ,PRSO ,PRSI> <RTRUE>)
+       (T <TELL "There is no place to pass anything through there." CR>)>>
+
+<ROUTINE V-SPLIT-BREAD ()
+ <TELL "You could try, but you'd only hurt your hands." CR>>
+
+<ROUTINE BL-MOTHER-F ()
+ <COND (<EQUAL? ,PRSI ,BL-MOTHER>
+        <COND (<VERB? GIVE>
+               <TELL "She shows you her white palms. “Leave it there a moment. I haven't finished cleaning up.”" CR>)
+              (T <RFALSE>)>)
+       (<VERB? HELLO TELL EXAMINE>
+        <TELL "“I wish I'd baked it bigger,” she says, pushing the flour into a thin line. “The two of you can share it. Keep the crust for yourself. Don't tell Gran I said that. She'll insist she can still bite a walnut.”" CR>)>>
+
+<ROUTINE BL-SUPPER-LOAF-F ()
+ <COND (<VERB? DESTROY SPLIT-BREAD>
+        <COND (<NOT <HELD? ,BL-SUPPER-LOAF>> <TELL "Pick up the loaf first; it's easier to break it with both hands." CR>)
+              (T
+               <REMOVE ,BL-SUPPER-LOAF>
+               <MOVE ,BL-LOAF-HEEL ,WINNER>
+               <MOVE ,BL-LOAF-HEART ,WINNER>
+               <TELL "The crust gives with a crack like a stick of dry chalk. You catch the soft middle in one hand and keep the crusty heel in the other." CR>)>)
+       (<VERB? EXAMINE SMELL>
+        <TELL "The ends are dark and crisp, but a little split on top lets warm steam out of the middle." CR>)
+       (<VERB? EAT>
+        <TELL "You could finish it in six bites. The thought of having to count all six makes you put off the first." CR>)>>
+
+<ROUTINE BL-GRAN-VIEW-F (R)
+ <COND (<NOT <EQUAL? .R ,M-LOOK>> <RFALSE>)
+       (<EQUAL? ,HERE ,BL-PANTRY-WINDOW>
+        <TELL "The sill has been worn flat by generations of elbows. Through a little open wicket you can ">
+        <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
+               <TELL "see a sparrow checking the seams of Gran's boot for crumbs.">)
+              (T <TELL "see the top of Gran's grey head; she's twisting a bootlace round a hole in her sock.">)>
+        <TELL " The flour threshold is east." CR>)
+       (T
+        <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
+               <TELL "Gran has both boots on. She leans forward with her chin on her hand, watching a sparrow check the seams for crumbs.">)
+              (T <TELL "Gran sits with one boot off. With each pull at the lace a pale toe pops out into the cold. She keeps tucking it back as if it belonged to someone else.">)>
+        <TELL " You can climb up to the flour threshold or go south down a ramp." CR>)>>
+
+<ROUTINE BL-BAKE-SHARE ()
+ <COND (<EQUAL? ,HERE ,BL-PANTRY-WINDOW>
+        <TELL "You lay the warm middle on the sill and push it far enough for Gran's fingers to find." CR>)>
+ <MOVE ,BL-LOAF-HEART ,BL-GRAN>
+ <TELL "Gran stops tugging at her sock. “That bit'll do.” She eats it in little pinches and leaves the last one for a sparrow that's been watching her foot." CR>>
+
+<ROUTINE BL-GRAN-F ()
+ <COND (<EQUAL? ,PRSI ,BL-GRAN>
+        <COND (<VERB? GIVE>
+               <COND (<EQUAL? ,PRSO ,BL-LOAF-HEART> <BL-BAKE-SHARE>)
+                     (<EQUAL? ,PRSO ,BL-SUPPER-LOAF>
+                      <TELL "“Don't give me the whole thing. See where it burst in the oven? Break it there.”" CR>)
+                     (<EQUAL? ,PRSO ,BL-LOAF-HEEL>
+                      <TELL "Gran taps her gums. “I'd still be here at breakfast, trying to get through that.”" CR>)
+                     (T <TELL "Gran holds up the boot she hasn't managed to put on yet. “Both hands spoken for.”" CR>)>)
+              (T <RFALSE>)>)
+       (<VERB? HELLO TELL EXAMINE>
+        <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
+               <TELL "“I did save you a bit,” she says. On her knee there are three crumbs and the faint mark of a sparrow's feet." CR>)
+              (T <TELL "“Can you smell their bread up there?” she asks. “Don't tell me if you can't. I'd sooner keep on smelling it.”" CR>)>)>>
+
+<ROUTINE BL-SILL-WICKET-F ()
+ <COND (<EQUAL? ,PRSI ,BL-SILL-WICKET>
+        <COND (<VERB? PUT PUT-ON>
+               <COND (<EQUAL? ,PRSO ,BL-LOAF-HEART>
+                      <BL-BAKE-SHARE>)
+                     (<EQUAL? ,PRSO ,BL-SUPPER-LOAF>
+                      <TELL "The whole loaf won't fit through the wicket. Gran puts up one finger and points to the split in the crust." CR>)
+                     (T <TELL "Gran looks up, then goes back to picking at the knot. You keep what you're holding." CR>)>)
+              (T <RFALSE>)>)
+       (<VERB? EXAMINE LOOK-INSIDE LOOK-THROUGH>
+        <TELL "An opening just wide enough for a hand keeps the stone wall between the cold and the flour." CR>)
+       (<VERB? CLOSE>
+        <TELL "There isn't a pane in it. Just wool worn smooth where sleeves have rubbed." CR>)>>
+
+<ROUTINE BL-LOAF-HEEL-F ()
+ <COND (<VERB? EAT> <REMOVE ,BL-LOAF-HEEL>
+        <TELL "It goes crunch so sharply that you stop chewing to hear if anyone noticed. No one did." CR>)
+       (<VERB? EXAMINE SMELL> <TELL "The black edge smells of a bit of toast you weren't meant to make." CR>)>>
+
+<ROUTINE BL-LOAF-HEART-F ()
+ <COND (<VERB? EAT>
+        <TELL "You leave the soft part whole. Some things are nicer when someone else can have them." CR>)
+       (<VERB? EXAMINE SMELL> <TELL "There is a little pocket of warm air where the dough rose against itself." CR>)>>

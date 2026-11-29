@@ -23,10 +23,10 @@ coverage measurement, not an assertion that every command is interesting.
 
 | Book | Playable rooms reached | Objects exercised | Exercised with 2+ verbs | Player transcript | Editor's notes |
 | --- | ---: | ---: | ---: | --- | --- |
-| `bell-grew-leaves` | 79/79 | 90 | 82 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
+| `bell-grew-leaves` | 84/84 | 96 | 85 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
 | `blackout-at-meridian` | 111/111 | 194 | 117 | [walkthrough.txt](../books/blackout-at-meridian/walkthrough.txt) | [Notes](../books/blackout-at-meridian/ARTISTIC-REVIEW.md) |
 | `blackwood-horror` | 72/72 | 106 | 62 | [walkthrough.txt](../books/blackwood-horror/walkthrough.txt) | [Notes](../books/blackwood-horror/EXPANSION.md) |
-| `borrowed-tomorrows` | 73/73 | 83 | 78 | [walkthrough.txt](../books/borrowed-tomorrows/walkthrough.txt) | [Notes](../books/borrowed-tomorrows/DESIGN.md) |
+| `borrowed-tomorrows` | 79/79 | 92 | 81 | [walkthrough.txt](../books/borrowed-tomorrows/walkthrough.txt) | [Notes](../books/borrowed-tomorrows/DESIGN.md) |
 | `house-of-the-ebb` | 80/80 | 90 | 75 | [walkthrough.txt](../books/house-of-the-ebb/walkthrough.txt) | [Notes](../books/house-of-the-ebb/ARTISTIC-REVIEW.md) |
 | `last-broadcast` | 106/106 | 137 | 121 | [walkthrough.txt](../books/last-broadcast/walkthrough.txt) | [Notes](../books/last-broadcast/DESIGN.md) |
 | `last-door-of-battleworld` | 70/70 | 90 | 54 | [walkthrough.txt](../books/last-door-of-battleworld/walkthrough.txt) | [Notes](../books/last-door-of-battleworld/ARTISTIC-REVIEW.md) |
@@ -71,3 +71,35 @@ room is unvisited or fewer than 70 objects are exercised.
 
 The plain-text transcripts show one complete typed route and one short visit to
 each playable room. Regenerate them with `python3 scripts/regenerate-walkthroughs.py`.
+
+## Beyond Zork expansion: how we tested it
+
+The original reference was a live playtest, not just a source audit:
+rug surface and stashing, the bandits' talk, the moving Skyway, the
+cook's interruption, the wharf's drifting object and overlapping
+actors at Quicksand. See the [observed commands and limits](BEYOND-ZORK-RUSTY-LANTERN-PLAYTEST.md).
+
+Two independent test agents tried commands from the public descriptions of the four
+largest books before consulting the new source. The resulting checks use
+their literal input: Pocket's `PUT WEATHER CARD ON STOVE` no longer chooses
+flour, an authored `DIG CHANNEL WITH SPOON` no longer falls through, and
+Station's bare `LISTEN` at Second Shift Window is not an empty turn.
+Broadcast's `OPEN FLAP; LISTEN TO PORT` agrees with its actual open state and
+the tied boat hook explains why it stays put. Meridian's `ASK BOY ABOUT
+TRAM` resolves to the distant tram, not a choice of inaccessible trams.
+There are also direct and implicit handling checks on the cot and hatch,
+including `TAKE ALL`, one-way brake motion, and the two diagonal directions
+whose numeric properties formerly collided with object pronouns.
+
+Package replays cover all eight ZIPs in separate unpacked directories
+without historical source files. The Elsewhere headless controller also
+replayed real command histories from earlier checkpoints: a hoist
+in flight and carrying real objects, two live jobs drawing heat from
+the same loft, and a raised drawbar retaining its sling. Old raw VM
+snapshots are not interchangeable across object layouts; these checks
+used recorded commands and asserted the resulting objects, room and
+next effects. Native Apple rendering was not part of this pass.
+
+A genuine old history replay is distinct from loading a raw memory
+snapshot. Likewise, explicit reversible actions and SAVE/RESTORE were
+tested; do not advertise a general UNDO command for these books.

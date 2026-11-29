@@ -118,3 +118,23 @@ the doorway. After a leaf actually folds back against the bell, touching
 the painted leaf makes that earlier detail recognizable. Knocking the tile
 does not reveal the picture or change the bell. This lives on the old
 store-to-spring route, and does not add a required visit or a success flag.
+
+### Gran's supper
+
+The new side passage connects the bakehouse and Hand Lamp Bridge. Its
+shortest route is west from the bakehouse, west across the flour
+threshold, down to the bench and south twice to the bridge. West from the
+threshold takes you to the pantry window instead.
+
+<details>
+<summary>Two ways to share</summary>
+
+Talk to Mother, take the loaf and break it where it cracked in the oven.
+Keep the crust; Gran can't eat it easily. Offer her the middle at the
+bench, or pass it through the wicket to stay on the warm side of the
+wall. Gran's response and the next room description reflect what she
+does with it. The bread and the reed wick have nothing to do with each
+other. You can skip the scene or leave halfway through and still finish
+the story.
+
+</details>

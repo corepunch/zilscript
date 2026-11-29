@@ -1,7 +1,7 @@
 The Bell That Grew Leaves
 =========================
 
-79 playable rooms; 90 objects exercised through the parser (82 with two or more verbs).
+84 playable rooms; 96 objects exercised through the parser (85 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -155,6 +155,21 @@ A crooked leaf is scratched into the bottom edge of the tile. Your mother showed
 you before she went down to the bakehouse. “Mine folded back the first time,” she
 said. “I'll see to the bread. I won't stand in the doorway and count yours.”
 
+PLAYTEST EXCERPT: Share the middle through the wicket
+-----------------------------------------------------
+This excerpt starts in Pantry Window, not at the start of a new game.
+
+> gran, hello
+“Can you smell their bread up there?” she asks. “Don't tell me if you can't. I'd
+sooner keep on smelling it.”
+
+Hello.
+
+> pass middle through wicket
+You lay the warm middle on the sill and push it far enough for Gran's fingers to find.
+Gran stops tugging at her sock. “That bit'll do.” She eats it in little pinches and
+leaves the last one for a sparrow that's been watching her foot.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -246,12 +261,59 @@ Ash Bakehouse
 ~~~~~~~~~~~~~
 > north
 Warm ash smells sweeter than the bread that was baked in it. An iron peel leans across
-the oven opening, holding up a little brick. Paths lead south to Lower Gate and north
-to Notches in the Stair.
+the oven opening, holding up a little brick. To the west your mother is working at the
+kneading table. Paths lead south to Lower Gate and north to Notches in the Stair.
 
 > examine iron peel
 Without the brick, the opening is big enough to let in enough fog to put the flame
 out.
+
+Kneading Room
+~~~~~~~~~~~~~
+> west
+Your mother is rubbing the flour off the kneading table with the flat of her hand. The
+loaves used to reach the table's little scar. Today's made a floury outline barely
+bigger than a saucer. East is the bakehouse. A threshold white with flour leads west.
+A little loaf is cooling near the scar.
+
+Flour Threshold
+~~~~~~~~~~~~~~~
+> west
+Small footprints in the flour go halfway towards the sill and then turn back to the
+warm boards. The kneading room is east. A window niche is west, or you can take the
+two shallow steps down to a bench.
+
+Pantry Window
+~~~~~~~~~~~~~
+> west
+The sill has been worn flat by generations of elbows. Through a little open wicket you
+can see the top of Gran's grey head; she's twisting a bootlace round a hole in her
+sock. The flour threshold is east.
+
+Low Bench
+~~~~~~~~~
+> down
+Gran has both boots on. She leans forward with her chin on her hand, watching a
+sparrow check the seams for crumbs. You can climb up to the flour threshold or go
+south down a ramp.
+
+Sloping Ramp
+~~~~~~~~~~~~
+> south
+Two of the floorboards have been laid rough side up, so wet boots can get a hold
+without anyone having to ask for a hand. The low bench is north. Hand Lamp Bridge is
+down the slope to the south.
+
+Hand Lamp Bridge
+~~~~~~~~~~~~~~~~
+> south
+The bridge rail is mottled green where everyone has crossed with a wet sleeve. A
+three-window cover rests on the lit near lamp. A little ramp goes north under the
+rail. Paths lead south to Watchman's Nook and east to Lower Gate.
+
+> examine three-window cover
+Lift when the narrow hood lets the bridge reflect the safe path. The three windows
+each show one of the low lights.
 
 Shaded Jeweler
 ~~~~~~~~~~~~~~
@@ -273,17 +335,6 @@ to Rest Seat.
 
 > examine brass collar
 It fits under a lamp tube, where metal that is too thick sends heat into the stone.
-
-Hand Lamp Bridge
-~~~~~~~~~~~~~~~~
-> west
-The bridge rail is mottled green where everyone has crossed with a wet sleeve. A
-three-window cover rests on the lit near lamp. Paths lead south to Watchman's Nook and
-east to Lower Gate.
-
-> examine three-window cover
-Lift when the narrow hood lets the bridge reflect the safe path. The three windows
-each show one of the low lights.
 
 Notches in the Stair
 ~~~~~~~~~~~~~~~~~~~~
@@ -1037,6 +1088,7 @@ Three reeds share one wooden shoe, but each is cut a little shorter than the las
 breath from one tap goes out in three parts.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
+  books/bell-grew-leaves/test/test_walkthrough_bread_wicket.lua
   books/bell-grew-leaves/test/test_walkthrough_companion.lua
   books/bell-grew-leaves/test/test_walkthrough_crooked_leaf.lua
   books/bell-grew-leaves/test/test_walkthrough_field_routes.lua

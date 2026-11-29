@@ -1,7 +1,7 @@
 The Library of Borrowed Tomorrows
 =================================
 
-73 playable rooms; 83 objects exercised through the parser (78 with two or more verbs).
+79 playable rooms; 92 objects exercised through the parser (81 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -170,6 +170,37 @@ they can all hear? Then I'll know when to answer.”
 Ivo steadies a corner when you hold it out. “I can help you carry it,” he says, “but
 don't put my name over yours.” He lets the corner go. You keep the page.
 
+PLAYTEST EXCERPT: All Edda needs is a steady bench
+--------------------------------------------------
+This excerpt starts in Last Fitting, not at the start of a new game.
+
+> tell Edda about leaf
+“If I take your whole afternoon, somebody else can't finish theirs,” Edda says. She
+pushes one wet curl off the boot's heel. “Can you spare a hand instead?”
+
+> give leaf to Edda
+Edda lifts her fingers, but not to take the page. “I asked for an afternoon, not for
+everybody else's supper. Can you stop the bench moving instead?” You keep the leaf.
+
+> put leaf under bench
+The short leg has a splinter at the edge. The old coat cushion over by the appeals
+seat could take it without tearing; try that, or sit at the short end.
+
+> put cushion on bench
+The seat is smooth already. On top the cushion won't stop the rocking; try under the
+short leg. You keep hold of it.
+
+> put cushion under leg
+You push the cushion under the short leg. Old coat cloth gives a little, then holds;
+nobody has to stay on the seat.
+Edda slides the boot to the work end and pulls two quick stitches through where the
+glue was meant to go. “That'll hold as far as his door.” She tries the sole once. “I
+was going to borrow the afternoon. What I wanted was to walk home with him while it
+was still light.” She takes the boot with her round the awl stand to the east.
+
+> look under leg
+A corner of the cushion is still outside the leg. You can take it back by that corner.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -321,11 +352,11 @@ Appeals Seat
 ~~~~~~~~~~~~
 > west
 A waiting cushion has been sewn from pieces of different coats. East leads to Index
-Bridge. North leads to Page Turn.
+Bridge. North leads to Page Turn. South, a shallow step leads to the fitting passage.
 
 > examine waiting cushion
 One piece has a knee patch. Another has a stitched letter which is no longer anybody's
-initial.
+initial. The folded coats underneath make it firm enough to wedge under something.
 
 Seal Passage
 ~~~~~~~~~~~~
@@ -381,7 +412,8 @@ Ember Shelf
 ~~~~~~~~~~~
 > south
 The ember rake rests just beyond the warm edge of the shelf. North leads to Flour
-Stair. East leads to Loaf Walk. South leads to Overburnt Oven.
+Stair. East leads to Loaf Walk. South leads to Overburnt Oven. The heel of an old boot
+marks the fitting passage west.
 
 > examine ember rake
 A flat hook at its tip will pull things toward you without tipping them.
@@ -895,6 +927,71 @@ may not be open. A little book bridge runs east.
 > examine night list
 Two entirely different hands labelled the list WHAT A WINDOW CAN SEE.
 
+Ticket Step
+~~~~~~~~~~~
+> south
+One half of the step is worn through the paint: people waited on the same side unless
+someone made room. To the east is the fitting bench. The glue shelf is south and the
+appeals seat is back to the north.
+
+> read slate
+In chalk: AN AFTERNOON FOR EDDA. Under the chalk the same hand has scratched: OR LONG
+ENOUGH TO WALK HIM HOME. A little arrow below both points east to the fitting bench.
+
+Last Fitting
+~~~~~~~~~~~~
+> east
+The fitting bench is just high enough to set a small boot on. Its short end is rubbed
+smooth as a seat. The bench rocks when a hand leans on its work end. Edda the cobbler
+bends over a red boot. Her wrist props the sole half open. The step is west, the awl
+turn east, and the quiet end south.
+
+> examine bench
+The long end holds a boot steady for work if the short end is held down. Sit on the
+short end or wedge something firm under its leg, and there would be a spare pair of
+hands.
+
+Awl Turn
+~~~~~~~~
+> east
+Three little holes give the awl a place to stand, point down. The smallest hole is
+worn deepest. Edda waits by the opening with the red boot in her hand, watching for
+its owner rather than the clock. The last fitting is west, the brush rail south, and
+the warm ember shelf east.
+
+> examine boot
+Two stitches cross the split side. One is a little bent, but a heel can't reach the
+bend from the inside.
+
+Brush Rail
+~~~~~~~~~~
+> south
+The boot brush is screwed to a plank so even somebody holding a bag can use it with
+one foot. Its bristles are worn to a stripe. The quiet end is west; the passage turns
+north around the awl stand.
+
+Quiet End
+~~~~~~~~~
+> west
+A square of old felt hangs across the wall below an open transom. It takes the clack
+out of a working day without stopping the little ordinary sounds. The fitting bench is
+north, the glue shelf west, and the brush rail east.
+
+> listen to felt
+It is quiet enough to hear your own sleeve pull away from the felt. The bench has
+stopped talking back.
+
+Glue Shelf
+~~~~~~~~~~
+> west
+A glue pot stands on a saucer cut from the bottom of a broken cup. There are no drops
+on the saucer. Someone knows exactly how much to use, and still left it there just in
+case. The step is north; the quiet end of the passage is east.
+
+> look inside glue pot
+A strand of glue hangs from the spoon and does not fall. It could dry there by
+evening; a stitch wouldn't need to.
+
 Paper-Cut Landing
 ~~~~~~~~~~~~~~~~~
 > down
@@ -935,6 +1032,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/borrowed-tomorrows/test/test_walkthrough_districts.lua
   books/borrowed-tomorrows/test/test_walkthrough_first_listener.lua
   books/borrowed-tomorrows/test/test_walkthrough_ivo_tag.lua
+  books/borrowed-tomorrows/test/test_walkthrough_last_fitting.lua
   books/borrowed-tomorrows/test/test_walkthrough_low_window.lua
   books/borrowed-tomorrows/test/test_walkthrough_qa.lua
   books/borrowed-tomorrows/test/test_walkthrough_story.lua
