@@ -94,7 +94,7 @@ they do not preserve an evidence outcome or an independent rescue-method
 flag. The kit is single-use and can exchange Karma for recovery. Compare [setup and sheet
 export](../books/blackout-at-meridian/rules.zil), [encounter
 logic](../books/blackout-at-meridian/logic.zil), and [objects and
-ruleset boundaries](RPG-SYSTEMS.md).
+reader contract](CHARACTER-SETUP.md).
 
 This resembles the chapter structure of *After Midnight* and *Kang*:
 description, approach, check, aftermath. It does not resemble a campaign

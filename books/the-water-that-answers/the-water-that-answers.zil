@@ -7,7 +7,9 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<INSERT-FILE "rulesets.investigator.init">
+<GLOBAL SNAPSHOT-LAYOUT "the-water-that-answers:zork-1">
+<INSERT-FILE "rulesets.classic.init">
+<INSERT-FILE "character">
 <INSERT-FILE "books.the-water-that-answers.dungeon">
 <INSERT-FILE "books.the-water-that-answers.actions">
 <INSERT-FILE "books.the-water-that-answers.companion">

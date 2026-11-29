@@ -236,9 +236,8 @@ test-meridian-scope:
 	@lua5.4 tests/test_meridian_scope.lua
 
 test-pure-zil: test-adventure-packages test-new-books test-book-playtests test-book-walkthroughs
-	@lua5.4 run-zil-test.lua tests/test-rpg-kernel
 	@lua5.4 tests/test_rpg_status.lua
-	@lua5.4 run-zil-test.lua tests/test-superhero-system
+	@lua5.4 run-zil-test.lua books/blackout-at-meridian/test/test-feats
 	@echo "Running pure ZIL tests..."
 	@lua5.4 run-zil-test.lua zil/test-simple-new
 	@lua5.4 run-zil-test.lua zil/test-insert-file
@@ -310,3 +309,4 @@ test-new-books:
 .PHONY: test-adventure-packages
 test-adventure-packages:
 	@lua5.4 tests/test_adventure_packages.lua
+	@lua5.4 tests/test_book_snapshot_layout.lua

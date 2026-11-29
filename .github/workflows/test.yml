@@ -27,10 +27,10 @@ jobs:
     - name: Verify independent adventure packages
       run: make test-adventure-packages
 
-    - name: Run RPG kernel and superhero system assertions
+    - name: Run Meridian character mechanics assertions
       run: |
-        lua5.4 run-zil-test.lua tests/test-rpg-kernel
-        lua5.4 run-zil-test.lua tests/test-superhero-system
+        lua5.4 run-zil-test.lua books/blackout-at-meridian/test/test-feats
+        lua5.4 tests/test_rpg_status.lua
 
     - name: Run new book regressions and numeric reader routes
       run: make test-new-books

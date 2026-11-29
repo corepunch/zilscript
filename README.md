@@ -139,9 +139,9 @@ lua5.4 main.lua                                   # infocom.zork1.zork1
 lua5.4 main.lua books.the-midnight-ledger.the-midnight-ledger
 ```
 
-A story's entry file imports a ruleset, which composes over the shared
-world: `rulesets.classic.init` (Zork's rules) or `rulesets.superhero.init`, both
-over `world/base.zil`. See [docs/ADVENTURE-PACKAGES.md](docs/ADVENTURE-PACKAGES.md).
+Each book loads the shared Zork base with `<INSERT-FILE "rulesets.classic.init">`.
+Special mechanics live in the individual book.
+See [Adventure packages](docs/ADVENTURE-PACKAGES.md).
 
 ## Using the Require System
 

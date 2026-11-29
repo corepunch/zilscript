@@ -84,7 +84,9 @@
 
 <SYNTAX FROBOZZ = V-FROBOZZ>
 
-<SYNONYM GIVE HAND>
+;"HAND is also a noun and adjective, as in TURN HAND PUMP.
+  Recognize its verb meaning without using a third dictionary slot."
+<VOC-EXACT-FIRST "hand" "give">
 
 <SYNTAX HATCH OBJECT = V-HATCH>
 

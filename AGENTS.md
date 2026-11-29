@@ -56,13 +56,13 @@ authoritative workflow is
 and authoring format are specified in
 [Companion ZIL Files](docs/COMPANION-ZIL.md).
 
-## Core, world and rulesets
+## One Zork base
 
-Stories import a ruleset such as `rulesets.classic.init` or
-`rulesets.superhero.init`. A ruleset loads the shared world in
-`world/base.zil`, which uses the engine routines in `core/`. Keep rooms and
-objects specific to a story in its own folder. See
-[Adventure packages](docs/ADVENTURE-PACKAGES.md) for the package boundaries.
+Every book starts with `rulesets.classic.init`. It loads the shared Zork
+world from `world/base.zil` and the engine routines in `core/`. Put special
+mechanics, vocabulary, rooms and objects in the book. Do not build a common
+RPG, combat or horror framework to support one story.
+See [Adventure packages](docs/ADVENTURE-PACKAGES.md).
 
 ## Illustrating Adventures
 

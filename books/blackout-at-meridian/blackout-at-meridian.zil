@@ -7,7 +7,9 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<INSERT-FILE "rulesets.superhero.init">
+<GLOBAL SNAPSHOT-LAYOUT "blackout-at-meridian:zork-1">
+<INSERT-FILE "rulesets.classic.init">
+<INSERT-FILE "character">
 <INSERT-FILE "books.blackout-at-meridian.presets">
 <INSERT-FILE "books.blackout-at-meridian.logic">
 <INSERT-FILE "books.blackout-at-meridian.city">

@@ -4,16 +4,15 @@ Original setting, characters and prose; no licensed superhero identities.
 
 ## Architecture
 
-The entry file `blackout-at-meridian.zil` loads the superhero ruleset and
-the book's presets, locations, dialogue, and actions. `logic.zil` and
+The entry file `blackout-at-meridian.zil` loads the shared Zork base, then
+the book's character logic, presets, locations, dialogue and actions. `logic.zil` and
 `dungeon.zil` cover the opening call. The district files describe the city
 map. `city.zil` and `city-choices.zil` handle the evacuation, power, and
 companion choices. `rules.zil` overrides the shared opening, score,
 version and USE routines.
 
 The hero and the drone are both characters (stat tables); the profiles are
-archetypes (`BULWARK-RANKS`, `ARC-RANKS`, `LENS-RANKS`). The hero actions are
-the kernel's: ATTACK (STRIKE, HIT, ...), RESCUE, DISABLE, CHOOSE, POWER
+archetypes (`BULWARK-RANKS`, `ARC-RANKS`, `LENS-RANKS`). The book's hero actions include: ATTACK (STRIKE, HIT, ...), RESCUE, DISABLE, CHOOSE, POWER
 (FOCUS), NAME and STATUS (DIAGNOSE), each with a reply for when no object
 takes it; the book's objects answer them in their ACTION routines.
 

@@ -10,68 +10,34 @@ local function check(path, seen)
  table.insert(seen.order, path)
  for target in read(path):gmatch('<INSERT%-FILE%s+"([^"]+)"') do
   assert(not target:lower():match("infocom[./]"), path .. " depends on " .. target)
-  if target:match("^core[.]") or target:match("^world[.]") or target:match("^rulesets[.]") then
-   check((target:gsub("%.", "/")) .. ".zil", seen)
+  local dependency
+  if target:match("^core[.]") or target:match("^world[.]") or target:match("^rulesets[.]") or target:match("^books[.]") then
+   dependency = (target:gsub("%.", "/")) .. ".zil"
   else
-   error(path .. " has nonqualified package dependency " .. target)
+   assert(path:match("^books/"), path .. " has a local dependency " .. target)
+   dependency = path:match("(.*/)") .. target .. ".zil"
   end
+  local owner = path:match("^books/([^/]+)/")
+  local other = dependency:match("^books/([^/]+)/")
+  assert(not other or owner == other, path .. " imports another story: " .. dependency)
+  assert(not dependency:match("^rulesets/") or dependency:match("^rulesets/classic/"),
+   path .. " imports a separate rules system: " .. dependency)
+  check(dependency, seen)
  end
 end
-for _, rules in ipairs({ "classic", "horror", "investigator", "superhero" }) do
+local books = {}
+local paths = assert(io.popen("find books -mindepth 2 -maxdepth 2 -type f -name game.json | sort", "r"))
+for path in paths:lines() do
+ local book = assert(path:match("books/([^/]+)/game.json"))
+ local start = assert(read(path):match('"startFile"%s*:%s*"([^"]+)%.zil"'), path)
  local graph = {}
- check("rulesets/" .. rules .. "/init.zil", graph)
- assert(graph["world/base.zil"], rules .. " uses the shared world")
- if rules == "investigator" or rules == "superhero" then
-  assert(graph["rulesets/rpg/kernel.zil"] and graph["rulesets/rpg/actions.zil"], rules .. " uses the RPG kernel and actions")
-  assert(graph["rulesets/" .. rules .. "/system.zil"], rules .. " loads its own system")
-  assert(not graph["rulesets/classic/init.zil"] and not graph["rulesets/classic/verbs.zil"], rules .. " does not use classic rules")
- end
+ check("books/" .. book .. "/" .. start .. ".zil", graph)
+ assert(graph["rulesets/classic/init.zil"] and graph["world/base.zil"], book .. " must use the Zork base")
+ books[#books + 1] = "books." .. book .. "." .. start
 end
-assert(not read("rulesets/superhero/system.zil"):find("INSERT%-FILE"), "the superhero system inserts nothing")
--- The kernel and the RPG actions name no system and no story: no
--- attribute of any system, no object or room of any book.
-local systemNames = {}
-for _, path in ipairs({"rulesets/superhero/system.zil"}) do
- for name in read(path):gmatch("<CONSTANT%s+([%w%-]+)") do systemNames[name] = true end
-end
-assert(systemNames["A-FIGHTING"] and systemNames["A-HEALTH"], "the system's attribute names are read from system.zil")
-local function storyNames()
- local names = {}
- for _, book in ipairs({"blackout-at-meridian"}) do
-  for _, file in ipairs({book .. "/logic.zil"}) do
-   local f = io.open("books/" .. file, "rb")
-   if f then
-    local src = f:read("*a"); f:close()
-    for name in src:gmatch("\n<[OR][BO][JO][EM]C?T?%s+([%w%-]+)") do names[name] = true end
-   end
-  end
- end
- return names
-end
-local story = storyNames()
-assert(story.DRONE and story.DISPATCH, "the story names are read from the book")
-for _, path in ipairs({"rulesets/rpg/kernel.zil", "rulesets/rpg/actions.zil"}) do
- local text = read(path)
- for name in text:gmatch(",([%w%-%?]+)") do
-  assert(not systemNames[name], path .. " names the system's attribute " .. name)
-  assert(not story[name], path .. " names the story's " .. name)
- end
- assert(not text:find("DRONE", 1, true) and not text:find("Meridian", 1, true), path .. " names a story")
-end
-for _, path in ipairs({"rulesets/superhero/system.zil", "rulesets/superhero/init.zil"}) do
- local text = read(path)
- for name in text:gmatch(",([%w%-%?]+)") do assert(not story[name], path .. " names the story's " .. name) end
- assert(not text:find("DRONE", 1, true) and not text:find("Meridian", 1, true) and not text:find("Dispatch", 1, true), path .. " names a story")
-end
--- Core and the shared world name no game's rooms or objects.
-for _, path in ipairs({"core/parser.zil", "core/loop.zil", "core/clock.zil", "core/objects.zil", "core/world.zil", "rulesets/classic/common.zil",
-  "rulesets/rpg/kernel.zil", "rulesets/rpg/actions.zil", "rulesets/superhero/system.zil", "rulesets/superhero/init.zil",
-  "world/parser.zil", "world/loop.zil"}) do
- for _, name in ipairs({"WEST-OF-HOUSE", "MAILBOX", "TROLL", "THIEF", "CYCLOPS"}) do
-  assert(not read(path):find("," .. name, 1, true) and not read(path):find(" " .. name .. ">", 1, true),
-   path .. " names the game object " .. name)
- end
-end
+assert(paths:close())
+assert(#books > 0, "no adventure packages found")
+
 -- Core and the shared world name none of Zork I's rooms and objects and
 -- test no ZORK-NUMBER: Zork I's special cases live in infocom/zork1. A name
 -- Zork I shares with the world (GROUND, STAIRS) belongs to the world.
@@ -100,29 +66,23 @@ end
 
 -- Exercise a real compiler load and the new package graph without historical sources.
 local runtime = require("zilscript.runtime")
-local env = runtime.create_game_env()
-assert(runtime.init(env,true))
-env.require("zilscript")
 local originalOpen = io.open
 io.open = function(path, ...)
  if type(path) == "string" and path:find("infocom/",1,true) then error("unexpected historical dependency: " .. path) end
  return originalOpen(path,...)
 end
 local ok,err=pcall(function()
- assert(runtime.load_modules(env,{"books.the-midnight-ledger.the-midnight-ledger"},{silent=true}))
- local game=runtime.create_game(env,true)
- local opening=game:start()
- assert(type(opening)=="string" and opening:match("%S"),"empty opening")
- assert(game:is_running(),"story stopped")
- local heroEnv = runtime.create_game_env()
- assert(runtime.init(heroEnv,true))
- heroEnv.require("zilscript")
- assert(runtime.load_modules(heroEnv,{"books.blackout-at-meridian.blackout-at-meridian"},{silent=true}))
- local hero=runtime.create_game(heroEnv,true)
- local heroOpening=hero:start()
- assert(type(heroOpening)=="string" and heroOpening:match("%S"),"empty superhero opening")
- assert(hero:is_running(),"superhero story stopped")
+ for _, module in ipairs(books) do
+  local env = runtime.create_game_env()
+  assert(runtime.init(env, true))
+  env.require("zilscript")
+  assert(runtime.load_modules(env, {module}, {silent=true}), module)
+  local game = runtime.create_game(env, true)
+  local opening = game:start()
+  assert(type(opening) == "string" and opening:match("%S"), module .. " has an empty opening")
+  assert(game:is_running(), module .. " stopped during startup")
+ end
 end)
 io.open=originalOpen
 assert(ok,err)
-print("ok - independent package graph, shared core, original and superhero book startup")
+print("ok - " .. #books .. " independent book packages on the same Zork base")

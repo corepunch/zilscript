@@ -7,7 +7,9 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<INSERT-FILE "rulesets.superhero.init">
+<GLOBAL SNAPSHOT-LAYOUT "last-door-of-battleworld:zork-1">
+<INSERT-FILE "rulesets.classic.init">
+<INSERT-FILE "character">
 <INSERT-FILE "books.last-door-of-battleworld.logic">
 <INSERT-FILE "books.last-door-of-battleworld.dungeon">
 <INSERT-FILE "books.last-door-of-battleworld.early-world">

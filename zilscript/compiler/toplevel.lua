@@ -274,6 +274,7 @@ TopLevel.DIRECT_STATEMENTS = {
   SYNONYM = true,
   ["VERB-SYNONYM"] = true,
   ["PREP-SYNONYM"] = true,
+  ["VOC-EXACT-FIRST"] = true,
   SYNTAX = true,
   ["SET-HEADER"] = true,
   GLOBAL = true,

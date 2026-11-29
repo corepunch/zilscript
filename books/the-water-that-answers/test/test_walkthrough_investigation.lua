@@ -23,9 +23,9 @@ assert(rows[4][1] == "Composure" and rows[4][2] == 55 and rows[4][3] == 55 and r
 
 assert(env.INV_TARGET(77, 1) == 77 and env.INV_TARGET(77, 2) == 38 and env.INV_TARGET(77, 5) == 15)
 assert(env.INV_TARGET(77, 3) == 0 and env.INV_TARGET(101, 1) == 0)
-assert(env.SYSTEM_GRADE(env.HERO, env.A_INTERVIEW, env.INV_HARD, 0) == 0)
-assert(env.SYSTEM_GRADE(env.HERO, env.A_INTERVIEW, env.INV_HARD, 35) == 1)
-assert(env.SYSTEM_GRADE(env.HERO, env.A_INTERVIEW, env.INV_HARD, 36) == 0)
+assert(env.INV_GRADE(env.HERO, env.A_INTERVIEW, env.INV_HARD, 0) == 0)
+assert(env.INV_GRADE(env.HERO, env.A_INTERVIEW, env.INV_HARD, 35) == 1)
+assert(env.INV_GRADE(env.HERO, env.A_INTERVIEW, env.INV_HARD, 36) == 0)
 
 local function new(rolls)
   local w = Walk.new(name)
