@@ -96,6 +96,13 @@ are versioned separately. Don't replace ordinary exits with opaque routine
 exits to get around an allocation error; the reader shouldn't execute a
 side-effectful exit routine just to decide which direction to offer.
 
+The ZIP vocabulary also gives adjectives a byte-sized index. Count
+distinct spellings, including the shared parser's words, not individual
+assignments. A growing title can reach the limit sooner than Beyond
+Zork's extended-format source. Share ordinary adjectives between items
+where that is good English, test the exact name used in descriptions,
+and keep actual disambiguation rather than inventing suffixes.
+
 The clock has a different ceiling. The shared Zork table has 180 units
 in six-unit records: 30 distinct routine registrations in one run.
 Disabling a routine stops it but does not release its record. Beyond
@@ -124,3 +131,19 @@ Bell's child can answer a muted tapping block from across the hollow.
 The Museum's transfer cylinder and Ebb's cork both travel, but their
 destination is deliberately recoverable and the old scene, not the mere
 recovery, supplies the meaning.
+
+## Give existing scenes more room to breathe
+
+- Meridian's choice is now something a player can follow through three
+  existing places: the deckhand walks from quay to fork to the selected
+  district. Joining her is optional, arrival can be missed, and the two
+  rescue routes both finish without touching a score or rolling a die.
+- Pocket's pill bug first hides, then chooses shade before coming back
+  to the original garden. Pip recognizes how the player made room for
+  it, instead of awarding anything for catching it.
+- Station extends Nella's old copper-pipe voice into an actual meeting.
+  A wave and a spoken goodbye are materially different ways through
+  the pane, neither chooses a berth, and both old endings honor them.
+- The cup in Broadcast can be offered as something ordinary rather than
+  shown as an exhibit. Ruth can accept the visit and Edith can make a
+  place for her without changing a single piece of the case.

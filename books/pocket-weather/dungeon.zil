@@ -29,11 +29,11 @@
       (DOWN TO PW-CINDER-VESTIBULE)>
 
 <ROOM GARDEN (DESC "Thimble Rain Garden") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (WEST TO TERRACE) (EAST TO SHED) (ACTION GARDEN-F)
+ (WEST TO TERRACE) (EAST TO SHED) (NORTH TO PW-GUTTER-CROSSING) (ACTION GARDEN-F)
       (DOWN TO PW-SILL-OF-TWELVE-SAUCERS)>
 
 <ROOM SHED (DESC "Seed Shed") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (WEST TO GARDEN) (ACTION SHED-F)>
+ (WEST TO GARDEN) (NORTH TO PW-POTLIP) (ACTION SHED-F)>
 
 <ROOM ARCH (DESC "Whisper Arch") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (SOUTH TO TERRACE) (EAST TO HOLLOW) (ACTION ARCH-F)>
@@ -85,7 +85,7 @@
  (FLAGS NDESCBIT TAKEBIT INVISIBLE) (ACTION RIBBON-F)>
 
 <OBJECT PIP (IN KITCHEN) (DESC "Baker Pip") (SYNONYM PIP BAKER) (ADJECTIVE BAKER PIP)
- (INTERACTIONS "TELL:FORECAST,YESTERDAY,PROMISE,PAUSE;SHOW:REPORT")
+ (INTERACTIONS "TELL:FORECAST,YESTERDAY,PROMISE,PAUSE;SHOW:REPORT,PW-SEED-HUSK")
  (FLAGS ACTORBIT NDESCBIT) (ACTION PIP-F)>
 
 <OBJECT SPOON (IN KITCHEN) (DESC "narrow spoon") (SYNONYM SPOON SCOOP) (ADJECTIVE NARROW BAKING SMALL KITCHEN)
@@ -567,9 +567,134 @@
  (NORTH TO PW-CONSENT-BOARD) (EAST TO PW-HUSH-WALK)>
 
 
+;"Keep the additional rooms together before the fixture bank. Native TO exits and room GLOBAL properties have byte-sized targets."
+
+; === LAUNDRY RINSE ===
+
+<ROOM PW-RINSE-LANDING (IN ROOMS) (DESC "Rinse Landing") (FLAGS RLANDBIT ONBIT)
+ (UP TO LAUNDRY) (WEST TO PW-SPAN-WALK) (NORTH TO PW-RINSE-TRAY) (ACTION PW-RINSE-LANDING-F)>
+
+<ROOM PW-SPAN-WALK (IN ROOMS) (DESC "Sleeve Walk") (FLAGS RLANDBIT ONBIT)
+ (EAST TO PW-RINSE-LANDING) (NORTH TO PW-RINSE-TRAY) (ACTION PW-SPAN-WALK-F)>
+
+<ROOM PW-RINSE-TRAY (IN ROOMS) (DESC "Second-Rinse Tray") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO PW-RINSE-LANDING) (WEST TO PW-SPAN-WALK) (ACTION PW-RINSE-TRAY-F)>
+
+; === SHADE WALK ===
+
+<ROOM PW-CUT-HEM (IN ROOMS) (DESC "Cut Hem") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A wet flag taps the rail. The slits in the gray cloth let some air through without letting the cloth tear. West, the weathercock stands on its perch. Spool Dock is east; a stair leads south to the stitching room.")
+ (WEST TO VANE-DECK) (EAST TO PW-SPOOL-DOCK) (SOUTH TO PW-STITCH-ROOM)>
+
+<ROOM PW-SPOOL-DOCK (IN ROOMS) (DESC "Spool Dock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A fat wooden spool stands on end at the west stop of an overhead line. An orange brake peg hangs beside it. The boards end at the line, but there is a place to step in if the shade carriage is here. The cut hem is west; the stitching room is south.")
+ (WEST TO PW-CUT-HEM) (SOUTH TO PW-STITCH-ROOM) (IN PER PW-SHADE-BOARD)>
+
+<ROOM PW-STITCH-ROOM (IN ROOMS) (DESC "Wind Stitching Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Tansy the mender threads a needle with gray wool. At her feet is an old pattern cushion. The floor stays firmly in place here: the cut hem is north, the dock is up, and the shadow walk runs east.")
+ (NORTH TO PW-CUT-HEM) (UP TO PW-SPOOL-DOCK) (EAST TO PW-SHADOW-WALK) (GLOBAL FORECAST)>
+
+<ROOM PW-SHADOW-WALK (IN ROOMS) (DESC "Shadow Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The roof tiles have gone pale where the shade has blown across them for years. A break in the rail gives a view of the town’s chimneys. The stitching room is west, Bell Dock is east, and a ladder climbs north to the halfway bracket.")
+ (WEST TO PW-STITCH-ROOM) (EAST TO PW-BELL-DOCK) (NORTH TO PW-HALFWAY-BRACKET)>
+
+<ROOM PW-BELL-DOCK (IN ROOMS) (DESC "Bell Dock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Here the overhead line bends around a bell with no clapper. The shade makes it speak when its wheels reach this side. The way back on foot is west along Shadow Walk. You can step in from here when the shade stands alongside.")
+ (WEST TO PW-SHADOW-WALK) (IN PER PW-SHADE-BOARD)>
+
+<ROOM PW-HALFWAY-BRACKET (IN ROOMS) (DESC "Halfway Bracket") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two thick felt jaws wait below the center of the line. A sag in the track gives a slow carriage somewhere to stop. You can step in when the shade is beside you, or climb back south to Shadow Walk.")
+ (SOUTH TO PW-SHADOW-WALK) (IN PER PW-SHADE-BOARD)>
+
+<ROOM PW-SHADE-CABIN (IN ROOMS) (DESC "Travelling Shade") (FLAGS RLANDBIT ONBIT)
+ (OUT PER PW-SHADE-EXIT) (ACTION PW-SHADE-CABIN-F)>
+
+; === LISTENING CORNER ===
+
+<ROOM PW-THUMB-LADDER (IN ROOMS) (DESC "Thumb Ladder") (FLAGS RLANDBIT ONBIT)
+ (LDESC "This ladder has thumbprints worn into the sides of its rungs. Below, the wool line lies still above Hush Walk. The boards lead east to the Glove Bench; a carpet of old socks runs north to the Darning Shelf.")
+ (DOWN TO PW-HUSH-WALK) (EAST TO PW-GLOVE-BENCH) (NORTH TO PW-DARNING-SHELF)>
+
+<ROOM PW-GLOVE-BENCH (IN ROOMS) (DESC "Glove Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Neri mends mitten thumbs at a short bench. A shallow thumb cup sits beside her elbow. West is the ladder. A crooked speaking tube pokes through the wool curtain to the east.")
+ (WEST TO PW-THUMB-LADDER) (EAST TO PW-LISTEN-POCKET) (GLOBAL PAUSE)>
+
+<ROOM PW-LISTEN-POCKET (IN ROOMS) (DESC "Listen Pocket") (FLAGS RLANDBIT ONBIT)
+ (LDESC "You are close enough to the curtain to see each loose stitch. A crooked speaking tube opens at ear height; the other end curls out toward the chimney. West takes you back to Neri; north takes you to the far end of the tube.")
+ (WEST TO PW-GLOVE-BENCH) (NORTH TO PW-CHIMNEY-EAR)>
+
+<ROOM PW-CHIMNEY-EAR (IN ROOMS) (DESC "Chimney Ear") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Behind the chimney the speaking tube ends in a split chimney wire, where a tiny cup could stand without covering the mouth. Listen Pocket is south; the shelves return west under the eaves.")
+ (SOUTH TO PW-LISTEN-POCKET) (WEST TO PW-DARNING-SHELF)>
+
+<ROOM PW-DARNING-SHELF (IN ROOMS) (DESC "Darning Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Old socks here have been turned into shelf covers. In front of the dark handrail, a felt seam curls up where a thumb once pulled at it. The chimney is east, and the ladder is south.")
+ (EAST TO PW-CHIMNEY-EAR) (SOUTH TO PW-THUMB-LADDER)>
+
+; === KITE RACK ===
+
+<ROOM PW-KITE-LEDGE (IN ROOMS) (DESC "Kite Ledge") (FLAGS RLANDBIT ONBIT)
+ (WEST TO PW-KITE-LOFT) (EAST TO PW-HOOK-RAILING) (NORTH TO PW-BREAD-TIN-ROOF) (DOWN TO PW-RAFTER-RUN)
+ (ACTION PW-KITE-LEDGE-F)>
+
+<ROOM PW-HOOK-RAILING (IN ROOMS) (DESC "Snag Railing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "From this side of the ledge the ironwork is low enough to reach. The line slopes east toward a tin flute. Over your shoulder, the Kite Ledge is west.")
+ (WEST TO PW-KITE-LEDGE) (EAST TO PW-TIN-FLUTE)>
+
+<ROOM PW-BREAD-TIN-ROOF (IN ROOMS) (DESC "Bread-Tin Roof") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Moss is setting tiny shutters out to dry on a bread tin. They tap an uneven tune in the wind. The Kite Ledge is south and Saddle Corner is east.")
+ (SOUTH TO PW-KITE-LEDGE) (EAST TO PW-SADDLE-CORNER) (GLOBAL FORECAST)>
+
+<ROOM PW-SADDLE-CORNER (IN ROOMS) (DESC "Saddle Corner") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Where two runs of tiles meet, a leaning board can block the line down to the rafters. The Bread-Tin Roof is west and Tin Flute is south.")
+ (WEST TO PW-BREAD-TIN-ROOF) (SOUTH TO PW-TIN-FLUTE)>
+
+<ROOM PW-TIN-FLUTE (IN ROOMS) (DESC "Tin Flute") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The rack line draws across a slit in the chimney tin, where it can be seen through a grille but not reached. Go west to the low railing, north toward the saddle, or south to the catching bench.")
+ (WEST TO PW-HOOK-RAILING) (NORTH TO PW-SADDLE-CORNER) (SOUTH TO PW-CATCH-BENCH)>
+
+<ROOM PW-CATCH-BENCH (IN ROOMS) (DESC "Catch Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A sagging lamp sling hangs above the bench. A stone lip turns anything larger toward the rafters. Tin Flute is north and the path runs west beneath the rack.")
+ (NORTH TO PW-TIN-FLUTE) (WEST TO PW-RAFTER-RUN)>
+
+<ROOM PW-RAFTER-RUN (IN ROOMS) (DESC "Rafter Run") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A ladder hangs from the kite loft above an unpainted rafter. It reaches the ground only when someone holds the loft’s orange bridle open. A low stair north reaches the exposed ledge, and the lamp sling is east.")
+ (NORTH TO PW-KITE-LEDGE) (EAST TO PW-CATCH-BENCH) (UP PER PW-BRIDLE-UP) (GLOBAL PW-RACK-LADDER)>
+
+; === CURL’S GARDEN ===
+
+<ROOM PW-POTLIP (IN ROOMS) (DESC "Potlip") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The flowerpots sit up on bricks here. You could go along the rim east to the pebble shelf, or west beneath the roots. The seed shed is south.")
+ (SOUTH TO SHED) (EAST TO PW-PEBBLE-SHELF) (WEST TO PW-PAPER-ROOT-DEN)>
+
+<ROOM PW-PEBBLE-SHELF (IN ROOMS) (DESC "Pebble Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Pebbles barely cover a foot-wide gap between the pots; the ones with white sides are cold underneath. Potlip is west. A plank leads north to some seed coats, and the gutter crossing is south.")
+ (WEST TO PW-POTLIP) (NORTH TO PW-SEED-COAT-TABLE) (SOUTH TO PW-GUTTER-CROSSING)>
+
+<ROOM PW-SEED-COAT-TABLE (IN ROOMS) (DESC "Seed-Coat Table") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Someone left the wrappers from planting in a seed sieve. The plank back to the pebble shelf is south; a string of bean thread leads west.")
+ (SOUTH TO PW-PEBBLE-SHELF) (WEST TO PW-BEAN-SCREEN-ROOM)>
+
+<ROOM PW-PAPER-ROOT-DEN (IN ROOMS) (DESC "Paper-Root Den") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Under the pots an old paper seed packet has curled into a roof. Nobody would see you here from above. Steps go east to Potlip and north to a bean-thread screen.")
+ (EAST TO PW-POTLIP) (NORTH TO PW-BEAN-SCREEN-ROOM)>
+
+<ROOM PW-BEAN-SCREEN-ROOM (IN ROOMS) (DESC "Bean-Thread Screen") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A hinged bean-thread screen can shade a little feeding saucer. The seed table is east and the paper-root den is south.")
+ (EAST TO PW-SEED-COAT-TABLE) (SOUTH TO PW-PAPER-ROOT-DEN) (ACTION PW-BEAN-SCREEN-ROOM-F)>
+
+<ROOM PW-GUTTER-CROSSING (IN ROOMS) (DESC "Gutter Crossing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A long stepping stone keeps your feet away from the roots along the shallow run. The garden is south; the pebble shelf is north.")
+ (SOUTH TO GARDEN) (NORTH TO PW-PEBBLE-SHELF)>
+
 ; === FIXTURES: BUREAU FIELD ROUTES ===
 
 ; === ROOF DISPATCH FIXTURES ===
+
+;"A shared rack ladder needs an early object ID for both rooms’ GLOBAL properties."
+<OBJECT PW-RACK-LADDER (IN LOCAL-GLOBALS) (DESC "rack ladder")
+ (SYNONYM LADDER RUNGS) (ADJECTIVE FOLDED RACK)
+ (FLAGS CLIMBBIT NDESCBIT) (ACTION PW-RACK-LADDER-F)>
 
 <OBJECT PW-TIN-PENNANT (IN PW-GUTTER-CROWN) (DESC "tin pennant")
  (SYNONYM FLAG PENNANT STREAMER) (ADJECTIVE TIN)
@@ -819,16 +944,7 @@
  (SYNONYM BLANKET COVER THROW) (ADJECTIVE PATCHED)
  (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION PW-PATCHED-BLANKET-F)>
 
-;"The laundry’s rinse loop."
-
-<ROOM PW-RINSE-LANDING (IN ROOMS) (DESC "Rinse Landing") (FLAGS RLANDBIT ONBIT)
- (UP TO LAUNDRY) (WEST TO PW-SPAN-WALK) (NORTH TO PW-RINSE-TRAY) (ACTION PW-RINSE-LANDING-F)>
-
-<ROOM PW-SPAN-WALK (IN ROOMS) (DESC "Sleeve Walk") (FLAGS RLANDBIT ONBIT)
- (EAST TO PW-RINSE-LANDING) (NORTH TO PW-RINSE-TRAY) (ACTION PW-SPAN-WALK-F)>
-
-<ROOM PW-RINSE-TRAY (IN ROOMS) (DESC "Second-Rinse Tray") (FLAGS RLANDBIT ONBIT)
- (SOUTH TO PW-RINSE-LANDING) (WEST TO PW-SPAN-WALK) (ACTION PW-RINSE-TRAY-F)>
+; === LAUNDRY RINSE FIXTURES ===
 
 <OBJECT PW-RINSE-MAT (IN PW-RINSE-LANDING) (DESC "striped rinse mat")
  (SYNONYM MAT RUG) (ADJECTIVE STRIPED RINSE WET)
@@ -854,34 +970,7 @@
  (SYNONYM TAG LABEL) (ADJECTIVE STITCHED LINEN)
  (FLAGS NDESCBIT) (INTERACTIONS "read,touch") (ACTION PW-LINEN-TAG-F)>
 
-;"Shade Walk: one carriage, three actual landing places, and a dry way around."
-
-<ROOM PW-CUT-HEM (IN ROOMS) (DESC "Cut Hem") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wet flag taps the rail. The slits in the gray cloth let some air through without letting the cloth tear. West, the weathercock stands on its perch. Spool Dock is east; a stair leads south to the stitching room.")
- (WEST TO VANE-DECK) (EAST TO PW-SPOOL-DOCK) (SOUTH TO PW-STITCH-ROOM)>
-
-<ROOM PW-SPOOL-DOCK (IN ROOMS) (DESC "Spool Dock") (FLAGS RLANDBIT ONBIT)
- (LDESC "A fat wooden spool stands on end at the west stop of an overhead line. An orange brake peg hangs beside it. The boards end at the line, but there is a place to step in if the shade carriage is here. The cut hem is west; the stitching room is south.")
- (WEST TO PW-CUT-HEM) (SOUTH TO PW-STITCH-ROOM) (IN PER PW-SHADE-BOARD)>
-
-<ROOM PW-STITCH-ROOM (IN ROOMS) (DESC "Wind Stitching Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Tansy the mender threads a needle with gray wool. At her feet is an old pattern cushion. The floor stays firmly in place here: the cut hem is north, the dock is up, and the shadow walk runs east.")
- (NORTH TO PW-CUT-HEM) (UP TO PW-SPOOL-DOCK) (EAST TO PW-SHADOW-WALK) (GLOBAL FORECAST)>
-
-<ROOM PW-SHADOW-WALK (IN ROOMS) (DESC "Shadow Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The roof tiles have gone pale where the shade has blown across them for years. A break in the rail gives a view of the town’s chimneys. The stitching room is west, Bell Dock is east, and a ladder climbs north to the halfway bracket.")
- (WEST TO PW-STITCH-ROOM) (EAST TO PW-BELL-DOCK) (NORTH TO PW-HALFWAY-BRACKET)>
-
-<ROOM PW-BELL-DOCK (IN ROOMS) (DESC "Bell Dock") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here the overhead line bends around a bell with no clapper. The shade makes it speak when its wheels reach this side. The way back on foot is west along Shadow Walk. You can step in from here when the shade stands alongside.")
- (WEST TO PW-SHADOW-WALK) (IN PER PW-SHADE-BOARD)>
-
-<ROOM PW-HALFWAY-BRACKET (IN ROOMS) (DESC "Halfway Bracket") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two thick felt jaws wait below the center of the line. A sag in the track gives a slow carriage somewhere to stop. You can step in when the shade is beside you, or climb back south to Shadow Walk.")
- (SOUTH TO PW-SHADOW-WALK) (IN PER PW-SHADE-BOARD)>
-
-<ROOM PW-SHADE-CABIN (IN ROOMS) (DESC "Travelling Shade") (FLAGS RLANDBIT ONBIT)
- (OUT PER PW-SHADE-EXIT) (ACTION PW-SHADE-CABIN-F)>
+; === SHADE WALK FIXTURES ===
 
 <OBJECT PW-HEM-FLAG (IN PW-CUT-HEM) (DESC "slit wind flag")
  (SYNONYM FLAG PENNANT) (ADJECTIVE SLIT WIND WET) (FLAGS NDESCBIT) (ACTION PW-HEM-FLAG-F)>
@@ -919,27 +1008,7 @@
 <OBJECT PW-SEAT-SLIT (IN PW-SHADE-CABIN) (DESC "seat slit")
  (SYNONYM SLIT WINDOW) (ADJECTIVE NARROW SEAT) (FLAGS NDESCBIT) (ACTION PW-SEAT-SLIT-F)>
 
-;"An outdoor listening corner, above the Quiet Air Grounds."
-
-<ROOM PW-THUMB-LADDER (IN ROOMS) (DESC "Thumb Ladder") (FLAGS RLANDBIT ONBIT)
- (LDESC "This ladder has thumbprints worn into the sides of its rungs. Below, the wool line lies still above Hush Walk. The boards lead east to the Glove Bench; a carpet of old socks runs north to the Darning Shelf.")
- (DOWN TO PW-HUSH-WALK) (EAST TO PW-GLOVE-BENCH) (NORTH TO PW-DARNING-SHELF)>
-
-<ROOM PW-GLOVE-BENCH (IN ROOMS) (DESC "Glove Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Neri mends mitten thumbs at a short bench. A shallow thumb cup sits beside her elbow. West is the ladder. A crooked speaking tube pokes through the wool curtain to the east.")
- (WEST TO PW-THUMB-LADDER) (EAST TO PW-LISTEN-POCKET) (GLOBAL PAUSE)>
-
-<ROOM PW-LISTEN-POCKET (IN ROOMS) (DESC "Listen Pocket") (FLAGS RLANDBIT ONBIT)
- (LDESC "You are close enough to the curtain to see each loose stitch. A crooked speaking tube opens at ear height; the other end curls out toward the chimney. West takes you back to Neri; north takes you to the far end of the tube.")
- (WEST TO PW-GLOVE-BENCH) (NORTH TO PW-CHIMNEY-EAR)>
-
-<ROOM PW-CHIMNEY-EAR (IN ROOMS) (DESC "Chimney Ear") (FLAGS RLANDBIT ONBIT)
- (LDESC "Behind the chimney the speaking tube ends in a split chimney wire, where a tiny cup could stand without covering the mouth. Listen Pocket is south; the shelves return west under the eaves.")
- (SOUTH TO PW-LISTEN-POCKET) (WEST TO PW-DARNING-SHELF)>
-
-<ROOM PW-DARNING-SHELF (IN ROOMS) (DESC "Darning Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "Old socks here have been turned into shelf covers. In front of the dark handrail, a felt seam curls up where a thumb once pulled at it. The chimney is east, and the ladder is south.")
- (EAST TO PW-CHIMNEY-EAR) (SOUTH TO PW-THUMB-LADDER)>
+; === LISTENING CORNER FIXTURES ===
 
 <OBJECT PW-THUMB-RAIL (IN PW-THUMB-LADDER) (DESC "thumb-worn rail")
  (SYNONYM RAIL HANDRAIL) (ADJECTIVE THUMB WORN)
@@ -969,40 +1038,7 @@
  (SYNONYM THIMBLE CAP) (ADJECTIVE BLUE WORK WORKING OLD)
  (FLAGS TAKEBIT INVISIBLE) (INTERACTIONS "PUT-ON:PW-CHIMNEY-WIRE;SHOW:PW-NERI;GIVE:PW-NERI") (ACTION PW-WORK-THIMBLE-F)>
 
-;"An independent run of wind along the old kite rack."
-
-;"Declare the local-global before the late world entries: GLOBAL holds byte-sized IDs."
-<OBJECT PW-RACK-LADDER (IN LOCAL-GLOBALS) (DESC "rack ladder")
- (SYNONYM LADDER RUNGS) (ADJECTIVE FOLDED RACK)
- (FLAGS CLIMBBIT NDESCBIT) (ACTION PW-RACK-LADDER-F)>
-
-<ROOM PW-KITE-LEDGE (IN ROOMS) (DESC "Kite Ledge") (FLAGS RLANDBIT ONBIT)
- (WEST TO PW-KITE-LOFT) (EAST TO PW-HOOK-RAILING) (NORTH TO PW-BREAD-TIN-ROOF) (DOWN TO PW-RAFTER-RUN)
- (ACTION PW-KITE-LEDGE-F)>
-
-<ROOM PW-HOOK-RAILING (IN ROOMS) (DESC "Snag Railing") (FLAGS RLANDBIT ONBIT)
- (LDESC "From this side of the ledge the ironwork is low enough to reach. The line slopes east toward a tin flute. Over your shoulder, the Kite Ledge is west.")
- (WEST TO PW-KITE-LEDGE) (EAST TO PW-TIN-FLUTE)>
-
-<ROOM PW-BREAD-TIN-ROOF (IN ROOMS) (DESC "Bread-Tin Roof") (FLAGS RLANDBIT ONBIT)
- (LDESC "Moss is setting tiny shutters out to dry on a bread tin. They tap an uneven tune in the wind. The Kite Ledge is south and Saddle Corner is east.")
- (SOUTH TO PW-KITE-LEDGE) (EAST TO PW-SADDLE-CORNER) (GLOBAL FORECAST)>
-
-<ROOM PW-SADDLE-CORNER (IN ROOMS) (DESC "Saddle Corner") (FLAGS RLANDBIT ONBIT)
- (LDESC "Where two runs of tiles meet, a leaning board can block the line down to the rafters. The Bread-Tin Roof is west and Tin Flute is south.")
- (WEST TO PW-BREAD-TIN-ROOF) (SOUTH TO PW-TIN-FLUTE)>
-
-<ROOM PW-TIN-FLUTE (IN ROOMS) (DESC "Tin Flute") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rack line draws across a slit in the chimney tin, where it can be seen through a grille but not reached. Go west to the low railing, north toward the saddle, or south to the catching bench.")
- (WEST TO PW-HOOK-RAILING) (NORTH TO PW-SADDLE-CORNER) (SOUTH TO PW-CATCH-BENCH)>
-
-<ROOM PW-CATCH-BENCH (IN ROOMS) (DESC "Catch Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "A sagging lamp sling hangs above the bench. A stone lip turns anything larger toward the rafters. Tin Flute is north and the path runs west beneath the rack.")
- (NORTH TO PW-TIN-FLUTE) (WEST TO PW-RAFTER-RUN)>
-
-<ROOM PW-RAFTER-RUN (IN ROOMS) (DESC "Rafter Run") (FLAGS RLANDBIT ONBIT)
- (LDESC "A ladder hangs from the kite loft above an unpainted rafter. It reaches the ground only when someone holds the loft’s orange bridle open. A low stair north reaches the exposed ledge, and the lamp sling is east.")
- (NORTH TO PW-KITE-LEDGE) (EAST TO PW-CATCH-BENCH) (UP PER PW-BRIDLE-UP) (GLOBAL PW-RACK-LADDER)>
+; === KITE RACK FIXTURES ===
 
 <OBJECT PW-HOOK-GLINT (IN PW-KITE-LEDGE) (DESC "distant brass hook")
  (SYNONYM HOOK GLINT) (ADJECTIVE DISTANT BRASS) (FLAGS NDESCBIT) (ACTION PW-HOOK-GLINT-F)>
@@ -1031,3 +1067,36 @@
 
 <OBJECT PW-BARE-RAFTER (IN PW-RAFTER-RUN) (DESC "bare rafter")
  (SYNONYM RAFTER BEAM) (ADJECTIVE BARE UNPAINTED) (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 15) (ACTION PW-BARE-RAFTER-F)>
+
+; === CURL’S GARDEN FIXTURES ===
+
+<OBJECT PW-POTTED-BRICKS (IN PW-POTLIP) (DESC "potted bricks")
+ (SYNONYM BRICKS BLOCKS) (ADJECTIVE POTTED) (FLAGS NDESCBIT PLURALBIT) (ACTION PW-POTTED-BRICKS-F)>
+
+<OBJECT PW-CURL (IN PW-PEBBLE-SHELF) (DESC "Curl the pill bug")
+ (SYNONYM CURL BUG PILLBUG WOODLOUSE) (ADJECTIVE PILL GRAY GREY SMALL)
+ (FLAGS ACTORBIT) (INTERACTIONS "GIVE:PW-SEED-HUSK;SHOW:PW-SEED-HUSK") (ACTION PW-CURL-F)>
+
+<OBJECT PW-PEBBLE-PATTERNS (IN PW-PEBBLE-SHELF) (DESC "white-sided pebbles")
+ (SYNONYM PEBBLES STONES) (ADJECTIVE WHITE SIDED COLD) (FLAGS NDESCBIT PLURALBIT) (ACTION PW-PEBBLE-PATTERNS-F)>
+
+<OBJECT PW-SEED-SIEVE (IN PW-SEED-COAT-TABLE) (DESC "seed sieve")
+ (SYNONYM SIEVE SCREEN) (ADJECTIVE SEED) (FLAGS NDESCBIT) (ACTION PW-SEED-SIEVE-F)>
+
+<OBJECT PW-SEED-HUSK (IN PW-SEED-COAT-TABLE) (DESC "soft seed husk")
+ (SYNONYM HUSK COAT WRAPPER) (ADJECTIVE SOFT SEED)
+ (FLAGS TAKEBIT INVISIBLE) (INTERACTIONS "PUT-ON:PW-FEEDING-SAUCER;SHOW:PIP,PW-CURL;GIVE:PW-CURL") (ACTION PW-SEED-HUSK-F)>
+
+<OBJECT PW-PAPER-ROOF (IN PW-PAPER-ROOT-DEN) (DESC "paper packet roof")
+ (SYNONYM ROOF PACKET COVER) (ADJECTIVE PAPER PACKET) (FLAGS NDESCBIT) (ACTION PW-PAPER-ROOF-F)>
+
+<OBJECT PW-BEAN-THREAD (IN PW-BEAN-SCREEN-ROOM) (DESC "bean-thread screen")
+ (SYNONYM SCREEN SHADE) (ADJECTIVE BEAN THREAD HINGED)
+ (FLAGS NDESCBIT TURNBIT) (ACTION PW-BEAN-THREAD-F)>
+
+<OBJECT PW-FEEDING-SAUCER (IN PW-BEAN-SCREEN-ROOM) (DESC "feeding saucer")
+ (SYNONYM SAUCER PLATE) (ADJECTIVE FEEDING LITTLE)
+ (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 12) (ACTION PW-FEEDING-SAUCER-F)>
+
+<OBJECT PW-STEPPING-STONE (IN PW-GUTTER-CROSSING) (DESC "long stepping stone")
+ (SYNONYM STONE STEP) (ADJECTIVE LONG STEPPING) (FLAGS NDESCBIT) (ACTION PW-STEPPING-STONE-F)>

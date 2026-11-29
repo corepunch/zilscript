@@ -52,14 +52,14 @@
        (T <MSG-LISTEN-RELAY>)>>
 
 <ROUTINE MSG-HELP-HOW ()
- <TELL "Type commands such as LOOK, EXAMINE BOARD or NORTH. The tram rescue and relay encounter roll d100 against your ranks. Higher rolls are better. A failure costs Health, and at 0 Health your night is over. District rescues depend on finding a safe route and getting help. DIAGNOSE shows your Health and Karma." CR>>
+ <TELL "Start with LOOK. Examine anything in the room that seems useful and talk to people who are there. NORTH, EAST, SOUTH and WEST are enough to get around most of the city." CR>>
 
 <ROUTINE MSG-HELP-RESCUE (AT-BRIDGE)
- <COND (.AT-BRIDGE <TELL "You are on the bridge. RESCUE the PASSENGERS before going east. To avoid the risky roll, take the orange strap and tie it to the rails first." CR>)
-       (T <TELL "Right now: go north to the bridge and RESCUE the PASSENGERS." CR>)>>
+ <COND (.AT-BRIDGE <TELL "On the bridge, take the orange rescue strap and tie it to the rails. Once the tram stops swinging, RESCUE the PASSENGERS." CR>)
+       (T <TELL "Go north to the bridge. Look for something to steady the tram, then RESCUE the PASSENGERS." CR>)>>
 
 <ROUTINE MSG-HELP-RELAY ()
- <TELL "Right now: in the relay station, STRIKE the DRONE or DISABLE the CONSOLE. USE KIT restores up to 20 Health once, for 10 Karma." CR>>
+ <TELL "Examine the inspection lamp in the relay station. Turn the light away from the lever so the drone follows it, then pull the lever." CR>>
 
 <ROUTINE MSG-LISTEN-DISPATCH ()
  <TELL "Only the rain on the glass." CR>>
@@ -76,7 +76,8 @@
 <ROUTINE V-VERSION () <MSG-VERSION>>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
- <V-RPG-STATUS>>
+ <COND (<AND ,MD-CLEAR <0? ,LAST-ROLL> <NOT <VERB? SCORE>>> <RTRUE>)
+       (T <V-RPG-STATUS>)>>
 
 <ROUTINE V-USE () <MSG-USE>>
 

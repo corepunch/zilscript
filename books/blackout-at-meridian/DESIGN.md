@@ -151,3 +151,21 @@ signal. Once Nabil has tested the step and latched the gate open, the
 route stays usable both ways. The city coda follows the flag only when
 it remains up, where someone on the water can actually see it. The
 ordinary city rescue does not depend on the walk or the flag.
+
+## Inez does the route, not just the signal
+
+The first call sends the same deckhand you rescued through the quay,
+Footway Arch and Triage Junction. Walk after her, or stay with another
+problem while the crew reaches the chosen district. The incident board
+distinguishes a call just sent from a crew in position. Inez can only
+work the ramp or cart once she reaches it; both manual alternatives
+remain available. After the rescue you can find and speak to her at
+the matching roof, with a different concern depending on whom she helped.
+An interrupted trip restores to the same part of the walk.
+
+The primary route starts as the unnamed responder, steadies the tram
+with the strap and diverts the drone with the lamp. Both endings for
+the two crew routes are fully reachable with these preparations and
+hide numeric rewards and summaries; HELP speaks about the physical
+actions. The older riskier encounter and explicit status commands are
+still there for compatibility, not required by the adventure.

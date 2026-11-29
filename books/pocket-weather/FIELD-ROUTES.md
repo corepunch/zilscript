@@ -1,6 +1,6 @@
 # Bureau Field Routes
 
-82 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+88 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
 
 The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
 
@@ -48,6 +48,21 @@ beat to take the felt halfway stop. Closing after that beat leaves too much
 of the track behind you to stop there, but the end platform is still safe.
 Wait for the wheels to stop before stepping out. You can reverse the ride,
 or take the dry route back without it.
+
+### Curl’s return to the garden
+
+Go north from the Seed Shed, or north from the Rain Garden across the
+stepping stone. Curl starts on the Pebble Shelf and retreats under the
+packet roof if you put a hand too close. It won’t take food from your
+fingers. A soft seed husk is in the sieve at the Seed-Coat Table. Put it
+on the feeding saucer and lower the bean-thread screen. When the little
+animal comes out, lifting the screen or reaching for it sends it back
+under cover, but you can restore the shade and wait again.
+
+The shelter isn't the endpoint. Once the garden's original gutter is
+clear, Curl can settle beside the seedlings. Return to see what it does
+with the loose earth, or ask Pip about a pause. This is optional and
+doesn't alter the forecast, the agreement with Nimbus, or either ending.
 
 ### Downstream Gardens
 

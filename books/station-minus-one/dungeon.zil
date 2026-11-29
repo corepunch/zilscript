@@ -788,10 +788,11 @@
  (FLAGS NDESCBIT) (ACTION SN-BOXED-PROP-F)>
 
 <ROOM SN-CURRENT (IN ROOMS) (DESC "Old Signal Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "A big dial runs one gentle inch every time the platform bell sounds. An insulated answer key is set outside its influence. Ways lead north to Change Pocket, south to Upper Return and east to Above the Old Berth.")
+ (LDESC "A big dial runs one gentle inch every time the platform bell sounds. An insulated answer key is set outside its influence. Ways lead north to Change Pocket, south to Upper Return and east to Above the Old Berth. A narrow stair rises to the upper pane.")
  (NORTH TO SN-BOXED)
  (SOUTH TO SN-BOOTMARKS)
- (EAST TO SN-VIEW)>
+ (EAST TO SN-VIEW)
+ (UP TO SN-GOODBYE-PANE)>
 
 <OBJECT SN-CURRENT-PROP (IN SN-CURRENT) (DESC "answer key")
  (SYNONYM KEY ANSWER CONTACT) (ADJECTIVE ANSWER)
@@ -802,11 +803,12 @@
 
 <ROOM SN-WINDOW (IN ROOMS) (DESC "Second Shift Window") (FLAGS RLANDBIT ONBIT)
  (ACTION SN-WINDOW-F)
- (LDESC "A blind leaves a narrow slot where lamplight ought to show. The window catch looks as if it has been greased with tea. Ways lead south to Staff Room, north to Relief Nook, east to Double-Route Box and west to Relief Desk.")
+ (LDESC "A blind leaves a narrow slot where lamplight ought to show. The window catch looks as if it has been greased with tea. Ways lead south to Staff Room, north to Relief Nook, east to Double-Route Box and west to Relief Desk. Three little stairs go up to Coat Landing.")
  (SOUTH TO STAFF-ROOM)
  (NORTH TO SN-STOOL)
  (EAST TO SN-PANEL)
- (WEST TO SN-DRAWER2)>
+ (WEST TO SN-DRAWER2)
+ (UP TO SN-GOODBYE-LANDING)>
 
 <OBJECT SN-WINDOW-PROP (IN SN-WINDOW) (DESC "window catch")
  (SYNONYM CATCH WINDOW BLIND) (ADJECTIVE WINDOW)
@@ -975,9 +977,6 @@
  (NORTH TO SN-CURRENT)
  (SOUTH TO SN-BED)>
 
-<OBJECT SN-BOOTMARKS-PROP (IN SN-BOOTMARKS) (DESC "tread sheet")
- (SYNONYM SHEET MAT TREAD) (ADJECTIVE TREAD)
- (FLAGS NDESCBIT READBIT) (ACTION SN-BOOTMARKS-PROP-F)>
 
 <ROOM SN-MAIL (IN ROOMS) (DESC "Unsent Post") (FLAGS RLANDBIT ONBIT)
  (LDESC "A short slot above the postal scale is held open with a strip of leather. A return envelope is wedged between it and the wall. Ways lead west to Upper Return, east to Warrant Branch and north to Ice Window.")
@@ -985,9 +984,6 @@
  (EAST TO SN-SLOT)
  (NORTH TO SN-RISERVIEW)>
 
-<OBJECT SN-MAIL-PROP (IN SN-MAIL) (DESC "return envelope")
- (SYNONYM ENVELOPE POST MAIL) (ADJECTIVE RETURN)
- (FLAGS NDESCBIT) (ACTION SN-MAIL-PROP-F)>
 
 <ROOM SN-SLOT (IN ROOMS) (DESC "Warrant Branch") (FLAGS RLANDBIT ONBIT)
  (LDESC "There is fresh white paint where a warrant slot replaced the return window. The slot is carved a little too broadly for a normal ticket. Ways lead west to Unsent Post and north to Glass Timetable.")
@@ -1013,18 +1009,12 @@
  (NORTH TO SN-CHAINRISE)
  (NE TO SN-VIEW)>
 
-<OBJECT SN-RIM-PROP (IN SN-RIM) (DESC "edge rim")
- (SYNONYM RIM EDGE) (ADJECTIVE EDGE)
- (FLAGS NDESCBIT) (ACTION SN-RIM-PROP-F)>
 
 <ROOM SN-CHAINRISE (IN ROOMS) (DESC "Counterweight Check") (FLAGS RLANDBIT ONBIT)
  (LDESC "Loose strands of cable hang above a steel testing box. Its chain fork is the only part that moves under your hand. Ways lead south to Old Platform Notch and east to Ice Window.")
  (SOUTH TO SN-RIM)
  (EAST TO SN-RISERVIEW)>
 
-<OBJECT SN-CHAINRISE-PROP (IN SN-CHAINRISE) (DESC "chain fork")
- (SYNONYM FORK CHAIN YOKE) (ADJECTIVE CHAIN)
- (FLAGS NDESCBIT) (ACTION SN-CHAINRISE-PROP-F)>
 
 <ROOM SN-RISERVIEW (IN ROOMS) (DESC "Ice Window") (FLAGS RLANDBIT ONBIT)
  (LDESC "You stand beside clear ice and a strip of polished bench. A bright condensation lens bends the smallest lights into arcs. Ways lead west to Counterweight Check, north to Transfer Desk and south to Unsent Post.")
@@ -1032,9 +1022,6 @@
  (NORTH TO SN-SLIPKEEPER)
  (SOUTH TO SN-MAIL)>
 
-<OBJECT SN-RISERVIEW-PROP (IN SN-RISERVIEW) (DESC "condensation lens")
- (SYNONYM LENS GLASS) (ADJECTIVE CONDENSATION)
- (FLAGS NDESCBIT) (ACTION SN-RISERVIEW-PROP-F)>
 
 <ROOM SN-SLIPKEEPER (IN ROOMS) (DESC "Transfer Desk") (FLAGS RLANDBIT ONBIT)
  (LDESC "A heavy wooden shoe backs the desk from the wall. A carbon presser carries a second return receipt beneath the first. Ways lead south to Ice Window, west to Above the Old Berth and east to Watch Platform.")
@@ -1042,9 +1029,6 @@
  (WEST TO SN-VIEW)
  (EAST TO SN-CHECKCOAT)>
 
-<OBJECT SN-SLIPKEEPER-PROP (IN SN-SLIPKEEPER) (DESC "carbon presser")
- (SYNONYM PRESSER CARBON RECEIPT) (ADJECTIVE CARBON)
- (FLAGS NDESCBIT) (ACTION SN-SLIPKEEPER-PROP-F)>
 
 <ROOM SN-VIEW (IN ROOMS) (DESC "Above the Old Berth") (FLAGS RLANDBIT ONBIT)
  (LDESC "The sound of the working station rises and falls beneath you, without a trace of train noise. A handrail tablet faces the empty siding. Ways lead east to Transfer Desk, west to Old Signal Room, north to Watch Platform and southwest to Old Platform Notch.")
@@ -1053,9 +1037,6 @@
  (NORTH TO SN-CHECKCOAT)
  (SW TO SN-RIM)>
 
-<OBJECT SN-VIEW-PROP (IN SN-VIEW) (DESC "handrail tablet")
- (SYNONYM TABLET NOTICE PLATE) (ADJECTIVE HANDRAIL)
- (FLAGS NDESCBIT READBIT) (ACTION SN-VIEW-PROP-F)>
 
 ;"Ordinary meltwater keeps its own time."
 ; Keep new exit destinations before their fixtures: the Zork I exit format stores room IDs in one byte.
@@ -1096,6 +1077,28 @@
 <ROOM SN-CISTERN-TRAP (IN ROOMS) (DESC "Trap Room") (FLAGS RLANDBIT ONBIT)
  (WEST TO SN-CISTERN-NET-ROOM) (SOUTH TO SN-CISTERN-STEPS)
  (LDESC "An iron drain spindle points back into the hill, instead of down. Beside it a fork in the floor channel keeps the heater water away from the lower walk. Recovery Net is west and Tide Steps south.")>
+
+
+;"The upper panes connect places that were never a train route."
+<ROOM SN-GOODBYE-LANDING (IN ROOMS) (DESC "Coat Landing") (FLAGS RLANDBIT ONBIT)
+ (DOWN TO SN-WINDOW) (NORTH TO SN-GOODBYE-PASSAGE) (EAST TO SN-GOODBYE-SEAT)
+ (LDESC "A child's mitten hangs from one of the two low coat hooks. The other hook has been rubbed bright by a bag. Three steps go down to Second Shift Window. The narrow rubber passage is north; the window seats are east.")>
+
+<ROOM SN-GOODBYE-PASSAGE (IN ROOMS) (DESC "Rubber Passage") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO SN-GOODBYE-LANDING) (EAST TO SN-GOODBYE-GALLERY)
+ (LDESC "A strip of black tread is pressed down beside the wall. Above it a crack admits the platform bell, but the rubber takes your steps out of its way. Coat Landing is south and the gallery east.")>
+
+<ROOM SN-GOODBYE-SEAT (IN ROOMS) (DESC "Window Seats") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-GOODBYE-LANDING) (NORTH TO SN-GOODBYE-GALLERY)
+ (LDESC "A fold-down seat hangs halfway between the high sill and a much lower pane. A small mirror has been glued underneath the high sill. The landing is west and the gallery is north.")>
+
+<ROOM SN-GOODBYE-GALLERY (IN ROOMS) (DESC "Palm Gallery") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-GOODBYE-PASSAGE) (SOUTH TO SN-GOODBYE-SEAT) (EAST TO SN-GOODBYE-PANE)
+ (LDESC "You can see two palm marks in the dust, one just above the other. Nobody has touched the far half of their fingers. West is Rubber Passage, south the seats and east is the shared pane.")>
+
+<ROOM SN-GOODBYE-PANE (IN ROOMS) (DESC "Shared Pane") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-GOODBYE-GALLERY) (DOWN TO SN-CURRENT)
+ (ACTION SN-GOODBYE-PANE-F)>
 
 <OBJECT SN-CISTERN-DRUM (IN SN-CISTERN-LANDING) (DESC "warm drum")
  (SYNONYM DRUM PIPE RUNG) (ADJECTIVE WARM COPPER)
@@ -1140,3 +1143,66 @@
 <OBJECT SN-CISTERN-CHANNEL (IN SN-CISTERN-TRAP) (DESC "forked channel")
  (SYNONYM CHANNEL CUT) (ADJECTIVE FORKED FLOOR)
  (FLAGS NDESCBIT) (ACTION SN-CISTERN-CHANNEL-F)>
+
+;"The walk's fittings follow every exit destination in the byte-addressed map."
+<OBJECT SN-GOODBYE-MITTEN (IN SN-GOODBYE-LANDING) (DESC "worn mitten")
+ (SYNONYM MITTEN HOOK HOOKS) (ADJECTIVE WORN COAT)
+ (FLAGS NDESCBIT) (ACTION SN-GOODBYE-MITTEN-F)>
+
+<OBJECT SN-GOODBYE-TREAD (IN SN-GOODBYE-PASSAGE) (DESC "rubber tread")
+ (SYNONYM TREAD STRIP RUBBER) (ADJECTIVE RUBBER BLACK)
+ (FLAGS NDESCBIT) (ACTION SN-GOODBYE-TREAD-F)>
+
+<OBJECT SN-GOODBYE-CHAIR (IN SN-GOODBYE-SEAT) (DESC "fold-down seat")
+ (SYNONYM SEAT SILL MIRROR) (ADJECTIVE FOLD-DOWN HIGH)
+ (FLAGS NDESCBIT VEHBIT) (ACTION SN-GOODBYE-CHAIR-F)>
+
+<OBJECT SN-GOODBYE-PALMS (IN SN-GOODBYE-GALLERY) (DESC "palm marks")
+ (SYNONYM MARKS MARK PALM PALMS PRINTS) (ADJECTIVE PALM SMALL)
+ (FLAGS NDESCBIT PLURALBIT) (ACTION SN-GOODBYE-PALMS-F)>
+
+<OBJECT SN-GOODBYE-SASH (IN SN-GOODBYE-PANE) (DESC "low sash")
+ (SYNONYM SASH PANE GLASS WINDOW) (ADJECTIVE LOW SHARED)
+ (FLAGS NDESCBIT DOORBIT) (ACTION SN-GOODBYE-SASH-F)>
+
+<OBJECT SN-GOODBYE-CARD (IN SN-GOODBYE-PANE) (DESC "goodbye card")
+ (SYNONYM GOODBYE FAREWELL CARD) (ADJECTIVE SMALL GOODBYE)
+ (FLAGS NDESCBIT READBIT) (ACTION SN-GOODBYE-CARD-F)>
+
+<OBJECT SN-GOODBYE-NELLA (IN SN-GOODBYE-PANE) (DESC "Nella")
+ (SYNONYM NELLA DRIVER VALE) (ADJECTIVE NELLA RELIEF)
+ (FLAGS NDESCBIT ACTORBIT INVISIBLE) (ACTION SN-GOODBYE-NELLA-F)>
+
+;"These station fittings are paired with their rooms by IN. Moving the
+  ordinary fixtures below the rooms keeps every exit target at or below 255."
+<OBJECT SN-BOOTMARKS-PROP (IN SN-BOOTMARKS) (DESC "tread sheet")
+ (SYNONYM SHEET MAT TREAD) (ADJECTIVE TREAD)
+ (FLAGS NDESCBIT READBIT) (ACTION SN-BOOTMARKS-PROP-F)>
+
+<OBJECT SN-MAIL-PROP (IN SN-MAIL) (DESC "return envelope")
+ (SYNONYM ENVELOPE POST MAIL) (ADJECTIVE RETURN)
+ (FLAGS NDESCBIT) (ACTION SN-MAIL-PROP-F)>
+
+<OBJECT SN-RIM-PROP (IN SN-RIM) (DESC "edge rim")
+ (SYNONYM RIM EDGE) (ADJECTIVE EDGE)
+ (FLAGS NDESCBIT) (ACTION SN-RIM-PROP-F)>
+
+<OBJECT SN-CHAINRISE-PROP (IN SN-CHAINRISE) (DESC "chain fork")
+ (SYNONYM FORK CHAIN YOKE) (ADJECTIVE CHAIN)
+ (FLAGS NDESCBIT) (ACTION SN-CHAINRISE-PROP-F)>
+
+<OBJECT SN-RISERVIEW-PROP (IN SN-RISERVIEW) (DESC "condensation lens")
+ (SYNONYM LENS GLASS) (ADJECTIVE CONDENSATION)
+ (FLAGS NDESCBIT) (ACTION SN-RISERVIEW-PROP-F)>
+
+<OBJECT SN-SLIPKEEPER-PROP (IN SN-SLIPKEEPER) (DESC "carbon presser")
+ (SYNONYM PRESSER CARBON RECEIPT) (ADJECTIVE CARBON)
+ (FLAGS NDESCBIT) (ACTION SN-SLIPKEEPER-PROP-F)>
+
+<OBJECT SN-VIEW-PROP (IN SN-VIEW) (DESC "handrail tablet")
+ (SYNONYM TABLET NOTICE PLATE) (ADJECTIVE HANDRAIL)
+ (FLAGS NDESCBIT READBIT) (ACTION SN-VIEW-PROP-F)>
+
+<OBJECT SN-GOODBYE-BAG (IN SN-GOODBYE-PANE) (DESC "schoolbag")
+ (SYNONYM BAG SCHOOLBAG BUCKLE ZIPPER) (ADJECTIVE SCHOOL LOOSE)
+ (FLAGS NDESCBIT INVISIBLE) (ACTION SN-GOODBYE-BAG-F)>

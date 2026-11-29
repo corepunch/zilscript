@@ -105,3 +105,22 @@ choices, let the missed thing come ashore somewhere reachable. Test
 taking it early and recovering it later; both routes should get the
 same object, not a copy. Let an actor react to what it is or what it can
 do, not to a hidden flag unrelated to how the player obtained it.
+
+## The jungle: not everyone is waiting for the player
+
+On the same seeded Skyway ride, I waited until the car was level with a
+maintenance platform, got out there and climbed down. The last two
+directions to Quicksand from the tower base were **SE, S**. A baby was
+already stuck; its mother was looking at it, and a crocodile pursued
+the player from another room. `EXAMINE MOTHER` returned a specific
+reaction; `TALK TO MOTHER` did not make her a conversational character.
+`TAKE BABY` failed because it was out of reach. On ordinary turns the
+mother called and it answered while the crocodile acted independently.
+I verified the approach and these responses, not the full rescue.
+
+The mother and child aren't two vendors for the player to query.
+They share a problem and react to each other; the player's arrival
+doesn't create it. For a co-play story, overlapping activity can be
+gentle (a crew leaving while a child watches, or an animal choosing
+where it feels safe). Don't copy hit points or the unrelated death risk
+just to motivate an NPC.

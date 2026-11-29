@@ -108,3 +108,13 @@ the ledge, or it can be heard at the mouth of the reeds. Missing it is
 safe and need not become a claim that the player heard something. You can
 knock again. Hearing the far child's stifled laugh leaves a small echo in
 the original ending; it never replaces the leaf signal or its solution.
+
+### The crooked leaf
+
+Look under the original signal tile rather than treating it as only a list
+of instructions. The child remembers their mother showing a first attempt
+that didn't work, then going to see to the bread instead of watching from
+the doorway. After a leaf actually folds back against the bell, touching
+the painted leaf makes that earlier detail recognizable. Knocking the tile
+does not reveal the picture or change the bell. This lives on the old
+store-to-spring route, and does not add a required visit or a success flag.

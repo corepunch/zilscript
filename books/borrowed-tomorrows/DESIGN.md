@@ -118,3 +118,20 @@ it back sends Ivo back to the step. The original ending can notice the
 tag if it remains in the rack, but does not require it. Tested through
 both stool affordances, the wrong item, the offer, ordinary and implicit
 taking, and restoring with Ivo on the porch.
+
+## The first listener
+
+Before the leaf is opened out, telling Ivo about it lets one person hear
+what the whole town has lost: he can hear the word but there is no room
+for his name. Offering him the page would only make the loan his; he
+declines. Return it and he goes back to practising the o, not worrying
+whether there will be another morning. Tell him again after opening
+the folds and he notices the visible space beside your name. He chooses
+when he'll answer instead of taking the page.
+
+That is a small conversation, not publication. From the stone gap the
+market still cannot see the page; from the terrace the baker will look
+up but cannot read a page tipped down in your hands. Once both clips
+hold it, reading the leaf or frame gives the original ending. Unclip it
+and nothing has been published. The short route and ordinary READ
+commands still work without visiting Ivo.

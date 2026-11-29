@@ -1019,6 +1019,7 @@ breath from one tap goes out in three parts.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/bell-grew-leaves/test/test_walkthrough_companion.lua
+  books/bell-grew-leaves/test/test_walkthrough_crooked_leaf.lua
   books/bell-grew-leaves/test/test_walkthrough_field_routes.lua
   books/bell-grew-leaves/test/test_walkthrough_practice_leaf.lua
   books/bell-grew-leaves/test/test_walkthrough_qa.lua

@@ -254,8 +254,24 @@
         <TELL "You peek over the railing. It's a long way down to the market. You hold on tight." CR>)
        (<VERB? RUB>
         <TELL "The brass railing is warm from the sun and smooth from many hands." CR>)>>
+<ROUTINE BT-IVO-HEARS-LEAF ()
+ <COND (<NOT <HELD? ,LEAF>>
+        <TELL "Ivo looks at your empty hands. “I can listen if you bring it here,” he says." CR>)
+       (,WIDE-LOAN
+        <TELL "Ivo waits until you say the word. He spreads one hand in the space beside your name, then takes it away so you can see the space again. “Will you say it that slowly when they can all hear? Then I'll know when to answer.”" CR>)
+       (T
+        <TELL "Ivo tilts his head until you say the word. He leans round to look into the little box, then straightens. “I heard you,” he says. “But there's only room for your name. Did you mean to read it just for you?”" CR>)>
+ <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+ <RTRUE>>
+
 <ROUTINE LEAF-F ()
  <COND
+       (<AND <VERB? GIVE> <EQUAL? ,PRSO ,LEAF> <EQUAL? ,PRSI ,BT-IVO>>
+        <COND (,WIDE-LOAN
+               <TELL "Ivo steadies a corner when you hold it out. “I can help you carry it,” he says, “but don't put my name over yours.” He lets the corner go. You keep the page." CR>)
+              (T
+               <TELL "Ivo puts both hands in his pockets. “Then it would be just me, wouldn't it?” He keeps his hands there. You keep the page." CR>)>
+        <RTRUE>)
        (<VERB? LOOK-BEHIND>
         <COND (,WIDE-LOAN <TELL "The back is pale gold, with crease lines like the streets on a town map." CR>)
               (T <TELL "The back is packed with folds so tight there is hardly a smooth place to rest your thumb." CR>)>)
@@ -274,6 +290,13 @@
        (<VERB? READ>
         <COND (<IN? ,LEAF ,FRAME> <PUBLISH-LOAN>)
               (<IN? ,LEAF ,CASE> <TELL "Through the open door you can make out the word TOMORROW and one box for one name." CR>)
+              (<EQUAL? ,HERE ,BASIN>
+               <TELL "You read the one word, softly. Your voice reaches the gap in the wall. It is the water's way out, not a place where a whole market can see a page." CR>)
+              (<EQUAL? ,HERE ,TERRACE>
+               <COND (,WIDE-LOAN
+                      <TELL "You read toward the square. The word stays here on the page. The baker looks up, still holding her chair. From below she can see your face, but not the page slanting down in your hands. The reading frame would hold it up for her." CR>)
+                     (T
+                      <TELL "You call, but the word stays here on the page. The baker looks up. The page would be too small to read from the square, even if you could turn it toward her. Her chair is still in her arms." CR>)>)
               (T <TELL "In small gold letters it says TOMORROW, just under your name. You read it softly. The word stays here instead of going out over the rooftops. It needs a place where everyone can see the page." CR>)>)
        (<VERB? SMELL>
         <TELL "It smells like the air just before morning: cool, clean, and a little like toast." CR>)
@@ -445,12 +468,14 @@
         <RTRUE>)>>
 
 <ROUTINE BT-IVO-F ()
- <COND (<VERB? TELL EXAMINE>
+ <COND (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>> <BT-IVO-HEARS-LEAF>)
+       (<VERB? TELL EXAMINE>
         <COND (<IN? ,BT-OPEN-TAG ,BT-NAME-RACK>
                <TELL "“I'm still going to learn to write my name,” Ivo says. He goes back to the wheel on his sleeve. “I just don't think the wood needs to know it.”" CR>)
               (<HELD? ,BT-OPEN-TAG>
                <TELL "Ivo looks at the two polished marks along the tag. “That's where you pull it out of the rack. The low slots don't have other people's paper stuck in them.”" CR>)
-              (T <TELL "Ivo holds up his sleeve. “I could write the whole thing this morning. Now the last letter won't stay put.”" CR>)>)
+              (,ON-LOAN <TELL "Ivo holds up his sleeve. “I could write the whole thing this morning. Now the last letter won't stay put.”" CR>)
+              (T <TELL "Ivo holds up his sleeve. “I can do the I and the v without looking. The o is the part I get too pleased with.” He draws one round letter, slowly." CR>)>)
        (<VERB? HELLO>
         <TELL "“Hello.” Ivo holds up his sleeve so you can see where the wheel starts." CR>)
        (<VERB? LISTEN>

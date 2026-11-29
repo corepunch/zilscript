@@ -4,7 +4,7 @@ Blackout at Meridian
 98 playable rooms; 175 objects exercised through the parser (112 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
-The transcript uses test dice where the story has checks; live rolls can differ.
+
 
 Play: lua5.4 main.lua --text books.blackout-at-meridian.blackout-at-meridian
 
@@ -25,9 +25,6 @@ In Meridian's emergency dispatch office, a fresh red pencil mark on the duty boa
 circles the bridge. Every other building you can see through the window is dark. The
 street door leads north to Meridian Bridge.
 
-> status
-Health 90 of 90, Karma 50.
-
 > north
 You are on Meridian Bridge, in the full force of the rain. The front carriage of a
 tram hangs through the broken rails. Every time it swings, the overhead cable pulls a
@@ -37,24 +34,19 @@ rails. The relay station stands at the east end of the bridge, but the passenger
 first. A bright orange rescue strap lies by the nearest rail. Dispatch is back to the
 south.
 
-> examine front tram
-The front carriage has jumped the rails and hangs nose-down over the river. Only the
-cable holds it. People are still inside, waving at you.
+> take rescue strap
+Taken.
 
-> rescue front tram
-Agility check. Rank 40; d100 1; failure.
-Challenge 20; needs success.
-The cable slips and the carriage lurches. A passenger cries out; you take a hit, but
-the crew braces its net below. You can try again, or steady the tram with the orange
-strap first. (Health 85 of 90.)
+> tie strap to rails
+You clip one hook to the tram's grab bar and the other to a solid rail. The carriage
+stops swinging. Below you, the chief moves the net underneath the children and gives
+you a thumbs-up.
 
-> rescue front tram
-Agility check. Rank 40; d100 34; success.
-Challenge 20; needs success.
+> rescue passengers
 You steady the carriage and pass the passengers down, one by one, to the crew's net.
 The last of them, a boy in a yellow raincoat, holds your hand until both his boots are
-on the ground. Then he taps your glove twice. (Karma +10.) The way east to the relay
-station is open.
+on the ground. Then he taps your glove twice. The way east to the relay station is
+open.
 
 > east
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
@@ -64,26 +56,28 @@ juts out beside the door. A maintenance passage leads south to the lower hoist
 landing. An emergency kit is clipped to the wall beside the door, which leads back
 west to the bridge.
 
-> examine relay console
+> examine console
 The ready lamp shines above a single manual bypass lever. The district screens are
-dark. Pull the lever to take control of the relay. The drone hovers between you and
-it. You could fight it first, taking its return fire, or risk a Reason check to reach
-the lever directly.
-Challenge 20; needs strong success.
+dark. Pull the lever to take control of the relay. The guard drone hovers where you
+need to stand. Its eye swivels every time the inspection lamp moves.
 
-> disable relay console
-Reason check. Rank 20; d100 94; strong success.
-Challenge 20; needs strong success.
+> turn inspection lamp
+You swing the lamp toward the far wall. The patch of light skates across the concrete.
+The red eye follows it, then stays there, searching the wall. The lever is clear.
+
+> pull lever
+You reach the lever while the drone searches the wall. As the bypass takes over, it
+folds its rotors and settles to the floor without a shot.
 The console wakes. The guard's last order was to hold the relay until the streets were
 clear. The crews need to clear both district feeds before the city can take power. The
-rescue crew opens the river stairs west from the bridge. (Karma +20.)
+rescue crew opens the river stairs west from the bridge.
 
 > west
 You are on Meridian Bridge, in the full force of the rain. The empty tram still hangs
 through the broken rails from its overhead cable, but its passengers are safe with the
 rescue crew below. The relay station stands at the east end of the bridge, its door
-forced open, and the way east is clear. The river stairs are open to the west.
-Dispatch is back to the south.
+forced open, and the way east is clear. The orange strap holds the tram steady. The
+river stairs are open to the west. Dispatch is back to the south.
 
 > west
 Water carries a paper cup across the bottom step. Look at the flood gauge to see how
@@ -142,6 +136,10 @@ the bay intercom to coordinate the lift.
 > south
 Rain ticks on the roof of the quay shelter. A quay manifest is clipped up out of the
 spray. The cabin is north, the stairs east and the footway west.
+There is a deckhand here.
+
+The last pair of boots leaves the quay. Inez walks at the head, following the white
+side of the detour board.
 
 > read quay manifest
 Inez signed in. Her notes say Mara is holding the clinic together and Tomas is looking
@@ -152,6 +150,10 @@ something to bridge the last gap below the stalls.
 The footway arch is just high enough to walk under. A detour board is propped where
 the paving starts to tilt. The shelter is east and the triage junction west. A stair
 goes down to a covered cut.
+There is a deckhand here.
+
+A wet sleeve brushes the incident board. Inez checks that the last of the crew has
+made the junction before she points north.
 
 > read detour board
 The sign marks a dry walk to Triage Junction west. From there the clinic is north and
@@ -170,6 +172,7 @@ Crew: clinic. Clinic roof: unconfirmed. Market roof: unconfirmed.
 The clinic bay has an intercom and a hand pump. Inez is waiting to hear from the
 intercom before her crew lifts the ramp north. Triage Junction is south. The rain
 porch is east.
+There is a deckhand here.
 
 > use bay intercom
 Inez answers through the intercom. The crew raises the ramp together. You hear Mara
@@ -240,6 +243,7 @@ now.
 The city drops away behind a roof plate bolted to the parapet. From here the market
 looks as close as the clinic's other wing. The stairs are south. The roof annex is
 west, beyond the crossing.
+There is a deckhand here.
 
 > read roof plate
 The roof plate lists an insulated link for the Heights booster. A stud beside the
@@ -456,8 +460,6 @@ Your radio crackles. “Dispatch to the bridge. We can see the lights.”
 
 THE END: THE LIGHTS OF MERIDIAN
 
-Health 85 of 90, Karma 80.
-
 OPTIONAL SCENE: Save the passengers and reach the relay without a roll
 ----------------------------------------------------------------------
 Start a new game for this separate route.
@@ -486,8 +488,8 @@ you a thumbs-up.
 > rescue passengers
 You steady the carriage and pass the passengers down, one by one, to the crew's net.
 The last of them, a boy in a yellow raincoat, holds your hand until both his boots are
-on the ground. Then he taps your glove twice. (Karma +10.) The way east to the relay
-station is open.
+on the ground. Then he taps your glove twice. The way east to the relay station is
+open.
 
 > east
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
@@ -510,7 +512,7 @@ You reach the lever while the drone searches the wall. As the bypass takes over,
 folds its rotors and settles to the floor without a shot.
 The console wakes. The guard's last order was to hold the relay until the streets were
 clear. The crews need to clear both district feeds before the city can take power. The
-rescue crew opens the river stairs west from the bridge. (Karma +20.)
+rescue crew opens the river stairs west from the bridge.
 
 ROOM SAMPLER
 ------------
@@ -549,9 +551,9 @@ rails. The relay station stands at the east end of the bridge, but the passenger
 first. A bright orange rescue strap lies by the nearest rail. Dispatch is back to the
 south.
 
-> examine front tram
-The front carriage has jumped the rails and hangs nose-down over the river. Only the
-cable holds it. People are still inside, waving at you.
+> listen to rescue crew
+Two knocks climb the rail from below. The boy in the yellow raincoat has his knuckles
+on a rail post. He waits, looking up at you.
 
 Relay Station
 ~~~~~~~~~~~~~
@@ -563,12 +565,10 @@ juts out beside the door. A maintenance passage leads south to the lower hoist
 landing. An emergency kit is clipped to the wall beside the door, which leads back
 west to the bridge.
 
-> examine relay console
+> examine console
 The ready lamp shines above a single manual bypass lever. The district screens are
-dark. Pull the lever to take control of the relay. The drone hovers between you and
-it. You could fight it first, taking its return fire, or risk a Reason check to reach
-the lever directly.
-Challenge 20; needs strong success.
+dark. Pull the lever to take control of the relay. The guard drone hovers where you
+need to stand. Its eye swivels every time the inspection lamp moves.
 
 River Stairs
 ~~~~~~~~~~~~
@@ -612,6 +612,10 @@ Quay Shelter
 > south
 Rain ticks on the roof of the quay shelter. A quay manifest is clipped up out of the
 spray. The cabin is north, the stairs east and the footway west.
+There is a deckhand here.
+
+The last pair of boots leaves the quay. Inez walks at the head, following the white
+side of the detour board.
 
 > read quay manifest
 Inez signed in. Her notes say Mara is holding the clinic together and Tomas is looking
@@ -624,6 +628,10 @@ Footway Arch
 The footway arch is just high enough to walk under. A detour board is propped where
 the paving starts to tilt. The shelter is east and the triage junction west. A stair
 goes down to a covered cut.
+There is a deckhand here.
+
+A wet sleeve brushes the incident board. Inez checks that the last of the crew has
+made the junction before she points north.
 
 > read detour board
 The sign marks a dry walk to Triage Junction west. From there the clinic is north and
@@ -646,6 +654,7 @@ Ambulance Bay
 The clinic bay has an intercom and a hand pump. Inez is waiting to hear from the
 intercom before her crew lifts the ramp north. Triage Junction is south. The rain
 porch is east.
+There is a deckhand here.
 
 Receiving Ramp
 ~~~~~~~~~~~~~~
@@ -693,6 +702,7 @@ Clinic Roof
 The city drops away behind a roof plate bolted to the parapet. From here the market
 looks as close as the clinic's other wing. The stairs are south. The roof annex is
 west, beyond the crossing.
+There is a deckhand here.
 
 > read roof plate
 The roof plate lists an insulated link for the Heights booster. A stud beside the
@@ -1454,6 +1464,7 @@ The gate stays latched until the warden can confirm the low step is clear. The s
 arm is where he can see it from this side.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
+  books/blackout-at-meridian/test/test_walkthrough_anonymous_rescue.lua
   books/blackout-at-meridian/test/test_walkthrough_city.lua
   books/blackout-at-meridian/test/test_walkthrough_coat_ramp.lua
   books/blackout-at-meridian/test/test_walkthrough_endings.lua

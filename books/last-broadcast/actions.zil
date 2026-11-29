@@ -633,7 +633,11 @@
 
 <ROUTINE LB-KITCHEN-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the station kitchen, the only warm room in the building. A kettle ticks on the range, and the window over the sink is black with rain. Edith Shaw, the island's doctor, sits at the scrubbed table, where two cups of tea have gone cold. ">
+		<TELL "You are in the station kitchen, the only warm room in the building. A kettle ticks on the range, and the window over the sink is black with rain. Edith Shaw, the island's doctor, sits at the scrubbed table. ">
+		<COND (<AND <EQUAL? ,LB-TEA-SCENE 3> <IN? ,LB-BLUE-CUP ,LB-KITCHEN>> <TELL "A spoon stands in her cup; the blue one is back beside it, empty. ">)
+			(<AND <EQUAL? ,LB-TEA-SCENE 2> <IN? ,LB-BLUE-CUP ,LB-KITCHEN>> <TELL "A spoon stands in her tea. The blue cup is here too, empty. ">)
+			(<IN? ,LB-BLUE-CUP ,LB-KITCHEN> <TELL "Two cups of tea have gone cold. A blue one sits nearest your hand. ">)
+			(T <TELL "A single cup has gone cold beside a pale ring in the wood. ">)>
 		<COND (<FSET? ,LB-BAG ,OPENBIT> <TELL "Her medical bag stands open at her elbow.">)
 			(T <TELL "Her medical bag rests at her elbow, its clasp shut.">)>
 		<TELL " The hall is back to the east, and a door to the west leads to the telegraph room." CR> <RTRUE>)>>
@@ -1114,15 +1118,19 @@
 	<COND (<LB-MANNERS ,LB-RUTH> <RTRUE>)
 		(<VERB? EXAMINE>
 		<TELL "Ruth Bell has the trained stillness of an announcer whose next line will ruin someone. Ask her about the microphone, the broadcast, or Vane." CR>
+		<COND (<HELD? ,LB-BLUE-CUP> <TELL "She catches sight of the blue cup and puts her free hand flat on the felt-lined ledge." CR>)>
 		<COND (,LB-RUTH-CLEARED <TELL "She has stopped watching the red lamp. When you are ready, she will make the station's first honest announcement tonight." CR>)> <RTRUE>)
 		(<VERB? TELL>
-			<COND (<EQUAL? ,PRSI ,LB-MICROPHONE>
+			<COND (<EQUAL? ,PRSI ,LB-TEA-TOPIC ,LB-BLUE-CUP> <LB-RUTH-TEA-TOPIC>)
+				(<EQUAL? ,PRSI ,LB-MICROPHONE>
 				<TELL "“Ada asked me to leave the lamp on. I did. Vane wouldn’t come: at 9:16 I left him alive, then broke a glass in the kitchen. Edith dressed my hand.” Ruth rubs a fleck of felt from the stamped plate. “I thought the red meant live. It says HEATER. Funny how small a word can get when you don’t want to read it.”" CR>)
 				(<EQUAL? ,PRSI ,LB-DISC ,LB-BROADCAST>
 					<COND (,LB-RUTH-CLEARED <TELL "Ruth leans to the grille, then steps away from it. “Six minutes of her voice. I never saw her at the microphone during the appeal; I only heard her. That leaves her enough time to go below and come back. Put that in your notes, not ‘Ruth saw Ada.’”" CR>)
 						(T <TELL "“I heard Ada all through the appeal.” Ruth turns towards the microphone as if someone were about to speak into it. “I was in the kitchen. If you bring me the recording, ask me what I recognise. Don’t ask me where she sat.”" CR>)>)
 				(<EQUAL? ,PRSI ,LB-VANE> <TELL "“At 9:16 I left him alive in the office. Edith saw me enter the kitchen straight away. At 9:21 I left her there and found him dead. He owed us wages. That doesn't make what happened a pay rise.”" CR>)
 				(T <TELL "“Ask me about the microphone, the broadcast, or Vane. I can tell you what I saw. What I heard appears more troublesome.”" CR>)> <RTRUE>)
+		(<AND <VERB? SHOW GIVE> <EQUAL? ,PRSO ,LB-BLUE-CUP> <EQUAL? ,PRSI ,LB-RUTH>>
+		 <LB-RUTH-CUP>)
 		(<VERB? SHOW GIVE> <LB-SHOW>)
 		(<VERB? ACCUSE> <LB-ACCUSE>)
 		(<VERB? LISTEN>
@@ -1134,15 +1142,21 @@
 <ROUTINE LB-EDITH-F ()
 	<COND (<LB-MANNERS ,LB-EDITH> <RTRUE>)
 		(<VERB? EXAMINE>
-		<TELL "Edith Shaw is washing her hands by rubbing them together, without water. Her medical bag is within reach. Ask about the bag, the broadcast, or Vane." CR>
+		<COND (<EQUAL? ,LB-TEA-SCENE 3>
+			<TELL "Both Edith's hands lie open on the table. The empty chair is drawn out." CR>)
+			(T <TELL "Edith Shaw is washing her hands by rubbing them together, without water." CR>)>
+		<TELL "Her medical bag is within reach. Ask about the bag, the broadcast, Vane, or the tea." CR>
 		<COND (,LB-EDITH-CLEARED <TELL "Now that the patient is named, she has the plain impatience of a doctor kept from useful work." CR>)> <RTRUE>)
 		(<VERB? TELL>
-			<COND (<EQUAL? ,PRSI ,LB-BAG ,LB-DRESSING>
+			<COND (<EQUAL? ,PRSI ,DETAIL-CUPS ,LB-BLUE-CUP> <LB-EDITH-TEA-TOPIC>)
+				(<EQUAL? ,PRSI ,LB-BAG ,LB-DRESSING>
 				<COND (,LB-EDITH-CLEARED <TELL "“Ruth's cut hand, from 9:16 to 9:21. She was beside me throughout the appeal until she went to fetch Vane. We were both afraid he would dismiss her for breaking the glass. A splendid standard for an employer.”" CR>)
 					(T <TELL "“The blood in my bag belongs to a patient. You may inspect it. I will not make medical privacy look less suspicious merely to suit you.”" CR>)>)
 				(<EQUAL? ,PRSI ,LB-BROADCAST> <TELL "“I heard the appeal from the kitchen. Ruth came in at 9:16, before it started, and stayed until 9:21. A voice through a wall is not a medical observation of its owner.”" CR>)
 				(<EQUAL? ,PRSI ,LB-VANE> <TELL "“He threatened to expose my treatment of union men who could not pay. There was nothing unlawful in treating them; he only needed their next employers to know. He was alive when Ruth left him at 9:16. The clock is irrelevant to the wound.”" CR>)
 				(T <TELL "“Ask about the medical bag, the broadcast, or Vane. You may examine the bag. I would prefer a fact to an insinuation.”" CR>)> <RTRUE>)
+		(<AND <VERB? SHOW GIVE> <EQUAL? ,PRSO ,LB-BLUE-CUP> <EQUAL? ,PRSI ,LB-EDITH>>
+		 <LB-EDITH-CUP>)
 		(<VERB? SHOW GIVE> <LB-SHOW>)
 		(<VERB? ACCUSE> <LB-ACCUSE>)
 		(<VERB? LISTEN> <TELL "She is breathing slowly and deliberately, the way she would tell a frightened patient to." CR> <RTRUE>)
@@ -1258,7 +1272,7 @@
 			<COND (<NOT ,LB-RECONSTRUCTED> <TELL "Ada waits. A theory needs a reconstructed sequence, not a collection of suspicions. Consult your casebook and reconstruct it before making this charge." CR>)
 				(T <SETG LB-WON T>
 				<TELL "“The voice stayed here,” you say. “You did not.”|Ada looks once at the heel repair. “I recorded an appeal to save the place. Then he said he would burn my father's name with the accounts. I started the disc because I knew what I was going to do. Not because the machine failed. Because it worked.”|She describes the counterweight, the hatch, and the spanner returned at nine-twenty. You write the admission beneath the facts which earned it. The ledger will go to the workers; the rest goes to the police. You tear the carbon copy carefully along its perforation, leaving Ada's confession attached to the evidence. Neither fact cancels the other.|Ruth makes one last announcement. No music, no rehearsal: Julian Vane is dead; the station will remain silent until morning. Outside, the gulls have returned. They have nothing prepared.||THE LAST BROADCAST -- CASE SOLVED.||" >
-				<LX-CODA> <FINISH>)>)
+				<LB-TEA-CODA> <LX-CODA> <FINISH>)>)
 		(T <TELL "Accuse a person, with evidence sufficient to withstand an answer." CR>)>
 	<RTRUE>>
 
@@ -1383,6 +1397,12 @@
 
 <ROUTINE DETAIL-CUPS-F ()
 	<COND
+		(<AND <VERB? EXAMINE> <EQUAL? ,LB-TEA-SCENE 3> <IN? ,LB-BLUE-CUP ,LB-KITCHEN>>
+		 <TELL "Edith's spoon is still in her cup. The blue one is empty, with its handle turned toward the pulled-out chair." CR> <RTRUE>)
+		(<AND <VERB? EXAMINE> <EQUAL? ,LB-TEA-SCENE 2> <IN? ,LB-BLUE-CUP ,LB-KITCHEN>>
+		 <TELL "Her own tea is untouched. The empty blue cup is nearby, where you put it." CR> <RTRUE>)
+		(<AND <VERB? EXAMINE> <NOT <IN? ,LB-BLUE-CUP ,LB-KITCHEN>>>
+		 <TELL "A spoon stands in Edith's cold tea. The pale ring beside it belongs to the blue cup." CR> <RTRUE>)
 		(<VERB? SMELL> <TELL "Stewed tea, gone cold and bitter." CR> <RTRUE>)
 		(<VERB? DRINK DRINK-FROM TAKE> <TELL "Cold, stewed, and not yours. You leave Edith's tea where it is." CR> <RTRUE>)
 		(<VERB? RUB> <TELL "Stone cold, both of them." CR> <RTRUE>)>>
@@ -2044,3 +2064,89 @@
        (<AND <HERE? LB-FAR-SOCKET> <EQUAL? ,PRSO ,LB-FAR-SILL ,LB-DRIFT-BOARD>>
         <DO-WALK ,P?WEST>)
        (T <TELL "There is no prepared crossing there." CR> <RTRUE>)>>
+
+;"Edith's kitchen and Ruth's studio. This exchange has no evidence effects."
+<GLOBAL LB-TEA-SCENE 0>
+
+<ROUTINE LB-BLUE-CUP-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<G? ,LB-TEA-SCENE 1>
+               <TELL "There is a stain at the bottom of the empty cup in the shape of a little country. Around the handle the glaze has worn down to the clay." CR>)
+              (T <TELL "A blue cup with a chip opposite the handle. The tea in it has gone cold. Whoever usually holds it has worn a thumb-sized hollow in the glaze." CR>)>)
+       (<VERB? TOUCH RUB>
+        <TELL "The chip is rough. Turn the handle the other way and your lip would never find it." CR>)
+       (<VERB? DRINK DRINK-FROM>
+        <COND (<G? ,LB-TEA-SCENE 1> <TELL "The cup is empty." CR>)
+              (T <TELL "The tea is cold and not yours. You don't drink it." CR>)>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-EDITH-TEA-TOPIC ()
+ <COND (<EQUAL? ,LB-TEA-SCENE 3>
+        <TELL "Edith turns the blue handle toward the empty chair. “I'll put the kettle on again when they let her off. I can wait till she asks.”" CR>)
+       (<EQUAL? ,LB-TEA-SCENE 2>
+        <TELL "“Was she holding it herself?” Edith takes her hand off the bag clasp. “Good. I wanted to go and see. I didn't want to make her be seen.”" CR>)
+       (T <TELL "Edith stirs once, though the sugar has long since sunk. “Blue is Ruth's. She said she had to get back to the microphone. I put it where her hand would find it.” She looks at the silent cup. “She wasn't asked to leave it.”" CR>)>
+ <RTRUE>>
+
+<ROUTINE LB-RUTH-TEA-TOPIC ()
+ <COND (<G? ,LB-TEA-SCENE 1>
+        <TELL "“I wasn't thirsty,” Ruth says. Then, much more quietly, “Tell Edith I'll come down when I'm done here. I won't call it being seen to.”" CR>)
+       (<EQUAL? ,LB-TEA-SCENE 1>
+        <TELL "Ruth takes her hand off the microphone stand. “If you've brought it for me, the ledge is fine. I can pick it up. You don't have to see me do it.”" CR>)
+       (T <TELL "“I left mine where Edith put it,” says Ruth. Her hand closes around nothing. “It has a chip. She always turns it to the back.”" CR>)>
+ <RTRUE>>
+
+<ROUTINE LB-RUTH-CUP ()
+ <COND (<NOT <HELD? ,LB-BLUE-CUP>>
+        <TELL "The cup would have to be in your hand first." CR>)
+       (<VERB? SHOW>
+        <COND (<G? ,LB-TEA-SCENE 1>
+               <TELL "Ruth smiles without showing her teeth. “It's the right cup. It was the right cup before.”" CR>)
+              (T <SETG LB-TEA-SCENE 1>
+                 <TELL "Ruth turns the chip away from herself. “Does the cup have to say where I was, too?” She sees your hand still holding it. “If you've brought it for me, the ledge is fine.”" CR>)>)
+       (T <LB-SET-TEA-DOWN>)>
+ <RTRUE>>
+
+<ROUTINE LB-SET-TEA-DOWN ()
+ <COND (<NOT <AND <HELD? ,LB-BLUE-CUP> <HERE? LB-STUDIO>>>
+        <TELL "First take the cup and bring it within reach of the ledge." CR>)
+       (<G? ,LB-TEA-SCENE 1>
+        <MOVE ,LB-BLUE-CUP ,LB-STUDIO-LEDGE>
+        <TELL "You set the empty cup beside her. This time she just nods." CR>)
+       (T <MOVE ,LB-BLUE-CUP ,LB-STUDIO-LEDGE>
+          <COND (<EQUAL? ,LB-TEA-SCENE 1>
+                 <TELL "You leave the cup on the felt, with the chip to the back. Ruth waits until your hand is away. ">)
+                (<EQUAL? ,PRSI ,LB-RUTH>
+                 <TELL "Ruth takes the blue cup in her free hand and sets it on the felt. The other hand comes away from the stand. ">)
+                (T <TELL "You set the blue cup on the felt. For once nothing in the room clicks. ">)>
+          <SETG LB-TEA-SCENE 2>
+          <TELL "She slips one finger through the handle, then a second. “She turned it that way even when I didn't need her to.” There is only a swallow left. She finishes it and leaves the cup where it was. “Tell her I'll come downstairs when I'm done.”" CR>)>
+ <RTRUE>>
+
+<ROUTINE LB-EDITH-CUP ()
+ <COND (<NOT <HELD? ,LB-BLUE-CUP>>
+        <TELL "First take the cup in hand." CR>)
+       (<VERB? SHOW>
+        <COND (<G? ,LB-TEA-SCENE 1>
+               <TELL "Edith looks down at the empty cup. “That's Ruth's. I know. You can give it to me, if she's finished.”" CR>)
+              (T <TELL "“It's only her tea,” says Edith. She turns the chip away from you with the tip of her spoon." CR>)>)
+       (T <MOVE ,LB-BLUE-CUP ,LB-KITCHEN>
+          <COND (<EQUAL? ,LB-TEA-SCENE 2>
+                 <SETG LB-TEA-SCENE 3>
+                 <TELL "Edith puts the cup down beside her own. You pass on that Ruth will come downstairs when she's done. Edith draws out the empty chair with her foot, just one small scrape. “Then I'll sit here.” She doesn't touch her bag." CR>)
+                (T <TELL "Edith takes the cup and sets its chip toward the wall. “It can wait here.”" CR>)>)>
+ <RTRUE>>
+
+<ROUTINE LB-STUDIO-LEDGE-F ()
+ <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-STUDIO-LEDGE> <EQUAL? ,PRSO ,LB-BLUE-CUP>>
+        <LB-SET-TEA-DOWN>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,LB-BLUE-CUP ,LB-STUDIO-LEDGE>
+               <TELL "The blue cup stands on the felt, its chip turned toward the wall." CR>)
+              (T <TELL "The felt is there so an announcer can set something down without broadcasting the sound." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-TEA-CODA ()
+ <COND (<AND <EQUAL? ,LB-TEA-SCENE 3> <IN? ,LB-BLUE-CUP ,LB-KITCHEN>>
+        <TELL "After the announcement, Edith sets the kettle back on the range. She leaves the blue cup with the handle facing the empty chair." CR CR>)>>

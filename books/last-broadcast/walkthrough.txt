@@ -1,7 +1,7 @@
 The Last Broadcast
 ==================
 
-94 playable rooms; 118 objects exercised through the parser (104 with two or more verbs).
+94 playable rooms; 120 objects exercised through the parser (106 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -95,9 +95,10 @@ stairs climb up to the bunkroom, and the landing stage is back to the south.
 This is the broadcast studio, a small square room hung all round with brown felt to
 deaden the sound. In here the storm is only a pressure against the walls, and your own
 breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
-glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
-voice of an announcer. The hall is back to the west, and a door with a glass panel
-leads east into the control room. North lies Dubbing Walk.
+glowing at its collar. A felt-lined ledge runs under the inner wall. Ruth Bell waits
+beside it, murmuring to herself in the trained voice of an announcer. The hall is back
+to the west, and a door with a glass panel leads east into the control room. North
+lies Dubbing Walk.
 
 > examine ruth bell
 Ruth Bell has the trained stillness of an announcer whose next line will ruin someone.
@@ -311,13 +312,13 @@ stairs climb up to the bunkroom, and the landing stage is back to the south.
 > west
 You are in the station kitchen, the only warm room in the building. A kettle ticks on
 the range, and the window over the sink is black with rain. Edith Shaw, the island's
-doctor, sits at the scrubbed table, where two cups of tea have gone cold. Her medical
-bag rests at her elbow, its clasp shut. The hall is back to the east, and a door to
-the west leads to the telegraph room.
+doctor, sits at the scrubbed table. Two cups of tea have gone cold. A blue one sits
+nearest your hand. Her medical bag rests at her elbow, its clasp shut. The hall is
+back to the east, and a door to the west leads to the telegraph room.
 
 > examine edith shaw
-Edith Shaw is washing her hands by rubbing them together, without water. Her medical
-bag is within reach. Ask about the bag, the broadcast, or Vane.
+Edith Shaw is washing her hands by rubbing them together, without water.
+Her medical bag is within reach. Ask about the bag, the broadcast, Vane, or the tea.
 
 > open medical bag
 Edith turns the clasp for you. Beneath a spare roll of gauze is a bloodied dressing.
@@ -436,9 +437,10 @@ stairs climb up to the bunkroom, and the landing stage is back to the south.
 This is the broadcast studio, a small square room hung all round with brown felt to
 deaden the sound. In here the storm is only a pressure against the walls, and your own
 breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
-glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
-voice of an announcer. The hall is back to the west, and a door with a glass panel
-leads east into the control room. North lies Dubbing Walk.
+glowing at its collar. A felt-lined ledge runs under the inner wall. Ruth Bell waits
+beside it, murmuring to herself in the trained voice of an announcer. The hall is back
+to the west, and a door with a glass panel leads east into the control room. North
+lies Dubbing Walk.
 
 > east
 You are in the control room, next to the studio. Valves glow orange in their racks,
@@ -475,9 +477,10 @@ you take it again. The gramophone is ready to play.
 This is the broadcast studio, a small square room hung all round with brown felt to
 deaden the sound. In here the storm is only a pressure against the walls, and your own
 breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
-glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
-voice of an announcer. The hall is back to the west, and a door with a glass panel
-leads east into the control room. North lies Dubbing Walk.
+glowing at its collar. A felt-lined ledge runs under the inner wall. Ruth Bell waits
+beside it, murmuring to herself in the trained voice of an announcer. The hall is back
+to the west, and a door with a glass panel leads east into the control room. North
+lies Dubbing Walk.
 
 > east
 You are in the control room, next to the studio. Valves glow orange in their racks,
@@ -547,9 +550,10 @@ A playback stylus is in the gramophone.
 This is the broadcast studio, a small square room hung all round with brown felt to
 deaden the sound. In here the storm is only a pressure against the walls, and your own
 breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
-glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
-voice of an announcer. The hall is back to the west, and a door with a glass panel
-leads east into the control room. North lies Dubbing Walk.
+glowing at its collar. A felt-lined ledge runs under the inner wall. Ruth Bell waits
+beside it, murmuring to herself in the trained voice of an announcer. The hall is back
+to the west, and a door with a glass panel leads east into the control room. North
+lies Dubbing Walk.
 
 > show lacquer disc to ruth bell
 Ruth puts her thumbnail just shy of the timing mark and makes the gull’s two dry
@@ -754,9 +758,10 @@ Broadcast Studio
 This is the broadcast studio, a small square room hung all round with brown felt to
 deaden the sound. In here the storm is only a pressure against the walls, and your own
 breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
-glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
-voice of an announcer. The hall is back to the west, and a door with a glass panel
-leads east into the control room. North lies Dubbing Walk.
+glowing at its collar. A felt-lined ledge runs under the inner wall. Ruth Bell waits
+beside it, murmuring to herself in the trained voice of an announcer. The hall is back
+to the west, and a door with a glass panel leads east into the control room. North
+lies Dubbing Walk.
 
 > examine ruth bell
 Ruth Bell has the trained stillness of an announcer whose next line will ruin someone.
@@ -852,13 +857,13 @@ Station Kitchen
 > west
 You are in the station kitchen, the only warm room in the building. A kettle ticks on
 the range, and the window over the sink is black with rain. Edith Shaw, the island's
-doctor, sits at the scrubbed table, where two cups of tea have gone cold. Her medical
-bag rests at her elbow, its clasp shut. The hall is back to the east, and a door to
-the west leads to the telegraph room.
+doctor, sits at the scrubbed table. Two cups of tea have gone cold. A blue one sits
+nearest your hand. Her medical bag rests at her elbow, its clasp shut. The hall is
+back to the east, and a door to the west leads to the telegraph room.
 
 > examine edith shaw
-Edith Shaw is washing her hands by rubbing them together, without water. Her medical
-bag is within reach. Ask about the bag, the broadcast, or Vane.
+Edith Shaw is washing her hands by rubbing them together, without water.
+Her medical bag is within reach. Ask about the bag, the broadcast, Vane, or the tea.
 
 Telegraph Room
 ~~~~~~~~~~~~~~
@@ -1765,6 +1770,7 @@ The chalk is the colour of old bone. No square falls here while the lamp is hood
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/last-broadcast/test/test_walkthrough_acoustics.lua
   books/last-broadcast/test/test_walkthrough_adversarial.lua
+  books/last-broadcast/test/test_walkthrough_blue_cup.lua
   books/last-broadcast/test/test_walkthrough_districts.lua
   books/last-broadcast/test/test_walkthrough_drift_board.lua
   books/last-broadcast/test/test_walkthrough_oilskin.lua

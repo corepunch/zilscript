@@ -11,6 +11,10 @@
        (<EQUAL? ,HERE ,SN-GRATE> <PERFORM ,V?LISTEN ,SN-GRATE-PROP>)
        (<EQUAL? ,HERE ,SN-LENGTH> <PERFORM ,V?LISTEN ,SN-LENGTH-PROP>)
        (<EQUAL? ,HERE ,SN-DRAINPLUG> <PERFORM ,V?LISTEN ,SN-DRAINPLUG-PROP>)
+       (<EQUAL? ,HERE ,SN-GOODBYE-PANE>
+        <COND (<FSET? ,SN-GOODBYE-BAG ,INVISIBLE>
+               <TELL "The pane has no voice yet. You can hear the station around it." CR>)
+              (T <PERFORM ,V?LISTEN ,SN-GOODBYE-BAG>)>)
        (<EQUAL? ,HERE ,LOWER-PLATFORM> <PERFORM ,V?LISTEN ,PLATFORM-TRACK>)>
  <RTRUE>>
 
@@ -314,7 +318,10 @@
 
 <ROUTINE QUARANTINE-LATCH-F ()
  <COND (<VERB? EXAMINE>
-  <TELL "A grey latch marked QUARANTINE. Pressing it closes the berth and rings one signal back down the rail, telling its driver to brake and stay in yesterday. The train would be safe there, but it would never arrive here, and you would never see who is aboard." CR>)
+  <TELL "A grey latch marked QUARANTINE. Pressing it closes the berth and rings one signal back down the rail, telling its driver to brake and stay in yesterday. The train would be safe there, but it would never arrive here">
+  <COND (,SN-GOODBYE-MET
+         <TELL ". You would never see Nella or the child step off at this station." CR>)
+        (T <TELL ", and you would never see who is aboard." CR>)>)
        (<VERB? PUSH>
         <COND (<STATION-END-POSSIBLE>
           <SETG STATION-END 2>
@@ -443,6 +450,7 @@
           <TELL "You tap once, leave the breath you heard at the coin, and tap again. The driver answers on the low note. Then, on the high one, another hand answers. Neither tap asks you to move the berth." CR>)>>
 
 <ROUTINE SN-END-CODA ()
+ <SN-GOODBYE-CODA>
  <COND (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
         <TELL "Across the late docket, Venn has left both names blank and written TWO PEOPLE where the form asked for pieces. Whoever comes on shift can at least count them right." CR>)>
  <COND (<AND <EQUAL? ,STATION-END 1> ,SN-WEDGE-SEATED>
@@ -764,7 +772,11 @@
        (<VERB? LISTEN>
         <TELL "Paper crackles on the other end. “You did write your name on it,” says Nella to someone out of earshot. “Here. I've still got the wrapper.”" CR>
         <COND (,SN-CISTERN-DRAINED
-               <TELL "There's no second knock underneath her words now. “Whatever you got to stop rattling,” she says, “leave it that way.”" CR>)>)
+               <TELL "There's no second knock underneath her words now. “Whatever you got to stop rattling,” she says, “leave it that way.”" CR>)>
+        <COND (<EQUAL? ,SN-GOODBYE-CHOICE 1>
+               <TELL "“She has her word ready,” Nella says. “I haven't told her what to do with it.”" CR>)
+              (<EQUAL? ,SN-GOODBYE-CHOICE 2>
+               <TELL "“She showed me the way you did it,” says Nella. The wrapper goes quiet. “Palm flat. None of us has to speak.”" CR>)>)
        (<VERB? TAKE>
         <TELL "The signal carries her voice, not the rest of her." CR>)>>
 
@@ -2162,3 +2174,180 @@
         <COND (,SN-CISTERN-DRAINED
                <TELL "Two notes used to knock against each other here. Now the open arm lets the water away and leaves the heater quiet." CR>)
               (T <TELL "The fork's nearer arm is too flat to drain uphill. The second gives one hollow knock and waits." CR>)>)>>
+
+;"What a passenger wants to say is separate from what the operator must
+  decide. No turn clock, password, or irreversible gift buys a goodbye."
+<SYNTAX WAVE TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-WAVE>
+<SYNTAX SAY OBJECT (IN-ROOM) = V-SN-SAY-PANE>
+
+<GLOBAL SN-GOODBYE-MET <>>
+<GLOBAL SN-GOODBYE-TICKET-SEEN <>>
+<GLOBAL SN-GOODBYE-CHOICE 0>
+<GLOBAL SN-GOODBYE-WORD-HEARD <>>
+<GLOBAL SN-GOODBYE-HAND-SEEN <>>
+
+<ROUTINE SN-GOODBYE-PANE-F (CONTEXT)
+ <COND (<AND <EQUAL? .CONTEXT ,M-ENTER> ,LOOP-OBSERVED>
+        <FCLEAR ,SN-GOODBYE-NELLA ,INVISIBLE> <FCLEAR ,SN-GOODBYE-BAG ,INVISIBLE>
+        <COND (<NOT ,SN-GOODBYE-MET>
+               <SETG SN-GOODBYE-MET T>
+               <TELL "On the other side of the pane, Nella stops trying to take a schoolbag from a child. She props it on her knee instead, so the child can go on holding it." CR>)>
+        <RFALSE>)
+       (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The low sash is transparent even where the glass goes thick at its frame. ">
+        <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT> <TELL "A gap under it lets words through. ">)
+              (T <TELL "It is shut. A hand on either side would still be visible. ">)>
+        <COND (<FSET? ,SN-GOODBYE-NELLA ,INVISIBLE>
+               <TELL "Your coat is the only movement in the glass. ">)
+              (<EQUAL? ,SN-GOODBYE-CHOICE 1>
+               <TELL "Nella leans just far enough away to let the child try a word without anyone supplying it. ">)
+              (<EQUAL? ,SN-GOODBYE-CHOICE 2>
+               <TELL "Beside Nella a small hand rests palm out, no longer clenched around the bag. ">)
+              (T <TELL "Nella is waiting beside a child whose schoolbag has one buckle done up and one undone. ">)>
+        <TELL "There is a little goodbye card on this side. West is Palm Gallery; a stair goes down to the Old Signal Room." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-GOODBYE-WAVE ()
+ <COND (<EQUAL? ,SN-GOODBYE-CHOICE 2>
+        <TELL "The child knows the sign now. This time both your hands get there together." CR>)
+       (,SN-GOODBYE-HAND-SEEN
+        <SETG SN-GOODBYE-CHOICE 2>
+        <TELL "You put your hand back against the low pane. Nella makes room for the sign you already know." CR>)
+       (T <SETG SN-GOODBYE-CHOICE 2> <SETG SN-GOODBYE-HAND-SEEN T>
+          <TELL "You hold your palm low, where it won't look like a command. After a moment the child takes one hand off the bag and copies you. Nella doesn't ask her to say anything." CR>)>>
+
+<ROUTINE SN-GOODBYE-SAY ()
+ <COND (<NOT <FSET? ,SN-GOODBYE-SASH ,OPENBIT>>
+        <TELL "Your words end against the glass. Raise the low sash if you want her to hear, or wave where her eyes can find you." CR>)
+       (,SN-GOODBYE-WORD-HEARD
+        <SETG SN-GOODBYE-CHOICE 1>
+        <TELL "Nella nods, but does not ask the child to practice the word again." CR>)
+       (T <SETG SN-GOODBYE-CHOICE 1> <SETG SN-GOODBYE-WORD-HEARD T>
+          <TELL "“One word, then,” says Nella, and stops there. The child tries a longer breath first. “Home,” she says, not quite to you and not quite to herself. “That's all I want to say when we get there.”" CR>)>>
+
+<ROUTINE V-SN-SAY-PANE ()
+ <COND (<AND <EQUAL? ,HERE ,SN-GOODBYE-PANE>
+             <EQUAL? ,PRSO ,SN-GOODBYE-CARD>
+             <NOT <FSET? ,SN-GOODBYE-NELLA ,INVISIBLE>>>
+        <SN-GOODBYE-SAY>)
+       (T <V-SAY>)>>
+
+<ROUTINE SN-GOODBYE-NELLA-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-GOODBYE-NELLA> <VERB? SN-SHOW GIVE>>
+        <COND (<VERB? GIVE>
+               <TELL "Nella touches the inside of the pane with two fingers. She can see what you have, but there is nowhere to pass it through." CR>)
+              (<NOT <EQUAL? ,PRSO ,SN-DRAWER-PROP>>
+               <TELL "Nella tries to match that shape to something in the cab. Then she shakes her head, once." CR>)
+              (<NOT <HELD? ,SN-DRAWER-PROP>>
+               <TELL "You need the paper in your hand to hold it up to the light." CR>)
+              (T <SETG SN-GOODBYE-TICKET-SEEN T>
+                 <COND (,SN-TICKET-DATED
+                        <TELL "Nella reads one date and then the other. She puts her finger by the pencilled words to cover the glare. You can read her lips: “You did leave the cups out.” She turns her own hand to show the child where to look. The ticket stays with you." CR>)
+                       (T <TELL "Nella recognizes her pencilled line about the tea things. She touches that part of the glass. The child peers over her arm, interested in the handwriting rather than the cancellation stamp." CR>)>)>)
+       (<AND <VERB? WAVE> <OR <EQUAL? ,PRSO ,SN-GOODBYE-NELLA>
+                             <EQUAL? ,PRSI ,SN-GOODBYE-NELLA>>>
+        <SN-GOODBYE-WAVE>)
+       (<EQUAL? ,PRSI ,SN-GOODBYE-NELLA> <RFALSE>)
+       (<VERB? EXAMINE>
+        <TELL "There is the little streak on her collar where the cab microphone rubbed. Nella sees you looking and shifts her knee again, to give the bag more room." CR>)
+       (<VERB? TELL HELLO>
+        <COND (<EQUAL? ,PRSI ,SN-GOODBYE-CARD> <SN-GOODBYE-SAY>)
+              (<NOT <FSET? ,SN-GOODBYE-SASH ,OPENBIT>>
+               <TELL "Nella can see your lips move, but all you hear on this side is your own voice. She touches the low sash, then holds her palm where you can see it." CR>)
+              (<EQUAL? ,SN-GOODBYE-CHOICE 1>
+               <TELL "“Home,” Nella repeats, not as an order. “She chose it. Let her have it when there's room to hear it.”" CR>)
+              (<EQUAL? ,SN-GOODBYE-CHOICE 2>
+               <TELL "“You don't have to say it now,” Nella tells the child. “Keep your hand there if you like.”" CR>)
+              (,SN-GOODBYE-TICKET-SEEN
+               <TELL "“I wasn't asking for a name on the call ticket,” Nella says. “Just somewhere to put a cup.” She looks down. “Would you like to ask her about saying goodbye?”" CR>)
+              (T <TELL "“Last thing I need is another instruction,” Nella says. Her thumb works the loose buckle without looking. “Ask about goodbye if you want to hear her word, or give her a wave. You don't have to decide the berth in here.”" CR>)>)
+       (<VERB? LISTEN>
+        <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT>
+               <TELL "The loose buckle makes a thin sound against the glass. Nella lets it ring instead of fastening it for her." CR>)
+              (T <TELL "Through the closed sash you hear the station, not the cab. Two people on the other side are quiet enough to watch." CR>)>)
+       (<VERB? TAKE ATTACK RUB>
+        <TELL "There is glass here. What goes through it is a look, not a hand." CR>)>>
+
+<ROUTINE SN-GOODBYE-SASH-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The handle is lower than the adult handprint. You can raise it for speech or leave it shut and still see a hand." CR>)
+       (<VERB? LOOK-INSIDE LOOK-BEHIND>
+        <COND (<FSET? ,SN-GOODBYE-NELLA ,INVISIBLE>
+               <TELL "Behind your own reflection, the next pane has no light of its own." CR>)
+              (T <TELL "You can see the worn place on Nella's cuff and both buckles of the child's bag. Even when it is shut, the glass doesn't hide hands." CR>)>)
+       (<VERB? LISTEN>
+        <COND (<FSET? ,SN-GOODBYE-BAG ,INVISIBLE>
+               <TELL "The glass keeps the platform bell out, except for its very last edge." CR>)
+              (T <PERFORM ,V?LISTEN ,SN-GOODBYE-BAG>)>)
+       (<VERB? OPEN RAISE>
+        <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT>
+               <TELL "The gap is already wide enough for a word." CR>)
+              (T <FSET ,SN-GOODBYE-SASH ,OPENBIT>
+                 <TELL "You lift the sash the width of one finger.">
+                 <COND (<FSET? ,SN-GOODBYE-NELLA ,INVISIBLE>
+                        <TELL " Your own breath sounds nearer.">)
+                       (T <TELL " There is the sound of a zipper coming to its stop. Nella leaves the pause open.">)>
+                 <CRLF>)>)
+       (<VERB? CLOSE LOWER>
+        <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT>
+               <FCLEAR ,SN-GOODBYE-SASH ,OPENBIT>
+               <TELL "You lower the sash. A palm would still show through the glass." CR>)
+              (T <TELL "The sash is already down." CR>)>)>>
+
+<ROUTINE SN-GOODBYE-CARD-F ()
+ <COND (<VERB? READ EXAMINE>
+        <TELL "In two hands: RAISE THE SASH TO HEAR A WORD. ASK ABOUT GOODBYE. OR WAVE LOW, WITH YOUR PALM OPEN." CR>)
+       (<VERB? TAKE>
+        <TELL "Someone has put a pin through each corner, to leave it at the right height." CR>)>>
+
+<ROUTINE SN-GOODBYE-MITTEN-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "One of its thumbs was patched before either of the fingertips. A new grey stitch holds a loose end, but does not try to match the wool." CR>)
+       (<VERB? LOOK-UNDER>
+        <TELL "The low hook's screw shows barely a finger above the wall. A little coat would have hung there without dragging." CR>)>>
+
+<ROUTINE SN-GOODBYE-TREAD-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The near side has the shallow marks people leave when they wait without putting a heel down." CR>)
+       (<VERB? CROSS>
+        <TELL "You walk the length of the tread. Outside, the bell goes on; it doesn't have to cover the sound of you." CR>)
+       (<VERB? LOOK-UNDER>
+        <TELL "The edge is bonded to the stone. There is no cold space for a foot to catch in." CR>)>>
+
+<ROUTINE SN-GOODBYE-CHAIR-F ()
+ <COND (<VERB? CLIMB-ON BOARD>
+        <TELL "You sit just long enough for the high pane to leave your line of sight. At this height you can see the rail on both sides of the window, not just your own reflection." CR>)
+       (<VERB? LOOK-UNDER>
+        <TELL "The little mirror catches two faces at once if the nearer one bends down. It could have been put there to let a child see when somebody was looking back." CR>)
+       (<VERB? EXAMINE RUB>
+        <TELL "The hinge was worn nearly through before somebody turned it over and used the other side." CR>)>>
+
+<ROUTINE SN-GOODBYE-PALMS-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The lower print shows every finger. In the upper one a thumb has been lifted, as if the person had something else to hold." CR>)
+       (<VERB? LISTEN>
+        <COND (,LOOP-OBSERVED
+               <TELL "From the shared pane to the east: one knock that sounds like it was made from the inside of a glove." CR>)
+              (T <TELL "A single dry noise. It might be a knuckle, if it weren't so much like the glass cooling." CR>)>)>>
+
+<ROUTINE SN-GOODBYE-CODA ()
+ <COND (<EQUAL? ,SN-GOODBYE-CHOICE 1>
+        <COND (<EQUAL? ,STATION-END 1>
+               <TELL "At the bottom step, the child tries the one word she chose for arriving. “Home.” Nella waits for her to finish before lifting the bag." CR>)
+              (T <TELL "Just before the rail cools, a voice finds the gap after the answering note. “Home,” says the child, as if this will now be true on that side instead." CR>)>)
+       (<EQUAL? ,SN-GOODBYE-CHOICE 2>
+        <COND (<EQUAL? ,STATION-END 1>
+               <TELL "Through a clearing in the carriage window, you get the same small flat hand. The child puts it down only when she can reach the bottom step." CR>)
+              (T <TELL "You don't ask for a second answer. In the last light from the shared pane, a small palm stays up until the train has gone." CR>)>)>>
+
+<ROUTINE SN-GOODBYE-BAG-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE>
+        <TELL "One buckle has scratched a pale circle in the glass. The other strap is pulled tight over something square you can't see.">
+        <COND (<EQUAL? ,SN-GOODBYE-CHOICE 2> <TELL " Only one hand is gripping it now.">)>
+        <CRLF>)
+       (<VERB? OPEN TAKE RUB>
+        <TELL "The bag is on the other side of the pane. You can't reach the strap without asking the child to put it down." CR>)
+       (<VERB? LISTEN>
+        <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT>
+               <TELL "The loose buckle hits the glass once. You can hear the space after it." CR>)
+              (T <TELL "You see the buckle touch the glass but you don't hear it with the sash down." CR>)>)>>

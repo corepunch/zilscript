@@ -72,3 +72,18 @@ bench, and conversation make this an optional ten-minute detour. The
 authored route checks eight interacting props and both arrival routes,
 including leaving a pending tide offstage, restoring it, and recovering
 the same cork without the moment of arrival.
+
+## Before the bell
+
+The tally sheet can be read as a record or lifted by its loose corner to
+feel where two hands pressed on it. Both reveal the scratched-out K. R.
+and the player's own margin note; merely rubbing the damaged paper
+does not. Kit will ask you to read first, then tell you what it felt like
+to wait for you to speak.
+
+Once the lens lights the empty berth, a knuckle on the witness bell and
+a hand against the clapper brake let you try each kind of attention
+without choosing an ending. Kit faces the lamps when the bell sounds
+and turns his attention back to you when you touch the brake. You can
+change your mind in either direction. Ringing or drawing the brake
+still closes the story just as before.

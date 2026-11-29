@@ -606,10 +606,7 @@
         <MSG-CONSOLE-EXAMINE>
         <COND (<MD-DRONE-WATCHING-WALL?>
                <TELL " The drone is watching the light on the far wall. You can reach the lever while it looks away" ,PERIOD>)
-              (<NOT ,DISABLED>
-               <MSG-CONSOLE-EXAMINE-NOT-DISABLED> <CRLF>
-               <FASERIP-CHALLENGE ,CONSOLE-INTENSITY
-                <FASERIP-REQUIRED <FASERIP-COLUMN <STAT ,HERO ,A-REASON>> ,CONSOLE-INTENSITY>>)
+              (<NOT ,DISABLED> <MSG-CONSOLE-EXAMINE-NOT-DISABLED> <CRLF>)
               (T <CRLF>)>)
        (<VERB? RUB LISTEN> <MSG-CONSOLE-RUB>)
        (<VERB? TAKE> <MSG-CONSOLE-TAKE>)
@@ -627,7 +624,9 @@
                       <TELL "You reach the lever while the drone searches the wall. As the bypass takes over, it folds its rotors and settles to the floor without a shot" ,PERIOD>)>
                <SETG DISABLED T> <SET-STAT ,DRONE-STATS ,A-HEALTH 0> <GAIN ,HERO ,A-KARMA 20>
                <SETG MD-RELAY T>
-               <TELL "The console wakes. The guard's last order was to hold the relay until the streets were clear. The crews need to clear both district feeds before the city can take power. The rescue crew opens the river stairs west from the bridge. (Karma +20.)" CR>)
+               <TELL "The console wakes. The guard's last order was to hold the relay until the streets were clear. The crews need to clear both district feeds before the city can take power. The rescue crew opens the river stairs west from the bridge." CR>
+               <COND (<NOT <0? ,LAST-ROLL>> <TELL "(Karma +20.)" CR>)>
+               <RTRUE>)
               (T <MSG-CONSOLE-COUNTER> <HERO-HURT 10>)>
         <RTRUE>)>>
 
@@ -761,9 +760,9 @@
         <COND (,MD-CREW <TELL "The crew is out on the call. The other district has a manual way through." CR>)
               (<NOT ,MD-FERRY> <TELL "You need a crew to answer this signal. Rescue the deckhand at the ferry landing first." CR>)
               (T
-               <SETG MD-CREW .ROUTE>
-               <COND (<EQUAL? .ROUTE 1> <MOVE ,MD-DECKHAND ,MD-AMBULANCE-BAY> <TELL "Inez answers from the quay. Her crew is heading to the clinic. When you get there, use the bay intercom to coordinate the lift." CR>)
-                     (T <MOVE ,MD-DECKHAND ,MD-SERVICE-COURT> <TELL "Inez answers from the quay. Her crew is heading to the market. When you get there, pull the cart brake while they hold the load." CR>)>)>)>>
+               <MD-DISPATCH-CREW .ROUTE>
+               <COND (<EQUAL? .ROUTE 1> <TELL "Inez answers from the quay. Her crew is heading to the clinic. When you get there, use the bay intercom to coordinate the lift." CR>)
+                     (T <TELL "Inez answers from the quay. Her crew is heading to the market. When you get there, pull the cart brake while they hold the load." CR>)>)>)>>
 
 <ROUTINE MD-MANIFEST-F ()
  <COND (<VERB? READ EXAMINE>
@@ -782,6 +781,8 @@
         <COND (<EQUAL? ,MD-CREW 1> <TELL "clinic">)
               (<EQUAL? ,MD-CREW 2> <TELL "market">)
               (T <TELL "waiting for a signal">)>
+        <COND (<AND ,MD-CREW <L? ,MD-CREW-PHASE 3>>
+               <TELL " (on the way)">)>
         <TELL ". Clinic roof: ">
         <COND (,MD-CLINIC-REPORT <TELL "checked in">) (T <TELL "unconfirmed">)>
         <TELL ". Market roof: ">
@@ -792,9 +793,11 @@
  <COND (<VERB? EXAMINE LISTEN> <TELL "The intercom connects to the ramp crew. Use it to ask them to raise the ramp." CR>)
        (<VERB? USE PUSH TALK RPG-POWER>
         <COND (,MD-RAMP <TELL "'The ramp is up. Mara's got the ward,' someone answers." CR>)
-              (<EQUAL? ,MD-CREW 1>
+              (<AND <EQUAL? ,MD-CREW 1> <G=? ,MD-CREW-PHASE 3>>
                <SETG MD-RAMP T>
                <TELL "Inez answers through the intercom. The crew raises the ramp together. You hear Mara clearing a path for the first trolley." CR>)
+              (<EQUAL? ,MD-CREW 1>
+               <TELL "Footsteps on the other end. The crew is still on its way. You can raise the ramp with the hand pump instead of waiting." CR>)
               (T <TELL "'Nobody's on the lift yet,' says Mara. 'Turn the hand pump here at the bay and I'll meet you inside.'" CR>)>)>>
 
 <ROUTINE MD-HAND-PUMP-F ()
@@ -878,7 +881,7 @@
        (<VERB? MOVE PULL PUSH TURN UNTIE USE>
         <COND (,MD-CART <TELL "The cart is already clear of the passage." CR>)
               (<NOT ,MD-LOAD> <TELL "The cart could roll toward you. Read the load board in the arcade before you pull the brake." CR>)
-              (<EQUAL? ,MD-CREW 2>
+              (<AND <EQUAL? ,MD-CREW 2> <G=? ,MD-CREW-PHASE 3>>
                <SETG MD-CART T>
                <TELL "Inez's crew takes the weight. You pull the brake and they walk the cart aside, opening the stock passage north." CR>)
               (<IN? ,MD-WHEEL-CHOCK ,MD-MARKET-CART>
@@ -1102,7 +1105,7 @@
        (T <TELL "The ready lamp shines above a single manual bypass lever. The district screens are dark. Pull the lever to take control of the relay.">)>>
 
 <ROUTINE MSG-CONSOLE-EXAMINE-NOT-DISABLED ()
- <TELL " The drone hovers between you and it. You could fight it first, taking its return fire, or risk a Reason check to reach the lever directly.">>
+ <TELL " The guard drone hovers where you need to stand. Its eye swivels every time the inspection lamp moves.">>
 
 <ROUTINE MSG-CONSOLE-RUB ()
  <TELL "It is warm and trembling under the load it should not be carrying." CR>>
