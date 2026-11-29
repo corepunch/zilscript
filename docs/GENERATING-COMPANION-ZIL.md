@@ -1,4 +1,10 @@
-# Generating `companion.zil`
+# Legacy authored companion choices
+
+This guide describes an older approach. Do not create a separate
+`companion.zil` or a second room-by-room walkthrough for a new book.
+Use ordinary parser play and reader affordances derived from the actual
+exits and objects. Maintain existing authored choices only when explicitly
+requested; those belong in the book’s `actions.zil`.
 
 ## A Repeatable Authoring and Validation Process
 

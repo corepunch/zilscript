@@ -159,3 +159,48 @@ It comes home with the same parcel. Set the leather buffer (`push buffer`),
 go back for the sled, and release it again. At the far end, the wheels go
 quiet against leather. Leave the sleeve on the receiving bench; the end of
 the story notices only heat the player actually brought there.
+
+## Calder's round behind the glass
+
+A painted stair rises from Back Office Kitchen. The seven glazing rooms
+loop from the landing and felt locker through the bell wiring and draught
+test, then back via painted foot marks and the felt footbridge. The gate
+at Quiet Crossover is an optional, reversible connection to Watch
+Platform. Neither direction leads to a train or decides what to do about
+the berth. The kitchen stair is still usable when the gate is shut.
+
+The station is still empty on the player's side of the glass. After proof
+of a real train, the work bell can call Calder, the fitter on the other
+side. She walks from the landing to the test grille and then, only if she
+has a physical reading, to the spring gate. You can speak to her where
+she is, or follow the sound without ever speaking to her. The tape is a
+real forked piece of felt: clip it to the grille and the short end lies
+flat but the long end blows away from the pane. Calder's pencilled low
+arrow survives a missed round, even when her temporary hold does not.
+
+From the actual parser transcript:
+
+> **put forked ribbon on grille**
+>
+> You clip the forked ribbon to the test grille. Its high end lies flat.
+> The long lower end blows back over your knuckles.
+
+Call the work bell, go north and listen to the ribbon. Calder's heels
+stop beside the grille. Go north and then northeast; the fitter will
+follow the draught a few turns after the first bell:
+
+> “There. The bottom one blows the wrong way.” Calder follows the
+> draught to the crossover and holds back the gate with her boot.
+> “Little notch. You've half a minute.”
+
+> **put rubber wedge in safety notch**
+>
+> You thumb the rubber wedge into the notch. Calder shifts a little
+> weight from her boot. The gate doesn't move. The tread is clear
+> northeast to Watch Platform.
+
+The round can be repeated if missed; it isn't a deadline for the story.
+The fitted wedge can be recovered, opening and closing both approaches
+according to the real gate state. There are no new reader-menu choices.
+The original rescue may acknowledge the quieter path only if the wedge
+is still there at the end.

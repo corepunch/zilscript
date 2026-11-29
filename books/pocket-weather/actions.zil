@@ -59,7 +59,7 @@
 	 <TELL "You are on the Weathercock Perch, a little railed ledge at the very top of the post. The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm tiles of the terrace look like fish scales.">
 	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " The arrow does not move at all; something in the rookery seems to be holding its counterweight.">)
 	       (T <TELL " Aster the rook sits on the rail beside you, admiring his new treasure.">)>
-	 <TELL " The ladder leads down to the terrace, and the rookery is west." CR>)>>
+	 <TELL " The ladder leads down to the terrace, and the rookery is west. A gray flag tugs at the rail further east." CR>)>>
 <ROUTINE ROOKERY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "You are in the Button Rookery, a loft lined with untidy nests. Bottle tops and thimbles are wedged into them, and warm puffs of lemony soap drift up from the laundry below.">
@@ -1577,3 +1577,178 @@
               (T <TELL "In dry thread you can only read FIRST WATER and an arrow. The rest is sewn white on white." CR>)>
         <RTRUE>)
        (<VERB? RUB> <TELL "You can feel two rows of short stitches under a fingertip." CR> <RTRUE>)>>
+
+;"The departing carriage is absent at both stops until it docks."
+<GLOBAL PW-SHADE-DESTINATION <>>
+<GLOBAL PW-SHADE-EAST T>
+<GLOBAL PW-SHADE-OVER-CENTER <>>
+
+<ROUTINE PW-SHADE-BOARD ()
+ <COND (<IN? ,PW-SHADE-BODY ,HERE> <RETURN ,PW-SHADE-CABIN>)
+       (,PW-SHADE-DESTINATION <TELL "The line is shivering. The shade is still between stops." CR> <RFALSE>)
+       (T <TELL "The shade is not here. Follow the boards on foot; the line goes to " THE <LOC ,PW-SHADE-BODY> ,PERIOD> <RFALSE>)>>
+
+<ROUTINE PW-SHADE-EXIT ()
+ <COND (,PW-SHADE-DESTINATION
+        <TELL "There is only air below your feet. Wait for the wheels to stop before stepping out." CR> <RFALSE>)
+       (T <RETURN <LOC ,PW-SHADE-BODY>>)>>
+
+<ROUTINE PW-SHADE-DOCK (ROOM)
+ <MOVE ,PW-SHADE-BODY .ROOM>
+ <SETG PW-SHADE-DESTINATION <>>
+ <SETG PW-SHADE-OVER-CENTER <>>
+ <COND (<EQUAL? .ROOM ,PW-HALFWAY-BRACKET>
+        <COND (<EQUAL? ,HERE ,PW-SHADE-CABIN ,PW-HALFWAY-BRACKET>
+               <TELL CR "The felt jaws take the wheels with a soft fwump. The little halfway platform is alongside." CR> <RTRUE>)>)
+       (<EQUAL? .ROOM ,PW-BELL-DOCK>
+        <COND (<EQUAL? ,HERE ,PW-SHADE-CABIN ,PW-BELL-DOCK>
+               <TELL CR "Tinng. The forward wheel kisses the bell, and the shade comes to rest beside the east boards." CR> <RTRUE>)>)
+       (<EQUAL? ,HERE ,PW-SHADE-CABIN ,PW-SPOOL-DOCK>
+        <TELL CR "The wooden spool knocks once and the boards of the west dock slide under your feet." CR> <RTRUE>)>
+ <RFALSE>>
+
+<ROUTINE I-PW-SHADE-CENTER ()
+ <DISABLE <INT I-PW-SHADE-CENTER>>
+ <COND (<NOT <FSET? ,PW-CANVAS-SAIL ,OPENBIT>> <RETURN <PW-SHADE-DOCK ,PW-HALFWAY-BRACKET>>)>
+ <SETG PW-SHADE-OVER-CENTER T>
+ <ENABLE <QUEUE I-PW-SHADE-ARRIVAL 4>>
+ <COND (<EQUAL? ,HERE ,PW-SHADE-CABIN>
+        <TELL CR "The shade rocks once over the middle bracket. The chimney pots slip by in a row below you." CR>
+        <COND (,PW-SHADE-EAST
+               <TELL "“If you drop a button, call out,” comes Tansy’s voice from below. “I don’t sew the roofs on after supper.”" CR>)
+              (T <TELL "From below, Tansy calls, “If there’s a magpie on the rail, it has to buy a ticket like everyone else.”" CR>)>
+        <RTRUE>)
+       (<EQUAL? ,HERE ,PW-SHADOW-WALK>
+        <TELL CR "A bar of shadow slides across the pale tiles and leaves them in the sun again." CR> <RTRUE>)
+       (<EQUAL? ,HERE ,PW-STITCH-ROOM>
+        <TELL CR "The thread trembles as the shade passes overhead. Tansy puts two fingers on her needle so it won’t roll off." CR> <RTRUE>)>
+ <RFALSE>>
+
+<ROUTINE I-PW-SHADE-ARRIVAL ()
+ <DISABLE <INT I-PW-SHADE-ARRIVAL>>
+ <PW-SHADE-DOCK ,PW-SHADE-DESTINATION>>
+
+<ROUTINE PW-SHADE-CABIN-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "A shallow bench runs under a stretched canopy; the wood feels warm through your coat. The gray launch cord hangs beside a reversible canvas sail. A seat slit looks straight down.">
+        <COND (,PW-SHADE-DESTINATION
+               <TELL " The ropes are humming. There is no way out until the wheels stop.">)
+              (T <TELL " The shade rests at " D <LOC ,PW-SHADE-BODY> ". You can step out onto the platform.">)>
+        <CRLF>)>>
+
+<ROUTINE PW-SHADE-BODY-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The wheeled roof shades a bench deep enough for a tired child. The near edge is pulled flush with the boards so you can board without jumping." CR> <RTRUE>)
+       (<VERB? BOARD THROUGH>
+        <GOTO ,PW-SHADE-CABIN> <RTRUE>)
+       (<VERB? TAKE> <TELL "The wheels hold it to the overhead rail, even when it moves." CR> <RTRUE>)>>
+
+<ROUTINE PW-HEM-FLAG-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "The gray flag flicks as if it were about to tear in two. Its two loose tails actually point in different directions: one over the dock, the other under the roof hem." CR> <RTRUE>)
+       (<VERB? RUB TOUCH>
+        <TELL "One tail is colder. The lower air is coming from the shade under the roof, not from the sunny tiles." CR> <RTRUE>)>>
+
+<ROUTINE PW-BRAKE-SPOOL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The line turns once round the spool before doubling back over the roof. It is not a winch: its wide rim keeps the wire from jumping off at the end." CR> <RTRUE>)
+       (<VERB? RUB>
+        <TELL "The broadest groove is polished like a banister. The two winding grooves are dry and rough." CR> <RTRUE>)
+       (<VERB? SPIN TURN>
+        <TELL "The dock holds the spool steady. Only the moving carriage can tug enough wire to turn it." CR> <RTRUE>)>>
+
+<ROUTINE PW-TANSY-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Tansy counts the holes with her thumb, never with the needle. The wind pulled the sail out of one child’s hands before she stitched the thick red line across it." CR> <RTRUE>)
+       (<VERB? TELL>
+        <COND (,PW-SHADE-DESTINATION
+               <TELL "Tansy tips her head toward the line without lifting her needle. “Hear that? If you can hear the wire, the seat is still moving.”" CR>)
+              (<IN? ,PW-SHADE-BODY ,PW-HALFWAY-BRACKET>
+               <TELL "“The halfway stop is for changing your mind,” says Tansy. She pulls a stitch tight. “Not everyone wants to go all the way across just because the wind does.”" CR>)
+              (T <TELL "“I made the sail turn over,” says Tansy. She tests the thread between two fingers. “You get to choose which wind to listen to.”" CR>)>
+        <RTRUE>)
+       (<VERB? LISTEN> <TELL "Her thimble ticks against the bench three times. The fourth sound is the thread coming through." CR> <RTRUE>)>>
+
+<ROUTINE PW-PATTERN-CUSHION-F ()
+ <COND (<VERB? EXAMINE READ> <TELL "The red stitch marks the halfway stop. A stripe of gray thread runs beyond it to each dock. There is a gap where someone had to stop midway and pull the sail shut." CR> <RTRUE>)
+       (<VERB? RUB TOUCH> <TELL "You can follow the stitches without looking. The red stop is the only knot thick enough to feel through a mitten." CR> <RTRUE>)>>
+
+<ROUTINE PW-SHADOW-RAIL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Notches on the top rail line up with the stops above. Higher up the line dips at the felt jaws. Walking along the boards is the slow way, but it takes no wind at all." CR> <RTRUE>)
+       (<VERB? LISTEN>
+        <COND (,PW-SHADE-DESTINATION <TELL "The hanging wire is a little louder than the wind." CR>)
+              (T <TELL "Nothing moves overhead. Behind the tiles you can hear someone tapping a thimble." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-DOCK-BELL-F ()
+ <COND (<VERB? EXAMINE> <TELL "There is no clapper. The passing wheel leaves a shiny spot high on the left lip where it gives the bell one tap." CR> <RTRUE>)
+       (<VERB? RING PUSH> <TELL "You give the bell one push. It just swings. A wheel coming along the track would hit that polished place." CR> <RTRUE>)
+       (<VERB? LISTEN> <TELL "A noise from the town goes in at the wide end and comes out sounding smaller." CR> <RTRUE>)>>
+
+<ROUTINE PW-FELT-JAWS-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Felt slows the wheels without denting them. A full sail has enough pull to carry the shade past; a folded sail lets the wheels settle into the dip." CR> <RTRUE>)
+       (<VERB? RUB TOUCH>
+        <COND (<IN? ,PW-SHADE-BODY ,PW-HALFWAY-BRACKET>
+               <TELL "The felt is warm where it touched the wheels." CR>)
+              (T <TELL "The felt springs back under your thumb. The jaws are empty." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-CANVAS-SAIL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The two faces take the two different drafts along the roof. The red seam points ">
+        <COND (,PW-SHADE-EAST <TELL "east, toward Bell Dock.">) (T <TELL "west, toward Spool Dock.">)>
+        <COND (<FSET? ,PW-CANVAS-SAIL ,OPENBIT> <TELL " The canvas is spread.">)
+              (T <TELL " The canvas is folded to shed the wind.">)>
+        <CRLF> <RTRUE>)
+       (<VERB? SPIN TURN>
+        <COND (,PW-SHADE-DESTINATION <TELL "The sail is pulling against the rail. You can fold it, but you can’t turn it while the wheels are moving." CR>)
+              (T <SETG PW-SHADE-EAST <NOT ,PW-SHADE-EAST>>
+                 <TELL "You turn the canvas end for end. The red seam points ">
+                 <COND (,PW-SHADE-EAST <TELL "east now." CR>) (T <TELL "west now." CR>)>)>
+        <RTRUE>)
+       (<VERB? OPEN>
+        <COND (<FSET? ,PW-CANVAS-SAIL ,OPENBIT> <TELL "The sail is already spread." CR>)
+              (T <FSET ,PW-CANVAS-SAIL ,OPENBIT> <TELL "The canvas opens with a sound like a bedsheet shaken out." CR>)>
+        <RTRUE>)
+       (<VERB? CLOSE>
+        <COND (<NOT <FSET? ,PW-CANVAS-SAIL ,OPENBIT>> <TELL "The sail is already folded." CR>)
+              (T <FCLEAR ,PW-CANVAS-SAIL ,OPENBIT>
+                 <TELL "You fold the canvas. The draft slides off it.">
+                 <COND (,PW-SHADE-OVER-CENTER <TELL " The halfway bracket is already behind you.">)>
+                 <CRLF>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-SHADE-START ()
+ <COND (,PW-SHADE-DESTINATION <TELL "The brake is already off. The wheels are moving." CR>)
+       (<NOT <FSET? ,PW-CANVAS-SAIL ,OPENBIT>> <TELL "The wheels loosen but do not budge. The folded canvas lets both drafts go past." CR>)
+       (<OR <AND ,PW-SHADE-EAST <IN? ,PW-SHADE-BODY ,PW-BELL-DOCK>>
+            <AND <NOT ,PW-SHADE-EAST> <IN? ,PW-SHADE-BODY ,PW-SPOOL-DOCK>>>
+        <TELL "The shade presses against its end stop. The sail is facing out, not along the line." CR>)
+       (T <COND (,PW-SHADE-EAST <SETG PW-SHADE-DESTINATION ,PW-BELL-DOCK>)
+                (T <SETG PW-SHADE-DESTINATION ,PW-SPOOL-DOCK>)>
+          <REMOVE ,PW-SHADE-BODY>
+          <COND (<EQUAL? ,HERE ,PW-SHADE-CABIN>
+                 <TELL "The brake lifts. The sail swells, the line hums, and the dock slides away." CR>)
+                (T <TELL "The peg lifts the empty shade’s brake. The seat leaves without you, with a dimple in its canvas." CR>)>
+          <ENABLE <QUEUE I-PW-SHADE-CENTER 4>>)>
+ <RTRUE>>
+
+<ROUTINE PW-SHADE-RELEASE-F ()
+ <COND (<VERB? EXAMINE> <TELL "A tug frees the shade’s brake. The cord cannot supply wind, only let the wheels move when there’s wind to take them." CR> <RTRUE>)
+       (<VERB? MOVE PUSH> <PW-SHADE-START>)>>
+
+<ROUTINE PW-BRAKE-PEG-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The peg frees the carriage brake from the dock. Someone drew a hand beside it, not a rider: you can send the shade across empty." CR> <RTRUE>)
+       (<VERB? MOVE PUSH>
+        <COND (<IN? ,PW-SHADE-BODY ,PW-SPOOL-DOCK> <PW-SHADE-START>)
+              (T <TELL "The peg rises uselessly. It cannot free a brake that is not in reach." CR> <RTRUE>)>)>>
+
+<ROUTINE PW-SEAT-SLIT-F ()
+ <COND (<VERB? EXAMINE LOOK-THROUGH LOOK-INSIDE>
+        <COND (,PW-SHADE-OVER-CENTER <TELL "Beyond the felt stop, the roof runs in narrow stripes beneath you." CR>)
+              (,PW-SHADE-DESTINATION <TELL "You can see the felt jaws coming nearer between the strips in the seat." CR>)
+              (T <TELL "The edge of " D <LOC ,PW-SHADE-BODY> " sits still beneath the slit." CR>)>
+        <RTRUE>)>>

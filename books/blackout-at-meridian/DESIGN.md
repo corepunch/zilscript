@@ -95,3 +95,27 @@ Starting with the ticket from Drying Bridge, a tested sequence is
 put claim on grille; wait; read claim; down; put claim on clips`. Taking
 the ticket back reverses whether its return appears in the city coda.
 The whole branch has no check, statistic change or extra menu.
+
+## The maintenance cradle
+
+Nine connected rooms branch south of the Relay Station. The inspection
+cradle goes up and down the track whether you ride or call it empty.
+The floor itself is a room. While the car is mid-flight, neither sill
+is a legal exit; ordinary `IN` enters it only when it has docked. A
+counterweight stair is a permanent alternate route.
+
+The keeper has real contents. If it is empty, the chalk tube in the tool
+cup falls into the net on the upper beam when the cage rounds the bend.
+That does not strand the player or destroy the chalk. The retaining pin
+from the locker holds it, and the player can also carry the chalk rather
+than trusting the cup. At the curve and the landing, Salma speaks to
+whoever is in earshot, according to what actually moved. Away from the
+hoist the same physical changes happen quietly. Bring the chalk to the
+upper survey bench if you want the inspection marked in the ending.
+
+Tested in the running parser: `south; east; take retaining pin; west;
+in; put pin in keeper; pull travel handle; out` (blocked in motion),
+`wait; wait; take tube; out; east; north; put tube on survey bench`.
+From the balcony `west; down; east; up` makes the return on foot.
+The unpinned tube is recoverable at Beam Walk before the balcony.
+The cradle scene and the whole prepared rescue route need no roll.

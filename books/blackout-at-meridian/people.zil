@@ -131,3 +131,20 @@
               (T
                <TELL "Jude pulls his sleeve out from under a hanger. “Try the hooks, or the wet claim on the bridge. I'll keep the empty hook for them.”" CR>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
+
+<OBJECT MD-SALMA (IN MD-INSPECTION-CRADLE) (DESC "Salma")
+ (SYNONYM SALMA OPERATOR) (ADJECTIVE HOIST CRADLE)
+ (FLAGS ACTORBIT NDESCBIT ARTICLEBIT) (ACTION MD-SALMA-F)>
+
+<ROUTINE MD-SALMA-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A grease line runs from Salma's little finger to the seam of her sleeve. She has been counting which parts of the cradle she can hold without reaching outside." CR>)
+       (<VERB? TELL HELLO>
+        <COND (<EQUAL? ,PRSI ,MD-CAGE-KEEPER ,MD-CHALK-TUBE>
+               <COND (<IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>
+                      <TELL "Salma flicks the pin with one finger. “Now the beam can knock. It can't take the chalk with it.”" CR>)
+                     (T <TELL "Salma holds up two fingers, as far apart as the pinholes. “We keep a retaining pin in the locker. Without it, anything in that cup will make the trip without us.”" CR>)>)
+              (<NOT <0? ,MD-CAGE-PHASE>>
+               <TELL "“Wait till you're level,” Salma says. She keeps her eyes on the uprights, not on you." CR>)
+              (T <TELL "Salma tries a flake of chalk against her thumbnail; it powders white. “I need a fresh mark on the upper beam, not a guess made in the dark.”" CR>)>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>

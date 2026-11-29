@@ -22,6 +22,8 @@
  <MD-EXTRA-ENDING>
  <COND (<IN? ,MD-COAT-CLAIM ,MD-RETURN-CLIPS>
         <TELL "At the shelter, a girl takes the blue coat your ticket identified. She fits the single red button through its hole and brings it out to the boy waiting just inside, rather than out in the rain." CR>)>
+ <COND (<IN? ,MD-CHALK-TUBE ,MD-INSPECTION-BENCH>
+        <TELL "Up at the hoist, Salma draws the mark she couldn't reach in the dark. Below it she puts the date, so nobody will spend the next storm wondering whether the beam moved tonight." CR>)>
  <TELL "From the Heights, the two roofs answer each other one last time. The whole skyline comes back a window at a time." CR CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
@@ -65,3 +67,43 @@
         <TELL CR "The ticket crackles once. The damp patch lifts and leaves two legible words behind." CR>
         <RTRUE>)
        (T <RFALSE>)>>
+
+<ROUTINE MD-HOIST-START (HIGH)
+ <SETG MD-CAGE-DEST-HIGH .HIGH>
+ <SETG MD-CAGE-LOW <>>
+ <SETG MD-CAGE-HIGH <>>
+ <SETG MD-CAGE-PHASE 1>
+ <ENABLE <QUEUE I-MD-INSPECTION-CRADLE 3>>
+ <RTRUE>>
+
+<ROUTINE I-MD-INSPECTION-CRADLE ()
+ <COND (<EQUAL? ,MD-CAGE-PHASE 1>
+        <SETG MD-CAGE-PHASE 2>
+        <QUEUE I-MD-INSPECTION-CRADLE 3>
+        <COND (<AND <IN? ,MD-CHALK-TUBE ,MD-TOOL-CUP>
+                    <NOT <IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>>>
+               <MOVE ,MD-CHALK-TUBE ,MD-HOIST-NET>
+               <COND (<EQUAL? ,HERE ,MD-INSPECTION-CRADLE>
+                      <TELL CR "Salma goes to catch the chalk tube and thinks better of putting a hand outside the cage. It drops toward the net." CR> <RTRUE>)
+                     (<EQUAL? ,HERE ,MD-BEAM-WALK ,MD-SIGNAL-BALCONY>
+                      <TELL CR "Something small lands in the safety net instead of going all the way down to the river." CR> <RTRUE>)>)
+              (<EQUAL? ,HERE ,MD-INSPECTION-CRADLE>
+               <COND (<IN? ,MD-CHALK-TUBE ,MD-TOOL-CUP>
+                      <TELL CR "The beam catches the cradle for half a breath. Salma tests the keeper with a finger. The tube stays put." CR>)
+                     (T
+                      <TELL CR "At the bend, Salma braces her palm against the rail. She waits to speak until it stops humming." CR>)>
+               <RTRUE>)>
+        <RFALSE>)
+       (<EQUAL? ,MD-CAGE-PHASE 2>
+        <SETG MD-CAGE-PHASE 0>
+        <SETG MD-CAGE-HIGH ,MD-CAGE-DEST-HIGH>
+        <SETG MD-CAGE-LOW <NOT ,MD-CAGE-DEST-HIGH>>
+        <DISABLE <INT I-MD-INSPECTION-CRADLE>>
+        <COND (<OR <EQUAL? ,HERE ,MD-INSPECTION-CRADLE>
+                   <AND ,MD-CAGE-HIGH <EQUAL? ,HERE ,MD-CRADLE-HEAD ,MD-SIGHT-SHELF>>
+                   <AND ,MD-CAGE-LOW <EQUAL? ,HERE ,MD-CRADLE-FOOT ,MD-CABLE-WELL>>>
+               <TELL CR "The cradle settles. “Watch the gap,” says Salma, putting two fingers across the join.">
+               <COND (,MD-CAGE-HIGH <TELL " The upper sill is level now.">)
+                     (T <TELL " The lower sill is level now.">)>
+               <CRLF> <RTRUE>)>)>
+ <RFALSE>>

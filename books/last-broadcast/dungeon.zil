@@ -731,18 +731,20 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-ICECHUTE-PROP-F)>
 
 <ROOM LX-LATTICE (IN ROOMS) (DESC "Wind Screen") (FLAGS RLANDBIT ONBIT)
- (LDESC "The screen moves in a rigid plane under gusts. You can touch the old cotton wind strip on the inside without getting wet. Ways lead south to Spill Roof and east to Aerial Anchor.")
+ (LDESC "The screen moves in a rigid plane under gusts. You can touch the old cotton wind strip on the inside without getting wet. Ways lead south to Spill Roof, east to Aerial Anchor and north to Low Sight.")
  (SOUTH TO LX-ICECHUTE)
- (EAST TO LX-CONDOR)>
+ (EAST TO LX-CONDOR)
+ (NORTH TO LB-LOW-SIGHT)>
 
 <OBJECT LX-LATTICE-PROP (IN LX-LATTICE) (DESC "wind strip")
  (SYNONYM STRIP COTTON RIBBON) (ADJECTIVE WIND)
  (FLAGS NDESCBIT) (ACTION LX-LATTICE-PROP-F)>
 
 <ROOM LX-CONDOR (IN ROOMS) (DESC "Aerial Anchor") (FLAGS RLANDBIT ONBIT)
- (LDESC "The sky is a fraction lighter beyond the top cable. A split anchor sleeve vibrates at the end of the line. Ways lead west to Wind Screen and south to Auxiliary Lamp Cabinet.")
+ (LDESC "The sky is a fraction lighter beyond the top cable. A split anchor sleeve vibrates at the end of the line. Ways lead west to Wind Screen, south to Auxiliary Lamp Cabinet and northeast to Beam Gauge Walk.")
  (WEST TO LX-LATTICE)
- (SOUTH TO LX-LEVER)>
+ (SOUTH TO LX-LEVER)
+ (NE TO LB-GAUGE-WALK)>
 
 <OBJECT LX-CONDOR-PROP (IN LX-CONDOR) (DESC "anchor sleeve")
  (SYNONYM SLEEVE ANCHOR FERRULE) (ADJECTIVE ANCHOR)
@@ -908,3 +910,55 @@
 <OBJECT LB-PROOF-STRIP (IN LB-RECEIVER-HOOD) (DESC "paper strip")
  (SYNONYM STRIP PAPER TRACE MARKS RECORD) (ADJECTIVE PAPER PROOF TEST)
  (FLAGS NDESCBIT READBIT) (ACTION LB-PROOF-STRIP-F)>
+
+;"Roof sightlines: one signal lamp and what rain does to it."
+
+<ROOM LB-LOW-SIGHT (IN ROOMS) (DESC "Low Sight") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The parapet cut is low enough to make you put a knee against the tar. Its narrow sight slot looks across a roof valley, exactly where wind drives the rain. Wind Screen is south; Watch Recess is east; the Scupper Stage is north.")
+ (SOUTH TO LX-LATTICE) (EAST TO LB-WATCH-RECESS) (NORTH TO LB-SCUPPER-STAGE)>
+<OBJECT LB-LOW-SLOT (IN LB-LOW-SIGHT) (DESC "brass sight slot")
+ (SYNONYM SLOT WINDOW SLIT APERTURE) (ADJECTIVE BRASS LOW SIGHT)
+ (FLAGS NDESCBIT) (ACTION LB-LOW-SLOT-F)>
+
+<ROOM LB-WATCH-RECESS (IN ROOMS) (DESC "Watch Recess") (FLAGS RLANDBIT ONBIT)
+ (ACTION LB-WATCH-RECESS-F)
+ (WEST TO LB-LOW-SIGHT) (EAST TO LB-GAUGE-WALK) (NORTH TO LB-HIGH-SIGHT)
+ (GLOBAL LB-MARKER-TOPIC)>
+<OBJECT LB-FEN (IN LB-WATCH-RECESS) (DESC "Mabel Fen")
+ (SYNONYM FEN MABEL WATCHER WOMAN) (ADJECTIVE MABEL ROOF)
+ (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
+ (INTERACTIONS "TELL:LB-MARKER-TOPIC,LB-WATCH-SHEET") (ACTION LB-FEN-F)>
+<OBJECT LB-WATCH-SHEET (IN LB-WATCH-RECESS) (DESC "watch sheet")
+ (SYNONYM SHEET PAPER REPORT FORM BOX) (ADJECTIVE WATCH PENCIL)
+ (FLAGS NDESCBIT READBIT) (ACTION LB-WATCH-SHEET-F)>
+<OBJECT LB-MARKER-TOPIC (IN LOCAL-GLOBALS) (DESC "roof lamp")
+ (SYNONYM LAMP LAMPS LIGHT LIGHTS MARKER) (ADJECTIVE ROOF MARKER)
+ (FLAGS NDESCBIT)>
+
+<ROOM LB-SCUPPER-STAGE (IN ROOMS) (DESC "Scupper Stage") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two crossed planks reach the roof valley without taking your boots into it. A scupper wheel sits in a clamp at the far end. You can lean over it to see the valley floor. Low Sight is south; High Sight is east.")
+ (SOUTH TO LB-LOW-SIGHT) (EAST TO LB-HIGH-SIGHT)>
+<OBJECT LB-SCUPPER (IN LB-SCUPPER-STAGE) (DESC "scupper wheel")
+ (SYNONYM WHEEL SCUPPER DRAIN SLUICE GRATE) (ADJECTIVE SCUPPER DRAIN IRON)
+ (FLAGS NDESCBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-SCUPPER-F)>
+
+<ROOM LB-HIGH-SIGHT (IN ROOMS) (DESC "High Sight") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The valley is below your feet instead of in front of your eyes. A sight frame has been screwed to the stone at shoulder height. The scupper is west, the Watch Recess south, and the Marker Loft east.")
+ (WEST TO LB-SCUPPER-STAGE) (SOUTH TO LB-WATCH-RECESS) (EAST TO LB-MARKER-LOFT)>
+<OBJECT LB-HIGH-FRAME (IN LB-HIGH-SIGHT) (DESC "iron sight frame")
+ (SYNONYM FRAME WINDOW SLOT SIGHT) (ADJECTIVE HIGH IRON SIGHT)
+ (FLAGS NDESCBIT) (ACTION LB-HIGH-FRAME-F)>
+
+<ROOM LB-MARKER-LOFT (IN ROOMS) (DESC "Marker Loft") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A roof lamp stands in a frame of slate. Its hinged hood blacks out the valley without putting the lamp out. High Sight is west; the gauge walk is south.")
+ (WEST TO LB-HIGH-SIGHT) (SOUTH TO LB-GAUGE-WALK)>
+<OBJECT LB-ROOF-HOOD (IN LB-MARKER-LOFT) (DESC "slate lamp hood")
+ (SYNONYM HOOD LAMP MASK SHADE SHUTTER) (ADJECTIVE SLATE LAMP ROOF)
+ (FLAGS NDESCBIT OPENBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-ROOF-HOOD-F)>
+
+<ROOM LB-GAUGE-WALK (IN ROOMS) (DESC "Beam Gauge Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The wall here is chalked off in squares. A thin beam gauge has a square missing, with enough grey sky showing to see that it was cut deliberately. Watch Recess is west, Marker Loft north, and Aerial Anchor southwest.")
+ (WEST TO LB-WATCH-RECESS) (NORTH TO LB-MARKER-LOFT) (SW TO LX-CONDOR)>
+<OBJECT LB-BEAM-GAUGE (IN LB-GAUGE-WALK) (DESC "beam gauge")
+ (SYNONYM GAUGE BOARD GRID CHALK SQUARE) (ADJECTIVE BEAM CHALKED)
+ (FLAGS NDESCBIT READBIT) (ACTION LB-BEAM-GAUGE-F)>

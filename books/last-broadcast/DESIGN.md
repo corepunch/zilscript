@@ -78,3 +78,21 @@ opening the cutout does not retroactively change that row. Read both
 configurations before asking Pike again. Her reply acknowledges what you
 observed, not what you did to the machinery. The bench is isolated; it
 does not reach the aerial and changes no murder evidence.
+
+### The roof watch
+
+The walk from Wind Screen to Aerial Anchor has a second route past Low
+Sight and the watcher's recess. From the low brass slot one real lamp
+appears twice while the roof valley is full. From the high frame the
+second fixture is conspicuous by its absence. The scupper drains the
+reflecting pool without touching the lamp; the slate hood cuts both
+paths from the same lamp without putting it out. On the gauge walk the
+chalk stays when the sharp square of light disappears. Each comparison
+can be made without the others.
+
+Mabel Fen only enters both numbers after the player has checked the low
+slot with the roof wet and drained, then speaks to her. The watch sheet
+is a record, not a sensor: it still says what was observed if the pool
+fills again. Mabel's gloves and pencil have other things to do than
+announce the player. Neither her notes nor the roof lamps contribute to
+the murder reconstruction.

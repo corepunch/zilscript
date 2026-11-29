@@ -442,6 +442,8 @@
           <TELL "You tap once, leave the breath you heard at the coin, and tap again. The driver answers on the low note. Then, on the high one, another hand answers. Neither tap asks you to move the berth." CR>)>>
 
 <ROUTINE SN-END-CODA ()
+ <COND (<AND <EQUAL? ,STATION-END 1> ,SN-WEDGE-SEATED>
+        <TELL "Someone small gets through the side gate without hearing it slam. On the other side of the glass, Calder lets herself sit down." CR>)>
  <COND (<AND <EQUAL? ,STATION-END 1> <SN-BRICK-ON-BENCH>>
         <TELL "In the old receiving bay a child's mittens come off, one reluctant finger at a time. The child cups both hands over the heat and asks if the bench can go home too." CR>)>
  <COND (,SN-ANSWERED <TELL "In the register you make a separate mark for the little answering signal, so the next operator won't mistake it for an echo." CR>)>
@@ -1602,3 +1604,202 @@
               (<FIRST? ,SN-SERVICE-BENCH> <TELL " Resting there: " THE <FIRST? ,SN-SERVICE-BENCH> ".">)
               (T <TELL " There is nothing in it.">)>
         <CRLF>)>>
+
+;"Calder's round is finite. The worker walks her side of the glass while the
+  player is elsewhere, but only someone in the adjoining rooms can hear it."
+<GLOBAL SN-GLASS-PHASE 0>
+<GLOBAL SN-GLASS-MEASURED <>>
+<GLOBAL SN-WEDGE-SEATED <>>
+
+<ROUTINE SN-GLASS-WITNESS? ()
+ <EQUAL? ,HERE ,SN-GLASS-LANDING ,SN-GLASS-WATCH ,SN-GLASS-PAINT
+              ,SN-GLASS-BRIDGE ,SN-GLASS-TURN>>
+
+<ROUTINE SN-GLASS-LANDING-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A red work bell is screwed over a glazed door without a handle. ">
+        <COND (<AND <IN? ,SN-CALDER ,HERE> <NOT <FSET? ,SN-CALDER ,INVISIBLE>>>
+               <TELL "Calder is on the other side with a pencil tucked through her hair. ">)
+              (T <TELL "The glass holds the reflection of an unattended stool. ">)>
+        <TELL "A stair runs down to the kitchen, the Felt Locker is east, and Draught Walk is north." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-GLASS-WATCH-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The test grille is no taller than a hand. Two little clips sit exactly between the finger marks on the glass. ">
+        <COND (<IN? ,SN-CALDER ,HERE> <TELL "On the other side, Calder has an ear almost to the floor. ">)>
+        <TELL "The landing is south, the Bell Cabinet is east, and Painted Marks is north." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-GLASS-TURN-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A tall swing gate meets the floor at a toe-high safety notch. ">
+        <COND (,SN-WEDGE-SEATED <TELL "A small rubber wedge holds it out of the way. ">)
+              (<EQUAL? ,SN-GLASS-PHASE 3> <TELL "Calder is holding it back with one boot, on the far side of the glass. ">)
+              (T <TELL "The spring pulls the leaf tight across the tread. ">)>
+        <TELL "Painted Marks is southwest; the Felt Footbridge is south. The gate to the northeast opens toward Watch Platform, not the main berth." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-GLASS-RETURN ()
+ <MOVE ,SN-CALDER ,SN-GLASS-LANDING>
+ <SETG SN-GLASS-PHASE 0>
+ <DISABLE <INT I-SN-GLASS-ROUND>>>
+
+<ROUTINE I-SN-GLASS-ROUND ()
+ <COND (<EQUAL? ,SN-GLASS-PHASE 1>
+        <MOVE ,SN-CALDER ,SN-GLASS-WATCH>
+        <SETG SN-GLASS-PHASE 2>
+        <QUEUE I-SN-GLASS-ROUND 3>
+        <COND (<EQUAL? ,HERE ,SN-GLASS-WATCH>
+               <TELL CR "Two heel taps follow the glass. Calder stops opposite the test grille and crouches with one hand flat to the floor." CR>
+               <RTRUE>)
+              (<SN-GLASS-WITNESS?>
+               <TELL CR "Two heel taps go along the panes, then stop somewhere near the test grille." CR>
+               <RTRUE>)>)
+       (<EQUAL? ,SN-GLASS-PHASE 2>
+        <COND (<IN? ,SN-DRAUGHT-TAPE ,SN-DRAUGHT-GRILLE>
+               <SETG SN-GLASS-MEASURED T>
+               <MOVE ,SN-CALDER ,SN-GLASS-TURN>
+               <SETG SN-GLASS-PHASE 3>
+               <QUEUE I-SN-GLASS-ROUND 5>
+               <COND (<EQUAL? ,HERE ,SN-GLASS-TURN>
+                      <TELL CR "“There. The bottom one blows the wrong way.” Calder follows the draught to the crossover and holds back the gate with her boot. “Little notch. You've half a minute.”" CR>
+                      <RTRUE>)
+                     (<SN-GLASS-WITNESS?>
+                      <TELL CR "“It pulls the wrong way at the bottom.” Calder's voice moves toward the crossover. You hear the slow pull of the spring." CR>
+                      <RTRUE>)>)
+              (T <SN-GLASS-RETURN>
+                 <COND (<SN-GLASS-WITNESS?>
+                        <TELL CR "Calder lays one palm against the bare grille. “Cold everywhere isn't a reading.” Her heels take her back to the landing." CR>
+                        <RTRUE>)>)>)
+       (<EQUAL? ,SN-GLASS-PHASE 3>
+        <SN-GLASS-RETURN>
+        <COND (<SN-GLASS-WITNESS?>
+               <COND (,SN-WEDGE-SEATED <TELL CR "When Calder lifts her boot, the rubber takes the spring's weight without a sound. You hear her heels again, walking away." CR>)
+                     (T <TELL CR "Calder has to lift her boot. The spring closes the gate so fast you feel the air it moves." CR>)>
+               <RTRUE>)>)
+       (T <DISABLE <INT I-SN-GLASS-ROUND>>)>
+ <RFALSE>>
+
+<ROUTINE SN-ROUND-CALL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Someone filed down the clapper, so the sound travels along the panes instead of through the station. Below it, a card says: TEST GRILLE, THEN CROSSOVER." CR>)
+       (<VERB? RING PUSH KNOCK>
+        <COND (<NOT ,LOOP-OBSERVED>
+               <TELL "The bell touches glass and nothing on the far side stirs. Start with a real reading in the gauge room, not an echo." CR>)
+              (<NOT <EQUAL? ,SN-GLASS-PHASE 0>>
+               <TELL "Calder is already making her round. A second call won't shorten the walk." CR>)
+              (,SN-WEDGE-SEATED <TELL "Calder leans over the empty mug on her side. “Gate's done. Let me finish this.”" CR>)
+              (T <FCLEAR ,SN-CALDER ,INVISIBLE>
+                 <SETG SN-GLASS-PHASE 1>
+                 <ENABLE <QUEUE I-SN-GLASS-ROUND 3>>
+                 <TELL "The bell barely moves. A woman on its other side reaches for a pencil. “Calder,” she says, fitting it through her hair. “If you're testing the draught, give me something I can see move.”" CR>)>)>>
+
+<ROUTINE SN-CALDER-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-CALDER> <VERB? GIVE>>
+        <TELL "Calder puts a hand up on the other side. The pane stays in the way." CR>)
+       (<EQUAL? ,PRSI ,SN-CALDER> <RFALSE>)
+       (<VERB? TELL HELLO>
+        <COND (<EQUAL? ,SN-GLASS-PHASE 2>
+               <COND (<IN? ,SN-DRAUGHT-TAPE ,SN-DRAUGHT-GRILLE>
+                      <TELL "“Leave both ends where they are,” says Calder. “I need a reading at the height of a child, not just mine.”" CR>)
+                     (T <TELL "“A forked ribbon, one end high and the other low. The clips are there already.”" CR>)>)
+              (<EQUAL? ,SN-GLASS-PHASE 3>
+               <COND (,SN-WEDGE-SEATED <TELL "“It'll hold,” says Calder. She tests the weight without taking her boot off." CR>)
+                     (T <TELL "“The little notch by your feet,” says Calder. “A rubber wedge'll do it without a bang.”" CR>)>)
+              (,SN-WEDGE-SEATED
+               <TELL "“Nothing wrong with their ears,” says Calder. “We were just making too much noise with our door.”" CR>)
+              (T <TELL "Calder taps the glass with the end of her pencil. “I can reach the spring from my side. Doesn't mean you should reach for it from yours.”" CR>)>)
+       (<VERB? EXAMINE>
+        <TELL "The glass cuts off her shadow. Her work coat has one cuff turned twice and the other three times." CR>)
+       (<VERB? TAKE RUB ATTACK>
+        <TELL "There is a pane between you, just thick enough to be warm on neither side." CR>)>>
+
+<ROUTINE SN-GLASS-FELT-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "The rolls are shorter than a door and longer than a boot. Under one is a patch of bare tin where the forked ribbon has left a faint grey line." CR>)
+       (<VERB? RUB>
+        <TELL "The felt leaves little black ropes on your fingertips, like rubbed-out pencil." CR>)>>
+
+<ROUTINE SN-DRAUGHT-TAPE-F ()
+ <COND (<EQUAL? ,PRSI ,SN-DRAUGHT-TAPE> <RFALSE>)
+       (<VERB? EXAMINE RUB>
+        <TELL "A felt ribbon with forked ends, one much longer. Each end is weighted by a thread of white wire. Clipped to a grille, the two ends would feel the air at different heights." CR>)
+       (<VERB? LISTEN>
+        <COND (<IN? ,SN-DRAUGHT-TAPE ,SN-DRAUGHT-GRILLE>
+               <TELL "The higher end brushes the glass. The low end never makes a sound; it is being blown away from it." CR>)
+              (T <TELL "Neither end makes a sound in your hand." CR>)>)>>
+
+<ROUTINE SN-BELL-COMB-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The wire keeps its own little shadows, the way a comb keeps hair. Somebody bent it down by hand to carry the work bell and not the station bell." CR>)
+       (<VERB? LISTEN>
+        <COND (<EQUAL? ,SN-GLASS-PHASE 0> <TELL "The porcelain is quiet enough to hear milk drip behind the wall." CR>)
+              (T <TELL "A small tremor moves toward Draught Walk, through the comb rather than across the room." CR>)>)>>
+
+<ROUTINE SN-DRAUGHT-GRILLE-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-DRAUGHT-GRILLE> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,SN-DRAUGHT-TAPE>>
+               <TELL "The clips are spaced for a forked tape, not " THE ,PRSO ,PERIOD>)
+              (<NOT <HELD? ,PRSO>> <TELL "Take the forked ribbon in hand before clipping it." CR>)
+              (T <MOVE ,PRSO ,SN-DRAUGHT-GRILLE>
+                 <TELL "You clip the forked ribbon to the test grille. Its high end lies flat. The long lower end blows back over your knuckles." CR>)>)
+       (<EQUAL? ,PRSI ,SN-DRAUGHT-GRILLE> <RFALSE>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE LOOK-UNDER>
+        <TELL "The lower clip is much newer. Grey felt has collected where a back draught would pinch it.">
+        <COND (<IN? ,SN-DRAUGHT-TAPE ,SN-DRAUGHT-GRILLE>
+               <TELL " The ribbon pulls two ways.">)>
+        <COND (,SN-GLASS-MEASURED <TELL " Calder has pencilled a low arrow on the other side of the glass.">)>
+        <CRLF>)
+       (<VERB? OPEN CLOSE>
+        <TELL "The passage takes air at both ends. The two clips can hold something light enough to show where it goes." CR>)>>
+
+<ROUTINE SN-GLASS-PRINT-F ()
+ <COND (<VERB? READ EXAMINE>
+        <TELL "The high mark says HAT. The low mark just says HERE, in the height of the hand that painted it." CR>)
+       (<VERB? RUB>
+        <TELL "Your thumb finds a second line in the paint, where somebody rubbed out a higher mark and brought it down." CR>)>>
+
+<ROUTINE SN-GLASS-HANDRAIL-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "Someone used three different colours of thread. They all end at the place where a little hand could leave the rail without stepping into the spring gate." CR>)
+       (<VERB? RUB>
+        <TELL "It is warmer than the unwrapped stone, though nothing is heating it from inside." CR>)>>
+
+<ROUTINE SN-GLASS-GATE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "It is made of two pieces of wood held by a spring too tall for you to reach. The lower notch is for a stop, not for a foot." CR>)
+       (<VERB? OPEN MOVE PUSH CLOSE>
+        <COND (,SN-WEDGE-SEATED <TELL "The rubber wedge takes the weight. Pull it out only when you're ready for the gate to close." CR>)
+              (<EQUAL? ,SN-GLASS-PHASE 3> <TELL "Calder holds the gate just far enough to expose the safety notch. You don't need to fight the spring." CR>)
+              (T <TELL "The spring flies back as soon as you let go. A worker on the far side can hold the gate still." CR>)>)>>
+
+<ROUTINE SN-GLASS-NOTCH-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-GLASS-NOTCH> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,SN-GLASS-WEDGE>>
+               <TELL "The mouth narrows below your fingers. A rubber wedge can bend into it; " THE ,PRSO " would jump back out." CR>)
+              (,SN-WEDGE-SEATED <TELL "The wedge is already taking the weight." CR>)
+              (<NOT <EQUAL? ,SN-GLASS-PHASE 3>>
+               <TELL "You can feel the notch, but the gate's lower edge covers it. Ask for the glass round from the landing, and leave a real draught reading on the grille." CR>)
+              (<NOT <HELD? ,PRSO>> <TELL "You need the rubber wedge in hand." CR>)
+              (T <MOVE ,PRSO ,SN-GLASS-NOTCH>
+                 <SETG SN-WEDGE-SEATED T>
+                 <TELL "You thumb the rubber wedge into the notch. Calder shifts a little weight from her boot. The gate doesn't move. The tread is clear northeast to Watch Platform." CR>)>)
+       (<EQUAL? ,PRSI ,SN-GLASS-NOTCH> <RFALSE>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE RUB>
+        <COND (,SN-WEDGE-SEATED <TELL "The rubber bulges a little where it takes the spring's weight." CR>)
+              (<EQUAL? ,SN-GLASS-PHASE 3> <TELL "The whole notch is open now, with a lip just within reach." CR>)
+              (T <TELL "Only the lower lip of the notch is exposed. Painted rubber left a dark line underneath it." CR>)>)
+       (<VERB? OPEN CLOSE>
+        <TELL "It is a notch, not a door. The tall leaf swings across it." CR>)>>
+
+<ROUTINE SN-GLASS-WEDGE-F ()
+ <COND (<EQUAL? ,PRSI ,SN-GLASS-WEDGE> <RFALSE>)
+       (<AND <IN? ,SN-GLASS-WEDGE ,SN-GLASS-NOTCH> <VERB? TAKE MOVE>>
+        <COND (<ITAKE>
+               <SETG SN-WEDGE-SEATED <>>
+               <COND (<EQUAL? ,SN-GLASS-PHASE 3> <TELL "You take the wedge out again. Calder is still holding the spring with her boot." CR>)
+                     (T <TELL "You ease out the wedge. The gate shuts as the rubber comes free. The old stair to the kitchen is still open." CR>)>)>
+        <RTRUE>)
+       (<VERB? EXAMINE RUB>
+        <TELL "The wedge has a curve and a flat, so it can be pushed in low and still take weight without ringing against the frame." CR>)>>

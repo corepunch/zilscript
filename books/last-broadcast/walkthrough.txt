@@ -1,7 +1,7 @@
 The Last Broadcast
 ==================
 
-74 playable rooms; 93 objects exercised through the parser (80 with two or more verbs).
+80 playable rooms; 100 objects exercised through the parser (87 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -1117,8 +1117,8 @@ Wind Screen
 ~~~~~~~~~~~
 > north
 The screen moves in a rigid plane under gusts. You can touch the old cotton wind strip
-on the inside without getting wet. Ways lead south to Spill Roof and east to Aerial
-Anchor.
+on the inside without getting wet. Ways lead south to Spill Roof, east to Aerial
+Anchor and north to Low Sight.
 
 > examine wind strip
 Cotton pulled through three holes offers a direction check without looking at the
@@ -1128,8 +1128,8 @@ Aerial Anchor
 ~~~~~~~~~~~~~
 > east
 The sky is a fraction lighter beyond the top cable. A split anchor sleeve vibrates at
-the end of the line. Ways lead west to Wind Screen and south to Auxiliary Lamp
-Cabinet.
+the end of the line. Ways lead west to Wind Screen, south to Auxiliary Lamp Cabinet
+and northeast to Beam Gauge Walk.
 
 > examine anchor sleeve
 The ferrule has worked loose but the line stays fast. You can hear its movement from
@@ -1540,9 +1540,70 @@ under the receiver floor. The bench is south and the hood is southeast.
 The raised lever leaves a gap between the contacts. The local bell will still strike,
 but the return wire cannot carry a pulse.
 
+Low Sight
+~~~~~~~~~
+> north
+The parapet cut is low enough to make you put a knee against the tar. Its narrow sight
+slot looks across a roof valley, exactly where wind drives the rain. Wind Screen is
+south; Watch Recess is east; the Scupper Stage is north.
+
+> examine slot
+One yellow light holds steady at the end of the slot. Below it, rain follows separate
+dark tracks to the open scupper; none makes a second light.
+
+Scupper Stage
+~~~~~~~~~~~~~
+> north
+Two crossed planks reach the roof valley without taking your boots into it. A scupper
+wheel sits in a clamp at the far end. You can lean over it to see the valley floor.
+Low Sight is south; High Sight is east.
+
+> examine scupper
+A black pool lies behind the seated plug. The rim of the wheel is scored OPEN
+clockwise. It isn't much of a drain with the plug down.
+
+Watch Recess
+~~~~~~~~~~~~
+> east
+Mabel Fen is pinching water from the ends of a wet glove. She has drawn a pencil line
+across a watch sheet but stopped just before the box headed LAMPS. Low Sight is west,
+Beam Gauge Walk east and High Sight north.
+
+> examine mabel
+Mabel wrings the glove in the direction the fingers bend. She could explain the lamps
+or the watch sheet.
+
+High Sight
+~~~~~~~~~~
+> east
+The valley is below your feet instead of in front of your eyes. A sight frame has been
+screwed to the stone at shoulder height. The scupper is west, the Watch Recess south,
+and the Marker Loft east.
+
+Marker Loft
+~~~~~~~~~~~
+> east
+A roof lamp stands in a frame of slate. Its hinged hood blacks out the valley without
+putting the lamp out. High Sight is west; the gauge walk is south.
+
+> examine hood
+The hood is raised. One lamp's light falls straight across the valley and down onto
+whatever covers its floor.
+
+Beam Gauge Walk
+~~~~~~~~~~~~~~~
+> south
+The wall here is chalked off in squares. A thin beam gauge has a square missing, with
+enough grey sky showing to see that it was cut deliberately. Watch Recess is west,
+Marker Loft north, and Aerial Anchor southwest.
+
+> read gauge
+The chalk is the colour of old bone. No square falls here while the lamp is hooded.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/last-broadcast/test/test_walkthrough_acoustics.lua
   books/last-broadcast/test/test_walkthrough_adversarial.lua
   books/last-broadcast/test/test_walkthrough_districts.lua
   books/last-broadcast/test/test_walkthrough_return_bench.lua
+  books/last-broadcast/test/test_walkthrough_roof_sight.lua
   books/last-broadcast/test/test_walkthrough_story.lua
