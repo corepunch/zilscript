@@ -36,7 +36,7 @@
         <TELL "You slip the tie and lift the louver. The waiting room begins to warm without a cloud over the track. If anyone comes through tonight, the first thing they feel need not be more cold." CR>)>>
 
 <ROUTINE SN-DO-NAMES ()
- <COND (<NOT ,SN-NELLA-READ> <TELL "A named report needs a witness who can name the driver. The exhibit tag in the archive identifies her." CR>)
+ <COND (<NOT ,SN-NELLA-READ> <TELL "A named report needs a witness record, not just a voice across the rail. The exhibit tag in the archive identifies her." CR>)
        (,SN-NAMED <TELL "The name already shows in both copies. Turning it farther would call her a mechanical copy." CR>)
        (T <SETG SN-NAMED T>
         <TELL "You turn the wheel to NAMED PASSENGER REPORT. The two current entries are clipped together instead of the first being laid across the second. Whatever happens at the berth, the station will carry Nella Vale's name." CR>)>>
@@ -47,8 +47,9 @@
        (<NOT ,SN-ISOLATED>
         <TELL "The outer pickup would bounce the call straight back. Turn the contact screw at Signal Valve first." CR>)
        (,SN-CALLED <TELL "The old call is out. If someone is there, you can answer independently at the far end of the signal walk." CR>)
-       (T <SETG SN-CALLED T>
-        <TELL "The handle swings all the way to the tunnel. A low note goes away. It comes back at a different strength, followed by the sound a child makes into cupped hands." CR>)>>
+       (T <SETG SN-CALLED T> <FCLEAR ,SN-NELLA-VOICE ,INVISIBLE>
+        <TELL "The handle swings all the way to the tunnel. A low note goes away. It comes back at a different strength, followed by the sound a child makes into cupped hands." CR CR
+              "“Not your fingers, love. The whole mitten,” says a woman. Cloth rustles against the mouthpiece. “Nella Vale, driver. Your board has us down as cancelled. Has it got anything down for us after that?”" CR>)>>
 
 <ROUTINE SN-DO-ANSWER ()
  <COND (<NOT ,SN-CALLED> <TELL "Nothing but the bell on the modern line. The Old Call Box must send its call before this key can answer anyone." CR>)
@@ -372,6 +373,39 @@
 <ROUTINE SN-BYPASS-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "It is too short to climb through, but long enough to swing out once the sump is draining freely." CR>)
        (<VERB? OPEN>  <SN-DO-BYPASS>)>>
+
+;"After the connection is made, the same dark window carries a live voice.
+  The physical reply at the answer key is still a separate experiment."
+<ROUTINE SN-RING-F (CTX)
+ <COND (<AND <EQUAL? .CTX ,M-LOOK> ,SN-CALLED>
+        <TELL "Gobbet-shaped deposits of solder sit above the old window. The signal handle points toward the tunnel. Nella's voice comes thinly through the mouthpiece. You can ask her about the cancelled stop or the passengers. Ways lead north to Double-Route Box, west to Appeals Desk and south to First Aid Wash." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-NELLA-VOICE-F ()
+ <COND (<EQUAL? ,PRSI ,SN-NELLA-VOICE>
+        <COND (<VERB? GIVE>
+               <TELL "“Can't see a thing through copper,” says Nella. “If it's the call ticket, read me the dates.”" CR>)
+              (T <RFALSE>)>)
+       (<VERB? TELL HELLO>
+        <COND (<EQUAL? ,PRSI ,SN-CALL-STOP ,SN-DRAWER-PROP>
+               <COND (<HELD? ,SN-DRAWER-PROP>
+                      <COND (,SN-TICKET-DATED
+                             <TELL "You read the two dates aloud. Something clicks in her cab. “Same serial? That's ours, then.” Nella lowers her voice. “Please don't let them file the second date as a different train.”" CR>)
+                            (T <TELL "You tell her the call was cancelled. “Look at both ends,” says Nella. “If the dates are blank, run it through the press. They can't call us two trains if the serial's the same.”" CR>)>)
+                     (T <TELL "Two knocks carry down the wire. “I made that call yesterday. You've heard it today. Ask the archive for the blue call ticket. See whether they left room for both.”" CR>)>)
+              (<EQUAL? ,PRSI ,SN-CALL-PASSENGERS>
+               <COND (,SN-ANSWERED
+                      <TELL "“Two taps,” Nella tells someone in the cab. “That's a person, not a relay.” You hear a small shoe come down flat. “There. You can take your mitten off the glass now.”" CR>)
+                     (T <TELL "“Two passengers. One's keeping a mitten against the glass so the frost won't cover the number.” Nella muffles the mouthpiece. “It's all right. You can use the other hand.”" CR>)>)
+              (<NOT ,PRSI>
+               <TELL "“Still here,” says Nella. A paper cup crumples against the mouthpiece. “You want to know about the stop or the passengers?”" CR>)
+              (T <TELL "“Hold that thought,” says Nella. Something clinks against the cab floor. “I can talk about the stop or the passengers, while the line's clear.”" CR>)>)
+       (<VERB? EXAMINE>
+        <TELL "There is no face in the dark window, only a voice coming out of the mouthpiece. Ask Nella about the stop or the passengers." CR>)
+       (<VERB? LISTEN>
+        <TELL "Paper crackles on the other end. “You did write your name on it,” says Nella to someone out of earshot. “Here. I've still got the wrapper.”" CR>)
+       (<VERB? TAKE>
+        <TELL "The signal carries her voice, not the rest of her." CR>)>>
 
 <ROUTINE SN-RING-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "A single lead runs to the gauge circuit. Pulling the handle sends a low signal without changing the berth interlock." CR>)
@@ -779,6 +813,9 @@
  (<EQUAL? ,HERE ,SN-RING>
   <CHOICE "station.annex.ring.examine" "Examine the signal handle" "examine signal handle" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.ring.act" "Pull the signal handle" "pull signal handle" ,CHOICE-INTERACT 60>
+  <COND (,SN-CALLED
+   <CHOICE "station.annex.ring.stop" "Ask Nella about the cancelled stop" "ask nella about stop" ,CHOICE-INTERACT 90>
+   <CHOICE "station.annex.ring.passengers" "Ask Nella about the passengers" "ask nella about passengers" ,CHOICE-INTERACT 88>)>
   <CHOICE "station.annex.ring.north" "Go to Double-Route Box" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.ring.west" "Go to Appeals Desk" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.ring.south" "Go to First Aid Wash" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)

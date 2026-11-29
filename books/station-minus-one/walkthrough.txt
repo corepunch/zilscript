@@ -1016,6 +1016,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_companion.lua
   books/station-minus-one/test/test_walkthrough_districts.lua
   books/station-minus-one/test/test_walkthrough_grate.lua
+  books/station-minus-one/test/test_walkthrough_nella.lua
   books/station-minus-one/test/test_walkthrough_overheard.lua
   books/station-minus-one/test/test_walkthrough_reader.lua
   books/station-minus-one/test/test_walkthrough_ticket_record.lua

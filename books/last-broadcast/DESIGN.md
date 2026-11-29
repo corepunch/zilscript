@@ -50,3 +50,14 @@ the pen is quiet. Missing this optional beat costs nothing: the reversible
 experiment remains available and only actually crossing the hatch proves
 the route. Neither the pen nor bare LISTEN can authenticate the recording
 or replace the voltage-chart comparison.
+
+### Interviewing Ruth
+
+Tap the microphone grille and watch Ruth turn its heater plate into view.
+Ask her about the lamp or the appeal; her answer distinguishes what she
+touched, heard, and saw. The warm grille and Ruth's account suggest what
+to test but establish no deduction. Play the disc next door, take it
+back, and show it to her. She recognizes the two coughs and changes how
+she answers questions and how she reacts to the same tap. Listening to
+her after the interview catches her trying to say what she actually
+witnessed without slipping back into announcer's patter.

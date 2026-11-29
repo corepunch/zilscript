@@ -104,7 +104,7 @@
  <TELL "The front carriage of a tram hangs through the broken rails. ">
  <COND (<MD-STRAP-TAUT?> <TELL "The cable is no longer jerking. ">)
        (T <TELL "Every time it swings, the overhead cable pulls a little straighter. ">)>
- <TELL "Faces crowd the high end of the tram. Far below, the rescue crew holds a net over the river. The relay station stands at the east end of the bridge, but the passengers come first.">>
+ <TELL "Faces crowd the high end of the tram. Far below, the rescue crew holds a net over the river. Their chief keeps looking from the overhead cable to the rails. The relay station stands at the east end of the bridge, but the passengers come first.">>
 
 <ROUTINE MSG-BRIDGE-STRAP ()
  <COND (<MD-STRAP-TAUT?>
@@ -286,10 +286,31 @@
  <TELL "Firefighters in yellow coats stand below the bridge with a net, shouting up to you through the rain." CR>>
 
 <ROUTINE MSG-CREW-TELL-RESCUED ()
- <TELL "The chief shouts up: \"Everybody's out! That drone came from the relay station. Go and shut it down!\"" CR>>
+ <COND (,MD-RELAY
+        <TELL "\"Hear that?\" The chief stops halfway through folding the net. For a breath there's only rain. \"No rotors. My lot can use the river stairs now.\"" CR>)
+       (T
+        <TELL "\"Everybody's out,\" the chief calls, squeezing river water from a glove. \"That drone came from the relay station. Go and shut it down. I'll count them again.\"" CR>)>>
 
 <ROUTINE MSG-CREW-TELL ()
- <TELL "The chief cups her hands: \"We'll catch them, but that cable won't hold for long. Get them out!\"" CR>>
+ <TELL "\"We've got the net,\" the chief calls. She takes a wrap of wet rope around her wrist. \"That cable won't hold for long. Get the people out; leave the tram to the river.\"" CR>>
+
+<ROUTINE MSG-CREW-TOPIC (TOPIC)
+ <COND (<EQUAL? .TOPIC ,TRAM>
+        <COND (,RESCUED
+               <TELL "\"Leave the tram where it is.\" The chief keeps a corner of the blanket over a boy's boots. \"If he looks up, I want him to see you, not that thing swinging again.\"" CR>)
+              (T <MSG-CREW-TELL>)>)
+       (<EQUAL? .TOPIC ,CABLE ,RAILS ,MD-RESCUE-STRAP>
+        <COND (,RESCUED
+               <TELL "The chief tests the net line, then eases it off her wrist. \"Nobody on the cable now. We can let go one hand at a time.\"" CR>)
+              (<MD-STRAP-TAUT?>
+               <TELL "\"That's held it,\" the chief calls as the net comes up square. \"Keep the strap there. Pass them down one at a time.\"" CR>)
+              (T <TELL "\"Don't pull on the cable,\" the chief says. She points past it, to the nearest rail. \"Clip the orange strap to that. The tram needs to stop swinging before little feet can find the step.\"" CR>)>)
+       (<EQUAL? .TOPIC ,STATION ,STATION-DOOR>
+        <COND (,MD-RELAY <MSG-CREW-TELL-RESCUED>)
+              (,RESCUED
+               <TELL "\"I saw the drone come out east,\" the chief says, shaking out a second blanket. \"They can wait here with me. You take the door while it's open.\"" CR>)
+              (T <TELL "The chief keeps her hands on the net. \"Ask me about the station when I've got dry feet to count.\"" CR>)>)
+       (T <TELL "The chief looks up, but doesn't loosen her grip. \"Ask me about the tram, the cable or the relay station. I haven't looked anywhere else tonight.\"" CR>)>>
 
 <ROUTINE MSG-CREW-ATTACK ()
  <TELL "They are on your side." CR>>
@@ -587,6 +608,8 @@
             <CHOICE "bridge.strap.take" "Pick up the orange rescue strap" "take rescue strap" ,CHOICE-INVESTIGATE 105>)>)>
   <COND (<AND <MD-BRIDGE-CALL-AVAILABLE?> <EQUAL? ,MD-BRIDGE-CALL 1>>
          <CHOICE "bridge.answer" "Knock back on the rail" "knock on rails" ,CHOICE-INTERACT 85>)>
+  <COND (,RESCUED <CHOICE "bridge.ask.station" "Ask the rescue chief about the relay station" "ask chief about station" ,CHOICE-INTERACT 70>)
+        (T <CHOICE "bridge.ask.cable" "Ask the rescue chief about the overhead cable" "ask chief about cable" ,CHOICE-INTERACT 70>)>
   <CHOICE "bridge.back" "Return to dispatch" "south" ,CHOICE-INVESTIGATE 80>)
  (<EQUAL? ,HERE ,RELAY>
   <COND (<NOT ,DISABLED>

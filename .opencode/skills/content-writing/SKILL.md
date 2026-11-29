@@ -9,6 +9,17 @@ Start where the reader stands. Give them a spatial anchor, something specific en
 
 Write the verbs the detail invites. A refusal from a reluctant witness should sound unlike a jammed machine. Let a costly mistake be legible in advance; language mustn't imply harm when a harmless experiment was meant. A quiet NPC need not have three topics. What is the character doing here when we don't question them, what might change their mind, and what would *they* notice about our actions? Pick a behavior that expresses this life; don't build a conversation tree or daemon just to satisfy a count.
 
+For direct speech, put the character's words in quotation marks and give
+one telling physical beat: what their hands are doing, what interrupts
+them, or how they speak differently once the pressure lifts. Let another
+person answer, mishear, or finish the line if it reveals a relationship.
+Prefer a small action to an adverb that merely labels the emotion. A
+question should get the answer this person would give about that subject
+*at this moment*, not a paragraph the author wants every reader to see.
+Use `THE`/`CTHE` for actual actor references where it reads naturally;
+keep authored speech and its punctuation intact. See the
+[conductor and conversation audit](../../../docs/BEYOND-ZORK-DIALOGUE.md).
+
 For an ending, pay off a verb, place, person or question the player remembers. Offer choice if the alternatives express a real tension. For hints, direct attention before naming the action. For [companion choices](../../../docs/GENERATING-COMPANION-ZIL.md), label the intention in natural language and test its actual hidden command in the matching state. Never promise success before the player can know the outcome.
 
 ## Give each visible fact one owner

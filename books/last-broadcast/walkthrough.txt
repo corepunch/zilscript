@@ -104,10 +104,10 @@ Ruth Bell has the trained stillness of an announcer whose next line will ruin so
 Ask her about the microphone, the broadcast, or Vane.
 
 > tell ruth bell about red microphone
-“Ada asked me to leave the lamp on for her appeal. I did, then fetched Vane; he
-refused to come. At 9:16 I left him alive, and cut my hand on a glass in the kitchen.
-Edith dressed it at once. I thought the red meant live.” Ruth looks at the plate below
-the microphone. “How thoroughly one can read the wrong word.”
+“Ada asked me to leave the lamp on. I did. Vane wouldn’t come: at 9:16 I left him
+alive, then broke a glass in the kitchen. Edith dressed my hand.” Ruth rubs a fleck of
+felt from the stamped plate. “I thought the red meant live. It says HEATER. Funny how
+small a word can get when you don’t want to read it.”
 
 > examine red microphone
 The felt around the microphone smells of old tobacco. The microphone wears a red
@@ -552,11 +552,12 @@ voice of an announcer. The hall is back to the west, and a door with a glass pan
 leads east into the control room. North lies Dubbing Walk.
 
 > show lacquer disc to ruth bell
-Ruth repeats the gull cough from memory, then laughs once without pleasure. “The
-rehearsal. I was in the cutting room at 8:40. Ada recorded all six minutes. She told
-me to leave the microphone heater on tonight, and I thought that meant she was live.
-At 9:16 I reached the kitchen, cut my hand on a glass, and stayed with Edith until
-9:21. Ada did not need me to lie. She needed me to misunderstand.”
+Ruth puts her thumbnail just shy of the timing mark and makes the gull’s two dry
+coughs. “The rehearsal. I was in the cutting room at 8:40. Ada recorded all six
+minutes. She told me to leave the microphone heater on tonight, and I thought that
+meant she was live.” She takes her hand off the disc. “At 9:16 I reached the kitchen,
+cut my hand on a glass, and stayed with Edith until 9:21. Ada did not need me to lie.
+She needed me to misunderstand.”
 The tiny glass cut is still visible. You have both a recording witness and a medical
 witness to test.
 

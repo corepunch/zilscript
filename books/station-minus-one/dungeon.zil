@@ -588,11 +588,23 @@
  (LDESC "Gobbet-shaped deposits of solder sit above the old window. The signal handle points toward the tunnel instead of the room. Ways lead north to Double-Route Box, west to Appeals Desk and south to First Aid Wash.")
  (NORTH TO SN-PANEL)
  (WEST TO SN-REGISTER)
- (SOUTH TO SN-BASIN)>
+ (SOUTH TO SN-BASIN) (GLOBAL SN-CALL-STOP SN-CALL-PASSENGERS)
+ (ACTION SN-RING-F)>
 
 <OBJECT SN-RING-PROP (IN SN-RING) (DESC "signal handle")
  (SYNONYM HANDLE CALL SWITCH) (ADJECTIVE SIGNAL)
  (FLAGS NDESCBIT) (ACTION SN-RING-PROP-F)>
+
+;"A voice on the live wire, not a body standing beside the player."
+<OBJECT SN-NELLA-VOICE (IN SN-RING) (DESC "Nella's voice")
+ (SYNONYM NELLA DRIVER VOICE) (ADJECTIVE NELLA VALE)
+ (FLAGS NDESCBIT ACTORBIT INVISIBLE) (ACTION SN-NELLA-VOICE-F)>
+
+<OBJECT SN-CALL-STOP (IN LOCAL-GLOBALS) (DESC "cancelled stop")
+ (SYNONYM STOP BERTH) (ADJECTIVE CANCELLED) (FLAGS NDESCBIT)>
+
+<OBJECT SN-CALL-PASSENGERS (IN LOCAL-GLOBALS) (DESC "passengers")
+ (SYNONYM PASSENGERS CHILD) (FLAGS NDESCBIT)>
 
 <ROOM SN-PANEL (IN ROOMS) (DESC "Double-Route Box") (FLAGS RLANDBIT ONBIT)
  (LDESC "A line of pencil corrections crosses a panel large enough to be read from the doorway. One blue plug fits the wrong socket. Ways lead south to Old Call Box, east to Pitched Glass and west to Second Shift Window.")

@@ -54,9 +54,10 @@ Health: 90/90, Karma: 50
 You are on Meridian Bridge, in the full force of the rain. The front carriage of a
 tram hangs through the broken rails. Every time it swings, the overhead cable pulls a
 little straighter. Faces crowd the high end of the tram. Far below, the rescue crew
-holds a net over the river. The relay station stands at the east end of the bridge,
-but the passengers come first. A bright orange rescue strap lies by the nearest rail.
-Dispatch is back to the south.
+holds a net over the river. Their chief keeps looking from the overhead cable to the
+rails. The relay station stands at the east end of the bridge, but the passengers come
+first. A bright orange rescue strap lies by the nearest rail. Dispatch is back to the
+south.
 
 > examine front tram
 The front carriage has jumped the rails and hangs nose-down over the river. Only the
@@ -495,9 +496,10 @@ street door leads north to Meridian Bridge.
 You are on Meridian Bridge, in the full force of the rain. The front carriage of a
 tram hangs through the broken rails. Every time it swings, the overhead cable pulls a
 little straighter. Faces crowd the high end of the tram. Far below, the rescue crew
-holds a net over the river. The relay station stands at the east end of the bridge,
-but the passengers come first. A bright orange rescue strap lies by the nearest rail.
-Dispatch is back to the south.
+holds a net over the river. Their chief keeps looking from the overhead cable to the
+rails. The relay station stands at the east end of the bridge, but the passengers come
+first. A bright orange rescue strap lies by the nearest rail. Dispatch is back to the
+south.
 
 > examine rescue strap
 A bright orange strap with a hook at each end. One fits the tram's grab bar; the other
@@ -566,9 +568,10 @@ Meridian Bridge
 You are on Meridian Bridge, in the full force of the rain. The front carriage of a
 tram hangs through the broken rails. Every time it swings, the overhead cable pulls a
 little straighter. Faces crowd the high end of the tram. Far below, the rescue crew
-holds a net over the river. The relay station stands at the east end of the bridge,
-but the passengers come first. A bright orange rescue strap lies by the nearest rail.
-Dispatch is back to the south.
+holds a net over the river. Their chief keeps looking from the overhead cable to the
+rails. The relay station stands at the east end of the bridge, but the passengers come
+first. A bright orange rescue strap lies by the nearest rail. Dispatch is back to the
+south.
 
 > examine front tram
 The front carriage has jumped the rails and hangs nose-down over the river. Only the

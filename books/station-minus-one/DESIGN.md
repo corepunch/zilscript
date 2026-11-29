@@ -24,7 +24,8 @@ who expected to be carried and what an unscheduled arrival will actually cost.
 
 Checking the gauge, isolating the outer pickup, and sending and acknowledging
 a call opens a line to the actual passengers without committing to a stop.
-Nella's exhibit tag makes a named record possible. The sump avoids a long way
+Nella can introduce herself on the live line, but her exhibit tag is the record
+needed to file a named report. The sump avoids a long way
 round, and the louver lets you prepare a warmer welcome. The latter three
 decisions can change what is recorded or what people find after the ending.
 A late player needn't backtrack to recover any of the evidence or switch back
@@ -74,3 +75,23 @@ before stamping and compare its reply. The label on the mechanism and the
 unmarked ticket explain the error, not an invented parser verb. The reply
 demonstrates the ledger accepts the finished record; it doesn't testify that
 the passengers got out.
+
+## Nella at the Old Call Box
+
+Pulling the handle after proof and isolation now catches Nella speaking to a
+child before she notices the player. The scene stays local to the box: she
+is hearable there, never present to hand somebody a ticket. The printed room
+description and companion cards expose the same choices.
+
+* `ask Nella about stop` points toward the blue call ticket. Carrying the
+  blank ticket changes her advice to the date press; carrying the stamped
+  ticket gives the chance to read her its two dates and hear why her serial
+  matters. She cannot file the ticket for you.
+* `tell driver about passengers` first gets a small description of a child's
+  mitten against the window. Returning after using the physical answer key
+  catches Nella telling that child what your two taps meant.
+
+This is a voice on a working link, not another source of proof, a change to
+the emergency controls, or a read-out of the evidence log. The offstage
+child does not take commands. The opening line is only played on the first
+successful call; the replies remain available on a return visit.
