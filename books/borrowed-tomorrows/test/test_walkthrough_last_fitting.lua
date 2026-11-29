@@ -21,7 +21,7 @@ at("BT_WAITING_CUSHION", "ADVENTURER")
 at("BT_EDDA", "BT_LAST_FITTING")
 assert(e.ON_LOAN and not e.WIDE_LOAN and not e.PUBLISHED_LOAN)
 
-w:play({{"put cushion under leg", expect = "What I wanted was to walk home with him"},
+w:play({{"wedge cushion under leg", expect = "What I wanted was to walk home with him"},
   {"look under leg", expect = "take it back by that corner"}})
 at("BT_WAITING_CUSHION", "BT_FIT_FOOT")
 at("BT_EDDA", "BT_AWL_TURN")

@@ -23,7 +23,7 @@ coverage measurement, not an assertion that every command is interesting.
 
 | Book | Playable rooms reached | Objects exercised | Exercised with 2+ verbs | Player transcript | Editor's notes |
 | --- | ---: | ---: | ---: | --- | --- |
-| `bell-grew-leaves` | 84/84 | 96 | 85 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
+| `bell-grew-leaves` | 84/84 | 98 | 87 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
 | `blackout-at-meridian` | 111/111 | 194 | 117 | [walkthrough.txt](../books/blackout-at-meridian/walkthrough.txt) | [Notes](../books/blackout-at-meridian/ARTISTIC-REVIEW.md) |
 | `blackwood-horror` | 72/72 | 106 | 62 | [walkthrough.txt](../books/blackwood-horror/walkthrough.txt) | [Notes](../books/blackwood-horror/EXPANSION.md) |
 | `borrowed-tomorrows` | 79/79 | 92 | 81 | [walkthrough.txt](../books/borrowed-tomorrows/walkthrough.txt) | [Notes](../books/borrowed-tomorrows/DESIGN.md) |
@@ -103,3 +103,13 @@ next effects. Native Apple rendering was not part of this pass.
 A genuine old history replay is distinct from loading a raw memory
 snapshot. Likewise, explicit reversible actions and SAVE/RESTORE were
 tested; do not advertise a general UNDO command for these books.
+
+At Bell's Ash Bakehouse, the same old valid history still opens at
+the old room and the newly valid westward command can be chosen
+afterwards. An old history that also recorded blocked attempts to the
+west can now follow those attempts into the new rooms. That is a
+property of replaying the input into an expanded map, not proof that
+all historical raw state is preserved. Through the actual Elsewhere
+controller, the native south completion at Borrowed's Appeals Seat
+and the west completion at Ember Shelf both enter the new area. No
+new legacy numbered menus are needed for those input completions.

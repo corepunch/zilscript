@@ -1616,3 +1616,7 @@
         <TELL "The large holes are for large work. The little one is where an awl can be put down quickly without worrying who'll step on it." CR>)
        (<VERB? TAKE>
         <TELL "The stand is nailed down so the smallest awl can't pull it over." CR>)>>
+
+;"The short leg and the cushion already define this action. WEDGE is
+  another natural spelling of placing one thing underneath another."
+<SYNTAX WEDGE OBJECT (HELD CARRIED HAVE) UNDER OBJECT = V-PUT-UNDER>
