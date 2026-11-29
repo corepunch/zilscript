@@ -31,8 +31,8 @@ which reluctant person sounds guilty. Spoilers below.
    both lead to the same arrest. An unsupported accusation prompts a
    correction instead of ending the investigation.
 
-The canonical [walkthrough](walkthrough.txt) is 60 commands; the shape of
-the surrounding 74-room world appears in the same atlas.
+The [walkthrough](walkthrough.txt) gives the 60-command route and separate
+room samples.
 
 ## Districts and scenes
 

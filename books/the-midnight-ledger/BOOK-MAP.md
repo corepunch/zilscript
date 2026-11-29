@@ -26,8 +26,8 @@ robust enough to protect a person, not beating a timer. Spoilers below.
    the contradiction and leaves both choices available. Turning Orr's tab
    produces the recovered instrument and ends the hearing.
 
-The seven original rooms remain sufficient. The [walkthrough and
-atlas](walkthrough.txt) show a 25-command route and samples of 70 rooms.
+The seven original rooms remain sufficient. The [walkthrough](walkthrough.txt)
+gives a 25-command route and separate room samples.
 
 ## Districts and scenes
 
