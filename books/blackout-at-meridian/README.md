@@ -21,8 +21,11 @@ Historical references: TSR Marvel Super Heroes (1984), seven attributes, Health 
 ## Play
 
 Meridian has 70 playable rooms. The first call runs from Dispatch to the
-bridge and relay station. Choose Bulwark, Arc or Lens on the duty board (EXAMINE a card to
-compare; one choice per game). NAME SHEET asks for a hero name: READ stores it
+bridge and relay station. A fresh reader session in Elsewhere starts as Arc.
+Existing saves keep their own heroes. In the standalone parser you can still
+choose Bulwark, Arc or Lens on the duty board.
+For a short co-play session, go NORTH, TAKE RESCUE STRAP, TIE STRAP TO RAILS,
+then RESCUE PASSENGERS. This secures the tram first and skips the risky check. NAME SHEET asks for a hero name: READ stores it
 lowercase, so each word is capitalised; spaces are collapsed, a name longer
 than 32 characters is cut at the last whole word, a blank line keeps the
 current name and a line with non-ASCII characters is refused. The unnamed

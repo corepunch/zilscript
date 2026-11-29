@@ -37,7 +37,7 @@
  <TELL "Right now: examine the profiles on the duty board and CHOOSE BULWARK, ARC or LENS." CR>>
 
 <ROUTINE MSG-HELP-RESCUE (AT-BRIDGE)
- <COND (.AT-BRIDGE <TELL "You are on the bridge. RESCUE the PASSENGERS before going east." CR>)
+ <COND (.AT-BRIDGE <TELL "You are on the bridge. RESCUE the PASSENGERS before going east. To avoid the risky roll, take the orange strap and tie it to the rails first." CR>)
        (T <TELL "Right now: go north to the bridge and RESCUE the PASSENGERS." CR>)>>
 
 <ROUTINE MSG-HELP-RELAY ()
@@ -101,7 +101,16 @@
  <TELL "The empty tram still hangs through the broken rails from its overhead cable, but its passengers are safe with the rescue crew below. The relay station stands at the east end of the bridge, its door forced open, and the way east is clear.">>
 
 <ROUTINE MSG-BRIDGE-LOOK-HANGING ()
- <TELL "The front carriage of a tram hangs through the broken rails. Every time it swings, the overhead cable pulls a little straighter. Faces crowd the high end of the tram. Far below, the rescue crew holds a net over the river. The relay station stands at the east end of the bridge, but the passengers come first.">>
+ <TELL "The front carriage of a tram hangs through the broken rails. ">
+ <COND (<MD-STRAP-TAUT?> <TELL "The cable is no longer jerking. ">)
+       (T <TELL "Every time it swings, the overhead cable pulls a little straighter. ">)>
+ <TELL "Faces crowd the high end of the tram. Far below, the rescue crew holds a net over the river. The relay station stands at the east end of the bridge, but the passengers come first.">>
+
+<ROUTINE MSG-BRIDGE-STRAP ()
+ <COND (<MD-STRAP-TAUT?>
+        <TELL " The orange strap holds the tram steady.">)
+       (<AND <NOT ,RESCUED> <IN? ,MD-RESCUE-STRAP ,BRIDGE>>
+        <TELL " A bright orange rescue strap lies by the nearest rail.">)>>
 
 <ROUTINE MSG-BRIDGE-LOOK-END ()
  <COND (,MD-RELAY <TELL " The river stairs are open to the west.">)>
@@ -266,7 +275,7 @@
  <TELL "You steady the carriage and pass the passengers down, one by one, to the crew's net. The last of them, a boy in a yellow raincoat, holds your hand until both his boots are on the ground. Then he taps your glove twice. (Karma +10.) The way east to the relay station is open." CR>>
 
 <ROUTINE MSG-TRAM-RESCUE-FAILED ()
- <TELL "The cable slips and the carriage lurches. A passenger cries out; you take a hit, but the crew braces its net below. You can try the rescue again.">>
+ <TELL "The cable slips and the carriage lurches. A passenger cries out; you take a hit, but the crew braces its net below. You can try again, or steady the tram with the orange strap first.">>
 
 <ROUTINE MSG-CREW-EXAMINE-RESCUED ()
  <TELL "The crew is wrapping the passengers in foil blankets on the riverbank. The chief gives you a thumbs-up." CR>>
@@ -311,6 +320,7 @@
 
 <ROUTINE MSG-CABLE-LISTEN ()
  <COND (,RESCUED <TELL "The cable has gone quiet. You hear the foil blankets rustling below." CR>)
+       (<MD-STRAP-TAUT?> <TELL "The cable no longer sings. A passenger has started counting the children" ,PERIOD>)
        (T <TELL "It creaks and sings in the wind." CR>)>>
 
 <ROUTINE MSG-CABLE-RUB ()
@@ -560,7 +570,13 @@
   <COND (<AND ,MD-RELAY <NOT ,MD-CLEAR>>
          <CHOICE "bridge.districts" "Go west to the river stairs" "west" ,CHOICE-PROGRESS 110>)>
   <COND (,RESCUED <CHOICE "bridge.go" "Enter the relay" "east" ,CHOICE-INVESTIGATE 99>)
-  (T <CHOICE "bridge.rescue" "Rescue the passengers" "rescue tram" ,CHOICE-INVESTIGATE 99>)>
+  (T <CHOICE "bridge.rescue" "Rescue the passengers" "rescue tram" ,CHOICE-INVESTIGATE 99>
+     <COND (<MD-STRAP-TAUT?>
+            <CHOICE "bridge.strap.undo" "Unclip the rescue strap" "untie rescue strap" ,CHOICE-INTERACT 70>)
+           (<HELD? ,MD-RESCUE-STRAP>
+            <CHOICE "bridge.strap.tie" "Steady the tram with the rescue strap" "tie rescue strap to rails" ,CHOICE-PROGRESS 105>)
+           (<IN? ,MD-RESCUE-STRAP ,BRIDGE>
+            <CHOICE "bridge.strap.take" "Pick up the orange rescue strap" "take rescue strap" ,CHOICE-INVESTIGATE 105>)>)>
   <CHOICE "bridge.back" "Return to dispatch" "south" ,CHOICE-INVESTIGATE 80>)
  (<EQUAL? ,HERE ,RELAY>
   <COND (<NOT ,DISABLED> <CHOICE "relay.strike" "Strike the drone" "strike drone" ,CHOICE-INVESTIGATE 99>)>
