@@ -77,7 +77,7 @@
  <COND
   (<VERB? EXAMINE SEARCH> <TELL "The clip holds one impression, not a receipt. Staff carries are usually indicated with a short blind notch." CR>)
   (<VERB? OPEN>
-   <COND (,LDG-QUAY-8-USED <FSET ,LDG-QUAY-8-FIX ,OPENBIT> <TELL "The notch makes more sense now that you have seen the flag and the tide pin." CR>)
+   <COND (,LDG-QUAY-8-USED <FSET ,LDG-QUAY-8-FIX ,OPENBIT> <TELL "The notch makes more sense now that you have seen the flag and " THE ,LDG-QUAY-6-FIX ,PERIOD>)
          (<NOT <AND ,LDG-QUAY-4-USED ,LDG-QUAY-6-USED>> <TELL "Check both the inspection flag and the stamped tide pin before reading the unreceipted impression." CR>)
          (T <SETG LDG-QUAY-8-USED T> <FSET ,LDG-QUAY-8-FIX ,OPENBIT> <TELL "It has one blind notch in the exact interval. You do not know who held it; you know the route was usable." CR>)>)
   (<VERB? CLOSE>
@@ -176,7 +176,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The staff could send a wages appeal anonymously once the hours withheld had been entered." CR>)
   (<VERB? OPEN>
    <COND (,LDG-CREW-8-USED <FSET ,LDG-CREW-8-FIX ,OPENBIT> <TELL "The appeal shows the amount held, not a signature under blame." CR>)
-         (<NOT ,LDG-CREW-7-USED> <TELL "There is no useful appeal without the number from the overtime wheel." CR>)
+         (<NOT ,LDG-CREW-7-USED> <TELL "There is no useful appeal without the number from " THE ,LDG-CREW-7-FIX ,PERIOD>)
          (T <SETG LDG-CREW-8-USED T> <FSET ,LDG-CREW-8-FIX ,OPENBIT> <TELL "Someone has left a blank appeal for the man whose case gets heard last. You file the six-hour figure without supplying his admission." CR>)>)
   (<VERB? CLOSE>
    <COND (<FSET? ,LDG-CREW-8-FIX ,OPENBIT> <FCLEAR ,LDG-CREW-8-FIX ,OPENBIT>
@@ -260,7 +260,7 @@
   (<VERB? EXAMINE> <TELL "The holes repeat in a six-position band. It is possible to align paper without guessing which public clock to trust." CR>)
   (<VERB? SEARCH LOOK-INSIDE>
    <COND (,LDG-PULSE-7-USED <TELL "The band has no splice in it." CR>)
-         (<NOT ,LDG-PULSE-5-USED> <TELL "Compare the double mark from the printer comb before aligning the punched tape." CR>)
+         (<NOT ,LDG-PULSE-5-USED> <TELL "Compare the double mark from the printer comb before aligning " THE ,LDG-PULSE-7-FIX ,PERIOD>)
          (T <SETG LDG-PULSE-7-USED T> <FCLEAR ,LDG-PULSE-IMPRESSION ,INVISIBLE>
             <THIS-IS-IT ,LDG-PULSE-IMPRESSION> <TELL "The band brackets 11:57 and 12:03. There is no break where a person could have quietly substituted an earlier time. A loose inked pulse impression slips clear of the tape." CR>)>)
   (T <RFALSE>)>>
@@ -722,7 +722,7 @@
          (T <TELL "Try to turn overtime wheel." CR>)>
    <RTRUE>)
   (<EQUAL? ,HERE ,LDG-CREW-8>
-   <COND (<NOT ,LDG-CREW-7-USED> <TELL "There is no useful appeal without the number from the overtime wheel." CR>)
+   <COND (<NOT ,LDG-CREW-7-USED> <TELL "There is no useful appeal without the number from " THE ,LDG-CREW-7-FIX ,PERIOD>)
          (T <TELL "Try to open union tube." CR>)>
    <RTRUE>)
   (<EQUAL? ,HERE ,LDG-CREW-9>
@@ -749,7 +749,7 @@
    <TELL "Try to touch moss gasket. The route is optional; the original investigation is still open behind you." CR>
    <RTRUE>)
   (<EQUAL? ,HERE ,LDG-PULSE-7>
-   <COND (<NOT ,LDG-PULSE-5-USED> <TELL "Compare the double mark from the printer comb before aligning the punched tape." CR>)
+   <COND (<NOT ,LDG-PULSE-5-USED> <TELL "Compare the double mark from the printer comb before aligning " THE ,LDG-PULSE-7-FIX ,PERIOD>)
          (T <TELL "Try to search punched tape." CR>)>
    <RTRUE>)
   (<EQUAL? ,HERE ,LDG-PULSE-8>

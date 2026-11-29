@@ -94,7 +94,7 @@
               (<NOT <IN? ,BWD-REED ,BWD-ROTOR-PROP>>
                <TELL "The bare rotor clatters. Fit the ceramic reed in the wind rotor first." CR>)
               (<NOT ,BWD-DRAIN-LOW>
-               <TELL "The rotor hums, but the flooded duct swallows it. Lower the water at the piston pump." CR>)
+               <TELL "The rotor hums, but the flooded duct swallows it. Lower the water at " THE ,BWD-DRAIN-PROP ,PERIOD>)
               (T <SETG BWD-RIDGE-SENT T>
                  <TELL "Two short notes carry down the ridge. For a second there is no reply. Then they come back, the second knock made by a smaller hand." CR>)>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
@@ -230,7 +230,7 @@
  <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,BWD-REDACTOR-PROP>>
         <COND (<NOT <EQUAL? ,PRSO ,BWD-SAMPLE>> <TELL "That will not fit. The bed holds a strip tight to record a sample. Compare the recording through the ear trumpet before choosing what to print." CR>)
               (<NOT <IN? ,BWD-SAMPLE ,WINNER>> <TELL "Hold it in your hand before fitting it." CR>)
-              (,BWD-SAMPLE-PRINTED <TELL "No need to print it twice. Carry the sample to the service speaker." CR>)
+              (,BWD-SAMPLE-PRINTED <TELL "No need to print it twice. Carry the sample to " THE ,BWD-SERVICE-PROP ,PERIOD>)
               (<NOT ,BWD-REPEAT-HEARD> <TELL "The bed cannot tell one impression from another. Listen through the copper ear trumpet before selecting the repeat." CR>)
               (T <SETG BWD-SAMPLE-PRINTED T>
                  <PUTP ,BWD-SAMPLE ,P?DESC "printed strip">

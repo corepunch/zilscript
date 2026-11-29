@@ -130,7 +130,7 @@
        (<VERB? LISTEN>
   <TELL "Held to your ear it hums very faintly, the same note as the gauge room floor." CR>)
        (<VERB? READ>
-  <TELL "STANDARD LOAD. The letters are stamped around the rim, except for a gap where the notch lines up with the receiver cradle." CR>)
+  <TELL "STANDARD LOAD. The letters are stamped around the rim, except for a gap where the notch lines up with " THE ,RECEIVER-CRADLE ,PERIOD>)
        (<VERB? SHAKE>
   <TELL "Nothing rattles. It is solid all the way through." CR>)
        (<VERB? TURN SPIN>
@@ -148,7 +148,7 @@
        (<VERB? TAKE MOVE>
   <TELL "The cradle is part of the console. It isn't going anywhere." CR>)
        (<VERB? LOOK-UNDER>
-  <TELL "A bundle of wires runs from underneath it into the floor, toward the track." CR>)
+  <TELL "A bundle of wires runs from underneath it into the floor, toward " THE ,PLATFORM-TRACK ,PERIOD>)
        (<VERB? KNOCK>
   <TELL "You tap the rim. The little readout does not move; the instrument is listening to the rail, not to you." CR>)>>
 
@@ -234,7 +234,7 @@
        (<VERB? RUB>
   <TELL "You scrape a dial clear with your thumb. Its needle is pinned at zero, and the frost begins to close over it again at once." CR>)
        (<VERB? KNOCK>
-  <TELL "The pipe rings like a tuning fork, and the note runs off under the floor toward the track." CR>)>>
+  <TELL "The pipe rings like a tuning fork, and the note runs off under the floor toward " THE ,PLATFORM-TRACK ,PERIOD>)>>
 
 <ROUTINE GAUGE-CONSOLE-F ()
  <COND (<VERB? EXAMINE>
@@ -242,7 +242,7 @@
        (<VERB? RUB>
   <TELL "The metal is cold everywhere except around the cradle and the stud." CR>)
        (<VERB? LOOK-UNDER>
-  <TELL "Bundles of wire run from underneath it into the floor, toward the track." CR>)>>
+  <TELL "Bundles of wire run from underneath it into the floor, toward " THE ,PLATFORM-TRACK ,PERIOD>)>>
 
 <ROUTINE PLATFORM-TUNNEL-F ()
  <COND (<VERB? EXAMINE>
@@ -280,7 +280,7 @@
   <PERFORM ,V?LISTEN ,PLATFORM-TRACK>
   <RTRUE>)
        (<VERB? BOARD THROUGH WAVE TAKE PUSH>
-  <TELL "There is nothing on the track your hands can reach. The only way to answer the train is with the controls on the post." CR>)
+  <TELL "There is nothing on the track your hands can reach. The only way to answer the train is with the controls on " THE ,PLATFORM-POST ,PERIOD>)
        (<VERB? TELL HELLO>
   <COND (,LOOP-OBSERVED <TELL "You call, and wait long enough for a reply. Whoever is aboard can hear the rail, not your voice. The controls on the post will carry an answer." CR>)
         (T <TELL "Your voice comes back from both tunnels. Neither echo is quite in time with the other." CR>)>)>>

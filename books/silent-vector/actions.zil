@@ -288,7 +288,7 @@
 <ROUTINE RECEIVER-F ()
 	<COND
 		(<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,RECEIVER>>
-		<TELL "The receiver is no place to stow equipment. Its spring clips are only for the wafer, and the wafer should go into the cold archive." CR>)
+		<TELL "The receiver is no place to stow equipment. Its spring clips are only for the wafer, and the wafer should go into " THE ,COLD-ARCHIVE ,PERIOD>)
 		(<AND <VERB? CLOSE> <NOT ,ISOLATED>> <TELL "The housing is already shut. The live latch will not give until you isolate the bus." CR>)
 		(<VERB? LOOK-BEHIND> <TELL "The steel back sits almost flush to the bulkhead. A braid runs into the conduit toward the relay." CR>)
 		(<VERB? ATTACK KICK> <TELL "A blow would crack the housing before it reached the connection. The isolation point is in the relay." CR>)
@@ -451,7 +451,7 @@
 			(<NOT ,CONSENT> <TELL "Departure is not prepared: Ivo has not yet agreed to leave. Show him the measured witness foil." CR>)
 			(<NOT ,ISOLATED> <TELL "Departure is not prepared: terminate and sever the incoming bus before leaving a live receive chain behind." CR>)
 			(<NOT ,COOLING> <TELL "Departure is not prepared: restore coolant so the sample can remain cold." CR>)
-			(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "Departure is not prepared: put the actual memory wafer in the cold archive." CR>)
+			(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "Departure is not prepared: put the actual memory wafer in " THE ,COLD-ARCHIVE ,PERIOD>)
 			(,EVAC <TELL "The beacon remains armed. Return to the cold-core console when you are ready." CR>)
 			(T <SETG EVAC T> <MOVE ,MARA ,LAUNCH>
 			<TELL "The beacon arms with a heavy clunk. Mara comes up from the clinic, carrying the evacuation count in her head and checking it against four physical restraints. “Ivo and Senn are coming,” she says. “You have time. Go back to the cold-core console. Decide with all of us knowing what you did.”" CR>)>)>>
@@ -471,9 +471,9 @@
 		(<NOT ,PROOF> <TELL "No commitment is made. Compare the foil in the laboratory first." CR> <RFALSE>)
 		(<NOT ,ORIGIN> <TELL "No commitment is made. First examine the recovered wafer's engraved index." CR> <RFALSE>)
 		(<NOT ,CONSENT> <TELL "No commitment is made. Show the measured foil to Ivo and obtain his consent to evacuation." CR> <RFALSE>)
-		(<NOT ,ISOLATED> <TELL "No commitment is made. Terminate and sever the incoming bus." CR> <RFALSE>)
+		(<NOT ,ISOLATED> <TELL "No commitment is made. Terminate and sever " THE ,BUS ,PERIOD> <RFALSE>)
 		(<NOT ,COOLING> <TELL "No commitment is made. Restore the coolant pump by turning its square fitting with the wrench." CR> <RFALSE>)
-		(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "No commitment is made. Put the actual wafer in the cold archive." CR> <RFALSE>)
+		(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "No commitment is made. Put the actual wafer in " THE ,COLD-ARCHIVE ,PERIOD> <RFALSE>)
 		(<NOT ,EVAC> <TELL "No commitment is made. Arm the rendezvous beacon in the launch cupola." CR> <RFALSE>)
 		(T <RTRUE>)>>
 
@@ -498,7 +498,7 @@
 		(<NOT ,ISOLATED> <TELL "The clinic has ceramic shears. Cut the terminated incoming bus with those shears." CR>)
 		(<IN? ,WAFER ,RECEIVER> <TELL "Open the isolated receiver and take the wafer." CR>)
 		(<NOT ,ORIGIN> <TELL "Examine the memory wafer. Its engraved safety index can be read without playing it." CR>)
-		(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "Take the wafer to the cold core, north of quarantine. Put it in the cold archive." CR>)
+		(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "Take the wafer to the cold core, north of quarantine. Put it in " THE ,COLD-ARCHIVE ,PERIOD>)
 		(<NOT ,EVAC> <TELL "Push the rendezvous beacon in the cupola above the junction. Then return to the cold core." CR>)
 		(T <TELL "Examine the cold-core console. Preserve console or erase console is the explicit final commitment." CR>)>>
 <ROUTINE GALLEY-F (RARG)

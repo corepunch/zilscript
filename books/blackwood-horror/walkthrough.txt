@@ -810,9 +810,10 @@ The upright of the boundary stile is smooth except for an iron counter set into 
 wood. Paths: west to Lamp Niche; north to Covered Walk; south to Boundary Bell.
 
 > south
+A dense hedge has grown over this stretch of the boundary wall. Paths: west to Stable
+Store; north to Stile Yard; northeast to Wood Pile.
 Buddleia has grown into the mouth of the boundary bell. Its longest branch brushes the
-clapper in the wind. Paths: west to Stable Store; north to Stile Yard; northeast to
-Wood Pile.
+clapper in the wind.
 
 > listen
 Two soft ringing strokes carry inland. You hear nothing back. Perhaps the tree has
@@ -1273,9 +1274,10 @@ The left columns are times. Next to them someone has sketched where the vans wai
 Boundary Bell
 ~~~~~~~~~~~~~
 > south
+A dense hedge has grown over this stretch of the boundary wall. Paths: west to Stable
+Store; north to Stile Yard; northeast to Wood Pile.
 Buddleia has grown into the mouth of the boundary bell. Its longest branch brushes the
-clapper in the wind. Paths: west to Stable Store; north to Stile Yard; northeast to
-Wood Pile.
+clapper in the wind.
 
 > examine boundary bell
 The bell hangs over the last stretch of wall. The tongue is barely clear of the

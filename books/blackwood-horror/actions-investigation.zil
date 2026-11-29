@@ -29,7 +29,7 @@
 		<TELL "The index runs from ACRE to YEW. The cards cover the same year over and over. The routing board in the annex might explain what to search for." CR>)
 	      (<VERB? SEARCH LOOK-INSIDE OPEN>
 		<COND (<NOT ,BLACKWOOD-ASH-IDENTIFIED>
-			<TELL "You try the patient numbers and dates. Neither is a heading. A ward receipt would have been filed under the alias in the admission ledger." CR>)
+			<TELL "You try the patient numbers and dates. Neither is a heading. A ward receipt would have been filed under the alias in " THE ,BLACKWOOD-ADMISSION-LEDGER ,PERIOD>)
 		      (<FSET? ,BLACKWOOD-WARD-RECEIPT ,INVISIBLE>
 			<FCLEAR ,BLACKWOOD-WARD-RECEIPT ,INVISIBLE>
 			<THIS-IS-IT ,BLACKWOOD-WARD-RECEIPT>
@@ -67,12 +67,12 @@
 
 <ROUTINE BLACKWOOD-SELECTOR-F ()
 	<COND (<VERB? EXAMINE>
-		<COND (,BLACKWOOD-RETURN-SET <TELL "The selector rests at RETURN. You can open the service hatch." CR>)
+		<COND (,BLACKWOOD-RETURN-SET <TELL "The selector rests at RETURN. You can open " THE ,BLACKWOOD-SERVICE-HATCH ,PERIOD>)
 		      (T <TELL "The pointer is at HOLD. The positions around it have worn blank. The ward receipt would tell you where to turn it." CR>)>)
 	      (<VERB? TURN TURN-BARE MOVE PUSH>
 		<COND (,BLACKWOOD-RETURN-SET <TELL "The selector is already at RETURN." CR>)
 		      (<NOT ,BLACKWOOD-RETURN-KNOWN>
-			<TELL "It could go either way from HOLD. You stop before moving it. There should be a record of the setting on the ward receipt." CR>)
+			<TELL "It could go either way from HOLD. You stop before moving it. There should be a record of the setting on " THE ,BLACKWOOD-WARD-RECEIPT ,PERIOD>)
 		      (T
 			<SETG BLACKWOOD-RETURN-SET T>
 			<TELL "You turn it one click back from HOLD, as Vale wrote. The pointer settles above the ghost of the word RETURN. The latch in the service hatch lifts." CR>)>)>>
@@ -84,7 +84,7 @@
 		      (,BLACKWOOD-RETURN-SET <TELL "The latch is up. The hatch will open now." CR>)
 		      (T <TELL "A linkage from the return selector holds the hatch shut." CR>)>)
 	      (<VERB? OPEN MOVE PUSH>
-		<COND (<FSET? ,BLACKWOOD-SERVICE-HATCH ,OPENBIT> <TELL "The service hatch is already open." CR>)
+		<COND (<FSET? ,BLACKWOOD-SERVICE-HATCH ,OPENBIT> <TELL CTHE ,BLACKWOOD-SERVICE-HATCH " is already open" ,PERIOD>)
 		      (<NOT ,BLACKWOOD-RETURN-SET> <TELL "The hatch will not move. Set the return selector first." CR>)
 		      (T
 			<FSET ,BLACKWOOD-SERVICE-HATCH ,OPENBIT>

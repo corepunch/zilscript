@@ -208,8 +208,13 @@ test-horror-playtest-regressions:
 test-horror-all: test-horror-helpers test-horror-failures test-horror-playtest-regressions test-horror
 	@echo "All horror tests completed!"
 
-.PHONY: test-book-playtests
-test-book-playtests:
+.PHONY: test-object-interactions test-book-playtests
+test-object-interactions:
+	@set -e; for test in books/*/test/test-object-*.zil; do \
+		lua5.4 run-zil-test.lua "$${test%.zil}"; \
+	done
+
+test-book-playtests: test-object-interactions
 	@set -e; for test in books/*/test/test-round*.zil; do \
 		lua5.4 run-zil-test.lua "$${test%.zil}"; \
 	done

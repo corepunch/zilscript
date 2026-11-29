@@ -236,7 +236,7 @@
    <COND (<EQUAL? ,HERE ,HALL>
           <COND (<VERB? CLIMB-DOWN> <TELL "From here the stairs only go up, to the landing." CR>)
                 (T <DO-WALK ,P?NORTH>)>)
-         (<VERB? CLIMB-UP> <TELL "The stairs go back to the hall. To go higher, use the ladder." CR>)
+         (<VERB? CLIMB-UP> <TELL "The stairs go back to the hall. To go higher, use " THE ,ELADDER ,PERIOD>)
          (T <DO-WALK ,P?SOUTH>)>
    <RTRUE>)>>
 

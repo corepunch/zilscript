@@ -80,7 +80,7 @@
  <COND (<VERB? EXAMINE>
   <TELL "A small booth with glass walls and a worn desk. On the desk are the reading basin, the audition stud and two sending keys: the return key on the left and the memorial key on the right." CR>)
        (<VERB? PUSH>
-  <TELL "You'll have to choose one: the return key or the memorial key." CR>)
+  <TELL "You'll have to choose one: the return key or " THE ,MEMORIAL-KEY ,PERIOD>)
        (<VERB? RUB>
   <TELL "The glass is warm. You rest your forehead against it for a moment, like all the people before you." CR>)>>
 
@@ -117,7 +117,7 @@
         <RTRUE>)
        (<VERB? SPIN>
         <COND (<IN? ,MESSAGE-SPOOL ,READING-BASIN>
-               <TELL "The spindle is already turning the reel. You can hear the recording at the touch of the audition stud." CR>)
+               <TELL "The spindle is already turning the reel. You can hear the recording at the touch of " THE ,AUDITION-STUD ,PERIOD>)
               (T <TELL "You wind half a turn by hand and see that someone folded the loose end twice to keep it from tearing." CR>)>)
        (<AND <VERB? PUSH> <EQUAL? ,PRSO ,MESSAGE-SPOOL>>
         <TELL "The spool has no switch. It takes a basin and a listening ear to get anything out of it." CR>)
@@ -209,7 +209,7 @@
 
 <ROUTINE ROUTING-READY ()
  <COND (<ROUTE-ARMED?> <RTRUE>)
-       (T <TELL "The keys stay dark. The booth won't send anything until you know who this message was for. Find out what the cut marks on the spool mean, then play the loaded spool here with the audition stud." CR> <RFALSE>)>>
+       (T <TELL "The keys stay dark. The booth won't send anything until you know who this message was for. Find out what the cut marks on the spool mean, then play the loaded spool here with " THE ,AUDITION-STUD ,PERIOD> <RFALSE>)>>
 
 <ROUTINE RETURN-KEY-F ()
  <COND (<VERB? EXAMINE READ>

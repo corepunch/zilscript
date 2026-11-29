@@ -150,6 +150,46 @@ test.describe("Runtime - Bootstrap Loading", function(t)
 		assert.assert_equal(env.APPLY(env.GET(exit_ptr, 0)), 33)
 	end)
 
+	t.it("should print actual object names and sentence ends without changing the save layout", function(assert)
+		local function fixture()
+			local env = runtime.create_game_env()
+			assert.assert_true(runtime.init(env, true))
+			local code = compiler.compile(parser.parse([[
+				<OBJECT TRENCH (DESC "trench")>
+				<OBJECT GUIDE (DESC "Ada") (FLAGS ARTICLEBIT)>
+				<ROUTINE NARRATE ()
+				 <TELL "It lies across " THE ,TRENCH ,PERIOD>
+				 <TELL CTHE ,TRENCH " stops here" ,PERIOD>
+				 <TELL "You give the map to " THE ,GUIDE ,PERIOD>
+				 <PRINT ,PERIOD>>
+			]])).combined
+			assert.assert_true(runtime.execute(code, "story-punctuation", env, true))
+			return env
+		end
+		local env = fixture()
+		env.NARRATE()
+		assert.assert_equal(env.TAKE_OUTPUT(),
+			"It lies across the trench.\nThe trench stops here.\nYou give the map to Ada.\n.\n")
+		-- An older save did not contain this formatting builtin.
+		local old = fixture()
+		old.PERIOD = nil
+		local path = os.tmpname()
+		local saved = old.SAVE(path)
+		local restored = saved and env.RESTORE(path)
+		os.remove(path)
+		assert.assert_true(restored)
+		env.NARRATE()
+		assert.assert_equal(env.TAKE_OUTPUT(),
+			"It lies across the trench.\nThe trench stops here.\nYou give the map to Ada.\n.\n")
+
+		-- The archive can declare its own punctuation as a regular global.
+		local override = compiler.compile(parser.parse([[<GLOBAL PERIOD "!">]])).combined
+		assert.assert_true(runtime.execute(override, "historical-period", env, true))
+		env.NARRATE()
+		assert.assert_equal(env.TAKE_OUTPUT(),
+			"It lies across the trench!The trench stops here!You give the map to Ada!!")
+	end)
+
 	t.it("should evaluate conditional exit globals when the exit is used", function(assert)
 		local env = runtime.create_game_env()
 		assert.assert_true(runtime.init(env, true))

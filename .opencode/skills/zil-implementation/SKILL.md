@@ -170,6 +170,6 @@ Each portable item type (knife, key, rope, etc.) must exist as exactly one objec
 
 ## Reference Sources
 
-- [Beyond Zork: things that behave like things](../../../docs/BEYOND-ZORK-THINGS.md) for tested book-local patterns with physical props, operand roles, dynamic listing and reversible placement.
+- [Beyond Zork: things that behave like things](../../../docs/BEYOND-ZORK-THINGS.md) for tested book-local patterns with physical props, operand roles, dynamic listing and reversible placement. Its hook table distinguishes `ACTION`, `DESCFCN`, and our direct-object `CONTFCN` (no Beyond Zork `M-CONT` argument).
 - `skills/source_zil_text_adventure_agents.md`: section 4
 - `skills/source_writing_adventures.md`: Game Structure, ZIL Syntax Reference, Advanced Techniques, Complete Example

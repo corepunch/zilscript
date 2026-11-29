@@ -1255,7 +1255,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
           (<NOT <EQUAL? ,PRSO ,WINNER ,ME ,PATIENT-189>>
            <TELL "You have no reason to inject " THE ,PRSO "." CR>)
           (<NOT <BLACKWOOD-AT-HAND? ,SYRINGE>>
-           <TELL "You need to be holding the syringe." CR>)
+           <TELL "You need to be holding " THE ,SYRINGE ,PERIOD>)
           (<EQUAL? ,PRSO ,WINNER ,ME>
            <COND (<BLACKWOOD-AT-HAND? ,STRANGE-SERUM>
                   <TELL "You draw a dose from the vial into the empty syringe and press the plunger." CR>

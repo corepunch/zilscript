@@ -50,6 +50,27 @@ The useful pattern is a short object routine with a few concrete action families
 
 The original [TELL-TOKENS declarations](../infocom/beyondzork/macros.zil#L8) turn a source symbol into rendered text. D/DESC uses the object's description; A/AN and CA/CAN use indefinite articles; THE and CTHE form definite phrases; THEO/THEI and their capitalized forms take the current direct or indirect object. N is numeric output, B prints a string or dictionary word at its supplied byte address (for example, the parsed verb word), C emits a character, and CR ends a line. The [renderers](../infocom/beyondzork/misc.zil#L1807) honor SDESC and eligible dynamic name data, otherwise PRINTD; CTHE capitalizes the article where used, not arbitrary name text. A bare TAB global is [two spaces](../infocom/beyondzork/misc.zil#L31), not a TELL semantic token, tab stop, or link. In [ON-WHARF-DOWN](../infocom/beyondzork/places.zil#L716), THE ,SALT renders the [sailor's configured name](../infocom/beyondzork/people.zil#L6), and SEEN is authored state. Neither an object identifier nor a link is emitted. The archival [V-NAME](../infocom/beyondzork/verbs.zil#L3340) also lets some explicitly NAMEABLE objects acquire one validated new alias; it is not the same feature as naming the player during startup.
 
+### Use an object identity in our prose
+
+```zil
+<TELL "It is lying across " THE ,TRENCH ,PERIOD>
+<TELL CTHE ,TRENCH " disappears into the fog" ,PERIOD>
+```
+
+This keeps the printed noun tied to the object definition rather than a second
+spelling in the reply. Mid-sentence THE handles definite rendering; CTHE
+starts the same phrase at sentence case. The renderer respects named objects
+marked with ARTICLEBIT (no unwanted “the”) and uses the current name.
+`,PERIOD` emits a full stop followed by a newline, like Beyond Zork's
+[original string](../infocom/beyondzork/misc.zil#L32); use a literal ". "
+when prose continues in the same paragraph and don't double the period or CR.
+Our runtime supplies the punctuation by default without adding story memory;
+an imported story can still declare its own PERIOD. When output names the
+actual operand, prefer `,PRSO` or `,PRSI`; when a known fixture is referenced,
+use its symbol explicitly. Do not name an unseen item merely because the
+routine knows its identity, replace all authored epithets mechanically, or
+assume that the English article selects a Russian or German case.
+
 ZILScript already [compiles authored TELL token patterns](../zilscript/compiler/toplevel.lua#L203) and [renders plain output](../zilscript/bootstrap.lua#L1247). The reader already has separate item identities, aliases, authored verb suggestions, one- and two-object patterns, and gating by eligible visible/carried partners; see [outgoing item data](../zilscript/bootstrap.lua#L384) and [reader action enumeration](../zilscript/reader/Session.lua#L162). Reader action rows and book CHOICE prompts are our features, not what Beyond's TELL did. The current transcript accepts prose paragraphs; it does not recover authoritative object identity by matching displayed names.
 
 If we later add selectable references, keep the printed prose and optional semantic metadata independent. A fragment can contain a book-scoped object identity and a separately rendered, localized span. E.g. produce either “старый моряк” or “старого моряка,” or “der alte Seemann” or “den alten Seemann,” using the same identity. Neither THE nor “click the same English spelling” can infer the intended case, distinguish two similar names, or tell whether the object is in scope. Our [transcript processing](../zilscript/reader/Session.lua#L196) normalizes carriage returns and splits/trims headings and paragraphs, so offsets into the raw stream are not automatically valid in the UI. Use structured fragments or map metadata through normalization. The same transcript must read naturally without metadata; current-scope validated actions should go back through the parser, and old transcript references must not enable unreachable actions or reveal hidden objects. This is an optional reader feature, not a prerequisite for writing dynamic TELL text in a book.

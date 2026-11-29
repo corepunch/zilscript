@@ -82,7 +82,7 @@
         <COND (<EQUAL? ,MD-CREW 1> <TELL "Inez is on the clinic call. Use the bay intercom to coordinate with her crew." CR>)
               (<EQUAL? ,MD-CREW 2>
                <COND (,MD-CART <TELL "Inez's crew has opened the stock passage. Tomas is waiting for you in the market hall." CR>)
-                     (T <TELL "Inez's crew has the cart braced. Pull its brake when you've checked the load board." CR>)>)
+                     (T <TELL "Inez's crew has the cart braced. Pull its brake when you've checked " THE ,MD-LOAD-BOARD ,PERIOD>)>)
               (,MD-FERRY <TELL "Inez is safe. Her crew can take one call from the signal cabin." CR>)
               (,MD-LINE <TELL "'The line's holding,' the deckhand says. 'Can you help me onto the landing?' Try RESCUE DECKHAND." CR>)
               (T <TELL "The deckhand keeps one foot braced against the ferry rail. The boat slides out each time she reaches for the landing." CR>)>)>>
@@ -166,7 +166,7 @@
 <ROUTINE MD-PATIENTS-F ()
  <COND (<VERB? EXAMINE LISTEN>
         <COND (,MD-CLINIC <TELL "Mara is taking names upstairs. Everyone made it out of the ward." CR>)
-              (T <TELL "Mara keeps a hand on the trolley. She needs a clear way upstairs and the names from the quay manifest." CR>)>)
+              (T <TELL "Mara keeps a hand on the trolley. She needs a clear way upstairs and the names from " THE ,MD-MANIFEST ,PERIOD>)>)
        (<VERB? RPG-RESCUE PULL MOVE>
         <COND (,MD-CLINIC <TELL "The patients are already safe." CR>)
               (<NOT ,MD-MANIFEST-READ> <TELL "Mara won't leave anyone behind. Read Inez's manifest at the quay shelter." CR>)
@@ -299,7 +299,7 @@
 
 <ROUTINE MD-BOOSTER-MOUNT-F ()
  <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,MD-BOOSTER-MOUNT>>
-        <COND (<EQUAL? ,PRSO ,MD-BUFFER-CELL> <TELL "The buffer cell belongs in the accumulator hall to the north. This mount takes the insulated link." CR>)
+        <COND (<EQUAL? ,PRSO ,MD-BUFFER-CELL> <TELL "The buffer cell belongs in the accumulator hall to the north. This mount takes " THE ,MD-INSULATED-LINK ,PERIOD>)
               (<NOT <EQUAL? ,PRSO ,MD-INSULATED-LINK>> <TELL "The mount only takes the clinic's insulated link." CR>)
               (,MD-LINK <TELL "The clinic link is seated." CR>)
               (<NOT ,MD-LEDGER> <TELL "Check the circuit ledger at Heights Steps before fitting the link." CR>)
@@ -312,7 +312,7 @@
 
 <ROUTINE MD-BUFFER-SOCKET-F ()
  <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,MD-BUFFER-SOCKET>>
-        <COND (<EQUAL? ,PRSO ,MD-INSULATED-LINK> <TELL "The insulated link belongs in the booster gallery to the south. This socket takes the buffer cell." CR>)
+        <COND (<EQUAL? ,PRSO ,MD-INSULATED-LINK> <TELL "The insulated link belongs in the booster gallery to the south. This socket takes " THE ,MD-BUFFER-CELL ,PERIOD>)
               (<NOT <EQUAL? ,PRSO ,MD-BUFFER-CELL>> <TELL "The socket only takes the market's buffer cell." CR>)
               (,MD-BUFFER <TELL "The market cell is seated." CR>)
               (<NOT ,MD-LEDGER> <TELL "Check the circuit ledger at Heights Steps before fitting the cell." CR>)
@@ -331,7 +331,7 @@
                  <COND (<EQUAL? ,MD-CREW 1>
                         <TELL "Mara comes through first. She's holding Inez's radio. 'The clinic is clear. Wait for Tomas.' A second voice answers from the market. Both roofs are ready." CR>)
                        (T <TELL "Tomas comes through first on Inez's radio. 'The market is clear. Give Mara a moment.' Then the clinic answers. Both roofs are ready." CR>)>
-                 <TELL "The two short notes are the cue to turn the transfer drum." CR>)>)>>
+                 <TELL "The two short notes are the cue to turn " THE ,MD-TRANSFER-DRUM ,PERIOD>)>)>>
 
 <ROUTINE MD-TRANSFER-DRUM-F ()
  <COND (<VERB? EXAMINE> <TELL "The drum transfers the live circuit to the main feeder. The lookout horn relays the crews' ready signal." CR>)
@@ -339,7 +339,7 @@
         <COND (,MD-TRANSFER <TELL "The main feeder is holding steady." CR>)
               (<NOT ,MD-HORN> <TELL "Listen at the lookout before transferring. You need both roofs to answer." CR>)
               (T <SETG MD-TRANSFER T>
-                 <TELL "The drum catches on the second note. The feeder holds under load. Head east along the line walk for the inspection latch." CR>)>)>>
+                 <TELL "The drum catches on the second note. The feeder holds under load. Head east along the line walk for " THE ,MD-INSPECTION-LATCH ,PERIOD>)>)>>
 
 <ROUTINE MD-INSPECTION-LATCH-F ()
  <COND (<VERB? EXAMINE> <TELL "The inspection latch holds the feeder path shut while the circuit is untested." CR>)
