@@ -8,6 +8,30 @@ even when the player leaves. Target the original's order of magnitude in room,
 object, vocabulary and event coverage, without making its raw routine totals
 a writing quota. No new shared framework is required. The planning ranges for future full books are also in the [storywriting skill](../.opencode/skills/storywriting/SKILL.md#size-a-full-beyond-zork-scale-book).
 
+## Current depth against the historical reference
+
+Counts come from `lua5.4 scripts/audit-book-depth.lua`. Object and
+routine counts exclude the shared Zork parser for each of our books.
+An `I-` name counts a local routine, not a separate story by itself.
+
+| Book | Rooms | Objects | ACTION | DESCFCN | CONTFCN | Synonym assignments | Adjective assignments | Routines | I- |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Beyond Zork story files | 128 | 308 | 287 | 96 | 26 | 1,185 | 492 | 1,077 | 75 |
+| Meridian | 111 | 194 | 194 | 3 | 1 | 448 | 277 | 429 | 8 |
+| Pocket Weather | 107 | 168 | 164 | 2 | 0 | 475 | 304 | 226 | 11 |
+| Station Minus One | 109 | 152 | 150 | 3 | 1 | 461 | 234 | 205 | 6 |
+| Last Broadcast | 106 | 178 | 174 | 4 | 2 | 670 | 366 | 244 | 4 |
+
+The map sizes are now close enough to compare pacing. The biggest gap
+is not another ring of rooms. It is what players can change *inside*
+them, how often that changes familiar places or decisions later, and
+whether different ordinary actions elicit different answers. A sturdy
+actor or place should hold up on return, not just on its first entrance.
+A larger adjective list or extra per-room routine cannot substitute for
+that. See the per-book `walkthrough.txt` for one solved route and short
+cuts of actual parser play; a cut always starts in its own named room,
+never silently after a restore.
+
 ## Which story should become larger, and why?
 
 | Book | Next substantial district or sequence | Test it as a player, not a counter |

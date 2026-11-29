@@ -21,7 +21,7 @@ for _, worldFile in ipairs(Story.of(scope).words) do
 	end
 end
 
-local all = {}
+local all, source = {}, nil
 local new = Walk.new
 Walk.new = function(module, ...)
 	local walk = new(module, ...)
@@ -31,7 +31,7 @@ Walk.new = function(module, ...)
 		local id = rawget(walk.env, key)
 		if type(id) == "number" then world[id] = room end
 	end
-	local trace = { events = {}, opening = walk.output,
+	local trace = { events = {}, opening = walk.output, source = source,
 		firstRoom = world[walk.env.HERE], finished = false, restores = 0 }
 	all[#all + 1] = trace
 	local restore = walk.env.RESTORE
@@ -49,6 +49,7 @@ Walk.new = function(module, ...)
 		if type(input) == "string" and type(response) == "string" and response:match("%S") then
 			trace.events[#trace.events + 1] = {
 				before = before, after = world[walk.env.HERE], command = input, response = response,
+				epoch = trace.restores,
 			}
 			trace.finished = walk.finishes > 0
 		end
@@ -56,7 +57,10 @@ Walk.new = function(module, ...)
 	end
 	return walk
 end
-for i = 3, #arg do assert(loadfile(arg[i]))() end
+for i = 3, #arg do
+	source = arg[i]
+	assert(loadfile(source))()
+end
 
 local function quote(s)
 	return "\"" .. s:gsub('[%z\1-\31\\"]', function(c)
@@ -72,12 +76,12 @@ local f = assert(io.open(output, "wb"))
 f:write("[")
 for i, trace in ipairs(all) do
 	if i > 1 then f:write(",") end
-	f:write('{"opening":', quote(trace.opening), ',"firstRoom":', obj(trace.firstRoom),
+	f:write('{"source":', quote(trace.source), ',"opening":', quote(trace.opening), ',"firstRoom":', obj(trace.firstRoom),
 		',"finished":', tostring(trace.finished), ',"restores":', trace.restores, ',"events":[')
 	for j, event in ipairs(trace.events) do
 		if j > 1 then f:write(",") end
 		f:write('{"before":', obj(event.before), ',"after":', obj(event.after), ',"command":', quote(event.command),
-			',"response":', quote(event.response), "}")
+			',"response":', quote(event.response), ',"epoch":', event.epoch, "}")
 	end
 	f:write("]}")
 end

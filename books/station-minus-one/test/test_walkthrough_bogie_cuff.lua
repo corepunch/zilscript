@@ -23,8 +23,13 @@ local function repair(offer, recheck)
     assert(e.RESTORE(file))
     assert(not e.SN_BOGIE_HIGH and e.INQ(e.SN_BUNK_PROP, e.SN_BOGIE_DRAWBAR))
     assert(e.INQ(e.SN_BOGIE_TWILL, e.SN_BOGIE_FRAME))
+    local down = w:command("look")
+    has(down, "across the only dry recess")
+    has(down, "The free end of the leather sling lies outside the frame.")
+    lacks(down, "The caught pawl")
     w:play({{"raise drawbar", expect = "single click"}, "take strip", "take sling",
       "south", "east", "up", "east", "north",
+      {"look", expect = "counting the teeth on a receipt"},
       {"examine Venn", expect = "her cuff somebody has cross-stitched"},
       {"show twill to Venn", expect = "I can turn this sleeve down again"}})
     assert(e.HELDQ(e.SN_BOGIE_TWILL))
@@ -35,7 +40,10 @@ local function repair(offer, recheck)
       assert(e.SAVE(file) and e.RESTORE(file))
       assert(e.INQ(e.SN_BOGIE_TWILL, e.SN_CLAIM_PORTER))
       assert(not e.INQ(e.SN_CLAIM_TAG, e.SN_CLAIM_CUBBY))
-      if recheck then lacks(w:command("take twill"), "Taken.") end
+      if recheck then
+        lacks(w:command("take twill"), "Taken.")
+        lacks(w:command("inventory"), "strip of blue twill")
+      end
     end
     w:play({"east", "up", "west", "north", "east", "ne", "south", "west",
       "west", "west", "west", "west", "north"})

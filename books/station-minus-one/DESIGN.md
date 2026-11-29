@@ -362,3 +362,11 @@ who could use it. Showing it leaves the cloth in hand; giving it changes
 what she does when you next look. It is not a second piece of evidence
 or a claim to file. The sleeve returns in either ending, whether she
 has a child to seat or only an unused key to put away.
+
+The drawbar, Venn, and Nella behind the Shared Pane now use native
+`DESCFCN` room listings. Walls and exits live in the room prose;
+the object controls its own appearance. The drawbar lists its current
+position and whether the sling is still attached. Venn can count a
+receipt, check a filed claim, or visibly mend her cuff. Nella only
+appears once the gauge has proved the train and then reacts to a word
+or a wave. These are observations, not additional actions or clocks.

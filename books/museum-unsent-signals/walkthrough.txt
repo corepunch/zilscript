@@ -100,6 +100,32 @@ ON.
 ENDING: PRIVATE RETURN
 The museum has entered its last exhibit.
 
+PLAYTEST EXCERPT: Mira recognizes the fold
+------------------------------------------
+This excerpt starts in Receiving Table, not at the start of a new game.
+
+> show loan case to Mira
+Mira keeps one finger on the tape she is lifting. “If it's not the last spool, leave
+it where it belongs. I’m trying to get one table empty before they come for it.”
+
+> examine Mira
+Mira draws her thumbnail along the tape until it curls. She can explain the loan or
+the slip without putting the tape down.
+The scraper stops for a moment when she sees the wooden spool in your hand. Then it
+goes on.
+
+> show wooden spool to conservator
+Mira puts down her scraper and looks at the folded end without touching it. “My sister
+used to fold our tickets like that. Then she'd sit in the Quiet Hall with her hands
+flat on the bench, so I wouldn't think she was waiting for me to say something.” Mira
+puts her own hand flat on the table. “I kept getting up to fetch a glass of water.”
+She takes up her scraper again. “Don't ask me if this one was hers. I only know the
+fold.”
+
+> show spool to Mira
+“I remember the fold,” Mira says. “I didn't say I remembered who made it.” She folds
+her own scrap of tape so none of the sticky side shows.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.

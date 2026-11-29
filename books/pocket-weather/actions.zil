@@ -4,6 +4,7 @@
 <SYNTAX WRAP OBJECT AROUND OBJECT = V-TIE>
 <SYNTAX STEAM OBJECT OVER OBJECT = V-STEAM>
 <SYNTAX CLEAR OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
+<SYNTAX SCOOP OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
 <SYNTAX WRITE OBJECT = V-WRITE>
 <SYNTAX CHOOSE OBJECT = V-CHOOSE-RAIN>
 <SYNTAX DRIZZLE OBJECT = V-DRIZZLE>
@@ -93,8 +94,7 @@
 	 <COND (,GUTTER-READY <TELL " A freshly cleared gutter curls around their roots, waiting for rain.">)
 	 (T <TELL " A narrow gutter winds between them, but a dry crust of soil blocks it.">)>
 	 <TELL " The warm terrace is back to the west, and the seed shed stands to the east." CR>
-        <TELL "The empty channels all run downhill. You can follow them down to the Sill of Twelve Saucers. A stepping stone leads north along the new green shoots." CR>
-        <COND (<IN? ,PW-CURL ,GARDEN> <TELL "Curl noses under one of the curlier leaves. It has left a little roof of soil intact on the far side of the new gutter." CR>)>)>>
+        <TELL "The empty channels all run downhill. You can follow them down to the Sill of Twelve Saucers. A stepping stone leads north along the new green shoots." CR>)>>
 <ROUTINE SHED-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are in the Seed Shed, a cramped wooden hut that smells of seed sacks and dry earth. A large rain chart is pinned to the back wall, its corners curling in the dry air. Back west is the garden. Between the pots, a low opening goes north." CR>)>>
 <ROUTINE ARCH-F (RARG)
@@ -268,7 +268,7 @@
 	 (T <TELL "A narrow baking spoon would work. Bring it into reach and hold it before digging." CR>)>)
 	 (<NOT <AND <HELD? ,SPOON> <ACCESSIBLE? ,SPOON>>> <TELL "You need to hold the spoon where you can reach it." CR>)
 	 (T <SETG GUTTER-READY T> <TELL "You scoop the dry soil with the spoon, making a winding gutter around the seedlings. No roots break. A very small amount of rain will now reach them all." CR>
-         <PW-CURL-HOME>)>)>>
+         <PW-CURL-HOME>)> <RTRUE>)>>
 <ROUTINE SEEDLINGS-F ()
 	<COND (<VERB? EXAMINE>
 	 <COND (<IN? ,PW-CURL ,GARDEN> <TELL "The little pill bug is not eating the shoots. It is dragging a shred of old husk over the edge of a hollow where the leaves shade the soil." CR>)
@@ -1663,6 +1663,15 @@
               (T <TELL " The shade rests at " D <LOC ,PW-SHADE-BODY> ". You can step out onto the platform.">)>
         <CRLF>)>>
 
+<ROUTINE PW-SHADE-DESC (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<IN? ,PW-SHADE-BODY ,PW-HALFWAY-BRACKET>
+               <TELL "The shade carriage leans into the felt jaws. Its bench is level with the little platform." CR>)
+              (<IN? ,PW-SHADE-BODY ,PW-BELL-DOCK>
+               <TELL "The shade carriage stands alongside the bell, one wheel close enough to cover the bright spot on its rim." CR>)
+              (T <TELL "The shade carriage is flush with the dock, with its bench within stepping distance." CR>)>
+        <RTRUE>)>>
+
 <ROUTINE PW-SHADE-BODY-F ()
  <COND (<VERB? EXAMINE>
         <TELL "The wheeled roof shades a bench deep enough for a tired child. The near edge is pulled flush with the boards so you can board without jumping." CR> <RTRUE>)
@@ -2072,6 +2081,19 @@
 <ROUTINE PW-BEAN-SCREEN-ROOM-F (RARG)
  <COND (<EQUAL? .RARG ,M-ENTER> <PW-CURL-OFFER> <RFALSE>)>>
 
+<ROUTINE PW-CURL-DESC (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<IN? ,PW-CURL ,GARDEN>
+               <TELL "Curl noses under one of the curlier leaves. It has left a little roof of soil intact on the far side of the new gutter." CR>)
+              (<IN? ,PW-CURL ,PW-PAPER-ROOT-DEN>
+               <TELL "A pair of feelers pokes out of the paper seam. The rest of Curl is tucked tight under cover." CR>)
+              (<IN? ,PW-CURL ,PW-BEAN-SCREEN-ROOM>
+               <COND (<IN? ,PW-SEED-HUSK ,PW-FEEDING-SAUCER>
+                      <TELL "Curl sets its front feet on the chipped lip of the saucer and slips a shred of husk under its feelers." CR>)
+                     (T <TELL "Curl feels its way round the chipped lip of the empty saucer." CR>)>)
+              (T <TELL "Curl the pill bug stops between two pale stones, with one hind foot still held off the grit." CR>)>
+        <RTRUE>)>>
+
 <ROUTINE PW-CURL-F ()
  <COND (<AND <VERB? GIVE SHOW> <EQUAL? ,PRSI ,PW-CURL>>
         <COND (<EQUAL? ,PRSO ,PW-SEED-HUSK>
@@ -2314,3 +2336,15 @@
         <TELL "The seam is wide enough for two people to pass if each lets the other know they are coming." CR> <RTRUE>)
        (<VERB? LISTEN>
         <TELL "You hear a spoon on one side and a thimble on the other. They keep different time." CR> <RTRUE>)>>
+
+
+<ROUTINE PW-STOVE-F ()
+ <COND (<AND <EQUAL? ,PRSI ,PW-STOVE> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,CARD>
+               <TELL "The stove would scorch the weather card. Pip steers your hand away from the hot iron." CR>)
+              (T <TELL "Pip keeps the stove clear. Only the kettle belongs on that hot iron." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE>
+        <TELL "The iron is hot enough to curl the edge of a scrap of paper. The kettle uses the only flat place." CR> <RTRUE>)
+       (<VERB? RUB>
+        <TELL "Pip holds out a folded cloth. “Careful: the iron stays hot long after the kettle comes off.”" CR> <RTRUE>)>>

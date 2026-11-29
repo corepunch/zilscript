@@ -669,7 +669,11 @@
        (<VERB? LISTEN> <MSG-RIVER-LISTEN>)>>
 
 <ROUTINE BRIDGE-SPAN-F ()
- <COND (<VERB? EXAMINE>
+ <COND (<AND <EQUAL? ,HERE ,BRIDGE> <VERB? LOOK-UNDER>>
+        <COND (,RESCUED
+               <TELL "The crew's stair runs down alongside the bridge. Below it someone put foil under the last rung so it wouldn't blow away." CR>)
+              (T <TELL "You see the crew's net under the swinging carriage. Keep to the rails until the passengers are free." CR>)>)
+       (<VERB? EXAMINE>
         <COND (<EQUAL? ,HERE ,DISPATCH> <MSG-BRIDGE-SPAN-DISPATCH>)
               (<EQUAL? ,HERE ,BRIDGE> <MSG-BRIDGE-SPAN-BRIDGE>)
               (T <MSG-BRIDGE-SPAN-EXAMINE>)>)
@@ -681,7 +685,10 @@
        (<VERB? LEAP> <PERFORM ,V?SWIM ,RIVER> <RTRUE>)>>
 
 <ROUTINE DISTANT-TRAM-F ()
- <COND (<VERB? EXAMINE> <MSG-DISTANT-TRAM-EXAMINE>)
+ <COND (<VERB? EXAMINE>
+        <COND (<EQUAL? ,HERE ,MD-HANDOVER-PORCH ,MD-HANDWHEEL-ARCH>
+               <TELL "The bridge deck is between you and the tram. The last sound from its cable comes down through the steel, not through an opening you could climb." CR>)
+              (T <MSG-DISTANT-TRAM-EXAMINE>)>)
        (<VERB? RPG-RESCUE> <MSG-DISTANT-TRAM-RESCUE>)>>
 
 <ROUTINE STATION-F ()
@@ -1852,7 +1859,7 @@
 
 <OBJECT MD-HOIST-NET (IN MD-BEAM-WALK) (DESC "safety net")
  (SYNONYM NET MESH) (ADJECTIVE SAFETY)
- (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 8) (ACTION MD-HOIST-NET-F)>
+ (FLAGS CONTBIT OPENBIT) (CAPACITY 8) (DESCFCN MD-HOIST-NET-F) (ACTION MD-HOIST-NET-F)>
 
 <OBJECT MD-INSPECTION-BENCH (IN MD-SIGNAL-BALCONY) (DESC "survey bench")
  (SYNONYM BENCH TABLE) (ADJECTIVE SURVEY NARROW)
@@ -1914,8 +1921,15 @@
                <TELL "The chalk tube is lying in the cup with its flat side out, ready to roll unless the keeper holds it." CR>)
               (T <TELL "There is a line of chalk around the rim where the tube used to sit." CR>)>)>>
 
-<ROUTINE MD-HOIST-NET-F ()
- <COND (<AND <EQUAL? ,PRSO ,MD-HOIST-NET> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
+<ROUTINE MD-HOIST-NET-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<IN? ,MD-CHALK-TUBE ,MD-HOIST-NET>
+               <TELL CTHE ,MD-HOIST-NET " has sagged around something cylindrical. The chalk tube is caught by its cap, just below the beam." CR>
+               <THIS-IS-IT ,MD-CHALK-TUBE>)
+              (T <TELL CTHE ,MD-HOIST-NET " hangs loose from the beam. Wind lifts the bottom, an empty pocket in the mesh." CR>)>
+        <RTRUE>)
+       (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,PRSO ,MD-HOIST-NET> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
         <COND (<IN? ,MD-CHALK-TUBE ,MD-HOIST-NET>
                <TELL "In the low corner of the safety net, the chalk tube is tangled by its cap. You can reach it from the beam." CR>)
               (T <TELL "One knot makes a little cup where the lowest part of the net has sagged. Nothing is in it now." CR>)>)
@@ -2158,7 +2172,9 @@
  <COND (<VERB? EXAMINE>
         <TELL "The foil has held the shape of one little shoulder. The lowest rung has just enough weight on it to keep the square in place." CR>)
        (<VERB? RUB TOUCH>
-        <TELL "It crackles once, then lies still. On this side you don't need it to keep the rain out." CR>)>>
+        <TELL "It crackles once, then lies still. On this side you don't need it to keep the rain out." CR>)
+       (<VERB? TAKE PULL MOVE>
+        <TELL "The rung pins one corner. Someone coming down will see the light catch it before they see where to put a foot." CR>)>>
 
 <OBJECT MD-HANDOVER-SLATE (IN MD-HANDOVER-PORCH) (DESC "handover slate")
  (SYNONYM SLATE BOARD) (ADJECTIVE HANDOVER CHALK)
@@ -2242,10 +2258,12 @@
               (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                <MOVE ,MD-RESCUE-COT ,HERE>
                <FSET ,MD-ESCAPE-WHEEL ,TAKEBIT>
+               <FCLEAR ,MD-ESCAPE-WHEEL ,NDESCBIT>
                <TELL "The casters follow their grooves and the old hatch is clear." CR>)
               (T <MOVE ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                  <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
-                        <FCLEAR ,MD-ESCAPE-WHEEL ,TAKEBIT>)>
+                        <FCLEAR ,MD-ESCAPE-WHEEL ,TAKEBIT>
+                        <FSET ,MD-ESCAPE-WHEEL ,NDESCBIT>)>
                  <TELL "The cot noses into its old place over the hatch, where the canvas keeps the water out." CR>)>)
        (<VERB? TAKE>
         <TELL "It's a wheeled cot, not something to put under your arm. Release the brake if you want to move it." CR>)>>
@@ -2373,7 +2391,7 @@
  <RTRUE>>
 
 <OBJECT MD-UNDERBRIDGE-DOOR (IN MD-HANDWHEEL-ARCH) (DESC "underbridge door")
- (SYNONYM DOOR BAR ESCAPE) (ADJECTIVE BARRED HEAVY LOW)
+ (SYNONYM DOOR BAR ESCAPE) (ADJECTIVE UNDERBRIDGE BARRED HEAVY LOW)
  (FLAGS NDESCBIT DOORBIT) (ACTION MD-UNDERBRIDGE-DOOR-F)>
 <ROUTINE MD-UNDERBRIDGE-DOOR-F ()
  <COND (<VERB? EXAMINE LOOK-AT>

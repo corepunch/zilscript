@@ -139,6 +139,32 @@ have to open the tally and find the space where his name was scraped away.
 THE END: THE SHORE HEARS
 There is no score and no deadline.
 
+PLAYTEST EXCERPT: The impression of another hand
+------------------------------------------------
+This excerpt starts in Tally Office, not at the start of a new game.
+
+> look behind tally sheet
+You lift a loose corner without pulling out the pins. On the back the keeper's first
+two entries stand out like seams. Under the hard stroke through the third you feel the
+two small letters he wrote first: K. R. The margin has the marks of a different hand.
+You know its first looping I; you were old enough to write it and old enough to know
+what you meant: “I said the third was never there.”
+
+> west
+This is the waiting hall, where ferry passengers once sat out the weather until the
+boat came. Rain has blown in through a broken pane and settles in the crease of a long
+wooden bench. Your brother Kit stands by the bench, watching rainwater creep toward
+his bag. Stairs lead north and up into the house, and from them comes the sound of a
+boot being set down very carefully. The cold kitchen is to the west, and the tally
+office, which smells of vinegar, is to the east. The causeway is back to the south.
+The keeper’s half landing is off to the northwest. A model boat on a high bracket
+marks the pattern alcove to the northeast.
+
+> tell Kit about tally sheet
+Kit makes the sound he used to make when a knot wouldn't come undone. “I thought you'd
+say I was there when the keeper asked. I couldn't answer for you.” He gives you a
+little time before he looks at you again.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.

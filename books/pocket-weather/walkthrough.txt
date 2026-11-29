@@ -1,7 +1,7 @@
 The Pocket Weather Bureau
 =========================
 
-107 playable rooms; 140 objects exercised through the parser (114 with two or more verbs).
+107 playable rooms; 141 objects exercised through the parser (115 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -194,7 +194,6 @@ Saucers. A stepping stone leads north along the new green shoots.
 > dig garden gutter with narrow spoon
 You scoop the dry soil with the spoon, making a winding gutter around the seedlings.
 No roots break. A very small amount of rain will now reach them all.
-Digging with the narrow spoon is slow and tedious.
 
 > west
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
@@ -375,6 +374,26 @@ At your touch, the spring catch lets go. The little brass rooster gives two dry 
 without turning its head.
 From the west, Aster calls, “Two knocks means come in. It does not mean help yourself
 to my buttons.”
+
+PLAYTEST EXCERPT: Give Curl room to choose
+------------------------------------------
+This excerpt starts in Paper-Root Den, not at the start of a new game.
+
+> look under packet roof
+The front is all soft folded paper. No light reaches the back except through a tear
+the size of a pill bug.
+
+> take roof
+You leave the paper over the hole. The roof is small; taking it would still make
+somebody homeless.
+
+> give seed husk to curl
+Curl's feelers lift, then fold in. It will not take anything from between two fingers.
+Put the husk down where the cover comes low.
+
+> examine woodlouse
+It is a bead with one pair of feelers showing. The feelers turn toward the entrance;
+the rest of Curl is still choosing not to come out.
 
 ROOM SAMPLER
 ------------
@@ -660,7 +679,8 @@ Pebble Shelf
 Pebbles barely cover a foot-wide gap between the pots; the ones with white sides are
 cold underneath. Potlip is west. A plank leads north to some seed coats, and the
 gutter crossing is south.
-There is a Curl the pill bug here.
+Curl the pill bug stops between two pale stones, with one hind foot still held off the
+grit.
 
 > examine pill bug
 Tiny plates fit one over the other. Curl tests the air by lifting the part you'd be
@@ -701,7 +721,8 @@ Paper-Root Den
 > south
 Under the pots an old paper seed packet has curled into a roof. Nobody would see you
 here from above. Steps go east to Potlip and north to a bean-thread screen.
-There is a Curl the pill bug here.
+A pair of feelers pokes out of the paper seam. The rest of Curl is tucked tight under
+cover.
 
 > look under packet roof
 The front is all soft folded paper. No light reaches the back except through a tear
@@ -1514,7 +1535,7 @@ Spool Dock
 A fat wooden spool stands on end at the west stop of an overhead line. An orange brake
 peg hangs beside it. The boards end at the line, but there is a place to step in if
 the shade carriage is here. The cut hem is west; the stitching room is south.
-There is a shade carriage here.
+The shade carriage is flush with the dock, with its bench within stepping distance.
 
 > examine wooden spool
 The line turns once round the spool before doubling back over the roof. It is not a

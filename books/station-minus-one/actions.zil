@@ -9,6 +9,7 @@
        (<EQUAL? ,HERE ,STAFF-ROOM> <PERFORM ,V?LISTEN ,STAFF-SINK>)
        (<EQUAL? ,HERE ,GAUGE-ROOM> <PERFORM ,V?LISTEN ,GAUGE-FROST>)
        (<EQUAL? ,HERE ,SN-GRATE> <PERFORM ,V?LISTEN ,SN-GRATE-PROP>)
+       (<EQUAL? ,HERE ,SN-WINDOW> <PERFORM ,V?LISTEN ,SN-WINDOW-PROP>)
        (<EQUAL? ,HERE ,SN-LENGTH> <PERFORM ,V?LISTEN ,SN-LENGTH-PROP>)
        (<EQUAL? ,HERE ,SN-DRAINPLUG> <PERFORM ,V?LISTEN ,SN-DRAINPLUG-PROP>)
        (<EQUAL? ,HERE ,SN-GOODBYE-PANE>
@@ -1866,16 +1867,21 @@
        (<EQUAL? .CONTEXT ,M-LOOK>
         <TELL "The glass bends over a claim cubby broad enough for two open hands. ">
         <COND (<FSET? ,SN-CLAIM-PORTER ,INVISIBLE>
-               <TELL "It catches a rather pale copy of your face. ">)
-              (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
-               <TELL "Venn has slid her pen behind her ear to find the two places a name would have gone. She leaves both untouched. ">)
-              (,SN-CLAIM-TAG-SHOWN
-               <TELL "Venn waits with one hand flat and the other under the lip of the cubby. ">)
-              (T <TELL "A porter with the name VENN pinned upside-down is counting the teeth on a receipt. ">)>
-        <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
-               <TELL "Venn draws a little blue thread through her cuff. Every time it catches, she stops and lets the fold go slack instead of pulling. ">)>
+               <TELL "It catches a rather pale copy of your face. ">)>
         <TELL "The Receipt Gallery is west, the oil bench south and Footstep Passage east." CR>
         <RTRUE>)>>
+
+<ROUTINE SN-VENN-DESC (CONTEXT)
+ <COND (<NOT <EQUAL? .CONTEXT ,M-OBJDESC>> <RFALSE>)
+       (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
+        <TELL "Venn has slid her pen behind her ear to find the two places a name would have gone. She leaves both untouched." CR>)
+       (,SN-CLAIM-TAG-SHOWN
+        <TELL "Venn waits with one hand flat and the other under the lip of the cubby." CR>)
+       (<NOT <IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>>
+        <TELL "A porter with the name VENN pinned upside-down is counting the teeth on a receipt." CR>)>
+ <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
+        <TELL "Venn draws a little blue thread through her cuff. Every time it catches, she stops and lets the fold go slack instead of pulling." CR>)>
+ <RTRUE>>
 
 <ROUTINE SN-CLAIM-INVITE ()
  <SETG SN-CLAIM-OFFERED T>
@@ -2226,14 +2232,18 @@
         <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT> <TELL "A gap under it lets words through. ">)
               (T <TELL "It is shut. A hand on either side would still be visible. ">)>
         <COND (<FSET? ,SN-GOODBYE-NELLA ,INVISIBLE>
-               <TELL "Your coat is the only movement in the glass. ">)
-              (<EQUAL? ,SN-GOODBYE-CHOICE 1>
-               <TELL "Nella leans just far enough away to let the child try a word without anyone supplying it. ">)
-              (<EQUAL? ,SN-GOODBYE-CHOICE 2>
-               <TELL "Beside Nella a small hand rests palm out, no longer clenched around the bag. ">)
-              (T <TELL "Nella is waiting beside a child whose schoolbag has one buckle done up and one undone. ">)>
+               <TELL "Your coat is the only movement in the glass. ">)>
         <TELL "There is a little goodbye card on this side. West is Palm Gallery; a stair goes down to the Old Signal Room." CR>
         <RTRUE>)>>
+
+<ROUTINE SN-NELLA-PANE-DESC (CONTEXT)
+ <COND (<NOT <EQUAL? .CONTEXT ,M-OBJDESC>> <RFALSE>)
+       (<EQUAL? ,SN-GOODBYE-CHOICE 1>
+        <TELL "Nella leans just far enough away to let the child try a word without anyone supplying it." CR>)
+       (<EQUAL? ,SN-GOODBYE-CHOICE 2>
+        <TELL "Beside Nella a small hand rests palm out, no longer clenched around the bag." CR>)
+       (T <TELL "Nella is waiting beside a child whose schoolbag has one buckle done up and one undone." CR>)>
+ <RTRUE>>
 
 <ROUTINE SN-GOODBYE-WAVE ()
  <COND (<EQUAL? ,SN-GOODBYE-CHOICE 2>
@@ -2384,15 +2394,14 @@
   lift its obstruction with a real tool, or reach for the thing behind it."
 <GLOBAL SN-BOGIE-HIGH <>>
 
-<ROUTINE SN-BOGIE-ROOM-F (CONTEXT)
- <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "Four old axle blocks keep the wheels of a goods bogie from touching rail. ">
-        <COND (,SN-BOGIE-HIGH <TELL "The drawbar points into the roof like a bent finger. ">)
-              (T <TELL "Its loose drawbar hangs almost to the floor. ">)>
-        <COND (<IN? ,SN-BUNK-PROP ,SN-BOGIE-DRAWBAR>
-               <TELL "The free end of the leather sling lies outside the frame. ">)>
-        <TELL "Thin vibration sometimes shivers the riveted axle label. Ways lead south to Cable Loft, west to Freight Return and northeast to Transfer Archive." CR>
-        <RTRUE>)>>
+<ROUTINE SN-DRAWBAR-DESC (CONTEXT)
+ <COND (<NOT <EQUAL? .CONTEXT ,M-OBJDESC>> <RFALSE>)
+       (,SN-BOGIE-HIGH <TELL "The drawbar points into the roof like a bent finger. The caught pawl takes its whole weight.">)
+       (T <TELL "The drawbar hangs almost to the floor, across the only dry recess.">)>
+ <COND (<IN? ,SN-BUNK-PROP ,SN-BOGIE-DRAWBAR>
+        <TELL " The free end of the leather sling lies outside the frame.">)>
+ <CRLF>
+ <RTRUE>>
 
 <ROUTINE SN-BOGIE-FRAME-F ()
  <COND (<EQUAL? ,PRSI ,SN-BOGIE-FRAME>
@@ -2435,6 +2444,9 @@
                       <TELL "Bring the leather sling here and fit it from the outside." CR>)
                      (T <MOVE ,PRSO ,SN-BOGIE-DRAWBAR>
                         <TELL "You loop one wide tie around the toe of the drawbar. The other end stays well out of the opening." CR>)>)>)
+       (<VERB? LOOK-UNDER LOOK-BEHIND>
+        <PERFORM ,V?LOOK-UNDER ,SN-BOGIE-FRAME>
+        <RTRUE>)
        (<VERB? EXAMINE>
         <TELL "The toe is hollow underneath, about the width of a stretcher strap. ">
         <COND (,SN-BOGIE-HIGH <TELL "The pawl is holding the whole weight at the top." CR>)

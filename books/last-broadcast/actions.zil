@@ -62,15 +62,44 @@
 
 <ROUTINE LX-BOATHOOK-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The shaft has been laid with the thin end towards the slip so it can be handed to someone below." CR>)
-       (<VERB? RUB> <TELL "The tar smudges, but the fresh lashing does not. The hook has not pulled anyone aboard tonight." CR>)>>
+       (<VERB? RUB> <TELL "The tar smudges, but the fresh lashing does not. The hook has not pulled anyone aboard tonight." CR>)
+       (<VERB? TAKE MOVE>
+        <TELL CTHE ,LX-BOATHOOK-PROP " is lashed fast to the rack at two points. It pivots out over the slip, but it isn't a loose tool you can carry away." CR>)>>
+
+<ROUTINE LX-BOATHOOK-RACK-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <TELL "The shelf and upright form a rack. New rope lashes the tarred boat hook to it at two points, leaving its thin end pointing down the slip." CR>)
+       (<VERB? RUB MOVE TAKE>
+        <TELL "The rack is bolted to the wall. The new lashing feels taut; salt hasn't had time to work its way into the rope." CR>)>>
 
 <ROUTINE LX-DRYSLIP-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The block is chained to the ways on both sides; no launch can pass without bringing a second chain into play." CR>)
        (<VERB? MOVE> <TELL "The two chains sing in different notes. Their padlocks were put on in dry weather, before the gale." CR>)>>
 
-<ROUTINE LX-CREEK-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "An iron striking plate on the inside keeps the flap from slamming in the wind." CR>)
-       (<VERB? OPEN> <TELL "Wind comes in short, unrelated shoves. It sounds nothing like the steady wash heard during the appeal." CR>)>>
+<ROUTINE LX-CREEK-PROP-F ("OPTIONAL" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<FSET? ,LX-CREEK-PROP ,OPENBIT>
+               <TELL CTHE ,LX-CREEK-PROP " is tipped back, leaving the speaking port open." CR>)
+              (T <TELL CA ,LX-CREEK-PROP " seals the mouth of the speaking port." CR>)>)
+       (.CONTEXT <RFALSE>)
+       (<VERB? EXAMINE>
+        <TELL "An iron striking plate on the inside keeps the flap from slamming in the wind." CR>)
+       (<VERB? OPEN>
+        <COND (<FSET? ,LX-CREEK-PROP ,OPENBIT> <TELL "The flap is already tipped back." CR>)
+              (T <FSET ,LX-CREEK-PROP ,OPENBIT>
+                 <TELL "Wind comes in short, unrelated shoves. It sounds nothing like the steady wash heard during the appeal." CR>)>)
+       (<VERB? CLOSE>
+        <COND (<FSET? ,LX-CREEK-PROP ,OPENBIT> <FCLEAR ,LX-CREEK-PROP ,OPENBIT>
+               <TELL "Iron meets stone. The sound in the speaking port drops away." CR>)
+              (T <TELL "The flap already covers the port." CR>)>)
+       (<VERB? LISTEN>
+        <COND (<FSET? ,LX-CREEK-PROP ,OPENBIT>
+               <TELL "Three rough bursts scoop through the speaking port, then there is a gap you could fit a word in. Nothing here has the steady wash of the appeal." CR>)
+              (T <TELL "The closed flap muffles the wind to a rasp against stone. You hear no air moving through the port." CR>)>)
+       (<VERB? LOOK-INSIDE SEARCH>
+        <COND (<FSET? ,LX-CREEK-PROP ,OPENBIT>
+               <TELL "Beyond the open flap is a short throat in the masonry. Fresh spray gathers on its lower lip." CR>)
+              (T <TELL "The flap sits flush in its iron frame. You can't see into the port with it closed." CR>)>)>>
 
 <ROUTINE LX-TIDEHOUSE-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The rollers mark a tide-height strip with an independent clock. This trace has the tide sorted from the sound mark." CR>)
@@ -634,9 +663,7 @@
 <ROUTINE LB-KITCHEN-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "You are in the station kitchen, the only warm room in the building. A kettle ticks on the range, and the window over the sink is black with rain. Edith Shaw, the island's doctor, sits at the scrubbed table. ">
-		<COND (<AND <EQUAL? ,LB-TEA-SCENE 3> <IN? ,LB-BLUE-CUP ,LB-KITCHEN>> <TELL "A spoon stands in her cup; the blue one is back beside it, empty. ">)
-			(<AND <EQUAL? ,LB-TEA-SCENE 2> <IN? ,LB-BLUE-CUP ,LB-KITCHEN>> <TELL "A spoon stands in her tea. The blue cup is here too, empty. ">)
-			(<IN? ,LB-BLUE-CUP ,LB-KITCHEN> <TELL "Two cups of tea have gone cold. A blue one sits nearest your hand. ">)
+		<COND (<IN? ,LB-BLUE-CUP ,LB-KITCHEN> <TELL "A spoon stands in Edith's tea. ">)
 			(T <TELL "A single cup has gone cold beside a pale ring in the wood. ">)>
 		<COND (<FSET? ,LB-BAG ,OPENBIT> <TELL "Her medical bag stands open at her elbow.">)
 			(T <TELL "Her medical bag rests at her elbow, its clasp shut.">)>
@@ -2069,8 +2096,17 @@
 ;"Edith's kitchen and Ruth's studio. This exchange has no evidence effects."
 <GLOBAL LB-TEA-SCENE 0>
 
-<ROUTINE LB-BLUE-CUP-F ()
- <COND (<VERB? EXAMINE>
+<ROUTINE LB-BLUE-CUP-F ("OPTIONAL" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<AND <HERE? LB-KITCHEN> <EQUAL? ,LB-TEA-SCENE 3>>
+               <TELL CTHE ,LB-BLUE-CUP " is back beside Edith's, empty, the handle turned toward the empty chair." CR>)
+              (<AND <HERE? LB-KITCHEN> <EQUAL? ,LB-TEA-SCENE 2>>
+               <TELL CTHE ,LB-BLUE-CUP " is here too, empty. A dark leaf sticks to the bottom." CR>)
+              (<HERE? LB-KITCHEN>
+               <TELL CA ,LB-BLUE-CUP " sits nearest your hand. Its tea has gone cold." CR>)
+              (T <TELL CA ,LB-BLUE-CUP " stands where you left it." CR>)>
+        <RTRUE>)
+       (.CONTEXT <RFALSE>) (<VERB? EXAMINE>
         <COND (<G? ,LB-TEA-SCENE 1>
                <TELL "There is a stain at the bottom of the empty cup in the shape of a little country. Around the handle the glaze has worn down to the clay." CR>)
               (T <TELL "A blue cup with a chip opposite the handle. The tea in it has gone cold. Whoever usually holds it has worn a thumb-sized hollow in the glaze." CR>)>)
@@ -2289,7 +2325,7 @@
                <TELL "A parcel of wool sits on the low shelf beyond the grille. The near edge of the shelf is behind solid brick. To touch anything on it you would have to use the store door by the Side Entry." CR>)
               (T <TELL "One square on the shelf is a lighter colour than the rest. Nothing is close enough to touch through the grille." CR>)>
         <RTRUE>)
-       (<VERB? TOUCH RUB PUSH OPEN TAKE ENTER THROUGH>
+       (<VERB? TOUCH RUB PUSH MOVE OPEN TAKE ENTER THROUGH>
         <COND (<HERE? LB-PARCEL-STORE> <TELL "The bars are set in brick. The Side Entry is east." CR>)
               (T <TELL "The bars are set in brick. Your fingers touch neither shelf nor latch. The Side Entry is north." CR>)>
         <RTRUE>)
@@ -2299,15 +2335,33 @@
               (T <TELL "That's too wide for the gap. There's a door through the Side Entry." CR>)>
         <RTRUE>)>>
 
-<ROUTINE LB-RELIEF-SHELF-F ()
- <COND (<VERB? EXAMINE>
+<ROUTINE LB-RELIEF-SHELF-F ("OPTIONAL" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <TELL CA ,LB-RELIEF-SHELF " divides the room at the height a barefoot child could reach.">
+        <COND (<NOT <FIRST? ,LB-RELIEF-SHELF>>
+               <TELL " A clean square in the dust shows where the wool lay.">)
+              (T <TELL " On it you see ">
+                 <PRINT-CONTENTS ,LB-RELIEF-SHELF>
+                 <TELL ".">
+                 <COND (<IN? ,LB-WOOL-PARCEL ,LB-RELIEF-SHELF>
+                        <COND (<FSET? ,LB-WOOL-PARCEL ,OPENBIT> <TELL " A loose loop trails off its edge.">)
+                              (T <TELL " A pulled loop lies flat against the wool.">)>)>)>
+        <CRLF> <RTRUE>)
+       (.CONTEXT <RFALSE>)
+       (<VERB? EXAMINE>
         <COND (<IN? ,LB-WOOL-PARCEL ,LB-RELIEF-SHELF>
                <TELL "The shelf divides the room at the height a child can reach. A wool parcel rests on the low part." CR>)
               (T <TELL "It looks exactly how a shelf should after it has done its job." CR>)>
         <RTRUE>)>>
 
-<ROUTINE LB-LOAD-SLING-F ()
- <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-LOAD-SLING>>
+<ROUTINE LB-LOAD-SLING-F ("OPTIONAL" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<IN? ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
+               <TELL "Len has a load lying ready in " THE ,LB-LOAD-SLING ": " THE ,LB-WOOL-PARCEL ", well back from the damp. Its knots lift clear of the boards." CR>)
+              (T <TELL CA ,LB-LOAD-SLING " lies slack at Len's feet, with nothing in it." CR>)>
+        <RTRUE>)
+       (.CONTEXT <RFALSE>)
+       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-LOAD-SLING>>
         <COND (<EQUAL? ,PRSO ,LB-WOOL-PARCEL> <LB-RELIEF-DELIVER>)
               (T <TELL "Len steadies the sling. “Only this load, please. There's a long path before anybody can put it down.”" CR>
                  <RTRUE>)>)
@@ -2352,11 +2406,7 @@
 
 <ROUTINE LB-BOAT-ROOM-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "The bow of a little rescue boat is drawn up under the roof. ">
-        <COND (<G? ,LB-RELIEF-SENT 0>
-               <TELL "Len Sayer has a load lying ready in its sling; it is set well back from the damp boards. ">)
-              (T <TELL "Len Sayer walks his hand down a sling, testing the knots. ">)>
-        <TELL "The boat will not go out into this storm; he is making up loads for the cottage paths instead. The Sling Floor lies east." CR>
+        <TELL "The bow of a little rescue boat is drawn up under the roof. Len Sayer is making up loads for the cottage paths. The boat will not go out into this storm. The Sling Floor lies east." CR>
         <RTRUE>)>>
 
 <ROUTINE LB-FELT-FOOTPRINTS-F ()

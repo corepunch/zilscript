@@ -141,3 +141,25 @@ object test with a Lua call to its handler.
   winds a spring, lets the player spend that energy on a catch, and lets a
   character react to the result. This variant teaches a portable consequence
   rather than a circuit or obstruction.
+
+
+## Where these patterns are now playable
+
+- **Meridian's rescue cot** is an actual support you can stand on. While
+  it covers the hatch, examining the wheel reports a glimpse and both
+  direct and implicit taking fail. Roll the unoccupied cot clear to
+  reach the same object; put it back to restore the geometry. Zork's
+  existing `CONTFCN` handles the direct object inside the hatch; the
+  hatch's `ACTION` addresses placement when it is the indirect object.
+- **Meridian's net, Pocket's Curl, Station's drawbar, and Broadcast's
+  shelf** use `DESCFCN` for a native `M-OBJDESC` room listing. It follows
+  the thing's actual position or contents, not the last command text.
+  A book should test the ordinary room description before and after an
+  action, and test that inventory and closed surfaces don't leak it.
+- **The same room doesn't mean the same audience.** Gated radio, glass,
+  weather, and hull geometry change which sounds can reach the player.
+  Silence is a response only when the actor or object makes it evident,
+  not an empty turn after a sensible LISTEN.
+
+Compare these exercised patterns and the remaining differences against
+the [current book census](BEYOND-ZORK-FOUR-BOOK-PLAN.md#current-depth-against-the-historical-reference).

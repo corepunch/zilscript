@@ -35,7 +35,7 @@ assert(e.MD_CREW == 2 and e.MD_CREW_PHASE == 0 and e.LOC(e.MD_DECKHAND) == e.MD_
 local path = os.tmpname()
 local ok, failure = pcall(function()
   assert(e.SAVE(path))
-  w:play({{"south",expect="The last pair of boots"},"west",
+  w:play({{"south",expect="The last pair of boots"},{"west",expect="a hand just off the wall"},
     {"talk to Inez",expect="wet mitt"},{"west",expect="she points west"},
     {"read incident board",expect="the loaded cart"}})
   assert(e.MD_CREW_PHASE == 3 and e.LOC(e.MD_DECKHAND) == e.MD_SERVICE_COURT)

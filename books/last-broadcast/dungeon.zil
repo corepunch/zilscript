@@ -238,7 +238,7 @@
  (LDESC "A little door opens into Parcel Store to the west. Its latch has been put low so the children can run dry blankets out. The Drying Gallery lies east and the Peep Grille south.")
  (WEST TO LB-PARCEL-STORE) (EAST TO LB-DRYING-GALLERY) (SOUTH TO LB-PEEP-GRILLE)>
 <ROOM LB-PARCEL-STORE (IN ROOMS) (DESC "Parcel Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "A shelf divides the room. It is just high enough to keep the wool off the boards and just low enough that a barefoot child can reach it. Through the grille in the south wall you can see the empty end of the Exchange Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.")
+ (LDESC "Through the grille in the south wall you can see the empty end of the Exchange Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.")
  (EAST TO LB-SIDE-ENTRY) (WEST TO LB-ATTIC-TURN) (GLOBAL LB-RELIEF-GRILLE)>
 <ROOM LB-ATTIC-TURN (IN ROOMS) (DESC "Attic Turn") (FLAGS RLANDBIT ONBIT)
  (LDESC "The stair runs round a chimney, not straight up. At the turn someone has taped a torn strip of measurement marks to the bricks. The Parcel Store is east and the Loft Hatch is south.")
@@ -481,14 +481,14 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-EBB-PROP-F)>
 
 <ROOM LX-BOATHOOK (IN ROOMS) (DESC "Boat-hook Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "A little shelf stays dry between waves. A tarred hook has been lashed to the upright with new rope. Ways lead west to Ebb Steps, north to Dry Slip, south to Lamp Cut and east to the Oil Steps.")
+ (LDESC "The boat-hook rack is set on a little shelf that stays dry between waves. A tarred hook has been lashed to its upright with new rope. Ways lead west to Ebb Steps, north to Dry Slip, south to Lamp Cut and east to the Oil Steps.")
  (WEST TO LX-EBB)
  (NORTH TO LX-DRYSLIP)
  (SOUTH TO LX-MORTAR)
  (EAST TO LB-OIL-STEPS)>
 
 <OBJECT LX-BOATHOOK-PROP (IN LX-BOATHOOK) (DESC "tarred hook")
- (SYNONYM HOOK BOAT GAFF) (ADJECTIVE TARRED)
+ (SYNONYM HOOK BOAT BOAT-HOOK GAFF) (ADJECTIVE TARRED BOAT)
  (FLAGS NDESCBIT) (ACTION LX-BOATHOOK-PROP-F)>
 
 <ROOM LX-DRYSLIP (IN ROOMS) (DESC "Dry Slip") (FLAGS RLANDBIT ONBIT)
@@ -502,15 +502,15 @@
  (FLAGS NDESCBIT) (ACTION LX-DRYSLIP-PROP-F)>
 
 <ROOM LX-CREEK (IN ROOMS) (DESC "East Breakwater") (FLAGS RLANDBIT ONBIT)
- (LDESC "A thin spray lifts off the lee side of the wall like boiling milk. A weighted flap covers an old speaking port. Ways lead west to Dry Slip, south to Sea Recorder House, north to Ebb Steps and east to Dubbing Walk.")
+ (LDESC "A thin spray lifts off the lee side of the wall like boiling milk. An old speaking port is set into the wall. Ways lead west to Dry Slip, south to Sea Recorder House, north to Ebb Steps and east to Dubbing Walk.")
  (WEST TO LX-DRYSLIP)
  (SOUTH TO LX-TIDEHOUSE)
  (NORTH TO LX-EBB)
  (EAST TO LX-DUBBING)>
 
 <OBJECT LX-CREEK-PROP (IN LX-CREEK) (DESC "weighted flap")
- (SYNONYM FLAP PORT COVER) (ADJECTIVE WEIGHTED)
- (FLAGS NDESCBIT) (ACTION LX-CREEK-PROP-F)>
+ (SYNONYM FLAP PORT COVER) (ADJECTIVE WEIGHTED SPEAKING)
+ (DESCFCN LX-CREEK-PROP-F) (ACTION LX-CREEK-PROP-F)>
 
 <ROOM LX-TIDEHOUSE (IN ROOMS) (DESC "Sea Recorder House") (FLAGS RLANDBIT ONBIT)
  (LDESC "The chart is rolled into a mechanism that clicks even when the wind drops. A punched tide chart trails off the side of the roller. Ways lead north to East Breakwater, south to Coil Steps and northeast to the Storm Bench.")
@@ -1148,9 +1148,9 @@
 ;"The cup that belongs to neither column in the casebook."
 <OBJECT LB-BLUE-CUP (IN LB-KITCHEN) (DESC "blue cup")
  (SYNONYM CUP MUG CHINA HANDLE) (ADJECTIVE BLUE CHIPPED TEA)
- (FLAGS NDESCBIT TAKEBIT) (SIZE 0)
+ (FLAGS TAKEBIT) (SIZE 0)
  (INTERACTIONS "SHOW:LB-RUTH,LB-EDITH;GIVE:LB-RUTH,LB-EDITH;PUT:LB-STUDIO-LEDGE")
- (ACTION LB-BLUE-CUP-F)>
+ (DESCFCN LB-BLUE-CUP-F) (ACTION LB-BLUE-CUP-F)>
 <OBJECT LB-STUDIO-LEDGE (IN LB-STUDIO) (DESC "felt-lined ledge")
  (SYNONYM LEDGE SHELF REST) (ADJECTIVE FELT FELT-LINED STUDIO)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
@@ -1169,19 +1169,19 @@
 
 <OBJECT LB-RELIEF-SHELF (IN LB-PARCEL-STORE) (DESC "low shelf")
  (SYNONYM SHELF RACK) (ADJECTIVE LOW WOODEN) (CAPACITY 15)
- (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT) (ACTION LB-RELIEF-SHELF-F)>
+ (FLAGS CONTBIT OPENBIT SURFACEBIT) (DESCFCN LB-RELIEF-SHELF-F) (ACTION LB-RELIEF-SHELF-F)>
 <OBJECT LB-WOOL-PARCEL (IN LB-RELIEF-SHELF) (DESC "wool parcel")
  (SYNONYM PARCEL BUNDLE BLANKET WOOL) (ADJECTIVE WOOL)
  (SIZE 2) (CAPACITY 4)
  (FLAGS TAKEBIT CONTBIT OPENBIT SEARCHBIT) (ACTION LB-WOOL-PARCEL-F)>
-<OBJECT LB-NAME-STRIP (IN LB-WOOL-PARCEL) (DESC "embroidered name strip")
+<OBJECT LB-NAME-STRIP (IN LB-WOOL-PARCEL) (DESC "embroidered strip")
  (SYNONYM STRIP LABEL EMBROIDERY CLOTH) (ADJECTIVE RED EMBROIDERED)
  (SIZE 0) (FLAGS TAKEBIT READBIT) (ACTION LB-NAME-STRIP-F)>
 <OBJECT LB-LOAD-SLING (IN LB-BOAT-ROOM) (DESC "carrying sling")
  (SYNONYM SLING STRAP NET) (ADJECTIVE CARRYING)
- (CAPACITY 6) (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT)
- (ACTION LB-LOAD-SLING-F)>
-<OBJECT LB-RELIEF-BASIN (IN LB-BOILER-WALK) (DESC "dented basin")
+ (CAPACITY 6) (FLAGS CONTBIT OPENBIT SURFACEBIT)
+ (DESCFCN LB-LOAD-SLING-F) (ACTION LB-LOAD-SLING-F)>
+<OBJECT LB-RELIEF-BASIN (IN LB-BOILER-WALK) (DESC "copper basin")
  (SYNONYM BASIN COPPER BOWL) (ADJECTIVE COPPER)
  (FLAGS NDESCBIT) (ACTION LB-RELIEF-BASIN-F)>
 <OBJECT LB-RELIEF-HATCH (IN LB-LOFT-HATCH) (DESC "standing hatch")
@@ -1191,18 +1191,23 @@
 <OBJECT LB-FELT-FOOTPRINTS (IN LB-FELT-LANE) (DESC "felt footprints")
  (SYNONYM FOOTPRINTS TRACKS FELT OFFCUTS) (FLAGS NDESCBIT PLURALBIT)
  (ACTION LB-FELT-FOOTPRINTS-F)>
-<OBJECT LB-DRYING-SAUCERS (IN LB-DRYING-GALLERY) (DESC "drip saucers")
+<OBJECT LB-DRYING-SAUCERS (IN LB-DRYING-GALLERY) (DESC "saucers")
  (SYNONYM SAUCERS DISHES CRESTS CHINA) (FLAGS NDESCBIT PLURALBIT)
  (ACTION LB-DRYING-SAUCERS-F)>
 <OBJECT LB-LOW-DOOR (IN LB-SIDE-ENTRY) (DESC "low door")
  (SYNONYM DOOR LATCH DOORWAY) (ADJECTIVE LOW)
  (FLAGS NDESCBIT) (ACTION LB-LOW-DOOR-F)>
-<OBJECT LB-MEASUREMENTS (IN LB-ATTIC-TURN) (DESC "measurement strip")
- (SYNONYM MARKS MEASUREMENTS STRIP MEASURES) (FLAGS NDESCBIT READBIT)
+<OBJECT LB-MEASUREMENTS (IN LB-ATTIC-TURN) (DESC "pencil marks")
+ (SYNONYM MARKS MEASUREMENTS STRIP MEASURES) (ADJECTIVE PENCIL) (FLAGS NDESCBIT READBIT)
  (ACTION LB-MEASUREMENTS-F)>
 <OBJECT LB-WASHER-WALL (IN LB-WASHER-STEPS) (DESC "shoulder patch")
  (SYNONYM SHOULDER WALL BRICK) (FLAGS NDESCBIT)
  (ACTION LB-WASHER-WALL-F)>
-<OBJECT LB-STRETCHER (IN LB-SLING-FLOOR) (DESC "waiting stretcher")
+<OBJECT LB-STRETCHER (IN LB-SLING-FLOOR) (DESC "stretcher")
  (SYNONYM STRETCHER LITTER CANVAS) (FLAGS NDESCBIT)
  (ACTION LB-STRETCHER-F)>
+
+
+<OBJECT LX-BOATHOOK-RACK (IN LX-BOATHOOK) (DESC "boat-hook rack")
+ (SYNONYM RACK UPRIGHT SHELF LASHING ROPE) (ADJECTIVE BOAT-HOOK)
+ (FLAGS NDESCBIT) (ACTION LX-BOATHOOK-RACK-F)>

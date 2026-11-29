@@ -7,7 +7,7 @@
 
 <OBJECT MD-DECKHAND (IN MD-FERRY-LANDING) (DESC "deckhand")
  (SYNONYM DECKHAND INEZ PASSENGER) (ADJECTIVE STRANDED FERRY)
- (FLAGS ACTORBIT NDESCBIT) (ACTION MD-DECKHAND-F)>
+ (FLAGS ACTORBIT NDESCBIT) (DESCFCN MD-DECKHAND-F) (ACTION MD-DECKHAND-F)>
 
 <OBJECT MD-PATIENTS (IN MD-CLINIC-WARD) (DESC "clinic patients")
  (SYNONYM PATIENT PATIENTS PEOPLE) (ADJECTIVE CLINIC WARD)
@@ -31,8 +31,10 @@
         <COND (<MD-BRIDGE-CALL-AVAILABLE?> <MD-NOTICE-BRIDGE-CALL>)
               (T <MSG-CREW-LISTEN>)>)>>
 
-<ROUTINE MD-DECKHAND-F ()
- <COND (<AND <VERB? RPG-RESCUE PULL MOVE> <EQUAL? ,PRSO ,MD-DECKHAND>>
+<ROUTINE MD-DECKHAND-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <MD-INEZ-APPEARANCE>)
+       (.CONTEXT <RFALSE>)
+       (<AND <VERB? RPG-RESCUE PULL MOVE> <EQUAL? ,PRSO ,MD-DECKHAND>>
         <COND (,MD-FERRY <TELL "Inez is already ashore. Her crew can answer one of the signals in the cabin." CR>)
               (<NOT ,MD-PLATFORM> <TELL "The boat is still below the landing. Raise the platform with the yard wheel first." CR>)
               (<NOT ,MD-LINE> <TELL "The ferry slips out of reach. Secure its line with the hook from the pump store first." CR>)
@@ -59,6 +61,26 @@
               (,MD-FERRY <TELL "Inez is safe. Her crew can take one call from the signal cabin." CR>)
               (,MD-LINE <TELL "'The line's holding,' the deckhand says. 'Can you help me onto the landing?' Try RESCUE DECKHAND." CR>)
               (T <TELL "The deckhand keeps one foot braced against the ferry rail. The boat slides out each time she reaches for the landing." CR>)>)>>
+
+<ROUTINE MD-INEZ-APPEARANCE ()
+ <COND (<EQUAL? ,HERE ,MD-QUAY>
+        <TELL "Inez is wringing the river out of one mitt, waiting for a call from the cabin." CR>)
+       (<EQUAL? ,HERE ,MD-FOOTWAY>
+        <TELL "Inez walks with a hand just off the wall, close enough for the others to follow." CR>)
+       (<EQUAL? ,HERE ,MD-TRIAGE>
+        <TELL "Inez waits beside the incident board until the last person has reached the junction." CR>)
+       (<EQUAL? ,HERE ,MD-AMBULANCE-BAY>
+        <COND (,MD-RAMP <TELL "Inez stands clear of the raised ramp to leave Mara all its width." CR>)
+              (T <TELL "Inez puts a shoulder beneath the ramp's lifting rail and waits for a voice on the intercom." CR>)>)
+       (<EQUAL? ,HERE ,MD-SERVICE-COURT>
+        <COND (,MD-CART <TELL "Inez has both hands off the cart now. She checks the stock doorway with one boot." CR>)
+              (T <TELL "Inez sets her heels against the street while the others take the cart's weight." CR>)>)
+       (<EQUAL? ,HERE ,MD-CLINIC-ROOF>
+        <TELL "Inez is folding the ward blankets with their dry sides in." CR>)
+       (<EQUAL? ,HERE ,MD-MARKET-ROOF>
+        <TELL "Inez holds her jacket closed around the baker's paper bag, as if the bread were already rising inside." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
 
 <ROUTINE MD-PATIENTS-F ()
  <COND (<VERB? EXAMINE LISTEN>
@@ -106,6 +128,9 @@
         <COND (,RESCUED
                <TELL "\"Leave the tram where it is.\" The chief keeps a corner of the blanket over a boy's boots. \"If he looks up, I want him to see you, not that thing swinging again.\"" CR>)
               (T <MSG-CREW-TELL>)>)
+       (<EQUAL? .TOPIC ,MD-PASSENGER-TOPIC>
+        <COND (,RESCUED <TELL "The chief tucks the last blanket into the net basket. “He's down the stair. He wanted to know which way I'd send you.”" CR>)
+              (T <TELL "The chief stops counting at the last window. “I see his yellow sleeves. When you've got the carriage steady, hold out an empty hand so he knows which one to take.”" CR>)>)
        (<EQUAL? .TOPIC ,CABLE ,RAILS ,MD-RESCUE-STRAP>
         <COND (,RESCUED
                <TELL "The chief tests the net line, then eases it off her wrist. \"Nobody on the cable now. We can let go one hand at a time.\"" CR>)
@@ -227,16 +252,36 @@
               (T
                <TELL "Nabil finds the faded blue thread without turning the cloth over. “Your ferry's night pennant. White for standing room; blue for seated. It's been darned since I was the one allowed to tie it.”" CR>)>)>>
 
+<OBJECT MD-PASSENGER-TOPIC (IN LOCAL-GLOBALS) (DESC "boy in yellow")
+ (SYNONYM BOY CHILD) (ADJECTIVE YELLOW)
+ (FLAGS NDESCBIT) (ACTION MD-BOY-FROM-BRIDGE-F)>
+
+<ROUTINE MD-BOY-FROM-BRIDGE-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,MD-PASSENGER-TOPIC>> <RFALSE>)
+       (<VERB? EXAMINE>
+        <COND (,RESCUED <TELL "The boy has gone down with the crew. You can't see under the bridge from up here." CR>)
+              (T <TELL "A wet yellow sleeve is folded over the tram's high window. Now and then, you see the hand move." CR>)>)
+       (<VERB? TELL HELLO YELL>
+        <TELL "The wind carries a speaking voice away up here. Try the chief beside the net." CR>)>>
+
 <OBJECT MD-YELLOW-BOY (IN MD-HANDOVER-PORCH) (DESC "boy in the yellow raincoat")
  (SYNONYM BOY CHILD PASSENGER) (ADJECTIVE YELLOW SMALL)
- (FLAGS ACTORBIT) (ACTION MD-YELLOW-BOY-F)>
-<ROUTINE MD-YELLOW-BOY-F ()
- <COND (<AND <EQUAL? ,PRSI ,MD-YELLOW-BOY> <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? MD-SHOW>>
+ (FLAGS ACTORBIT) (DESCFCN MD-YELLOW-BOY-F) (ACTION MD-YELLOW-BOY-F)>
+<ROUTINE MD-YELLOW-BOY-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (,MD-UNDERBRIDGE-OPEN
+               <TELL "The boy in yellow keeps one foot on each side of the open doorway. He is practising offering a hand without stepping out of the way." CR>)
+              (T <TELL "The boy in yellow is trying to turn his wet sleeve back without letting go of the rail." CR>)>
+        <RTRUE>)
+       (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,PRSI ,MD-YELLOW-BOY> <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? MD-SHOW>>
         <TELL "He peers through the red circle. “Is that what opens the low door? The first step there is nearly at my height. I can help someone see over it.”" CR>)
        (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? EXAMINE>>
         <TELL "The raincoat's wet sleeves reach right past his fingers. It's the same boy who waited until both boots were on the ground before he let go." CR>)
        (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? TELL HELLO LISTEN>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
-        <COND (,MD-UNDERBRIDGE-OPEN
+        <COND (<AND <EQUAL? ,PRSI ,DISTANT-TRAM> <NOT ,MD-UNDERBRIDGE-OPEN>>
+               <TELL "He looks at the floor instead of the bridge deck above. “When it stopped moving, I could see your glove. Before that I could only see what I might fall into.”" CR>)
+              (,MD-UNDERBRIDGE-OPEN
                <TELL "He leans in the doorway, looking across instead of down. “Somebody has to show them the low handhold. I'll stay till the last person knows.”" CR>)
               (T <TELL "He finds the end of one sleeve and pushes his hand through. “Everyone keeps saying ‘hold my hand.’ Can I ask them to hold mine?”" CR>)>)>>

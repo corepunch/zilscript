@@ -136,6 +136,25 @@ standing out in the cold with you this whole time.
 THE END -- THREE LEAVES FOR YES
 The bell has a clear path across the fog.
 
+PLAYTEST EXCERPT: Somebody else’s first try
+-------------------------------------------
+This excerpt starts in Reed Store, not at the start of a new game.
+
+> knock on signal tile
+Tok, tok. Solid baked clay, fixed fast to the wall.
+
+> rub tile
+The paint is smooth and a little chipped. Many fingers have traced these pictures
+before yours.
+Fiddling with the signal tile doesn't seem to work.
+
+> look under signal tile
+On the shelf underneath lies a short reed wick, set there carefully, as if someone
+meant you to find it.
+A crooked leaf is scratched into the bottom edge of the tile. Your mother showed it to
+you before she went down to the bakehouse. “Mine folded back the first time,” she
+said. “I'll see to the bread. I won't stand in the doorway and count yours.”
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.

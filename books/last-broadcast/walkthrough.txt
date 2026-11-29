@@ -1,7 +1,7 @@
 The Last Broadcast
 ==================
 
-106 playable rooms; 136 objects exercised through the parser (120 with two or more verbs).
+106 playable rooms; 137 objects exercised through the parser (121 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -312,9 +312,10 @@ stairs climb up to the bunkroom, and the landing stage is back to the south.
 > west
 You are in the station kitchen, the only warm room in the building. A kettle ticks on
 the range, and the window over the sink is black with rain. Edith Shaw, the island's
-doctor, sits at the scrubbed table. Two cups of tea have gone cold. A blue one sits
-nearest your hand. Her medical bag rests at her elbow, its clasp shut. The hall is
-back to the east, and a door to the west leads to the telegraph room.
+doctor, sits at the scrubbed table. A spoon stands in Edith's tea. Her medical bag
+rests at her elbow, its clasp shut. The hall is back to the east, and a door to the
+west leads to the telegraph room.
+A blue cup sits nearest your hand. Its tea has gone cold.
 
 > examine edith shaw
 Edith Shaw is washing her hands by rubbing them together, without water.
@@ -683,6 +684,83 @@ THE LAST BROADCAST -- CASE SOLVED.
 
 The case is solved; the evidence and the workers' accounts are preserved.
 
+PLAYTEST EXCERPT: Whose name travels with the parcel?
+-----------------------------------------------------
+This excerpt starts in Exchange Counter, not at the start of a new game.
+
+> ask bess about relief
+“Len wants wool. I want my sister's stitching kept out of the handover. Bring me the
+strip if you like. Or tuck it deep and close the parcel; Nora can find it herself when
+she's warm. Don't hand it over open.”
+
+> w
+The relief store is visible through a breast-high iron grille. There is just room to
+pass a card, not a wrist. Through it you can see the far store door. Exchange Counter
+is east and the Side Entry north.
+
+> n
+A little door opens into Parcel Store to the west. Its latch has been put low so the
+children can run dry blankets out. The Drying Gallery lies east and the Peep Grille
+south.
+
+> w
+Through the grille in the south wall you can see the empty end of the Exchange
+Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.
+A low shelf divides the room at the height a barefoot child could reach. On it you see
+a wool parcel. A loose loop trails off its edge.
+
+> look
+Through the grille in the south wall you can see the empty end of the Exchange
+Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.
+A low shelf divides the room at the height a barefoot child could reach. On it you see
+a wool parcel. A loose loop trails off its edge.
+
+> take it
+Taken.
+
+> look
+Through the grille in the south wall you can see the empty end of the Exchange
+Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.
+A low shelf divides the room at the height a barefoot child could reach. A clean
+square in the dust shows where the wool lay.
+
+> close parcel
+You fold the warm edge inward and pull the loop over it.
+
+> put parcel on shelf
+Done.
+
+> look
+Through the grille in the south wall you can see the empty end of the Exchange
+Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.
+A low shelf divides the room at the height a barefoot child could reach. On it you see
+a wool parcel. A pulled loop lies flat against the wool.
+
+> look
+Through the grille in the south wall you can see the empty end of the Exchange
+Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.
+A low shelf divides the room at the height a barefoot child could reach. On it you see
+a wool parcel. A pulled loop lies flat against the wool.
+
+> open parcel
+The loop slips aside and the folded edge opens.
+
+> take parcel
+Taken.
+
+> take strip
+Taken.
+
+> put strip in parcel
+Done.
+
+> search parcel
+An embroidered strip rests between the folds, under a loose red end.
+
+> read embroidered strip
+The strip reads NORA DUNN in red. The tail of the last N is a tree with three
+branches. It isn't a mark anybody would put on an inventory.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -857,9 +935,10 @@ Station Kitchen
 > west
 You are in the station kitchen, the only warm room in the building. A kettle ticks on
 the range, and the window over the sink is black with rain. Edith Shaw, the island's
-doctor, sits at the scrubbed table. Two cups of tea have gone cold. A blue one sits
-nearest your hand. Her medical bag rests at her elbow, its clasp shut. The hall is
-back to the east, and a door to the west leads to the telegraph room.
+doctor, sits at the scrubbed table. A spoon stands in Edith's tea. Her medical bag
+rests at her elbow, its clasp shut. The hall is back to the east, and a door to the
+west leads to the telegraph room.
+A blue cup sits nearest your hand. Its tea has gone cold.
 
 > examine edith shaw
 Edith Shaw is washing her hands by rubbing them together, without water.
@@ -918,9 +997,9 @@ A lead scale with hand-cut notches. Every cut has the wire brushed away except t
 Boat-hook Rack
 ~~~~~~~~~~~~~~
 > east
-A little shelf stays dry between waves. A tarred hook has been lashed to the upright
-with new rope. Ways lead west to Ebb Steps, north to Dry Slip, south to Lamp Cut and
-east to the Oil Steps.
+The boat-hook rack is set on a little shelf that stays dry between waves. A tarred
+hook has been lashed to its upright with new rope. Ways lead west to Ebb Steps, north
+to Dry Slip, south to Lamp Cut and east to the Oil Steps.
 
 > examine tarred hook
 The shaft has been laid with the thin end towards the slip so it can be handed to
@@ -940,9 +1019,10 @@ second chain into play.
 East Breakwater
 ~~~~~~~~~~~~~~~
 > east
-A thin spray lifts off the lee side of the wall like boiling milk. A weighted flap
-covers an old speaking port. Ways lead west to Dry Slip, south to Sea Recorder House,
+A thin spray lifts off the lee side of the wall like boiling milk. An old speaking
+port is set into the wall. Ways lead west to Dry Slip, south to Sea Recorder House,
 north to Ebb Steps and east to Dubbing Walk.
+A weighted flap seals the mouth of the speaking port.
 
 > examine weighted flap
 An iron striking plate on the inside keeps the flap from slamming in the wind.
@@ -1745,9 +1825,10 @@ whoever has only one good hand can hold on from either end.
 Boat Room
 ~~~~~~~~~
 > w
-The bow of a little rescue boat is drawn up under the roof. Len Sayer walks his hand
-down a sling, testing the knots. The boat will not go out into this storm; he is
-making up loads for the cottage paths instead. The Sling Floor lies east.
+The bow of a little rescue boat is drawn up under the roof. Len Sayer is making up
+loads for the cottage paths. The boat will not go out into this storm. The Sling Floor
+lies east.
+A carrying sling lies slack at Len's feet, with nothing in it.
 
 > examine len
 Len moves each knot half an inch with his thumb. The second time round he finds none
@@ -1770,20 +1851,17 @@ The stair runs round a chimney, not straight up. At the turn someone has taped a
 strip of measurement marks to the bricks. The Parcel Store is east and the Loft Hatch
 is south.
 
-> read marks
+> read pencil marks
 The marks are in three hands. Each hand has added one in pencil at the bottom: WITH
 SHOES, BOOTS, WITHOUT. It took them all morning to agree on a size for the stair.
 
 Parcel Store
 ~~~~~~~~~~~~
 > e
-A shelf divides the room. It is just high enough to keep the wool off the boards and
-just low enough that a barefoot child can reach it. Through the grille in the south
-wall you can see the empty end of the Exchange Counter, and cannot reach it. Side
-Entry is east; the Attic Turn is west.
-Sitting on the low shelf is:
-  A wool parcel
-An embroidered name strip is in the wool parcel.
+Through the grille in the south wall you can see the empty end of the Exchange
+Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.
+A low shelf divides the room at the height a barefoot child could reach. On it you see
+a wool parcel. A loose loop trails off its edge.
 
 > examine shelf
 The shelf divides the room at the height a child can reach. A wool parcel rests on the
@@ -1907,4 +1985,5 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/last-broadcast/test/test_walkthrough_relief.lua
   books/last-broadcast/test/test_walkthrough_return_bench.lua
   books/last-broadcast/test/test_walkthrough_roof_sight.lua
+  books/last-broadcast/test/test_walkthrough_shore_objects.lua
   books/last-broadcast/test/test_walkthrough_story.lua

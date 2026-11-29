@@ -157,7 +157,7 @@
 
 <OBJECT MD-ESCAPE-WHEEL (IN MD-SUPPLY-WELL) (DESC "red handwheel")
  (SYNONYM HANDWHEEL WHEEL SPOKE SPOKES) (ADJECTIVE RED IRON ESCAPE)
- (SIZE 4) (ACTION MD-ESCAPE-WHEEL-F)>
+ (FLAGS NDESCBIT) (SIZE 4) (ACTION MD-ESCAPE-WHEEL-F)>
 <ROUTINE MD-ESCAPE-WHEEL-F ()
  <COND (<AND <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? EXAMINE RUB TOUCH>>
         <TELL "The circle has just enough room for a finger between the spokes. There is no release button, only a square hole exactly like the stem by the dry door." CR>)

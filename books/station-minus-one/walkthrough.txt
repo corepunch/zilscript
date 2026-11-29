@@ -1,7 +1,7 @@
 The Station at Minus One
 ========================
 
-109 playable rooms; 136 objects exercised through the parser (107 with two or more verbs).
+109 playable rooms; 137 objects exercised through the parser (108 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -150,6 +150,54 @@ something unmistakably metallic keeps ringing down the rail.
 For a moment the wire carries the sound of your boots on the grate. A single step
 comes back a beat later, from far below. Whoever answered waited for you to stop.
 
+PLAYTEST EXCERPT: A ticket at the window
+----------------------------------------
+This excerpt starts in Shared Pane, not at the start of a new game.
+
+> show puck to Nella
+Nella tries to match that shape to something in the cab. Then she shakes her head,
+once.
+
+> give ticket to Nella
+Nella touches the inside of the pane with two fingers. She can see what you have, but
+there is nowhere to pass it through.
+
+> show call ticket to Nella
+Nella reads one date and then the other. She puts her finger by the pencilled words to
+cover the glare. You can read her lips: “You did leave the cups out.” She turns her
+own hand to show the child where to look. The ticket stays with you.
+
+> listen to bag
+You see the buckle touch the glass but you don't hear it with the sash down.
+
+> open schoolbag
+The bag is on the other side of the pane. You can't reach the strap without asking the
+child to put it down.
+
+> ask Nella about goodbye
+Your words end against the glass. Raise the low sash if you want her to hear, or wave
+where her eyes can find you.
+
+PLAYTEST EXCERPT: Say it through the sash
+-----------------------------------------
+This excerpt starts in Shared Pane, not at the start of a new game.
+
+> open low sash
+You lift the sash the width of one finger. There is the sound of a zipper coming to
+its stop. Nella leaves the pause open.
+
+> talk to Nella
+“I wasn't asking for a name on the call ticket,” Nella says. “Just somewhere to put a
+cup.” She looks down. “Would you like to ask her about saying goodbye?”
+
+> tell Nella about goodbye
+“One word, then,” says Nella, and stops there. The child tries a longer breath first.
+“Home,” she says, not quite to you and not quite to herself. “That's all I want to say
+when we get there.”
+
+> listen to buckle
+The loose buckle hits the glass once. You can hear the space after it.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -206,6 +254,10 @@ pipes. Only two things on the console are clear of it: a round receiver cradle, 
 square calibration stud beside it. The ticket hall is back to the west. The cradle and
 stud offer a way to weigh the caller before you commit the platform controls. East
 lies Acoustic Walk.
+
+> examine instruments
+Old dials and pressure pipes cover the walls, all furred white with frost. Nobody
+reads these any more. The cradle and the stud on the console do the real work now.
 
 Lower Platform
 ~~~~~~~~~~~~~~
@@ -280,12 +332,12 @@ opposite end of a dated call ticket.
 Bogies on Blocks
 ~~~~~~~~~~~~~~~~
 > sw
-Four old axle blocks keep the wheels of a goods bogie from touching rail. Its loose
-drawbar hangs almost to the floor. Thin vibration sometimes shivers the riveted axle
-label. Ways lead south to Cable Loft, west to Freight Return and northeast to Transfer
-Archive.
+Four old axle blocks keep the wheels of a goods bogie from touching rail. Thin
+vibration sometimes shivers the riveted axle label. Ways lead south to Cable Loft,
+west to Freight Return and northeast to Transfer Archive.
 The goods bogie contains:
   A strip of blue twill
+The drawbar hangs almost to the floor, across the only dry recess.
 
 > look under wagon
 The axle blocks keep the wheels clear, but the drawbar lies across the dry recess. You
@@ -350,15 +402,14 @@ One wide heel, one small one. The letters beside them say COUNT FEET, NOT WEIGHT
 Claim Window
 ~~~~~~~~~~~~
 > north
-The glass bends over a claim cubby broad enough for two open hands. A porter with the
-name VENN pinned upside-down is counting the teeth on a receipt. The Receipt Gallery
-is west, the oil bench south and Footstep Passage east.
+The glass bends over a claim cubby broad enough for two open hands. The Receipt
+Gallery is west, the oil bench south and Footstep Passage east.
+A porter with the name VENN pinned upside-down is counting the teeth on a receipt.
 
 > examine Venn
 On the underside of her cuff somebody has cross-stitched a mark where she can stop
-winding it. Venn puts a thumb over the word PIECES. “I'll enter the number. You don't
-have to tell me their names. If you've found a heel tag, hold up the back so I can see
-what it counted.”
+winding it. She notices what you're looking at. “Only got one sleeve left that fits,”
+she says.
 
 Footstep Passage
 ~~~~~~~~~~~~~~~~

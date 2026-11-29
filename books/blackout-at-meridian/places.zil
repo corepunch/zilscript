@@ -8,7 +8,7 @@
  (NORTH TO BRIDGE)
  (OUT TO BRIDGE)>
 
-<ROOM BRIDGE (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR) (ACTION BRIDGE-F)
+<ROOM BRIDGE (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR MD-PASSENGER-TOPIC) (ACTION BRIDGE-F)
  (DESC "Meridian Bridge")
  (SOUTH TO DISPATCH)
  (EAST TO RELAY IF RESCUED ELSE "Not while the passengers are hanging over the river. Rescue them first.")
@@ -658,7 +658,7 @@
 
 <ROOM MD-BEAM-WALK (IN ROOMS) (DESC "Beam Walk") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-CRADLE-HEAD) (NORTH TO MD-SIGNAL-BALCONY)
- (LDESC "There is just room to turn sideways and still see the river past your elbow. A safety net slung under the beam makes this the one good place to drop a tool. The hoist is west; the signal balcony is north.")>
+ (LDESC "There is just room to turn sideways and still see the river past your elbow. A loop of tarred rope holds the outer rail to the beam. The hoist is west; the signal balcony is north.")>
 
 <ROOM MD-SIGNAL-BALCONY (IN ROOMS) (DESC "Signal Balcony") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MD-BEAM-WALK) (WEST TO MD-SIGHT-SHELF)
@@ -778,6 +778,7 @@
  (LDESC "Here the storm is mostly a sound over your head. A used square of foil is tucked under the lowest rung so it won't blow away. The bridge is up; the handover porch is east.")>
 
 <ROOM MD-HANDOVER-PORCH (IN ROOMS) (DESC "Handover Porch") (FLAGS RLANDBIT ONBIT)
+ (GLOBAL DISTANT-TRAM)
  (WEST TO MD-FOIL-LANDING) (NORTH TO MD-COT-ROOM) (SOUTH TO MD-SILL-BALCONY)
  (LDESC "One side of the porch has been used for names, the other for wet coats. Someone has wiped the chalk clean for whoever comes after you. The cot room is north, the sill balcony south and Foil Landing west.")>
 
@@ -824,6 +825,7 @@
  (LDESC "One of the bridge legs divides the room neatly in two; the bench has room on both sides. Here the water under the span sounds farther away than it is. Narrow Steps is south and Boot End east.")>
 
 <ROOM MD-HANDWHEEL-ARCH (IN ROOMS) (DESC "Handwheel Arch") (FLAGS RLANDBIT ONBIT)
+ (GLOBAL DISTANT-TRAM)
  (WEST TO MD-BOOT-END)
  (NW TO MD-RIVER-STAIRS IF MD-UNDERBRIDGE-OPEN ELSE "The dry escape still has its bar across. Read the square stem if you're looking for the release.")
  (ACTION MD-HANDWHEEL-LOOK-F)>
