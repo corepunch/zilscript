@@ -17,3 +17,10 @@
 <INSERT-FILE "books.blackout-at-meridian.dungeon-districts">
 <INSERT-FILE "books.blackout-at-meridian.dungeon-heights">
 <INSERT-FILE "books.blackout-at-meridian.rules">
+<INSERT-FILE "books.blackout-at-meridian.explore-actions">
+<INSERT-FILE "books.blackout-at-meridian.explore-choices">
+<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-river">
+<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-clinic">
+<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-market">
+<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-civic">
+<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-heights">

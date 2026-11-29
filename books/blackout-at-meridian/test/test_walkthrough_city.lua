@@ -119,5 +119,5 @@ end
 
 local count = 0
 for _ in pairs(rooms) do count = count + 1 end
-assert(count == 32, string.format("visited %d of 32 playable rooms", count))
-print("ok - Meridian visits all 32 rooms across both crew decisions, including a companion-only victory")
+assert(count == 32, string.format("visited %d of 32 main-route rooms", count))
+print("ok - Meridian visits all 32 main-route rooms across both crew decisions, including a companion-only victory")

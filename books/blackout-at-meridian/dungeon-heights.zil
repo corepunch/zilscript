@@ -1,9 +1,10 @@
 ;"District locations and their parser nouns."
 
 <ROOM MD-HEIGHTS-STEPS (IN ROOMS) (DESC "Heights Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The Heights steps rise through the last breath of warmer air. A circuit ledger rests on a stand at the turn. The gallery is north and the junction down.")
+ (LDESC "The Heights steps rise through the last breath of warmer air. A circuit ledger rests on a stand at the turn. The gallery is north and the junction down. A second flight leads up to the bell shelf.")
  (DOWN TO MD-TRIAGE)
- (NORTH TO MD-BOOSTER-GALLERY)>
+ (NORTH TO MD-BOOSTER-GALLERY)
+ (UP TO MD-X-BELL-SHELF)>
 
 <ROOM MD-BOOSTER-GALLERY (IN ROOMS) (DESC "Booster Gallery") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-BOOSTER-LOOK-F)
@@ -28,9 +29,10 @@
  (EAST TO MD-LINE-WALK)>
 
 <ROOM MD-LINE-WALK (IN ROOMS) (DESC "Line Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The line walk hangs above the bridge approach. An inspection latch has a tab broad enough for a gloved hand. The transfer house is west and the feeder landing east.")
+ (LDESC "The line walk hangs above the bridge approach. An inspection latch has a tab broad enough for a gloved hand. The transfer house is west and the feeder landing east. Above, a hatch leads to the counter landing.")
  (WEST TO MD-TRANSFER-HOUSE)
- (EAST TO MD-FEEDER-LANDING IF MD-LATCH ELSE "Lift the inspection latch after testing the transfer drum.")>
+ (EAST TO MD-FEEDER-LANDING IF MD-LATCH ELSE "Lift the inspection latch after testing the transfer drum.")
+ (UP TO MD-X-COUNTER-LANDING IF MD-X-HEIGHTS-OPEN ELSE "The gate dog still holds the line-walk shortcut shut.")>
 
 <ROOM MD-FEEDER-LANDING (IN ROOMS) (DESC "Feeder Landing") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-FEEDER-LOOK-F)

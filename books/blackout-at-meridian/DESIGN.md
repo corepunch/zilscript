@@ -2,8 +2,10 @@
 
 The hero's first night becomes a rescue across a city that already knows
 how to look after itself. The hero brings people and routes back into contact.
-The target is 32 playable rooms and at least 30 interactions with a use,
-a consequence, or a clue the player can act on.
+The city has 70 playable rooms: 32 on the main route and 38 in optional
+loops. The new loops contain 76 playable physical objects in addition to
+the main-route tools, switches, and clues. NPCs and hidden flags are not
+items in that count.
 
 ## Acts
 
@@ -40,3 +42,33 @@ The clinic pump and market chock never rely on a die roll. New supplies
 stay where they are dropped and can be recovered. Attempting the finale
 early shows the missing prerequisite. HELP recaps the active problem.
 The original failed rescue and drone encounters still risk defeat.
+
+
+## Optional rescue routes
+
+| Wing | Enter from | Look for | What changes |
+| --- | --- | --- | --- |
+| River route (8) | Down from River Stairs | Tide slate and red footbolt | Once the ferry platform is up, open the pump walk and give the ferry crew a dry carry route. |
+| Clinic wing (8) | East from Ambulance Bay | Evacuation plan and roof slider | Once the ward reports, open a second way to the roof so families can rejoin the patients without crossing the ward. |
+| Market galleries (8) | Up from Market Arcade | Carbon book and painted catch | After the stallholders reach shelter, open the cold-store crossing. Brace the frost cloth with the brass pear if you bring it from Invoice Bridge. |
+| Shelter route (7) | Down from Footway Arch | Wall chart and shelter bar | Open the crossing to the junction for volunteers. The lending library's return stamp fits the shelter's tally tray. |
+| Heights lofts (7) | Up from Heights Steps | Survey tablet and gate dog | Once the transfer passes, open the dry link to the line walk so the Watch can follow. |
+
+Each loop offers a small navigable district, a clue in a different room
+from its lock, and a second connection that works in both directions once
+opened. Inspecting the gate gives a useful direction; doing the indicated
+action early explains the missing condition rather than spawning a new
+enemy, stealing Health or sending the hero down an irreversible route.
+The original rescue chain and both crew choices work without any of these
+side routes. Each volunteer route opened adds its own beat to the ending;
+the two portable aids add details only when they are left helping.
+
+The encounter/aftermath shape comes from our
+[FASERIP module study](../../docs/FASERIP-ADVENTURE-MODULES.md):
+the urban routes rejoin the same mission spine, but the finale remembers
+specific good deeds. Zork's object-local actions and Beyond Zork's linked
+settlements informed the scope, modular room declarations, conditional
+connections and natural verbs. Maps, prose, props and incidents are original.
+The ZIL files separate the five topologies from their object handlers and
+the reader's authored choices. Neither the engine nor the superhero
+ruleset changes to accommodate the extensions.

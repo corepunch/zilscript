@@ -36,7 +36,7 @@ jobs:
       run: make test-new-books
 
     - name: Validate all books and their reader walkthroughs
-      run: make test-book-playtests test-book-walkthroughs lint-zil
+      run: make test-book-playtests test-book-walkthroughs test-meridian-scope lint-zil
     
     - name: Test persisted reader sessions and the terminal UI
       run: |

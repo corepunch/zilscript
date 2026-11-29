@@ -580,6 +580,7 @@
 
 <ROUTINE SUGGEST-ACTIONS ()
  <MD-CITY-CHOICES>
+ <MD-EXTRA-CHOICES>
  <COND (<EQUAL? ,HERE ,DISPATCH>
   <COND (<0? ,HERO-CLASS>
    <CHOICE "profile.bulwark" "Choose Bulwark" "choose bulwark" ,CHOICE-INVESTIGATE 99>

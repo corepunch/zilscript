@@ -381,6 +381,7 @@
  <COND (<EQUAL? ,MD-CREW 1>
         <TELL "The clinic lights come on first. Mara catches the boy handing out blankets with Inez's crew. He puts one around her shoulders while she starts to count again." CR>)
        (T <TELL "The market lights come on first. Tomas holds a lamp low while Inez's crew helps the baker carry her starter back to the stall. They write the names of the first people they'll feed." CR>)>
+ <MD-EXTRA-ENDING>
  <TELL "From the Heights, the two roofs answer each other one last time. The whole skyline comes back a window at a time." CR CR>>
 
 <ROUTINE MD-FERRY-LOOK-F (RARG)
@@ -396,6 +397,7 @@
 <ROUTINE MD-TRIAGE-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
         <TELL "Three streets meet where an ambulance used to turn. The incident board stands in the middle. The clinic is north, the market west and the footway east. ">
+        <TELL "A barred shelter entrance is south. ">
         <COND (,MD-ROOFS <TELL "Both roofs have called in. The Heights steps are open.">)
               (T <TELL "The steps up to the Heights are waiting for reports from both roofs.">)>
         <CRLF> <RTRUE>)>>
@@ -406,7 +408,7 @@
         <COND (,MD-RAMP <TELL "The raised receiving ramp is open to the north. ">)
               (<EQUAL? ,MD-CREW 1> <TELL "Inez is waiting to hear from the intercom before her crew lifts the ramp north. ">)
               (T <TELL "The receiving ramp to the north is still down. ">)>
-        <TELL "Triage Junction is south." CR> <RTRUE>)>>
+        <TELL "Triage Junction is south. The rain porch is east." CR> <RTRUE>)>>
 
 <ROUTINE MD-WARD-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
