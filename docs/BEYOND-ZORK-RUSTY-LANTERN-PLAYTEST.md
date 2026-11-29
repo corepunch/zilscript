@@ -43,3 +43,26 @@ verified historical output.
 - Don't count every line of incidental speech as a conversation or add
   statistics just to make a physical difference. Water, motion, light,
   delay, distance and sound are playable state on their own.
+
+A second run tested the layers using the dagger left in the wall by that
+exit incident. `PUT DAGGER UNDER RUG` made it absent from `LOOK ON RUG`
+and present to `LOOK UNDER RUG`. From on top, `SEARCH RUG` felt something
+beneath rather than producing a full view. After stepping off, the same
+item could go onto the rug and appear as surface contents. The test
+connects the two incidents through an actual movable object without
+claiming that the rug triggers the bandits.
+
+## The same release at the Skyway
+
+I also crossed the moor and rode the Skyway in the same release. The seeded
+route from Hilltop was **E, S, S, S, W, SE, S, S, SW, W, W**; a different map
+seed may need different directions inside the moor. At the dock, waiting
+changed which physical state of the gondola was available. Once I boarded,
+the scenery advanced whether I used `WAIT`, repeated `BOARD GONDOLA`, or
+looked. The conductor responded to what was actually in view, while
+passengers interrupted from time to time. `TALK TO CONDUCTOR` returned a
+busy refusal instead of advancing to the next scripted speech.
+
+It is a reference for a moving process, not a dialogue tree. Movement
+changes which opening or platform is reachable. An announcement can show
+when that happens, but it shouldn't be the only way to tell.

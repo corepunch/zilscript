@@ -445,10 +445,28 @@
         <TELL "You push the glass flush to the frame. Two shadowy faces of a leaf overlap." CR> <RTRUE>)>>
 
 <ROUTINE BL-KNIT-LANDING-NET-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-KNIT-LANDING-NET> <TELL "Windblown leaves tumble over the net. Pale-side-up answers stick in the white strand if you raise it after the practice leaf behaves." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-KNIT-LANDING-NET> <TELL "Windblown leaves tumble over the net. Pale-side-up answers stick in the white strand if you raise it after the practice leaf behaves.">
+        <COND (,BL-KNIT-LANDING-NET-DONE <TELL " The white strand is up, straight across the draft.">)
+              (T <TELL " The strand is folded down. Anything coming through now would drop to the snag shelf.">)>
+        <CRLF> <RTRUE>)
+       (<VERB? LOWER>
+        <COND (,BL-KNIT-LANDING-NET-DONE
+               <SETG BL-KNIT-LANDING-NET-DONE <>>
+               <TELL "The white strand folds down. Now there’s nothing between the wind slot and the snag shelf." CR>
+               <COND (<IN? ,BL-RUSSET-LEAF ,BL-KNIT-LANDING-NET>
+                      <TELL "The leaf you caught stays pinched in a knot." CR>)>)
+              (T <TELL "The net is already low." CR>)>
+        <RTRUE>)
+       (<VERB? SEARCH LOOK-INSIDE>
+        <COND (<IN? ,BL-RUSSET-LEAF ,BL-KNIT-LANDING-NET>
+               <TELL "The russet practice leaf lies neatly on the white strand. You can lift it by the stalk." CR> <RTRUE>)
+              (<FIRST? ,BL-KNIT-LANDING-NET> <RFALSE>)
+              (T <TELL "The white strand is empty." CR> <RTRUE>)>)
        (<VERB? RAISE> <THIS-IS-IT ,BL-KNIT-LANDING-NET>
         <COND (<NOT ,BL-FOLDED-TEST-LEAF-DONE> <TELL "Turn the folded test leaf at the practice rail first. Don't raise the catcher until you know which side is meant to show." CR> <RTRUE>)>
-        <COND (,BL-KNIT-LANDING-NET-DONE <TELL "It is already set. ">) (T <SETG BL-KNIT-LANDING-NET-DONE T>)>
+        <COND (,BL-KNIT-LANDING-NET-DONE
+               <TELL "It is already set. The white strand stays taut." CR> <RTRUE>)>
+        <SETG BL-KNIT-LANDING-NET-DONE T>
         <TELL "The dummy floats flat onto the strand. It would be easy to pinch a real answer without tearing it." CR> <RTRUE>)>>
 
 <ROUTINE BL-SILVER-GUTTER-F ()
@@ -1146,3 +1164,69 @@
         <CHOICE "wick.take" "Pick up the reed wick" "take reed wick" ,CHOICE-PROGRESS 91>)
        (<HELD? ,WICK>
         <CHOICE "wick.inspect" "Look at the wick you are carrying" "examine reed wick" ,CHOICE-INVESTIGATE 45>)>>
+
+;"The launch has no audience requirement. Catching follows the position of
+  the net at arrival, not the position when the leaf left the board."
+<GLOBAL BL-TEST-LEAF-IN-FLIGHT <>>
+
+<ROUTINE I-BL-PRACTICE-LEAF ()
+ <DISABLE <INT I-BL-PRACTICE-LEAF>>
+ <SETG BL-TEST-LEAF-IN-FLIGHT <>>
+ <COND (,BL-KNIT-LANDING-NET-DONE
+        <MOVE ,BL-RUSSET-LEAF ,BL-KNIT-LANDING-NET>
+        <COND (<EQUAL? ,HERE ,BL-LEAF-CATCHER>
+               <TELL CR "Thrup. The russet leaf flicks once and lies still on the white strand." CR> <RTRUE>)
+              (<EQUAL? ,HERE ,BL-KNITTER-STEP>
+               <TELL CR "The white cord twitches. Something light has landed in the net above you." CR> <RTRUE>)>)
+       (T <MOVE ,BL-RUSSET-LEAF ,BL-SNAG-CORD>
+          <COND (<EQUAL? ,HERE ,BL-SNAG-SHELF>
+                 <TELL CR "A russet point pokes out of the fog, and the practice leaf hooks itself into the cord." CR> <RTRUE>)
+                (<EQUAL? ,HERE ,BL-KNITTER-STEP>
+                 <TELL CR "The dun cord gives a little tug from below. The white one stays slack." CR> <RTRUE>)>)>
+ <RFALSE>>
+
+<ROUTINE BL-LAUNCH-BOARD-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "There is room under the thumb catch for a leaf and no more. On the top edge, the varnish is rubbed to bare wood by fingers holding leaves in the draft.">
+        <COND (<IN? ,BL-RUSSET-LEAF ,BL-LAUNCH-BOARD> <TELL " The russet practice leaf is clipped down here.">)>
+        <CRLF> <RTRUE>)
+       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BL-LAUNCH-BOARD>>
+        <COND (<AND <EQUAL? ,PRSO ,BL-RUSSET-LEAF> <HELD? ,BL-RUSSET-LEAF>>
+               <MOVE ,BL-RUSSET-LEAF ,BL-LAUNCH-BOARD>
+               <TELL "You slide the leaf under the catch. The wide part of its stalk lodges neatly in the third dent." CR>)
+              (T <TELL "The thumb catch is narrower than that. The board takes thin leaves, not ordinary things from your pocket." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE BL-THUMB-CATCH-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The broad end is polished by thumbs much smaller than yours. Pressing it lifts a narrow tooth at the other end." CR> <RTRUE>)
+       (<VERB? PUSH>
+        <COND (,BL-TEST-LEAF-IN-FLIGHT <TELL "It clicks against the empty board. The leaf is still in the air." CR>)
+              (<NOT <IN? ,BL-RUSSET-LEAF ,BL-LAUNCH-BOARD>>
+               <TELL "The catch clicks against bare wood. A leaf would have been gone before you lifted your thumb." CR>)
+              (T <REMOVE ,BL-RUSSET-LEAF>
+                 <SETG BL-TEST-LEAF-IN-FLIGHT T>
+                 <ENABLE <QUEUE I-BL-PRACTICE-LEAF 6>>
+                 <TELL "The catch lets go. The leaf’s broad stalk lifts first; a russet corner rises above the pots and vanishes into the fog." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE BL-RUSSET-LEAF-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "This one is stitched from paper, with RUSSET on both sides. The little stitches along its thick stalk have survived more catches than you can count; no one could mistake it for a real message." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "The stitching feels like three little knots in a row. The leaf itself is thin enough to flex between them." CR> <RTRUE>)>>
+
+<ROUTINE BL-SPLIT-RING-F ()
+ <COND (<VERB? EXAMINE LISTEN>
+        <COND (,BL-KNIT-LANDING-NET-DONE
+               <TELL "The white cord is tight in the upper half of the ring. A leaf that stays level will catch in the net." CR>)
+              (T <TELL "The white cord droops through the ring. If the net misses, the dun cord on the shelf will hold what drops." CR>)>
+        <RTRUE>)
+       (<VERB? RUB> <TELL "Someone has covered each broken end with wool, so the ring can wear out before a cord does." CR> <RTRUE>)>>
+
+<ROUTINE BL-SNAG-CORD-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,BL-RUSSET-LEAF ,BL-SNAG-CORD>
+               <TELL "A triangular corner sticks out between two loops. It is the russet practice leaf. Its stitches have held again." CR> <RTRUE>)
+              (<FIRST? ,BL-SNAG-CORD> <RFALSE>)
+              (T <TELL "Fog beads down the loose cord. Whatever falls from the wind slot would stop here without dropping over the edge." CR> <RTRUE>)>)
+       (<VERB? RUB> <TELL "The dun wool is rough enough to snag paper without tearing it." CR> <RTRUE>)>>

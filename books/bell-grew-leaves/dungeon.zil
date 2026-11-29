@@ -152,8 +152,8 @@
  (UP TO BL-PASSAGE-OF-TANGLES) (EAST TO BL-PRACTICE-LEAF-RAIL)>
 
 <ROOM BL-PRACTICE-LEAF-RAIL (IN ROOMS) (DESC "Practice Leaf Rail") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rail is just damp enough to darken a sleeve. A folded test leaf rests under the thinnest of three clips. Paths lead west to Walled Pots and south to Garden Sink.")
- (WEST TO BL-WALLED-POTS) (SOUTH TO BL-GARDEN-SINK)>
+ (LDESC "The rail is just damp enough to darken a sleeve. A folded test leaf rests under the thinnest of three clips. Paths lead west to Walled Pots and south to Garden Sink. The rail extends east through a roof slit.")
+ (WEST TO BL-WALLED-POTS) (SOUTH TO BL-GARDEN-SINK) (EAST TO BL-WIND-SLOT)>
 
 <ROOM BL-GARDEN-SINK (IN ROOMS) (DESC "Garden Sink") (FLAGS RLANDBIT ONBIT)
  (LDESC "The stone pipe is warm at the end, icy further up. A stiff rose tap moves against a felt cushion. Paths lead north to Practice Leaf Rail, south to Pale Leeward, and west to Frost Trellis.")
@@ -164,8 +164,8 @@
  (NORTH TO BL-GARDEN-SINK) (WEST TO BL-LEAF-CATCHER)>
 
 <ROOM BL-LEAF-CATCHER (IN ROOMS) (DESC "Leaf Catcher") (FLAGS RLANDBIT ONBIT)
- (LDESC "The air goes still between two low banks of pots. A knit landing net wears one white strand across the top. Paths lead east to Pale Leeward and north to Dew Watch.")
- (EAST TO BL-PALE-LEEWARD) (NORTH TO BL-DEW-WATCH)>
+ (LDESC "The air goes still between two low banks of pots. A knit landing net wears one white strand across the top. Paths lead east to Pale Leeward and north to Dew Watch. A narrow stair descends behind the net.")
+ (EAST TO BL-PALE-LEEWARD) (NORTH TO BL-DEW-WATCH) (DOWN TO BL-KNITTER-STEP)>
 
 <ROOM BL-DEW-WATCH (IN ROOMS) (DESC "Dew Watch") (FLAGS RLANDBIT ONBIT)
  (LDESC "Droplets stand one deep along a narrow wooden ridge. A silver gutter runs out on the first side facing the hollow. Paths lead south to Leaf Catcher and west to Roof Bed Signal.")
@@ -444,7 +444,7 @@
 
 <OBJECT BL-KNIT-LANDING-NET (IN BL-LEAF-CATCHER) (DESC "knit landing net")
  (SYNONYM BASKET MESH NET) (ADJECTIVE KNIT LANDING)
- (FLAGS NDESCBIT) (INTERACTIONS "raise") (ACTION BL-KNIT-LANDING-NET-F)>
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 20) (INTERACTIONS "raise") (ACTION BL-KNIT-LANDING-NET-F)>
 
 <OBJECT BL-SILVER-GUTTER (IN BL-DEW-WATCH) (DESC "silver gutter")
  (SYNONYM CHANNEL GUTTER) (ADJECTIVE SILVER)
@@ -637,3 +637,37 @@
 <OBJECT BL-GROOVED-LISTENING-REED (IN BL-RIDGE-LISTENING-RAIL) (DESC "grooved listening reed")
  (SYNONYM HORN REED) (ADJECTIVE GROOVED LISTENING)
  (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION BL-GROOVED-LISTENING-REED-F)>
+
+;"The roof's small, walkable test range."
+
+<ROOM BL-WIND-SLOT (IN ROOMS) (DESC "Wind Slot") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The roof slit is closed to birds but open to wind. Below it, a launch board carries three fingernail dents where children once held their practice leaves down. A curved wooden catch sticks out from the board. The rail steps back west. Across the roof south is a knitter’s stair.")
+ (WEST TO BL-PRACTICE-LEAF-RAIL) (SOUTH TO BL-KNITTER-STEP)>
+
+<ROOM BL-KNITTER-STEP (IN ROOMS) (DESC "Knitter’s Step") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two cords run through a split ring here. The white cord climbs west and up to the landing net. The dun one hangs down to a snarl of twigs on the snag shelf. You can climb up to the net, go down to the shelf, or return north to the wind slot.")
+ (UP TO BL-LEAF-CATCHER) (DOWN TO BL-SNAG-SHELF) (NORTH TO BL-WIND-SLOT)>
+
+<ROOM BL-SNAG-SHELF (IN ROOMS) (DESC "Snag Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "You are below the lip of the pots. From here the roof looks less like a garden than a shelf of muddy bottoms. Knitting cord is loosely wound beside the lower step, where windblown leaves snag. The knitter’s step is up.")
+ (UP TO BL-KNITTER-STEP)>
+
+<OBJECT BL-LAUNCH-BOARD (IN BL-WIND-SLOT) (DESC "launch board")
+ (SYNONYM BOARD RAMP) (ADJECTIVE LAUNCH WOODEN)
+ (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 20) (ACTION BL-LAUNCH-BOARD-F)>
+
+<OBJECT BL-THUMB-CATCH (IN BL-WIND-SLOT) (DESC "wooden catch")
+ (SYNONYM CATCH RELEASE) (ADJECTIVE WOODEN CURVED)
+ (FLAGS NDESCBIT) (ACTION BL-THUMB-CATCH-F)>
+
+<OBJECT BL-RUSSET-LEAF (IN BL-LAUNCH-BOARD) (DESC "russet practice leaf")
+ (SYNONYM LEAF PRACTICE) (ADJECTIVE RUSSET PRACTICE PAPER)
+ (FLAGS TAKEBIT) (INTERACTIONS "PUT-ON:BL-LAUNCH-BOARD") (ACTION BL-RUSSET-LEAF-F)>
+
+<OBJECT BL-SPLIT-RING (IN BL-KNITTER-STEP) (DESC "split ring")
+ (SYNONYM RING GUIDE) (ADJECTIVE SPLIT)
+ (FLAGS NDESCBIT) (ACTION BL-SPLIT-RING-F)>
+
+<OBJECT BL-SNAG-CORD (IN BL-SNAG-SHELF) (DESC "dun snag cord")
+ (SYNONYM CORD TWINE) (ADJECTIVE DUN SNAG KNITTING)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 20) (ACTION BL-SNAG-CORD-F)>

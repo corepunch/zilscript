@@ -28,3 +28,28 @@ not remove either original ending. Shelf cues and short room descriptions
 are deliberately separated from evidence that needs handling. Command
 checkpoints replay; standalone snapshots from the smaller address layout
 reject before modifying the new game.
+
+## The keeper's sight rehearsal
+
+The model ferry by the waiting hall leads to three rooms on a loop back
+through the tally office. This is about where a light comes from, not
+another required piece of proof. The model has one painted lamp and
+a worn white dot where a child once held it. A card with one pinhole,
+when physically seated in the sight hood, shows one steady light with
+the flap outward and a moving reflected light with the flap inward.
+The same window is reachable at Glass Step; closing its canvas blocks
+both displays while leaving the flap where you set it. A viewer, card,
+flap and screen are independent; reading the card alone proves nothing.
+
+The player can bring the card back to Kit. Showing it too soon gives
+his invitation to try both angles. Once you've seen both, he tells you
+why he thought a second boat had come. Neither route to the finale
+requires this conversation, and the memory doesn't give the keeper a
+different set of facts or decide whether the player rings the bell.
+
+From Waiting Hall: `northeast; look under model; take practice card; east;
+put card in hood; look through hood; turn flap; look through hood; take
+card; west; southwest; show card to Kit`. To falsify the reflection,
+step south from the hood, close the canvas, return and try the same look.
+Save with the card in the hood and the screen closed: the same experiment
+should continue correctly from that half-finished state.

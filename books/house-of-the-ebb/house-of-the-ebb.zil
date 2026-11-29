@@ -19,6 +19,6 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<GLOBAL SNAPSHOT-LAYOUT "house-of-the-ebb:annex-2">
+<GLOBAL SNAPSHOT-LAYOUT "house-of-the-ebb:sight-window-2">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

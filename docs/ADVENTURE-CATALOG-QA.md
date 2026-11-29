@@ -23,15 +23,15 @@ coverage measurement, not an assertion that every command is interesting.
 
 | Book | Playable rooms reached | Objects exercised | Exercised with 2+ verbs | Player transcript | Editor's notes |
 | --- | ---: | ---: | ---: | --- | --- |
-| `bell-grew-leaves` | 70/70 | 76 | 72 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
+| `bell-grew-leaves` | 73/73 | 81 | 77 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
 | `blackout-at-meridian` | 73/73 | 138 | 103 | [walkthrough.txt](../books/blackout-at-meridian/walkthrough.txt) | [Notes](../books/blackout-at-meridian/ARTISTIC-REVIEW.md) |
 | `blackwood-horror` | 72/72 | 106 | 62 | [walkthrough.txt](../books/blackwood-horror/walkthrough.txt) | [Notes](../books/blackwood-horror/EXPANSION.md) |
-| `borrowed-tomorrows` | 70/70 | 74 | 71 | [walkthrough.txt](../books/borrowed-tomorrows/walkthrough.txt) | [Notes](../books/borrowed-tomorrows/DESIGN.md) |
-| `house-of-the-ebb` | 70/70 | 74 | 65 | [walkthrough.txt](../books/house-of-the-ebb/walkthrough.txt) | [Notes](../books/house-of-the-ebb/ARTISTIC-REVIEW.md) |
+| `borrowed-tomorrows` | 73/73 | 80 | 75 | [walkthrough.txt](../books/borrowed-tomorrows/walkthrough.txt) | [Notes](../books/borrowed-tomorrows/DESIGN.md) |
+| `house-of-the-ebb` | 73/73 | 80 | 69 | [walkthrough.txt](../books/house-of-the-ebb/walkthrough.txt) | [Notes](../books/house-of-the-ebb/ARTISTIC-REVIEW.md) |
 | `last-broadcast` | 74/74 | 93 | 80 | [walkthrough.txt](../books/last-broadcast/walkthrough.txt) | [Notes](../books/last-broadcast/DESIGN.md) |
 | `last-door-of-battleworld` | 70/70 | 90 | 54 | [walkthrough.txt](../books/last-door-of-battleworld/walkthrough.txt) | [Notes](../books/last-door-of-battleworld/ARTISTIC-REVIEW.md) |
 | `limehouse-killings` | 74/74 | 104 | 79 | [walkthrough.txt](../books/limehouse-killings/walkthrough.txt) | [Notes](../books/limehouse-killings/EXPANSION.md) |
-| `museum-unsent-signals` | 70/70 | 76 | 69 | [walkthrough.txt](../books/museum-unsent-signals/walkthrough.txt) | [Notes](../books/museum-unsent-signals/DESIGN.md) |
+| `museum-unsent-signals` | 74/74 | 82 | 75 | [walkthrough.txt](../books/museum-unsent-signals/walkthrough.txt) | [Notes](../books/museum-unsent-signals/DESIGN.md) |
 | `pocket-weather` | 75/75 | 93 | 80 | [walkthrough.txt](../books/pocket-weather/walkthrough.txt) | [Notes](../books/pocket-weather/FIELD-ROUTES.md) |
 | `silent-vector` | 70/70 | 75 | 69 | [walkthrough.txt](../books/silent-vector/walkthrough.txt) | [Notes](../books/silent-vector/DESIGN.md) |
 | `station-minus-one` | 82/82 | 97 | 88 | [walkthrough.txt](../books/station-minus-one/walkthrough.txt) | [Notes](../books/station-minus-one/DESIGN.md) |

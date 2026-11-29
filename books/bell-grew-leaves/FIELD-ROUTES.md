@@ -1,6 +1,6 @@
 # Villages of the Hollow
 
-66 new playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+69 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
 
 The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
 
@@ -29,6 +29,15 @@ Enter from `COURT` by `up`.
 - 3. Leaf Catcher: `raise knit landing net`.
 
 - 4. Roof Bed Signal: `turn woven marker`.
+
+The roof practice range is a spare experiment, not part of the answer. From
+the Practice Leaf Rail, go east and examine the launch board. Push the catch
+to fly the russet practice leaf, then follow it south to the Knitter’s Step.
+The two cords betray which way it went. With the net low, the leaf gets
+caught in the dun cord one step down; raise the net before the flight ends and
+it will lodge in the white strand one step up. You can take it by the stitched
+stalk and put it back on the launch board for another trial. Neither a missed
+scene nor missing the net loses the leaf.
 
 ### Canal Reeds
 

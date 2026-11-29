@@ -1,7 +1,7 @@
 House of the Ebb
 ================
 
-70 playable rooms; 74 objects exercised through the parser (65 with two or more verbs).
+73 playable rooms; 80 objects exercised through the parser (69 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -38,7 +38,8 @@ wooden bench. Your brother Kit stands by the bench, watching rainwater creep tow
 his bag. Stairs lead north and up into the house, and from them comes the sound of a
 boot being set down very carefully. The cold kitchen is to the west, and the tally
 office, which smells of vinegar, is to the east. The causeway is back to the south.
-The keeper’s half landing is off to the northwest.
+The keeper’s half landing is off to the northwest. A model boat on a high bracket
+marks the pattern alcove to the northeast.
 
 > examine younger kit
 Kit still looks nineteen, in his old oilskin coat, rain beaded on the collar. “You
@@ -63,13 +64,15 @@ wooden bench. Your brother Kit stands by the bench, watching rainwater creep tow
 his bag. Stairs lead north and up into the house, and from them comes the sound of a
 boot being set down very carefully. The cold kitchen is to the west, and the tally
 office, which smells of vinegar, is to the east. The causeway is back to the south.
-The keeper’s half landing is off to the northwest.
+The keeper’s half landing is off to the northwest. A model boat on a high bracket
+marks the pattern alcove to the northeast.
 
 > east
 This is the tally office, where the keeper counted every passenger out on the ferry
 and every passenger back. It smells sharply of vinegar, and the damp has got into
 everything. An old tally sheet is pinned to a board on the wall, its corners curled
-with damp. The hall is back to the west. The message arch in the wire wing is east.
+with damp. The hall is back to the west. The message arch in the wire wing is east. A
+step north leads to the old sight window.
 
 > read old sheet
 The sheet records the ferry's last crossing. Three names went out on the boat, and
@@ -84,7 +87,8 @@ wooden bench. Your brother Kit stands by the bench, watching rainwater creep tow
 his bag. Stairs lead north and up into the house, and from them comes the sound of a
 boot being set down very carefully. The cold kitchen is to the west, and the tally
 office, which smells of vinegar, is to the east. The causeway is back to the south.
-The keeper’s half landing is off to the northwest.
+The keeper’s half landing is off to the northwest. A model boat on a high bracket
+marks the pattern alcove to the northeast.
 
 > north
 You are on the landing at the top of the stairs. Drops of water are creeping UP the
@@ -171,7 +175,8 @@ wooden bench. Your brother Kit stands by the bench, watching rainwater creep tow
 his bag. Stairs lead north and up into the house, and from them comes the sound of a
 boot being set down very carefully. The cold kitchen is to the west, and the tally
 office, which smells of vinegar, is to the east. The causeway is back to the south.
-The keeper’s half landing is off to the northwest.
+The keeper’s half landing is off to the northwest. A model boat on a high bracket
+marks the pattern alcove to the northeast.
 
 > examine younger kit
 Kit still looks nineteen, in his old oilskin coat, rain beaded on the collar. “You
@@ -197,7 +202,8 @@ Tally Office
 This is the tally office, where the keeper counted every passenger out on the ferry
 and every passenger back. It smells sharply of vinegar, and the damp has got into
 everything. An old tally sheet is pinned to a board on the wall, its corners curled
-with damp. The hall is back to the west. The message arch in the wire wing is east.
+with damp. The hall is back to the west. The message arch in the wire wing is east. A
+step north leads to the old sight window.
 
 > read old sheet
 The sheet records the ferry's last crossing. Three names went out on the boat, and
@@ -885,6 +891,41 @@ A closed connecting way runs southwest toward Low Witness Rail.
 There was a place for either kind of witness here. Anyone could hang their coat and
 stay while a name was said, or leave the peg empty.
 
+Pattern Alcove
+~~~~~~~~~~~~~~
+> northeast
+A model ferry on the shelf still has its row of painted faces. Below it a slot in the
+bench holds the things a new hand was given before going up to the signal. The waiting
+hall is southwest; the sight box is east.
+A practice card stands in the slot below the ferry.
+
+> examine model
+One light is painted on the bow. The white dot beside it is where someone wore the
+varnish off, not a second lamp.
+
+Sight Box
+~~~~~~~~~
+> east
+A deep sight hood stands on the bench at the height of a child's face. A penny of
+glass in the pivot flap shines like a false moon. The pattern alcove is west and the
+glass step is south.
+
+> examine hood
+Two grooves face a single pin of light from the window. To look, put your face into
+the hood; to change the view, turn the pivot flap.
+
+Glass Step
+~~~~~~~~~~
+> south
+Here you can see both the sight box and the narrow strip of water it points at, but
+not at the same time without turning your head. A black canvas screen hangs against
+the inside of the window. The sight box is north; the tally office is south.
+
+> examine screen
+The screen hangs in folds beside the window. Pull it across to check what the sight
+hood sees without light.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/house-of-the-ebb/test/test_walkthrough_annexes.lua
+  books/house-of-the-ebb/test/test_walkthrough_sight_box.lua
   books/house-of-the-ebb/test/test_walkthrough_story.lua

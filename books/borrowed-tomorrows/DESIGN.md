@@ -3,7 +3,7 @@
 For readers 8+ or parent/child co-play. Four connected rooms, a speculative
 library, and one rule: a future checked out to one name takes away tomorrow
 from everyone else. The child is capable; the grown-up institution is merely
-stuck in an old routine. Expect 10–20 minutes, no timer or fail state.
+stuck in an old routine. Expect 10–20 minutes, no deadline or fail state.
 
 | Room | Exits | Work |
 |---|---|---|
@@ -38,9 +38,9 @@ its particular effect at the original ending.
 | Roof and night reading | East from Reading Terrace | Knock on the louver bell, lower the felt guard, and open the sky shutter. The light reaches windows that the balcony reader cannot see. |
 
 The six wings have eleven real rooms each and link to the four original
-rooms, with three earned shortcuts between districts. The book has **70
-playable rooms and 78 authored object IDs**, including two new carryable
-implements. Those implements can be dropped, picked back up, reused and
+rooms, with three earned shortcuts between districts. The original six optional wings brought the book to 70 rooms and 78 authored
+objects. The Low Loan Window route brings it to **73 rooms and 84 objects**;
+the original annexes include two carryable implements. Those implements can be dropped, picked back up, reused and
 cannot replace or consume the tomorrow leaf. Wrong instrument, wrong order
 and premature exits explain a physical obstruction. The dry basin still
 shows the cost of a private loan; seed-terrace water is the rain that the
@@ -66,3 +66,39 @@ ending and synopsis.
   require all six repairs. The raw VM memory layout changed, so the book
   rejects previous raw saves; command-replay readers retain the original
   commands and ending.
+
+## The low loan window
+
+The roof's broad light serves the market. A shallow notch in the mirror
+lets you send a much smaller signal down the steps, to a reader whose
+chair can't see the market. Paper-Cut Landing, the Low Loan Window and
+the Little Book Bridge form a return loop between Story Wall and Last
+Ledge. Two crescents cut into a real card mean “leave the page open.”
+Lifting the blind admits light; inserting the stencil shapes that light.
+These operations can be done in either order. The leaf, by contrast,
+would block the slot, and stays safely with the player.
+
+A reader who has two more lines left doesn't need to be hurried. When
+the two crescent shapes appear, a voice asks for a little longer; a later
+beat sends a physical pencil slip along the return-basket wire. Closing
+the blind, removing the card, or interrupting the roof beam cancels the
+unfinished signal, without losing anything. It can be sent again. If
+the player leaves the roof district before both beats, the pencil slip
+still waits in the basket. The prose is local; the world continues.
+
+A real parser transcript, from the tests:
+
+> **put stencil in window slot**
+>
+> You slip the stencil between the grooves. Without light it is just an
+> ordinary piece of card.
+
+> **raise green blind**
+>
+> You lift the blind. Two small moons slide up the opposite pane.
+
+Two turns later the first reply is audible: “Two more lines,” someone
+says. A grown-up stops winding a clock. Follow the wire to the Little
+Book Bridge, or come back later and `read reply`. The child asks, “Can
+we do the next one tomorrow?” The original ending may acknowledge the
+second reader; it doesn't require sending or receiving their reply.
