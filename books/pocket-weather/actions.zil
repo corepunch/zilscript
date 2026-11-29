@@ -324,7 +324,8 @@
 	 (<NOT <EQUAL? ,HERE ,KITCHEN>> <TELL "The kettle is in Pip's kitchen." CR>)
 	 (<NOT <AND <HELD? ,REPORT> <ACCESSIBLE? ,REPORT>>> <TELL "You need to hold the report where you can reach it." CR>)
 	 (,REPORT-SOFT <TELL "The report is already soft enough to read." CR>)
-	 (T <SETG REPORT-SOFT T> <TELL "You hold the report in the kettle's gentle steam, safely above the hot metal. The fold uncurls like a waking leaf. Now you can read it." CR>)> <RTRUE>>
+	 (T <SETG REPORT-SOFT T> <TELL "You hold the report in the kettle's gentle steam, safely above the hot metal. The fold uncurls like a waking leaf. Now you can read it." CR>
+	    <TELL "“There,” says " D ,PIP ", turning the kettle handle away from your elbow. “Paper tells you when it’s had enough, if you let it.”" CR>)> <RTRUE>>
 <ROUTINE FLOWER-F ()
 	<COND (<VERB? EXAMINE> <TELL "A blue flower, pressed flat but carefully kept. A gift can say “I am not cross” long after its voice has gone home." CR>)
 	 (<VERB? SMELL> <TELL "Very faintly, it still smells of yesterday's garden." CR>)
@@ -342,7 +343,15 @@
 	 <COND (<IN? ,SPOON ,KITCHEN> <TELL " You may borrow the spoon.">)>
 	 <TELL " Ask him about the forecast, yesterday, or a promise." CR>)>)
 	 (<VERB? TELL>
-	 <COND (<EQUAL? ,PRSI ,YESTERDAY> <TELL "“Emergency biscuit policy,” Pip says. “Everyone gets one. Especially if they think a mistake means they don't deserve one.”" CR>)
+	 <COND (<EQUAL? ,PRSI ,YESTERDAY>
+	        <COND (,AGREED
+	               <TELL "“I baked another batch today,” says " D ,PIP ", counting with a knuckle. “This time I made enough for the cloud.”" CR>)
+	              (,REPORT-READ
+	               <TELL "“Ludo did ask, then.” " D ,PIP " brushes his hands on his apron, though there’s no flour left on them. “I heard him from the parade and thought he was calling for a biscuit.”" CR>
+	               <TELL "“Tell Nimbus the bit about Ludo not being cross. A forecast never tells you that part.”" CR>)
+	              (T
+	               <TELL "“I took a whole tray out to the parade,” says " D ,PIP ". He flicks a crumb off his thumb. “Came back with a tray of soup.”" CR>
+	               <TELL "“Mica kept the report. Try the archive, south of the dispatch post. Paper fares better in rain than biscuits do.”" CR>)>)
 	 (<OR <EQUAL? ,PRSI ,PROMISE> <EQUAL? ,PRSI ,PAUSE>> <TELL "“Soft things still need boundaries,” Pip says. “A pause isn't a broken promise. It can be part of the promise.”" CR>)
 	 (,GUTTER-READY <TELL "“The rain garden needs a little rain. Not all rain, everywhere.” Pip nods at the spoon's work. “Small tools. Careful work.”" CR>)
 	 (T <TELL "“The rain garden needs a little rain. Not all rain, everywhere.” Pip nods at the spoon. “Small tools. Careful work.”" CR>)>)

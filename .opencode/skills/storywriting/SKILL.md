@@ -41,6 +41,7 @@ supports tests of many different player theories.
 | Vocabulary | **800–1,200 synonym assignments (450–700 distinct spellings)** and **300–500 adjective assignments (180–270 distinct)**. The same ordinary word may describe several things; test qualifier and scope ambiguity. Don't add synonyms solely for the count. |
 | Routines | Roughly **700–1,100 authored routines** at historical source complexity, excluding the shared parser. Fewer are fine if the same breadth is visible in play: exits that change, several uses for an object, separate actor reactions, optional solutions, and independently active scenes. Do not split routines to reach a number. |
 | Clock behavior | At large-book maturity, budget roughly **30–65 distinct scheduled callbacks** if the authored processes warrant them, rather than one universal timer or one callback per room. The reference has **75 named I- routines, 65 named clock targets** in its story files; those are not 65 independent scenes. Start with **3–5 tested event threads per book**, then add new processes only as the world offers reasons to intervene, miss them, or see consequences later. |
+| People | Beyond Zork gives **five recurring actors full topic-aware ASK handlers**, plus brief replies, overheard voices and characters such as the conductor who speak without granting an interview. For a populated flagship, think in **roughly five** people worth returning to, not dozens of actor flags. Count conversations, stock replies and one-way voices separately. A lonely book need not fill a quota. |
 
 Run `lua5.4 scripts/audit-book-depth.lua` to compare raw source with the
 reference's **128 declared rooms, 308 objects, 1,185 synonyms, 492 adjectives
@@ -48,6 +49,12 @@ and 1,077 routines**. Read the [definitions and staged bands](../../../docs/BEYO
 before comparing counts and record actual story evidence alongside them.
 Use the [four-book plan](../../../docs/BEYOND-ZORK-FOUR-BOOK-PLAN.md) for the
 current priority books' distinct story and world targets.
+
+When a character speaks, tie the line to what they are doing and what they
+want right now. Let the same plausible question earn a different answer
+after a visible consequence. Read the [conductor and conversation audit](../../../docs/BEYOND-ZORK-DIALOGUE.md)
+before turning every memorable speaker into a menu. Try the player's exact
+question, a different topic, an irrelevant topic and a return visit.
 
 Honor explicit room/object targets as scope floors, never as an artistic score. Walk the required map; sample its side streets as a curious non-completionist. Repeated layouts, interchangeable clue pedestals or renamed four-step switches are reasons to revise, not to add more. Identify what would be lost if a district were cut. Borrow **relationships**, not Infocom prose, puzzles, or compulsory systems. No automatic stats, combat, random maps, NPC timers or new rulesets. Use the book's existing Zork base, its single world-data file and book-local routines.
 

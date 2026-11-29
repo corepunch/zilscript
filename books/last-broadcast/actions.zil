@@ -228,7 +228,12 @@
 		(<VERB? LISTEN> <TELL "You lean close. The microphone gives you nothing back but a faint tick from its warm casing." CR> <RTRUE>)
 		(<VERB? RUB> <TELL "The casing is warm under your fingers, warmer than anything else in the studio." CR> <RTRUE>)
 		(<VERB? SMELL> <TELL "Hot dust and singed felt, the smell of a small element left on for hours." CR> <RTRUE>)
-		(<VERB? KNOCK> <TELL "You tap the grille. Ruth gives you the look an organist gives a cough during the sermon." CR> <RTRUE>)>>
+		(<VERB? KNOCK>
+			<TELL "You tap the grille. ">
+			<COND (,LB-RUTH-CLEARED
+				<TELL "Ruth waits for the rattle to die. “You and I heard that. If you want to know whether the mainland did, ask the mainland.”" CR>)
+				(T <TELL "Ruth lifts one finger, the way she must have done to silence guests. “The grille is warm. That used to be enough for me.” She turns the collar until its plate faces you." CR>)>
+			<RTRUE>)>>
 
 <ROUTINE LB-SWITCH-F ()
 	<COND
@@ -498,15 +503,19 @@
 		<COND (,LB-RUTH-CLEARED <TELL "She has stopped watching the red lamp. When you are ready, she will make the station's first honest announcement tonight." CR>)> <RTRUE>)
 		(<VERB? TELL>
 			<COND (<EQUAL? ,PRSI ,LB-MICROPHONE>
-				<TELL "“Ada asked me to leave the lamp on for her appeal. I did, then fetched Vane; he refused to come. At 9:16 I left him alive, and cut my hand on a glass in the kitchen. Edith dressed it at once. I thought the red meant live.” Ruth looks at the plate below the microphone. “How thoroughly one can read the wrong word.”" CR>)
+				<TELL "“Ada asked me to leave the lamp on. I did. Vane wouldn’t come: at 9:16 I left him alive, then broke a glass in the kitchen. Edith dressed my hand.” Ruth rubs a fleck of felt from the stamped plate. “I thought the red meant live. It says HEATER. Funny how small a word can get when you don’t want to read it.”" CR>)
 				(<EQUAL? ,PRSI ,LB-DISC ,LB-BROADCAST>
-					<COND (,LB-RUTH-CLEARED <TELL "“Six minutes of her voice. She had enough time to go below and come back. I never saw her at the microphone during the appeal; I only heard her.”" CR>)
-						(T <TELL "“I heard Ada all through the appeal. Surely that places her?” Ruth folds her injured hand. “If you have the actual recording, let me hear your evidence rather than your conclusion.”" CR>)>)
+					<COND (,LB-RUTH-CLEARED <TELL "Ruth leans to the grille, then steps away from it. “Six minutes of her voice. I never saw her at the microphone during the appeal; I only heard her. That leaves her enough time to go below and come back. Put that in your notes, not ‘Ruth saw Ada.’”" CR>)
+						(T <TELL "“I heard Ada all through the appeal.” Ruth turns towards the microphone as if someone were about to speak into it. “I was in the kitchen. If you bring me the recording, ask me what I recognise. Don’t ask me where she sat.”" CR>)>)
 				(<EQUAL? ,PRSI ,LB-VANE> <TELL "“At 9:16 I left him alive in the office. Edith saw me enter the kitchen straight away. At 9:21 I left her there and found him dead. He owed us wages. That doesn't make what happened a pay rise.”" CR>)
 				(T <TELL "“Ask me about the microphone, the broadcast, or Vane. I can tell you what I saw. What I heard appears more troublesome.”" CR>)> <RTRUE>)
 		(<VERB? SHOW GIVE> <LB-SHOW>)
 		(<VERB? ACCUSE> <LB-ACCUSE>)
-		(<VERB? LISTEN> <TELL "Ruth is murmuring the station call under her breath, over and over, as if to keep her voice in working order: “Saint Bride calling. Saint Bride calling.”" CR> <RTRUE>)
+		(<VERB? LISTEN>
+			<COND (,LB-RUTH-CLEARED
+				<TELL "Ruth begins the station call, stops, then tries a first line that isn't the station's. “I was in the kitchen,” she says quietly. The red lamp burns on." CR>)
+				(T <TELL "Ruth is murmuring the station call under her breath, over and over, as if to keep her voice in working order: “Saint Bride calling. Saint Bride calling.”" CR>)>
+			<RTRUE>)
 		(<VERB? RUB> <TELL "Ruth steps back before your hand reaches her sleeve. “I am quite steady, thank you.”" CR> <RTRUE>)>>
 <ROUTINE LB-EDITH-F ()
 	<COND (<LB-MANNERS ,LB-EDITH> <RTRUE>)
@@ -583,7 +592,7 @@
 			<LB-ADA-EXHIBIT ,PRSO>)
 		(<AND <EQUAL? ,PRSO ,LB-DISC> <EQUAL? ,PRSI ,LB-RUTH>>
 		<COND (<NOT ,LB-SOUND> <TELL "“It is a disc,” says Ruth. “We have dozens. Hear it first; tell me whether it is the one you heard tonight.”" CR>)
-			(T <SETG LB-RUTH-CLEARED T> <TELL "Ruth repeats the gull cough from memory, then laughs once without pleasure. “The rehearsal. I was in the cutting room at 8:40. Ada recorded all six minutes. She told me to leave the microphone heater on tonight, and I thought that meant she was live. At 9:16 I reached the kitchen, cut my hand on a glass, and stayed with Edith until 9:21. Ada did not need me to lie. She needed me to misunderstand.”|The tiny glass cut is still visible. You have both a recording witness and a medical witness to test." CR>)>)
+			(T <SETG LB-RUTH-CLEARED T> <TELL "Ruth puts her thumbnail just shy of the timing mark and makes the gull’s two dry coughs. “The rehearsal. I was in the cutting room at 8:40. Ada recorded all six minutes. She told me to leave the microphone heater on tonight, and I thought that meant she was live.” She takes her hand off the disc. “At 9:16 I reached the kitchen, cut my hand on a glass, and stayed with Edith until 9:21. Ada did not need me to lie. She needed me to misunderstand.”|The tiny glass cut is still visible. You have both a recording witness and a medical witness to test." CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-DRESSING> <EQUAL? ,PRSI ,LB-EDITH>>
 		<COND (<NOT ,LB-DRESSING-SEEN> <TELL "Read the dressing before asking Edith to identify the evidence." CR>)
 			(T <SETG LB-EDITH-CLEARED T> <TELL "“Ruth Bell. Three fragments of glass, here, here and here.” Edith points without touching. “She entered at 9:16; I dated the dressing 9:17 while the appeal began. She sat with me until 9:21. We can account for one another throughout the interval. I concealed a patient's name, not Vane's death.”|The matching little cut on Ruth's hand explains the blood. It does not match the blunt head wound." CR>)>)

@@ -107,6 +107,8 @@ could be held over it.
 > steam folded report over steaming kettle
 You hold the report in the kettle's gentle steam, safely above the hot metal. The fold
 uncurls like a waking leaf. Now you can read it.
+“There,” says Baker Pip, turning the kettle handle away from your elbow. “Paper tells
+you when it’s had enough, if you let it.”
 
 > read folded report
 The report says: “Yesterday: continuous rain, as ordered. Ludo asked Nimbus to stop.
