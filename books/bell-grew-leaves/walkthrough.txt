@@ -1,7 +1,7 @@
 The Bell That Grew Leaves
 =========================
 
-84 playable rooms; 96 objects exercised through the parser (85 with two or more verbs).
+84 playable rooms; 98 objects exercised through the parser (87 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -289,6 +289,10 @@ Pantry Window
 The sill has been worn flat by generations of elbows. Through a little open wicket you
 can see the top of Gran's grey head; she's twisting a bootlace round a hole in her
 sock. The flour threshold is east.
+
+> examine sparrow
+It holds its head sideways to see into the seam of Gran's boot. A pale crumb sticks to
+one side of its beak.
 
 Low Bench
 ~~~~~~~~~

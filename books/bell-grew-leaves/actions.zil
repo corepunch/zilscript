@@ -1360,6 +1360,7 @@
         <COND (<NOT <HELD? ,BL-SUPPER-LOAF>> <TELL "Pick up the loaf first; it's easier to break it with both hands." CR>)
               (T
                <REMOVE ,BL-SUPPER-LOAF>
+               <MOVE ,BL-BREAD-TOPIC ,LOCAL-GLOBALS>
                <MOVE ,BL-LOAF-HEEL ,WINNER>
                <MOVE ,BL-LOAF-HEART ,WINNER>
                <TELL "The crust gives with a crack like a stick of dry chalk. You catch the soft middle in one hand and keep the crusty heel in the other." CR>)>)
@@ -1386,6 +1387,8 @@
  <COND (<EQUAL? ,HERE ,BL-PANTRY-WINDOW>
         <TELL "You lay the warm middle on the sill and push it far enough for Gran's fingers to find." CR>)>
  <MOVE ,BL-LOAF-HEART ,BL-GRAN>
+ <FCLEAR ,BL-SUPPER-SPARROW ,INVISIBLE>
+ <FCLEAR ,BL-SUPPER-CRUMBS ,INVISIBLE>
  <TELL "Gran stops tugging at her sock. “That bit'll do.” She eats it in little pinches and leaves the last one for a sparrow that's been watching her foot." CR>>
 
 <ROUTINE BL-GRAN-F ()
@@ -1398,6 +1401,10 @@
                       <TELL "Gran taps her gums. “I'd still be here at breakfast, trying to get through that.”" CR>)
                      (T <TELL "Gran holds up the boot she hasn't managed to put on yet. “Both hands spoken for.”" CR>)>)
               (T <RFALSE>)>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,BL-SUPPER-LOAF ,BL-BREAD-TOPIC ,BL-LOAF-HEEL ,BL-LOAF-HEART>>
+        <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
+               <TELL "Gran points to the three crumbs on her knee. “Ask the one with the feathers. Between us, we finished it.”" CR>)
+              (T <TELL "“If it's got a soft bit in the middle, that'll do,” says Gran. “I won't hear of you giving up the good crust.”" CR>)>)
        (<VERB? HELLO TELL EXAMINE>
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
                <TELL "“I did save you a bit,” she says. On her knee there are three crumbs and the faint mark of a sparrow's feet." CR>)
@@ -1426,3 +1433,17 @@
  <COND (<VERB? EAT>
         <TELL "You leave the soft part whole. Some things are nicer when someone else can have them." CR>)
        (<VERB? EXAMINE SMELL> <TELL "There is a little pocket of warm air where the dough rose against itself." CR>)>>
+
+<ROUTINE BL-SUPPER-SPARROW-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "It holds its head sideways to see into the seam of Gran's boot. A pale crumb sticks to one side of its beak." CR>)
+       (<VERB? LISTEN>
+        <TELL "Its feet click on the boot buckle, then stop. It waits for you to be still." CR>)
+       (<VERB? TAKE TOUCH>
+        <TELL "The sparrow hops back to the toe of the boot, just beyond your fingers." CR>)>>
+
+<ROUTINE BL-SUPPER-CRUMBS-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The crumbs on the knee of Gran's skirt are just big enough to cast shadows. The sparrow keeps an eye on all three." CR>)
+       (<VERB? TAKE EAT>
+        <TELL "Gran holds her knee quite still. Those crumbs are spoken for." CR>)>>
