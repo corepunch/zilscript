@@ -789,9 +789,10 @@
  (FLAGS NDESCBIT READBIT) (ACTION SN-DRAWER2-PROP-F)>
 
 <ROOM SN-TRAY2 (IN ROOMS) (DESC "Back Office Kitchen") (FLAGS RLANDBIT ONBIT)
- (LDESC "The room smells of a hotplate long since unplugged. A small milk jug is inverted to dry over an enamel tray. Ways lead south to Relief Desk and west to Upper Wash.")
+ (LDESC "The room smells of a hotplate long since unplugged. A small milk jug is inverted to dry over an enamel tray. Ways lead south to Relief Desk and west to Upper Wash. A painted stair goes up to the glazing rooms.")
  (SOUTH TO SN-DRAWER2)
- (WEST TO SN-WATERCASE)>
+ (WEST TO SN-WATERCASE)
+ (UP TO SN-GLASS-LANDING)>
 
 <OBJECT SN-TRAY2-PROP (IN SN-TRAY2) (DESC "milk jug")
  (SYNONYM JUG MILK PITCHER) (ADJECTIVE MILK)
@@ -817,15 +818,91 @@
  (FLAGS NDESCBIT) (ACTION SN-STEPSLIP-PROP-F)>
 
 <ROOM SN-CHECKCOAT (IN ROOMS) (DESC "Watch Platform") (FLAGS RLANDBIT ONBIT)
- (LDESC "Steam rolls up into the footbridge from the mouth of the old shaft. A watch plate in the sill bears an unlit amber lamp. Ways lead east to Footbridge Seat, south to Above the Old Berth and west to Transfer Desk.")
+ (LDESC "Steam rolls up into the footbridge from the mouth of the old shaft. A watch plate in the sill bears an unlit amber lamp. Ways lead east to Footbridge Seat, south to Above the Old Berth and west to Transfer Desk. A narrow gate to the southwest leads into the glazing rooms.")
  (EAST TO SN-STEPSLIP)
  (SOUTH TO SN-VIEW)
- (WEST TO SN-SLIPKEEPER)>
+ (WEST TO SN-SLIPKEEPER)
+ (SW TO SN-GLASS-TURN IF SN-WEDGE-SEATED ELSE "The side gate is held by its spring. There is another stair up from the kitchen.")>
 
 <OBJECT SN-CHECKCOAT-PROP (IN SN-CHECKCOAT) (DESC "watch plate")
  (SYNONYM PLATE LAMP CHECK) (ADJECTIVE WATCH)
  (FLAGS NDESCBIT) (ACTION SN-CHECKCOAT-PROP-F)>
 
+
+;"Calder's glass round. Her side of each pane is a minute behind yours."
+
+<ROOM SN-GLASS-LANDING (IN ROOMS) (DESC "Glazier's Landing") (FLAGS RLANDBIT ONBIT)
+ (DOWN TO SN-TRAY2) (EAST TO SN-GLASS-LOCKER) (NORTH TO SN-GLASS-WATCH)
+ (ACTION SN-GLASS-LANDING-F)>
+
+<OBJECT SN-ROUND-CALL (IN SN-GLASS-LANDING) (DESC "work bell")
+ (SYNONYM BELL CALL HAMMER) (ADJECTIVE WORK)
+ (FLAGS NDESCBIT) (ACTION SN-ROUND-CALL-F)>
+
+<OBJECT SN-CALDER (IN SN-GLASS-LANDING) (DESC "Calder")
+ (SYNONYM CALDER FITTER WORKER) (ADJECTIVE RELIEF GLAZING)
+ (FLAGS ACTORBIT NDESCBIT INVISIBLE) (ACTION SN-CALDER-F)>
+
+<ROOM SN-GLASS-LOCKER (IN ROOMS) (DESC "Felt Locker") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-GLASS-LANDING) (NORTH TO SN-GLASS-CABINET)
+ (LDESC "Rolls of grey felt lean by a low tin. White wires were once sewn into the strips where the wind would lift them. The landing is west and a Bell Cabinet is north.")>
+
+<OBJECT SN-DRAUGHT-TAPE (IN SN-GLASS-LOCKER) (DESC "forked ribbon")
+ (SYNONYM RIBBON TAPE THREAD) (ADJECTIVE FORKED FELT)
+ (FLAGS TAKEBIT) (FDESC "A grey forked ribbon has been left out on the tin.") (ACTION SN-DRAUGHT-TAPE-F)>
+
+<OBJECT SN-GLASS-FELT (IN SN-GLASS-LOCKER) (DESC "felt rolls")
+ (SYNONYM FELT ROLLS) (ADJECTIVE GREY FELT)
+ (FLAGS NDESCBIT PLURALBIT) (ACTION SN-GLASS-FELT-F)>
+
+<ROOM SN-GLASS-CABINET (IN ROOMS) (DESC "Bell Cabinet") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO SN-GLASS-LOCKER) (WEST TO SN-GLASS-WATCH) (NORTH TO SN-GLASS-BRIDGE)
+ (LDESC "The bell wires end here on a comb of porcelain. Two of the screws have been replaced by milk-bottle tops. West is the Draught Walk, south the Felt Locker and north the Felt Footbridge.")>
+
+<OBJECT SN-BELL-COMB (IN SN-GLASS-CABINET) (DESC "porcelain comb")
+ (SYNONYM COMB WIRES SCREWS TOPS) (ADJECTIVE PORCELAIN BELL)
+ (FLAGS NDESCBIT) (ACTION SN-BELL-COMB-F)>
+
+<ROOM SN-GLASS-WATCH (IN ROOMS) (DESC "Draught Walk") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO SN-GLASS-LANDING) (EAST TO SN-GLASS-CABINET) (NORTH TO SN-GLASS-PAINT)
+ (ACTION SN-GLASS-WATCH-F)>
+
+<OBJECT SN-DRAUGHT-GRILLE (IN SN-GLASS-WATCH) (DESC "test grille")
+ (SYNONYM GRILLE FRAME CLIPS) (ADJECTIVE TEST DRAUGHT)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-DRAUGHT-GRILLE-F)>
+
+<ROOM SN-GLASS-PAINT (IN ROOMS) (DESC "Painted Marks") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO SN-GLASS-WATCH) (EAST TO SN-GLASS-BRIDGE) (NE TO SN-GLASS-TURN)
+ (LDESC "The people who painted the floor marked the height of a walking stick and then painted a second set of marks for someone much shorter. South is Draught Walk, east the footbridge, northeast the Quiet Crossover.")>
+
+<OBJECT SN-GLASS-PRINT (IN SN-GLASS-PAINT) (DESC "painted line")
+ (SYNONYM MARK LINE PAINT STROKE) (ADJECTIVE PAINTED LOWER)
+ (FLAGS NDESCBIT READBIT) (ACTION SN-GLASS-PRINT-F)>
+
+<ROOM SN-GLASS-BRIDGE (IN ROOMS) (DESC "Felt Footbridge") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-GLASS-PAINT) (SOUTH TO SN-GLASS-CABINET) (NORTH TO SN-GLASS-TURN)
+ (LDESC "Even the rail has felt wrapped around it, with the seam sewn underneath where a small hand would find it. Painted Marks is west, the Bell Cabinet south and the Quiet Crossover north.")>
+
+<OBJECT SN-GLASS-HANDRAIL (IN SN-GLASS-BRIDGE) (DESC "felt handrail")
+ (SYNONYM HANDRAIL RAIL SEAM) (ADJECTIVE FELT WRAPPED)
+ (FLAGS NDESCBIT) (ACTION SN-GLASS-HANDRAIL-F)>
+
+<OBJECT SN-GLASS-WEDGE (IN SN-GLASS-BRIDGE) (DESC "rubber wedge")
+ (SYNONYM WEDGE SHIM STOP) (ADJECTIVE RUBBER BLACK)
+ (FLAGS TAKEBIT) (FDESC "A small rubber wedge lies at the end of the handrail.") (ACTION SN-GLASS-WEDGE-F)>
+
+<ROOM SN-GLASS-TURN (IN ROOMS) (DESC "Quiet Crossover") (FLAGS RLANDBIT ONBIT)
+ (SW TO SN-GLASS-PAINT) (SOUTH TO SN-GLASS-BRIDGE)
+ (NE TO SN-CHECKCOAT IF SN-WEDGE-SEATED ELSE "The tall leaf can fly back across the tread. Set the lower safety notch before taking anyone this way.")
+ (ACTION SN-GLASS-TURN-F)>
+
+<OBJECT SN-GLASS-GATE (IN SN-GLASS-TURN) (DESC "swing gate")
+ (SYNONYM GATE LEAF DOOR) (ADJECTIVE SWING SPRUNG TALL)
+ (FLAGS NDESCBIT DOORBIT) (ACTION SN-GLASS-GATE-F)>
+
+<OBJECT SN-GLASS-NOTCH (IN SN-GLASS-TURN) (DESC "safety notch")
+ (SYNONYM NOTCH SLOT RECESS) (ADJECTIVE SAFETY LOWER)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-GLASS-NOTCH-F)>
 
 ;"What today's timetable doesn't contain"
 

@@ -1,7 +1,7 @@
 The Pocket Weather Bureau
 =========================
 
-75 playable rooms; 93 objects exercised through the parser (80 with two or more verbs).
+82 playable rooms; 105 objects exercised through the parser (89 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -155,7 +155,7 @@ You are on the Weathercock Perch, a little railed ledge at the very top of the p
 The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm
 tiles of the terrace look like fish scales. Aster the rook sits on the rail beside
 you, admiring his new treasure. The ladder leads down to the terrace, and the rookery
-is west.
+is west. A gray flag tugs at the rail further east.
 
 > down
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
@@ -170,7 +170,7 @@ You are on the Weathercock Perch, a little railed ledge at the very top of the p
 The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm
 tiles of the terrace look like fish scales. Aster the rook sits on the rail beside
 you, admiring his new treasure. The ladder leads down to the terrace, and the rookery
-is west.
+is west. A gray flag tugs at the rail further east.
 
 > spin weather vane
 You turn the vane gently, then let it find its own answer. The breeze runs from the
@@ -359,7 +359,7 @@ You are on the Weathercock Perch, a little railed ledge at the very top of the p
 The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm
 tiles of the terrace look like fish scales. The arrow does not move at all; something
 in the rookery seems to be holding its counterweight. The ladder leads down to the
-terrace, and the rookery is west.
+terrace, and the rookery is west. A gray flag tugs at the rail further east.
 
 > listen to weather vane
 A thin buzz stops when you lean close, then starts again. The spring catch at the foot
@@ -468,7 +468,7 @@ You are on the Weathercock Perch, a little railed ledge at the very top of the p
 The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm
 tiles of the terrace look like fish scales. Aster the rook sits on the rail beside
 you, admiring his new treasure. The ladder leads down to the terrace, and the rookery
-is west.
+is west. A gray flag tugs at the rail further east.
 
 > examine aster rook
 Aster turns the brass button until its tiny sunrise catches his eye. His foot is off
@@ -1192,8 +1192,8 @@ a dog's ear. The stair leads up to the laundry; the dry rail runs west to Sleeve
 and the receiving tray is north.
 
 > look under mat
-You turn up a corner. A notched tile falls out; it has left a pale square in the wet
-wool. Underneath, a copper groove leads off toward the tray.
+The mat is carrying something. Lift the load off the top first if you want to see the
+whole underside.
 
 Second-Rinse Tray
 ~~~~~~~~~~~~~~~~~
@@ -1215,11 +1215,86 @@ strung beneath them, dipping north toward the tray. The rinse landing is east.
 The rinse climbs onto the wire from the brick groove, then runs north and lets go at
 the last bend.
 
+Cut Hem
+~~~~~~~
+> east
+A wet flag taps the rail. The slits in the gray cloth let some air through without
+letting the cloth tear. West, the weathercock stands on its perch. Spool Dock is east;
+a stair leads south to the stitching room.
+
+> examine wind flag
+The gray flag flicks as if it were about to tear in two. Its two loose tails actually
+point in different directions: one over the dock, the other under the roof hem.
+
+Spool Dock
+~~~~~~~~~~
+> east
+A fat wooden spool stands on end at the west stop of an overhead line. An orange brake
+peg hangs beside it. The boards end at the line, but there is a place to step in if
+the shade carriage is here. The cut hem is west; the stitching room is south.
+There is a shade carriage here.
+
+> examine wooden spool
+The line turns once round the spool before doubling back over the roof. It is not a
+winch: its wide rim keeps the wire from jumping off at the end.
+
+Wind Stitching Room
+~~~~~~~~~~~~~~~~~~~
+> south
+Tansy the mender threads a needle with gray wool. At her feet is an old pattern
+cushion. The floor stays firmly in place here: the cut hem is north, the dock is up,
+and the shadow walk runs east.
+
+> examine pattern cushion
+The red stitch marks the halfway stop. A stripe of gray thread runs beyond it to each
+dock. There is a gap where someone had to stop midway and pull the sail shut.
+
+Shadow Walk
+~~~~~~~~~~~
+> east
+The roof tiles have gone pale where the shade has blown across them for years. A break
+in the rail gives a view of the town’s chimneys. The stitching room is west, Bell Dock
+is east, and a ladder climbs north to the halfway bracket.
+
+A bar of shadow slides across the pale tiles and leaves them in the sun again.
+
+> listen to shadow rail
+The hanging wire is a little louder than the wind.
+
+Bell Dock
+~~~~~~~~~
+> east
+Here the overhead line bends around a bell with no clapper. The shade makes it speak
+when its wheels reach this side. The way back on foot is west along Shadow Walk. You
+can step in from here when the shade stands alongside.
+
+> examine clapperless bell
+There is no clapper. The passing wheel leaves a shiny spot high on the left lip where
+it gives the bell one tap.
+
+Halfway Bracket
+~~~~~~~~~~~~~~~
+> north
+Two thick felt jaws wait below the center of the line. A sag in the track gives a slow
+carriage somewhere to stop. You can step in when the shade is beside you, or climb
+back south to Shadow Walk.
+
+Travelling Shade
+~~~~~~~~~~~~~~~~
+> board shade
+A shallow bench runs under a stretched canopy; the wood feels warm through your coat.
+The gray launch cord hangs beside a reversible canvas sail. A seat slit looks straight
+down. The shade rests at Bell Dock. You can step out onto the platform.
+
+> examine slit
+Beyond the felt stop, the roof runs in narrow stripes beneath you.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/pocket-weather/test/test_walkthrough_field_routes.lua
   books/pocket-weather/test/test_walkthrough_object_play.lua
   books/pocket-weather/test/test_walkthrough_regressions.lua
   books/pocket-weather/test/test_walkthrough_roof_signal.lua
   books/pocket-weather/test/test_walkthrough_second_rinse.lua
+  books/pocket-weather/test/test_walkthrough_shade_walk.lua
   books/pocket-weather/test/test_walkthrough_story.lua
   books/pocket-weather/test/test_walkthrough_water_save.lua

@@ -1,7 +1,7 @@
 The Station at Minus One
 ========================
 
-82 playable rooms; 97 objects exercised through the parser (88 with two or more verbs).
+89 playable rooms; 108 objects exercised through the parser (93 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -923,7 +923,8 @@ Watch Platform
 > north
 Steam rolls up into the footbridge from the mouth of the old shaft. A watch plate in
 the sill bears an unlit amber lamp. Ways lead east to Footbridge Seat, south to Above
-the Old Berth and west to Transfer Desk.
+the Old Berth and west to Transfer Desk. A narrow gate to the southwest leads into the
+glazing rooms.
 
 > examine watch plate
 The light is wired to keep a waiter's place rather than call a train for the platform.
@@ -954,7 +955,8 @@ Back Office Kitchen
 ~~~~~~~~~~~~~~~~~~~
 > east
 The room smells of a hotplate long since unplugged. A small milk jug is inverted to
-dry over an enamel tray. Ways lead south to Relief Desk and west to Upper Wash.
+dry over an enamel tray. Ways lead south to Relief Desk and west to Upper Wash. A
+painted stair goes up to the glazing rooms.
 
 > examine milk jug
 Ordinary kitchen enamel, chipped only on the side nearest the handle.
@@ -1012,6 +1014,85 @@ east to Double-Route Box and west to Relief Desk.
 The catch is an old screen control, not a window lock. Someone has set it so a person
 can speak without lifting anything up.
 
+Glazier's Landing
+~~~~~~~~~~~~~~~~~
+> up
+A red work bell is screwed over a glazed door without a handle. The glass holds the
+reflection of an unattended stool. A stair runs down to the kitchen, the Felt Locker
+is east, and Draught Walk is north.
+
+Felt Locker
+~~~~~~~~~~~
+> east
+Rolls of grey felt lean by a low tin. White wires were once sewn into the strips where
+the wind would lift them. The landing is west and a Bell Cabinet is north.
+A grey forked ribbon has been left out on the tin.
+
+> look under felt rolls
+The rolls are shorter than a door and longer than a boot. Under one is a patch of bare
+tin where the forked ribbon has left a faint grey line.
+
+Bell Cabinet
+~~~~~~~~~~~~
+> north
+The bell wires end here on a comb of porcelain. Two of the screws have been replaced
+by milk-bottle tops. West is the Draught Walk, south the Felt Locker and north the
+Felt Footbridge.
+
+> listen to porcelain comb
+The porcelain is quiet enough to hear milk drip behind the wall.
+
+Felt Footbridge
+~~~~~~~~~~~~~~~
+> north
+Even the rail has felt wrapped around it, with the seam sewn underneath where a small
+hand would find it. Painted Marks is west, the Bell Cabinet south and the Quiet
+Crossover north.
+A small rubber wedge lies at the end of the handrail.
+
+> look under handrail
+Someone used three different colours of thread. They all end at the place where a
+little hand could leave the rail without stepping into the spring gate.
+
+Quiet Crossover
+~~~~~~~~~~~~~~~
+> north
+A tall swing gate meets the floor at a toe-high safety notch. The spring pulls the
+leaf tight across the tread. Painted Marks is southwest; the Felt Footbridge is south.
+The gate to the northeast opens toward Watch Platform, not the main berth.
+
+> look at gate
+It is made of two pieces of wood held by a spring too tall for you to reach. The lower
+notch is for a stop, not for a foot.
+
+“There. The bottom one blows the wrong way.” Calder follows the draught to the
+crossover and holds back the gate with her boot. “Little notch. You've half a minute.”
+
+Painted Marks
+~~~~~~~~~~~~~
+> southwest
+The people who painted the floor marked the height of a walking stick and then painted
+a second set of marks for someone much shorter. South is Draught Walk, east the
+footbridge, northeast the Quiet Crossover.
+
+> read painted line
+The high mark says HAT. The low mark just says HERE, in the height of the hand that
+painted it.
+
+Draught Walk
+~~~~~~~~~~~~
+> south
+The test grille is no taller than a hand. Two little clips sit exactly between the
+finger marks on the glass. The landing is south, the Bell Cabinet is east, and Painted
+Marks is north.
+
+> examine test grille
+The lower clip is much newer. Grey felt has collected where a back draught would pinch
+it.
+
+Two heel taps follow the glass. Calder stops opposite the test grille and crouches
+with one hand flat to the floor.
+
 Service Brake Gallery
 ~~~~~~~~~~~~~~~~~~~~~
 > south
@@ -1064,6 +1145,7 @@ cleats: the flannel sleeve.
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_companion.lua
   books/station-minus-one/test/test_walkthrough_districts.lua
+  books/station-minus-one/test/test_walkthrough_glass_round.lua
   books/station-minus-one/test/test_walkthrough_grate.lua
   books/station-minus-one/test/test_walkthrough_nella.lua
   books/station-minus-one/test/test_walkthrough_overheard.lua

@@ -20,7 +20,7 @@ Historical references: TSR Marvel Super Heroes (1984), seven attributes, Health 
 
 ## Play
 
-Meridian has 73 playable rooms. The first call runs from Dispatch to the
+Meridian has 82 playable rooms. The first call runs from Dispatch to the
 bridge and relay station. The first scene begins immediately in Dispatch.
 For a short co-play session, go NORTH, TAKE RESCUE STRAP, TIE STRAP TO RAILS,
 then RESCUE PASSENGERS. This secures the tram first and skips the risky check.

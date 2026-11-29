@@ -1,7 +1,7 @@
 Blackout at Meridian
 ====================
 
-73 playable rooms; 138 objects exercised through the parser (103 with two or more verbs).
+82 playable rooms; 152 objects exercised through the parser (105 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 The transcript uses test dice where the story has checks; live rolls can differ.
@@ -60,8 +60,9 @@ station is open.
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
 The relay console at the far end is lit brighter than anything left on the skyline. A
 guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
-juts out beside the door. An emergency kit is clipped to the wall beside the door,
-which leads back west to the bridge.
+juts out beside the door. A maintenance passage leads south to the lower hoist
+landing. An emergency kit is clipped to the wall beside the door, which leads back
+west to the bridge.
 
 > examine relay console
 The ready lamp shines above a single manual bypass lever. The district screens are
@@ -437,8 +438,9 @@ open. At the console you can bring the city back onto the line.
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
 The relay console at the far end is lit brighter than anything left on the skyline.
 The guard drone lies dark on the floor in front of it. A hinged inspection lamp juts
-out beside the door. An emergency kit is clipped to the wall beside the door, which
-leads back west to the bridge.
+out beside the door. A maintenance passage leads south to the lower hoist landing. An
+emergency kit is clipped to the wall beside the door, which leads back west to the
+bridge.
 
 > disable console
 You throw the bypass lever. The relay takes the load.
@@ -491,8 +493,9 @@ station is open.
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
 The relay console at the far end is lit brighter than anything left on the skyline. A
 guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
-juts out beside the door. An emergency kit is clipped to the wall beside the door,
-which leads back west to the bridge.
+juts out beside the door. A maintenance passage leads south to the lower hoist
+landing. An emergency kit is clipped to the wall beside the door, which leads back
+west to the bridge.
 
 > examine inspection lamp
 It throws a sharp oval across the threshold. The drone's red eye flicks to the beam
@@ -556,8 +559,9 @@ Relay Station
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
 The relay console at the far end is lit brighter than anything left on the skyline. A
 guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
-juts out beside the door. An emergency kit is clipped to the wall beside the door,
-which leads back west to the bridge.
+juts out beside the door. A maintenance passage leads south to the lower hoist
+landing. An emergency kit is clipped to the wall beside the door, which leads back
+west to the bridge.
 
 > examine relay console
 The ready lamp shines above a single manual bypass lever. The district screens are
@@ -1210,12 +1214,100 @@ The crossing down leads back to the line walk when open.
 The dog is a little pivot that closes the link to the line walk. The survey tablet
 explains when to open the link.
 
+Lower Hoist Landing
+~~~~~~~~~~~~~~~~~~~
+> south
+A call chain curls against the brick, just above the empty line where the cradle comes
+down. The cradle stands flush with the landing; you can go in. The relay is north, the
+pin locker east and the cable well down.
+
+Pin Locker
+~~~~~~~~~~
+> east
+Three pins are painted on the backboard for apprentices to remember their sizes. One
+pin hangs in front of its own outline. The lower landing is west; a ladder goes down
+to the cable well.
+A steel retaining pin hangs against a chalk outline.
+
+> examine pin
+The steel is polished bright along two short bands. A ring on the end is wide enough
+for one gloved finger.
+
+Cable Well
+~~~~~~~~~~
+> down
+The floor is just wide enough for the old grease marks that lead away from the sheave.
+A brass sight mark is cut into its guard. The lower landing is up, the pin locker
+northeast, and a narrow foot stair goes west.
+
+> examine sheave
+The rotating seam meets the brass mark. The hoist is resting level with the lower
+landing.
+
+Inspection Cradle
+~~~~~~~~~~~~~~~~~
+> in
+The cradle is barely wider than your shoulders. A brass keeper beside the tool cup is
+marked SECURE BEFORE MOVING. Salma keeps one boot over a loose floorboard. The lower
+sill is west. A travel handle is within reach.
+A chalk tube is in the tool cup.
+
+> examine tool cup
+The chalk tube is lying in the cup with its flat side out, ready to roll unless the
+keeper holds it.
+
+Upper Hoist Landing
+~~~~~~~~~~~~~~~~~~~
+> out
+The hoist track stops a boot's length beyond the return chain. The cradle is
+alongside, and the sill is clear to step in. The beam walk is east and the sight shelf
+north.
+
+> examine return chain
+The chain connects to the latch, not the motor. One pull requests this landing when
+the cradle is stopped.
+
+Beam Walk
+~~~~~~~~~
+> east
+There is just room to turn sideways and still see the river past your elbow. A safety
+net slung under the beam makes this the one good place to drop a tool. The hoist is
+west; the signal balcony is north.
+
+> examine safety net
+One knot makes a little cup where the lowest part of the net has sagged. Nothing is in
+it now.
+
+Signal Balcony
+~~~~~~~~~~~~~~
+> north
+A crack in the wall takes in the wind like a swallow's nest turned inside out. A hand
+bell hangs above a narrow survey bench. The beam is south, the sight shelf west.
+
+Sight Shelf
+~~~~~~~~~~~
+> west
+A low sight plate keeps your eyes level with the cradle track. At the upper landing
+you can see the whole cage at once. The landing is south, the signal balcony east, and
+a foot stair winds down around the counterweight.
+
+> read sight plate
+The two painted lines meet: the sill and cage are level.
+
+Counterweight Stair
+~~~~~~~~~~~~~~~~~~~
+> down
+The stairs turn around a slot deep enough to hide the counterweight. A short handrail
+warms under your palm where the painters have worn all the iron smooth. The cable well
+is east, the sight shelf up.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_city.lua
   books/blackout-at-meridian/test/test_walkthrough_coat_ramp.lua
   books/blackout-at-meridian/test/test_walkthrough_endings.lua
   books/blackout-at-meridian/test/test_walkthrough_exploration.lua
   books/blackout-at-meridian/test/test_walkthrough_faserip.lua
+  books/blackout-at-meridian/test/test_walkthrough_inspection_cradle.lua
   books/blackout-at-meridian/test/test_walkthrough_intent.lua
   books/blackout-at-meridian/test/test_walkthrough_pregame.lua
   books/blackout-at-meridian/test/test_walkthrough_quiet_relay.lua

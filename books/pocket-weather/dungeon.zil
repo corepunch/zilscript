@@ -12,7 +12,7 @@
     (ACTION TERRACE-TILES-F)>
 
 <ROOM VANE-DECK (DESC "Weathercock Perch") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (DOWN TO TERRACE) (WEST TO ROOKERY)
+ (DOWN TO TERRACE) (WEST TO ROOKERY) (EAST TO PW-CUT-HEM)
  (GLOBAL FORECAST PROMISE PAUSE YESTERDAY JOKE LADDER) (ACTION VANE-DECK-F)>
 
 <ROOM ROOKERY (DESC "Button Rookery") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
@@ -853,3 +853,68 @@
 <OBJECT PW-LINEN-TAG (IN PW-RINSE-TRAY) (DESC "stitched linen tag")
  (SYNONYM TAG LABEL) (ADJECTIVE STITCHED LINEN)
  (FLAGS NDESCBIT) (INTERACTIONS "read,touch") (ACTION PW-LINEN-TAG-F)>
+
+;"Shade Walk: one carriage, three actual landing places, and a dry way around."
+
+<ROOM PW-CUT-HEM (IN ROOMS) (DESC "Cut Hem") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A wet flag taps the rail. The slits in the gray cloth let some air through without letting the cloth tear. West, the weathercock stands on its perch. Spool Dock is east; a stair leads south to the stitching room.")
+ (WEST TO VANE-DECK) (EAST TO PW-SPOOL-DOCK) (SOUTH TO PW-STITCH-ROOM)>
+
+<ROOM PW-SPOOL-DOCK (IN ROOMS) (DESC "Spool Dock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A fat wooden spool stands on end at the west stop of an overhead line. An orange brake peg hangs beside it. The boards end at the line, but there is a place to step in if the shade carriage is here. The cut hem is west; the stitching room is south.")
+ (WEST TO PW-CUT-HEM) (SOUTH TO PW-STITCH-ROOM) (IN PER PW-SHADE-BOARD)>
+
+<ROOM PW-STITCH-ROOM (IN ROOMS) (DESC "Wind Stitching Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Tansy the mender threads a needle with gray wool. At her feet is an old pattern cushion. The floor stays firmly in place here: the cut hem is north, the dock is up, and the shadow walk runs east.")
+ (NORTH TO PW-CUT-HEM) (UP TO PW-SPOOL-DOCK) (EAST TO PW-SHADOW-WALK) (GLOBAL FORECAST)>
+
+<ROOM PW-SHADOW-WALK (IN ROOMS) (DESC "Shadow Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The roof tiles have gone pale where the shade has blown across them for years. A break in the rail gives a view of the town’s chimneys. The stitching room is west, Bell Dock is east, and a ladder climbs north to the halfway bracket.")
+ (WEST TO PW-STITCH-ROOM) (EAST TO PW-BELL-DOCK) (NORTH TO PW-HALFWAY-BRACKET)>
+
+<ROOM PW-BELL-DOCK (IN ROOMS) (DESC "Bell Dock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Here the overhead line bends around a bell with no clapper. The shade makes it speak when its wheels reach this side. The way back on foot is west along Shadow Walk. You can step in from here when the shade stands alongside.")
+ (WEST TO PW-SHADOW-WALK) (IN PER PW-SHADE-BOARD)>
+
+<ROOM PW-HALFWAY-BRACKET (IN ROOMS) (DESC "Halfway Bracket") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two thick felt jaws wait below the center of the line. A sag in the track gives a slow carriage somewhere to stop. You can step in when the shade is beside you, or climb back south to Shadow Walk.")
+ (SOUTH TO PW-SHADOW-WALK) (IN PER PW-SHADE-BOARD)>
+
+<ROOM PW-SHADE-CABIN (IN ROOMS) (DESC "Travelling Shade") (FLAGS RLANDBIT ONBIT)
+ (OUT PER PW-SHADE-EXIT) (ACTION PW-SHADE-CABIN-F)>
+
+<OBJECT PW-HEM-FLAG (IN PW-CUT-HEM) (DESC "slit wind flag")
+ (SYNONYM FLAG PENNANT) (ADJECTIVE SLIT WIND WET) (FLAGS NDESCBIT) (ACTION PW-HEM-FLAG-F)>
+
+<OBJECT PW-BRAKE-SPOOL (IN PW-SPOOL-DOCK) (DESC "wooden brake spool")
+ (SYNONYM SPOOL DRUM) (ADJECTIVE WOODEN BRAKE) (FLAGS NDESCBIT) (ACTION PW-BRAKE-SPOOL-F)>
+
+<OBJECT PW-BRAKE-PEG (IN PW-SPOOL-DOCK) (DESC "orange brake peg")
+ (SYNONYM PEG HANDLE) (ADJECTIVE ORANGE BRAKE) (FLAGS NDESCBIT) (ACTION PW-BRAKE-PEG-F)>
+
+<OBJECT PW-TANSY (IN PW-STITCH-ROOM) (DESC "Tansy the mender")
+ (SYNONYM TANSY MENDER) (ADJECTIVE TANSY) (FLAGS ACTORBIT NDESCBIT) (ACTION PW-TANSY-F)>
+
+<OBJECT PW-PATTERN-CUSHION (IN PW-STITCH-ROOM) (DESC "pattern cushion")
+ (SYNONYM CUSHION PILLOW PATTERN) (ADJECTIVE PATTERN OLD) (FLAGS NDESCBIT) (ACTION PW-PATTERN-CUSHION-F)>
+
+<OBJECT PW-SHADOW-RAIL (IN PW-SHADOW-WALK) (DESC "shadow rail")
+ (SYNONYM RAIL RAILING) (ADJECTIVE SHADOW) (FLAGS NDESCBIT) (ACTION PW-SHADOW-RAIL-F)>
+
+<OBJECT PW-DOCK-BELL (IN PW-BELL-DOCK) (DESC "clapperless bell")
+ (SYNONYM BELL CUP) (ADJECTIVE CLAPPERLESS DOCK) (FLAGS NDESCBIT) (ACTION PW-DOCK-BELL-F)>
+
+<OBJECT PW-FELT-JAWS (IN PW-HALFWAY-BRACKET) (DESC "felt jaws")
+ (SYNONYM JAWS STOP) (ADJECTIVE FELT) (FLAGS PLURALBIT NDESCBIT) (ACTION PW-FELT-JAWS-F)>
+
+<OBJECT PW-SHADE-BODY (IN PW-SPOOL-DOCK) (DESC "shade carriage")
+ (SYNONYM SHADE CARRIAGE CABIN) (ADJECTIVE TRAVELLING) (FLAGS VEHBIT) (ACTION PW-SHADE-BODY-F)>
+
+<OBJECT PW-CANVAS-SAIL (IN PW-SHADE-CABIN) (DESC "reversible canvas sail")
+ (SYNONYM SAIL CANVAS) (ADJECTIVE REVERSIBLE CANVAS) (FLAGS NDESCBIT OPENBIT TURNBIT) (ACTION PW-CANVAS-SAIL-F)>
+
+<OBJECT PW-SHADE-RELEASE (IN PW-SHADE-CABIN) (DESC "gray launch cord")
+ (SYNONYM CORD LINE RELEASE) (ADJECTIVE GRAY GREY LAUNCH) (FLAGS NDESCBIT) (ACTION PW-SHADE-RELEASE-F)>
+
+<OBJECT PW-SEAT-SLIT (IN PW-SHADE-CABIN) (DESC "seat slit")
+ (SYNONYM SLIT WINDOW) (ADJECTIVE NARROW SEAT) (FLAGS NDESCBIT) (ACTION PW-SEAT-SLIT-F)>

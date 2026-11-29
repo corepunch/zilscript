@@ -17,6 +17,7 @@
 
 <ROOM RELAY (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR) (ACTION RELAY-F)
  (DESC "Relay Station")
+ (SOUTH TO MD-CRADLE-FOOT)
  (WEST TO BRIDGE)
  (OUT TO BRIDGE)
  (UP TO MD-FEEDER-LANDING IF MD-CLEAR ELSE "The feeder stairs open after the Heights sends clearance.")>
@@ -491,7 +492,7 @@
         <MSG-RELAY-LOOK-START>
         <COND (,DISABLED <MSG-RELAY-LOOK-DRONE-DOWN>)
               (T <MSG-RELAY-LOOK-DRONE-UP>)>
-        <TELL "A hinged inspection lamp juts out beside the door. ">
+        <TELL "A hinged inspection lamp juts out beside the door. A maintenance passage leads south to the lower hoist landing. ">
         <COND (,BOOSTED <MSG-RELAY-LOOK-KIT-EMPTY>)
               (T <MSG-RELAY-LOOK-KIT-FULL>)>)>>
 
@@ -621,3 +622,71 @@
  <COND (<EQUAL? .CTX ,M-ENTER> <MD-ARM-COAT-VOICES> <RFALSE>)
        (<EQUAL? .CTX ,M-LOOK>
         <TELL "A slanted sorting table would shed everything onto the floor if Jude did not keep the hooks at the bottom. He will talk while he sorts. The coat ramp is west and the drying bridge is south." CR>)>>
+
+;"The old inspection hoist is a real moving place, not a second parser."
+<ROOM MD-CRADLE-FOOT (IN ROOMS) (DESC "Lower Hoist Landing") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO RELAY) (EAST TO MD-PIN-LOCKER) (DOWN TO MD-CABLE-WELL)
+ (IN TO MD-INSPECTION-CRADLE IF MD-CAGE-LOW ELSE "There is no cradle against this landing. Pull the call chain.")
+ (ACTION MD-CRADLE-FOOT-F)>
+
+<ROOM MD-PIN-LOCKER (IN ROOMS) (DESC "Pin Locker") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-CRADLE-FOOT) (DOWN TO MD-CABLE-WELL)
+ (LDESC "Three pins are painted on the backboard for apprentices to remember their sizes. One pin hangs in front of its own outline. The lower landing is west; a ladder goes down to the cable well.")>
+
+<ROOM MD-CABLE-WELL (IN ROOMS) (DESC "Cable Well") (FLAGS RLANDBIT ONBIT)
+ (UP TO MD-CRADLE-FOOT) (NE TO MD-PIN-LOCKER) (WEST TO MD-HOIST-STAIR)
+ (LDESC "The floor is just wide enough for the old grease marks that lead away from the sheave. A brass sight mark is cut into its guard. The lower landing is up, the pin locker northeast, and a narrow foot stair goes west.")>
+
+<ROOM MD-HOIST-STAIR (IN ROOMS) (DESC "Counterweight Stair") (FLAGS RLANDBIT ONBIT)
+ (EAST TO MD-CABLE-WELL) (UP TO MD-SIGHT-SHELF)
+ (LDESC "The stairs turn around a slot deep enough to hide the counterweight. A short handrail warms under your palm where the painters have worn all the iron smooth. The cable well is east, the sight shelf up.")>
+
+<ROOM MD-INSPECTION-CRADLE (IN ROOMS) (DESC "Inspection Cradle") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-CRADLE-FOOT IF MD-CAGE-LOW ELSE "The lower landing is not level with the cradle.")
+ (EAST TO MD-CRADLE-HEAD IF MD-CAGE-HIGH ELSE "The upper landing is not level with the cradle.")
+ (OUT PER MD-CRADLE-OUT)
+ (ACTION MD-CRADLE-ROOM-F)>
+
+<ROOM MD-CRADLE-HEAD (IN ROOMS) (DESC "Upper Hoist Landing") (FLAGS RLANDBIT ONBIT)
+ (EAST TO MD-BEAM-WALK) (NORTH TO MD-SIGHT-SHELF)
+ (IN TO MD-INSPECTION-CRADLE IF MD-CAGE-HIGH ELSE "Nothing is docked here. Pull the return chain to call the cradle.")
+ (ACTION MD-CRADLE-HEAD-F)>
+
+<ROOM MD-BEAM-WALK (IN ROOMS) (DESC "Beam Walk") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-CRADLE-HEAD) (NORTH TO MD-SIGNAL-BALCONY)
+ (LDESC "There is just room to turn sideways and still see the river past your elbow. A safety net slung under the beam makes this the one good place to drop a tool. The hoist is west; the signal balcony is north.")>
+
+<ROOM MD-SIGNAL-BALCONY (IN ROOMS) (DESC "Signal Balcony") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-BEAM-WALK) (WEST TO MD-SIGHT-SHELF)
+ (LDESC "A crack in the wall takes in the wind like a swallow's nest turned inside out. A hand bell hangs above a narrow survey bench. The beam is south, the sight shelf west.")>
+
+<ROOM MD-SIGHT-SHELF (IN ROOMS) (DESC "Sight Shelf") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-CRADLE-HEAD) (EAST TO MD-SIGNAL-BALCONY) (DOWN TO MD-HOIST-STAIR)
+ (LDESC "A low sight plate keeps your eyes level with the cradle track. At the upper landing you can see the whole cage at once. The landing is south, the signal balcony east, and a foot stair winds down around the counterweight.")>
+
+<ROUTINE MD-CRADLE-FOOT-F (CTX)
+ <COND (<EQUAL? .CTX ,M-LOOK>
+        <TELL "A call chain curls against the brick, just above the empty line where the cradle comes down.">
+        <COND (,MD-CAGE-LOW <TELL " The cradle stands flush with the landing; you can go in.">)
+              (,MD-CAGE-PHASE <TELL " The hoist is moving somewhere above you.">)>
+        <TELL " The relay is north, the pin locker east and the cable well down." CR>)>>
+
+<ROUTINE MD-CRADLE-HEAD-F (CTX)
+ <COND (<EQUAL? .CTX ,M-LOOK>
+        <TELL "The hoist track stops a boot's length beyond the return chain.">
+        <COND (,MD-CAGE-HIGH <TELL " The cradle is alongside, and the sill is clear to step in.">)
+              (T <TELL " The slot is empty; there is nothing to step into.">)>
+        <TELL " The beam walk is east and the sight shelf north." CR>)>>
+
+<ROUTINE MD-CRADLE-ROOM-F (CTX)
+ <COND (<EQUAL? .CTX ,M-LOOK>
+        <TELL "The cradle is barely wider than your shoulders. A brass keeper beside the tool cup is marked SECURE BEFORE MOVING. Salma keeps one boot over a loose floorboard.">
+        <COND (,MD-CAGE-LOW <TELL " The lower sill is west.">)
+              (,MD-CAGE-HIGH <TELL " The upper sill is east.">)
+              (T <TELL " Both sides are open to moving stone. Neither sill is level with your feet.">)>
+        <TELL " A travel handle is within reach." CR>)>>
+
+<ROUTINE MD-CRADLE-OUT ()
+ <COND (,MD-CAGE-LOW ,MD-CRADLE-FOOT)
+       (,MD-CAGE-HIGH ,MD-CRADLE-HEAD)
+       (T <TELL "Not until one of the sills is level with your feet." CR> <RFALSE>)>>

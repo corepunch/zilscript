@@ -61,3 +61,25 @@
               (T <TELL "The blue paper is wet enough to take your fingerprint. You can read 'coat', but the identifying words have sunk into the dark patch." CR>)>)
        (<AND <VERB? RUB> <NOT ,MD-CLAIM-DRY>>
         <TELL "The paper rolls into a soft bead at the edge. You stop before you rub out anybody's claim." CR>)>>
+
+<OBJECT MD-CAGE-PIN (IN MD-PIN-LOCKER) (DESC "retaining pin")
+ (SYNONYM PIN PEG) (ADJECTIVE RETAINING STEEL)
+ (FLAGS TAKEBIT) (SIZE 2) (ACTION MD-CAGE-PIN-F)
+ (LDESC "A steel retaining pin hangs against a chalk outline.")>
+
+<OBJECT MD-CHALK-TUBE (IN MD-TOOL-CUP) (DESC "chalk tube")
+ (SYNONYM TUBE CHALK CARRIER) (ADJECTIVE CHALK WHITE)
+ (FLAGS TAKEBIT) (SIZE 1) (ACTION MD-CHALK-TUBE-F)>
+
+<ROUTINE MD-CAGE-PIN-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-CAGE-PIN> <VERB? EXAMINE>>
+        <TELL "The steel is polished bright along two short bands. A ring on the end is wide enough for one gloved finger." CR>)
+       (<AND <EQUAL? ,PRSO ,MD-CAGE-PIN> <VERB? TAKE>
+             <IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER> <NOT <0? ,MD-CAGE-PHASE>>>
+        <TELL "Salma shakes her head. Leave the keeper pinned while the cradle is moving." CR>)>>
+
+<ROUTINE MD-CHALK-TUBE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The tube keeps a narrow stick of surveyor's chalk dry. A flat spot on one side would keep it from rolling on the upper survey bench." CR>)
+       (<VERB? RUB SHAKE>
+        <TELL "You hear one dry click. The chalk is intact." CR>)>>

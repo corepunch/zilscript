@@ -1826,3 +1826,139 @@
         <COND (<IN? ,MD-COAT-CLAIM ,MD-RETURN-CLIPS>
                <TELL "Only the dry blue claim is here. Its red-button mark faces the queue." CR>)
               (T <TELL "Each clip holds a dry claim where someone on either side of the hatch can read it. The last clip is empty." CR>)>)>>
+
+<OBJECT MD-LOW-CALL (IN MD-CRADLE-FOOT) (DESC "call chain")
+ (SYNONYM CHAIN CALL) (ADJECTIVE LOWER CALL)
+ (FLAGS NDESCBIT) (ACTION MD-LOW-CALL-F)>
+
+<OBJECT MD-HIGH-CALL (IN MD-CRADLE-HEAD) (DESC "return chain")
+ (SYNONYM CHAIN RETURN) (ADJECTIVE UPPER RETURN)
+ (FLAGS NDESCBIT) (ACTION MD-HIGH-CALL-F)>
+
+<OBJECT MD-CAGE-CONTROL (IN MD-INSPECTION-CRADLE) (DESC "travel handle")
+ (SYNONYM HANDLE LEVER) (ADJECTIVE TRAVEL HOIST)
+ (FLAGS NDESCBIT) (ACTION MD-CAGE-CONTROL-F)>
+
+<OBJECT MD-CAGE-KEEPER (IN MD-INSPECTION-CRADLE) (DESC "brass keeper")
+ (SYNONYM KEEPER CATCH FASTENER) (ADJECTIVE BRASS TOOL)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 2) (ACTION MD-CAGE-KEEPER-F)>
+
+<OBJECT MD-TOOL-CUP (IN MD-INSPECTION-CRADLE) (DESC "tool cup")
+ (SYNONYM CUP HOLDER) (ADJECTIVE TOOL)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 5) (ACTION MD-TOOL-CUP-F)>
+
+<OBJECT MD-HOIST-NET (IN MD-BEAM-WALK) (DESC "safety net")
+ (SYNONYM NET MESH) (ADJECTIVE SAFETY)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 8) (ACTION MD-HOIST-NET-F)>
+
+<OBJECT MD-INSPECTION-BENCH (IN MD-SIGNAL-BALCONY) (DESC "survey bench")
+ (SYNONYM BENCH TABLE) (ADJECTIVE SURVEY NARROW)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT) (CAPACITY 8) (ACTION MD-INSPECTION-BENCH-F)>
+
+<OBJECT MD-HOIST-BELL (IN MD-SIGNAL-BALCONY) (DESC "hand bell")
+ (SYNONYM BELL) (ADJECTIVE HAND SIGNAL)
+ (FLAGS NDESCBIT) (ACTION MD-HOIST-BELL-F)>
+
+<OBJECT MD-HOIST-SIGHT (IN MD-SIGHT-SHELF) (DESC "sight plate")
+ (SYNONYM PLATE MARK SIGHT) (ADJECTIVE SIGHT LOW)
+ (FLAGS NDESCBIT READBIT) (ACTION MD-HOIST-SIGHT-F)>
+
+<OBJECT MD-SHEAVE-MARK (IN MD-CABLE-WELL) (DESC "sheave sight mark")
+ (SYNONYM SHEAVE MARK GUARD) (ADJECTIVE BRASS SIGHT)
+ (FLAGS NDESCBIT) (ACTION MD-SHEAVE-MARK-F)>
+
+<ROUTINE MD-LOW-CALL-F () <MD-HOIST-CALL <>>>
+<ROUTINE MD-HIGH-CALL-F () <MD-HOIST-CALL T>>
+
+<ROUTINE MD-HOIST-CALL (HIGH)
+ <COND (<VERB? EXAMINE>
+        <TELL "The chain connects to the latch, not the motor. One pull requests this landing when the cradle is stopped." CR>)
+       (<VERB? PULL MOVE USE>
+        <COND (<NOT <0? ,MD-CAGE-PHASE>>
+               <TELL "The chain jerks back against your hand. A request is already running; wait for the cradle to stop." CR>)
+              (<OR <AND .HIGH ,MD-CAGE-HIGH> <AND <NOT .HIGH> ,MD-CAGE-LOW>>
+               <TELL "The cradle is already level with this sill." CR>)
+              (T <MD-HOIST-START .HIGH>
+                 <TELL "You pull. Far down the track a latch lifts off its hook." CR>)>)>>
+
+<ROUTINE MD-CAGE-CONTROL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The spring behind the handle only releases it when the cage is level at one end. Pulling it sends the cradle toward the other landing." CR>)
+       (<VERB? PULL MOVE USE>
+        <COND (<0? ,MD-CAGE-PHASE>
+               <TELL "Salma lifts her boot away from the board. “Going. Fingers inside, please.”" CR>
+               <MD-HOIST-START ,MD-CAGE-LOW>)
+              (T <TELL "The handle is held until the hoist docks." CR>)>)>>
+
+<ROUTINE MD-CAGE-KEEPER-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-CAGE-KEEPER> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,MD-CAGE-PIN>>
+               <TELL "The two holes need a pin, not something balanced over them." CR>)
+              (<NOT <0? ,MD-CAGE-PHASE>>
+               <TELL "Brass knocks against brass. Wait until the rocker is still before fitting the pin." CR>)
+              (<NOT <HELD? ,PRSO>>
+               <TELL "You need to hold the pin first." CR>)
+              (T <MOVE ,PRSO ,PRSI>
+                 <TELL "The pin goes through both holes. The keeper closes over the end of the tool cup." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-CAGE-KEEPER> <VERB? EXAMINE SEARCH>>
+        <COND (<IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>
+               <TELL "You can see steel through both brass holes. The keeper will hold the contents of the tool cup." CR>)
+              (T <TELL "Two empty holes line up over the cup. Without a pin, nothing stops the keeper opening on the curve." CR>)>)>>
+
+<ROUTINE MD-TOOL-CUP-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-TOOL-CUP> <VERB? EXAMINE SEARCH>>
+        <COND (<IN? ,MD-CHALK-TUBE ,MD-TOOL-CUP>
+               <TELL "The chalk tube is lying in the cup with its flat side out, ready to roll unless the keeper holds it." CR>)
+              (T <TELL "There is a line of chalk around the rim where the tube used to sit." CR>)>)>>
+
+<ROUTINE MD-HOIST-NET-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-HOIST-NET> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
+        <COND (<IN? ,MD-CHALK-TUBE ,MD-HOIST-NET>
+               <TELL "In the low corner of the safety net, the chalk tube is tangled by its cap. You can reach it from the beam." CR>)
+              (T <TELL "One knot makes a little cup where the lowest part of the net has sagged. Nothing is in it now." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-HOIST-NET> <VERB? TAKE MOVE>>
+        <TELL "If you untie the net, the next thing it catches will go straight into the river." CR>)>>
+
+<ROUTINE MD-INSPECTION-BENCH-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-INSPECTION-BENCH> <VERB? PUT PUT-ON>>
+        <COND (<AND <EQUAL? ,PRSO ,MD-CHALK-TUBE> <HELD? ,PRSO>>
+               <MOVE ,PRSO ,PRSI>
+               <TELL "You rest the chalk tube with its flat side to the bench. The next inspector won't have to hang out over the beam looking for it." CR>)
+              (<EQUAL? ,PRSO ,MD-CHALK-TUBE>
+               <TELL "Take the tube before trying to lay it flat here." CR>)
+              (T <RFALSE>)>)
+       (<AND <EQUAL? ,PRSO ,MD-INSPECTION-BENCH> <VERB? EXAMINE SEARCH>>
+        <TELL "The bench is level enough for an open chalk tube. An older white line starts at the end and runs along the beam." CR>)>>
+
+<ROUTINE MD-HOIST-BELL-F ()
+ <COND (<VERB? EXAMINE LISTEN>
+        <TELL "A slit in the wall points the bell's sound down the track. It is small enough for someone on the cage to hear without frightening the people on the ground." CR>)
+       (<VERB? RING KNOCK>
+        <COND (,MD-CAGE-HIGH <TELL "Salma raises one open hand from the docked cage. Not a signal, just an answer." CR>)
+              (T <TELL "The note goes down the slit. No hand appears above the sill." CR>)>)>>
+
+<ROUTINE MD-HOIST-SIGHT-F ()
+ <COND (<VERB? EXAMINE READ LOOK-INSIDE>
+        <COND (,MD-CAGE-HIGH <TELL "The two painted lines meet: the sill and cage are level." CR>)
+              (,MD-CAGE-LOW <TELL "The upper line is empty. Looking down past it, you can see the cage at the lower sill." CR>)
+              (T <TELL "The line on the cage moves past the fixed one. They have not met." CR>)>)>>
+
+<ROUTINE MD-SHEAVE-MARK-F ()
+ <COND (<VERB? EXAMINE LISTEN>
+        <COND (,MD-CAGE-LOW <TELL "The rotating seam meets the brass mark. The hoist is resting level with the lower landing." CR>)
+              (,MD-CAGE-HIGH <TELL "The seam is in the other half of the guard. From here you can tell the cradle has stopped high." CR>)
+              (T <TELL "A thread of grease crawls toward the brass mark as the cradle moves." CR>)>)>>
+
+<OBJECT MD-STAIR-RAIL (IN MD-HOIST-STAIR) (DESC "stair handrail")
+ (SYNONYM HANDRAIL RAIL) (ADJECTIVE STAIR IRON)
+ (FLAGS NDESCBIT) (ACTION MD-STAIR-RAIL-F)>
+
+<ROUTINE MD-STAIR-RAIL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The rail has bright scallops on the inner face, one for each place a painter could stop without looking down." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "The outside is cold. The inside holds just enough warmth from the pipe below to make you keep your hand on it." CR>)
+       (<VERB? LISTEN>
+        <COND (<0? ,MD-CAGE-PHASE>
+               <TELL "Even the rail has stopped humming; the cradle is docked." CR>)
+              (T <TELL "The rail hums back as the counterweight crosses the level of your feet." CR>)>)>>

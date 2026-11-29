@@ -612,6 +612,7 @@
 ;"Main station and investigation."
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX LISTEN = V-LB-LISTEN>
+<SYNTAX LOOK THROUGH OBJECT = V-LOOK-INSIDE>
 <GLOBAL LB-PEN-STILL <>>
 
 <ROUTINE V-LB-LISTEN ()
@@ -1583,3 +1584,113 @@
         <TELL CR "Pike catches the crank as the spring lets go. “Don't ask me which bell. Ask the strip.” The felt partition gives back nothing you could swear to." CR>
         <RTRUE>)>
  <RFALSE>>
+
+;"Roof watch: a direct sight, an apparent second light, and a reversible check.
+  These observations belong to the roof and never enter the murder casebook."
+
+<GLOBAL LB-LOW-WET-SEEN <>>
+<GLOBAL LB-LOW-DRY-SEEN <>>
+<GLOBAL LB-WATCH-ENTERED <>>
+
+<ROUTINE LB-LOW-SLOT-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE LOOK-UNDER>
+        <COND (<NOT <FSET? ,LB-ROOF-HOOD ,OPENBIT>>
+               <TELL "No yellow light reaches the slot. There is still something ticking softly on the roof: it is rain striking tar." CR>)
+              (<FSET? ,LB-SCUPPER ,OPENBIT>
+               <SETG LB-LOW-DRY-SEEN T>
+               <TELL "One yellow light holds steady at the end of the slot. Below it, rain follows separate dark tracks to the open scupper; none makes a second light." CR>)
+              (T <SETG LB-LOW-WET-SEEN T>
+                 <TELL "Two yellow lights lie one above the other. The upper one is steady. When a raindrop lands below, the lower one breaks into pieces and comes back." CR>)>)
+       (<VERB? TOUCH RUB>
+        <TELL "The brass is shiny where generations of watchmen put a hand out to steady themselves. It does not pivot." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-SCUPPER-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <COND (<FSET? ,LB-SCUPPER ,OPENBIT>
+               <TELL "The lifted plug exposes a row of bricks. Rain goes through the gaps fast enough that it cannot form a flat surface." CR>)
+              (T <TELL "A black pool lies behind the seated plug. The rim of the wheel is scored OPEN clockwise. It isn't much of a drain with the plug down." CR>)>)
+       (<VERB? SPIN OPEN PUSH>
+        <COND (<FSET? ,LB-SCUPPER ,OPENBIT> <TELL "The plug is already up. Rain goes on through." CR>)
+              (T <FSET ,LB-SCUPPER ,OPENBIT>
+                 <TELL "You spin the wheel. The plug rises. A pine needle kinks as it goes through. The pool dwindles to little streams between the bricks." CR>)>)
+       (<VERB? CLOSE MOVE>
+        <COND (<FSET? ,LB-SCUPPER ,OPENBIT>
+               <FCLEAR ,LB-SCUPPER ,OPENBIT>
+               <TELL "You seat the plug. Water from two roofs joins behind it; a single flat skin returns to the bottom of the valley." CR>)
+              (T <TELL "The plug is already seated." CR>)>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-HIGH-FRAME-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT>
+               <TELL "From this angle the one lamp is plainly visible. Its flame is still. You can also see the valley floor, but no second fixture stands there." CR>)
+              (T <TELL "One lamp is plainly visible from above. The slate hood cuts the outward light; a bright hairline still shows where its sides join." CR>)>)
+       (<VERB? MOVE RUB>
+        <TELL "You feel the heads of three screws in the iron. There is only one angle this frame can give you." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-ROOF-HOOD-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE>
+        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT>
+               <TELL "The hood is raised. One lamp's light falls straight across the valley and down onto whatever covers its floor." CR>)
+              (T <TELL "The hood is down. The warm seam under it says the lamp itself is still burning." CR>)>)
+       (<VERB? OPEN MOVE RAISE>
+        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT> <TELL "The hood is already raised." CR>)
+              (T <FSET ,LB-ROOF-HOOD ,OPENBIT> <TELL "You lift the hood; the light reaches the far wall again." CR>)>)
+       (<VERB? CLOSE PUSH>
+        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT>
+               <FCLEAR ,LB-ROOF-HOOD ,OPENBIT>
+               <TELL "Slate meets slate. The lamp still warms the inside of the hood, but the valley goes dark." CR>)
+              (T <TELL "The hood is already down." CR>)>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-BEAM-GAUGE-F ()
+ <COND (<VERB? EXAMINE READ>
+        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT>
+               <TELL "A steady yellow square lies on the chalk. The opening is fixed against the wall; a passing reflection would not make that sharp an edge." CR>)
+              (T <TELL "The chalk is the colour of old bone. No square falls here while the lamp is hooded." CR>)>)
+       (<VERB? TOUCH RUB>
+        <TELL "Chalk comes away on your fingertip. It rubs out easily; the light isn't a mark someone drew." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-WATCH-SHEET-F ()
+ <COND (<VERB? EXAMINE READ>
+        <COND (,LB-WATCH-ENTERED
+               <TELL "LIGHTS COUNTED (wet roof): 2. LAMPS CONFIRMED: 1. The 2 is written small, but Mabel has not rubbed it out." CR>)
+              (T <TELL "The printed boxes distinguish LIGHTS COUNTED from LAMPS CONFIRMED. Mabel's pencil stops between them. You could check the low slot or the high frame without filling either box on her behalf." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-FEN-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Mabel wrings the glove in the direction the fingers bend. She could explain the lamps or the watch sheet." CR>
+        <RTRUE>)
+       (<VERB? TELL>
+        <COND (<EQUAL? ,PRSI ,LB-MARKER-TOPIC>
+               <COND (,LB-WATCH-ENTERED
+                      <TELL "Mabel puts a clean glove over the pencil so it won't roll. “I left the first number in. Nobody learns much from a perfect sheet.”" CR>)
+                     (<AND ,LB-LOW-WET-SEEN ,LB-LOW-DRY-SEEN>
+                      <SETG LB-WATCH-ENTERED T>
+                      <TELL "Mabel lays the wet glove across the sill and writes in two separate boxes. “Two lights, one fitting. My relief shouldn't have to guess which I meant.”" CR>)
+                     (T <TELL "Mabel shakes a bead of rain from her little finger. “From Low Sight I counted two. High Sight's supposed to tell me how many are screwed to something. Try it yourself before I write one number where the other goes.”" CR>)>)
+              (<EQUAL? ,PRSI ,LB-WATCH-SHEET>
+               <TELL "“The printed boxes are the good part,” Mabel says. She puts a finger on the first. “My predecessor used the same box for a lamp and for any shine that looked like one.”" CR>)
+              (T <TELL "“The sheet or the lamps?” She works a thumbnail into a seam. “If it's about the office, I haven't been below the roof all shift.”" CR>)>
+        <RTRUE>)
+       (<VERB? ACCUSE>
+        <TELL "Mabel leaves the pencil flat on the sill. “Which of these steps puts me in the office?” You have none. The investigation remains open." CR>
+        <RTRUE>)
+       (T <LB-MANNERS ,LB-FEN>)>>
+
+<ROUTINE LB-WATCH-RECESS-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <COND (,LB-WATCH-ENTERED
+               <TELL "Mabel Fen has laid a wet glove across the sill. Her watch sheet now has two very different numbers in adjacent boxes.">)
+              (T <TELL "Mabel Fen is pinching water from the ends of a wet glove. She has drawn a pencil line across a watch sheet but stopped just before the box headed LAMPS.">)>
+        <TELL " Low Sight is west, Beam Gauge Walk east and High Sight north." CR>
+        <RTRUE>)>>

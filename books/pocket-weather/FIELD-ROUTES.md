@@ -1,6 +1,6 @@
 # Bureau Field Routes
 
-63 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+70 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
 
 The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
 
@@ -17,6 +17,22 @@ Enter from `ROOKERY` by `up`.
 - 2. Vane Needlehouse: `turn double pointer`.
 
 - 4. Roof Signal Desk: `press green stamp`.
+
+### Shade Walk
+
+From the Weathercock Perch, go east past the gray flag. Tansy’s stitching
+room lies south; the flag's two tails and her pattern show the different
+drafts. You can reach every dock on foot whether or not the shade is moving.
+
+At Spool Dock, the orange peg releases the shade without a passenger. Watch
+the shadow pass from the lower walk, and find its parked body at the far bell
+even if you heard nothing. To ride, `in` or `board shade` when it is beside
+your platform. `Turn sail` points its seam toward the other dock, and
+`pull launch cord` releases the brake. `Close sail` before the midair rocking
+beat to take the felt halfway stop. Closing after that beat leaves too much
+of the track behind you to stop there, but the end platform is still safe.
+Wait for the wheels to stop before stepping out. You can reverse the ride,
+or take the dry route back without it.
 
 ### Downstream Gardens
 
