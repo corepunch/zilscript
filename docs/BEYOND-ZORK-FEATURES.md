@@ -92,6 +92,27 @@ The important design is therefore **one action, one durable state, several conte
 
 ### Living locations and actors
 
+The vendored `events.zil` is **4,481 lines** with **131 top-level ROUTINE
+declarations**, of which **75 start with `I-`**. This is a source census, not
+75 quests or even 75 independent event threads. The file mixes timed entry
+points with their helpers, combat behavior, item lifespans and several beats
+of shared sequences. `I-IMPS`, `I-IMPS-TAKE`, `I-IMPQUEST` and `I-IMPGIVE`,
+for example, are different stages of one interacting group, not four
+unrelated amenities to replicate. In a new story outline, count the
+player-visible threads being designed and keep raw routine count only as an
+implementation statistic.
+
+Choose the smallest kind of handler that explains the cause. A named
+physical act belongs in the object's ACTION. An arrival or visible revisit
+belongs in a room lifecycle action or a dynamic description. When something
+needs to happen **between** the player's ordinary commands, ask whether it
+deserves a clock: `I-BANDITS` leaks a finite clue sequence, `I-GONDOLA` moves
+transport so its location matters, and `I-LANTERN` changes when illumination
+runs out. These solve different problems; none is a reason to add a timer
+to a static prop. In the ZILScript port, `I-` is a name, not scheduling
+syntax. Explicitly arm it on the shared turn clock and guard its room and
+story state, as in [Station's window scene](../books/station-minus-one/sn-annex.zil).
+
 | Feature | Relevant original behavior | Reuse decision |
 | --- | --- | --- |
 | Room lifecycle and appearances | A room has entry, entered, look, exit and other action contexts, not just description text. The pub installs its own ambient event; the first exit can be vetoed and can introduce a real object. Status and visible scope can change while the room's identity stays the same. | **Adopt first, book-local.** Make room tone actionable: one unique entrance beat, one changed revisit and one concrete object intervention. Preserve reliable navigation, do not unnecessarily veto movement. |

@@ -26,4 +26,6 @@ Write two transcripts, one with the bell still muffled and one with the cloth in
 | Memorable scale | Connect a side route back to a known place through a changed sightline, relationship or use for an old tool. | Walk past it on the critical path; take it on another play. What do you *lose* by skipping it? |
 | Role-playing | Let a capacity affect a concrete decision and make the effect readable in prose. | If removing the number changes nothing the player would try, cut the number. |
 
+For turn scheduling and its pitfalls on our Zork base, see [Event threads and ZIL turn clocks](event-threads.md).
+
 Write the shortest literal commands your player tried, not a stipulation that every book must contain these particular mechanics.
