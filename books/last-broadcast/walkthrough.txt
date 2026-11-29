@@ -1,7 +1,7 @@
 The Last Broadcast
 ==================
 
-94 playable rooms; 120 objects exercised through the parser (106 with two or more verbs).
+106 playable rooms; 136 objects exercised through the parser (120 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -1241,7 +1241,8 @@ Reliance Shelter
 > south
 The canvas roof sags in three shallow basins. A storm shutter has been wedged half
 open by an ordinary dinner knife. Ways lead south to Telegraph Room, north to Callers'
-Booth, east to Dry Slip and southwest to Duplicating Room.
+Booth, east to Dry Slip and southwest to Duplicating Room. A row of felt footprints
+leads west into the relief rooms.
 
 > examine storm shutter
 The clear slit faces the landing and the waves. Its edges show where a person has held
@@ -1659,6 +1660,135 @@ the Issue Landing east.
 One end of the oak is rounded to the shape of a wrist. There are no knife marks close
 to that end.
 
+Felt Lane
+~~~~~~~~~
+> w
+Narrow offcuts have been tacked over the boards to make them less slippery. A faint
+set of small footprints stops at a place where somebody was lifted. Reliance Shelter
+is east, Exchange Counter west and Washer Steps south.
+
+> examine tracks
+The prints slant west to the counter. They were made by stocking feet; whoever lifted
+the child did not have time to find its shoes.
+
+Exchange Counter
+~~~~~~~~~~~~~~~~
+> w
+Bess Dunn stands behind a trestle. She holds an unthreaded needle like a pointer,
+moving it from face to face as people pass. A packing lesson hangs beside the counter.
+Felt Lane is east, the Peep Grille west and the Drying Gallery north.
+
+> read packing lesson
+The lesson is sewn in wool, not written: a loose loop on one side; a tight one on the
+other. Small embroidered hands show you how to close a parcel without exposing what's
+inside.
+
+Peep Grille
+~~~~~~~~~~~
+> w
+The relief store is visible through a breast-high iron grille. There is just room to
+pass a card, not a wrist. Through it you can see the far store door. Exchange Counter
+is east and the Side Entry north.
+
+Side Entry
+~~~~~~~~~~
+> n
+A little door opens into Parcel Store to the west. Its latch has been put low so the
+children can run dry blankets out. The Drying Gallery lies east and the Peep Grille
+south.
+
+> examine door
+There is a thumbprint in the primer at the height of the latch. A very small thumb
+could let you into the store.
+
+Drying Gallery
+~~~~~~~~~~~~~~
+> e
+Shirts have been hung wrong side out. They drip into saucers set beneath the hems,
+each saucer quietly displaying a different family crest. Exchange Counter is south and
+the Side Entry west.
+
+> look under saucers
+Somebody turned each saucer so the chip was toward the wall. Underneath there is
+nothing fancier than three dried feet of glaze.
+
+Washer Steps
+~~~~~~~~~~~~
+> s
+The steps were made for women carrying pails, not barrels. There is a small rubbed
+patch on one wall where a shoulder always goes. Felt Lane is north; the Boiler Walk is
+west.
+
+> examine wall
+The patch is the colour of a chipped egg. All the basket handles wore it at the same
+height. Whoever carries your load this way has just room to turn.
+
+Boiler Walk
+~~~~~~~~~~~
+> w
+Rain from a broken gutter drops into a copper basin on the sill. Its round dent makes
+every fifth drop particularly loud. Washer Steps are east; the Sling Floor is west.
+
+> listen to basin
+The dent answers a falling drop like the short note of a wooden spoon on a pan.
+
+Sling Floor
+~~~~~~~~~~~
+> w
+A broad floor lets two carriers turn a stretcher without setting it down. The loft
+stairs rise from here. Boiler Walk is east, and the Boat Room opens west.
+
+> examine stretcher
+A child's size is chalked at one end and adult at the other. There's a single loop so
+whoever has only one good hand can hold on from either end.
+
+Boat Room
+~~~~~~~~~
+> w
+The bow of a little rescue boat is drawn up under the roof. Len Sayer walks his hand
+down a sling, testing the knots. The boat will not go out into this storm; he is
+making up loads for the cottage paths instead. The Sling Floor lies east.
+
+> examine len
+Len moves each knot half an inch with his thumb. The second time round he finds none
+that move.
+
+Loft Hatch
+~~~~~~~~~~
+> u
+A floor hatch nearly touches the chimney when it stands open. A short flight leads
+down to the Sling Floor. Move north for the Attic Turn.
+
+> examine hatch
+A chimney holds it upright. The hinge wears a bright crescent where a hundred boots
+walked down beside it.
+
+Attic Turn
+~~~~~~~~~~
+> n
+The stair runs round a chimney, not straight up. At the turn someone has taped a torn
+strip of measurement marks to the bricks. The Parcel Store is east and the Loft Hatch
+is south.
+
+> read marks
+The marks are in three hands. Each hand has added one in pencil at the bottom: WITH
+SHOES, BOOTS, WITHOUT. It took them all morning to agree on a size for the stair.
+
+Parcel Store
+~~~~~~~~~~~~
+> e
+A shelf divides the room. It is just high enough to keep the wool off the boards and
+just low enough that a barefoot child can reach it. Through the grille in the south
+wall you can see the empty end of the Exchange Counter, and cannot reach it. Side
+Entry is east; the Attic Turn is west.
+Sitting on the low shelf is:
+  A wool parcel
+An embroidered name strip is in the wool parcel.
+
+> examine shelf
+The shelf divides the room at the height a child can reach. A wool parcel rests on the
+low part.
+
 Drip Stair
 ~~~~~~~~~~
 > north
@@ -1774,6 +1904,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/last-broadcast/test/test_walkthrough_districts.lua
   books/last-broadcast/test/test_walkthrough_drift_board.lua
   books/last-broadcast/test/test_walkthrough_oilskin.lua
+  books/last-broadcast/test/test_walkthrough_relief.lua
   books/last-broadcast/test/test_walkthrough_return_bench.lua
   books/last-broadcast/test/test_walkthrough_roof_sight.lua
   books/last-broadcast/test/test_walkthrough_story.lua

@@ -20,7 +20,7 @@ Historical references: TSR Marvel Super Heroes (1984), seven attributes, Health 
 
 ## Play
 
-Meridian has 98 playable rooms. You begin immediately in Dispatch.
+Meridian has 111 playable rooms. You begin immediately in Dispatch.
 For a short co-play session, go NORTH, TAKE RESCUE STRAP, TIE STRAP TO
 RAILS, then RESCUE PASSENGERS. At the relay, EXAMINE INSPECTION LAMP,
 TURN INSPECTION LAMP and PULL LEVER. This works without a fight, dice,
@@ -34,7 +34,7 @@ clinic and market each have a manual route for the hero to use if the crew
 is elsewhere. Follow both rescues through to the roof reports. In the Heights,
 the two districts have to answer before the city can take power again.
 Optional wings, including the coat return, inspection hoist, clinic
-rehearsal and flood-rail walk, connect back to the main districts. Follow
+rehearsal, flood-rail walk and passage below the bridge, connect back to the main districts. Follow
 local signs, look for things to carry, and listen to what the city has to
 say once the lights come back. The direct rescue doesn't depend on these
 detours.

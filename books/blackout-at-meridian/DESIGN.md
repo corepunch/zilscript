@@ -2,7 +2,7 @@
 
 The hero's first night becomes a rescue across a city that already knows
 how to look after itself. The hero brings people and routes back into contact.
-The city has 98 reachable rooms. The major rescue route uses 32; the
+The city has 111 reachable rooms. The major rescue route uses 32; the
 rest belong to optional loops. The catalog QA records exercised objects
 separately from declarations and explores every optional district.
 
@@ -169,3 +169,22 @@ the two crew routes are fully reachable with these preparations and
 hide numeric rewards and summaries; HELP speaks about the physical
 actions. The older riskier encounter and explicit status commands are
 still there for compatibility, not required by the adventure.
+
+## The dry way below the bridge
+
+After the tram rescue a stair from the bridge opens onto a dry district
+beneath it. The boy has already climbed down; he wants to find out how he
+can be the one to offer a hand. His question changes after the dry way is
+open and he can show somebody the low handhold. The new northwestern door
+does not bypass making the relay safe; the player can return by either
+walk to the same well.
+
+The rescue cot is a place you can stand on, not a text euphemism. It
+covers the real recessed hatch while parked. LOOK UNDER COT and EXAMINE
+HANDWHEEL will show a part of the obstruction without granting reach;
+TAKE or an implicit attempt to use an unheld wheel does not take it.
+Release the foot brake and step off before moving the cot. The wheel
+can then be removed, installed on the square stem at the door, and
+returned to the uncovered recess after opening the route. Covering the
+recess again restores the old reach restriction without closing the
+safe passage. None of this is needed for the original city route.

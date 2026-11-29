@@ -154,3 +154,13 @@
               (T <MOVE ,PRSO ,WINNER>
                  <DISABLE <INT I-MD-PENNANT-DRIFT>>
                  <TELL "The willow tip catches the mended loop. You lift it just far enough to take " THE ,PRSO " off the crook with your other hand." CR>)>)>>
+
+<OBJECT MD-ESCAPE-WHEEL (IN MD-SUPPLY-WELL) (DESC "red handwheel")
+ (SYNONYM HANDWHEEL WHEEL SPOKE SPOKES) (ADJECTIVE RED IRON ESCAPE)
+ (SIZE 4) (ACTION MD-ESCAPE-WHEEL-F)>
+<ROUTINE MD-ESCAPE-WHEEL-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? EXAMINE RUB TOUCH>>
+        <TELL "The circle has just enough room for a finger between the spokes. There is no release button, only a square hole exactly like the stem by the dry door." CR>)
+       (<AND <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? TURN MOVE USE>>
+        <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM> <MD-TURN-ESCAPE-STEM>)
+              (T <TELL "The wheel only works on the square stem by the dry door." CR>)>)>>

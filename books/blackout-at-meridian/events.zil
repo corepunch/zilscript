@@ -29,6 +29,8 @@
         <TELL "In the clinic, Mina gives her little bell one low note. Two people put down what they are doing and walk to the landing. Nobody runs. She waits until they see her." CR>)>
  <COND (<AND ,MD-LOW-WALK-OPEN <IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM>>
         <TELL "Nabil leads the last two people along the low walk. One stops where the pennant knocks at the pier. The other puts a hand in the small of his back until he moves." CR>)>
+ <COND (,MD-UNDERBRIDGE-OPEN
+        <TELL "Below the bridge a boy keeps a hand on the low canvas loop, passes it to someone smaller, then goes back and finds it for himself again." CR>)>
  <TELL "From the Heights, the two roofs answer each other one last time. The whole skyline comes back a window at a time." CR CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()

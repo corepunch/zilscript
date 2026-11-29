@@ -1,7 +1,7 @@
 The Pocket Weather Bureau
 =========================
 
-100 playable rooms; 132 objects exercised through the parser (107 with two or more verbs).
+107 playable rooms; 140 objects exercised through the parser (114 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -534,6 +534,104 @@ bunting snaps below your knees, where the rows of little roofs begin. Your card 
 warm as you near the humming broadcast slot in the railing. The dispatch post is back
 through the door to the west.
 
+Cinder Vestibule
+~~~~~~~~~~~~~~~~
+> down
+A door-shaped square of baked clay makes the cellar warmer on one side. Beside it an
+ash poker leans in a thumbprint of soot. Paths lead west to Dough Ramp, north to Steam
+Balance, east to Kneading Ledge, and up to Steam Kitchen. A warm draft rises through a
+low stair south.
+
+> examine ash poker
+Its handle is clean only where a small hand could reach. Someone shorter than you
+takes care of these coals.
+
+Warm Step
+~~~~~~~~~
+> south
+The old stones retain their bake heat. A low ledge holds the air under your feet; you
+can see the dough nook to the west and hear the bellows to the east. The cinder stair
+goes north. The ledge catches no heat at present.
+
+> examine stair stones
+The stones belong to the old oven. They stay warm after the oven goes quiet, but only
+the bellows can send that warmth round the corner.
+
+Dough Nook
+~~~~~~~~~~
+> west
+A covered piece of dough waits on a proofing slate. It is meant to rise before someone
+puts it back in the oven. The warm stair is east, and a walk under the air line leads
+north.
+
+> examine proofing slate
+The cold slate holds a ball of dough under a cloth. Pushing the slate a little nearer
+the air will give it just enough warmth.
+
+Cold Crawl
+~~~~~~~~~~
+> north
+The clay pipes bend low enough to duck under. You can see where a thin branch leads to
+the dough, and a wide branch points at the sail above. The nook is south; the dial is
+east; a low opening goes north to the cloth loft.
+
+> examine clay pipe
+The branches aren't equal: the wide branch takes more air, but leaving both open
+supplies both rooms gently.
+
+Cloth Loft
+~~~~~~~~~~
+> north
+A damp sail lining hangs over an open frame. The high shutter lets damp escape without
+carrying the cloth away. The dial is south, the low crawl is west, and the seam bridge
+is north.
+
+> examine sail lining
+The folds are cool and clinging. Pulling the long edge could spread it across the
+frame.
+
+Seam Bridge
+~~~~~~~~~~~
+> north
+The bridge is made of stitches nailed between boards. Its north end goes to Tansy’s
+stitching room; the south end leads to her drying loft. You can hear Pip’s kitchen
+well enough to tell when he sets down a bowl.
+
+> examine seam bridge
+The seam is wide enough for two people to pass if each lets the other know they are
+coming.
+
+Wind Stitching Room
+~~~~~~~~~~~~~~~~~~~
+> north
+Tansy the mender threads a needle with gray wool. At her feet is an old pattern
+cushion. The floor stays firmly in place here: the cut hem is north, the dock is up,
+and the shadow walk runs east. You can go south along a seam bridge over the warm air.
+
+> examine pattern cushion
+The red stitch marks the halfway stop. A stripe of gray thread runs beyond it to each
+dock. There is a gap where someone had to stop midway and pull the sail shut.
+
+Air Dial
+~~~~~~~~
+> south
+A forked brass damper sends warm air down whichever clay pipe is open. From the
+landing you can see the proofing branch and the loft branch. Steps go south to the
+bellows, west under the pipes, and north to the loft.
+
+> examine air fork
+Both branches are open. Each gets a little of any warm air from the bellows.
+
+Bellows Landing
+~~~~~~~~~~~~~~~
+> south
+A white bellows hangs under a stack of warm oven stones. Pulling it would move the
+air, not the fire. The warm stair is west; the dial is north.
+
+> examine white bellows
+The bellows pushes air over the outside of the oven stones, safely away from fire. It
+can give one breath before the lining closes again.
+
 Seed Shed
 ~~~~~~~~~
 > east
@@ -868,17 +966,6 @@ clicks between sun and shadow. Paths lead north to Bend Notice.
 > examine tiny reservoir
 The reservoir's broken clock collects moisture one drop late. The extra time lets
 insects crawl out before the next drop.
-
-Cinder Vestibule
-~~~~~~~~~~~~~~~~
-> down
-A door-shaped square of baked clay makes the cellar warmer on one side. Beside it an
-ash poker leans in a thumbprint of soot. Paths lead west to Dough Ramp, north to Steam
-Balance, east to Kneading Ledge, and up to Steam Kitchen.
-
-> examine ash poker
-Its handle is clean only where a small hand could reach. Someone shorter than you
-takes care of these coals.
 
 Dough Ramp
 ~~~~~~~~~~
@@ -1433,17 +1520,6 @@ There is a shade carriage here.
 The line turns once round the spool before doubling back over the roof. It is not a
 winch: its wide rim keeps the wire from jumping off at the end.
 
-Wind Stitching Room
-~~~~~~~~~~~~~~~~~~~
-> south
-Tansy the mender threads a needle with gray wool. At her feet is an old pattern
-cushion. The floor stays firmly in place here: the cut hem is north, the dock is up,
-and the shadow walk runs east.
-
-> examine pattern cushion
-The red stitch marks the halfway stop. A stripe of gray thread runs beyond it to each
-dock. There is a gap where someone had to stop midway and pull the sail shut.
-
 Shadow Walk
 ~~~~~~~~~~~
 > east
@@ -1485,6 +1561,7 @@ down. The shade rests at Bell Dock. You can step out onto the platform.
 Beyond the felt stop, the roof runs in narrow stripes beneath you.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
+  books/pocket-weather/test/test_walkthrough_breath_loft.lua
   books/pocket-weather/test/test_walkthrough_curl_garden.lua
   books/pocket-weather/test/test_walkthrough_field_routes.lua
   books/pocket-weather/test/test_walkthrough_kite_hook.lua

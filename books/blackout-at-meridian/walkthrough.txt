@@ -1,7 +1,7 @@
 Blackout at Meridian
 ====================
 
-98 playable rooms; 175 objects exercised through the parser (112 with two or more verbs).
+111 playable rooms; 193 objects exercised through the parser (116 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -78,11 +78,13 @@ through the broken rails from its overhead cable, but its passengers are safe wi
 rescue crew below. The relay station stands at the east end of the bridge, its door
 forced open, and the way east is clear. The orange strap holds the tram steady. The
 river stairs are open to the west. Dispatch is back to the south.
+You can go down the crew's stair under the bridge.
 
 > west
 Water carries a paper cup across the bottom step. Look at the flood gauge to see how
 high it has come. The bridge is east, the quay west and the floodgate yard north.
-Down, under the stairs, you can reach the tide arcade.
+Down, under the stairs, you can reach the tide arcade. A small door east of the quay
+steps leads southeast beneath the bridge.
 
 > read flood gauge
 Water is above the lower mark. Someone has scored SAFE beside the upper mark and drawn
@@ -575,7 +577,8 @@ River Stairs
 > west
 Water carries a paper cup across the bottom step. Look at the flood gauge to see how
 high it has come. The bridge is east, the quay west and the floodgate yard north.
-Down, under the stairs, you can reach the tide arcade.
+Down, under the stairs, you can reach the tide arcade. A small door east of the quay
+steps leads southeast beneath the bridge.
 
 > read flood gauge
 Water is above the lower mark. Someone has scored SAFE beside the upper mark and drawn
@@ -1463,6 +1466,122 @@ south; north, through the turn gate, you can see the old arch.
 The gate stays latched until the warden can confirm the low step is clear. The signal
 arm is where he can see it from this side.
 
+Foil Landing
+~~~~~~~~~~~~
+> down
+Here the storm is mostly a sound over your head. A used square of foil is tucked under
+the lowest rung so it won't blow away. The bridge is up; the handover porch is east.
+
+> examine foil
+The foil has held the shape of one little shoulder. The lowest rung has just enough
+weight on it to keep the square in place.
+
+Handover Porch
+~~~~~~~~~~~~~~
+> east
+One side of the porch has been used for names, the other for wet coats. Someone has
+wiped the chalk clean for whoever comes after you. The cot room is north, the sill
+balcony south and Foil Landing west.
+There is a boy in the yellow raincoat here.
+
+> read handover slate
+Under the erased names someone wrote: COT STOPS ON THE HATCH TO KEEP IT DRY. RELEASE
+FOOT BRAKE TO MOVE IT. PUT HANDWHEEL BACK AFTER USE.
+
+Cot Room
+~~~~~~~~
+> north
+A rescue cot stands on old railway casters. In the floor nearby is a recessed hatch.
+The cot is parked across the recess. Wool Store is west, the pump shelf east, and the
+handover porch south.
+A red handwheel is in the recessed hatch.
+
+> look under cot
+From this side, you can see one red spoke through the frame. The cot is flush with the
+hatch and your hand won't fit.
+
+Wool Store
+~~~~~~~~~~
+> west
+Blankets are folded with their rough edges in so a stranger can pull one out without
+sorting the pile. The cot room is east. Narrow steps rise toward the old knee wall
+north.
+
+Narrow Steps
+~~~~~~~~~~~~
+> north
+In the narrowest spot, a pair of white shoeprints faces both ways. Someone has made a
+place to turn around. Wool Store is south, the pump shelf southeast and the trestle
+nook north.
+
+Pump Shelf
+~~~~~~~~~~
+> southeast
+The pump is built into the underside of the bridge here. Beside it is half a pencil
+tied to a grease card. The cot room is west, the narrow steps northwest and the valve
+porch north.
+
+> read grease card
+Someone has written in thick pencil: IF THE TOP RELAY IS STILL RED, KEEP THE
+UNDERBRIDGE DOOR SHUT. THEY'LL BE WORKING IN THE DARK AT THE QUAY.
+
+Valve Porch
+~~~~~~~~~~~
+> north
+The lower valve has spent its life in one position. Someone painted the stem white to
+be sure it stayed there. The pump shelf is south, the canvas wall east and Boot End
+north.
+
+Canvas Wall
+~~~~~~~~~~~
+> east
+A hanging canvas takes some of the wind out of the passage. You can see someone
+thought to sew a high handhold and then came back to sew a low one. The valve porch is
+west, the reflection run south and Boot End northwest.
+
+Reflection Run
+~~~~~~~~~~~~~~
+> south
+Water throws bands of light onto the underside of the span. As you walk they break on
+a slate set flat against the wall. The sill balcony is west; the canvas wall begins
+north.
+
+Sill Balcony
+~~~~~~~~~~~~
+> west
+The line of the old wall is low enough for a child to see over. A bright square has
+been fastened where a hand would touch first. Handover Porch is north and the
+reflection run east.
+
+Trestle Nook
+~~~~~~~~~~~~
+> north
+One of the bridge legs divides the room neatly in two; the bench has room on both
+sides. Here the water under the span sounds farther away than it is. Narrow Steps is
+south and Boot End east.
+
+> examine round bench
+All of the space below the bench is open. It is the first place under the bridge where
+you could sit and see both ends of the room.
+
+Boot End
+~~~~~~~~
+> east
+Many pairs of boots have left wet outlines on the boards. A single dry print shows
+where someone stopped just before the low doorway. The valve porch is south, the
+canvas wall southeast, the trestle nook west and the handwheel arch east.
+
+Handwheel Arch
+~~~~~~~~~~~~~~
+> east
+A barred door keeps the route closed toward River Stairs northwest. A square stem
+comes through at knee height, in a circle someone scrubbed with a rag. Boot End is
+west.
+
+> read square stem
+Four flat faces, no usable grip. Fit the red handwheel on the stem and turn it to
+release the escape bar.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_anonymous_rescue.lua
   books/blackout-at-meridian/test/test_walkthrough_city.lua
@@ -1479,4 +1598,5 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_rules.lua
   books/blackout-at-meridian/test/test_walkthrough_seeds.lua
   books/blackout-at-meridian/test/test_walkthrough_story.lua
+  books/blackout-at-meridian/test/test_walkthrough_underbridge.lua
   books/blackout-at-meridian/test/test_walkthrough_world.lua

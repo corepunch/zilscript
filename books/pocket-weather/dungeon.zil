@@ -419,8 +419,8 @@
 ; === STEAM WORKS ===
 
 <ROOM PW-CINDER-VESTIBULE (IN ROOMS) (DESC "Cinder Vestibule") (FLAGS RLANDBIT ONBIT)
- (LDESC "A door-shaped square of baked clay makes the cellar warmer on one side. Beside it an ash poker leans in a thumbprint of soot. Paths lead west to Dough Ramp, north to Steam Balance, east to Kneading Ledge, and up to Steam Kitchen.")
- (WEST TO PW-DOUGH-RAMP) (NORTH TO PW-STEAM-BALANCE) (EAST TO PW-KNEADING-LEDGE) (UP TO KITCHEN)>
+ (LDESC "A door-shaped square of baked clay makes the cellar warmer on one side. Beside it an ash poker leans in a thumbprint of soot. Paths lead west to Dough Ramp, north to Steam Balance, east to Kneading Ledge, and up to Steam Kitchen. A warm draft rises through a low stair south.")
+ (WEST TO PW-DOUGH-RAMP) (NORTH TO PW-STEAM-BALANCE) (EAST TO PW-KNEADING-LEDGE) (UP TO KITCHEN) (SOUTH TO PW-WARM-STEP)>
 
 <ROOM PW-DOUGH-RAMP (IN ROOMS) (DESC "Dough Ramp") (FLAGS RLANDBIT ONBIT)
  (LDESC "A scatter of flour hides the slope until a fleck begins to roll. An oiled wheel turns in a bent track beneath the railing. Paths lead east to Cinder Vestibule and west to Loaf Laboratory.")
@@ -591,8 +591,8 @@
  (WEST TO PW-CUT-HEM) (SOUTH TO PW-STITCH-ROOM) (IN PER PW-SHADE-BOARD)>
 
 <ROOM PW-STITCH-ROOM (IN ROOMS) (DESC "Wind Stitching Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Tansy the mender threads a needle with gray wool. At her feet is an old pattern cushion. The floor stays firmly in place here: the cut hem is north, the dock is up, and the shadow walk runs east.")
- (NORTH TO PW-CUT-HEM) (UP TO PW-SPOOL-DOCK) (EAST TO PW-SHADOW-WALK) (GLOBAL FORECAST)>
+ (LDESC "Tansy the mender threads a needle with gray wool. At her feet is an old pattern cushion. The floor stays firmly in place here: the cut hem is north, the dock is up, and the shadow walk runs east. You can go south along a seam bridge over the warm air.")
+ (NORTH TO PW-CUT-HEM) (UP TO PW-SPOOL-DOCK) (EAST TO PW-SHADOW-WALK) (SOUTH TO PW-SEAM-BRIDGE) (GLOBAL FORECAST)>
 
 <ROOM PW-SHADOW-WALK (IN ROOMS) (DESC "Shadow Walk") (FLAGS RLANDBIT ONBIT)
  (LDESC "The roof tiles have gone pale where the shade has blown across them for years. A break in the rail gives a view of the town’s chimneys. The stitching room is west, Bell Dock is east, and a ladder climbs north to the halfway bracket.")
@@ -686,6 +686,37 @@
 <ROOM PW-GUTTER-CROSSING (IN ROOMS) (DESC "Gutter Crossing") (FLAGS RLANDBIT ONBIT)
  (LDESC "A long stepping stone keeps your feet away from the roots along the shallow run. The garden is south; the pebble shelf is north.")
  (SOUTH TO GARDEN) (NORTH TO PW-PEBBLE-SHELF)>
+
+
+; === THE BREATH LOFT ===
+
+<ROOM PW-WARM-STEP (IN ROOMS) (DESC "Warm Step") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO PW-CINDER-VESTIBULE) (EAST TO PW-BELLOWS-LANDING) (WEST TO PW-DOUGH-NOOK)
+ (ACTION PW-WARM-STEP-F)>
+
+<ROOM PW-BELLOWS-LANDING (IN ROOMS) (DESC "Bellows Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A white bellows hangs under a stack of warm oven stones. Pulling it would move the air, not the fire. The warm stair is west; the dial is north.")
+ (WEST TO PW-WARM-STEP) (NORTH TO PW-AIR-DIAL)>
+
+<ROOM PW-DOUGH-NOOK (IN ROOMS) (DESC "Dough Nook") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A covered piece of dough waits on a proofing slate. It is meant to rise before someone puts it back in the oven. The warm stair is east, and a walk under the air line leads north.")
+ (EAST TO PW-WARM-STEP) (NORTH TO PW-COLD-CRAWL)>
+
+<ROOM PW-COLD-CRAWL (IN ROOMS) (DESC "Cold Crawl") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The clay pipes bend low enough to duck under. You can see where a thin branch leads to the dough, and a wide branch points at the sail above. The nook is south; the dial is east; a low opening goes north to the cloth loft.")
+ (SOUTH TO PW-DOUGH-NOOK) (EAST TO PW-AIR-DIAL) (NORTH TO PW-CLOTH-LOFT)>
+
+<ROOM PW-AIR-DIAL (IN ROOMS) (DESC "Air Dial") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A forked brass damper sends warm air down whichever clay pipe is open. From the landing you can see the proofing branch and the loft branch. Steps go south to the bellows, west under the pipes, and north to the loft.")
+ (SOUTH TO PW-BELLOWS-LANDING) (WEST TO PW-COLD-CRAWL) (NORTH TO PW-CLOTH-LOFT)>
+
+<ROOM PW-CLOTH-LOFT (IN ROOMS) (DESC "Cloth Loft") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A damp sail lining hangs over an open frame. The high shutter lets damp escape without carrying the cloth away. The dial is south, the low crawl is west, and the seam bridge is north.")
+ (SOUTH TO PW-AIR-DIAL) (WEST TO PW-COLD-CRAWL) (NORTH TO PW-SEAM-BRIDGE)>
+
+<ROOM PW-SEAM-BRIDGE (IN ROOMS) (DESC "Seam Bridge") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The bridge is made of stitches nailed between boards. Its north end goes to Tansy’s stitching room; the south end leads to her drying loft. You can hear Pip’s kitchen well enough to tell when he sets down a bowl.")
+ (NORTH TO PW-STITCH-ROOM) (SOUTH TO PW-CLOTH-LOFT)>
 
 ; === FIXTURES: BUREAU FIELD ROUTES ===
 
@@ -1100,3 +1131,29 @@
 
 <OBJECT PW-STEPPING-STONE (IN PW-GUTTER-CROSSING) (DESC "long stepping stone")
  (SYNONYM STONE STEP) (ADJECTIVE LONG STEPPING) (FLAGS NDESCBIT) (ACTION PW-STEPPING-STONE-F)>
+
+; === BREATH LOFT FIXTURES ===
+
+<OBJECT PW-WARM-STONES (IN PW-WARM-STEP) (DESC "baked stair stones")
+ (SYNONYM STONES STEPS) (ADJECTIVE BAKED STAIR) (FLAGS PLURALBIT NDESCBIT) (ACTION PW-WARM-STONES-F)>
+
+<OBJECT PW-WHITE-BELLOWS (IN PW-BELLOWS-LANDING) (DESC "white bellows")
+ (SYNONYM BELLOWS PUMP) (ADJECTIVE WHITE) (FLAGS PLURALBIT NDESCBIT) (ACTION PW-WHITE-BELLOWS-F)>
+
+<OBJECT PW-PROOFING-SLATE (IN PW-DOUGH-NOOK) (DESC "proofing slate")
+ (SYNONYM SLATE DOUGH) (ADJECTIVE PROOFING COVERED) (FLAGS NDESCBIT) (ACTION PW-PROOFING-SLATE-F)>
+
+<OBJECT PW-CLAY-PIPE (IN PW-COLD-CRAWL) (DESC "bent clay pipe")
+ (SYNONYM PIPE LINE) (ADJECTIVE BENT CLAY) (FLAGS NDESCBIT) (ACTION PW-CLAY-PIPE-F)>
+
+<OBJECT PW-FORKED-DAMPER (IN PW-AIR-DIAL) (DESC "forked brass damper")
+ (SYNONYM DAMPER FORK DIAL) (ADJECTIVE FORKED BRASS AIR) (FLAGS NDESCBIT TURNBIT) (ACTION PW-FORKED-DAMPER-F)>
+
+<OBJECT PW-HIGH-SHUTTER (IN PW-CLOTH-LOFT) (DESC "high shutter")
+ (SYNONYM SHUTTER WINDOW) (ADJECTIVE HIGH) (FLAGS NDESCBIT) (ACTION PW-HIGH-SHUTTER-F)>
+
+<OBJECT PW-SAIL-LINING (IN PW-CLOTH-LOFT) (DESC "damp sail lining")
+ (SYNONYM LINING CLOTH) (ADJECTIVE DAMP SAIL) (FLAGS NDESCBIT) (ACTION PW-SAIL-LINING-F)>
+
+<OBJECT PW-THREAD-BRIDGE (IN PW-SEAM-BRIDGE) (DESC "stitched bridge")
+ (SYNONYM BRIDGE STITCHES) (ADJECTIVE STITCHED SEAM) (FLAGS NDESCBIT) (ACTION PW-THREAD-BRIDGE-F)>

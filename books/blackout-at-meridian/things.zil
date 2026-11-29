@@ -2150,3 +2150,247 @@
         <TELL "The mark is a thumbprint all the way down to its ridges. Below it, a second set of worn places belongs to people who are shorter than the mason." CR>)
        (<VERB? TOUCH RUB>
         <TELL "Your thumb finds the bottom of the print, but the stone always stays a little colder than a hand." CR>)>>
+
+<OBJECT MD-WARM-FOIL (IN MD-FOIL-LANDING) (DESC "foil square")
+ (SYNONYM FOIL SQUARE BLANKET) (ADJECTIVE USED SILVER)
+ (FLAGS NDESCBIT) (ACTION MD-WARM-FOIL-F)>
+<ROUTINE MD-WARM-FOIL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The foil has held the shape of one little shoulder. The lowest rung has just enough weight on it to keep the square in place." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "It crackles once, then lies still. On this side you don't need it to keep the rain out." CR>)>>
+
+<OBJECT MD-HANDOVER-SLATE (IN MD-HANDOVER-PORCH) (DESC "handover slate")
+ (SYNONYM SLATE BOARD) (ADJECTIVE HANDOVER CHALK)
+ (FLAGS NDESCBIT READBIT) (ACTION MD-HANDOVER-SLATE-F)>
+<ROUTINE MD-HANDOVER-SLATE-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "Under the erased names someone wrote: COT STOPS ON THE HATCH TO KEEP IT DRY. RELEASE FOOT BRAKE TO MOVE IT. PUT HANDWHEEL BACK AFTER USE." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "Chalk dust sticks more thickly where someone wrote a name in big letters." CR>)>>
+
+<OBJECT MD-SUPPLY-WELL (IN MD-COT-ROOM) (DESC "recessed hatch")
+ (SYNONYM HATCH RECESS WELL) (ADJECTIVE RECESSED SUPPLY)
+ (FLAGS NDESCBIT CONTBIT OPENBIT TRANSBIT)
+ (ACTION MD-SUPPLY-WELL-F) (CONTFCN MD-SUPPLY-WELL-CONT)>
+<ROUTINE MD-SUPPLY-WELL-CONT ()
+ ;"Zork invokes this on a direct object inside the hatch."
+ <COND (<AND <IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
+             <NOT <EQUAL? ,PRSO ,MD-RESCUE-COT>>>
+        <COND (<VERB? EXAMINE>
+               <TELL "Between the rails of the cot, you can make out three spokes. There isn't room for a hand." CR>)
+              (T <TELL "The occupied mouth of the hatch is too narrow. Release the foot brake and roll the cot clear, then you can reach " THE ,PRSO ,PERIOD>)>
+        <RTRUE>)>>
+<ROUTINE MD-SUPPLY-WELL-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-SUPPLY-WELL> <VERB? PUT PUT-ON>>
+        <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
+               <TELL "The cot covers the mouth of the hatch. Move it before putting anything in." CR>)
+              (<EQUAL? ,PRSO ,MD-ESCAPE-WHEEL>
+               <MOVE ,PRSO ,PRSI>
+               <TELL "The handwheel settles into its three old marks. It will be here when someone else needs it." CR>)
+              (T <TELL "That's a narrow tool recess, not a place to leave loose gear." CR>)>)
+       (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
+               <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
+                      <TELL "The cot lies across the hatch. The far edge shows a red iron spoke, but you can't reach it from above." CR>)
+                     (T <TELL "The cot covers the hatch. At the far edge you can see the empty shelf where the handwheel had been." CR>)>)
+              (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
+               <TELL "The open hatch is shallower than it looks. A red handwheel lies inside." CR>)
+              (T <TELL "The recess is empty. Its three dents mark the places where the wheel used to rest." CR>)>)>>
+
+<OBJECT MD-RESCUE-COT (IN MD-SUPPLY-WELL) (DESC "rescue cot")
+ (SYNONYM COT STRETCHER BED) (ADJECTIVE RESCUE CANVAS)
+ (FLAGS NDESCBIT VEHBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 16)
+ (ACTION MD-RESCUE-COT-F)>
+<ROUTINE MD-RESCUE-COT-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-BEG>
+        <COND (<VERB? WALK>
+               <TELL "Step off the cot before walking into the next room." CR> <RTRUE>)>)
+       (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,PRSI ,MD-RESCUE-COT> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,ADVENTURER>
+               <TELL "You can stand on the cot directly." CR>)
+              (T <RFALSE>)>)
+       (<VERB? EXAMINE>
+        <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
+               <TELL "The folded edge of the canvas reaches over the sharp lip of the hatch. A foot brake holds the nearest wheel." CR>)
+              (T <TELL "The cot is clear of the hatch. The wheels line up with the dry track that goes back to it." CR>)>)
+       (<VERB? LOOK-UNDER LOOK-BEHIND>
+        <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
+               <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
+                      <TELL "From this side, you can see one red spoke through the frame. The cot is flush with the hatch and your hand won't fit." CR>)
+                     (T <TELL "Through the frame you see an empty corner of the hatch. The cot covers the rest of it." CR>)>)
+              (T <TELL "The space below the canvas is quite empty, and unexpectedly warm." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-RESCUE-COT> <VERB? MD-MOUNT BOARD CLIMB-ON>>
+        <COND (<IN? ,WINNER ,MD-RESCUE-COT>
+               <TELL "You are already on the cot." CR>)
+              (T <MOVE ,WINNER ,MD-RESCUE-COT>
+                 <TELL "You put one foot on the rail and step on. The canvas slowly stops shaking." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-RESCUE-COT> <VERB? EXIT DISEMBARK>>
+        <COND (<IN? ,WINNER ,MD-RESCUE-COT>
+               <MOVE ,WINNER ,HERE> <TELL "You step down onto the dry boards." CR>)
+              (T <TELL "Both feet are already on the boards." CR>)>)
+       (<VERB? CROSS>
+        <COND (<IN? ,WINNER ,MD-RESCUE-COT>
+               <TELL "You take two careful steps and the canvas barely gives. You're still on the cot." CR>)
+              (T <TELL "You step over the low side of the cot and back onto the boards without disturbing it." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-RESCUE-COT> <VERB? PUSH MOVE>>
+        <COND (<IN? ,WINNER ,MD-RESCUE-COT>
+               <TELL "You can't move the cot while standing on it. Step off first." CR>)
+              (<NOT <FSET? ,MD-COT-BRAKE ,OPENBIT>>
+               <TELL "The nearest wheel tries to turn and the foot brake checks it." CR>)
+              (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
+               <MOVE ,MD-RESCUE-COT ,HERE>
+               <FSET ,MD-ESCAPE-WHEEL ,TAKEBIT>
+               <TELL "The casters follow their grooves and the old hatch is clear." CR>)
+              (T <MOVE ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
+                 <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
+                        <FCLEAR ,MD-ESCAPE-WHEEL ,TAKEBIT>)>
+                 <TELL "The cot noses into its old place over the hatch, where the canvas keeps the water out." CR>)>)
+       (<VERB? TAKE>
+        <TELL "It's a wheeled cot, not something to put under your arm. Release the brake if you want to move it." CR>)>>
+
+<OBJECT MD-COT-BRAKE (IN MD-COT-ROOM) (DESC "foot brake")
+ (SYNONYM BRAKE PEDAL) (ADJECTIVE FOOT)
+ (FLAGS NDESCBIT TURNBIT) (ACTION MD-COT-BRAKE-F)>
+<ROUTINE MD-COT-BRAKE-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT> <TELL "The pedal is up. The wheel is free." CR>)
+              (T <TELL "The pedal is down. When you pull it up, the cot can roll." CR>)>)
+       (<VERB? PULL MOVE PUSH USE>
+        <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT>
+               <FCLEAR ,MD-COT-BRAKE ,OPENBIT> <TELL "The pedal clicks down onto the wheel." CR>)
+              (T <FSET ,MD-COT-BRAKE ,OPENBIT> <TELL "The pedal comes up with a hard click. The cot is ready to roll." CR>)>)>>
+
+<OBJECT MD-FOLDED-BLANKETS (IN MD-WOOL-STORE) (DESC "folded blankets")
+ (SYNONYM BLANKETS WOOL PILE) (ADJECTIVE FOLDED WOOLLEN)
+ (FLAGS NDESCBIT) (ACTION MD-FOLDED-BLANKETS-F)>
+<ROUTINE MD-FOLDED-BLANKETS-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "Some blankets have been folded into small squares, others long enough to share. The pile is waiting for the people coming down the stair." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "The wool is rough if you rub against it and soft if you stay still." CR>)>>
+
+<OBJECT MD-WHITE-FOOTPRINTS (IN MD-NARROW-STEPS) (DESC "white shoeprints")
+ (SYNONYM PRINTS SHOEPRINTS FOOTPRINTS) (ADJECTIVE WHITE)
+ (FLAGS NDESCBIT) (ACTION MD-WHITE-FOOTPRINTS-F)>
+<ROUTINE MD-WHITE-FOOTPRINTS-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "The white soles begin where the steps turn blind, leaving the nearest wall free for a hand." CR>)
+       (<VERB? CROSS>
+        <TELL "You walk across the painted prints. Your feet are larger, but the place to turn still works." CR>)>>
+
+<OBJECT MD-GREASE-CARD (IN MD-PUMP-SHELF) (DESC "grease card")
+ (SYNONYM CARD PENCIL) (ADJECTIVE GREASE TIED)
+ (FLAGS NDESCBIT READBIT) (ACTION MD-GREASE-CARD-F)>
+<ROUTINE MD-GREASE-CARD-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "Someone has written in thick pencil: IF THE TOP RELAY IS STILL RED, KEEP THE UNDERBRIDGE DOOR SHUT. THEY'LL BE WORKING IN THE DARK AT THE QUAY." CR>)
+       (<VERB? PULL TAKE>
+        <TELL "It has to be readable here in the storm. Whoever tied the pencil wants it to stay with the card." CR>)>>
+
+<OBJECT MD-BALCONY-TILE (IN MD-SILL-BALCONY) (DESC "bright square tile")
+ (SYNONYM TILE SQUARE MARKER) (ADJECTIVE BRIGHT SQUARE)
+ (FLAGS NDESCBIT) (ACTION MD-BALCONY-TILE-F)>
+<ROUTINE MD-BALCONY-TILE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The tile is rough on one edge. You can find that edge along the parapet without needing to see the river." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "You find the rough edge exactly where your fingers expect the corner to be. Then the boards under your feet stop feeling quite so narrow." CR>)>>
+
+<OBJECT MD-RUN-SLATE (IN MD-REFLECTION-RUN) (DESC "flat slate")
+ (SYNONYM SLATE MIRROR) (ADJECTIVE FLAT)
+ (FLAGS NDESCBIT) (ACTION MD-RUN-SLATE-F)>
+<ROUTINE MD-RUN-SLATE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "It's the one place where the moving stripes don't meet. You can keep your eyes on the slate until the feeling that the bridge is moving passes." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "It feels just as solid when the reflected river vanishes altogether." CR>)>>
+
+<OBJECT MD-LOW-CANVAS (IN MD-CANVAS-WALL) (DESC "low canvas handhold")
+ (SYNONYM HANDHOLD CANVAS LOOP) (ADJECTIVE LOW CANVAS)
+ (FLAGS NDESCBIT) (ACTION MD-LOW-CANVAS-F)>
+<ROUTINE MD-LOW-CANVAS-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The low loop is not a cut-back copy of the high loop. Someone moved it sideways so a small person can go around the canvas instead of under it." CR>)
+       (<VERB? PULL MOVE RUB TOUCH>
+        <TELL "The seam holds. You could find it again even if you let it fall." CR>)>>
+
+<OBJECT MD-WHITE-VALVE (IN MD-VALVE-PORCH) (DESC "white valve")
+ (SYNONYM VALVE STEM) (ADJECTIVE WHITE LOWER)
+ (FLAGS NDESCBIT TURNBIT) (ACTION MD-WHITE-VALVE-F)>
+<ROUTINE MD-WHITE-VALVE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The paint bridges the gap under the spindle. If the valve had turned, the mark would be broken." CR>)
+       (<VERB? TURN MOVE PUSH PULL>
+        <TELL "That shut valve protects this dry walk from the main river. It's the bare square stem at the barred door that needs a separate handwheel." CR>)>>
+
+<OBJECT MD-DRY-PRINT (IN MD-BOOT-END) (DESC "dry boot print")
+ (SYNONYM PRINT BOOTPRINT BOOT) (ADJECTIVE DRY)
+ (FLAGS NDESCBIT) (ACTION MD-DRY-PRINT-F)>
+<ROUTINE MD-DRY-PRINT-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "The next print should have been on the other side of the low door. Whoever wore these boots turned back as soon as they saw the bar." CR>)
+       (<VERB? CROSS RUB TOUCH>
+        <TELL "The dry part is only a thin shape. You can cover it with a wet footprint without getting any closer to the quay." CR>)>>
+
+<OBJECT MD-ROUND-BENCH (IN MD-TRESTLE-NOOK) (DESC "round bench")
+ (SYNONYM BENCH SEAT) (ADJECTIVE ROUND TRESTLE)
+ (FLAGS NDESCBIT) (ACTION MD-ROUND-BENCH-F)>
+<ROUTINE MD-ROUND-BENCH-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "All of the space below the bench is open. It is the first place under the bridge where you could sit and see both ends of the room." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "The dry side of the bench is just warm enough to make you want to stay." CR>)>>
+
+<OBJECT MD-DOOR-STEM (IN MD-HANDWHEEL-ARCH) (DESC "square stem")
+ (SYNONYM STEM SPINDLE SOCKET SHAFT) (ADJECTIVE SQUARE DOOR)
+ (FLAGS NDESCBIT CONTBIT OPENBIT TURNBIT) (CAPACITY 6)
+ (ACTION MD-DOOR-STEM-F)>
+<ROUTINE MD-DOOR-STEM-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-DOOR-STEM> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,MD-ESCAPE-WHEEL>
+               <MOVE ,PRSO ,PRSI>
+               <TELL "The red handwheel fits all four faces of the square stem." CR>)
+              (T <TELL "The square stem needs the separate handwheel, not " THE ,PRSO ,PERIOD>)>)
+       (<VERB? EXAMINE READ>
+        <TELL "Four flat faces, no usable grip. Fit the red handwheel on the stem and turn it to release the escape bar." CR>)
+       (<VERB? TURN MOVE USE>
+        <MD-TURN-ESCAPE-STEM>)>>
+
+<ROUTINE MD-TURN-ESCAPE-STEM ()
+ <COND (,MD-UNDERBRIDGE-OPEN
+        <TELL "The bar is already clipped open; it can't fall back across the doorway." CR>)
+       (<NOT <IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM>>
+        <TELL "The bare shaft won't turn by hand. Fit the red handwheel onto it first." CR>)
+       (<NOT ,MD-RELAY>
+        <TELL "You feel the bar move. The grease card warned the emergency stairs must be clear first; let the relay crew give the all-clear." CR>)
+       (T
+        <SETG MD-UNDERBRIDGE-OPEN T>
+        <FSET ,MD-UNDERBRIDGE-DOOR ,OPENBIT>
+        <MOVE ,MD-YELLOW-BOY ,MD-HANDWHEEL-ARCH>
+        <TELL "The bar comes up heavy and then takes its own weight. A catch clips it against the wall. The dry way to River Stairs is open." CR>)>
+ <RTRUE>>
+
+<OBJECT MD-UNDERBRIDGE-DOOR (IN MD-HANDWHEEL-ARCH) (DESC "underbridge door")
+ (SYNONYM DOOR BAR ESCAPE) (ADJECTIVE BARRED HEAVY LOW)
+ (FLAGS NDESCBIT DOORBIT) (ACTION MD-UNDERBRIDGE-DOOR-F)>
+<ROUTINE MD-UNDERBRIDGE-DOOR-F ()
+ <COND (<VERB? EXAMINE LOOK-AT>
+        <COND (,MD-UNDERBRIDGE-OPEN
+               <TELL "The bar is clipped upright so it can't fall while someone has a hand on the door." CR>)
+              (<EQUAL? ,HERE ,MD-HANDWHEEL-ARCH>
+               <TELL "The horizontal bar acts like a bolt. It will lift if you turn the square stem without losing your grip." CR>)
+              (T <TELL "The bar is on the far side. From here, all you can reach is the smooth board." CR>)>)
+       (<VERB? OPEN PULL MOVE>
+        <COND (,MD-UNDERBRIDGE-OPEN <TELL "It is open and safely caught against the wall." CR>)
+              (<EQUAL? ,HERE ,MD-HANDWHEEL-ARCH> <MD-TURN-ESCAPE-STEM>)
+              (T <TELL "The gear is under the bridge. From the river stairs you can't reach it." CR>)>)
+       (<VERB? CLOSE>
+        <COND (,MD-UNDERBRIDGE-OPEN
+               <TELL "Leave the dry route open; the catch is set back where it can't be bumped." CR>)
+              (T <TELL "The door is already held shut by the bar." CR>)>)
+       (<VERB? KNOCK>
+        <COND (,MD-UNDERBRIDGE-OPEN
+               <TELL "It only sounds from the side your hand is on. With the way open you could just call through." CR>)
+              (T <TELL "The thick latch sends back a lower knock of its own." CR>)>)>>

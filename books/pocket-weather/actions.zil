@@ -347,7 +347,13 @@
 	 <COND (<IN? ,SPOON ,KITCHEN> <TELL " You may borrow the spoon.">)>
 	 <TELL " Ask him about the forecast, yesterday, or a promise." CR>)>)
 	 (<VERB? TELL>
-	 <COND (<EQUAL? ,PRSI ,YESTERDAY>
+	 <COND (<AND <EQUAL? ,PRSI ,FORECAST> ,PW-DOUGH-PENDING>
+                 <TELL "Pip opens one hand as if it held a warm stone. “Give the dough a little warmth, not a gale. You can leave some for Tansy, too. Same on the roof: a little rain in the garden, not all the rain everywhere.”" CR>)
+                (<AND <EQUAL? ,PRSI ,FORECAST> ,PW-DOUGH-RISEN>
+                 <TELL "Pip dusts his fingers on his apron. “The cloth lifted by itself. No need to order it up any farther. The roots don’t need all the rain at once, either.”" CR>)
+                (<AND <EQUAL? ,PRSI ,FORECAST> ,PW-DOUGH-SANK>
+                 <TELL "Pip sets his bowl upside down. “I can wait. Cold dough isn't going to become bread just because you tell it to hurry. The garden only needs a little rain. We can take enough care to get it there.”" CR>)
+                 (<EQUAL? ,PRSI ,YESTERDAY>
 	        <COND (,AGREED
 	               <TELL "“I baked another batch today,” says " D ,PIP ", counting with a knuckle. “This time I made enough for the cloud.”" CR>)
 	              (,REPORT-READ
@@ -1682,7 +1688,13 @@
  <COND (<VERB? EXAMINE>
         <TELL "Tansy counts the holes with her thumb, never with the needle. The wind pulled the sail out of one child’s hands before she stitched the thick red line across it." CR> <RTRUE>)
        (<VERB? TELL>
-        <COND (,PW-SHADE-DESTINATION
+        <COND (,PW-LINING-PENDING
+               <TELL "Tansy shakes her head without looking up from the needle. “Don't shut the loft to keep it warm. Wet cloth needs a way out for the damp.”" CR>)
+              (,PW-LINING-DRY
+               <TELL "Tansy bites through a short thread. “The cloth dried without pulling. Good. I won't have to make the sail smaller to fit it.”" CR>)
+              (,PW-LINING-STICKY
+               <TELL "Tansy shakes out the paper pattern. “Two wet folds are still stuck. The sail will hold its shape if you give the air somewhere to go, not if you pull harder.”" CR>)
+              (,PW-SHADE-DESTINATION
                <TELL "Tansy tips her head toward the line without lifting her needle. “Hear that? If you can hear the wire, the seat is still moving.”" CR>)
               (<IN? ,PW-SHADE-BODY ,PW-HALFWAY-BRACKET>
                <TELL "“The halfway stop is for changing your mind,” says Tansy. She pulls a stitch tight. “Not everyone wants to go all the way across just because the wind does.”" CR>)
@@ -2155,3 +2167,150 @@
         <TELL "One end bridges the soil without knocking it into the gutter. You could cross without putting a foot on any of the roots." CR> <RTRUE>)
        (<VERB? CROSS>
         <TELL "You go across without scattering the loose earth. Under the far end there are enough small spaces for a bug to go the same way." CR> <RTRUE>)>>
+
+;"Two jobs can be left running in the same air, with different needs."
+<GLOBAL PW-AIR-BREATHING <>>
+<GLOBAL PW-AIR-ROUTE 0>
+<GLOBAL PW-DOUGH-PENDING <>>
+<GLOBAL PW-DOUGH-RISEN <>>
+<GLOBAL PW-DOUGH-SANK <>>
+<GLOBAL PW-LINING-PENDING <>>
+<GLOBAL PW-LINING-DRY <>>
+<GLOBAL PW-LINING-STICKY <>>
+
+<ROUTINE PW-AIR-FOR-DOUGH? ()
+ <AND ,PW-AIR-BREATHING <NOT <EQUAL? ,PW-AIR-ROUTE 2>>>>
+
+<ROUTINE PW-AIR-FOR-LINING? ()
+ <AND ,PW-AIR-BREATHING <NOT <EQUAL? ,PW-AIR-ROUTE 1>> <FSET? ,PW-HIGH-SHUTTER ,OPENBIT>>>
+
+<ROUTINE I-PW-AIR-TAIL ()
+ <DISABLE <INT I-PW-AIR-TAIL>>
+ <SETG PW-AIR-BREATHING <>>
+ <COND (<EQUAL? ,HERE ,PW-BELLOWS-LANDING ,PW-AIR-DIAL ,PW-COLD-CRAWL>
+        <TELL CR "The last of the warm air lets go of the pipe. Cold comes back all at once." CR> <RTRUE>)>
+ <RFALSE>>
+
+<ROUTINE I-PW-DOUGH-LIFT ()
+ <DISABLE <INT I-PW-DOUGH-LIFT>>
+ <SETG PW-DOUGH-PENDING <>>
+ <COND (<PW-AIR-FOR-DOUGH?>
+        <SETG PW-DOUGH-RISEN T>
+        <COND (<EQUAL? ,HERE ,PW-DOUGH-NOOK ,PW-WARM-STEP>
+               <TELL CR "The cloth cover lifts a thumb's width. Underneath, the dough has risen without tearing its skin." CR> <RTRUE>)
+              (<EQUAL? ,HERE ,KITCHEN>
+               <TELL CR "Pip puts his spoon down. “Listen. No flapping. That's a good rise.”" CR> <RTRUE>)>)
+       (T <SETG PW-DOUGH-SANK T>
+          <COND (<EQUAL? ,HERE ,PW-DOUGH-NOOK ,PW-WARM-STEP>
+                 <TELL CR "The cover falls slack on the slate. The dough can be coaxed into another rise when the pipe is warm." CR> <RTRUE>)>)>
+ <RFALSE>>
+
+<ROUTINE I-PW-LINING-SETTLES ()
+ <DISABLE <INT I-PW-LINING-SETTLES>>
+ <SETG PW-LINING-PENDING <>>
+ <COND (<PW-AIR-FOR-LINING?>
+        <SETG PW-LINING-DRY T>
+        <COND (<EQUAL? ,HERE ,PW-CLOTH-LOFT ,PW-SEAM-BRIDGE>
+               <TELL CR "A corner of the lining lifts from its own weight and settles back dry. From the stitching room Tansy calls, “Leave it a hand's width, not a mile.”" CR> <RTRUE>)>)
+       (T <SETG PW-LINING-STICKY T>
+          <COND (<EQUAL? ,HERE ,PW-CLOTH-LOFT ,PW-SEAM-BRIDGE>
+                 <TELL CR "Two folds stick together. They will still come apart, but they won't dry unless the warm air has somewhere to go." CR> <RTRUE>)>)>
+ <RFALSE>>
+
+<ROUTINE PW-WARM-STEP-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <TELL "The old stones retain their bake heat. A low ledge holds the air under your feet; you can see the dough nook to the west and hear the bellows to the east. The cinder stair goes north.">
+        <COND (<PW-AIR-FOR-DOUGH?> <TELL " The edge of the step feels warm through your shoes.">)
+              (T <TELL " The ledge catches no heat at present.">)>
+        <CRLF>)>>
+
+<ROUTINE PW-WARM-STONES-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The stones belong to the old oven. They stay warm after the oven goes quiet, but only the bellows can send that warmth round the corner." CR> <RTRUE>)
+       (<VERB? RUB>
+        <COND (,PW-AIR-BREATHING <TELL "You can feel the warm air rising between two stones, separate from their baked warmth." CR>)
+              (T <TELL "The sides are warm to the touch; the air in between is still." CR>)> <RTRUE>)>>
+
+<ROUTINE PW-WHITE-BELLOWS-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The bellows pushes air over the outside of the oven stones, safely away from fire. It can give one breath before the lining closes again." CR> <RTRUE>)
+       (<VERB? MOVE PUSH>
+        <COND (,PW-AIR-BREATHING
+               <TELL "You try the handle; there's too much pressure to give it another breath yet." CR>)
+              (T <SETG PW-AIR-BREATHING T>
+                 <ENABLE <QUEUE I-PW-AIR-TAIL 14>>
+                 <TELL "The white folds open and squeeze shut. A long warm breath takes the clay line." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-PROOFING-SLATE-F ()
+ <COND (<VERB? EXAMINE LOOK-ON>
+        <COND (,PW-DOUGH-RISEN <TELL "The dough has lifted the cloth without tearing its skin. There is no need to prod it again." CR>)
+              (,PW-DOUGH-PENDING <TELL "The slate holds its own heat. The dough moves so slowly you have to turn away and look back to see it." CR>)
+              (,PW-DOUGH-SANK <TELL "The cloth lies slack against the dough. It can rise again if you let it warm up." CR>)
+              (T <TELL "The cold slate holds a ball of dough under a cloth. Pushing the slate a little nearer the air will give it just enough warmth." CR>)>
+        <RTRUE>)
+       (<VERB? PUSH>
+        <COND (,PW-DOUGH-RISEN <TELL "The dough is ready. You leave it the space it has made." CR>)
+              (,PW-DOUGH-PENDING <TELL "The dough is doing what it can. Another push will not make it rise faster." CR>)
+              (T <SETG PW-DOUGH-PENDING T>
+                 <SETG PW-DOUGH-SANK <>>
+                 <ENABLE <QUEUE I-PW-DOUGH-LIFT 4>>
+                 <TELL "You slide the slate a finger nearer the pipe. The cloth barely stirs." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-CLAY-PIPE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The branches aren't equal: the wide branch takes more air, but leaving both open supplies both rooms gently." CR> <RTRUE>)
+       (<VERB? LISTEN RUB>
+        <COND (<AND ,PW-DOUGH-PENDING ,PW-LINING-PENDING>
+               <TELL "The low branch breathes against the proofing cloth. The high branch lifts the edge of the sail. You can hear both at once, but they do not keep time together." CR>)
+              (,PW-AIR-BREATHING <TELL "A low sound like blowing across a mug travels where the damper is open." CR>)
+              (T <TELL "Only the far end of the pipe clicks as the clay cools." CR>)> <RTRUE>)>>
+
+<ROUTINE PW-FORKED-DAMPER-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<EQUAL? ,PW-AIR-ROUTE 1> <TELL "Only the dough branch is open." CR>)
+              (<EQUAL? ,PW-AIR-ROUTE 2> <TELL "Only the loft branch is open." CR>)
+              (T <TELL "Both branches are open. Each gets a little of any warm air from the bellows." CR>)> <RTRUE>)
+       (<VERB? SPIN TURN>
+        <SETG PW-AIR-ROUTE <MOD <+ ,PW-AIR-ROUTE 1> 3>>
+        <COND (<EQUAL? ,PW-AIR-ROUTE 1> <TELL "The damper favors the dough now. It shuts the drying loft out." CR>)
+              (<EQUAL? ,PW-AIR-ROUTE 2> <TELL "The damper favors the loft now; nothing will get to the dough." CR>)
+              (T <TELL "You center the fork. Both branches can take some of the breath." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-HIGH-SHUTTER-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT> <TELL "It stands open above the cloth. Only the damp goes out; the frame keeps the lining in." CR>)
+              (T <TELL "The shutter closes over the top edge of the cloth. There is no way for damp to leave the loft while it is shut." CR>)> <RTRUE>)
+       (<VERB? OPEN>
+        <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT> <TELL "It is already open as far as the stop will let it go." CR>)
+              (T <FSET ,PW-HIGH-SHUTTER ,OPENBIT>
+                 <TELL "You open the high shutter. A bright strip of sky appears, well clear of the lining." CR>)>
+        <RTRUE>)
+       (<VERB? CLOSE>
+        <COND (<NOT <FSET? ,PW-HIGH-SHUTTER ,OPENBIT>> <TELL "The shutter is already shut." CR>)
+              (T <FCLEAR ,PW-HIGH-SHUTTER ,OPENBIT>
+                 <TELL "You close the high shutter. The loft feels snug, but the damp has nowhere to go." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-SAIL-LINING-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <COND (,PW-LINING-DRY <TELL "The lining is dry all the way through. Its softest fold lies flat beside the stitches." CR>)
+              (,PW-LINING-PENDING <TELL "The stretched lining feels cool where the damp still has to escape." CR>)
+              (,PW-LINING-STICKY <TELL "Two folds still cling. Leave the frame stretched and give the damp somewhere to go." CR>)
+              (T <TELL "The folds are cool and clinging. Pulling the long edge could spread it across the frame." CR>)> <RTRUE>)
+       (<VERB? MOVE>
+        <COND (,PW-LINING-DRY <TELL "There is nothing to pull now. The edge will stay straight." CR>)
+              (,PW-LINING-PENDING <TELL "The cloth is already spread. Give the air time to go right through it." CR>)
+              (T <SETG PW-LINING-PENDING T>
+                 <SETG PW-LINING-STICKY <>>
+                 <ENABLE <QUEUE I-PW-LINING-SETTLES 6>>
+                 <TELL "You pull the long edge until every wet fold has somewhere to lie." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-THREAD-BRIDGE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The seam is wide enough for two people to pass if each lets the other know they are coming." CR> <RTRUE>)
+       (<VERB? LISTEN>
+        <TELL "You hear a spoon on one side and a thimble on the other. They keep different time." CR> <RTRUE>)>>
