@@ -782,6 +782,49 @@ copy outside Blackwood.
 Score: 68 of 68 points, in 147 moves.
 Rank: Sanitarium Survivor.
 
+OPTIONAL SCENE: The sound behind the bell
+-----------------------------------------
+Start a new game for this separate route.
+
+> south
+The old road widens under a pitched ticket roof. A stamped brass rail runs through the
+little hatch. Paths: east to Vehicle Wash; south to Waiting Shelter; north to
+Sanitarium Gate.
+
+> east
+The wash drain has gathered leaves in the exact shape of a wheel. A metal trough is
+welded to the side. Paths: west to Ticket Lodge; east to Covered Walk; south to Lamp
+Niche.
+
+> east
+Under the awning is a rusty hook high enough for a conductor's hand. Paths: west to
+Vehicle Wash; south to Stile Yard.
+A canvas hood has caught on the rusty hook.
+
+> pull canvas hood
+The fabric comes away in one piece. It is lined in bright red and bears a sewn name:
+Nell. Somebody made a cheerful thing for a place no one liked.
+
+> south
+The upright of the boundary stile is smooth except for an iron counter set into the
+wood. Paths: west to Lamp Niche; north to Covered Walk; south to Boundary Bell.
+
+> south
+Buddleia has grown into the mouth of the boundary bell. Its longest branch brushes the
+clapper in the wind. Paths: west to Stable Store; north to Stile Yard; northeast to
+Wood Pile.
+
+> listen
+Two soft ringing strokes carry inland. You hear nothing back. Perhaps the tree has
+been calling with that bell for years.
+
+> put canvas hood on boundary bell
+You fold the hood around the clapper. The branch still moves, but the bell can't ring.
+
+> listen
+With the bell muffled, you hear three small knocks from below the wall. Then a child's
+voice, too low to make out. The pause after it is long enough for someone to answer.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -1191,11 +1234,13 @@ walking stick.
 Covered Walk
 ~~~~~~~~~~~~
 > east
-A canvas hood has caught on a rusty hook high enough for a conductor's hand. Paths:
-west to Vehicle Wash; south to Stile Yard.
+Under the awning is a rusty hook high enough for a conductor's hand. Paths: west to
+Vehicle Wash; south to Stile Yard.
+A canvas hood has caught on the rusty hook.
 
 > examine canvas hood
-The hood swung forward to keep rain off the ticket checker. It can be drawn clear.
+The hood swung forward to keep rain off the ticket checker. It can be drawn clear. The
+red lining is thick enough to muffle a bell.
 
 Lamp Niche
 ~~~~~~~~~~
@@ -1228,13 +1273,24 @@ The left columns are times. Next to them someone has sketched where the vans wai
 Boundary Bell
 ~~~~~~~~~~~~~
 > south
-Buddleia has grown into the mouth of the boundary bell, and long fingers of it brush
-the clapper in the wind. Paths: west to Stable Store; north to Stile Yard; northeast
-to Wood Pile.
+Buddleia has grown into the mouth of the boundary bell. Its longest branch brushes the
+clapper in the wind. Paths: west to Stable Store; north to Stile Yard; northeast to
+Wood Pile.
 
 > examine boundary bell
 The bell hangs over the last stretch of wall. The tongue is barely clear of the
-budding branch.
+budding branch. A fold of thick cloth between the tongue and the rim would keep them
+from touching.
+
+Wood Pile
+~~~~~~~~~
+> ne
+Lengths of rain-dark timber lie under the narrow overhang, held clear of the ground by
+a wooden block. Paths: north to Porter's Booth; southwest to Boundary Bell; down to
+Back Wall.
+
+> examine wooden block
+The bottom block was cut from the old gatepost; a different stain appears at one edge.
 
 Stable Store
 ~~~~~~~~~~~~
@@ -1246,16 +1302,6 @@ You can reach an iron tag here.
 > examine iron tag
 This tag says HOLD FOR SISTER. One corner bears a triangle impressed by a tracing
 press.
-
-Wood Pile
-~~~~~~~~~
-> south
-Lengths of rain-dark timber lie under the narrow overhang, held clear of the ground by
-a wooden block. Paths: north to Porter's Booth; southwest to Boundary Bell; down to
-Back Wall.
-
-> examine wooden block
-The bottom block was cut from the old gatepost; a different stain appears at one edge.
 
 Sewing Room
 ~~~~~~~~~~~
@@ -1316,7 +1362,7 @@ ruining the seat.
 
 Ironing Bay
 ~~~~~~~~~~~
-> east
+> west
 A crease in the white cloth follows a dead-straight line of salt. Paths: west to Press
 Room; east to Repair Alcove; south to Button Shop.
 
@@ -1354,7 +1400,7 @@ It is a copy of the release tally, made before the original was filed.
 
 Lockers Landing
 ~~~~~~~~~~~~~~~
-> south
+> ne
 Warm air from the lower doors has warped a thin bent panel outward. Paths: north to
 Soap Vault; southwest to Drying Rig; up to Hearing Corridor.
 
@@ -1412,7 +1458,7 @@ the end.
 
 Negative Store
 ~~~~~~~~~~~~~~
-> east
+> west
 The black drawer is warped where its tongue meets the light-tight case. Paths: west to
 Proof Chamber; east to Film Bath.
 
@@ -1438,6 +1484,16 @@ wire. Paths: west to Still Room; north to Film Bath; northeast to Sealed Records
 > examine iron wire
 The coil is stretched just tight enough to respond to a light knock.
 
+Sealed Records
+~~~~~~~~~~~~~~
+> ne
+Two shelves remain. The high one carries a fat torn sleeve, crushed once across the
+middle. Paths: north to Trace Alcove; southwest to Tang Landing; up to Evening Room.
+
+> examine torn sleeve
+A proof is filed loose without its carrier. The slanted tear would match an old
+photograph.
+
 Still Room
 ~~~~~~~~~~
 > east
@@ -1447,16 +1503,6 @@ Landing.
 
 > examine warm card
 The scale is marked twice, once in degrees and again in elapsed breaths.
-
-Sealed Records
-~~~~~~~~~~~~~~
-> south
-Two shelves remain. The high one carries a fat torn sleeve, crushed once across the
-middle. Paths: north to Trace Alcove; southwest to Tang Landing; up to Evening Room.
-
-> examine torn sleeve
-A proof is filed loose without its carrier. The slanted tear would match an old
-photograph.
 
 Evening Room
 ~~~~~~~~~~~~
@@ -1469,6 +1515,43 @@ Sealed Records.
 The little ceramic holder has two handles to let it be passed without touching hot
 metal.
 
+Seed House
+~~~~~~~~~~
+> north
+Seed cups stand in a green tray under the last intact pane of the roof. Paths: west to
+Cloister Seat; south to Evening Room.
+
+> examine green tray
+The half lid covers the dry end of the tray. A folded sleeve catches in its closing
+lip.
+
+Cloister Seat
+~~~~~~~~~~~~~
+> west
+Dark chalk shows beneath the wooden seat. The writing faces the underside, sheltered
+from the rain. Paths: west to Sundial Walk; east to Seed House.
+
+> examine wooden seat
+Most chalk would wipe straight off. This line is protected below the rounded edge.
+
+Sundial Walk
+~~~~~~~~~~~~
+> west
+An ivy leaf lies dry on one wide stone. A carved sundial stands crooked beside it.
+Paths: east to Cloister Seat; south to Rain Court; up to Overgrown Garden.
+
+> examine carved sundial
+The dial plate rotates on a small brass pin. There are no graduated hours.
+
+Rain Court
+~~~~~~~~~~
+> south
+An iron chain hangs from the short rain pipe, its old lead collar splashed over the
+masonry. Paths: east to Letter Bench; north to Sundial Walk; south to Night Shelter.
+
+> examine iron chain
+The chain is knotted at a height that can be reached with a short arm.
+
 Letter Bench
 ~~~~~~~~~~~~
 > west
@@ -1479,43 +1562,6 @@ You can reach a yellow envelope here.
 > examine yellow envelope
 A room number appears where the return address should be. Only a patient's initials
 were allowed on the outer face.
-
-Rain Court
-~~~~~~~~~~
-> west
-An iron chain hangs from the short rain pipe, its old lead collar splashed over the
-masonry. Paths: east to Letter Bench; north to Sundial Walk; south to Night Shelter.
-
-> examine iron chain
-The chain is knotted at a height that can be reached with a short arm.
-
-Sundial Walk
-~~~~~~~~~~~~
-> north
-An ivy leaf lies dry on one wide stone. A carved sundial stands crooked beside it.
-Paths: east to Cloister Seat; south to Rain Court; up to Overgrown Garden.
-
-> examine carved sundial
-The dial plate rotates on a small brass pin. There are no graduated hours.
-
-Cloister Seat
-~~~~~~~~~~~~~
-> east
-Dark chalk shows beneath the wooden seat. The writing faces the underside, sheltered
-from the rain. Paths: west to Sundial Walk; east to Seed House.
-
-> examine wooden seat
-Most chalk would wipe straight off. This line is protected below the rounded edge.
-
-Seed House
-~~~~~~~~~~
-> east
-Seed cups stand in a green tray under the last intact pane of the roof. Paths: west to
-Cloister Seat; south to Evening Room.
-
-> examine green tray
-The half lid covers the dry end of the tray. A folded sleeve catches in its closing
-lip.
 
 Night Shelter
 ~~~~~~~~~~~~~
@@ -1548,5 +1594,6 @@ The knot is split so that one side can be opened without disturbing the other.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackwood-horror/test/test_walkthrough_expansion.lua
+  books/blackwood-horror/test/test_walkthrough_hood.lua
   books/blackwood-horror/test/test_walkthrough_regressions.lua
   books/blackwood-horror/test/test_walkthrough_story.lua

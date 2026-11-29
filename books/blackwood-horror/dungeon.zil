@@ -250,7 +250,7 @@
 
 <ROOM BH-COVERED-WALK
  (IN ROOMS) (DESC "Covered Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "A canvas hood has caught on a rusty hook high enough for a conductor's hand. Paths: west to Vehicle Wash; south to Stile Yard.")
+ (LDESC "Under the awning is a rusty hook high enough for a conductor's hand. Paths: west to Vehicle Wash; south to Stile Yard.")
  (WEST TO BH-VEHICLE-WASH)
  (SOUTH TO BH-STILE-YARD)>
 
@@ -291,7 +291,7 @@
 
 <ROOM BH-BOUNDARY-BELL
  (IN ROOMS) (DESC "Boundary Bell") (FLAGS RLANDBIT ONBIT)
- (LDESC "Buddleia has grown into the mouth of the boundary bell, and long fingers of it brush the clapper in the wind. Paths: west to Stable Store; north to Stile Yard; northeast to Wood Pile.")
+ (ACTION BH-BOUNDARY-BELL-F)
  (WEST TO BH-STABLE-STORE)
  (NORTH TO BH-STILE-YARD)
  (NE TO BH-WOOD-PILE)>
@@ -1727,7 +1727,7 @@
 
 <OBJECT BH-COVERED-WALK-PROP
  (IN BH-COVERED-WALK) (DESC "canvas hood") (SYNONYM HOOD FABRIC) (ADJECTIVE CANVAS)
- (FLAGS NDESCBIT) (ACTION BH-COVERED-WALK-PROP-F)>
+ (FDESC "A canvas hood has caught on the rusty hook.") (FLAGS TAKEBIT) (ACTION BH-COVERED-WALK-PROP-F)>
 
 <OBJECT BH-WAITING-SHELTER-PROP
  (IN BH-WAITING-SHELTER) (DESC "oak bench") (SYNONYM BENCH SEAT SEATS) (ADJECTIVE OAK)
@@ -1751,7 +1751,7 @@
 
 <OBJECT BH-BOUNDARY-BELL-PROP
  (IN BH-BOUNDARY-BELL) (DESC "boundary bell") (SYNONYM BELL BUDDLEIA) (ADJECTIVE BOUNDARY)
- (FLAGS NDESCBIT) (ACTION BH-BOUNDARY-BELL-PROP-F)>
+ (FLAGS NDESCBIT OPENBIT) (ACTION BH-BOUNDARY-BELL-PROP-F)>
 
 <OBJECT BH-WOOD-PILE-PROP
  (IN BH-WOOD-PILE) (DESC "wooden block") (SYNONYM BLOCK GATEPOST) (ADJECTIVE WOODEN)

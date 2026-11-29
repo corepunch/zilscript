@@ -134,13 +134,42 @@
  <COND (<VERB? EXAMINE> <TELL "A painted cup and the initials N.V. show on opposite faces of the token." CR>)
        (<VERB? RUB> <TELL "You can make out two chips along its rim. This is the sort of cafe tally staff turned over at the start and end of a shift." CR>)>>
 
+<GLOBAL SN-GRATE-LATCHED <>>
+
+<ROUTINE SN-GRATE-F (CTX)
+ <COND (<EQUAL? .CTX ,M-LOOK>
+        <TELL "A floor grate sags a little at the middle. ">
+        <COND (,SN-GRATE-LATCHED <TELL "Its metal is quiet; you can just hear a note on the other side of the east wall. ">)
+              (T <TELL "It gives a low hum; the worn middle looks just loose enough to move under a boot. ">)>
+        <TELL "Ways lead west to Gauge Room and east to Bell Wire Desk." CR>
+        <RTRUE>)>>
+
 <ROUTINE SN-GRATE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The grate is hung on two steel straps, leaving room underneath for the old signalling conduit." CR>)
-       (<VERB? KNOCK> <TELL "Three sharp taps go down the straps. Two come back from the right and one, much later, from below." CR>)>>
+ <COND (<VERB? EXAMINE>
+        <TELL "The grate is hung on two steel straps, leaving room underneath for the old signalling conduit. The near strap has a flat patch polished by boots." CR>)
+       (<VERB? LOOK-UNDER>
+        <TELL "A contact lies a finger's breadth below the grate. A wire runs from it east under the wall." CR>)
+       (<VERB? KNOCK> <TELL "Three sharp taps go down the straps. Two come back from the right and one, much later, from below." CR>)
+       (<VERB? LISTEN>
+        <COND (,SN-GRATE-LATCHED <TELL "The grate's hum is gone. A thin ringing carries east along the wire." CR>)
+              (T <TELL "The unloaded grate hums on its straps, too low to be a bell." CR>)>)
+       (<VERB? CROSS>
+        <COND (,SN-GRATE-LATCHED
+               <TELL "You cross the grate again. The contact is still down; the note is coming from further along the wire." CR>)
+              (T <SETG SN-GRATE-LATCHED T>
+                 <TELL "At the middle of the grate your weight lowers it just enough. A contact clicks shut. The sound stops underfoot and starts again on the other side of the east wall." CR>)>)>>
 
 <ROUTINE SN-LENGTH-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The clamp can pivot to grip either one conductor or both. Setting it across both would short the return path." CR>)
-       (<VERB? SPIN> <TELL "You lift the jaw and swing it onto the bare conductor. The buzz at the desk stops; something unmistakably metallic keeps ringing down the rail." CR>)>>
+       (<VERB? LISTEN>
+        <COND (,SN-GRATE-LATCHED <TELL "A high note comes from the clamp's bare conductor, above the steady buzz." CR>)
+              (T <TELL "Only the steady buzz of the desk transformer." CR>)>)
+       (<VERB? SPIN>
+        <TELL "You lift the jaw and swing it onto the bare conductor. The buzz at the desk stops; something unmistakably metallic keeps ringing down the rail." CR>
+        <COND (,SN-GRATE-LATCHED
+               <SETG SN-GRATE-LATCHED <>>
+               <TELL "For a moment the wire carries the sound of your boots on the grate. A single step comes back a beat later, from far below. Whoever answered waited for you to stop." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE SN-PROOFTAP-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The bell has one hammer and two different stop blocks, giving it an alarm and an answer." CR>)
@@ -457,11 +486,15 @@
  (<EQUAL? ,HERE ,SN-GRATE>
   <CHOICE "station.annex.grate.examine" "Examine the floor grate" "examine floor grate" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.grate.act" "Knock on the floor grate" "knock on floor grate" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.grate.under" "Look beneath the grate" "look under floor grate" ,CHOICE-INVESTIGATE 65>
+  <CHOICE "station.annex.grate.cross" "Walk across the grate" "walk across floor grate" ,CHOICE-INTERACT 67>
   <CHOICE "station.annex.grate.west" "Go to Gauge Room" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.grate.east" "Go to Bell Wire Desk" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,SN-LENGTH>
   <CHOICE "station.annex.length.examine" "Examine the wire clamp" "examine wire clamp" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.length.act" "Turn the wire clamp" "turn wire clamp" ,CHOICE-INTERACT 60>
+  <COND (,SN-GRATE-LATCHED
+         <CHOICE "station.annex.length.listen" "Listen to the thin ringing at the clamp" "listen to wire clamp" ,CHOICE-INVESTIGATE 66>)>
   <CHOICE "station.annex.length.west" "Go to Acoustic Walk" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.length.north" "Go to Anechoic Stair" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.length.sw" "Go to Cloak Gallery" "sw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">

@@ -17,6 +17,17 @@ ALT_TEST = {
     "station-minus-one": "test_walkthrough_reader.lua",
     "the-water-that-answers": "test_walkthrough_investigation.lua",
 }
+OPTIONAL_SCENES = {
+    "station-minus-one": ("The contact under the grate",
+        ["east", "east", "look under floor grate", "walk across floor grate",
+         "east", "listen", "turn wire clamp"],
+        "Whoever answered waited for you to stop."),
+    "blackwood-horror": ("The sound behind the bell",
+        ["south", "east", "east", "pull canvas hood", "south", "south",
+         "listen", "put canvas hood on boundary bell", "listen"],
+        "three small knocks"),
+}
+
 PROTOTYPES = {
     "mh3": ("Murderworld! — Behind the Sky", "test_walkthrough.lua",
             ["north", "listen to outlet", "squeeze through outlet", "turn cue dial", "down",
@@ -104,6 +115,20 @@ def generate(lua, directory, measured):
         if route is None:
             raise RuntimeError(f"{directory}: no unbroken solved main route")
         observations = capture(lua, directory, [t for t in tests if t != main_script], temp / "atlas.json")
+        optional_scene = None
+        if directory.name in OPTIONAL_SCENES:
+            name, actions, payoff = OPTIONAL_SCENES[directory.name]
+            scene_script = temp / "optional.lua"
+            module = str(directory).replace("/", ".") + "." + directory.name
+            commands = ", ".join(json.dumps(c) for c in actions)
+            scene_script.write_text(
+                f'local w = require("tests.story_walk").new("{module}")\nw:play({{{commands}}})\n'
+                f'assert(w.output:find({json.dumps(payoff)}, 1, true), w.output)\n',
+                encoding="utf-8",
+            )
+            scene, = capture(lua, directory, [scene_script], temp / "optional.json")
+            optional_scene = (name, scene["events"])
+
     room_samples = atlas(core + observations)
     if not proto:
         expected, objects, multi = measured[directory.name]
@@ -123,6 +148,12 @@ def generate(lua, directory, measured):
              pretty(route["opening"]), ""]
     for event in route["events"]:
         lines.extend(["> " + event["command"], pretty(event["response"]), ""])
+    if optional_scene:
+        name, events = optional_scene
+        lines.extend(["OPTIONAL SCENE: " + name, "-" * (16 + len(name)),
+                      "Start a new game for this separate route.", ""])
+        for event in events:
+            lines.extend(["> " + event["command"], pretty(event["response"]), ""])
     lines.extend(["ROOM SAMPLER", "------------",
                   "These are separate visits recorded by the playtests, not one command sequence.",
                   "Each excerpt shows arrival and, where captured, one object interaction.", ""])

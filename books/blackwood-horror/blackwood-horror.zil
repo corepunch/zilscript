@@ -24,7 +24,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<GLOBAL SNAPSHOT-LAYOUT "blackwood-horror:expanded-1">
+<GLOBAL SNAPSHOT-LAYOUT "blackwood-horror:expanded-2">
 <INSERT-FILE "exposure">
 
 ;"Book-specific overrides"

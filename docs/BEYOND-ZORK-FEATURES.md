@@ -138,6 +138,8 @@ story state, as in [Station's window scene](../books/station-minus-one/sn-annex.
 
 ### Physical tools, magic and a persistent map
 
+For a deeper source trace of the rug and a practical authoring recipe, see [Beyond Zork: things that behave like things](BEYOND-ZORK-THINGS.md).
+
 | Feature | Relevant original behavior | Reuse decision |
 | --- | --- | --- |
 | Objects are usable world state | A portable object can preserve contents, become a surface or vehicle, conceal secondary objects, change location, or expose a clue only to handling. The rug both supports items on top and has a separately modeled underneath. Carrying, capacity, light and closure are tested rather than faked by prose. The giant onion can be rolled in different directions; it is not a stationary decorative puzzle prompt. | **Adopt first.** One distinctive fixture or tool with two sensible uses and state-aware examination beats several unrelated decorative nouns. Preserve meaningful fallback behaviors (put, recover, close, examine in current context). |

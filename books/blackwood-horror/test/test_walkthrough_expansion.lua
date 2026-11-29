@@ -5,6 +5,12 @@ local reset = "SANITARIUM_GATE"
 local starts = { {"SANITARIUM_GATE","south","BH_TICKET_LODGE"}, {"STAFF_QUARTERS","up","BH_LAUNDRY_PORCH"}, {"OBSERVATION_DECK","up","BH_EXAMINATION_ANNEX"}, {"OVERGROWN_GARDEN","down","BH_SUNDIAL_WALK"} }
 local opposite = {north="south",south="north",east="west",west="east",up="down",down="up",
                   ne="sw",sw="ne",nw="se",se="nw",["in"]="out",out="in"}
+local function ordered_links(links)
+  local dirs = {}
+  for dir in pairs(links) do dirs[#dirs+1] = dir end
+  table.sort(dirs)
+  return ipairs(dirs)
+end
 local data, graph = {}, {}
 for _, row in ipairs(config) do
   data[row[1]], graph[row[1]] = row, row.links
@@ -33,7 +39,8 @@ local function go(w, code)
       end
       return
     end
-    for direction, destination in pairs(graph[origin] or {}) do
+    for _, direction in ordered_links(graph[origin] or {}) do
+      local destination = graph[origin][direction]
       if not seen[destination] then
         seen[destination] = true
         local next_path = {table.unpack(path)}
@@ -77,7 +84,8 @@ for _, row in ipairs(config) do
   assert(prose:find(done,1,true) or (blocked ~= "" and prose:find(blocked,1,true)),
          operation.." didn't reach its object there: "..prose)
   exercised = exercised + 1
-  for dir, dest in pairs(row.links) do
+  for _, dir in ordered_links(row.links) do
+    local dest = row.links[dir]
     local card = apply_card(walk,dir)
     local move = walk:command(card)
     assert(walk.env.HERE == walk.env[dest],name .. " " .. dir .. ": " .. move)
