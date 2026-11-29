@@ -148,3 +148,48 @@
                <TELL "“Wait till you're level,” Salma says. She keeps her eyes on the uprights, not on you." CR>)
               (T <TELL "Salma tries a flake of chalk against her thumbnail; it powders white. “I need a fresh mark on the upper beam, not a guess made in the dark.”" CR>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
+
+<OBJECT MD-EDDA (IN MD-BELL-BENCH) (DESC "Edda")
+ (SYNONYM EDDA CARPENTER) (ADJECTIVE CLINIC)
+ (FLAGS ACTORBIT ARTICLEBIT) (ACTION MD-EDDA-F)>
+
+<ROUTINE MD-EDDA-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? EXAMINE>>
+        <TELL "Edda uses the side of her hand to test a surface, like someone who has learned not to put splinters where she grips a tool." CR>)
+       (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? TELL HELLO>>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <COND (<EQUAL? ,PRSI ,MD-PRACTICE-BELL ,MD-FELT-PAD>
+               <TELL "“It's not the sound we want to lose,” Edda says. “Just the bite at the end of it. Try a crescent of felt inside the bell.”" CR>)
+              (<EQUAL? ,PRSI ,MD-REHEARSAL-CURTAIN>
+               <TELL "“The curtain isn't a door. It's insurance against a big voice being the only one you hear.”" CR>)
+              (T
+               <TELL "Edda sets her palm against the wall. “Try the little bell, not an alarm bell. We're teaching the clinic how to walk out, not how to bolt.”" CR>)>)
+       (<AND <EQUAL? ,PRSI ,MD-EDDA> <VERB? MD-SHOW GIVE>>
+        <COND (<NOT <EQUAL? ,PRSO ,MD-PRACTICE-BELL>>
+               <TELL "Edda wipes her hands, then waits to see what you mean to do with " THE ,PRSO ,PERIOD>)
+              (<VERB? GIVE>
+               <TELL "“Don't give it to me. I've got a grown-up reach.” Edda points low. “Let Mina decide what she can ring herself.”" CR>)
+              (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
+               <TELL "Edda traces the crescent with a finger just short of touching it. “Now try a ring here. Can you hear anything afterwards?”" CR>)
+              (T <TELL "Edda leans just far enough to see the bare rim. “That edge will scream. Put the felt pad in first.”" CR>)>)>>
+
+<OBJECT MD-MINA (IN MD-COMMON-LANDING) (DESC "Mina")
+ (SYNONYM MINA GIRL) (ADJECTIVE PATIENT)
+ (FLAGS ACTORBIT ARTICLEBIT) (ACTION MD-MINA-F)>
+
+<ROUTINE MD-MINA-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-MINA> <VERB? EXAMINE>>
+        <TELL "Mina has put one foot on the green stripe and one off. She seems to be trying out how far apart two people ought to stand." CR>)
+       (<AND <EQUAL? ,PRSO ,MD-MINA> <VERB? TELL HELLO>>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <COND (<IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
+               <TELL "Mina looks up at the bell hook. “When they hear it, I'll wait here. Otherwise they'll follow whoever makes the most noise.”" CR>)
+              (,MD-PRACTICE-HEARD
+               <TELL "“I could hear my feet again afterwards.” Mina puts both feet on the line. “That's the kind I can ring.”" CR>)
+              (T <TELL "“The last bell made everyone run.” She leans into the green stripe. “I didn't know which feet to follow.”" CR>)>)
+       (<AND <EQUAL? ,PRSI ,MD-MINA> <VERB? MD-SHOW GIVE>>
+        <COND (<NOT <EQUAL? ,PRSO ,MD-PRACTICE-BELL>>
+               <TELL "Mina studies it from her side of the stripe. “Is it part of how we get out?”" CR>)
+              (<VERB? MD-SHOW>
+               <TELL "Mina measures the handle against her fist without taking it. “Will they still hear me when I say wait?”" CR>)
+              (T <MD-HANG-PRACTICE-BELL>)>)>>

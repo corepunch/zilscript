@@ -1,7 +1,7 @@
 Blackout at Meridian
 ====================
 
-82 playable rooms; 152 objects exercised through the parser (105 with two or more verbs).
+89 playable rooms; 163 objects exercised through the parser (109 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 The transcript uses test dice where the story has checks; live rolls can differ.
@@ -1007,8 +1007,8 @@ Toy Repair Room
 ~~~~~~~~~~~~~~~
 > north
 Broken playthings come here instead of the bin. A wooden tram and a spring tin stand
-side by side on a clean patch of bench. Paths lead south to Night Pharmacy; west to
-Children's Hall; north to Recovery Nook.
+side by side on a clean patch of bench. Night Pharmacy is south, Children's Hall west,
+Recovery Nook north, and the peg landing east.
 
 > examine wooden tram
 The tram has crooked wheels and its driver is a painted egg.
@@ -1037,8 +1037,8 @@ Recovery Nook
 ~~~~~~~~~~~~~
 > east
 The bedroll stand is almost empty. A humming mug sits beside it with the pleasant
-smell of something that is not disinfectant. Paths lead south to Toy Repair Room; west
-to Quiet Stair; north to Roof Annex.
+smell of something that is not disinfectant. Toy Repair Room is south, Quiet Stair
+west, and the roof annex north. A short stair goes down to the rehearsal landing.
 
 > examine bedroll stand
 There are two brackets but only one tightly rolled blanket.
@@ -1301,6 +1301,69 @@ The stairs turn around a slot deep enough to hide the counterweight. A short han
 warms under your palm where the painters have worn all the iron smooth. The cable well
 is east, the sight shelf up.
 
+Peg Landing
+~~~~~~~~~~~
+> east
+The row of peg hooks slopes down to child height. Only the lowest one has been worn
+smooth. The toy workshop is west and the bell bench east.
+
+Bell Bench
+~~~~~~~~~~
+> east
+A vise holds an empty bell mould. Someone has stuffed the jaws with felt so the screw
+won't shriek. The peg landing is west, the felt cupboard north, the washing alcove
+east, and the ramp gallery south.
+There is Edda here.
+There is a practice bell here.
+
+> examine bell mould
+Edda has lined both vise jaws with pale felt. The little bell could be lined the same
+way. Only one crescent would fit under its rim.
+
+Felt Cupboard
+~~~~~~~~~~~~~
+> north
+Long rolls of grey felt lean in the corner like umbrellas in a school. A cutting board
+with a crescent notch stands under the smallest roll. The bell bench is south.
+There is a felt pad here.
+
+Washing Alcove
+~~~~~~~~~~~~~~
+> east
+The lip of a cracked enamel sink goes right through a painted fish. When water hits it
+the fish seems to be trying to say something. The bell bench is west and the rehearsal
+turn south.
+
+Rehearsal Turn
+~~~~~~~~~~~~~~
+> south
+The green stripe turns behind a heavy curtain. The curtain brushes your sleeve, but a
+chalk line keeps the route wide enough for two people side by side. The ramp gallery
+is west, the washing alcove north, and the rehearsal landing south.
+There is Edda here.
+
+> listen to curtain
+On this side of the curtain you can just make out the creak from the drain. The sound
+doesn't follow you.
+
+Rehearsal Landing
+~~~~~~~~~~~~~~~~~
+> south
+The handrail ends in a tin bird, just where a small hand would need to let go. A bell
+hook hangs low beside it. The rehearsal turn is north and the recovery nook is up.
+There is Mina here.
+
+> examine bell hook
+The practice bell hangs just within Mina's reach. The hook leaves room for her
+knuckles.
+
+Ramp Gallery
+~~~~~~~~~~~~
+> west
+A ramp with no stairs and no handrail would normally be an odd place to practise
+leaving. Here, a broad green stripe already points your feet at the turn. The bell
+bench is north and the turn east.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_city.lua
   books/blackout-at-meridian/test/test_walkthrough_coat_ramp.lua
@@ -1311,6 +1374,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_intent.lua
   books/blackout-at-meridian/test/test_walkthrough_pregame.lua
   books/blackout-at-meridian/test/test_walkthrough_quiet_relay.lua
+  books/blackout-at-meridian/test/test_walkthrough_rehearsal.lua
   books/blackout-at-meridian/test/test_walkthrough_rules.lua
   books/blackout-at-meridian/test/test_walkthrough_seeds.lua
   books/blackout-at-meridian/test/test_walkthrough_story.lua

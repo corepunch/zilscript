@@ -1962,3 +1962,91 @@
         <COND (<0? ,MD-CAGE-PHASE>
                <TELL "Even the rail has stopped humming; the cradle is docked." CR>)
               (T <TELL "The rail hums back as the counterweight crosses the level of your feet." CR>)>)>>
+
+<OBJECT MD-PEG-HOOKS (IN MD-PEG-LANDING) (DESC "peg hooks")
+ (SYNONYM PEG PEGS HOOK HOOKS) (ADJECTIVE PEG LOWEST)
+ (FLAGS NDESCBIT) (ACTION MD-PEG-HOOKS-F)>
+
+<ROUTINE MD-PEG-HOOKS-F ()
+ <COND (<VERB? EXAMINE TOUCH RUB>
+        <TELL "The lowest hook is rounded on the underside. People have kept catching it with their hand until they were tall enough for the next one." CR>)
+       (<VERB? PUT PUT-ON>
+        <COND (<EQUAL? ,PRSI ,MD-PEG-HOOKS>
+               <TELL "Anything left here would stick out over the ramp. The low bell hook at the rehearsal landing is set back for a reason." CR>)>)>>
+
+<OBJECT MD-BELL-MOULD (IN MD-BELL-BENCH) (DESC "bell mould")
+ (SYNONYM MOULD MOLD VISE JAWS) (ADJECTIVE BELL EMPTY)
+ (FLAGS NDESCBIT) (ACTION MD-BELL-MOULD-F)>
+
+<ROUTINE MD-BELL-MOULD-F ()
+ <COND (<VERB? EXAMINE TOUCH>
+        <TELL "Edda has lined both vise jaws with pale felt. The little bell could be lined the same way. Only one crescent would fit under its rim." CR>)
+       (<VERB? OPEN PULL>
+        <TELL "The screw comes a quarter turn and stops against its pin. It closes as quietly as before." CR>)>>
+
+<OBJECT MD-FELT-CUTTER (IN MD-FELT-CUPBOARD) (DESC "cutting board")
+ (SYNONYM CUTTER BOARD NOTCH) (ADJECTIVE CUTTING CRESCENT)
+ (FLAGS NDESCBIT) (ACTION MD-FELT-CUTTER-F)>
+
+<ROUTINE MD-FELT-CUTTER-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <TELL "Someone has cut one crescent against the grain. It fits below a rounded edge, leaving the middle free to move." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "The cut is as thin as an eyelid. Pieces this small are easier to lift than to sweep." CR>)>>
+
+<OBJECT MD-ENAMEL-SINK (IN MD-ECHO-WASH) (DESC "enamel sink")
+ (SYNONYM SINK ENAMEL FISH BASIN) (ADJECTIVE ENAMEL CRACKED PAINTED)
+ (FLAGS NDESCBIT) (ACTION MD-ENAMEL-SINK-F)>
+
+<ROUTINE MD-ENAMEL-SINK-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The crack runs across the fish's mouth. All the other enamel is smooth; someone has borrowed it to test how sounds travel toward the curtain." CR>)
+       (<VERB? LISTEN KNOCK TOUCH>
+        <TELL "You hear one hollow tick, and then the old drain repeats it at a distance, so neatly you turn to see who answered." CR>)>>
+
+<OBJECT MD-GREEN-STRIPE (IN MD-RAMP-GALLERY) (DESC "green stripe")
+ (SYNONYM STRIPE LINE MARK) (ADJECTIVE GREEN PAINTED)
+ (FLAGS NDESCBIT) (ACTION MD-GREEN-STRIPE-F)>
+
+<ROUTINE MD-GREEN-STRIPE-F ()
+ <COND (<VERB? EXAMINE FOLLOW>
+        <TELL "The paint takes the wide path to the rehearsal turn, not the short one. Two people holding hands could follow it without letting go." CR>)
+       (<VERB? CROSS>
+        <TELL "You step over " THE ,MD-GREEN-STRIPE ". From the other side it points exactly where it did before." CR>)>>
+
+<OBJECT MD-REHEARSAL-CURTAIN (IN MD-REHEARSAL-TURN) (DESC "rehearsal curtain")
+ (SYNONYM CURTAIN CLOTH DRAPE) (ADJECTIVE HEAVY REHEARSAL)
+ (FLAGS NDESCBIT) (ACTION MD-REHEARSAL-CURTAIN-F)>
+
+<ROUTINE MD-REHEARSAL-CURTAIN-F ()
+ <COND (<VERB? EXAMINE LOOK-BEHIND>
+        <TELL "There is nothing hidden behind the curtain except a stretch where your steps don't echo. It brushes against one shoulder; the other half of the way is wide open." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "Under the top layer you feel the seams of old sleeves, thick enough to keep two notes from turning into four." CR>)
+       (<VERB? LISTEN>
+        <COND (,MD-PRACTICE-HEARD
+               <TELL "You hear the scrape of Mina repositioning her feet on the landing. The bell has stopped and nobody needs to raise their voice." CR>)
+              (T <TELL "On this side of the curtain you can just make out the creak from the drain. The sound doesn't follow you." CR>)>)>>
+
+<OBJECT MD-REHEARSAL-HOOK (IN MD-COMMON-LANDING) (DESC "bell hook")
+ (SYNONYM HOOK HANGER) (ADJECTIVE LOW BELL)
+ (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 10)
+ (ACTION MD-REHEARSAL-HOOK-F)>
+
+<ROUTINE MD-REHEARSAL-HOOK-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-REHEARSAL-HOOK> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,MD-PRACTICE-BELL> <MD-HANG-PRACTICE-BELL>)
+              (T <TELL "This hook takes a bell by its handle. Anything else would end up where feet are supposed to go." CR>)>)
+       (<VERB? EXAMINE SEARCH>
+        <COND (<IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
+               <TELL "The practice bell hangs just within Mina's reach. The hook leaves room for her knuckles." CR>)
+              (T <TELL "The empty hook is low enough for Mina's hand without a stretch. There is room to get a bell on and off by its handle." CR>)>)>>
+
+<ROUTINE MD-HANG-PRACTICE-BELL ()
+ <COND (<NOT <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
+        <TELL "Mina listens to the bare lip click against the hook. “Not this way. Can you make it quiet at the edge?” You keep the bell." CR>)
+       (<NOT ,MD-PRACTICE-HEARD>
+        <TELL "Mina cups one hand under the bell but doesn't take it. “Ring it by the curtain first. I want to know if I can still hear my feet.”" CR>)
+       (T <MOVE ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
+          <TELL "Mina takes it with both hands and hangs it where she can reach. She taps the hook, just to check she'll find it without the lights." CR>)>
+ <RTRUE>>

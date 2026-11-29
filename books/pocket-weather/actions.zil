@@ -1752,3 +1752,95 @@
               (,PW-SHADE-DESTINATION <TELL "You can see the felt jaws coming nearer between the strips in the seat." CR>)
               (T <TELL "The edge of " D <LOC ,PW-SHADE-BODY> " sits still beneath the slit." CR>)>
         <RTRUE>)>>
+
+;"A spoken observation can be missed; the devices need no introduction."
+<GLOBAL PW-NERI-CUE-STAGED <>>
+<GLOBAL PW-NERI-SAW-THIMBLE <>>
+
+<ROUTINE I-PW-NERI-CUE ()
+ <DISABLE <INT I-PW-NERI-CUE>>
+ <COND (<NOT <IN? ,PW-NERI ,PW-GLOVE-BENCH>> <RFALSE>)
+       (<IN? ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
+        <COND (<EQUAL? ,HERE ,PW-LISTEN-POCKET ,PW-GLOVE-BENCH>
+               <TELL CR "“That's better,” says Neri, quietly enough not to spoil it." CR> <RTRUE>)>
+        <RFALSE>)
+       (<EQUAL? ,HERE ,PW-LISTEN-POCKET ,PW-GLOVE-BENCH>
+        <TELL CR "Neri pulls her thread short. “It's not supposed to shout. Somebody took the little blue thing out of its notch.”" CR> <RTRUE>)
+       (<EQUAL? ,HERE ,PW-THUMB-LADDER>
+        <TELL CR "“If you're coming back,” Neri calls from the bench, “bring your ears. If you find a little blue cup with a nick in it, bring that too.”" CR> <RTRUE>)>
+ <RFALSE>>
+
+<ROUTINE PW-NERI-F ()
+ <COND (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,PW-NERI>>
+        <COND (<NOT <EQUAL? ,PRSO ,PW-WORK-THIMBLE>>
+               <TELL "Neri looks over her glasses. “That's yours. Mine's blue, and the rim has a notch I filed too far.”" CR>)
+              (<NOT <HELD? ,PRSO>>
+               <TELL "“Bring it here where I can see the rim.”" CR>)
+              (<VERB? SHOW>
+               <SETG PW-NERI-SAW-THIMBLE T>
+               <TELL "Neri turns your hand toward the light without taking the thimble. “I filed straight through the rim. That gap will leave enough room for a whisper on our chimney wire.”" CR>)
+              (T
+               <SETG PW-NERI-SAW-THIMBLE T>
+               <MOVE ,PW-WORK-THIMBLE ,PW-THUMB-CUP>
+               <TELL "Neri rolls the thimble into her thumb cup and sets it on the edge of the bench. “I missed that. But it isn't earning its keep in here. Take it back if you want to hear what the chimney has to say.”" CR>)>
+        <RTRUE>)
+       (<VERB? TELL>
+        <COND (<IN? ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
+               <TELL "Neri smiles without looking up. “That's a good size for a whisper. Anything bigger wakes people who didn't ask to hear it.”" CR>)
+              (,PW-NERI-SAW-THIMBLE
+               <TELL "“Notch toward the wall,” says Neri. She holds a seam open with one thumb. “Nothing should close all the way if someone might need to speak through it.”" CR>)
+              (T <TELL "“Some ask for a minute's quiet,” says Neri. She shakes a loose stitch straight. “That's not the same as shutting everyone up.”" CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE LISTEN>
+        <TELL "Neri supplies gloves with new thumbs, never with new fingers. The fingers, she says, remember the weather they grew around." CR> <RTRUE>)>>
+
+<ROUTINE PW-CROOKED-TUBE-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<NOT ,PW-NERI-CUE-STAGED>
+               <SETG PW-NERI-CUE-STAGED T>
+               <ENABLE <QUEUE I-PW-NERI-CUE 4>>)>
+        <TELL "The speaker was made for one small ear. Its mouth points toward the sleepers, not back at the person turning the chimney cap. You can listen to it without speaking." CR> <RTRUE>)
+       (<VERB? LISTEN>
+        <COND (<IN? ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
+               <TELL "The buzz has settled into one low gap in the wind. From beyond the wool curtain a child asks, “Would you stay till I fall asleep, please?” A chair scrapes closer." CR>)
+              (T <TELL "A sharp wire buzz overwhelms the rest. You can hear the shelter, but nothing it is trying to say." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-CHIMNEY-WIRE-F ()
+ <COND (<AND <EQUAL? ,PRSI ,PW-CHIMNEY-WIRE> <VERB? PUT PUT-ON>>
+        <COND (<AND <EQUAL? ,PRSO ,PW-WORK-THIMBLE> <HELD? ,PRSO>>
+               <MOVE ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
+               <TELL "The thimble's notch catches both prongs without plugging the tube. You can feel the wire stop rattling through your fingertips." CR>)
+              (T <TELL "That would either fall off or close up the whole mouth. The split needs a very small rim with a notch." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE RUB LISTEN>
+        <COND (<IN? ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
+               <TELL "The notch straddles the two prongs. It leaves a slit just the width of a child's fingernail." CR>)
+              (T <TELL "The two prongs are worn smooth at the end. They should touch something just big enough to keep them from rattling together." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-FELT-SEAM-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<FSET? ,PW-WORK-THIMBLE ,INVISIBLE>
+               <TELL "A small round lump draws the seam out of shape. It would have been invisible if the seam were properly pulled down." CR>)
+              (T <TELL "The empty seam has the shape of a thumb in a mitten." CR>)> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER PULL MOVE>
+        <COND (<FSET? ,PW-WORK-THIMBLE ,INVISIBLE>
+               <FCLEAR ,PW-WORK-THIMBLE ,INVISIBLE>
+               <TELL "The blue thimble rolls out into the light. Someone missed it while mending this very seam." CR>)
+              (T <TELL "You turn the seam over; the crease inside is empty." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-WORK-THIMBLE-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "The rim is filed in one place. Its blue enamel has worn away above the notch, and a shallow N is scratched inside." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "The enamel is cold. The filed place is smooth enough not to catch thread." CR> <RTRUE>)>>
+
+<ROUTINE PW-THUMB-RAIL-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The marks are on the inside of the rail, where a climbing child can hold with both hands without scraping either thumb." CR> <RTRUE>)
+       (<VERB? LISTEN> <TELL "The old ladder complains only when you take your weight off it." CR> <RTRUE>)>>
+
+<ROUTINE PW-THUMB-CUP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Neri puts tools here if a child might need to borrow them. The bowl is shallow enough to fish in without looking." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "Inside feels like the inside of a glove, bright and worn where hands have searched." CR> <RTRUE>)>>

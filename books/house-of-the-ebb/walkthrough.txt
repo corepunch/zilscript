@@ -1,7 +1,7 @@
 House of the Ebb
 ================
 
-73 playable rooms; 80 objects exercised through the parser (69 with two or more verbs).
+73 playable rooms; 80 objects exercised through the parser (70 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -922,7 +922,7 @@ not at the same time without turning your head. A black canvas screen hangs agai
 the inside of the window. The sight box is north; the tally office is south.
 
 > examine screen
-The screen hangs in folds beside the window. Pull it across to check what the sight
+The screen hangs in folds beside the window. Close the screen to check what the sight
 hood sees without light.
 
 Source: real deterministic parser runs. Test commands not shown here are in:

@@ -204,3 +204,53 @@ The fitted wedge can be recovered, opening and closing both approaches
 according to the real gate state. There are no new reader-menu choices.
 The original rescue may acknowledge the quieter path only if the wedge
 is still there at the end.
+
+## Venn at the Claim Window
+
+Six claim rooms join two existing doors. Go up from Freight Office into
+the Two-Pan Vestibule, or down from Appeals Desk into Footstep Passage.
+The pans, receipt and footplate show different parts of the same mistake:
+somebody let the form's weight column stand in for the number of people
+who walked through. The lower pan stands over two sizes of heel-mark;
+the little footplate clicks differently when you cross it.
+
+Venn is the relief porter, on the far side of the glass. Having proved a
+real train, a player can meet her without using the Old Call Box or
+tripping the fitter's bell. On the first visit she may interrupt after
+an ordinary action, or react immediately if examined. Walking away
+catches neither line and uses up only the automatic opening. Talking to
+Venn deliberately still explains the offer; it does not verify a claim.
+
+> **examine porter**
+>
+> On the underside of her cuff somebody has cross-stitched a mark where
+> she can stop winding it. Venn puts a thumb over the word PIECES.
+> “I'll enter the number. You don't have to tell me their names. If
+> you've found a heel tag, hold up the back so I can see what it counted.”
+
+Use the polished back of the brass hook to find the real tag. The scale
+can weigh it but cannot interpret it. The Oil Bench's blotter lifts the
+oil without spreading it: put the tag on the pad, press it, then pick
+up the same tag. Show it to Venn and she can verify both heels. The
+player still has the tag. Handing it over deliberately then files it in
+the cubby; you can take it back. Merely putting it into the cubby doesn't
+forge Venn's verification.
+
+> **show heel tag to Venn**
+>
+> Venn follows the little heel marks with her thumbnail on the glass.
+> “Not two cases, then. Two sets of feet.” She clears the low part of the
+> cubby. “Give it here if you want that entered. You can always take it back.”
+
+> **give heel tag to keeper**
+>
+> Venn slides the tag into the low cubby and rolls the dater back under
+> her palm. You hear it punch the paper once for each heel. “Two people.
+> No need to add their names.”
+
+Read the old late docket below to see the separate impression. Withdrawing
+the tag also withdraws that impression. Only an actual filed tag changes
+the original ending's record; it never chooses a berth. There is no
+price, item loss or one-turn condition. The scene borrows the distinction
+between looking, showing and handing over from Beyond Zork's cook, not
+his trade, setting or prose.

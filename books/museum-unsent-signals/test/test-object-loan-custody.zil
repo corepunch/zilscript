@@ -7,6 +7,9 @@
  <CO-RESUME ,CO "east">
  <ASSERT-TEXT "RETURN sign" <CO-RESUME ,CO "look">>
  <CO-RESUME ,CO "north">
+ <ASSERT-TEXT "size of a loan case" <CO-RESUME ,CO "examine wooden table">>
+ <ASSERT-TEXT "taking it away in the morning" <CO-RESUME ,CO "look under table">>
+ <ASSERT-TEXT "Mira has it clipped in place" <CO-RESUME ,CO "take slip">>
  <ASSERT-TEXT "Close the case" <CO-RESUME ,CO "ask mira about loan">>
  <ASSERT-TEXT "A blank for the borrower" <CO-RESUME ,CO "tell mira about slip">>
  <ASSERT-TEXT "weight turns the public label" <CO-RESUME ,CO "read return slip">>
@@ -26,6 +29,7 @@
          <AND <IN? ,MS-LOAN-CASE ,WINNER> <FSET? ,MS-LOAN-CASE ,OPENBIT>>>
  <CO-RESUME ,CO "close case">
  <ASSERT-TEXT "hear a plate turn" <CO-RESUME ,CO "put case in drawer">>
+ <ASSERT-TEXT "Its brass stud bears down" <CO-RESUME ,CO "examine drawer">>
  <ASSERT-TEXT "wall leaves no room" <CO-RESUME ,CO "open case">>
  <ASSERT "The lid stays shut and visible from the correct side"
          <AND <IN? ,MS-LOAN-CASE ,MS-CUSTODY-DRAWER> <NOT <FSET? ,MS-LOAN-CASE ,OPENBIT>>>>

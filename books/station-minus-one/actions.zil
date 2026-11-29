@@ -442,6 +442,8 @@
           <TELL "You tap once, leave the breath you heard at the coin, and tap again. The driver answers on the low note. Then, on the high one, another hand answers. Neither tap asks you to move the berth." CR>)>>
 
 <ROUTINE SN-END-CODA ()
+ <COND (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
+        <TELL "Across the late docket, Venn has left both names blank and written TWO PEOPLE where the form asked for pieces. Whoever comes on shift can at least count them right." CR>)>
  <COND (<AND <EQUAL? ,STATION-END 1> ,SN-WEDGE-SEATED>
         <TELL "Someone small gets through the side gate without hearing it slam. On the other side of the glass, Calder lets herself sit down." CR>)>
  <COND (<AND <EQUAL? ,STATION-END 1> <SN-BRICK-ON-BENCH>>
@@ -594,7 +596,10 @@
 
 <ROUTINE SN-DOCKET-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The paper underneath the glass carries a purple goods stamp and a blank destination field." CR>)
-       (<VERB? READ> <TELL "Two patient transfers marked cancelled after departure. The last pencilled instruction says keep the second seat warm." CR>)>>
+       (<VERB? READ>
+        <TELL "Two patient transfers marked cancelled after departure. The last pencilled instruction says keep the second seat warm." CR>
+        <COND (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
+               <TELL "A second impression on the weight glass reads TWO PEOPLE. The spaces for the names are still blank." CR>)>)>>
 
 <ROUTINE SN-PULLEY-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The pulley has two channels of very different widths; the newer one is for a single lift cable." CR>)
@@ -732,7 +737,7 @@
 
 <ROUTINE SN-NELLA-VOICE-F ()
  <COND (<EQUAL? ,PRSI ,SN-NELLA-VOICE>
-        <COND (<VERB? GIVE>
+        <COND (<VERB? GIVE SN-SHOW>
                <TELL "“Can't see a thing through copper,” says Nella. “If it's the call ticket, read me the dates.”" CR>)
               (T <RFALSE>)>)
        (<VERB? TELL HELLO>
@@ -1803,3 +1808,158 @@
         <RTRUE>)
        (<VERB? EXAMINE RUB>
         <TELL "The wedge has a curve and a flat, so it can be pushed in low and still take weight without ringing against the frame." CR>)>>
+
+;"A claim tag is visible evidence before it can be filed. Showing leaves
+  it in hand; giving leaves the real tag on Venn's side of the record."
+<SYNTAX SHOW OBJECT (HELD CARRIED HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SN-SHOW>
+
+<GLOBAL SN-CLAIM-CHECKED <>>
+<GLOBAL SN-CLAIM-OFFERED <>>
+<GLOBAL SN-CLAIM-TAG-SHOWN <>>
+<GLOBAL SN-CLAIM-PENDING <>>
+
+<ROUTINE V-SN-SHOW ()
+ <TELL "You hold up " THE ,PRSO ". " CTHE ,PRSI " offers no comment." CR>>
+
+<ROUTINE SN-CLAIM-OFFICE-F (CONTEXT)
+ <COND (<AND <EQUAL? .CONTEXT ,M-ENTER> ,LOOP-OBSERVED>
+        <FCLEAR ,SN-CLAIM-PORTER ,INVISIBLE>
+        <COND (<AND <NOT ,SN-CLAIM-OFFERED> <NOT ,SN-CLAIM-PENDING>>
+               <SETG SN-CLAIM-PENDING T>
+               <ENABLE <QUEUE I-SN-CLAIM-OFFER 2>>)>)
+       (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The glass bends over a claim cubby broad enough for two open hands. ">
+        <COND (<FSET? ,SN-CLAIM-PORTER ,INVISIBLE>
+               <TELL "It catches a rather pale copy of your face. ">)
+              (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
+               <TELL "Venn has slid her pen behind her ear to find the two places a name would have gone. She leaves both untouched. ">)
+              (,SN-CLAIM-TAG-SHOWN
+               <TELL "Venn waits with one hand flat and the other under the lip of the cubby. ">)
+              (T <TELL "A porter with the name VENN pinned upside-down is counting the teeth on a receipt. ">)>
+        <TELL "The Receipt Gallery is west, the oil bench south and Footstep Passage east." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-CLAIM-INVITE ()
+ <SETG SN-CLAIM-OFFERED T>
+ <COND (,SN-CLAIM-PENDING <SETG SN-CLAIM-PENDING <>> <DISABLE <INT I-SN-CLAIM-OFFER>>)>
+ <TELL "Venn puts a thumb over the word PIECES. “I'll enter the number. You don't have to tell me their names. If you've found a heel tag, hold up the back so I can see what it counted.”" CR>>
+
+<ROUTINE I-SN-CLAIM-OFFER ()
+ <SETG SN-CLAIM-PENDING <>>
+ <DISABLE <INT I-SN-CLAIM-OFFER>>
+ <COND (<EQUAL? ,HERE ,SN-CLAIM-OFFICE>
+        <CRLF> <SN-CLAIM-INVITE> <RTRUE>)
+       (T <SETG SN-CLAIM-OFFERED T> <RFALSE>)>>
+
+<ROUTINE SN-CLAIM-PORTER-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-CLAIM-PORTER> <VERB? SN-SHOW GIVE>>
+        <COND (<NOT <EQUAL? ,PRSO ,SN-CLAIM-TAG>>
+               <TELL "Venn lifts her thumb just far enough to see that you haven't brought a heel tag. “Not up to me to turn that into paperwork.”" CR>)
+              (<NOT <HELD? ,PRSO>>
+               <TELL "Venn holds out an empty hand. You haven't got the heel tag in yours." CR>)
+              (<VERB? SN-SHOW>
+               <COND (,SN-CLAIM-CHECKED
+                      <SETG SN-CLAIM-TAG-SHOWN T>
+                      <TELL "Venn follows the little heel marks with her thumbnail on the glass. “Not two cases, then. Two sets of feet.” She clears the low part of the cubby. “Give it here if you want that entered. You can always take it back.”" CR>)
+                     (T <TELL "“Still oily,” says Venn. “Put it face down on the white blotter and press. Don't scrub somebody's heel off it.”" CR>)>)
+              (<NOT ,SN-CLAIM-TAG-SHOWN>
+               <TELL "“Hold up the back first.” Venn folds her hands. “I'm not putting something on record I haven't looked at.”" CR>)
+              (T <MOVE ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
+                 <TELL "Venn slides the tag into the low cubby and rolls the dater back under her palm. You hear it punch the paper once for each heel. “Two people. No need to add their names.”" CR>)>)
+       (<EQUAL? ,PRSI ,SN-CLAIM-PORTER> <RFALSE>)
+       (<VERB? EXAMINE>
+        <TELL "On the underside of her cuff somebody has cross-stitched a mark where she can stop winding it. ">
+        <COND (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
+              (T <TELL "She notices what you're looking at. “Only got one sleeve left that fits,” she says." CR>)>)
+       (<VERB? TELL HELLO>
+        <COND (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
+               <TELL "“Carbon copy's in the Freight Office. I didn't put a name on either one.” Venn turns over a blank ticket, as though to make sure." CR>)
+              (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
+              (,SN-CLAIM-TAG-SHOWN
+               <TELL "“I've seen the heels,” says Venn. “Give me the tag if you want the two of them entered.”" CR>)
+              (T <TELL "Venn holds the receipt against her cuff. “Saying it isn't the same as showing it. If you've got a heel tag, let me see the back.”" CR>)>)
+       (<VERB? TAKE ATTACK RUB>
+        <TELL "Your hand meets glass. Venn's doesn't." CR>)>>
+
+<ROUTINE SN-CLAIM-PAN-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-CLAIM-PAN> <VERB? PUT PUT-ON>>
+        <COND (<HELD? ,PRSO>
+               <MOVE ,PRSO ,SN-CLAIM-PAN>
+               <COND (<EQUAL? ,PRSO ,SN-CLAIM-TAG>
+                      <TELL "The brass barely moves the pan. A pocket tag doesn't weigh what it records." CR>)
+                     (T <TELL "You set " THE ,PRSO " down. The needle reads weight, not who is carrying it." CR>)>)
+              (T <TELL "Take it in hand before you leave it on the pan." CR>)>)
+       (<EQUAL? ,PRSI ,SN-CLAIM-PAN> <RFALSE>)
+       (<VERB? LOOK-UNDER>
+        <TELL "Two sets of scuffs under the low pan: one where a heel turned, one where a smaller heel was lifted off the floor." CR>)
+       (<VERB? EXAMINE SEARCH LOOK-ON>
+        <TELL "The needle stops short of any mark for a person.">
+        <COND (<FIRST? ,SN-CLAIM-PAN> <TELL " Resting on it: " THE <FIRST? ,SN-CLAIM-PAN> ".">)>
+        <CRLF>)>>
+
+<ROUTINE SN-CLAIM-HOOK-PROP-F ()
+ <COND (<VERB? LOOK-BEHIND SEARCH LOOK-UNDER>
+        <COND (<FSET? ,SN-CLAIM-TAG ,INVISIBLE>
+               <FCLEAR ,SN-CLAIM-TAG ,INVISIBLE>
+               <TELL "Behind the hook the wall has kept a little brass heel tag out of the way of sleeves." CR>)
+              (<IN? ,SN-CLAIM-TAG ,HERE>
+               <TELL "The heel tag is still behind the hook, turned oily side in." CR>)
+              (T <TELL "Only a pocket-shaped ring in the dust now." CR>)>)
+       (<VERB? EXAMINE RUB>
+        <TELL "The brass is still polished at the back. Something thin has been kept there rather than hung on it." CR>)>>
+
+<ROUTINE SN-CLAIM-BLOTTER-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-CLAIM-BLOTTER> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,SN-CLAIM-TAG>>
+               <TELL "This little patch takes the shape of a heel tag. " CTHE ,PRSO " doesn't fit it." CR>)
+              (<HELD? ,PRSO>
+               <MOVE ,PRSO ,SN-CLAIM-BLOTTER>
+               <TELL "You nest the tag in the pale rectangle, oily side down. Press to lift the oil." CR>)
+              (T <TELL "You need the heel tag in hand." CR>)>)
+       (<EQUAL? ,PRSI ,SN-CLAIM-BLOTTER> <RFALSE>)
+       (<VERB? EXAMINE RUB>
+        <TELL "The pale part is dry, not scrubbed. The greasy marks were pressed into the cloth and left there." CR>)
+       (<VERB? PUSH>
+        <COND (<NOT <IN? ,SN-CLAIM-TAG ,SN-CLAIM-BLOTTER>>
+               <TELL "It springs up under your thumb without marking it. There's nothing on it to press." CR>)
+              (,SN-CLAIM-CHECKED <TELL "Another press won't put the marks back under the oil." CR>)
+              (T <SETG SN-CLAIM-CHECKED T>
+                 <TELL "You press the felt down. When you lift it, two little heel marks show on the tag: one wide and one so small its edge is nearly a circle." CR>)>)>>
+
+<ROUTINE SN-CLAIM-TAG-F ()
+ <COND (<EQUAL? ,PRSI ,SN-CLAIM-TAG> <RFALSE>)
+       (<AND <VERB? TAKE> <IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>>
+        <COND (<ITAKE>
+               <TELL "On the far side of the glass, Venn folds the carbon loose and turns the dater to the blank square. “You can change your mind,” she says. “It's your claim.”" CR>)>
+        <RTRUE>)
+       (<VERB? READ EXAMINE>
+        <COND (,SN-CLAIM-CHECKED
+               <TELL "One wide heel, one small one. The letters beside them say COUNT FEET, NOT WEIGHT." CR>)
+              (T <TELL "A heel tag with a patch of oil behind the old fold. There seem to be two different marks underneath." CR>)>)
+       (<VERB? RUB>
+        <COND (,SN-CLAIM-CHECKED
+               <TELL "One heel fits your thumb and the other doesn't quite fit your little finger." CR>)
+              (T <TELL "Only the slick of oil comes away. A clean blotter could lift it instead of smearing it across the brass." CR>)>)>>
+
+<ROUTINE SN-CLAIM-RECEIPT-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "The paper has PERSON on one half, CARRIED KIT on the other. It was copied onto a later form with only one place to write a number." CR>)
+       (<VERB? LOOK-BEHIND>
+        <TELL "The back says, in a hand small enough to have used the low window: DON'T TAKE MY COAT OFF THE COUNT." CR>)>>
+
+<ROUTINE SN-CLAIM-CUBBY-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-CLAIM-CUBBY> <VERB? PUT PUT-ON>>
+        <TELL "You could leave it on the lip, but only Venn can enter a claim. Give her the tag after she's seen it." CR>)
+       (<EQUAL? ,PRSI ,SN-CLAIM-CUBBY> <RFALSE>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
+               <TELL "The heel tag sits in the low cubby, its back still facing out. You can take it again." CR>)
+              (T <TELL "There is a pale patch, and a pencil mark where the stack of claims once stopped." CR>)>)
+       (<VERB? CLOSE OPEN>
+        <TELL "The cubby has no door; there is room for a hand from either side." CR>)>>
+
+<ROUTINE SN-CLAIM-STEP-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "On the underside somebody wrote WAIT FOR ME left to right, then again right to left so it could be read from the other end." CR>)
+       (<VERB? CROSS PUSH RUB>
+        <TELL "The middle dips just enough to let one step click before the next. Not much of a sound if you're already walking beside someone." CR>)>>

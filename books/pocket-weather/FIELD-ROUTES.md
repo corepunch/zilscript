@@ -1,6 +1,6 @@
 # Bureau Field Routes
 
-70 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+75 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
 
 The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
 
@@ -105,6 +105,18 @@ Enter from `HOLLOW` by `up`.
 - 3. Pairing Place: `push oak slider`.
 
 - 4. Consent Board: `turn green name peg`.
+
+### Neri’s Listening Corner
+
+From Hush Walk, climb the thumb-worn ladder to the Glove Bench. Neri is
+mending there. Examine the crooked tube to draw her attention; she might
+call while you listen or as you head back down. You can miss the line and
+still find the thimble by investigating the felt seam. Asking, showing, and
+giving produce different answers, and she leaves the returned thimble in
+her cup where it can be borrowed. At Chimney Ear, put the thimble on the
+split wire. Listen at the other end, then take it off again if you want to
+hear the difference. Neither Neri’s help nor the thimble is required for
+Nimbus’s story.
 
 </details>
 

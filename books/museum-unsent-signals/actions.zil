@@ -1189,10 +1189,20 @@
        (T <RFALSE>)>
  <RTRUE>>
 
+<ROUTINE MS-WOODEN-TABLE-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "Old tape comes away in rolls the size of pencil shavings. Where Mira has cleaned the wood, you can see a single clear space the size of a loan case." CR> <RTRUE>)
+       (<VERB? LOOK-UNDER>
+        <TELL "Four empty screw holes show the table used to be fastened to the floor. They are taking it away in the morning." CR> <RTRUE>)
+       (<VERB? RUB>
+        <TELL "You roll a fleck of old glue into a little ball. Mira catches it in her palm before it can fall." CR> <RTRUE>)>>
+
 <ROUTINE MS-RETURN-SLIP-F ()
  <COND (<VERB? EXAMINE READ>
         <TELL "CUSTODY DRAWER: FIT ONE CLOSED LOAN CASE. The drawer's weight turns the public label. The borrower has no field. The small print says not to force the lid against the wall." CR>
-        <RTRUE>)>>
+        <RTRUE>)
+       (<VERB? TAKE>
+        <TELL "Mira has it clipped in place. “Leave it there for the morning packers, please.”" CR> <RTRUE>)>>
 
 <ROUTINE MS-LOAN-CASE-F ()
  <COND (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
@@ -1227,8 +1237,6 @@
  <COND (<AND <EQUAL? ,PRSI ,MS-CUSTODY-DRAWER> <VERB? PUT PUT-ON>>
         <COND (<NOT <EQUAL? ,PRSO ,MS-LOAN-CASE>>
                <TELL "The shaped rest will seat only the loan case. You keep hold of what you brought." CR>)
-              (<MS-LOAN-IN-CUSTODY?>
-               <TELL "The case is already in the drawer." CR>)
               (<NOT <HELD? ,MS-LOAN-CASE>>
                <TELL "First take the loan case in both hands; it cannot go there on its own." CR>)
               (<FSET? ,MS-LOAN-CASE ,OPENBIT>

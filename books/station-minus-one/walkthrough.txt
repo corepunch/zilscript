@@ -1,7 +1,7 @@
 The Station at Minus One
 ========================
 
-89 playable rooms; 108 objects exercised through the parser (93 with two or more verbs).
+95 playable rooms; 116 objects exercised through the parser (98 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -508,7 +508,7 @@ Freight Office
 > north
 There is no chair behind the office counter. A late docket is held flat under its
 square glass weight. Ways lead south to Stretcher Bay, west to Cable Loft and east to
-Date Press.
+Date Press. Above the counter, a freight stair leads up to the claim rooms.
 
 > examine late docket
 The paper underneath the glass carries a purple goods stamp and a blank destination
@@ -562,7 +562,8 @@ Appeals Desk
 > east
 The work lamp has been taken away but left its outline on the bench. A brass identity
 wheel is still fitted to the record slot. Ways lead north to Exhibit Shelf, west to
-Porter's Hatch and east to Old Call Box.
+Porter's Hatch and east to Old Call Box. An old return stair goes down to Footstep
+Passage.
 
 > examine identity wheel
 The wheel offers three settings: unknown, mechanical copy, or named passenger report.
@@ -1142,6 +1143,61 @@ The wheels clatter past the open catch and drop onto the lower return rail.
 Not much more than two cleats and four wheels; the near rim is bent. Between the
 cleats: the flannel sleeve.
 
+Footstep Passage
+~~~~~~~~~~~~~~~~
+> down
+The floor peels back into a shallow step where the feet were meant to slow down before
+someone took a weight from them. A footplate lies across the worn patch. The Claim
+Window is west, Brass Hook Bay is south, and a narrow stair runs up to Appeals Desk.
+
+Brass Hook Bay
+~~~~~~~~~~~~~~
+> south
+A rail hangs empty except for one brass hook. The wall behind it has been rubbed
+nearly clean in the shape of a pocket. The oil bench is west; Footstep Passage is
+north.
+
+Oil Bench
+~~~~~~~~~
+> west
+A felt blotter sits on a bench that smells like the inside of a tool bag. The white
+side of the felt is nearly black except at one small rectangle. The vestibule is west,
+Brass Hook Bay is east and the Claim Window is north.
+
+> read tag
+One wide heel, one small one. The letters beside them say COUNT FEET, NOT WEIGHT.
+
+Two-Pan Vestibule
+~~~~~~~~~~~~~~~~~
+> west
+Two shallow pans hang over circles the frost has not quite filled in. The left pan is
+big enough for a person's knees. A stair goes down to Freight Office. The Receipt
+Gallery is north and an oil bench is east.
+
+> look under low pan
+Two sets of scuffs under the low pan: one where a heel turned, one where a smaller
+heel was lifted off the floor.
+
+Receipt Gallery
+~~~~~~~~~~~~~~~
+> north
+Only the backs of the receipt frames face you. It looks like somebody turned them
+round to read the writing through the paper. The vestibule is south and the Claim
+Window is east.
+
+Claim Window
+~~~~~~~~~~~~
+> east
+The glass bends over a claim cubby broad enough for two open hands. It catches a
+rather pale copy of your face. The Receipt Gallery is west, the oil bench south and
+Footstep Passage east.
+
+> examine Venn
+On the underside of her cuff somebody has cross-stitched a mark where she can stop
+winding it. Venn puts a thumb over the word PIECES. “I'll enter the number. You don't
+have to tell me their names. If you've found a heel tag, hold up the back so I can see
+what it counted.”
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_companion.lua
   books/station-minus-one/test/test_walkthrough_districts.lua
@@ -1152,3 +1208,4 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_reader.lua
   books/station-minus-one/test/test_walkthrough_relief_line.lua
   books/station-minus-one/test/test_walkthrough_ticket_record.lua
+  books/station-minus-one/test/test_walkthrough_venn_claim.lua
