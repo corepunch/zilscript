@@ -1062,7 +1062,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
                 <TELL "You ring the bell. The tinny sound carries through the empty rooms. No one comes." CR>
                 <RTRUE>)
                (<VERB? EXAMINE>
-                <TELL "Years of thumbs have polished the small button bright. A little hammer waits under the brass dome." CR>
+                <TELL "Years of thumbs have polished the small button bright. A little hammer waits under " THE ,DETAIL-BRASS-DOME ,PERIOD>
                 <RTRUE>)
                (<VERB? LISTEN>
                 <TELL "The bell makes a clear ringing sound when struck." CR>

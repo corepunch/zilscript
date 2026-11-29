@@ -24,7 +24,7 @@
 
 <ROUTINE STATION-CLOCK-F ()
  <COND (<VERB? EXAMINE READ>
-  <TELL "The second hand sweeps up toward twelve, and every time it crosses, the clock jerks back and comes out one second behind midnight again. It has been one second to midnight for an hour. Beneath it hangs the arrivals board." CR>)
+  <TELL "The second hand sweeps up toward twelve, and every time it crosses, the clock jerks back and comes out one second behind midnight again. It has been one second to midnight for an hour. Beneath it hangs " THE ,ARRIVALS-BOARD ,PERIOD>)
        (<VERB? LISTEN>
   <TELL "It ticks steadily, and then, just at the top of the minute, there is a double tick, like a heel caught on a stair." CR>)
        (<VERB? RUB TAKE MOVE>
