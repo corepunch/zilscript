@@ -73,7 +73,7 @@ Across the legacy and new routes the suites exercise at least 84 distinct
 objects: 43 in the original campaign below and 41 in the new districts.
 The source has 95 unique object IDs, including NPCs and the three
 hero-selection cards. The room and object declarations are all in
-dungeon.zil; districts.zil contains behavior, not a second world map.
+dungeon.zil; actions.zil contains the district behavior, not a second world map.
 
 | Optional area | Playable rooms | Objects exercised | Player job |
 | --- | ---: | ---: | --- |

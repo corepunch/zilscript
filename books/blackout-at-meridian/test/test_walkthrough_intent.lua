@@ -1,8 +1,8 @@
--- Story and companion regressions.
+-- Meridian parser regressions.
 local Hero = require("books.blackout-at-meridian.test.hero")
 local h = Hero.new()
 h:force(1)
-h:start("arc")
+h:start()
 
 h:expect("take tram", "RESCUE THE PASSENGERS")
 h:expect("take cable", "keeping an entire carriage")
@@ -20,7 +20,7 @@ assert(#h.reports == 0 and h:state().karma == 60, "retrying a completed rescue e
 
 h:expect("east", "concrete hall")
 h:force(1)
-h:expect("strike sheet with drone", "Keep it in one piece")
+h:expect("strike inspection lamp with drone", "That is not a target.")
 h:expect("strike console with drone", "The lever will do")
 h:expect("open console", "a single manual bypass lever")
 h:expect("open kit", "without breaking the seal")
@@ -33,7 +33,7 @@ h:expect("use kit", "The kit is empty")
 assert(h:state().health == 90 and h:state().karma == 50)
 
 h:force(100)
-h:expect("strike drone with sheet", "crashes to the floor")
+h:expect("strike drone", "crashes to the floor")
 assert(h:state().disabled and h:state().karma == 60, "a direct attack still resolves")
 h:expect("strike drone", "already out of action")
 h:expect("open console", "a single manual bypass lever")

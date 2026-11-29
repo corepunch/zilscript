@@ -7,7 +7,7 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<GLOBAL SNAPSHOT-LAYOUT "the-water-that-answers:expanded-1">
+<GLOBAL SNAPSHOT-LAYOUT "the-water-that-answers:zork-layout-1">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">
@@ -21,8 +21,5 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<INSERT-FILE "character">
-<INSERT-FILE "district-actions">
-<INSERT-FILE "books.the-water-that-answers.dungeon">
-<INSERT-FILE "books.the-water-that-answers.actions">
-<INSERT-FILE "books.the-water-that-answers.companion">
+<INSERT-FILE "dungeon">
+<INSERT-FILE "actions">

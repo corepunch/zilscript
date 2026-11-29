@@ -8,29 +8,12 @@ The transcript uses test dice where the story has checks; live rolls can differ.
 
 Play: lua5.4 main.lua --text books.blackout-at-meridian.blackout-at-meridian
 
-A COMPLETE ROUTE (93 commands)
+A COMPLETE ROUTE (94 commands)
 --------------------------------
 
 Blackout at Meridian
 An original superhero adventure, AdventureArena 2026
 Release 1
-
-Dispatch
-Choose the hero you’ll play as: Bulwark, Arc or Lens. Examine each profile before
-deciding. You can give your hero a name on the character sheet. Choosing a profile
-starts the mission.
-
-> examine arc profile
-Arc moves fast and throws lightning: top Agility and Power, light on Strength. Health
-90, Karma 50. To take it on, choose it.
-
-> choose arc profile
-Dispatch registers you as Arc. Your ranks:
-Fighting: 20, Agility: 40
-Strength: 10, Endurance: 20
-Reason: 20, Intuition: 20
-Psyche: 10, Power: 40
-Health: 90/90, Karma: 50
 
 At nine o'clock the clocks in Meridian stopped. The only red light in the dispatch
 window swings over the river: a tram is hanging from one cable. Dispatch reads you two
@@ -38,17 +21,12 @@ calls, one for the passengers and one for the guard drone at the relay. Start wi
 bridge. (Type HELP at any time for how to play.)
 
 Dispatch
-In Meridian's emergency dispatch office, your profile on the duty board now carries
-the red ACTIVE stamp. Every other building you can see through the window is dark. The
+In Meridian's emergency dispatch office, a fresh red pencil mark on the duty board
+circles the bridge. Every other building you can see through the window is dark. The
 street door leads north to Meridian Bridge.
 
-> read character sheet
-Hero: Meridian (Arc)
-Fighting: 20, Agility: 40
-Strength: 10, Endurance: 20
-Reason: 20, Intuition: 20
-Psyche: 10, Power: 40
-Health: 90/90, Karma: 50
+> status
+Health 90 of 90, Karma 50.
 
 > north
 You are on Meridian Bridge, in the full force of the rain. The front carriage of a
@@ -71,7 +49,7 @@ the crew braces its net below. You can try again, or steady the tram with the or
 strap first. (Health 85 of 90.)
 
 > rescue front tram
-Agility check. Rank 40; d100 42; success.
+Agility check. Rank 40; d100 34; success.
 Challenge 20; needs success.
 You steady the carriage and pass the passengers down, one by one, to the crew's net.
 The last of them, a boy in a yellow raincoat, holds your hand until both his boots are
@@ -92,12 +70,9 @@ it. You could fight it first, taking its return fire, or risk a Reason check to 
 the lever directly.
 Challenge 20; needs strong success.
 
-> strike guard drone
-Fighting check. Rank 20; d100 54; success.
-The drone crashes to the floor and its red eye goes dark. (Karma +10.) The console is
-unguarded.
-
 > disable relay console
+Reason check. Rank 20; d100 94; strong success.
+Challenge 20; needs strong success.
 The console wakes. The guard's last order was to hold the relay until the streets were
 clear. The crews need to clear both district feeds before the city can take power. The
 rescue crew opens the river stairs west from the bridge. (Karma +20.)
@@ -159,9 +134,9 @@ the quay shelter first.'
 The signal cabin faces two dark districts. Red and white tabs on the two levers spell
 CLINIC and MARKET. The ferry landing is east and the quay shelter south.
 
-> pull market lever
-Inez answers from the quay. Her crew is heading to the market. When you get there,
-pull the cart brake while they hold the load.
+> pull clinic lever
+Inez answers from the quay. Her crew is heading to the clinic. When you get there, use
+the bay intercom to coordinate the lift.
 
 > south
 Rain ticks on the roof of the quay shelter. A quay manifest is clipped up out of the
@@ -188,15 +163,16 @@ entrance is south. The steps up to the Heights are waiting for reports from both
 roofs.
 
 > read incident board
-Crew: market. Clinic roof: unconfirmed. Market roof: unconfirmed.
+Crew: clinic. Clinic roof: unconfirmed. Market roof: unconfirmed.
 
 > north
-The clinic bay has an intercom and a hand pump. The receiving ramp to the north is
-still down. Triage Junction is south. The rain porch is east.
+The clinic bay has an intercom and a hand pump. Inez is waiting to hear from the
+intercom before her crew lifts the ramp north. Triage Junction is south. The rain
+porch is east.
 
-> turn hand pump
-You work the pump until the ramp rises flush with the floor. Mara calls that she can
-roll a trolley over it now.
+> use bay intercom
+Inez answers through the intercom. The crew raises the ramp together. You hear Mara
+clearing a path for the first trolley.
 
 > north
 The receiving ramp is wide enough for two stretchers to pass. The ramp rail rattles
@@ -308,12 +284,27 @@ Brace the cart before you pull its brake. Inez's crew can hold the load. If they
 elsewhere, take the wheel chock from the tool stall and PUT CHOCK UNDER CART.
 
 > north
-Inez's crew is bracing the market cart, ready for you to pull its brake. The stock
-passage beyond it is north. The tool stall is west and the arcade south.
+The loaded market cart blocks the stock passage north. Its brake handle is within
+reach. The tool stall is west and the arcade south.
+
+> west
+This stall used to sharpen garden tools. A wheel chock is in the one dry corner. The
+service court is east.
+There is a wheel chock here.
+
+> take wheel chock
+Taken.
+
+> east
+The loaded market cart blocks the stock passage north. Its brake handle is within
+reach. The tool stall is west and the arcade south.
+
+> put wheel chock under market cart
+You seat the chock under the loaded wheel. You can pull the cart brake safely now.
 
 > pull cart brake
-Inez's crew takes the weight. You pull the brake and they walk the cart aside, opening
-the stock passage north.
+The chock takes the weight. You ease back the brake, swing the cart aside and set it
+down on the chock. The stock passage is open.
 
 > north
 A loose awning strap snaps over the stock passage. Each slap sounds like somebody
@@ -371,6 +362,7 @@ is north and the service court south.
 > south
 The market cart is pulled aside and the stock passage is clear to the north. The tool
 stall is west and the arcade south.
+A wheel chock is in the market cart.
 
 > south
 Each gust shakes water off the market roofs. A load board hangs near the doorway to
@@ -412,8 +404,8 @@ fixed to the wall. The accumulator hall is south, the booster gallery west and t
 transfer house north.
 
 > listen to crossover horn
-Tomas comes through first on Inez's radio. 'The market is clear. Give Mara a moment.'
-Then the clinic answers. Both roofs are ready.
+Mara comes through first. She's holding Inez's radio. 'The clinic is clear. Wait for
+Tomas.' A second voice answers from the market. Both roofs are ready.
 The two short notes are the cue to turn the transfer drum.
 
 > north
@@ -450,47 +442,23 @@ leads back west to the bridge.
 
 > disable console
 You throw the bypass lever. The relay takes the load.
-The market lights come on first. Tomas holds a lamp low while Inez's crew helps the
-baker carry her starter back to the stall. They write the names of the first people
-they'll feed.
+The clinic lights come on first. Mara catches the boy handing out blankets with Inez's
+crew. He puts one around her shoulders while she starts to count again.
 From the Heights, the two roofs answer each other one last time. The whole skyline
 comes back a window at a time.
 
 On the bridge, the boy in the yellow raincoat points up at the first lit window, and
 the rescue crew cheers.
 
-Your radio crackles, and dispatch calls your name: Meridian. The city is safe.
+Your radio crackles. “Dispatch to the bridge. We can see the lights.”
 
 THE END: THE LIGHTS OF MERIDIAN
 
-Hero: Meridian (Arc)
-Fighting: 20, Agility: 40
-Strength: 10, Endurance: 20
-Reason: 20, Intuition: 20
-Psyche: 10, Power: 40
-Health: 85/90, Karma: 90
+Health 85 of 90, Karma 80.
 
-OPTIONAL SCENE: Arc saves the passengers and reaches the relay without a roll
------------------------------------------------------------------------------
+OPTIONAL SCENE: Steady the carriage and save the passengers and reaches the relay without a roll
+------------------------------------------------------------------------------------------------
 Start a new game for this separate route.
-
-> choose arc
-Dispatch registers you as Arc. Your ranks:
-Fighting: 20, Agility: 40
-Strength: 10, Endurance: 20
-Reason: 20, Intuition: 20
-Psyche: 10, Power: 40
-Health: 90/90, Karma: 50
-
-At nine o'clock the clocks in Meridian stopped. The only red light in the dispatch
-window swings over the river: a tram is hanging from one cable. Dispatch reads you two
-calls, one for the passengers and one for the guard drone at the relay. Start with the
-bridge. (Type HELP at any time for how to play.)
-
-Dispatch
-In Meridian's emergency dispatch office, your profile on the duty board now carries
-the red ACTIVE stamp. Every other building you can see through the window is dark. The
-street door leads north to Meridian Bridge.
 
 > north
 You are on Meridian Bridge, in the full force of the rain. The front carriage of a
@@ -553,14 +521,19 @@ Blackout at Meridian
 An original superhero adventure, AdventureArena 2026
 Release 1
 
-Dispatch
-Choose the hero you’ll play as: Bulwark, Arc or Lens. Examine each profile before
-deciding. You can give your hero a name on the character sheet. Choosing a profile
-starts the mission.
+At nine o'clock the clocks in Meridian stopped. The only red light in the dispatch
+window swings over the river: a tram is hanging from one cable. Dispatch reads you two
+calls, one for the passengers and one for the guard drone at the relay. Start with the
+bridge. (Type HELP at any time for how to play.)
 
-> examine bulwark profile
-Bulwark is built for heavy rescue and close combat: great Strength and Endurance, but
-little Reason. Health 120, Karma 26. To take it on, choose it.
+Dispatch
+In Meridian's emergency dispatch office, a fresh red pencil mark on the duty board
+circles the bridge. Every other building you can see through the window is dark. The
+street door leads north to Meridian Bridge.
+
+> examine street door
+A steel street door, bowed inward a little by the wind. Through the narrow pane you
+can see Meridian Bridge. The release is on this side.
 
 Meridian Bridge
 ~~~~~~~~~~~~~~~
@@ -591,7 +564,7 @@ The ready lamp shines above a single manual bypass lever. The district screens a
 dark. Pull the lever to take control of the relay. The drone hovers between you and
 it. You could fight it first, taking its return fire, or risk a Reason check to reach
 the lever directly.
-Challenge 20; needs exceptional success.
+Challenge 20; needs strong success.
 
 River Stairs
 ~~~~~~~~~~~~
@@ -661,13 +634,14 @@ entrance is south. The steps up to the Heights are waiting for reports from both
 roofs.
 
 > read incident board
-Crew: market. Clinic roof: unconfirmed. Market roof: unconfirmed.
+Crew: clinic. Clinic roof: unconfirmed. Market roof: unconfirmed.
 
 Ambulance Bay
 ~~~~~~~~~~~~~
 > north
-The clinic bay has an intercom and a hand pump. The receiving ramp to the north is
-still down. Triage Junction is south. The rain porch is east.
+The clinic bay has an intercom and a hand pump. Inez is waiting to hear from the
+intercom before her crew lifts the ramp north. Triage Junction is south. The rain
+porch is east.
 
 Receiving Ramp
 ~~~~~~~~~~~~~~
@@ -733,8 +707,15 @@ elsewhere, take the wheel chock from the tool stall and PUT CHOCK UNDER CART.
 Service Court
 ~~~~~~~~~~~~~
 > north
-Inez's crew is bracing the market cart, ready for you to pull its brake. The stock
-passage beyond it is north. The tool stall is west and the arcade south.
+The loaded market cart blocks the stock passage north. Its brake handle is within
+reach. The tool stall is west and the arcade south.
+
+Tool Stall
+~~~~~~~~~~
+> west
+This stall used to sharpen garden tools. A wheel chock is in the one dry corner. The
+service court is east.
+There is a wheel chock here.
 
 Stock Passage
 ~~~~~~~~~~~~~
@@ -793,8 +774,8 @@ fixed to the wall. The accumulator hall is south, the booster gallery west and t
 transfer house north.
 
 > listen to crossover horn
-Tomas comes through first on Inez's radio. 'The market is clear. Give Mara a moment.'
-Then the clinic answers. Both roofs are ready.
+Mara comes through first. She's holding Inez's radio. 'The clinic is clear. Wait for
+Tomas.' A second voice answers from the market. Both roofs are ready.
 The two short notes are the cue to turn the transfer drum.
 
 Transfer House
@@ -816,13 +797,6 @@ Feeder Landing
 You can see the relay station below your feet. The feeder handset is marked for the
 city call. The line walk is west. Use the handset to clear the steps down to the
 relay.
-
-Tool Stall
-~~~~~~~~~~
-> west
-This stall used to sharpen garden tools. A wheel chock is in the one dry corner. The
-service court is east.
-There is a wheel chock here.
 
 Tide Arcade
 ~~~~~~~~~~~
@@ -1211,7 +1185,6 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_exploration.lua
   books/blackout-at-meridian/test/test_walkthrough_faserip.lua
   books/blackout-at-meridian/test/test_walkthrough_intent.lua
-  books/blackout-at-meridian/test/test_walkthrough_portraits.lua
   books/blackout-at-meridian/test/test_walkthrough_pregame.lua
   books/blackout-at-meridian/test/test_walkthrough_quiet_relay.lua
   books/blackout-at-meridian/test/test_walkthrough_rules.lua

@@ -9,7 +9,7 @@ do
 	local early = Hero.new(97)
 	early:force(100)
 	local path, e = early.w, early.env
-	path:play({ "choose lens", "north", "rescue tram", "east", "disable console",
+	path:play({ "north", "rescue tram", "east", "disable console",
 		"west", "west", "down", "east", "north", "north", "north" })
 	assert(e.HERE == e.MD_X_PUMP_WALK)
 	path:play({ { "north", expect = "footbolt still holds" },
@@ -22,30 +22,15 @@ end
 local hero = Hero.new(97)
 hero:force(100)
 local walk, env = hero.w, hero.env
-local visited, exercised, typed, linked = {}, {}, 0, 0
+local visited, exercised, typed = {}, {}, 0
+visited[env.HERE] = true
 
 local function includes(output, expected, command)
 	assert(output:find(expected, 1, true), command .. " did not produce " .. expected .. ": " .. output)
 end
 
-local function play(command, target, byLink)
-	local before = env.HERE
-	if byLink then
-		local query = walk.game:resume("choices")
-		assert(query.ok, query.error)
-		local selected
-		for _, card in ipairs(query.choices) do
-			if card.command == command and card.id:match("^mdx%.") then
-				selected = walk.game:resume("choice-select:" .. card.id)
-				break
-			end
-		end
-		assert(selected and selected.ok and selected.command == command,
-			"No authored expansion card for " .. command .. " in " .. tostring(before))
-		linked = linked + 1
-	else
-		typed = typed + 1
-	end
+local function play(command, target)
+	typed = typed + 1
 	local output = walk:command(command)
 	assert(not target or env.HERE == env[target], command .. ": expected " .. tostring(target) .. ", got " .. walk:room())
 	visited[env.HERE] = true
@@ -100,17 +85,17 @@ local function explore(zone)
 			local o = room[i]
 			assert(env.LOC(env[o[1]]) == env.HERE, o[1])
 			for step = 2, #o, 2 do
-				includes(play(o[step], room[1], step == 4), o[step + 1], o[step])
+				includes(play(o[step], room[1]), o[step + 1], o[step])
 			end
 			assert(not exercised[o[1]], o[1])
 			exercised[o[1]] = true
 		end
 		if room[1] == "MD_X_DROWNED_READING_ROOM" then
-			play("take return stamp", room[1], true)
+			play("take return stamp", room[1])
 			assert(env.LOC(env.MD_X_STAMP) == env.WINNER)
 			assert(not menuOffers("put return stamp on tally tray"), "reader offered a partner in another room")
 		elseif room[1] == "MD_X_INVOICE_BRIDGE" then
-			play("take brass paperweight", room[1], true)
+			play("take brass paperweight", room[1])
 			assert(env.LOC(env.MD_X_PAPERWEIGHT) == env.WINNER)
 		elseif room[1] == "MD_X_JUNCTION_SHELTER" then
 			local place = "put return stamp on tally tray"
@@ -122,8 +107,8 @@ local function explore(zone)
 				assert(env.LOC(env.MD_X_STAMP) == env.MD_X_TALLY)
 				assert(not menuOffers(place), "floor item must not get a carried action")
 				assert(env.RESTORE(save) and menuOffers(place))
-				local tappedReply = play(place, room[1], true)
-				assert(typedReply == tappedReply, "typed and companion actions disagree")
+				local replayedReply = play(place, room[1])
+				assert(typedReply == replayedReply, "restored parser changes the reply")
 			end)
 			os.remove(save)
 			assert(ok, err)
@@ -132,7 +117,7 @@ local function explore(zone)
 			checkRestore("take return stamp", "return stamp", env.MD_X_STAMP, env.MD_X_TALLY)
 		elseif room[1] == "MD_X_COLD_GALLERY" then
 			assert(menuOffers("put brass paperweight on frost cloth"), "reader did not offer the paperweight on cloth")
-			includes(play("put brass paperweight on frost cloth", room[1], true), "brass pear on the cloth", "place weight")
+			includes(play("put brass paperweight on frost cloth", room[1]), "brass pear on the cloth", "place weight")
 			assert(env.LOC(env.MD_X_PAPERWEIGHT) == env.MD_X_CLOTH)
 			includes(play("pull frost cloth"), "holds the cloth flat", "pull frost cloth")
 		elseif room[1] == "MD_X_TEA_CORNER" then
@@ -147,8 +132,8 @@ local function explore(zone)
 			local direction
 			for _, edge in ipairs(room[2]) do if edge[2] == zone.exit then direction = edge[1] end end
 			assert(direction)
-			play(direction, zone.exit, true)
-			play(opposites[direction], last, true)
+			play(direction, zone.exit)
+			play(opposites[direction], last)
 			local control = room[3]
 			includes(play(control[4]), "already open", control[4])
 			includes(play(control[2]), "open and holding", control[2])
@@ -156,16 +141,16 @@ local function explore(zone)
 		for _, edge in ipairs(room[2]) do
 			local direction, id = table.unpack(edge)
 			if rooms[id] and id ~= last then
-				play(direction, id, true)
+				play(direction, id)
 				if not seen[id] then visit(rooms[id]) end
-				play(opposites[direction], room[1], true)
+				play(opposites[direction], room[1])
 			end
 		end
 	end
 	local entry = zone.rooms[1][1]
-	play(zone.entry, entry, true)
+	play(zone.entry, entry)
 	visit(rooms[entry])
-	play(opposites[zone.entry], zone.entrance, true)
+	play(opposites[zone.entry], zone.entrance)
 	assert(not seen[last], last)
 	-- Walk from the start to the now-understood crossing, without teleporting.
 	local queue = { { entry, {} } }
@@ -184,17 +169,17 @@ local function explore(zone)
 		end
 	end
 	assert(route)
-	play(zone.entry, entry, true)
-	for _, edge in ipairs(route) do play(edge[1], edge[2], true) end
+	play(zone.entry, entry)
+	for _, edge in ipairs(route) do play(edge[1], edge[2]) end
 	visit(rooms[last])
 	for i = #route, 1, -1 do
-		play(opposites[route[i][1]], i > 1 and route[i-1][2] or entry, true)
+		play(opposites[route[i][1]], i > 1 and route[i-1][2] or entry)
 	end
-	play(opposites[zone.entry], zone.entrance, true)
+	play(opposites[zone.entry], zone.entrance)
 	for room in pairs(rooms) do assert(seen[room], "Unvisited room " .. room) end
 end
 
-for _, c in ipairs({ "choose lens", "north", "rescue tram", "east", "disable console" }) do play(c) end
+for _, c in ipairs({ "north", "rescue tram", "east", "disable console" }) do play(c) end
 City.river(walk, 1, base)
 City.clinic(walk, 1, base)
 City.market(walk, 1, base)
@@ -231,5 +216,5 @@ for _, result in ipairs({
 local function count(set) local n = 0; for _ in pairs(set) do n = n + 1 end; return n end
 assert(count(exercised) == 76)
 assert(count(visited) == 70, count(visited))
-print(string.format("ok - Meridian exploration: %d rooms, %d distinct objects (228 authored probes), %d typed and %d companion commands",
-	count(visited), count(exercised), typed, linked))
+print(string.format("ok - Meridian exploration: %d rooms, %d distinct objects (228 authored probes), %d typed commands",
+	count(visited), count(exercised), typed))

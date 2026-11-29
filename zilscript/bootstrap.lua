@@ -429,18 +429,24 @@ end
 	local function add_exits(room)
 	local exits = {}
 	for d, pp in connected_exits(room) do
-		if PTSIZE(pp) == 1 then
-			local dest_room = GETB(pp, 0)
+		local size = PTSIZE(pp)
+		-- Read the same declarative gate as V-WALK; never run a routine
+		-- exit or simulate a move just to decide what the reader can show.
+		local passable = size == UEXIT
+			or (size == CEXIT and ZIL_TRUE(VALUE(GETB(pp, CEXITFLAG))))
+			or (size == DEXIT and FSETQ(GETB(pp, DEXITOBJ), OPENBIT))
+		if passable then
+			local dest_room = GETB(pp, REXIT)
 			local desc = GETP(dest_room, PQDESC)
 			if not FSETQ(dest_room, ONBIT) then
 				desc = desc .. " (pitch black)"
 			end
 			table.insert(exits, {d, desc, true, dest_room})
-		elseif PTSIZE(pp) == 2 then
+		elseif size == NEXIT then
 			table.insert(exits, {d, string.format("\"%s\"", mem:string(GET(pp, 0))), false})
-		elseif PTSIZE(pp) == 4 then
+		elseif size == CEXIT then
 			table.insert(exits, {d, GETP(GETB(pp, REXIT), PQDESC), false})
-		elseif PTSIZE(pp) == 5 then
+		elseif size == DEXIT then
 			table.insert(exits, {d, GETP(GETB(pp, REXIT), PQDESC), false})
 		end
 	end
@@ -667,7 +673,10 @@ local function companion_fallback_choices()
 		local selected_verb
 		for _, wanted in ipairs(verb_preference) do
 			for _, verb in ipairs(unique_verbs) do
-				if verb == wanted then selected_verb = verb; break end
+				if verb == wanted and (verb ~= "TAKE" or FSETQ(obj, TAKEBIT)) then
+					selected_verb = verb
+					break
+				end
 			end
 			if selected_verb then break end
 		end
@@ -2072,8 +2081,8 @@ function build_object(object, declaration)
 			-- container such as ROOMS declared in a later file)
 			local loc_value = type(v) == 'number' and v or 0
 			table.insert(t, makeprop(makedword(loc_value), k))
-		-- using PQACTION for ACTION property, commented out original function support
-		elseif k == "ACTION" or k == "DESCFCN" then 
+		-- Routine properties may be defined in actions.zil after the dungeon.
+		elseif k == "ACTION" or k == "DESCFCN" or k == "CONTFCN" then
 			table.insert(t, makeprop(function_prop(v, k, n), k))
 		elseif k == "THINGS" and type(v) == "number" then
 			table.insert(t, makeprop(makeword(v), k))

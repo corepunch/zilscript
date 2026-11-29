@@ -115,6 +115,7 @@ Fields.FIELD_WRITERS = {
   FDESC = writeStringField,
   ACTION = writeRoutineField,
   DESCFCN = writeRoutineField,
+  CONTFCN = writeRoutineField,
   IN = writeObjectField,
   LOC = writeObjectField,
   GLOBAL = writeObjectList,

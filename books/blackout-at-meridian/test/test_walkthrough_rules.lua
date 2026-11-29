@@ -1,4 +1,4 @@
--- Story and companion regressions.
+-- Meridian parser regressions.
 local Walk = require("tests.story_walk")
 
 local w = Walk.new("books.blackout-at-meridian.blackout-at-meridian")
@@ -13,7 +13,7 @@ local function expect(command, text)
 	return output
 end
 -- Retries a percentile check until it succeeds; failures cost health, so the
--- bound stays well inside the profile's Health.
+-- bound stays well inside the hero's Health.
 local function until_success(command, text, tries)
 	for _ = 1, tries do
 		if send(command):find(text, 1, true) then return end
@@ -22,25 +22,15 @@ local function until_success(command, text, tries)
 	error(command .. " never printed " .. text)
 end
 
-expect("north", "Choose a profile first")
 -- Meridian uses the Zork vocabulary and handles its own hero actions.
 expect("dig", "What do you want to dig?")
 expect("pray", "your prayers may be answered")
 expect("attack rain", "That is not a target.")
 expect("rescue window", "Nobody needs rescuing there.")
 expect("disable board", "That is not a control system.")
-expect("choose window", "That is not a profile.")
 expect("focus window", "That does not help.")
-expect("diagnose", "You have no ranks yet")
-expect("inventory", "You are carrying:")
--- The sheet stays with the hero after a move.
-expect("drop sheet", "You keep your character sheet.")
--- One line per attribute pair: "|" in a ZIL string is a line break, so the
--- sheet must not use it as a column separator.
-local sheet = expect("choose bulwark", "Fighting: 30, Agility: 10\n")
-assert(sheet:find("Health: 120/120, Karma: 26", 1, true), sheet)
--- An unnamed hero is called Meridian; the name table has no length prefix.
-expect("examine sheet", "Hero: Meridian (Bulwark)\n")
+expect("diagnose", "Health 90 of 90")
+expect("inventory", "You are empty-handed.")
 expect("north", "Faces crowd the high end")
 expect("examine front carriage", "hangs nose-down over the river")
 until_success("rescue passengers", "pass the passengers down", 8)
@@ -52,8 +42,8 @@ local clearance = expect("disable console", "console wakes")
 assert(not clearance:find("Reason check", 1, true), "a downed drone leaves the lever unguarded:\n" .. clearance)
 require("books.blackout-at-meridian.test.city_walk").finish(w, 1)
 local ending = w.output
-assert(ending:find("dispatch calls your name: Meridian. The city is safe.", 1, true), ending)
+assert(ending:find("Dispatch to the bridge. We can see the lights.", 1, true), ending)
 assert(ending:find("THE END: THE LIGHTS OF MERIDIAN", 1, true), ending)
-assert(ending:find("Hero: Meridian (Bulwark)", 1, true), "the ending prints the hero:\n" .. ending)
+assert(ending:find("Health ", 1, true), "the ending prints the status:\n" .. ending)
 assert(w.finishes == 1 and not w:running(), "the story ends through FINISH when Meridian is safe")
 print("ok - Blackout at Meridian typed walkthrough")

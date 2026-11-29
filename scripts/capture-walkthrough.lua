@@ -1,20 +1,23 @@
 -- Internal capture used by regenerate-walkthroughs.py. Load the shipped story
 -- and use the same typed inputs as the relevant parser integration tests.
 local parser = require("zilscript.parser")
+local Story = require("zilscript.reader.Story")
 local names = require("zilscript.compiler.utils")
 local Walk = require("tests.story_walk")
 local scope, output = assert(arg[1]), assert(arg[2])
 assert(scope:match("^books/[a-z0-9-]+$") or scope:match("^prototypes/marvel/mh[37]$"))
 local roomNames = {}
-for _, form in ipairs(parser.parse_file(scope .. "/dungeon.zil")) do
-	if form.name == "ROOM" then
-		local id = form[1].value
-		local title = id
-		for i = 2, #form do
-			local property = form[i]
-			if property[1] and property[1].value == "DESC" and property[2] then title = property[2].value end
+for _, worldFile in ipairs(Story.of(scope).words) do
+	for _, form in ipairs(parser.parse_file(worldFile)) do
+		if form.name == "ROOM" then
+			local id = form[1].value
+			local title = id
+			for i = 2, #form do
+				local property = form[i]
+				if property[1] and property[1].value == "DESC" and property[2] then title = property[2].value end
+			end
+			roomNames[names.normalizeIdentifier(id)] = { id = id, title = title }
 		end
-		roomNames[names.normalizeIdentifier(id)] = { id = id, title = title }
 	end
 end
 

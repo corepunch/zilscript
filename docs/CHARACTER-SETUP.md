@@ -1,4 +1,4 @@
-# Character setup and sheets
+# Optional character setup
 
 Every book uses the same Zork base. Character selection, stats, checks and
 consequences are ordinary ZIL routines in the books that need them, not an
@@ -32,30 +32,6 @@ or advances a turn. A cancelled selection has no save. Existing saves
 without a selection still replay their old parser commands; parser-only
 clients without a setup frontend retain the in-VM prompt.
 
-See the [Meridian setup](../books/blackout-at-meridian/rules.zil) for a
-book using the reader contract with three authored profiles.
-
-
-A reader passes a legacy-restore flag when opening an existing command-only
-save without a preset record. A book may define `RPG-RESTORE-LEGACY` to select
-its compatible behavior before GO, including subsequent turns. This keeps
-Meridian's original yellow console check for old runs. New runs use the
-intensity-based check. Command replay is not a general snapshot/migration
-mechanism; gameplay edits still need targeted restore tests.
-
-### Optional portrait on the printed sheet
-
-Books that want a portrait can define `RPG-PORTRAIT()`. It returns a stable
-lowercase ASCII asset ID for the active character (e.g. `arc`), or false
-when none is available. It is called at the sheet-export boundary and must
-not advance a turn, draw a random number, or change the active character.
-Use the preset ID, not a display name or player-entered name. A
-book can omit this routine or return false for any individual hero.
-
-Put each original grayscale PNG at `portraits/<id>.png` under the book's
-asset directory.
-(no URL, path supplied by the player, or network request). If the image is
-missing or cannot be read, the same sheet prints without an image or an
-empty portrait column. Artwork does not affect save files or the character
-setup flow. Meridian's three original illustrations are in
-[the book's asset folder](../books/blackout-at-meridian/portraits).
+[Battleworld](../books/last-door-of-battleworld/actions.zil) uses authored
+profiles. Meridian has one anonymous hero and its first scene begins
+immediately. Elsewhere no longer presents or prints character sheets.

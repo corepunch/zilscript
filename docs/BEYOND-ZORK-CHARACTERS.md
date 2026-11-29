@@ -63,18 +63,9 @@ Books declare their presets, stats and starting scenes. Preview and live
 export share a book-local row formatter. The reader does not invent or
 change ranks, roll dice, or submit a parser action just to obtain data.
 
-Meridian borrows Beyond Zork's player-facing pattern, not its six-stat schema.
-For example, Bulwark's Strength suits the bridge rescue, while Lens's Reason
-makes bypassing the guarded relay easier. These are Meridian's existing
-attributes; no second set of stats or selectable game system is required.
-See [Meridian's character code](../books/blackout-at-meridian/character.zil).
-
-In Elsewhere, **Quick Start** uses the first authored preset and default
-name. Selecting a different profile updates the comparison immediately;
-**Start** uses the highlighted preset and the optional entered name.
-In a running story, **Character Stats** opens the live sheet and print
-action. The running header shows the first bounded resource, or it reverts
-to the normal score/turn line when the player hides the monitor.
+Meridian follows Zork's anonymous protagonist: no profile picker or sheet.
+The story uses [local ranks](../books/blackout-at-meridian/constants.zil);
+`DIAGNOSE` reports Health and Karma without spending a turn.
 
 Run `lua5.4 tests/test_rpg_status.lua` for typed status and diagnosis
 after taking damage, including a scheduled event that must not fire until the

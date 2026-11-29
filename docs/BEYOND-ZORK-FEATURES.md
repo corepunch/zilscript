@@ -153,7 +153,7 @@ transport so its location matters, and `I-LANTERN` changes when illumination
 runs out. These solve different problems; none is a reason to add a timer
 to a static prop. In the ZILScript port, `I-` is a name, not scheduling
 syntax. Explicitly arm it on the shared turn clock and guard its room and
-story state, as in [Station's window scene](../books/station-minus-one/sn-annex.zil).
+story state, as in [Station's window scene](../books/station-minus-one/actions.zil).
 
 | Feature | Relevant original behavior | Reuse decision |
 | --- | --- | --- |

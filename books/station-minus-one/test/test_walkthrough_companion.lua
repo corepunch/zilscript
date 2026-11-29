@@ -27,8 +27,6 @@ local function new()
   assert(runtime.init(env, true))
   env.require("zilscript")
   assert(runtime.load_modules(env, {"books.station-minus-one.station-minus-one"}, {silent=true}))
-  assert(env.require("books.station-minus-one.companion"))
-  env.CAPTURE_RESTART_STATE()
   local game = runtime.create_game(env, true)
   assert(game:start())
   return env, game

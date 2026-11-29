@@ -7,7 +7,7 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<GLOBAL SNAPSHOT-LAYOUT "last-door-of-battleworld:shelters-2">
+<GLOBAL SNAPSHOT-LAYOUT "last-door-of-battleworld:zork-files-1">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">
@@ -21,11 +21,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<INSERT-FILE "character">
-<INSERT-FILE "books.last-door-of-battleworld.logic">
-<INSERT-FILE "actions">
-<INSERT-FILE "books.last-door-of-battleworld.evacuation">
-<INSERT-FILE "districts">
-<INSERT-FILE "descriptions">
-<INSERT-FILE "books.last-door-of-battleworld.rules">
+
+;"Story."
 <INSERT-FILE "dungeon">
+<INSERT-FILE "actions">

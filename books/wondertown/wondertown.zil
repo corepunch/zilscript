@@ -26,8 +26,7 @@
 
 ;"Book-specific overrides"
 
-<GLOBAL SNAPSHOT-LAYOUT "wondertown:field-routes-1">
-<INSERT-FILE "actions">
-<INSERT-FILE "field-routes">
+<GLOBAL SNAPSHOT-LAYOUT "wondertown:zork-layout-1">
+<DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 <INSERT-FILE "dungeon">
-<INSERT-FILE "companion">
+<INSERT-FILE "actions">

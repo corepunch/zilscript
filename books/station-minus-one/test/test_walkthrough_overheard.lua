@@ -27,7 +27,6 @@ end
 
 local w = Walk.new("books.station-minus-one.station-minus-one")
 local e = w.env
-assert(e.require("books.station-minus-one.companion"))
 
 -- Idle before proof: neither room entry nor treatment of the ordinary
 -- window catch can conjure the visitors. The circuit itself is quiet too.

@@ -10,42 +10,21 @@ local function expect(walk, command, expected, absent)
 	return output
 end
 
-local meridian = { choose = "choose arc", name = "name sheet", hero = "Ada Storm", named = "Ada Storm",
-	  full = { "STATUS", "STAT", "STATS" }, compact = { "DIAGNOSE", "HEALTH" },
-	  noHero = "Choose a character first.", noDiagnosis = "You have no ranks yet", profile = "Profile: Arc", rank = "Fighting: 20",
-	  north = "north", saveTram = "rescue tram", failure = "failure",
-	  resources = "Health: 85/90, Karma: 50", summary = "Health 85 of 90, Karma 50."
-}
-
 do
 	local walk = Walk.new("books.blackout-at-meridian.blackout-at-meridian", 97)
 	local env, rolls, events = walk.env, 0, 0
-	env.math.random = function()
-		rolls = rolls + 1
-		return 1
-	end
-	expect(walk, meridian.full[1], meridian.noHero)
-	expect(walk, meridian.compact[1], meridian.noDiagnosis or meridian.noHero)
-	assert(env.MOVES == 0 and rolls == 0 and not env.ZIL_TRUE(env.CLOCK_WAIT))
-	assert(walk.game:resume(meridian.name))
-	expect(walk, meridian.hero, meridian.named)
-	expect(walk, meridian.choose, meridian.rank)
-	assert(env.MOVES == 0 and rolls == 0)
-	assert(walk.game:resume(meridian.north))
-	expect(walk, meridian.saveTram, meridian.failure)
+	env.math.random = function() rolls = rolls + 1; return 1 end
+	expect(walk, "STATUS", "Health 90 of 90, Karma 50.")
+	assert(env.MOVES == 0 and rolls == 0 and not env.RPG_EXPORT_SHEET)
+	walk.game:resume("north")
+	expect(walk, "rescue tram", "failure")
 	assert(env.MOVES == 2 and rolls == 1)
-
 	env.ENABLE(env.QUEUE(function() events = events + 1 end, 1))
-	for _, command in ipairs(meridian.full) do
-		local output = expect(walk, command, meridian.resources)
-		assert(output:find(meridian.named .. "\n" .. meridian.profile, 1, true), output)
-		assert(output:find(meridian.rank, 1, true), output)
-	end
-	for _, command in ipairs(meridian.compact) do
-		expect(walk, command, meridian.summary, meridian.rank)
+	for _, command in ipairs({"STATUS", "STAT", "STATS", "DIAGNOSE", "HEALTH", "SCORE"}) do
+		expect(walk, command, "Health 85 of 90, Karma 50.", "Fighting")
 	end
 	assert(env.MOVES == 2 and rolls == 1 and events == 0 and not env.ZIL_TRUE(env.CLOCK_WAIT))
-	expect(walk, meridian.saveTram, meridian.failure)
+	expect(walk, "rescue tram", "failure")
 	assert(env.MOVES == 3 and rolls == 2 and events == 1, "status stole a real turn")
 end
 

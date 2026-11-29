@@ -33,7 +33,7 @@ case-file prompt before entering the pump room.
   no automatic forfeiture of the core evidence. Nothing rerolls on LOOK,
   a repeated command, or a choice preview.
 
-[The book's character code](../books/the-water-that-answers/character.zil)
+[The book's character code](../books/the-water-that-answers/actions.zil)
 owns the numeric outcomes, composure and one-retry state. Its scene code owns
 the circumstances, consequences and choice text. Blackwood's cold mechanic is
 separate and lives in Blackwood.

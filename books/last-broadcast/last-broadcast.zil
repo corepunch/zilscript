@@ -6,7 +6,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<GLOBAL SNAPSHOT-LAYOUT "last-broadcast:districts-2">
+<GLOBAL SNAPSHOT-LAYOUT "last-broadcast:dungeon-actions-1">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">
@@ -20,6 +20,5 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<INSERT-FILE "lx-annex">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

@@ -127,10 +127,10 @@ The repository contains both engine code and adventure content.
 - Those files provide the parser, turn clock, room, object and verb behavior.
   [Zork I](infocom/zork1/zork1.zil) uses the same files and adds its own world and puzzles.
 - Each book implements its own extra mechanics in ZIL. For example,
-  [Blackwood's exposure code](books/blackwood-horror/exposure.zil) runs on the
-  standard clock. [Meridian's character code](books/blackout-at-meridian/character.zil)
-  handles hero ranks and prints/exports the active character sheet.
-- The host's optional picker and sheet contracts carry data, not rules.
+  [Blackwood's exposure code](books/blackwood-horror/actions.zil) runs on the
+  standard clock. [Meridian's startup and rank code](books/blackout-at-meridian/misc.zil)
+  initializes its anonymous hero and keeps stats inside the game.
+- The host's optional picker contract carries data, not rules.
   [infocom](infocom) holds the independent original games and their tests.
 
 ## Testing Architecture

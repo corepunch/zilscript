@@ -2,6 +2,7 @@
 -- reachability, narrative value, or that the parser can perform an action.
 -- Run the book's walkthroughs, vocabulary lint, and the artistic review too.
 local parser = require("zilscript.parser")
+local Story = require("zilscript.reader.Story")
 local minimum = tonumber(arg[1]) or 70
 assert(minimum >= 0 and minimum % 1 == 0, "Usage: lua scripts/check-book-scale.lua [minimum]")
 local setupOnly = {
@@ -48,17 +49,18 @@ local missed, count = 0, 0
 for manifest in catalog:lines() do
 	local book = assert(manifest:match("^books/([^/]+)/game%.json$"), manifest)
 	local setup = setupOnly[book] or {}
-	local filename = "books/" .. book .. "/dungeon.zil"
 	local room, object, qualifying = {}, {}, {}
-	for _, form in ipairs(parser.parse_file(filename)) do
-		if form.name == "ROOM" or form.name == "OBJECT" then
-			local name = assert(form[1].value)
-			local props = properties(form)
-			if form.name == "ROOM" and not setup[name] then
-				room[name] = true
-			elseif form.name == "OBJECT" then
-				object[name] = true
-				if interactable(props, setup, name) then qualifying[name] = true end
+	for _, filename in ipairs(Story.of("books/" .. book).words) do
+		for _, form in ipairs(parser.parse_file(filename)) do
+			if form.name == "ROOM" or form.name == "OBJECT" then
+				local name = assert(form[1].value)
+				local props = properties(form)
+				if form.name == "ROOM" and not setup[name] then
+					room[name] = true
+				elseif form.name == "OBJECT" then
+					object[name] = true
+					if interactable(props, setup, name) then qualifying[name] = true end
+				end
 			end
 		end
 	end

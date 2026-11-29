@@ -41,8 +41,7 @@ memorable without becoming an encyclopaedia.
    a rope, a pen stops scratching, an answer is delayed until a door shuts.
 2. Name real, visible topics. On our Zork substrate, `ASK X ABOUT Y`
    normally enters the actor's `ACTION` as `V?TELL`, with the topic in
-   `,PRSI`. Try the typed command, not a direct routine call. Add a
-   reader action for a discoverable question where useful.
+   `,PRSI`. Try the typed command, not a direct routine call. Make the topic discoverable in the scene, not in an answer menu.
 3. Change the answer after a fact the speaker can actually perceive. Let
    unrelated topics get a local refusal and give a second way to infer
    any required clue. Don't solve the puzzle for the player, move a hidden

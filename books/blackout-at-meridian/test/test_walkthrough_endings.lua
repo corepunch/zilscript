@@ -1,4 +1,4 @@
--- Story and companion regressions.
+-- Meridian parser regressions.
 local Hero = require("books.blackout-at-meridian.test.hero")
 
 local function ended(h, title)
@@ -6,34 +6,35 @@ local function ended(h, title)
 	assert(h.w.finishes == 1 and not h:running(), title .. " ends the story through FINISH")
 end
 
-for key, p in pairs(Hero.profiles) do
+local p = Hero.ranks
+do
 	-- Victory by the lever: one exceptional rescue, one exceptional bypass.
 	local h = Hero.new()
 	h:force(100)
-	h:start(key)
+	h:start()
 	local s = h:state()
-	assert(s.health == p.health and s.max == p.health and s.karma == p.karma, key .. " starts with its profile's Health and Karma")
+	assert(s.health == p.health and s.max == p.health and s.karma == p.karma, "hero starts with fixed Health and Karma")
 	h:expect("rescue passengers", "pass the passengers down")
-	assert(h.reports[1].rank == p.rescue and h.reports[1].tier == 3, key .. " rescues with its rescue rank")
+	assert(h.reports[1].rank == p.rescue and h.reports[1].tier == 3, "hero rescues with its rescue rank")
 	assert(h:state().karma == p.karma + 10 and h:state().health == p.health, "a rescue earns 10 Karma and costs nothing")
 	h:expect("east", "hovers in front of it")
 	h:expect("disable console", "console wakes")
-	assert(h.reports[1].rank == p.reason, key .. " works the lever with Reason")
+	assert(h.reports[1].rank == p.reason, "hero works the lever with Reason")
 	assert(h:state().karma == p.karma + 30, "the bypass earns 20 Karma")
 	h:finishCity(1)
 	ended(h, "THE LIGHTS OF MERIDIAN")
-	assert(h.output:find("Hero: Meridian (" .. p.name .. ")", 1, true), "the ending prints the hero")
+	assert(h.output:find("Health 90 of 90, Karma 80.", 1, true), "the ending prints the hero")
 
 	-- Victory by the drone: every strike lands; the drone counters while it flies.
 	h = Hero.new()
 	h:force(100)
-	h:start(key)
+	h:start()
 	h:send("rescue tram")
 	h:send("east")
 	local strikes = math.ceil(40 / p.power)
 	for i = 1, strikes do
 		local out = h:send("strike drone")
-		assert(h.reports[1].rank == p.fighting, key .. " strikes with Fighting")
+		assert(h.reports[1].rank == p.fighting, "hero strikes with Fighting")
 		if i < strikes then
 			assert(out:find("Integrity " .. (40 - i * p.power) .. " of 40", 1, true) and out:find("stun beam", 1, true), out)
 		else
@@ -42,7 +43,7 @@ for key, p in pairs(Hero.profiles) do
 	end
 	s = h:state()
 	assert(s.disabled and s.drone == 0, "the drone is down")
-	assert(s.health == p.health - 10 * (strikes - 1), key .. " takes one counter for each strike that does not finish the drone")
+	assert(s.health == p.health - 10 * (strikes - 1), "hero takes one counter for each strike that does not finish the drone")
 	assert(s.karma == p.karma + 20, "downing the drone earns 10 Karma")
 	h:expect("look", "lies dark on the floor")
 	h:expect("examine drone", "gone dark")
@@ -56,7 +57,7 @@ for key, p in pairs(Hero.profiles) do
 	-- Defeat on the bridge: every rescue fails for 5 Health.
 	h = Hero.new()
 	h:force(1)
-	h:start(key)
+	h:start()
 	for i = 1, p.health / 5 do
 		out = h:send("rescue passengers")
 		assert(h.reports[1].tier == 0, "roll 1 always fails")
@@ -67,13 +68,13 @@ for key, p in pairs(Hero.profiles) do
 	assert(h:state().health == 0, "Health stops at 0")
 	assert(out:find("Your grip fails", 1, true), out)
 	ended(h, "CARRIED FROM THE STORM")
-	assert(out:find("Health: 0/" .. p.health, 1, true), "the defeat prints the sheet")
+	assert(out:find("Health 0 of " .. p.health, 1, true), "the defeat prints the sheet")
 
 	-- Defeat in the relay: the rescue succeeds, then every action fails for
 	-- 10 Health. The kit restores only what was lost, once.
 	h = Hero.new()
 	h:force(100)
-	h:start(key)
+	h:start()
 	h:send("rescue tram")
 	h:send("east")
 	h:expect("use kit", "You are unhurt.")
@@ -93,9 +94,9 @@ for key, p in pairs(Hero.profiles) do
 		out = h:send(turns % 2 == 0 and "strike drone" or "disable console")
 		assert(h.reports[1].tier == 0, "roll 1 always fails")
 	end
-	assert(turns == p.health / 10, key .. " falls after Health / 10 failures")
+	assert(turns == p.health / 10, "hero falls after Health / 10 failures")
 	assert(out:find("Your knees give way", 1, true), out)
 	ended(h, "CARRIED FROM THE STORM")
 end
 
-print("ok - Blackout at Meridian endings for every profile")
+print("ok - Blackout at Meridian both victory routes and both defeats")

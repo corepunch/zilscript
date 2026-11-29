@@ -7,7 +7,7 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<GLOBAL SNAPSHOT-LAYOUT "blackout-at-meridian:single-dungeon-3">
+<GLOBAL SNAPSHOT-LAYOUT "blackout-at-meridian:beyond-files-1">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">
@@ -21,13 +21,15 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<INSERT-FILE "character">
-<INSERT-FILE "books.blackout-at-meridian.presets">
-<INSERT-FILE "books.blackout-at-meridian.logic">
-<INSERT-FILE "books.blackout-at-meridian.city">
-<INSERT-FILE "books.blackout-at-meridian.city-choices">
-<INSERT-FILE "descriptions">
-<INSERT-FILE "books.blackout-at-meridian.rules">
-<INSERT-FILE "books.blackout-at-meridian.explore-actions">
-<INSERT-FILE "books.blackout-at-meridian.explore-choices">
-<INSERT-FILE "dungeon">
+
+;"Book-local sources in Beyond Zork order. Parser and macros come from the shared Zork substrate."
+<INSERT-FILE "constants">
+<INSERT-FILE "misc">
+<INSERT-FILE "verbs">
+<INSERT-FILE "syntax">
+<INSERT-FILE "events">
+<INSERT-FILE "people">
+<INSERT-FILE "monsters">
+<INSERT-FILE "places">
+<INSERT-FILE "things">
+<INSERT-FILE "rarities">

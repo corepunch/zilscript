@@ -1,4 +1,4 @@
--- Story and companion regressions.
+-- Meridian parser regressions.
 local Walk = require("tests.story_walk")
 local City = require("books.blackout-at-meridian.test.city_walk")
 
@@ -26,11 +26,7 @@ function Hero.tier(rank, roll)
 end
 
 -- Profiles as the duty board describes them.
-Hero.profiles = {
-	bulwark = { class = 1, health = 120, karma = 26, rescue = 40, fighting = 30, power = 30, reason = 6, name = "Bulwark" },
-	arc = { class = 2, health = 90, karma = 50, rescue = 40, fighting = 20, power = 40, reason = 20, name = "Arc" },
-	lens = { class = 3, health = 60, karma = 90, rescue = 30, fighting = 10, power = 30, reason = 40, name = "Lens" },
-}
+Hero.ranks = { health = 90, karma = 50, rescue = 40, fighting = 20, power = 40, reason = 20 }
 
 local Session = {}
 Session.__index = Session
@@ -55,7 +51,7 @@ function Session:state()
 	local e = self.env
 	local function stat(character, attribute) return e.STAT(character, attribute) end
 	return { health = stat(e.HERO, e.A_HEALTH), max = e.MAX_STAT(e.HERO, e.A_HEALTH), karma = stat(e.HERO, e.A_KARMA), drone = stat(e.DRONE_STATS, e.A_HEALTH),
-		rescued = truthy(e.RESCUED), disabled = truthy(e.DISABLED), boosted = truthy(e.BOOSTED), class = e.HERO_CLASS }
+		rescued = truthy(e.RESCUED), disabled = truthy(e.DISABLED), boosted = truthy(e.BOOSTED) }
 end
 
 function Session:running() return self.w:running() end
@@ -92,9 +88,8 @@ function Session:expect(command, text)
 	return out
 end
 
--- Registers a profile and walks to the bridge.
-function Session:start(profile)
-	self:expect("choose " .. profile, "Dispatch registers you as " .. Hero.profiles[profile].name)
+-- Walks straight to the bridge.
+function Session:start()
 	self:expect("north", "Meridian Bridge")
 	return self
 end

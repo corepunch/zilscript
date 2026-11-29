@@ -3,7 +3,6 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "look" T>
- <CO-RESUME ,CO "choose arc">
  <CO-RESUME ,CO "north">
  <CO-RESUME ,CO "take rescue strap">
  <CO-RESUME ,CO "tie strap to rails">

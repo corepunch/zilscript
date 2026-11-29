@@ -1,0 +1,45 @@
+;"Vocabulary, syntax and synonyms."
+
+;"The original parser spelling is also accepted in an RPG."
+<SYNTAX STATUS = V-RPG-DIAGNOSE>
+
+<SYNONYM STATUS STAT STATS>
+
+<SYNTAX STRIKE OBJECT = V-RPG-ATTACK>
+
+<SYNTAX STRIKE OBJECT WITH OBJECT = V-RPG-ATTACK>
+
+<VOC-EXACT-FIRST "attack" "strike">
+
+<VOC-EXACT-FIRST "hit" "strike">
+
+<VOC-EXACT-FIRST "punch" "strike">
+
+<VOC-EXACT-FIRST "fight" "strike">
+
+<VOC-EXACT-FIRST "kill" "strike">
+
+;"In this story, breaking scenery uses the hero attack action."
+<SYNTAX DESTROY OBJECT = V-RPG-ATTACK>
+
+<SYNTAX RESCUE OBJECT = V-RPG-RESCUE>
+
+<SYNTAX DISABLE OBJECT = V-RPG-DISABLE>
+
+<SYNONYM DISABLE BYPASS HACK>
+
+<SYNTAX FOCUS OBJECT = V-RPG-POWER>
+
+<SYNTAX DIAGNOSE = V-RPG-DIAGNOSE>
+
+<SYNONYM DIAGNOSE HEALTH>
+
+<SYNTAX TURN OBJECT = V-MOVE>
+
+<SYNTAX HELP = V-BOOK-HELP>
+
+<SYNONYM HELP HINT HINTS>
+
+<SYNTAX USE OBJECT = V-USE>
+
+<SYNTAX LISTEN = V-BOOK-LISTEN>

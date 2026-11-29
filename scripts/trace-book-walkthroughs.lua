@@ -3,25 +3,28 @@
 -- for reviewing how the actions and locations serve the story.
 local runtime = require("zilscript.runtime")
 local parser = require("zilscript.parser")
+local Story = require("zilscript.reader.Story")
 local names = require("zilscript.compiler.utils")
 local slug = assert(arg[1], "usage: lua scripts/trace-book-walkthroughs.lua BOOK [--require-70] [TEST ...]")
 assert(slug:match("^[a-z0-9-]+$"), "expected a book name")
 local path = "books/" .. slug
 local roomNames, itemNames = {}, {}
 local setup = { ["SETUP-DESK"] = true, ["PROFILE-DESK"] = true }
-for _, node in ipairs(parser.parse_file(path .. "/dungeon.zil")) do
-	local name = node[1] and node[1].value
-	if node.name == "ROOM" and not setup[name] then
-		roomNames[name] = true
-	elseif node.name == "OBJECT" and name ~= "ADVENTURER" and name ~= "PLAYER" then
-		local setupProp = false
-		for i = 2, #node do
-			local field = node[i]
-			if field[1] and field[1].value == "IN" and field[2] and setup[field[2].value] then
-				setupProp = true
+for _, worldFile in ipairs(Story.of(path).words) do
+	for _, node in ipairs(parser.parse_file(worldFile)) do
+		local name = node[1] and node[1].value
+		if node.name == "ROOM" and not setup[name] then
+			roomNames[name] = true
+		elseif node.name == "OBJECT" and name ~= "ADVENTURER" and name ~= "PLAYER" then
+			local setupProp = false
+			for i = 2, #node do
+				local field = node[i]
+				if field[1] and field[1].value == "IN" and field[2] and setup[field[2].value] then
+					setupProp = true
+				end
 			end
+			if not setupProp then itemNames[name] = true end
 		end
-		if not setupProp then itemNames[name] = true end
 	end
 end
 local visited, resolved, touched = {}, {}, {}

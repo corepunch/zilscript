@@ -241,7 +241,7 @@ Infocom's *"U.S. News and Dungeon Report."* A running, dated list of what change
 
 ### How the walkthrough closes the loop
 
-The working materials are the design; the **walkthrough test** (`walkthrough.zil`, see [Testing Your Adventure](#testing-your-adventure)) is the executable proof that the design holds together. The critical path in the puzzle graph (§4) *is* the script of the walkthrough. When they disagree, one of them is wrong — reconcile before shipping. This is the LLM's stand-in for Infocom's room full of testers.
+The working materials are the design; the **walkthrough test** (`test/test-walkthrough.zil`, see [Testing Your Adventure](#testing-your-adventure)) is the executable proof that the design holds together. The critical path in the puzzle graph (§4) *is* the script of the walkthrough. When they disagree, one of them is wrong — reconcile before shipping. This is the LLM's stand-in for Infocom's room full of testers.
 
 ---
 
@@ -253,9 +253,10 @@ An adventure lives in its own folder under `books/<name>/` (replace `<name>` wit
 
 ```
 books/<name>/
-  dungeon.zil        # rooms, objects, global flags
+  dungeon.zil        # rooms and objects
   actions.zil        # routines (action handlers, clock daemons, GO entry point)
-  walkthrough.zil    # walkthrough test (required — see Testing section)
+  <name>.zil         # title entry; imports shared Zork then dungeon and actions
+  test/test-walkthrough.zil # executable parser route
   COVER.md           # prompt for cover art generation
   TAGLINE.md         # one-liner for game lists
   SYNOPSIS.md        # full description for the game detail page
@@ -264,11 +265,11 @@ books/<name>/
 
 ```
 
-Follow Zork I: keep the book’s map and objects in one `dungeon.zil`, with comment headings for regions instead of one file per region. Keep routines, syntax and the `GO` entry point in code files such as `actions.zil`; those files should not declare rooms or objects. Character mechanics and long descriptions or choice routines may have their own code files.
+Follow Zork I: keep the book’s map and objects in one `dungeon.zil`, with comment headings for regions instead of one file per region. Keep routines, syntax and the `GO` entry point in code files such as `actions.zil`; those files should not declare rooms or objects. Keep book-local behavior in `actions.zil`. Meridian is the [Beyond Zork exception](../books/blackout-at-meridian/README.md#architecture).
 
-### Entry file (walkthrough + dev runner)
+### Entry file and walkthrough test
 
-The walkthrough (`walkthrough.zil`) also serves as the entry point that wires the engine to your game. It assembles everything via `INSERT-FILE`:
+The title entry assembles the game. The separate walkthrough test imports it:
 
 ```zil
 ; books/<name>/test/test-walkthrough.zil
@@ -1772,7 +1773,7 @@ Here's a minimal but complete adventure demonstrating all major features:
 
 ## Testing Your Adventure
 
-Every adventure must ship with a walkthrough test. It lives at `books/<name>/walkthrough.zil` — in the same folder as all other adventure files.
+Every adventure must ship with a walkthrough test. It lives at `books/<name>/test/test-walkthrough.zil` (or a typed Lua walkthrough in that test directory).
 
 ### Why Walkthrough Tests
 
@@ -1854,7 +1855,7 @@ You do not need a Cartesian test of every verb on every object. You do need lite
 ### Checklist Item
 
 Add to your per-adventure checklist:
-- [ ] Walkthrough test exists at `books/<name>/walkthrough.zil`
+- [ ] Walkthrough test exists at `books/<name>/test/test-walkthrough.zil`
 - [ ] Test runs green: `lua5.4 run-zil-test.lua books.<name>.walkthrough`
 - [ ] Test covers the complete critical path from start to victory
 
@@ -1872,9 +1873,9 @@ Rooms, objects, and global flags — static world data only. No routines here.
 
 All ZIL routines: action handlers, clock daemons (`I-` prefix), and the `GO` entry point.
 
-### walkthrough.zil
+### Title entry and walkthrough
 
-Walkthrough test and engine entry point. See [Testing Your Adventure](#testing-your-adventure).
+The title entry is the playable module. The walkthrough is a parser regression. See [Testing Your Adventure](#testing-your-adventure).
 
 ### COVER.md
 
@@ -2005,7 +2006,7 @@ Use this checklist before submitting your adventure:
 - [ ] All strings end with `CR` when they should produce a newline
 
 ### Testing
-- [ ] `books/<name>/walkthrough.zil` exists and assembles dungeon + actions via INSERT-FILE
+- [ ] `books/<name>/test/test-walkthrough.zil` or its typed Lua equivalent loads the title entry
 - [ ] Test runs green: `lua5.4 run-zil-test.lua books.<name>.walkthrough`
 - [ ] Test covers the complete critical path from start to victory
 
@@ -2018,7 +2019,7 @@ Use this checklist before submitting your adventure:
 - [ ] For an illustrated edition, follow
       [Illustrating Adventures as Interactive Storybooks](ILLUSTRATING_ADVENTURES.md)
       and create `work/ILLUSTRATION_PLAN.md`; keep beat selection separate from
-      the adventure's `ARTSTYLE.zil` and character design bible
+      the adventure's `ARTSTYLE.md` and character design bible
 
 ---
 
