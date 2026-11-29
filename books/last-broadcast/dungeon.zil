@@ -709,11 +709,12 @@
 ;"Weather and service ledges"
 
 <ROOM LX-WALKFAST (IN ROOMS) (DESC "Covered Eave") (FLAGS RLANDBIT ONBIT)
- (LDESC "The support rod beside the eave moves against the end of its wooden plate. A rain cleat has a twist of lead wrapped around it. Ways lead south to Aerial Platform, east to Spill Roof, west to Witness Playback and southwest to Callers' Booth.")
+ (LDESC "The support rod beside the eave moves against the end of its wooden plate. A rain cleat has a twist of lead wrapped around it. Ways lead south to Aerial Platform, east to Spill Roof, west to Witness Playback, southwest to Callers' Booth and north up the Drip Stair.")
  (SOUTH TO LB-PLATFORM)
  (EAST TO LX-ICECHUTE)
  (WEST TO LX-ECHOPORT)
- (SW TO LX-QUERY)>
+ (SW TO LX-QUERY)
+ (NORTH TO LB-DRIP-STAIR)>
 
 <OBJECT LX-WALKFAST-PROP (IN LX-WALKFAST) (DESC "rain cleat")
  (SYNONYM CLEAT LEAD HOOK) (ADJECTIVE RAIN)
@@ -871,3 +872,39 @@
 <OBJECT LX-RAINCHECK-PROP (IN LX-RAINCHECK) (DESC "hand capstan")
  (SYNONYM CAPSTAN WINCH CRANK) (ADJECTIVE HAND)
  (FLAGS NDESCBIT) (ACTION LX-RAINCHECK-PROP-F)>
+
+;"Return-line proving bench"
+<ROOM LB-DRIP-STAIR (IN ROOMS) (DESC "Drip Stair") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A copper wire comes down the wall, then makes a little bow before it goes indoors. Rain falls from the bottom of the bow instead of following it into the station. A job board hangs where the stairs flatten. The Covered Eave is south; the proving bench is north.")
+ (SOUTH TO LX-WALKFAST) (NORTH TO LB-RETURN-BENCH)>
+<OBJECT LB-JOB-BOARD (IN LB-DRIP-STAIR) (DESC "job board")
+ (SYNONYM BOARD JOBS INSTRUCTIONS NOTICE) (ADJECTIVE JOB WOODEN)
+ (FLAGS NDESCBIT READBIT) (ACTION LB-JOB-BOARD-F)>
+
+<ROOM LB-RETURN-BENCH (IN ROOMS) (DESC "Return-Line Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Pike works at a bench narrow enough to school a child at. She draws a strip of paper between two contacts and shakes the filings out into her palm. A spring crank stands beside her. The Drip Stair lies south, the Receiver Hood east, and a low doorway leads north to the Cutout Cupboard.")
+ (SOUTH TO LB-DRIP-STAIR) (EAST TO LB-RECEIVER-HOOD) (NORTH TO LB-CUTOUT-CUPBOARD) (GLOBAL LB-BROADCAST)>
+<OBJECT LB-PIKE (IN LB-RETURN-BENCH) (DESC "Agnes Pike")
+ (SYNONYM PIKE AGNES FITTER WOMAN) (ADJECTIVE AGNES STATION)
+ (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
+ (INTERACTIONS "TELL:LB-PROVING-CRANK,LB-BROADCAST") (ACTION LB-PIKE-F)>
+<OBJECT LB-PROVING-CRANK (IN LB-RETURN-BENCH) (DESC "spring crank")
+ (SYNONYM CRANK TIMER HANDLE) (ADJECTIVE SPRING PROVING)
+ (FLAGS NDESCBIT) (INTERACTIONS "TURN") (ACTION LB-PROVING-CRANK-F)>
+
+<ROOM LB-CUTOUT-CUPBOARD (IN ROOMS) (DESC "Cutout Cupboard") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The station's return pair ends here at a wooden cutout lever. Nothing else is connected to it. One cable runs down through the bench wall; the other disappears east under the receiver floor. The bench is south and the hood is southeast.")
+ (SOUTH TO LB-RETURN-BENCH) (SE TO LB-RECEIVER-HOOD)>
+<OBJECT LB-RETURN-CUTOUT (IN LB-CUTOUT-CUPBOARD) (DESC "wooden cutout lever")
+ (SYNONYM LEVER CUTOUT SWITCH CONTACT) (ADJECTIVE WOODEN RETURN TEST)
+ (FLAGS NDESCBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-RETURN-CUTOUT-F)>
+
+<ROOM LB-RECEIVER-HOOD (IN ROOMS) (DESC "Receiver Hood") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Felt covers the partition so well that you cannot make out Pike's filing from here. Two brass bells stand above a single paper strip. The terminals beside them are stamped CRANK and RETURN. The bench is west and the cutout cupboard is northwest.")
+ (WEST TO LB-RETURN-BENCH) (NW TO LB-CUTOUT-CUPBOARD)>
+<OBJECT LB-PROOF-BELLS (IN LB-RECEIVER-HOOD) (DESC "brass test bells")
+ (SYNONYM BELLS BELL TERMINALS GONG) (ADJECTIVE BRASS TEST RETURN)
+ (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "LISTEN") (ACTION LB-PROOF-BELLS-F)>
+<OBJECT LB-PROOF-STRIP (IN LB-RECEIVER-HOOD) (DESC "paper strip")
+ (SYNONYM STRIP PAPER TRACE MARKS RECORD) (ADJECTIVE PAPER PROOF TEST)
+ (FLAGS NDESCBIT READBIT) (ACTION LB-PROOF-STRIP-F)>

@@ -362,10 +362,11 @@
  (FLAGS NDESCBIT) (ACTION SN-CAGE-PROP-F)>
 
 <ROOM SN-BUNK (IN ROOMS) (DESC "Stretcher Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "The wall hook is low, horseshoe-shaped and polished on the inside. A leather sling hangs from it, off-center. Ways lead west to Crate Cage, north to Freight Office and east to Porter's Hatch.")
+ (LDESC "The wall hook is low, horseshoe-shaped and polished on the inside. A leather sling hangs from it, off-center. Ways lead west to Crate Cage, north to Freight Office and east to Porter's Hatch. A lower stair leads south to the Service Brake Gallery.")
  (WEST TO SN-CAGE)
  (NORTH TO SN-DOCKET)
- (EAST TO SN-TRAY)>
+ (EAST TO SN-TRAY)
+ (SOUTH TO SN-SERVICE-LAUNCH)>
 
 <OBJECT SN-BUNK-PROP (IN SN-BUNK) (DESC "leather sling")
  (SYNONYM SLING HOOK LEATHER) (ADJECTIVE LEATHER)
@@ -411,14 +412,74 @@
  (FLAGS NDESCBIT) (ACTION SN-RUNNER-PROP-F)>
 
 <ROOM SN-TRAY (IN ROOMS) (DESC "Porter's Hatch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wide tray catches things handed through the hatch. Its edge has one worn notch exactly at the middle of the opening. Ways lead north to Freight Return, west to Stretcher Bay and east to Appeals Desk.")
+ (LDESC "A wide tray catches things handed through the hatch. Its edge has one worn notch exactly at the middle of the opening. Ways lead north to Freight Return, west to Stretcher Bay, east to Appeals Desk and south to the Warm Receiving Bay.")
  (NORTH TO SN-RUNNER)
  (WEST TO SN-BUNK)
- (EAST TO SN-REGISTER)>
+ (EAST TO SN-REGISTER)
+ (SOUTH TO SN-SERVICE-RECEIVE)>
 
 <OBJECT SN-TRAY-PROP (IN SN-TRAY) (DESC "hand-off tray")
  (SYNONYM TRAY HATCH NOTCH) (ADJECTIVE HAND-OFF)
  (FLAGS NDESCBIT) (ACTION SN-TRAY-PROP-F)>
+
+
+;"The relief line: people could move a parcel without requesting a train."
+
+<ROOM SN-SERVICE-LAUNCH (IN ROOMS) (DESC "Service Brake Gallery") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO SN-BUNK) (WEST TO SN-SERVICE-WARM) (EAST TO SN-SERVICE-TRENCH)
+ (ACTION SN-SERVICE-LAUNCH-F)>
+
+<ROOM SN-SERVICE-WARM (IN ROOMS) (DESC "Linen and Warming Room") (FLAGS RLANDBIT ONBIT)
+ (EAST TO SN-SERVICE-LAUNCH)
+ (LDESC "A steam pipe widens here into a cast-iron warming hob. In the folds of the shelf liner someone has left a blue thread. An old work card reads: HEAT THE BRICK FIRST. SLIP THE FLANNEL ON LAST. The gallery is east.")>
+
+<ROOM SN-SERVICE-TRENCH (IN ROOMS) (DESC "Echo Trench") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-SERVICE-LAUNCH) (EAST TO SN-SERVICE-RECEIVE)
+ (LDESC "The low rail passes a slit in the wall, so straight that you could draw the other room on the end of a pencil. A spring drags a pointer across a travel board. The gallery is west and the Warm Receiving Bay is east.")>
+
+<ROOM SN-SERVICE-RECEIVE (IN ROOMS) (DESC "Warm Receiving Bay") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-SERVICE-TRENCH) (NORTH TO SN-TRAY)
+ (ACTION SN-SERVICE-RECEIVE-F)>
+
+<OBJECT SN-SERVICE-SLED (IN SN-SERVICE-LAUNCH) (DESC "relief sled")
+ (SYNONYM SLED TROLLEY CART) (ADJECTIVE RELIEF LOW)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT)
+ (ACTION SN-SERVICE-SLED-F)>
+
+<OBJECT SN-SERVICE-LEVER (IN SN-SERVICE-LAUNCH) (DESC "service brake lever")
+ (SYNONYM LEVER BRAKE RELEASE) (ADJECTIVE SERVICE BRAKE)
+ (FLAGS NDESCBIT) (ACTION SN-SERVICE-LEVER-F)>
+
+<OBJECT SN-WARM-HOB (IN SN-SERVICE-WARM) (DESC "warming hob")
+ (SYNONYM HOB PIPE SHELF) (ADJECTIVE WARMING STEAM HOT)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-WARM-HOB-F)>
+
+<OBJECT SN-WARM-BRICK (IN SN-SERVICE-WARM) (DESC "wicker-footed brick")
+ (SYNONYM BRICK WARMER) (ADJECTIVE WICKER-FOOTED WARM HEATING)
+ (FLAGS TAKEBIT) (FDESC "A brick with wicker feet sits on the shelf liner.")
+ (ACTION SN-WARM-BRICK-F)>
+
+<OBJECT SN-WARM-SLEEVE (IN SN-SERVICE-WARM) (DESC "flannel sleeve")
+ (SYNONYM SLEEVE FLANNEL POUCH) (ADJECTIVE FLANNEL RED)
+ (FLAGS TAKEBIT CONTBIT OPENBIT SEARCHBIT)
+ (FDESC "A red flannel sleeve hangs from a nail.")
+ (ACTION SN-WARM-SLEEVE-F)>
+
+<OBJECT SN-SERVICE-BOARD (IN SN-SERVICE-TRENCH) (DESC "travel board")
+ (SYNONYM BOARD POINTER INDICATOR) (ADJECTIVE TRAVEL)
+ (FLAGS NDESCBIT READBIT) (ACTION SN-SERVICE-BOARD-F)>
+
+<OBJECT SN-SERVICE-BUFFER (IN SN-SERVICE-RECEIVE) (DESC "leather buffer")
+ (SYNONYM BUFFER CATCH PAD) (ADJECTIVE LEATHER)
+ (FLAGS NDESCBIT) (ACTION SN-SERVICE-BUFFER-F)>
+
+<OBJECT SN-SERVICE-CHAIN (IN SN-SERVICE-RECEIVE) (DESC "return chain")
+ (SYNONYM CHAIN CORD LOOP) (ADJECTIVE RETURN)
+ (FLAGS NDESCBIT) (ACTION SN-SERVICE-CHAIN-F)>
+
+<OBJECT SN-SERVICE-BENCH (IN SN-SERVICE-RECEIVE) (DESC "receiving bench")
+ (SYNONYM BENCH SEAT) (ADJECTIVE RECEIVING LOW)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-SERVICE-BENCH-F)>
 
 
 ;"Records and witnesses"

@@ -1,0 +1,82 @@
+-- Restore an armed spring, then change which wire it reaches before it falls.
+local Walk = require("tests.story_walk")
+local w = Walk.new("books.last-broadcast.last-broadcast", 97)
+local e = w.env
+local function expect(command, text)
+  local out = w:command(command)
+  assert(out:find(text, 1, true), command .. ": " .. out)
+  return out
+end
+local function quiet(command)
+  local out = w:command(command)
+  assert(not out:find("The left bell gives", 1, true)
+     and not out:find("catches the crank", 1, true), out)
+end
+local function choose(command)
+  local state = w.game:resume("choices")
+  assert(state.ok, state.error)
+  for _, choice in ipairs(state.choices) do
+    if choice.command == command then
+      local selection = w.game:resume("choice-select:" .. choice.id)
+      assert(selection.ok and selection.command == command)
+      return w:command(selection.command)
+    end
+  end
+  error("Reader offers no " .. command .. " at this point")
+end
+
+w:play({"north", "west", "west", "up", "north"})
+expect("north", "job board")
+expect("read job board", "No connection to the aerial")
+expect("examine job board", "PROVE RETURN")
+assert(choose("north"):find("Pike works at a bench", 1, true))
+expect("examine pike", "She watches the paper")
+expect("ask pike about broadcast", "don't put my name under it")
+expect("examine crank", "spring leaves time")
+w:command("east")
+expect("examine bells", "an electromagnet")
+expect("knock on bells", "only your fingernail")
+expect("examine strip", "paper is blank")
+w:command("northwest")
+expect("examine cutout", "leaves a gap")
+w:command("south")
+expect("turn spring crank", "ratchet take")
+local path = os.tmpname()
+local ok, err = pcall(function()
+  assert(e.SAVE(path))
+  quiet("east")
+  expect("listen", "hammers have not fallen")
+  expect("wait", "Its hammer never lifts")
+  quiet("wait")
+  expect("read strip", "one dot")
+  assert(e.LB_RETURN_OPEN_SEEN and not e.LB_RETURN_CLOSED_SEEN)
+
+  assert(e.RESTORE(path))
+  assert(e.HERE == e.LB_RETURN_BENCH and e.LB_RETURN_PENDING and e.LB_RETURN_MARK == 0)
+  assert(not e.LB_RETURN_OPEN_SEEN and not e.LB_RETURN_CLOSED_SEEN)
+  quiet("north")
+  expect("close cutout", "Both copper ends")
+  expect("southeast", "Something has answered through the wire")
+  expect("read strip", "two dots")
+
+  -- The worker is in the source room, not an omniscient announcing voice.
+  w:command("west")
+  expect("wind crank", "ratchet take")
+  expect("wait", "Ask the strip")
+  quiet("wait")
+  w:play({"north", "open cutout", "southeast"})
+  expect("read strip", "two dots") -- moving the blade doesn't rewrite old paper
+  w:command("west")
+  expect("wind crank", "ratchet take")
+  quiet("south")
+  quiet("south")
+  quiet("wait")
+  w:play({"north", "north", "east"})
+  expect("read strip", "one dot")
+  w:command("west")
+  expect("ask pike about crank", "Write the difference down")
+  assert(not (e.LB_SOUND or e.LB_PROVENANCE or e.LB_RUTH_CLEARED or e.LB_ROUTE or e.LB_RECONSTRUCTED or e.LB_WON))
+end)
+os.remove(path)
+assert(ok, err)
+print("Last Broadcast: armed spring replays after save, later switching matters, and offstage pulse leaves no stray speech")

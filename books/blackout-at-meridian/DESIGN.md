@@ -72,3 +72,26 @@ connections and natural verbs. Maps, prose, props and incidents are original.
 The ZIL files have Beyond Zork's roles: places, things, rarities, people,
 monsters and events on the shared Zork parser. Directions, objects and
 dialogue live in the world, not in a second per-room answer menu.
+
+## Coat return off the civic route
+
+The three-room loop joins Coat Ramp to Sorting Loft, Drying Bridge and
+Return Nook. In the loft a clerk and a girl are already deciding whether
+a return claim records a coat or the person who came for it. Their brief
+conversation has two beats, separated by ordinary turns; it does not
+continue into the garden or repeat after it has finished. Asking Jude or
+looking under the clothesline gives enough evidence without waiting.
+
+At Coat Ramp, crossing the rug leaves wet prints but doesn't move you.
+Looking underneath shows where the air comes from; actually lifting
+the rug gives the grate usable clearance. Anything already resting on the
+rug has to be moved first, and a ticket resting on the uncovered grille
+prevents you from letting wool fall over it. The ticket keeps drying if
+you leave while the heat is on; there is only a crackle announcement
+within earshot, and the legible mark remains after a missed cue.
+
+Starting with the ticket from Drying Bridge, a tested sequence is
+`west; put claim on clips` (wet refusal), `up; look under rug; lift rug;
+put claim on grille; wait; read claim; down; put claim on clips`. Taking
+the ticket back reverses whether its return appears in the city coda.
+The whole branch has no check, statistic change or extra menu.

@@ -384,10 +384,28 @@
  (NORTH TO MD-X-JUNCTION-SHELTER)>
 
 <ROOM MD-X-COAT-RAMP (IN ROOMS)
- (DESC "Coat Ramp") (FLAGS RLANDBIT ONBIT)
- (LDESC "Coats hang where the ramp draws a little warm air. A tag rail and a drip rug keep things in order, more or less. Paths lead south to Pocket Garden; west to Tea Corner.")
+ (DESC "Coat Ramp") (FLAGS RLANDBIT ONBIT) (ACTION MD-COAT-RAMP-F)
  (SOUTH TO MD-X-POCKET-GARDEN)
- (WEST TO MD-X-TEA-CORNER)>
+ (WEST TO MD-X-TEA-CORNER)
+ (EAST TO MD-SORTING-LOFT)
+ (DOWN TO MD-RETURN-NOOK)>
+
+<ROOM MD-SORTING-LOFT (IN ROOMS) (DESC "Sorting Loft")
+ (FLAGS RLANDBIT ONBIT) (ACTION MD-SORTING-LOFT-F)
+ (WEST TO MD-X-COAT-RAMP)
+ (SOUTH TO MD-DRYING-BRIDGE)>
+
+<ROOM MD-DRYING-BRIDGE (IN ROOMS) (DESC "Drying Bridge")
+ (FLAGS RLANDBIT ONBIT)
+ (LDESC "Narrow boards carry you above the shelter's laundry well. People below hang their coats with the sleeves inside out, so the water drains without running down their wrists. A clothesline sags over the rail. The loft is north; the return nook is west.")
+ (NORTH TO MD-SORTING-LOFT)
+ (WEST TO MD-RETURN-NOOK)>
+
+<ROOM MD-RETURN-NOOK (IN ROOMS) (DESC "Return Nook")
+ (FLAGS RLANDBIT ONBIT)
+ (LDESC "The coat hatch has been taken out of the wall so somebody can pass a bundle with both hands. Brass clips hold claims at the height of the opening. The drying bridge is east. The steps go up to the coat ramp.")
+ (EAST TO MD-DRYING-BRIDGE)
+ (UP TO MD-X-COAT-RAMP)>
 
 <ROOM MD-X-JUNCTION-SHELTER (IN ROOMS)
  (DESC "Junction Shelter") (FLAGS RLANDBIT ONBIT)
@@ -591,3 +609,15 @@
 
 <ROUTINE MSG-RELAY-LOOK-KIT-FULL ()
  <TELL "An emergency kit is clipped to the wall beside the door, which leads back west to the bridge." CR>>
+
+<ROUTINE MD-COAT-RAMP-F (CTX)
+ <COND (<EQUAL? .CTX ,M-ENTER> <MD-ARM-COAT-VOICES> <RFALSE>)
+       (<EQUAL? .CTX ,M-LOOK>
+        <TELL "Coats hang where the ramp draws a little warm air. A tag rail and a drip rug keep things in order, more or less.">
+        <COND (,MD-DRIP-RUG-UP <TELL " The clipped-back rug leaves the warm grille clear.">)>
+        <TELL " Paths lead south to Pocket Garden; west to Tea Corner. The Sorting Loft is east, and steps lead down to the Return Nook." CR>)>>
+
+<ROUTINE MD-SORTING-LOFT-F (CTX)
+ <COND (<EQUAL? .CTX ,M-ENTER> <MD-ARM-COAT-VOICES> <RFALSE>)
+       (<EQUAL? .CTX ,M-LOOK>
+        <TELL "A slanted sorting table would shed everything onto the floor if Jude did not keep the hooks at the bottom. He will talk while he sorts. The coat ramp is west and the drying bridge is south." CR>)>>

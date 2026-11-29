@@ -9,6 +9,7 @@
 <SYNTAX DRIZZLE OBJECT = V-DRIZZLE>
 <SYNTAX SHOWER OBJECT = V-SHOWER>
 <SYNTAX WALK ACROSS OBJECT (IN-ROOM ON-GROUND) = V-CROSS>
+<SYNTAX STAND ON OBJECT (FIND SURFACEBIT IN-ROOM ON-GROUND) = V-PW-STAND-ON>
 
 ;"The terrace's spring carries a knock to the perch. Hearing the approach
   is separate from releasing the catch; neither state runs on a clock."
@@ -77,7 +78,7 @@
 		   <TELL " at its foot">)
 		  (<AND <FSET? ,RIBBON ,NDESCBIT> <IN? ,RIBBON ,LAUNDRY>> <TELL ", a soft ribbon at its foot">)>
 	    <TELL ".">)>
-	 <TELL " The kitchen is east, and the rookery is up to the north." CR>)>>
+	 <TELL " The kitchen is east, and the rookery is up to the north. Under the dripping lines, three steps lead down to a rinse mat." CR>)>>
 <ROUTINE KITCHEN-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "You are in the Steam Kitchen, where the Bureau's biscuits are baked. The air is warm and damp, and a fine dust of flour lies over everything. A steaming kettle puffs away on the stove, and Baker Pip ">
@@ -1463,3 +1464,116 @@
 <GLOBAL CARD-WRITTEN <>>
 <GLOBAL CARD-APPROVED <>>
 <GLOBAL PUBLISHED <>>
+
+;"A mechanical rinse under the laundry. The water goes on without the player."
+<GLOBAL PW-RINSE-IN-TRANSIT <>>
+<GLOBAL PW-RINSE-ARRIVED <>>
+
+<ROUTINE V-PW-STAND-ON ()
+ <TELL "You stay where you are." CR> <RTRUE>>
+
+<ROUTINE PW-RINSE-LANDING-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "A striped rinse mat lies across a crack in the bricks.">
+        <COND (<IN? ,PW-CORNER-TILE ,PW-RINSE-MAT> <TELL " The mat’s corner is pinned flat by the tile.">)
+              (T <TELL " Its loose corner rolls up like a dog's ear.">)>
+        <TELL " The stair leads up to the laundry; the dry rail runs west to Sleeve Walk, and the receiving tray is north." CR>
+        <COND (,PW-RINSE-IN-TRANSIT <TELL "The wet line is travelling down the crack." CR>)
+              (,PW-RINSE-ARRIVED <TELL "Only the outside tassels are wet now." CR>)>)>>
+
+<ROUTINE PW-SPAN-WALK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "Old lines hang low enough to brush your ears here. A sloping sleeve wire has been strung beneath them, dipping north toward the tray. The rinse landing is east." CR>)>>
+
+<ROUTINE PW-RINSE-TRAY-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "A shallow rinse tray sits beneath the wire. A stitched linen tag lies in its bottom; each raised letter catches a little light. The dry walk is west. South, you can see the edges of the striped mat." CR>
+        <COND (,PW-RINSE-ARRIVED <TELL "The tag is dark with water now." CR>)>)>>
+
+<ROUTINE I-PW-RINSE-BEAD ()
+ <DISABLE <INT I-PW-RINSE-BEAD>>
+ <SETG PW-RINSE-IN-TRANSIT <>>
+ <SETG PW-RINSE-ARRIVED T>
+ <COND (<EQUAL? ,HERE ,PW-RINSE-TRAY>
+        <TELL CR "Tap! The rinse lands in " THE ,PW-SECOND-TRAY ". Wet letters come up on the linen tag." CR> <RTRUE>)
+       (<EQUAL? ,HERE ,PW-SPAN-WALK>
+        <TELL CR "The sleeve wire gives a tiny note as the last bead lets go." CR> <RTRUE>)>
+ <RFALSE>>
+
+<ROUTINE PW-RINSE-MAT-F ()
+ <COND (<EQUAL? ,PRSI ,PW-RINSE-MAT>
+        <COND (<VERB? PUT-UNDER>
+               <COND (<EQUAL? ,PRSO ,PW-CORNER-TILE>
+                      <MOVE ,PW-CORNER-TILE ,PW-MAT-UNDERSIDE>
+                      <FSET ,PW-CORNER-TILE ,INVISIBLE>
+                      <TELL "You slip the tile beneath the loose corner. Something hard under the mat is not the same as a weight on it." CR>)
+                     (T <TELL "Anything softer would stay wet down there. You keep it." CR>)>
+               <RTRUE>)
+              (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSO ,PW-CORNER-TILE> <HELD? ,PW-CORNER-TILE>>
+               <MOVE ,PW-CORNER-TILE ,PW-RINSE-MAT>
+               <TELL "You seat the tile's notch over the hem. The curled corner lies flat." CR>
+               <RTRUE>)>
+        <RFALSE>)
+       (<VERB? EXAMINE>
+        <THIS-IS-IT ,PW-RINSE-MAT>
+        <TELL "It is a working doormat. The stripes are stitched valleys, taking squeezed water into a copper groove.">
+        <COND (<IN? ,PW-CORNER-TILE ,PW-RINSE-MAT> <TELL " The notched tile holds the loose corner flat.">)
+              (T <TELL " One corner curls out of the groove. Its underside gives a hard click when you press it.">)>
+        <CRLF> <RTRUE>)
+       (<VERB? LOOK-ON>
+        <COND (<IN? ,PW-CORNER-TILE ,PW-RINSE-MAT>
+               <TELL CTHE ,PW-CORNER-TILE " holds down the corner" ,PERIOD> <RTRUE>)>
+        <RFALSE>)
+       (<VERB? LOOK-UNDER SEARCH>
+        <COND (<FIRST? ,PW-RINSE-MAT>
+               <TELL "The mat is carrying something. Lift the load off the top first if you want to see the whole underside." CR>)
+              (<IN? ,PW-CORNER-TILE ,PW-MAT-UNDERSIDE>
+               <FCLEAR ,PW-CORNER-TILE ,INVISIBLE>
+               <MOVE ,PW-CORNER-TILE ,HERE>
+               <THIS-IS-IT ,PW-CORNER-TILE>
+               <TELL "You turn up a corner. A notched tile falls out; it has left a pale square in the wet wool. Underneath, a copper groove leads off toward the tray." CR>)
+              (T <TELL "The underside is ribbed, with one pale square where a hard thing lay." CR>)>
+        <RTRUE>)
+       (<VERB? CROSS PW-STAND-ON>
+        <COND (,PW-RINSE-IN-TRANSIT
+               <TELL "The water is already on its way. It makes no difference how many times you tread here." CR>)
+              (,PW-RINSE-ARRIVED
+               <TELL "The drained wool gives a dry little squeak." CR>)
+              (<NOT <IN? ,PW-CORNER-TILE ,PW-RINSE-MAT>>
+               <TELL "The loose corner rolls toward your foot. You step back. The hem has a notch, as if a weight belongs there." CR>)
+              (<VERB? PW-STAND-ON>
+               <TELL "One stripe darkens under your foot. The water has nowhere to go unless you tread across the whole mat, not just the edge." CR>)
+              (T
+               <SETG PW-RINSE-IN-TRANSIT T>
+               <ENABLE <QUEUE I-PW-RINSE-BEAD 4>>
+               <TELL "You walk across " THE ,PW-RINSE-MAT ". Each stripe hollows in turn, sending a bead down the groove toward the second-rinse tray." CR>)>
+        <RTRUE>)
+       (<VERB? TAKE> <TELL "The other end is stitched to the stair, where wet feet would otherwise slide." CR> <RTRUE>)>>
+
+<ROUTINE PW-CORNER-TILE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "There is a notch in one edge to catch a thick seam without pinching the wool. On the mat, a tile this size would keep the corner from curling." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "The middle is cold, but the edge still holds a little laundry warmth." CR> <RTRUE>)>>
+
+<ROUTINE PW-SLEEVE-WIRE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The rinse climbs onto the wire from the brick groove, then runs north and lets go at the last bend." CR> <RTRUE>)
+       (<VERB? RUB LISTEN>
+        <COND (,PW-RINSE-IN-TRANSIT <TELL "A thin trembling travels along the wire. The water is close." CR>)
+              (T <TELL "The wire is quiet. A single drop would be enough to make it ring." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-SECOND-TRAY-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (,PW-RINSE-ARRIVED <TELL "A clear bead has spread along the stitching on the tag, darkening the letters from the bottom up." CR>)
+              (T <TELL "The tray is dry. Its wide lip gives water room to spread without flooding the cloth." CR>)>
+        <RTRUE>)
+       (<VERB? LISTEN> <TELL "You put your ear to the cold tin. Every now and then you hear the laundry pegs click overhead." CR> <RTRUE>)>>
+
+<ROUTINE PW-LINEN-TAG-F ()
+ <COND (<VERB? EXAMINE READ>
+        <COND (,PW-RINSE-ARRIVED
+               <TELL "All the words are dark now: FIRST WATER FOR THE CLOTH. SECOND WATER FOR THE ROOTS. Someone has embroidered a little arrow from ROOTS to the rain garden. The laundry did not always throw all its water away." CR>)
+              (T <TELL "In dry thread you can only read FIRST WATER and an arrow. The rest is sewn white on white." CR>)>
+        <RTRUE>)
+       (<VERB? RUB> <TELL "You can feel two rows of short stitches under a fingertip." CR> <RTRUE>)>>

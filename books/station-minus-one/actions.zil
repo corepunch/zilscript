@@ -442,6 +442,8 @@
           <TELL "You tap once, leave the breath you heard at the coin, and tap again. The driver answers on the low note. Then, on the high one, another hand answers. Neither tap asks you to move the berth." CR>)>>
 
 <ROUTINE SN-END-CODA ()
+ <COND (<AND <EQUAL? ,STATION-END 1> <SN-BRICK-ON-BENCH>>
+        <TELL "In the old receiving bay a child's mittens come off, one reluctant finger at a time. The child cups both hands over the heat and asks if the bench can go home too." CR>)>
  <COND (,SN-ANSWERED <TELL "In the register you make a separate mark for the little answering signal, so the next operator won't mistake it for an echo." CR>)>
  <COND (<AND ,SN-HEATED <EQUAL? ,STATION-END 1>>
         <TELL "The warmed waiting room fills first. Someone puts both cups onto the same saucer so there is room on the table for a third." CR>)>
@@ -1365,3 +1367,238 @@
     <CHOICE "station.quarantine" "Close the berth and warn the driver through the rail" "push latch" ,CHOICE-PROGRESS 99>)>
    <CHOICE "station.platform-back" "Return to the ticket hall" "south" ,CHOICE-RETURN 75>
    <CHOICE-DETAILS "group" "move">)>>
+
+;"The relief line. The sled moves its load; heat follows the actual brick.
+  Both clocks run out of earshot. Neither is a deadline for the berth."
+<GLOBAL SN-SLED-MOTION 0>
+<GLOBAL SN-SLED-DIVERTED <>>
+<GLOBAL SN-BUFFER-SET <>>
+<GLOBAL SN-BRICK-WARM <>>
+<GLOBAL SN-BRICK-HEAT 0>
+
+<ROUTINE SN-BRICK-ON-BENCH ()
+ <AND ,SN-BRICK-WARM
+      <OR <IN? ,SN-WARM-BRICK ,SN-SERVICE-BENCH>
+          <AND <IN? ,SN-WARM-BRICK ,SN-WARM-SLEEVE>
+               <IN? ,SN-WARM-SLEEVE ,SN-SERVICE-BENCH>>>>>
+
+<ROUTINE SN-SERVICE-LAUNCH-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Someone bent a brass nameplate flat to make a quiet place to put a heel. A service brake lever holds the narrow supply rail.">
+        <COND (<IN? ,SN-SERVICE-SLED ,HERE> <TELL " A relief sled rests at its feet.">)
+              (T <TELL " The space at its feet is empty.">)>
+        <TELL " The warming room is west, a deep slit in the wall opens east, and the stair north runs up to Stretcher Bay." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-SERVICE-RECEIVE-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "There is a receiving bench at the height of a child's knee. The leather buffer ">
+        <COND (,SN-BUFFER-SET <TELL "leans into the rail, within reach of " THE ,SN-SERVICE-CHAIN ".">)
+              (T <TELL "is pulled clear of the rail, beside " THE ,SN-SERVICE-CHAIN ".">)>
+        <COND (<IN? ,SN-SERVICE-SLED ,HERE> <TELL " The relief sled is resting against the buffer.">)>
+        <TELL " Light leaks down from Porter's Hatch to the north; the Echo Trench is west." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-SLED-AUDIBLE? ()
+ <EQUAL? ,HERE ,SN-SERVICE-LAUNCH ,SN-SERVICE-TRENCH ,SN-SERVICE-RECEIVE>>
+
+<ROUTINE I-SN-RELIEF-SLED ()
+ <COND (<EQUAL? ,SN-SLED-MOTION 1>
+        <MOVE ,SN-SERVICE-SLED ,SN-SERVICE-TRENCH>
+        <SETG SN-SLED-MOTION 2>
+        <QUEUE I-SN-RELIEF-SLED 2>
+        <COND (<SN-SLED-AUDIBLE?> <TELL CR "The wheels speak in pairs past the slit. The second pair has the little limp of a bent rim." CR> <RTRUE>)>)
+       (<EQUAL? ,SN-SLED-MOTION 2>
+        <COND (,SN-BUFFER-SET
+               <MOVE ,SN-SERVICE-SLED ,SN-SERVICE-RECEIVE>
+               <FSET ,SN-SERVICE-SLED ,OPENBIT> <SETG SN-SLED-MOTION 0>
+               <DISABLE <INT I-SN-RELIEF-SLED>>
+               <COND (<SN-SLED-AUDIBLE?>
+                      <TELL CR "Leather takes the sound of the wheels one pair at a time. The sled is at the receiving end." CR>
+                      <RTRUE>)>)
+              (T <SETG SN-SLED-MOTION 3> <SETG SN-SLED-DIVERTED T>
+                 <QUEUE I-SN-RELIEF-SLED 2>
+                 <COND (<SN-SLED-AUDIBLE?>
+                        <TELL CR "The wheels clatter past the open catch and drop onto the lower return rail." CR>
+                        <RTRUE>)>)>)
+       (<EQUAL? ,SN-SLED-MOTION 3>
+        <MOVE ,SN-SERVICE-SLED ,SN-SERVICE-LAUNCH>
+        <FSET ,SN-SERVICE-SLED ,OPENBIT> <SETG SN-SLED-MOTION 0>
+        <DISABLE <INT I-SN-RELIEF-SLED>>
+        <COND (<SN-SLED-AUDIBLE?>
+               <TELL CR "The bent rim knocks once more, then stops. The relief sled is home again." CR>
+               <RTRUE>)>)
+       (T <DISABLE <INT I-SN-RELIEF-SLED>>)>
+ <RFALSE>>
+
+<ROUTINE SN-SERVICE-LEVER-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The engraved arrow points from this brake to the receiving buffer. A footnote was scratched in by hand: NO BUFFER, NO STOP. THE LOWER RAIL BRINGS IT BACK." CR>)
+       (<VERB? RUB>
+        <TELL "The bronze has the deep polish of somebody who didn't wait for gloves." CR>)
+       (<VERB? MOVE PUSH>
+        <COND (<NOT <EQUAL? ,SN-SLED-MOTION 0>> <TELL "You keep your hand off the lever while the sled is rolling." CR> <RTRUE>)>
+        <COND (<NOT <IN? ,SN-SERVICE-SLED ,HERE>>
+               <TELL "The brake can only release a sled from this end. The return chain is at the receiving end." CR>)
+              (T <SETG SN-SLED-MOTION 1> <SETG SN-SLED-DIVERTED <>>
+                 <FCLEAR ,SN-SERVICE-SLED ,OPENBIT>
+                 <ENABLE <QUEUE I-SN-RELIEF-SLED 2>>
+                 <TELL "You lift the brake. The first wheels slip past your boot; the rail carries the sled east, towards the slit." CR>)>)>>
+
+<ROUTINE SN-SERVICE-SLED-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-SERVICE-SLED> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,SN-SLED-MOTION 0>> <TELL "You keep your hands off the load while the sled is moving." CR>)
+              (<NOT <EQUAL? ,PRSO ,SN-WARM-BRICK ,SN-WARM-SLEEVE>>
+               <TELL "The low cleats hold a brick or its flannel sleeve. " CTHE ,PRSO " would ride loose." CR>)
+              (<FIRST? ,SN-SERVICE-SLED> <TELL "There is room for one parcel between the cleats, not two." CR>)
+              (<HELD? ,PRSO> <MOVE ,PRSO ,SN-SERVICE-SLED>
+               <TELL "You set " THE ,PRSO " between the low cleats. It cannot ride up as the sled rounds the return." CR>)
+              (T <TELL "You need the parcel in hand to get it between both cleats." CR>)>)
+       (<EQUAL? ,PRSI ,SN-SERVICE-SLED> <RFALSE>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE LOOK-ON>
+        <COND (<EQUAL? ,SN-SLED-MOTION 0>
+               <TELL "Not much more than two cleats and four wheels; the near rim is bent.">
+               <COND (<FIRST? ,SN-SERVICE-SLED> <TELL " Between the cleats: " THE <FIRST? ,SN-SERVICE-SLED> ".">)
+                     (T <TELL " There is nothing between the cleats.">)>
+               <CRLF>)
+              (T <TELL "The near wheel wobbles on the beat. You'd have to wait for the sled to stop to look into it." CR>)>)
+       (<VERB? LOOK-UNDER>
+        <TELL "A second rail runs just below the first. That is how the sled can go past the receiving bay and still come back." CR>)
+       (<VERB? BOARD TAKE>
+        <TELL "Only a small parcel fits between those cleats. Leave the wheels on the rail." CR>)>>
+
+<ROUTINE SN-SERVICE-BOARD-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "Marks on the travel board: LOAD, OUT, CATCH, and RETURN. The pointer reads ">
+        <COND (<EQUAL? ,SN-SLED-MOTION 1 2> <TELL "OUT">)
+              (<EQUAL? ,SN-SLED-MOTION 3> <TELL "RETURN">)
+              (<IN? ,SN-SERVICE-SLED ,SN-SERVICE-RECEIVE> <TELL "CATCH">)
+              (T <TELL "LOAD">)>
+        <TELL ".">
+        <COND (<AND ,SN-SLED-DIVERTED <EQUAL? ,SN-SLED-MOTION 0>>
+               <TELL " The chalk smudge under RETURN did not rub off when the sled came home.">)>
+        <CRLF>)
+       (<VERB? RUB>
+        <TELL "The pointer gives under your finger and springs back. It reads the rail; moving it won't move the sled." CR>)
+       (<VERB? LISTEN>
+        <COND (<EQUAL? ,SN-SLED-MOTION 0> <TELL "The quiet lets you hear your own cuffs against the stone." CR>)
+              (T <TELL "A faint double tick comes back from the far end of the rail, one wheel a little slower than the other." CR>)>)>>
+
+<ROUTINE SN-SERVICE-BUFFER-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A padded block with a stop pin. Inward, it catches the sled. Outward, it lets the wheels take the lower return rail." CR>)
+       (<VERB? RUB>
+        <COND (,SN-BUFFER-SET <TELL "You can feel the raised seam facing the rail." CR>)
+              (T <TELL "The leather has been folded away from the rail. A cold screw head presses into your palm." CR>)>)
+       (<VERB? PUSH CLOSE>
+        <COND (,SN-BUFFER-SET <TELL "The stop pin is already seated." CR>)
+              (T <SETG SN-BUFFER-SET T>
+                 <TELL "You press the block in until the pin drops. The seam of the leather is now the first thing the wheels will meet." CR>)>)
+       (<VERB? MOVE OPEN>
+        <COND (<IN? ,SN-SERVICE-SLED ,HERE> <TELL "The sled's weight is on the block. Pull the return chain before moving it out of the way." CR>)
+              (,SN-BUFFER-SET <SETG SN-BUFFER-SET <>>
+               <TELL "You fold the leather block clear. The rail runs straight down to the return." CR>)
+              (T <TELL "The block is already folded clear." CR>)>)>>
+
+<ROUTINE SN-SERVICE-CHAIN-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A short return chain, clipped to the latch that drops the standing sled to the lower rail." CR>)
+       (<VERB? MOVE PUSH>
+        <COND (<NOT <IN? ,SN-SERVICE-SLED ,HERE>>
+               <TELL "A hollow click. There is no sled bearing down on the latch." CR>)
+              (T <MOVE ,SN-SERVICE-SLED ,SN-SERVICE-TRENCH>
+                 <FCLEAR ,SN-SERVICE-SLED ,OPENBIT>
+                 <SETG SN-SLED-MOTION 3>
+                 <ENABLE <QUEUE I-SN-RELIEF-SLED 2>>
+                 <TELL "The chain lifts the latch. The sled sinks by a wheel's width and rolls away in the dark." CR>)>)>>
+
+;"Thermal budget advances only for a warmed brick off the hob.
+  An exposed brick cools faster; rewrapping cannot restore spent heat."
+<ROUTINE I-SN-BRICK-TEMPERATURE ()
+ <COND (<IN? ,SN-WARM-BRICK ,SN-WARM-HOB>
+        <DISABLE <INT I-SN-BRICK-TEMPERATURE>>
+        <SETG SN-BRICK-WARM T> <SETG SN-BRICK-HEAT 90>
+        <COND (<EQUAL? ,HERE ,SN-SERVICE-WARM>
+               <TELL CR "Condensation dries in a pale ring around the brick. The hob has warmed it through." CR>
+               <RTRUE>)>)
+       (,SN-BRICK-WARM
+        <COND (<IN? ,SN-WARM-BRICK ,SN-WARM-SLEEVE>
+               <SETG SN-BRICK-HEAT <- ,SN-BRICK-HEAT 1>>)
+              (T <SETG SN-BRICK-HEAT <- ,SN-BRICK-HEAT 25>>)>
+        <COND (<G? ,SN-BRICK-HEAT 0> <QUEUE I-SN-BRICK-TEMPERATURE 1>)
+              (T <DISABLE <INT I-SN-BRICK-TEMPERATURE>>
+                 <SETG SN-BRICK-WARM <>> <SETG SN-BRICK-HEAT 0>
+                 <COND (<ACCESSIBLE? ,SN-WARM-BRICK>
+                        <TELL CR "The brick has given up its last warmth. The hob can heat it through again." CR>
+                        <RTRUE>)>)>)
+       (T <DISABLE <INT I-SN-BRICK-TEMPERATURE>>)>
+ <RFALSE>>
+
+<ROUTINE SN-WARM-HOB-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-WARM-HOB> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,SN-WARM-BRICK>
+               <MOVE ,PRSO ,SN-WARM-HOB>
+               <ENABLE <QUEUE I-SN-BRICK-TEMPERATURE 2>>
+               <TELL "You slide the brick onto the hob. A thin line of moisture appears at its feet." CR>)
+              (<EQUAL? ,PRSO ,SN-WARM-SLEEVE>
+               <TELL "The pipe is hot enough to singe flannel. Heat the brick first, then slip the cloth over it." CR>)
+              (T <TELL "The tiny hob was made to hold the brick up clear of the pipe." CR>)>)
+       (<EQUAL? ,PRSI ,SN-WARM-HOB> <RFALSE>)
+       (<VERB? EXAMINE RUB>
+        <TELL "The edge is dark from years of elbows. A warmer patch in the middle is the size of the wicker feet." CR>)
+       (<VERB? LOOK-UNDER>
+        <TELL "The pipe comes in from the old ward and leaves for the main station. It was somebody's answer to always running out of blankets." CR>)>>
+
+<ROUTINE SN-WARM-BRICK-F ()
+ <COND (<EQUAL? ,PRSI ,SN-WARM-BRICK> <RFALSE>)
+       (<VERB? TAKE>
+        <COND (<OR <IN? ,SN-WARM-BRICK ,SN-WARM-HOB> <IN? ,SN-WARM-BRICK ,SN-WARM-SLEEVE>>
+               <COND (<ITAKE>
+                      <COND (,SN-BRICK-WARM
+                             <ENABLE <QUEUE I-SN-BRICK-TEMPERATURE 1>>
+                             <TELL "You lift the brick by the wicker feet. The heat comes through to the back of your knuckles." CR>)
+                            (T <DISABLE <INT I-SN-BRICK-TEMPERATURE>>
+                               <TELL "You lift the brick. The wicker is still cold." CR>)>)>
+               <RTRUE>)>)
+       (<VERB? EXAMINE RUB>
+        <COND (,SN-BRICK-WARM <TELL "Warmth moves through the brick to the heel of your hand." CR>)
+              (T <TELL "The brick is cold all the way through. The wicker feet once kept it from burning somebody's knees." CR>)>)
+       (<VERB? LOOK-UNDER>
+        <TELL "Wicker leaves a space beneath it, wide enough to keep the hot face away from skin." CR>)>>
+
+<ROUTINE SN-WARM-SLEEVE-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-WARM-SLEEVE> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,SN-WARM-BRICK>
+               <MOVE ,PRSO ,SN-WARM-SLEEVE>
+               <COND (,SN-BRICK-WARM <TELL "You feed the brick into the flannel. A flat warmth remains, rather than the sharp heat against your knuckles." CR>)
+                     (T <TELL "The cold brick fits. The flannel would keep in warmth if it had any to keep." CR>)>)
+              (T <TELL "The heavy stitching is sized for the small heater brick, not loose things." CR>)>)
+       (<EQUAL? ,PRSI ,SN-WARM-SLEEVE> <RFALSE>)
+       (<VERB? EXAMINE LOOK-INSIDE>
+        <TELL "A red flannel sleeve, stitched twice at the corners. A blue thread under the hem is doing the work the others gave up.">
+        <COND (<IN? ,SN-WARM-BRICK ,SN-WARM-SLEEVE> <TELL " The small brick fits end to end.">)
+              (T <TELL " It is empty.">)>
+        <CRLF>)
+       (<VERB? OPEN CLOSE>
+        <TELL "It's a sleeve with an open cuff, not a bag that closes." CR>)
+       (<VERB? RUB>
+        <COND (<AND ,SN-BRICK-WARM <IN? ,SN-WARM-BRICK ,SN-WARM-SLEEVE>>
+               <TELL "Through the wool the warmth feels as even as a hand." CR>)
+              (T <TELL "Two layers of flannel, soft as old cuffs." CR>)>)>>
+
+<ROUTINE SN-SERVICE-BENCH-F ()
+ <COND (<AND <EQUAL? ,PRSI ,SN-SERVICE-BENCH> <VERB? PUT PUT-ON>>
+        <COND (<NOT <HELD? ,PRSO>> <TELL "Take it in hand before you put it on the bench." CR>)
+              (T <MOVE ,PRSO ,SN-SERVICE-BENCH>
+                 <COND (<SN-BRICK-ON-BENCH>
+                        <TELL "You leave the heat in the hollow at the good end of the bench. A small pair of knees would fit there." CR>)
+                       (T <TELL "You leave " THE ,PRSO " on the quilted bench." CR>)>)>)
+       (<EQUAL? ,PRSI ,SN-SERVICE-BENCH> <RFALSE>)
+       (<VERB? LOOK-UNDER>
+        <TELL "No regulation bolts. Just four little chocks someone could remove to drag it where a patient needed it." CR>)
+       (<VERB? EXAMINE RUB SEARCH LOOK-ON>
+        <TELL "There is a hollow in the quilt at the good end.">
+        <COND (<SN-BRICK-ON-BENCH> <TELL " It holds heat now.">)
+              (<FIRST? ,SN-SERVICE-BENCH> <TELL " Resting there: " THE <FIRST? ,SN-SERVICE-BENCH> ".">)
+              (T <TELL " There is nothing in it.">)>
+        <CRLF>)>>

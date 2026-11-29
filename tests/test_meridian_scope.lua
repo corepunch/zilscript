@@ -124,7 +124,7 @@ print(string.format("%s: %d/%d playable rooms visited; %d/%d items resolved",
 	slug, roomCount - #missing, roomCount, resolvedCount, itemCount))
 print(string.format("%d items played custom responses (%d verb/item pairs); %d handled multiple verbs",
 	handledCount, actions, multi))
-assert(roomCount == 70, slug .. ": expected exactly 70 playable rooms")
+assert(roomCount >= 70, slug .. ": expected at least 70 playable rooms")
 assert(#missing == 0, slug .. ": unvisited rooms: " .. table.concat(missing, ", "))
 assert(handledCount >= 80, slug .. ": fewer than 80 distinct items responded to commands through their ZIL actions")
 assert(multi >= 80, slug .. ": fewer than 80 distinct items with multiple authored verb responses")

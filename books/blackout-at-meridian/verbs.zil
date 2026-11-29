@@ -40,6 +40,11 @@
        (<EQUAL? ,HERE ,BRIDGE>
         <COND (<MD-BRIDGE-CALL-AVAILABLE?> <MD-NOTICE-BRIDGE-CALL>)
               (T <MSG-LISTEN-BRIDGE>)>)
+       (<EQUAL? ,HERE ,MD-SORTING-LOFT>
+        <TELL "Hangers knock together in Jude's hands. When he stops, you can hear a pencil scratch from across the table." CR>)
+       (<EQUAL? ,HERE ,MD-X-COAT-RAMP>
+        <COND (,MD-DRIP-RUG-UP <TELL "Warm air hums in the uncovered grille. The voices come from the Sorting Loft, not the floor." CR>)
+              (T <TELL "There is a small, steady breath under the rug. From the loft comes the clack of wooden hangers." CR>)>)
        (<NOT <EQUAL? ,HERE ,RELAY>> <TELL "Listen to anything nearby that seems worth checking. Across the city, rain is still falling." CR>)
        (,DISABLED <MSG-LISTEN-RELAY-DRONE-DOWN>)
        (<MD-DRONE-WATCHING-WALL?>

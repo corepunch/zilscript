@@ -61,3 +61,20 @@ back, and show it to her. She recognizes the two coughs and changes how
 she answers questions and how she reacts to the same tap. Listening to
 her after the interview catches her trying to say what she actually
 witnessed without slipping back into announcer's patter.
+
+### The return-line bench
+
+Climb north from Covered Eave. Agnes Pike is a fitter working during the
+storm, not another suspect in the murder. Her narrow concern is keeping
+a relay from being signed off on the strength of the wrong sound. Ask
+her about the crank or the broadcast while she works.
+
+A rod will make the local bell strike even with the wire disconnected.
+The second bell's hammer can fall only if the electrical cutout is shut
+when the spring releases. Listen in the Receiver Hood to tell the bells
+apart in the moment; the hammers also stamp a separate paper lane, so
+a missed demonstration can be read without replaying it. Shutting or
+opening the cutout does not retroactively change that row. Read both
+configurations before asking Pike again. Her reply acknowledges what you
+observed, not what you did to the machinery. The bench is isolated; it
+does not reach the aerial and changes no murder evidence.

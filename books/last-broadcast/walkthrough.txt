@@ -1,7 +1,7 @@
 The Last Broadcast
 ==================
 
-70 playable rooms; 86 objects exercised through the parser (74 with two or more verbs).
+74 playable rooms; 93 objects exercised through the parser (80 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -17,8 +17,8 @@ Release 1
 
 November 1936. You are an insurance investigator, sent out to Saint Bride, a wireless
 station on a rock off the coast, to value its transmitter before the owner sells it.
-Tonight a gale has cut the island off from the mainland, with five people in the
-station besides yourself.
+Tonight a gale has cut the island off from the mainland. The rest of the station staff
+are still here.
 At 9:17, from the loudspeaker in the hall, you heard a gull cough twice, then Ada's
 appeal to save the station: “Even this old island can learn to speak.” Four minutes
 later Ruth called for help. By then the station's owner, Julian Vane, was dead in his
@@ -693,8 +693,8 @@ Release 1
 
 November 1936. You are an insurance investigator, sent out to Saint Bride, a wireless
 station on a rock off the coast, to value its transmitter before the owner sells it.
-Tonight a gale has cut the island off from the mainland, with five people in the
-station besides yourself.
+Tonight a gale has cut the island off from the mainland. The rest of the station staff
+are still here.
 At 9:17, from the loudspeaker in the hall, you heard a gull cough twice, then Ada's
 appeal to save the station: “Even this old island can learn to speak.” Four minutes
 later Ruth called for help. By then the station's owner, Julian Vane, was dead in his
@@ -1095,7 +1095,8 @@ Covered Eave
 > east
 The support rod beside the eave moves against the end of its wooden plate. A rain
 cleat has a twist of lead wrapped around it. Ways lead south to Aerial Platform, east
-to Spill Roof, west to Witness Playback and southwest to Callers' Booth.
+to Spill Roof, west to Witness Playback, southwest to Callers' Booth and north up the
+Drip Stair.
 
 > examine rain cleat
 The cleat takes a guy rope at a shallow angle, where salt usually lifts the colour out
@@ -1491,8 +1492,57 @@ Shelf and west to Roof Service Riser.
 > examine listener log
 Written in two columns: heard, and seen. The latter is very thin.
 
+Drip Stair
+~~~~~~~~~~
+> north
+A copper wire comes down the wall, then makes a little bow before it goes indoors.
+Rain falls from the bottom of the bow instead of following it into the station. A job
+board hangs where the stairs flatten. The Covered Eave is south; the proving bench is
+north.
+
+> read job board
+Pike's pencilled job: PROVE RETURN WITH CUTOUT OPEN AND SHUT. Crank bell should strike
+either way. Never accept a clean ring without its matching mark. No connection to the
+aerial.
+
+Return-Line Bench
+~~~~~~~~~~~~~~~~~
+> north
+Pike works at a bench narrow enough to school a child at. She draws a strip of paper
+between two contacts and shakes the filings out into her palm. A spring crank stands
+beside her. The Drip Stair lies south, the Receiver Hood east, and a low doorway leads
+north to the Cutout Cupboard.
+
+> examine pike
+Pike pulls a scrap of paper through the contacts until the grey streak stops. She
+watches the paper, not you. She could tell you about the spring crank or the
+broadcast.
+
+Receiver Hood
+~~~~~~~~~~~~~
+> east
+Felt covers the partition so well that you cannot make out Pike's filing from here.
+Two brass bells stand above a single paper strip. The terminals beside them are
+stamped CRANK and RETURN. The bench is west and the cutout cupboard is northwest.
+
+> examine bells
+A rod from the spring reaches the CRANK bell through the wall. The RETURN bell has no
+rod; an electromagnet carries its little hammer.
+
+Cutout Cupboard
+~~~~~~~~~~~~~~~
+> northwest
+The station's return pair ends here at a wooden cutout lever. Nothing else is
+connected to it. One cable runs down through the bench wall; the other disappears east
+under the receiver floor. The bench is south and the hood is southeast.
+
+> examine cutout
+The raised lever leaves a gap between the contacts. The local bell will still strike,
+but the return wire cannot carry a pulse.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/last-broadcast/test/test_walkthrough_acoustics.lua
   books/last-broadcast/test/test_walkthrough_adversarial.lua
   books/last-broadcast/test/test_walkthrough_districts.lua
+  books/last-broadcast/test/test_walkthrough_return_bench.lua
   books/last-broadcast/test/test_walkthrough_story.lua
