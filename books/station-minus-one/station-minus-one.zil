@@ -6,7 +6,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<GLOBAL SNAPSHOT-LAYOUT "station-minus-one:districts-3">
+<GLOBAL SNAPSHOT-LAYOUT "station-minus-one:districts-4">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">
