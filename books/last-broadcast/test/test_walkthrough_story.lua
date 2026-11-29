@@ -4,7 +4,7 @@ local Walk = require("tests.story_walk")
 local walk = Walk.new("books.last-broadcast.last-broadcast")
 local env = walk.env
 
-walk:play({
+local caseRoute = {
 	{ "examine casebook", expect = "Reconstructing the casebook" },
 	{ "hint casebook", expect = "voltage chart" },
 	"north",
@@ -110,7 +110,8 @@ walk:play({
 	"south",
 	"up",
 	{ "accuse ada mercer", expect = "CASE SOLVED" },
-})
+}
+walk:play(caseRoute)
 
 assert(walk.finishes == 1, "the confession must end the story exactly once")
 assert(env.LB_WON, "LB-WON must be set by the solved case")
@@ -119,6 +120,23 @@ assert(env.LB_RECONSTRUCTED and env.LB_CLOCK and env.LB_SOUND and env.LB_PROVENA
 	and env.LB_EDITH_CLEARED and env.LB_TOMAS_CLEARED and env.LB_MOTIVE,
 	"every evidence gate must be established by the typed route")
 local steps = walk.steps
+assert(not walk.output:find("handle facing the empty chair", 1, true),
+	"no quiet kitchen coda if nobody returned the cup")
+
+-- Test the same, complete proof after a visit about something other than
+-- the murder. Unlike clues, this exchange is not needed at all.
+local personal = Walk.new("books.last-broadcast.last-broadcast")
+personal:play({
+	"north", "west", "take cup", "east", "east",
+	{ "give cup to ruth", expect = "takes the blue cup in her free hand" },
+	"take cup", "west", "west",
+	{ "give cup to edith", expect = "draws out the empty chair" },
+	"east", "south",
+})
+assert(personal.env.LB_TEA_SCENE == 3 and not personal.env.LB_RUTH_CLEARED and not personal.env.LB_EDITH_CLEARED)
+personal:play(caseRoute)
+assert(personal.finishes == 1 and personal.env.LB_WON and personal.env.LB_RECONSTRUCTED)
+assert(personal.output:find("handle facing the empty chair", 1, true), personal.output)
 
 -- Off-path replies and vocabulary, on a fresh play.
 local side = Walk.new("books.last-broadcast.last-broadcast")

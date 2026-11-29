@@ -12,6 +12,7 @@ import textwrap
 
 ROOT = Path(__file__).resolve().parents[1]
 ALT_TEST = {
+    "blackout-at-meridian": "test_walkthrough_anonymous_rescue.lua",
     "last-door-of-battleworld": "test_walkthrough_battleworld.lua",
     "museum-unsent-signals": "test_walkthrough_reader.lua",
     "station-minus-one": "test_walkthrough_reader.lua",
@@ -150,7 +151,7 @@ def generate(lua, directory, measured):
     lines = [heading, "=" * len(heading), "", size, "",
              "SPOILERS: a solved route and separate room samples follow.",
              "The transcript uses test dice where the story has checks; live rolls can differ." if directory.name in
-             {"blackout-at-meridian", "last-door-of-battleworld", "the-water-that-answers"} else "", "",
+             {"last-door-of-battleworld", "the-water-that-answers"} else "", "",
              f"Play: {lua} main.lua --text {str(directory).replace('/', '.')}.{directory.name}",
              "", f"A COMPLETE ROUTE ({len(route['events'])} commands)",
              "--------------------------------", "",

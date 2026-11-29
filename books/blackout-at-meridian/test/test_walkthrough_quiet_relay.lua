@@ -5,7 +5,7 @@ h:start()
 h:expect("ask chief about cable", "Clip the orange strap")
 h:send("take rescue strap")
 h:send("tie strap to rails")
-h:expect("rescue passengers", "Karma +10")
+h:expect("rescue passengers", "taps your glove twice")
 h:expect("east", "inspection lamp")
 assert(not h.env.MD_LAMP_AIMED)
 h:expect("throw coin at lamp", "coin") -- a wrong tool cannot change the lamp

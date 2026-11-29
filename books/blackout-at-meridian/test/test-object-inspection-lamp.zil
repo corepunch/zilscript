@@ -11,7 +11,7 @@
  <CO-RESUME ,CO "east">
  <ASSERT-TEXT "inspection lamp" <CO-RESUME ,CO "look">>
  <ASSERT-TEXT "each time rain crosses it" <CO-RESUME ,CO "examine inspection lamp">>
- <ASSERT-TEXT "Risk a Reason check" <CO-RESUME ,CO "examine console">>
+ <ASSERT-TEXT "Its eye swivels" <CO-RESUME ,CO "examine console">>
  <ASSERT-TEXT "fixed to the wall" <CO-RESUME ,CO "take inspection lamp">>
  <ASSERT "Looking and taking do not move the lamp" <NOT ,MD-LAMP-AIMED>>
  <ASSERT-TEXT "red eye follows it" <CO-RESUME ,CO "turn inspection lamp">>
@@ -21,7 +21,7 @@
  <CO-RESUME ,CO "west"> <CO-RESUME ,CO "east">
  <ASSERT-TEXT "red eye across an oval of light" <CO-RESUME ,CO "look">>
  <ASSERT-TEXT "hangs in front of the lever again" <CO-RESUME ,CO "turn inspection lamp">>
- <ASSERT-TEXT "risk a Reason check" <CO-RESUME ,CO "examine console">>
+ <ASSERT-TEXT "Its eye swivels" <CO-RESUME ,CO "examine console">>
  <ASSERT-TEXT "red eye follows it" <CO-RESUME ,CO "push inspection lamp">>
  <ASSERT-TEXT "settles to the floor without a shot" <CO-RESUME ,CO "pull lever">>
  <ASSERT "A careful diversion opens the same relay with no damage"

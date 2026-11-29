@@ -7,7 +7,7 @@
 
 <OBJECT MD-DECKHAND (IN MD-FERRY-LANDING) (DESC "deckhand")
  (SYNONYM DECKHAND INEZ PASSENGER) (ADJECTIVE STRANDED FERRY)
- (FLAGS NDESCBIT) (ACTION MD-DECKHAND-F)>
+ (FLAGS ACTORBIT NDESCBIT) (ACTION MD-DECKHAND-F)>
 
 <OBJECT MD-PATIENTS (IN MD-CLINIC-WARD) (DESC "clinic patients")
  (SYNONYM PATIENT PATIENTS PEOPLE) (ADJECTIVE CLINIC WARD)
@@ -37,13 +37,24 @@
               (<NOT ,MD-PLATFORM> <TELL "The boat is still below the landing. Raise the platform with the yard wheel first." CR>)
               (<NOT ,MD-LINE> <TELL "The ferry slips out of reach. Secure its line with the hook from the pump store first." CR>)
               (T <SETG MD-FERRY T>
+                 <FCLEAR ,MD-DECKHAND ,NDESCBIT>
                  <MOVE ,MD-DECKHAND ,MD-QUAY>
                  <TELL "You bring the deckhand over the last strip of moving water. 'Inez,' she says as she climbs. 'My crew can get one district moving. Signal from the cabin. I'll check in at the quay shelter first.'" CR>)>)
-       (<VERB? EXAMINE TELL TALK LISTEN>
+       (<AND <EQUAL? ,PRSI ,MD-DECKHAND> <EQUAL? ,PRSO ,MD-CHALK-TUBE> <VERB? MD-SHOW>>
+        <TELL "Inez watches the chalk dust gather in the join of her thumb. “The old marks kept us off the wrong step, before they put lamps along the quay.” She presses her clear hand against your sleeve. “Keep it dry.”" CR>)
+       (<AND <EQUAL? ,PRSO ,MD-DECKHAND> <VERB? EXAMINE TELL TALK LISTEN HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
-        <COND (<EQUAL? ,MD-CREW 1> <TELL "Inez is on the clinic call. Use the bay intercom to coordinate with her crew." CR>)
+        <COND (<AND ,MD-CREW <L? ,MD-CREW-PHASE 3>>
+               <COND (<EQUAL? ,MD-CREW 1>
+                      <TELL "Inez walks briskly enough to keep the rest of the crew together. “Clinic,” she says, without breaking step. “Mara's tram is a trolley and it needs a ramp.”" CR>)
+                     (T <TELL "Inez signals left with a wet mitt. “We're going to take the weight at the market. If you get there first, read the load board before you touch the brake.”" CR>)>)
+              (<EQUAL? ,MD-CREW 1>
+               <COND (,MD-CLINIC <TELL "Inez shakes water out of the ward blankets and folds the dry sides in. “Mara counted everyone. I'm waiting to hear Tomas do the same.”" CR>)
+                     (,MD-RAMP <TELL "Inez braces a hand on the raised ramp. “It'll hold. Mara will need you inside, where the cuts in the handrail are.”" CR>)
+                     (T <TELL "Inez is on the clinic call. Use the bay intercom to coordinate with her crew." CR>)>)
               (<EQUAL? ,MD-CREW 2>
-               <COND (,MD-CART <TELL "Inez's crew has opened the stock passage. Tomas is waiting for you in the market hall." CR>)
+               <COND (,MD-MARKET <TELL "Inez puts the baker's paper bag inside her jacket. “I'm only keeping the starter warm until Tomas gets the stoves going.”" CR>)
+                     (,MD-CART <TELL "Inez's crew has opened the stock passage. Tomas is waiting for you in the market hall." CR>)
                      (T <TELL "Inez's crew has the cart braced. Pull its brake when you've checked " THE ,MD-LOAD-BOARD ,PERIOD>)>)
               (,MD-FERRY <TELL "Inez is safe. Her crew can take one call from the signal cabin." CR>)
               (,MD-LINE <TELL "'The line's holding,' the deckhand says. 'Can you help me onto the landing?' Try RESCUE DECKHAND." CR>)
@@ -59,6 +70,7 @@
               (<NOT ,MD-WARD-CARD-READ> <TELL "Check the ward card in the switch hall. Mara marked the evacuation procedure there." CR>)
               (<NOT ,MD-TROLLEY> <TELL "The trolley could skid. Set its catch before moving anybody." CR>)
               (T <SETG MD-CLINIC T>
+                 <COND (<EQUAL? ,MD-CREW 1> <MOVE ,MD-DECKHAND ,MD-CLINIC-ROOF>)>
                  <TELL "Mara calls each name as you help the patients upstairs. At the last landing a boy asks if he can be in charge of the blankets. Mara gives him two and goes back for more. The cabinet in the linen store can now spare its insulated link." CR>)>)>>
 
 <ROUTINE MD-STALLHOLDERS-F ()
@@ -71,6 +83,7 @@
               (<NOT ,MD-AWNING> <TELL "Pull the awning strap back in the stock passage first. The gusts keep closing the way out." CR>)
               (<NOT ,MD-BENCH> <TELL "Push the rescue bench into reach so the stallholders have a step down." CR>)
               (T <SETG MD-MARKET T>
+                 <COND (<EQUAL? ,MD-CREW 2> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
                  <TELL "You steady the bench while Tomas calls the first name. People come down in pairs. A baker comes last with a paper bag held over her head. 'Tomorrow's starter,' she says. 'We can feed people with that.' The cold store can spare its buffer cell now." CR>)>)>>
 
 <ROUTINE MSG-CREW-EXAMINE-RESCUED ()

@@ -6,11 +6,16 @@
 <SYNTAX SIT ON OBJECT = V-MUSEUM-SIT>
 <SYNTAX PRESS OBJECT = V-PUSH>
 <SYNTAX PLAY OBJECT = V-MUSEUM-PLAY>
+<SYNTAX SHOW OBJECT (HELD HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
 <SYNTAX LISTEN = V-MUSEUM-LISTEN>
 
 <GLOBAL LENS-READ <>>
 <GLOBAL SIGNAL-HEARD <>>
 <GLOBAL MUSEUM-END 0>
+<GLOBAL MS-MIRA-BENCH <>>
+
+<ROUTINE V-SHOW ()
+ <TELL "There is nobody there to look at what you are holding." CR>>
 
 <ROUTINE MUSEUM-PLAQUE-F ()
  <COND (<VERB? EXAMINE READ>
@@ -146,7 +151,10 @@
        (<VERB? LISTEN>
   <TELL "You stand still beside the bench and listen. The hall is so quiet you can hear your own heartbeat, and under it, very faintly, the relay humming in the booth." CR>)
        (<VERB? CLIMB-ON CLIMB-FOO MUSEUM-SIT>
-  <TELL "You sit in one of the two hollows. The other stays empty beside you, and the hush settles over both. After a while you get up again; the spool is still waiting to be checked." CR>)
+  <TELL "You sit in one of the two hollows. The other stays empty beside you, and the hush settles over both. ">
+        <COND (,MS-MIRA-BENCH
+               <TELL "You put your hands flat on the wood the way Mira described. Only then do you notice that you were about to get up. You stay a little longer." CR>)
+              (T <TELL "After a while you get up again; the spool is still waiting to be checked." CR>)>)
        (<VERB? LOOK-UNDER>
   <TELL "Under the bench, the carpet is hardly worn at all. Everyone who sat here kept their feet very still." CR>)
        (<VERB? TAKE MOVE PUSH>
@@ -1175,7 +1183,16 @@
 
 <ROUTINE MS-MIRA-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Mira draws her thumbnail along the tape until it curls. She can explain the loan or the slip without putting the tape down." CR>)
+        <TELL "Mira draws her thumbnail along the tape until it curls. She can explain the loan or the slip without putting the tape down." CR>
+        <COND (<AND <HELD? ,MESSAGE-SPOOL> <NOT ,MS-MIRA-BENCH>>
+               <TELL "The scraper stops for a moment when she sees the wooden spool in your hand. Then it goes on." CR>)>)
+       (<AND <VERB? SHOW> <EQUAL? ,PRSI ,MS-MIRA>>
+        <COND (<NOT <EQUAL? ,PRSO ,MESSAGE-SPOOL>>
+               <TELL "Mira keeps one finger on the tape she is lifting. “If it's not the last spool, leave it where it belongs. I’m trying to get one table empty before they come for it.”" CR>)
+              (,MS-MIRA-BENCH
+               <TELL "“I remember the fold,” Mira says. “I didn't say I remembered who made it.” She folds her own scrap of tape so none of the sticky side shows." CR>)
+              (T <SETG MS-MIRA-BENCH T>
+                 <TELL "Mira puts down her scraper and looks at the folded end without touching it. “My sister used to fold our tickets like that. Then she'd sit in the Quiet Hall with her hands flat on the bench, so I wouldn't think she was waiting for me to say something.” Mira puts her own hand flat on the table. “I kept getting up to fetch a glass of water.” She takes up her scraper again. “Don't ask me if this one was hers. I only know the fold.”" CR>)>)
        (<VERB? HELLO>
         <TELL "“Evening.” She pulls the last bit of tape up with both thumbs. “Sorry. It had forty years to get good at sticking.”" CR>)
        (<VERB? TELL>

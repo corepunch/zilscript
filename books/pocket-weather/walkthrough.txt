@@ -1,7 +1,7 @@
 The Pocket Weather Bureau
 =========================
 
-94 playable rooms; 122 objects exercised through the parser (101 with two or more verbs).
+100 playable rooms; 132 objects exercised through the parser (107 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -189,11 +189,12 @@ the sun the thirsty seedlings curl their leaves into spoons, with nothing to cat
 narrow gutter winds between them, but a dry crust of soil blocks it. The warm terrace
 is back to the west, and the seed shed stands to the east.
 The empty channels all run downhill. You can follow them down to the Sill of Twelve
-Saucers.
+Saucers. A stepping stone leads north along the new green shoots.
 
 > dig garden gutter with narrow spoon
 You scoop the dry soil with the spoon, making a winding gutter around the seedlings.
 No roots break. A very small amount of rain will now reach them all.
+Digging with the narrow spoon is slow and tedious.
 
 > west
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
@@ -496,7 +497,11 @@ the sun the thirsty seedlings curl their leaves into spoons, with nothing to cat
 narrow gutter winds between them, but a dry crust of soil blocks it. The warm terrace
 is back to the west, and the seed shed stands to the east.
 The empty channels all run downhill. You can follow them down to the Sill of Twelve
-Saucers.
+Saucers. A stepping stone leads north along the new green shoots.
+
+> examine seedlings
+The little pill bug is not eating the shoots. It is dragging a shred of old husk over
+the edge of a hollow where the leaves shade the soil.
 
 Whisper Arch
 ~~~~~~~~~~~~
@@ -528,6 +533,81 @@ You are on the Forecast Balcony, a narrow ledge above the town square. The parad
 bunting snaps below your knees, where the rows of little roofs begin. Your card grows
 warm as you near the humming broadcast slot in the railing. The dispatch post is back
 through the door to the west.
+
+Seed Shed
+~~~~~~~~~
+> east
+You are in the Seed Shed, a cramped wooden hut that smells of seed sacks and dry
+earth. A large rain chart is pinned to the back wall, its corners curling in the dry
+air. Back west is the garden. Between the pots, a low opening goes north.
+
+> examine rain chart
+The chart shows rain passing downwind into a winding garden channel. One picture has
+no words at all: a small hand raised, and rain stopping. The vane agrees with the
+picture: today's wind runs toward the garden.
+
+Potlip
+~~~~~~
+> north
+The flowerpots sit up on bricks here. You could go along the rim east to the pebble
+shelf, or west beneath the roots. The seed shed is south.
+
+> examine bricks
+Someone has left finger-wide gaps between the bricks. The room under the roots stays
+cool, and the children have somewhere to look without shifting a pot.
+
+Pebble Shelf
+~~~~~~~~~~~~
+> east
+Pebbles barely cover a foot-wide gap between the pots; the ones with white sides are
+cold underneath. Potlip is west. A plank leads north to some seed coats, and the
+gutter crossing is south.
+There is a Curl the pill bug here.
+
+> examine pill bug
+Tiny plates fit one over the other. Curl tests the air by lifting the part you'd be
+tempted to call a nose.
+
+Seed-Coat Table
+~~~~~~~~~~~~~~~
+> north
+Someone left the wrappers from planting in a seed sieve. The plank back to the pebble
+shelf is south; a string of bean thread leads west.
+
+> examine seed sieve
+Good seeds have gone down through the holes. What is left is all paper and broken
+husk.
+
+Gutter Crossing
+~~~~~~~~~~~~~~~
+> south
+A long stepping stone keeps your feet away from the roots along the shallow run. The
+garden is south; the pebble shelf is north.
+
+> examine stepping stone
+One end bridges the soil without knocking it into the gutter. You could cross without
+putting a foot on any of the roots.
+
+Bean-Thread Screen
+~~~~~~~~~~~~~~~~~~
+> west
+A hinged bean-thread screen can shade a little feeding saucer. The seed table is east
+and the paper-root den is south.
+
+> examine bug
+It walks with more feet than you can count at once. Every few steps, it stops to feel
+the shade in front of it.
+
+Paper-Root Den
+~~~~~~~~~~~~~~
+> south
+Under the pots an old paper seed packet has curled into a roof. Nobody would see you
+here from above. Steps go east to Potlip and north to a bean-thread screen.
+There is a Curl the pill bug here.
+
+> look under packet roof
+The front is all soft folded paper. No light reaches the back except through a tear
+the size of a pill bug.
 
 Gutter Crown
 ~~~~~~~~~~~~
@@ -1299,18 +1379,6 @@ ladder is south.
 A small round lump draws the seam out of shape. It would have been invisible if the
 seam were properly pulled down.
 
-Seed Shed
-~~~~~~~~~
-> east
-You are in the Seed Shed, a cramped wooden hut that smells of seed sacks and dry
-earth. A large rain chart is pinned to the back wall, its corners curling in the dry
-air. The only way out is back west to the garden.
-
-> examine rain chart
-The chart shows rain passing downwind into a winding garden channel. One picture has
-no words at all: a small hand raised, and rain stopping. The vane agrees with the
-picture: today's wind runs toward the garden.
-
 Rinse Landing
 ~~~~~~~~~~~~~
 > down
@@ -1417,6 +1485,7 @@ down. The shade rests at Bell Dock. You can step out onto the platform.
 Beyond the felt stop, the roof runs in narrow stripes beneath you.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
+  books/pocket-weather/test/test_walkthrough_curl_garden.lua
   books/pocket-weather/test/test_walkthrough_field_routes.lua
   books/pocket-weather/test/test_walkthrough_kite_hook.lua
   books/pocket-weather/test/test_walkthrough_neri_ear.lua

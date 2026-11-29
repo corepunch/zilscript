@@ -879,6 +879,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/borrowed-tomorrows/test/test_walkthrough_adversarial.lua
   books/borrowed-tomorrows/test/test_walkthrough_companion.lua
   books/borrowed-tomorrows/test/test_walkthrough_districts.lua
+  books/borrowed-tomorrows/test/test_walkthrough_first_listener.lua
   books/borrowed-tomorrows/test/test_walkthrough_ivo_tag.lua
   books/borrowed-tomorrows/test/test_walkthrough_low_window.lua
   books/borrowed-tomorrows/test/test_walkthrough_qa.lua

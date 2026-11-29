@@ -934,5 +934,6 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/museum-unsent-signals/test/test_walkthrough_companion.lua
   books/museum-unsent-signals/test/test_walkthrough_districts.lua
   books/museum-unsent-signals/test/test_walkthrough_loan_custody.lua
+  books/museum-unsent-signals/test/test_walkthrough_mira_bench.lua
   books/museum-unsent-signals/test/test_walkthrough_reader.lua
   books/museum-unsent-signals/test/test_walkthrough_transfer_run.lua

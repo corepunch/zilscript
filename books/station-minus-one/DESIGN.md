@@ -295,3 +295,41 @@ If the old call has been connected, Nella hears the same difference.
 The scene borrows Beyond Zork's wharf distinction between visible
 driftwood and reachable driftwood. In this station, the lower bank
 holds what the reader missed, and the object can still do its work.
+
+## The Shared Pane
+
+Go up from Second Shift Window and walk across the rubber where a person
+can move without the station bell needing to cover their steps. Or take
+the quiet route through the window seats and sit down to see the mirror at
+a child's height. Both lead through the Palm Gallery to the Shared Pane.
+The second stair goes down to Old Signal Room. These five rooms join two
+already playable districts without making the connection an unlock.
+
+After the normal gauge comparison, entering the Shared Pane shows Nella
+trying to take the child's schoolbag, then changing her mind and making
+room for it on her knee. The bag is a visible object that remains on the
+other side. This is not a timed event or a second person aboard: Nella's
+existing voice on the old call will remember what happened at the pane.
+Talking, listening, and trying the sash expose how sound and a look cross
+different boundaries.
+
+> **wave at Nella**
+>
+> You hold your palm low, where it won't look like a command. After a
+> moment the child takes one hand off the bag and copies you. Nella
+> doesn't ask her to say anything.
+
+> **ask Nella about goodbye** (after raising the low sash)
+>
+> “One word, then,” says Nella, and stops there. The child tries a longer
+> breath first. “Home,” she says, not quite to you and not quite to
+> herself. “That's all I want to say when we get there.”
+
+Showing the blue call ticket is optional. Nella sees her own small
+request to leave the cups out; if both dates are on it she reads both.
+The paper stays with the player, is not filed, and cannot be pushed
+through the glass. You can change the farewell later without making the
+child rehearse the same word again. A wave is not a substitute for
+quarantine, and a word is not a vote for rescue. All four combinations
+produce a different ending beat while the berth decision remains exactly
+where it was.

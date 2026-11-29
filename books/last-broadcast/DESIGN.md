@@ -138,3 +138,23 @@ Going around by the stairs works even if somebody lifts the board.
 The sorting tally is a working instruction, not a clue to a suspect.
 The changes are to reach, position and travel only. No new case fact
 appears because the player crossed the board.
+
+### The blue cup
+
+The old kitchen has one cup Edith kept reaching for and another she
+set within Ruth's reach, chip turned away. Ask about tea, or take
+the blue cup to the studio. Ruth remembers how Edith set it down, not
+whether it proves what either of them was doing at nine-seventeen.
+
+Showing the cup is a plausible but wrong extension of the detective's
+usual command: Ruth asks if she now has to be cross-examined through
+china. She does not take it away or withhold any evidence. The felt
+ledge gives her a way to accept it at her own pace. Giving her the cup
+without the earlier display is also possible. The cup stays on the felt
+afterward, and the empty cup can be brought back to Edith. She pulls
+out the chair rather than asking where Ruth has been.
+
+There is a little extra quiet after the existing announcement if that
+cup is back in the kitchen. The case can still be solved with or
+without the exchange; nobody is cleared, suspected, moved or forced
+to talk by accepting a drink.

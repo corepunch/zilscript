@@ -4,8 +4,7 @@ local Walk = require("tests.story_walk")
 local words = {
     north = "north", east = "east",
     rescue = "rescue tram", inspect = "examine console", restore = "disable console",
-    forecast = "Challenge 20; needs ",
-    tiers = { "success", "strong success", "exceptional success" },
+    forecast = "Its eye swivels every time the inspection lamp moves.",
   }
 local ranks = { required = 2, cutoff = 71, health = 90, karma = 50 }
 
@@ -34,7 +33,7 @@ do
     command(words.east)
     local beforeInspect = rollCount
     local preview = command(words.inspect)
-    assert(preview:find(words.forecast .. words.tiers[ranks.required] .. ".", 1, true), preview)
+    assert(preview:find(words.forecast, 1, true), preview)
     assert(rollCount == beforeInspect, "inspection rolled a die")
     roll = ranks.cutoff - 1
     command(words.restore)

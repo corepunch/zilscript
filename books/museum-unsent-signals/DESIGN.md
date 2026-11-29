@@ -98,3 +98,13 @@ to hear that a person is just ahead. The observation is optional and
 doesn't touch the original private/public ending. The old gallery and
 Cork Corridor bracket the six-room service loop, and the narrower
 drawing-tool lesson carries back to a person already in the museum.
+
+### Take a seat again
+
+Mira wants one table empty before the morning packers arrive. Showing her
+the old spool interrupts that work for a real reason: she recognizes the
+fold in the tape, not its owner, and tells you how her sister sat with her
+in the Quiet Hall without asking her to speak. The narrator can try that
+posture on the existing bench. The second visit changes only how the
+moment reads. It adds no evidence about who spoke on the recording and
+does not arm either sending key.

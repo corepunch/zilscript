@@ -32,7 +32,9 @@
  <TELL "From the Heights, the two roofs answer each other one last time. The whole skyline comes back a window at a time." CR CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
- <TELL "You steady the carriage and pass the passengers down, one by one, to the crew's net. The last of them, a boy in a yellow raincoat, holds your hand until both his boots are on the ground. Then he taps your glove twice. (Karma +10.) The way east to the relay station is open." CR>>
+ <TELL "You steady the carriage and pass the passengers down, one by one, to the crew's net. The last of them, a boy in a yellow raincoat, holds your hand until both his boots are on the ground. Then he taps your glove twice. The way east to the relay station is open." CR>
+ <COND (<NOT <0? ,LAST-ROLL>> <TELL "(Karma +10.)" CR>)>
+ <RTRUE>>
 
 <ROUTINE MSG-CONSOLE-WIN ()
  <TELL "On the bridge, the boy in the yellow raincoat points up at the first lit window, and the rescue crew cheers." CR CR
@@ -164,3 +166,37 @@
  <COND (<EQUAL? ,HERE ,MD-SIGNAL-APRON ,MD-TURN-ARCH>
         <TELL CR "Nabil sees the white pennant clear the pier stone. The latch knocks against the arch. He comes through the turn gate, walks it once and leaves it open." CR> <RTRUE>)
        (T <RFALSE>)>>
+
+<ROUTINE MD-DISPATCH-CREW (ROUTE)
+ <SETG MD-CREW .ROUTE>
+ <SETG MD-CREW-PHASE 0>
+ <ENABLE <QUEUE I-MD-CREW-WALK 2>>>
+
+<ROUTINE I-MD-CREW-WALK ()
+ <COND (<0? ,MD-CREW-PHASE>
+        <SETG MD-CREW-PHASE 1>
+        <MOVE ,MD-DECKHAND ,MD-FOOTWAY>
+        <QUEUE I-MD-CREW-WALK 2>
+        <COND (<EQUAL? ,HERE ,MD-QUAY ,MD-FOOTWAY>
+               <TELL CR "The last pair of boots leaves the quay. Inez walks at the head, following the white side of the detour board." CR> <RTRUE>)>
+        <RFALSE>)
+       (<EQUAL? ,MD-CREW-PHASE 1>
+        <SETG MD-CREW-PHASE 2>
+        <MOVE ,MD-DECKHAND ,MD-TRIAGE>
+        <QUEUE I-MD-CREW-WALK 1>
+        <COND (<EQUAL? ,HERE ,MD-FOOTWAY ,MD-TRIAGE>
+               <TELL CR "A wet sleeve brushes the incident board. Inez checks that the last of the crew has made the junction before she points ">
+               <COND (<EQUAL? ,MD-CREW 1> <TELL "north">) (T <TELL "west">)>
+               <TELL ,PERIOD> <RTRUE>)>
+        <RFALSE>)
+       (<EQUAL? ,MD-CREW-PHASE 2>
+        <SETG MD-CREW-PHASE 3>
+        <DISABLE <INT I-MD-CREW-WALK>>
+        <COND (<EQUAL? ,MD-CREW 1>
+               <MOVE ,MD-DECKHAND ,MD-AMBULANCE-BAY>
+               <COND (<EQUAL? ,HERE ,MD-AMBULANCE-BAY ,MD-TRIAGE>
+                      <TELL CR "From the bay, one clean knock on the ramp rail. The crew has reached the clinic." CR> <RTRUE>)>)
+              (T <MOVE ,MD-DECKHAND ,MD-SERVICE-COURT>
+                 <COND (<EQUAL? ,HERE ,MD-SERVICE-COURT ,MD-MARKET-ARCADE ,MD-TRIAGE>
+                        <TELL CR "A scrape comes from the market steps. Inez has stopped a short way below the loaded cart to test the ground." CR> <RTRUE>)>)>)>
+ <RFALSE>>

@@ -1,7 +1,7 @@
 The Station at Minus One
 ========================
 
-104 playable rooms; 125 objects exercised through the parser (100 with two or more verbs).
+109 playable rooms; 133 objects exercised through the parser (104 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -816,7 +816,7 @@ Old Signal Room
 > south
 A big dial runs one gentle inch every time the platform bell sounds. An insulated
 answer key is set outside its influence. Ways lead north to Change Pocket, south to
-Upper Return and east to Above the Old Berth.
+Upper Return and east to Above the Old Berth. A narrow stair rises to the upper pane.
 
 > examine answer key
 This key replies without granting access to the platforms. It was put there for
@@ -1010,7 +1010,8 @@ Second Shift Window
 > south
 A blind leaves a narrow slot where lamplight ought to show. The window catch looks as
 if it has been greased with tea. Ways lead south to Staff Room, north to Relief Nook,
-east to Double-Route Box and west to Relief Desk.
+east to Double-Route Box and west to Relief Desk. Three little stairs go up to Coat
+Landing.
 
 > examine window catch
 The catch is an old screen control, not a window lock. Someone has set it so a person
@@ -1143,6 +1144,54 @@ The wheels clatter past the open catch and drop onto the lower return rail.
 > look in sled
 Not much more than two cleats and four wheels; the near rim is bent. Between the
 cleats: the flannel sleeve.
+
+Coat Landing
+~~~~~~~~~~~~
+> up
+A child's mitten hangs from one of the two low coat hooks. The other hook has been
+rubbed bright by a bag. Three steps go down to Second Shift Window. The narrow rubber
+passage is north; the window seats are east.
+
+Rubber Passage
+~~~~~~~~~~~~~~
+> north
+A strip of black tread is pressed down beside the wall. Above it a crack admits the
+platform bell, but the rubber takes your steps out of its way. Coat Landing is south
+and the gallery east.
+
+Palm Gallery
+~~~~~~~~~~~~
+> east
+You can see two palm marks in the dust, one just above the other. Nobody has touched
+the far half of their fingers. West is Rubber Passage, south the seats and east is the
+shared pane.
+
+> listen to palm marks
+A single dry noise. It might be a knuckle, if it weren't so much like the glass
+cooling.
+
+Window Seats
+~~~~~~~~~~~~
+> south
+A fold-down seat hangs halfway between the high sill and a much lower pane. A small
+mirror has been glued underneath the high sill. The landing is west and the gallery is
+north.
+
+> look under seat
+The little mirror catches two faces at once if the nearer one bends down. It could
+have been put there to let a child see when somebody was looking back.
+
+Shared Pane
+~~~~~~~~~~~
+> east
+The low sash is transparent even where the glass goes thick at its frame. It is shut.
+A hand on either side would still be visible. Your coat is the only movement in the
+glass. There is a little goodbye card on this side. West is Palm Gallery; a stair goes
+down to the Old Signal Room.
+
+> read goodbye card
+In two hands: RAISE THE SASH TO HEAR A WORD. ASK ABOUT GOODBYE. OR WAVE LOW, WITH YOUR
+PALM OPEN.
 
 Warm Pipe Landing
 ~~~~~~~~~~~~~~~~~
@@ -1286,6 +1335,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_overheard.lua
   books/station-minus-one/test/test_walkthrough_reader.lua
   books/station-minus-one/test/test_walkthrough_relief_line.lua
+  books/station-minus-one/test/test_walkthrough_shared_pane.lua
   books/station-minus-one/test/test_walkthrough_thaw_cisterns.lua
   books/station-minus-one/test/test_walkthrough_ticket_record.lua
   books/station-minus-one/test/test_walkthrough_venn_claim.lua

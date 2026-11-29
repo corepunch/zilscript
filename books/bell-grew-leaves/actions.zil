@@ -83,7 +83,8 @@
         <COND (,LEAF-GROWN <TELL " A tiny pale leaf droops from the rim, still leaning toward the hollow.">)>
         <CRLF>)
        (<VERB? LISTEN>
-        <COND (<AND ,WET-WICK <IN? ,WICK ,BELL>> <TELL "You hear water climbing up through the wood, a sound smaller than rain." CR>)
+        <COND (,LEAF-GROWN <TELL "A little leaf brushes the wood. It lifts toward the shutter, then comes to rest with its white side hidden. The bell isn't waiting for a louder noise." CR>)
+              (<AND ,WET-WICK <IN? ,WICK ,BELL>> <TELL "You hear water climbing up through the wood, a sound smaller than rain." CR>)
               (T <TELL "With your ear to the wood you hear your own heartbeat, then three very distant taps from across the hollow." CR>)>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BELL> <EQUAL? ,PRSO ,WICK>>
         <MOVE ,WICK ,BELL> <FSET ,WICK ,NDESCBIT>
@@ -154,12 +155,15 @@
         <SETG PATTERN-KNOWN T>
         <TELL "There are no words on the tile, only three painted pictures in a row, like a lesson for someone too young to read. First, a reed wick standing in a bowl of water. Second, the wick tucked into a hole in the bell's roots. Third, three white leaves floating out through an open shutter. Underneath, someone painted a fourth leaf, then thought better of it and crossed it out." CR>)
        (<VERB? RUB>
-        <TELL "The paint is smooth and a little chipped. Many fingers have traced these pictures before yours." CR>)
+        <TELL "The paint is smooth and a little chipped. Many fingers have traced these pictures before yours." CR>
+        <COND (,LEAF-GROWN
+               <TELL "Your finger comes back to the crossed-out leaf. Its stem bends exactly as the little one on your bell did. Maybe whoever painted it watched one fold back, too." CR>)>)
        (<VERB? SMELL>
         <TELL "Old paint and dust, with a hint of linseed oil." CR>)
        (<VERB? LOOK-UNDER>
         <COND (<IN? ,WICK ,STORE> <TELL "On the shelf underneath lies a short reed wick, set there carefully, as if someone meant you to find it." CR>)
-              (T <TELL "There's a clean, wick-shaped patch on the dusty shelf where the wick used to lie." CR>)>)
+              (T <TELL "There's a clean, wick-shaped patch on the dusty shelf where the wick used to lie." CR>)>
+        <TELL "A crooked leaf is scratched into the bottom edge of the tile. Your mother showed it to you before she went down to the bakehouse. “Mine folded back the first time,” she said. “I'll see to the bread. I won't stand in the doorway and count yours.”" CR>)
        (<VERB? MOVE SPIN>
         <TELL "The tile is fixed firmly to the wall. The painted pictures must be read from left to right, not turned like a wheel." CR>)
        (<VERB? KNOCK>

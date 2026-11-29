@@ -1,7 +1,7 @@
 House of the Ebb
 ================
 
-80 playable rooms; 88 objects exercised through the parser (74 with two or more verbs).
+80 playable rooms; 90 objects exercised through the parser (75 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -1003,3 +1003,4 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/house-of-the-ebb/test/test_walkthrough_night_return.lua
   books/house-of-the-ebb/test/test_walkthrough_sight_box.lua
   books/house-of-the-ebb/test/test_walkthrough_story.lua
+  books/house-of-the-ebb/test/test_walkthrough_witness_words.lua

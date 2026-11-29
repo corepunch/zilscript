@@ -93,9 +93,10 @@
 	 <COND (,GUTTER-READY <TELL " A freshly cleared gutter curls around their roots, waiting for rain.">)
 	 (T <TELL " A narrow gutter winds between them, but a dry crust of soil blocks it.">)>
 	 <TELL " The warm terrace is back to the west, and the seed shed stands to the east." CR>
-        <TELL "The empty channels all run downhill. You can follow them down to the Sill of Twelve Saucers." CR>)>>
+        <TELL "The empty channels all run downhill. You can follow them down to the Sill of Twelve Saucers. A stepping stone leads north along the new green shoots." CR>
+        <COND (<IN? ,PW-CURL ,GARDEN> <TELL "Curl noses under one of the curlier leaves. It has left a little roof of soil intact on the far side of the new gutter." CR>)>)>>
 <ROUTINE SHED-F (RARG)
-	<COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are in the Seed Shed, a cramped wooden hut that smells of seed sacks and dry earth. A large rain chart is pinned to the back wall, its corners curling in the dry air. The only way out is back west to the garden." CR>)>>
+	<COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are in the Seed Shed, a cramped wooden hut that smells of seed sacks and dry earth. A large rain chart is pinned to the back wall, its corners curling in the dry air. Back west is the garden. Between the pots, a low opening goes north." CR>)>>
 <ROUTINE ARCH-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "You are beneath the Whisper Arch, a curved stone gateway draped in ivy. A wind chime of hard metal tubes hangs from its keystone.">
@@ -266,10 +267,12 @@
 	 <COND (<AND <HELD? ,SPOON> <ACCESSIBLE? ,SPOON>> <TELL "Dig with the narrow spoon you are carrying." CR>)
 	 (T <TELL "A narrow baking spoon would work. Bring it into reach and hold it before digging." CR>)>)
 	 (<NOT <AND <HELD? ,SPOON> <ACCESSIBLE? ,SPOON>>> <TELL "You need to hold the spoon where you can reach it." CR>)
-	 (T <SETG GUTTER-READY T> <TELL "You scoop the dry soil with the spoon, making a winding gutter around the seedlings. No roots break. A very small amount of rain will now reach them all." CR>)>)>>
+	 (T <SETG GUTTER-READY T> <TELL "You scoop the dry soil with the spoon, making a winding gutter around the seedlings. No roots break. A very small amount of rain will now reach them all." CR>
+         <PW-CURL-HOME>)>)>>
 <ROUTINE SEEDLINGS-F ()
 	<COND (<VERB? EXAMINE>
-	 <COND (,GUTTER-READY <TELL "Their roots wait beside your clear gutter. Enough rain to dampen the roots will be plenty; a flood would wash them out." CR>)
+	 <COND (<IN? ,PW-CURL ,GARDEN> <TELL "The little pill bug is not eating the shoots. It is dragging a shred of old husk over the edge of a hollow where the leaves shade the soil." CR>)
+         (,GUTTER-READY <TELL "Their roots wait beside your clear gutter. Enough rain to dampen the roots will be plenty; a flood would wash them out." CR>)
 	 (T <TELL "Their small roots have lifted the dry soil like knuckles. A narrow gutter could share rain among them without flooding them." CR>)>)
 	 (<VERB? TAKE MOVE> <TELL "These are growing things, not equipment. You leave their roots in the soil." CR>)
 	 (<VERB? SMELL> <TELL "A green, peppery smell, faint and dry. Watered, they would smell much stronger." CR>)
@@ -353,9 +356,13 @@
 	              (T
 	               <TELL "“I took a whole tray out to the parade,” says " D ,PIP ". He flicks a crumb off his thumb. “Came back with a tray of soup.”" CR>
 	               <TELL "“Mica kept the report. Try the archive, south of the dispatch post. Paper fares better in rain than biscuits do.”" CR>)>)
+         (<AND <EQUAL? ,PRSI ,PAUSE> <IN? ,PW-CURL ,GARDEN>>
+          <TELL "Pip draws two feelers in the flour with one finger. “It didn't say stop, did it? You noticed anyway.” He leaves the little picture where it is." CR>)
 	 (<OR <EQUAL? ,PRSI ,PROMISE> <EQUAL? ,PRSI ,PAUSE>> <TELL "“Soft things still need boundaries,” Pip says. “A pause isn't a broken promise. It can be part of the promise.”" CR>)
 	 (,GUTTER-READY <TELL "“The rain garden needs a little rain. Not all rain, everywhere.” Pip nods at the spoon's work. “Small tools. Careful work.”" CR>)
 	 (T <TELL "“The rain garden needs a little rain. Not all rain, everywhere.” Pip nods at the spoon. “Small tools. Careful work.”" CR>)>)
+         (<AND <VERB? SHOW> <EQUAL? ,PRSO ,PW-SEED-HUSK> <EQUAL? ,PRSI ,PIP>>
+          <TELL "Pip sniffs the husk and takes a step back. “Not a biscuit, whatever it looks like. The small gray thing under the pots would thank you for it, if it thanked anybody.”" CR>)
 	 (<AND <VERB? SHOW> <EQUAL? ,PRSO ,REPORT>>
 	 <COND (,REPORT-READ <TELL "Pip reads it quietly. “Show Nimbus. Evidence is kinder than telling someone they shouldn't feel that way.”" CR>)
 	 (T <TELL "“A fold remembers pressure,” Pip says. “The kettle's steam might persuade it to open. Hold your report over it.”" CR>)>)>>
@@ -2016,3 +2023,135 @@
               (<EQUAL? ,HERE ,PW-KITE-LOFT> <DO-WALK ,P?DOWN>)
               (T <DO-WALK ,P?UP>)>
         <RTRUE>)>>
+
+;"Curl responds to a physical refuge, not commands. Food may be retrieved."
+<GLOBAL PW-CURL-PENDING <>>
+<GLOBAL PW-CURL-CALM <>>
+<GLOBAL PW-CURL-SHADE <>>
+
+<ROUTINE PW-CURL-HOME ()
+ <COND (<AND ,GUTTER-READY ,PW-CURL-CALM
+             <NOT <IN? ,PW-CURL ,GARDEN>>>
+        <MOVE ,PW-CURL ,GARDEN>
+        <COND (<EQUAL? ,HERE ,GARDEN>
+               <TELL "A gray curve comes out between two pots. Curl follows the side of the new gutter, unable or unwilling to go faster than its own feet." CR>)
+              (<EQUAL? ,HERE ,PW-BEAN-SCREEN-ROOM>
+               <TELL "Curl eats a little and leaves the rest. You can just see it making for the low side of the garden pots." CR>)>)>>
+
+<ROUTINE PW-CURL-PREPARED? ()
+ <AND ,PW-CURL-SHADE <IN? ,PW-SEED-HUSK ,PW-FEEDING-SAUCER>>>
+
+<ROUTINE PW-CURL-OFFER ()
+ <COND (<AND <PW-CURL-PREPARED?> <NOT ,PW-CURL-CALM> <NOT ,PW-CURL-PENDING>>
+        <SETG PW-CURL-PENDING T>
+        <ENABLE <QUEUE I-PW-CURL-WATCH 4>>)>>
+
+<ROUTINE I-PW-CURL-WATCH ()
+ <DISABLE <INT I-PW-CURL-WATCH>>
+ <SETG PW-CURL-PENDING <>>
+ <COND (<NOT <PW-CURL-PREPARED?>> <RFALSE>)>
+ <SETG PW-CURL-CALM T>
+ <MOVE ,PW-CURL ,PW-BEAN-SCREEN-ROOM>
+ <COND (<EQUAL? ,HERE ,PW-BEAN-SCREEN-ROOM>
+        <TELL CR "A gray bead stops at the saucer's edge. It unfolds one leg at a time. While you keep your feet still, Curl pulls a flake off the husk." CR>)>
+ <PW-CURL-HOME>
+ <RTRUE>>
+
+<ROUTINE PW-BEAN-SCREEN-ROOM-F (RARG)
+ <COND (<EQUAL? .RARG ,M-ENTER> <PW-CURL-OFFER> <RFALSE>)>>
+
+<ROUTINE PW-CURL-F ()
+ <COND (<AND <VERB? GIVE SHOW> <EQUAL? ,PRSI ,PW-CURL>>
+        <COND (<EQUAL? ,PRSO ,PW-SEED-HUSK>
+               <TELL "Curl's feelers lift, then fold in. It will not take anything from between two fingers. Put the husk down where the cover comes low." CR>)
+              (T <TELL "Curl goes still until your hand moves away. It is watching the shadow, not the thing you are holding." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE>
+        <COND (<IN? ,PW-CURL ,PW-PAPER-ROOT-DEN>
+               <TELL "It is a bead with one pair of feelers showing. The feelers turn toward the entrance; the rest of Curl is still choosing not to come out." CR>)
+              (,PW-CURL-CALM
+               <TELL "It walks with more feet than you can count at once. Every few steps, it stops to feel the shade in front of it." CR>)
+              (T <TELL "Tiny plates fit one over the other. Curl tests the air by lifting the part you'd be tempted to call a nose." CR>)>
+        <RTRUE>)
+       (<VERB? TAKE RUB PUSH ATTACK KICK>
+        <COND (<IN? ,PW-CURL ,PW-PAPER-ROOT-DEN>
+               <TELL "There is no safe way to coax a pill bug with your fingers. Curl draws in its last two feelers." CR>)
+              (T <MOVE ,PW-CURL ,PW-PAPER-ROOT-DEN>
+                 <TELL "Your shadow crosses its back. Curl folds itself into a bead, then scuttles away under the pots to the paper packet roof." CR>)>
+        <SETG PW-CURL-CALM <>>
+        <SETG PW-CURL-PENDING <>>
+        <DISABLE <INT I-PW-CURL-WATCH>>
+        <RTRUE>)
+       (<VERB? TELL LISTEN>
+        <TELL "Curl neither calls nor answers. When you hold completely still you can hear it pick one foot up off the grit." CR> <RTRUE>)>>
+
+<ROUTINE PW-POTTED-BRICKS-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "Someone has left finger-wide gaps between the bricks. The room under the roots stays cool, and the children have somewhere to look without shifting a pot." CR> <RTRUE>)
+       (<VERB? PUSH>
+        <TELL "A pot might tip if you shifted a brick. You can go around the west side instead." CR> <RTRUE>)>>
+
+<ROUTINE PW-PEBBLE-PATTERNS-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The pebbles aren’t a wall. A gray thing could go between two pale ones without ever being out in the sun." CR> <RTRUE>)
+       (<VERB? TOUCH RUB>
+        <TELL "The sides you can see are warm. The cracks in between are still cool enough to make the back of your finger cold." CR> <RTRUE>)>>
+
+<ROUTINE PW-SEED-SIEVE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Good seeds have gone down through the holes. What is left is all paper and broken husk." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-INSIDE>
+        <COND (<FSET? ,PW-SEED-HUSK ,INVISIBLE>
+               <FCLEAR ,PW-SEED-HUSK ,INVISIBLE>
+               <TELL "A soft seed husk sits on top of the rubbish. It is spongy, almost rotten, the sort of thing a pill bug would eat before a living leaf." CR>)
+              (T <TELL "You find the space where the soft husk lay. The other scraps are as dry as last year's newspaper." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-SEED-HUSK-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "One side of the husk is green. It breaks off in flakes instead of snapping; you could leave it for somebody with small enough teeth." CR> <RTRUE>)
+       (<VERB? SMELL>
+        <TELL "The husk smells like earth turned up by a very small shoe." CR> <RTRUE>)>>
+
+<ROUTINE PW-PAPER-ROOF-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "The front is all soft folded paper. No light reaches the back except through a tear the size of a pill bug." CR> <RTRUE>)
+       (<VERB? TAKE MOVE>
+        <TELL "You leave the paper over the hole. The roof is small; taking it would still make somebody homeless." CR> <RTRUE>)>>
+
+<ROUTINE PW-BEAN-THREAD-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,PW-CURL-SHADE <TELL "The screen slants over the saucer. The shadows of the threads fall right across the food." CR>)
+              (T <TELL "The screen is folded against the wall. The little saucer is in full light; turn the hinge if you want to shade it." CR>)>
+        <RTRUE>)
+       (<VERB? SPIN TURN>
+        <SETG PW-CURL-SHADE <NOT ,PW-CURL-SHADE>>
+        <COND (,PW-CURL-SHADE
+               <TELL "You pull the screen low until it lays one stripe of shade across the saucer." CR>
+               <PW-CURL-OFFER>)
+              (T <TELL "You fold the shade back against the wall. The saucer fills with sunlight again." CR>
+                 <COND (<IN? ,PW-CURL ,PW-BEAN-SCREEN-ROOM>
+                        <MOVE ,PW-CURL ,PW-PAPER-ROOT-DEN>
+                        <SETG PW-CURL-CALM <>>
+                        <TELL "Curl abandons its meal and squeezes through the seam of the paper roof." CR>)>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-FEEDING-SAUCER-F ()
+ <COND (<AND <EQUAL? ,PRSI ,PW-FEEDING-SAUCER> <VERB? PUT PUT-ON>>
+        <COND (<AND <EQUAL? ,PRSO ,PW-SEED-HUSK> <HELD? ,PRSO>>
+               <MOVE ,PW-SEED-HUSK ,PW-FEEDING-SAUCER>
+               <TELL "You put the husk right at the low edge, where it can be reached without climbing the saucer." CR>
+               <COND (<NOT ,PW-CURL-SHADE> <TELL "It is still sitting in full sun." CR>)>
+               <PW-CURL-OFFER>)
+              (T <TELL "That will just fill the little saucer. Nothing could eat from it with that in the way." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE LOOK-ON>
+        <COND (<IN? ,PW-SEED-HUSK ,PW-FEEDING-SAUCER>
+               <TELL "The husk rests at the saucer's edge. It is softest where it touches the china." CR> <RTRUE>)
+              (T <TELL "The shallow side has a chipped rim that makes a very small front step." CR> <RTRUE>)>)>>
+
+<ROUTINE PW-STEPPING-STONE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "One end bridges the soil without knocking it into the gutter. You could cross without putting a foot on any of the roots." CR> <RTRUE>)
+       (<VERB? CROSS>
+        <TELL "You go across without scattering the loose earth. Under the far end there are enough small spaces for a bug to go the same way." CR> <RTRUE>)>>
