@@ -31,13 +31,13 @@
  <COND (<NOT <EQUAL? ,HERE ,LENDING ,FOLDING ,BASIN ,TERRACE>>
         <BT-ANNEX-HINT>)
        (<AND <IN? ,LEAF ,CASE> <NOT <FSET? ,CASE ,OPENBIT>>> <TELL "The lending cabinet in the hall has a little door. Try opening it." CR>)
-       (<IN? ,LEAF ,CASE> <TELL "Take the tomorrow leaf out of the lending cabinet." CR>)
+       (<IN? ,LEAF ,CASE> <TELL "Take the tomorrow leaf out of " THE ,CASE ,PERIOD>)
        (<IN? ,LEAF ,FRAME> <TELL "Read from the reading frame, out loud, for the whole market." CR>)
        (<AND <NOT ,WIDE-LOAN> <NOT ,RECEIPT-READ>> <TELL "Read the old loan receipt in the dry basin. It explains what went wrong." CR>)
        (<NOT <HELD? ,LEAF>> <TELL "Pick up the tomorrow leaf again. You left it somewhere along the way." CR>)
        (<AND <NOT ,WIDE-LOAN> <NOT ,BOARD-READ>> <TELL "Read the words carved on the folding board in the folding room." CR>)
        (<NOT ,WIDE-LOAN> <TELL "Lay the tomorrow leaf on the folding board to open its old folds." CR>)
-       (T <TELL "Take the wide page up to the reading terrace and put it in the reading frame." CR>)>>
+       (T <TELL "Take the wide page up to the reading terrace and put it in " THE ,FRAME ,PERIOD>)>>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>

@@ -33,8 +33,8 @@
        (<AND <NOT ,WET-WICK> <NOT ,FLOWING>> <TELL "On the spring walk, look at where the brass spout points." CR>)
        (<NOT ,WET-WICK> <TELL "Put the wick in the soaking bowl while the water runs into it." CR>)
        (<NOT <FSET? ,SHUTTER ,OPENBIT>> <TELL "The leaves will need a way out to the hollow. Open the frost shutter on the shutter landing." CR>)
-       (<NOT <IN? ,WICK ,BELL>> <TELL "Put the wet wick in the root bell." CR>)
-       (T <TELL "Everything is ready. Ring the root bell." CR>)>>
+       (<NOT <IN? ,WICK ,BELL>> <TELL "Put the wet wick in " THE ,BELL ,PERIOD>)
+       (T <TELL "Everything is ready. Ring " THE ,BELL ,PERIOD>)>>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
@@ -305,7 +305,7 @@
         <COND (,FLOWING <PERFORM ,V?PUT ,WICK ,TROUGH> <RTRUE>)
               (T <TELL "The water splashes past too fast and runs off into the rocks. The wick would soak better standing in a bowl of still water." CR>)>)
        (<VERB? EXAMINE>
-        <COND (,FLOWING <TELL "Clear, cold spring water pours from the spout into the soaking bowl." CR>)
+        <COND (,FLOWING <TELL "Clear, cold spring water pours from the spout into " THE ,TROUGH ,PERIOD>)
               (T <TELL "Clear, cold spring water bubbles out of the hillside and through the brass spout, then splashes away into the rocks, missing the soaking bowl altogether." CR>)>)
        (<VERB? DRINK DRINK-FROM>
         <TELL "You cup your hands and drink. The water is so cold it makes your teeth ache, and it tastes of stone." CR>)

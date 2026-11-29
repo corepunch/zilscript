@@ -188,15 +188,24 @@
 	        <TELL "A thin buzz stops when you lean close, then starts again. The spring catch at the foot of the vane is caught on a tooth; a light touch would let it go." CR>)
 	       (<IN? ,ROOK ,ROOKERY> <TELL "Not a creak. The vane is held so still that even its pole is silent." CR>) (T <TELL "The pole gives a soft, thinking squeak, like a door that might open." CR>)>)
 	 (<VERB? RUB>
-	 <COND (<NOT <EQUAL? ,ROOF-SIGNAL ,ROOF-QUIET>>
-	        <SETG ROOF-SIGNAL ,ROOF-QUIET>
-	        <TELL "At your touch, the spring catch lets go. The little brass rooster gives two dry clucks without turning its head." CR>
-	        <COND (<IN? ,ROOK ,VANE-DECK>
-	               <TELL "Aster puts one wing over his button. “That bird can ask for its own breakfast.”" CR>)
-	              (<IN? ,ROOK ,ROOKERY>
-	               <TELL "From the west, Aster calls, “Two knocks means come in. It does not mean help yourself to my buttons.”" CR>)>)
-	       (T <TELL "The brass rooster is warm from the sun on one side and cool on the other. Its tail feathers are worn smooth by years of wind." CR>)>)
+	  <TELL "The brass rooster is warm from the sun on one side and cool on the other. Its tail feathers are worn smooth by years of wind." CR>)
 	 (<VERB? PUSH MOVE KICK> <COND (<IN? ,ROOK ,ROOKERY> <TELL "You push. The vane does not budge; something at the other end of its counterweight is holding on tight." CR>) (T <TELL "A shove would only tell you which way you pushed. Better to turn it gently and let the wind answer." CR>)>)>>
+<ROUTINE VANE-CATCH-F ()
+ <COND (<VERB? EXAMINE LISTEN>
+        <COND (<EQUAL? ,ROOF-SIGNAL ,ROOF-QUIET>
+               <TELL "A thin brass catch at the foot of the vane, resting clear of the spring" ,PERIOD>)
+              (T <TELL "The spring is wound tight against one tooth of " THE ,VANE-CATCH ". A touch would release it" ,PERIOD>)>)
+       (<VERB? RUB>
+        <COND (<EQUAL? ,ROOF-SIGNAL ,ROOF-QUIET>
+               <TELL "The catch moves freely. The spring is at rest" ,PERIOD>)
+              (T <SETG ROOF-SIGNAL ,ROOF-QUIET>
+                 <TELL "At your touch, the spring catch lets go. The little brass rooster gives two dry clucks without turning its head." CR>
+                 <COND (<IN? ,ROOK ,VANE-DECK>
+                        <TELL "Aster puts one wing over his button. “That bird can ask for its own breakfast.”" CR>)
+                       (<IN? ,ROOK ,ROOKERY>
+                        <TELL "From the west, Aster calls, “Two knocks means come in. It does not mean help yourself to my buttons.”" CR>)>)>
+        <RTRUE>)>>
+
 <ROUTINE SPOON-F () <COND (<VERB? EXAMINE> <TELL "A narrow baking spoon. It could scoop a tiny channel without tugging any roots." CR>)
 	 (<VERB? SMELL> <TELL "Vanilla and cinnamon. Somebody licked this spoon very recently." CR>)
 	 (<VERB? RUB> <TELL "The bowl is narrow and smooth, worn thin at the tip from scraping the corners of mixing bowls." CR>)
@@ -506,7 +515,7 @@
 	<COND (<L? ,HINT-LEVEL 3> <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>
 	<TELL "Hint " N ,HINT-LEVEL " of 3: ">
 	<COND
-	 (<EQUAL? .STAGE 1> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Who is holding the wind still?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Aster in the rookery wants a fair trade. Search the laundry apron." CR>) (T <TELL "GIVE BUTTON TO ROOK, then TURN VANE on the perch." CR>)>)
+	 (<EQUAL? .STAGE 1> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Who is holding the wind still?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Aster in the rookery wants a fair trade. Search " THE ,APRON ,PERIOD>) (T <TELL "GIVE BUTTON TO ROOK, then TURN VANE on the perch." CR>)>)
 	 (<EQUAL? .STAGE 2> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Look at the garden roots. How could a little rain reach them all?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "A narrow scoop can clear the gutter without pulling roots. Borrow the kitchen spoon." CR>) (T <TELL "DIG GUTTER WITH SPOON." CR>)>)
 	 (<EQUAL? .STAGE 3> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "What happened yesterday? Look for what the Bureau filed away." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Open the archive weatherbox. Bring its folded report to the warm kitchen." CR>) (T <TELL "STEAM REPORT OVER KETTLE, then READ REPORT." CR>)>)
 	 (<EQUAL? .STAGE 4> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "A voice needs room between sounds. Listen at the whisper arch." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Something soft can pad the chime. The laundry apron has soft ribbon." CR>) (T <TELL "At the arch, TIE RIBBON TO CHIME." CR>)>)
@@ -517,7 +526,7 @@
 	 (<EQUAL? .STAGE 9> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The town needs to hear what you and Nimbus agreed." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Take the weather card from the dispatch post. Give the promise written words." CR>) (T <TELL "WRITE CARD." CR>)>)
 	 (<EQUAL? .STAGE 10> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Mica must listen to the new promise too." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Bring the written card to Mica at the dispatch post." CR>) (T <TELL "GIVE CARD TO MICA." CR>)>)
 	 (<EQUAL? .STAGE 11> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "A private promise should become public responsibility." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "The forecast balcony east of the post has a broadcast slot." CR>) (T <TELL "PUT CARD IN SLOT." CR>)>)
-	 (<EQUAL? .STAGE 12> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "What size of rain would you and Nimbus like?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus waits on the terrace. Both choices keep the pause rule." CR>) (T <TELL "DRIZZLE CLOUD or SHOWER CLOUD." CR>)>)
+	 (<EQUAL? .STAGE 12> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "What size of rain would you and Nimbus like?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus waits on the terrace. Both choices keep " THE ,PAUSE ,PERIOD>) (T <TELL "DRIZZLE CLOUD or SHOWER CLOUD." CR>)>)
 	>>
 <ROUTINE V-STEAM () <TELL "Warm damp air is useful for a stubborn paper fold, not for that." CR>>
 <ROUTINE V-WRITE () <TELL "Write your weather card once you and Nimbus have agreed." CR>>

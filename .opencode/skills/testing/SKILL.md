@@ -5,6 +5,13 @@ description: Execute golden-path transcripts, wrong-attempt testing, save/reload
 
 Prove completion path, catch regressions, and close parser/content gaps.
 
+**Object behavior is a release check.** For a focal object, put a parser-driven
+regression in pure ZIL at `books/<slug>/test/test-object-<name>.zil`. Assert
+the physical state alongside the prose through scope, failure, intervention
+and retry. Run `make test-object-interactions`. See the
+[object-test recipe](../../../docs/BEYOND-ZORK-THINGS.md#write-the-object-regression-in-zil)
+and use the separate host tests for reader transport and saved-session replay.
+
 ## Inputs
 - Implemented ZIL files
 - The changed scene or book and its executable command routes; planned transcripts if maintained

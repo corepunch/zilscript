@@ -59,7 +59,7 @@
 <ROUTINE BWX-FLARE-F ()
  <COND (<VERB? EXAMINE LOOK-INSIDE>
         <COND (<FSET? ,BWX-FLARE-LOCKER ,OPENBIT>
-               <TELL "The locker is open. Look for a flag with a loop to clip to the signal mast." CR>)
+               <TELL "The locker is open. Look for a flag with a loop to clip to " THE ,BWX-SIGNAL-MAST ,PERIOD>)
               (T <TELL "The flare locker has a loose lid. You can open it by hand." CR>)>)
        (<VERB? OPEN>
         <FSET ,BWX-FLARE-LOCKER ,OPENBIT>
@@ -69,7 +69,7 @@
 
 <ROUTINE BWX-FLAG-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "One face is blue, the other amber. A sewn loop fits the signal mast." CR>)>>
+        <TELL "One face is blue, the other amber. A sewn loop fits " THE ,BWX-SIGNAL-MAST ,PERIOD>)>>
 
 <ROUTINE BWX-MAST-F ()
  <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSO ,BWX-SIGNAL-FLAG> <EQUAL? ,PRSI ,BWX-SIGNAL-MAST>>
@@ -81,7 +81,7 @@
               (T <TELL "You need to have the signal flag in hand." CR>)>)
        (<VERB? EXAMINE LOOK-INSIDE>
         <COND (,BW-SIGNAL-PINNED <TELL "The flag is attached. The two levers in the gatehouse decide which face the crew sees." CR>)
-              (T <TELL "There is an empty catch. Put the signal flag in the signal mast." CR>)>)>>
+              (T <TELL "There is an empty catch. Put the signal flag in " THE ,BWX-SIGNAL-MAST ,PERIOD>)>)>>
 
 <ROUTINE BWX-ROUTE-LEVER-F ("AUX" ROUTE)
  <SET ROUTE <COND (<EQUAL? ,PRSO ,BWX-RIDGE-LEVER> 1) (T 2)>>
@@ -112,7 +112,7 @@
  <COND (<VERB? READ EXAMINE>
         <COND (,BW-PASSENGERS-READ
                <SETG BW-FAMILIES-MATCHED T>
-               <TELL "You match the families to the names from the passenger board. Ren has drawn a loop around herself and her grandfather. You leave their names together for the muster roll." CR>)
+               <TELL "You match the families to the names from the passenger board. Ren has drawn a loop around herself and her grandfather. You leave their names together for " THE ,BWX-MUSTER-ROLL ,PERIOD>)
               (T <TELL "The family board has spaces beside several names. The passenger board in the dispatch yard will tell you who came off the skiff." CR>)>)>>
 
 <ROUTINE BWX-SCREEN-F ()
@@ -152,7 +152,7 @@
 
 <ROUTINE BWX-MUSTER-F ()
  <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,BW-RATIONS-READY> <TELL "The roll has names, but the travelers still need their bundles from the ration chest." CR>)
+        <COND (<NOT ,BW-RATIONS-READY> <TELL "The roll has names, but the travelers still need their bundles from " THE ,BWX-RATION-CHEST ,PERIOD>)
               (<EQUAL? ,BW-SIGNAL-ROUTE 1>
                <COND (,BW-SCREEN-SET <SETG BW-MUSTER-ROUTE 1>
                       <TELL "Everyone is accounted for on the ridge list. The receiving gate can open." CR>)
@@ -201,7 +201,7 @@
               (T <TELL "The shunt's cutout is empty." CR>)>)>>
 
 <ROUTINE BWX-SHUNT-F ()
- <COND (<VERB? EXAMINE> <TELL "The shunt joins two contacts exactly the width of the gap in the ballast socket." CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "The shunt joins two contacts exactly the width of the gap in " THE ,BWX-BALLAST-SOCKET ,PERIOD>)>>
 
 <ROUTINE BWX-CHART-F ()
  <COND (<VERB? READ EXAMINE>
@@ -234,8 +234,8 @@
        (<VERB? TURN BW-TURN MOVE USE>
         <COND (,BW-RETURN-READY <TELL "The dial is already set to the live line." CR>)
               (<NOT ,BW-RETURN-CHART-READ> <TELL "Read the return chart in the map vault to learn what the two positions mean." CR>)
-              (<NOT ,BW-BALLAST-LINKED> <TELL "The dial has no power. Fit the brass shunt in the ballast socket." CR>)
-              (<NOT ,BW-ECHO-HEARD> <TELL "You need an answer from the people. Listen to the echo grille after opening the receiving gate." CR>)
+              (<NOT ,BW-BALLAST-LINKED> <TELL "The dial has no power. Fit the brass shunt in " THE ,BWX-BALLAST-SOCKET ,PERIOD>)
+              (<NOT ,BW-ECHO-HEARD> <TELL "You need an answer from the people. Listen to the echo grille after opening " THE ,BWX-RECEIVING-GATE ,PERIOD>)
               (T <SETG BW-RETURN-READY T>
                  <COND (<EQUAL? ,BW-EVAC-ROUTE 1> <TELL "You connect the converter to the live ridge line." CR>)
                        (T <TELL "You connect the converter to the live canal line." CR>)>

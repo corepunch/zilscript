@@ -189,7 +189,7 @@
 
 <ROUTINE SN-DRIP-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "There is ice on the drain, but none over its calibrated graduation. A hand has warmed the metal there recently." CR>)
-       (<VERB? RUB> <TELL "The old calibration number appears in brass: one low pulse and then two. The same sequence has been scratched beside the proof bell." CR>)>>
+       (<VERB? RUB> <TELL "The old calibration number appears in brass: one low pulse and then two. The same sequence has been scratched beside " THE ,SN-PROOFTAP-PROP ,PERIOD>)>>
 
 <ROUTINE SN-OUTLET-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The isolator leaves the old fallback wire connected even when the station amplifier is cold." CR>)

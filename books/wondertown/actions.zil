@@ -720,7 +720,7 @@ coat, and the pages in his handwriting."
            <RTRUE>)
           (<VERB? CLIMB CLIMB-FOO CLIMB-UP>
            <COND (,BERTRAND-WOUND
-                  <TELL "Pip climbs from crate to chair, steps carefully up the broad books, and pulls onto the countertop." CR>
+                  <TELL "Pip climbs from crate to chair, steps carefully up the broad books, and pulls onto " THE ,COUNTER-TOP ,PERIOD>
                   <GOTO ,COUNTERTOP>)
                  (T
                   <TELL "Captain Bertrand's frozen wooden boots block the chair seat. Pip cannot reach the books until he moves." CR>)>
@@ -1338,7 +1338,7 @@ coat, and the pages in his handwriting."
 <ROUTINE WORKSHOP-KEY-F ()
     <COND (<VERB? SPIN>
            <COND (<EQUAL? ,HERE ,WORKSHOP-HEART> <PERFORM ,V?WIND ,HEART-MECH>)
-                 (T <TELL "The key turns between Pip’s fingers. It needs the winding hole in the workshop heart." CR>)>)
+                 (T <TELL "The key turns between Pip’s fingers. It needs the winding hole in " THE ,HEART-MECH ,PERIOD>)>)
           (<AND <VERB? TAKE> ,KEY-WOUND>
            <TELL "The winding teeth hold it fast. Pip leaves the key turning with the heart." CR>)
           (<VERB? LISTEN>
@@ -1853,7 +1853,7 @@ coat, and the pages in his handwriting."
           (<VERB? SMELL>
            <TELL "The lamp smells of warm brass and a little of lamp oil. It is the smell of Grandfather working late." CR>)
           (<VERB? MOVE PUSH>
-           <TELL "The jointed arm swings a little, and the golden circle of light slides across the half-finished toys." CR>)>>
+           <TELL "The jointed arm swings a little, and the golden circle of light slides across " THE ,HALF-FINISHED-TOYS ,PERIOD>)>>
 
 <ROUTINE HEART-CHAMBER-F ()
     <COND (<VERB? RUB>

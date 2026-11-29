@@ -352,7 +352,7 @@
         <TELL "You turn it into the open space between the drawings. No one puts it under YES or NO." CR> <RTRUE>)>>
 
 <ROUTINE PW-PATCHED-BLANKET-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-PATCHED-BLANKET> <TELL "Its patches all show hands facing open-side-up. The hands never touch the edges of the picture." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-PATCHED-BLANKET> <TELL "Its patches all show hands facing open-side-up. The hands never touch the edges of " THE ,DETAIL-PICTURE ,PERIOD> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,PW-PATCHED-BLANKET>
         <TELL "Your fingers find yesterday's warmth where the blanket doubled back on itself." CR> <RTRUE>)>>
 

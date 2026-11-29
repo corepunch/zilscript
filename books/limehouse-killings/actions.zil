@@ -122,11 +122,11 @@
                   <TELL "There is no keyhole to pick. The name dial is the lock: examine the box, then align its dial to one of the names." CR>)>
            <RTRUE>)
           (<VERB? LOOK-INSIDE>
-           <COND (<NOT <FSET? ,LOCKED-BOX ,OPENBIT>> <TELL "The locked box is closed." CR>)
+           <COND (<NOT <FSET? ,LOCKED-BOX ,OPENBIT>> <TELL CTHE ,LOCKED-BOX " is closed" ,PERIOD>)
                  (<FIRST? ,LOCKED-BOX>
                   <TELL "The locked box contains:" CR>
                   <PRINT-CONTENTS ,LOCKED-BOX>)
-                 (T <TELL "The locked box is empty." CR>)>
+                 (T <TELL CTHE ,LOCKED-BOX " is empty" ,PERIOD>)>
            <RTRUE>)
           (<VERB? CLOSE>
            <COND (<FSET? ,LOCKED-BOX ,OPENBIT>
@@ -198,7 +198,7 @@
            <TELL "A brass magnifying glass with a horn handle. The lens is clear and strong enough to show the grain in a thumbprint." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the magnifying glass." CR>
+           <TELL "You take " THE ,MAGNIFYING-GLASS ,PERIOD>
            <MOVE ,MAGNIFYING-GLASS ,WINNER>
            <FSET ,MAGNIFYING-GLASS ,TOUCHBIT>
            <FCLEAR ,MAGNIFYING-GLASS ,NDESCBIT>
@@ -241,7 +241,7 @@
            <TELL "The leather roll holds fine steel picks. Their thin tips can ease a seized window catch, but will not turn the deep wards of the study lock." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the lockpick set." CR>
+           <TELL "You take " THE ,LOCKPICK-SET ,PERIOD>
            <MOVE ,LOCKPICK-SET ,WINNER>
            <FSET ,LOCKPICK-SET ,TOUCHBIT>
            <RTRUE>)
@@ -267,7 +267,7 @@
            <TELL "The lantern glass is clean, its reservoir full. Several sets of initials are scratched beneath the base; the oldest are worn almost smooth by hands lifting it." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the lantern." CR>
+           <TELL "You take " THE ,LANTERN ,PERIOD>
            <MOVE ,LANTERN ,WINNER>
            <FSET ,LANTERN ,TOUCHBIT>
            <FCLEAR ,LANTERN ,NDESCBIT>
@@ -289,9 +289,9 @@
            <RTRUE>)
           (<VERB? TAKE>
            <COND (<IN? ,KEYRING ,WINNER>
-                  <TELL "You already have the keyring." CR>)
+                  <TELL "You already have " THE ,KEYRING ,PERIOD>)
                  (,HUDSON-KEY-GIVEN
-                  <TELL "You take the keyring." CR>
+                  <TELL "You take " THE ,KEYRING ,PERIOD>
                   <MOVE ,KEYRING ,WINNER>
                   <FSET ,KEYRING ,TOUCHBIT>)
                  (T
@@ -311,7 +311,7 @@
            <TELL "The page reads: “Among the marked books, follow the rainbow order: red, yellow, green, blue. Only then will the way open.”" CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the torn page." CR>
+           <TELL "You take " THE ,TORN-PAGE ,PERIOD>
            <MOVE ,TORN-PAGE ,WINNER>
            <FSET ,TORN-PAGE ,TOUCHBIT>
            <FCLEAR ,TORN-PAGE ,NDESCBIT>
@@ -376,7 +376,7 @@
            <CRLF>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the footprint cast." CR>
+           <TELL "You take " THE ,FOOTPRINT-CAST ,PERIOD>
            <MOVE ,FOOTPRINT-CAST ,WINNER>
            <FSET ,FOOTPRINT-CAST ,TOUCHBIT>
            <FCLEAR ,FOOTPRINT-CAST ,NDESCBIT>
@@ -401,7 +401,7 @@
            <TELL "A narrow M is pressed into the wax. A broken thread crosses the back: this sealed a small parcel, not an envelope." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the wax seal." CR>
+           <TELL "You take " THE ,WAX-SEAL ,PERIOD>
            <MOVE ,WAX-SEAL ,WINNER>
            <FSET ,WAX-SEAL ,TOUCHBIT>
            <FCLEAR ,WAX-SEAL ,NDESCBIT>
@@ -423,7 +423,7 @@
                    <CHECK-CASE-PROGRESS>)>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the bank statement." CR>
+           <TELL "You take " THE ,BANK-STATEMENT ,PERIOD>
            <MOVE ,BANK-STATEMENT ,WINNER>
            <FCLEAR ,BANK-STATEMENT ,NDESCBIT>
            <FSET ,BANK-STATEMENT ,TOUCHBIT>
@@ -946,7 +946,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
            <TELL "The foxglove label names digitalis and gives a narrow medicinal dose, followed by a skull: medicine at one dose, a stopped heart at another." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the foxglove." CR>
+           <TELL "You take " THE ,FOXGLOVE ,PERIOD>
            <MOVE ,FOXGLOVE ,WINNER>
            <FSET ,FOXGLOVE ,TOUCHBIT>
            <FCLEAR ,FOXGLOVE ,NDESCBIT>
@@ -963,7 +963,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
            <TELL "The powdered charcoal is labeled for immediate use after swallowed poisons. It can limit harm, not identify a culprit." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "You take the charcoal." CR>
+           <TELL "You take " THE ,CHARCOAL ,PERIOD>
            <MOVE ,CHARCOAL ,WINNER>
            <FSET ,CHARCOAL ,TOUCHBIT>
            <FCLEAR ,CHARCOAL ,NDESCBIT>
@@ -1271,7 +1271,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                   <COND (,HUDSON-KEY-GIVEN
 				  <TELL "“The study key is on the keyring I gave you, sir.”" CR>)
 				 (T
-				  <TELL "“You'll need the study key, sir.” He hands you the keyring." CR>
+				  <TELL "“You'll need the study key, sir.” He hands you " THE ,KEYRING ,PERIOD>
 				  <SETG HUDSON-KEY-GIVEN T>
 				  <MOVE ,KEYRING ,WINNER>
 				  <FSET ,KEYRING ,TOUCHBIT>)>
@@ -1313,7 +1313,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                          <SETG HUDSON-KEY-GIVEN T>
                          <MOVE ,KEYRING ,WINNER>
                          <FSET ,KEYRING ,TOUCHBIT>
-                         <TELL "“The keyring? I suppose you'll need this, sir.” He hands you the keyring." CR>)>
+                         <TELL "“The keyring? I suppose you'll need this, sir.” He hands you " THE ,KEYRING ,PERIOD>)>
                   <RTRUE>)
                  (T
                   <TELL "“I don't know anything about that, sir,” says Hudson." CR>

@@ -335,6 +335,43 @@ your shoulder dry.
 THE END -- A FORECAST YOU CAN KEEP
 Bureau record: a promise published. No deadline. Good weather work takes listening.
 
+OPTIONAL SCENE: The spring that makes the rook answer
+-----------------------------------------------------
+Start a new game for this separate route.
+
+> north
+You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
+from the morning, a row of red tiles ticks underfoot, each one answering the last.
+High overhead, the vane is stuck fast, though the air is moving. The dispatch post is
+back to the south, and the rain garden lies east. The whisper arch is north, and a
+short ladder climbs up to the vane perch.
+
+> walk across warm tiles
+You walk across the warm tiles. They go click, click, clack under your shoes.
+Overhead, a spring at the foot of the vane catches with a little ting.
+
+> up
+From the rookery comes Aster's voice. “If that's the roof calling, I'm not in.”
+You are on the Weathercock Perch, a little railed ledge at the very top of the post.
+The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm
+tiles of the terrace look like fish scales. The arrow does not move at all; something
+in the rookery seems to be holding its counterweight. The ladder leads down to the
+terrace, and the rookery is west.
+
+> listen to weather vane
+A thin buzz stops when you lean close, then starts again. The spring catch at the foot
+of the vane is caught on a tooth; a light touch would let it go.
+
+> touch weather vane
+The brass rooster is warm from the sun on one side and cool on the other. Its tail
+feathers are worn smooth by years of wind.
+
+> touch spring catch
+At your touch, the spring catch lets go. The little brass rooster gives two dry clucks
+without turning its head.
+From the west, Aster calls, “Two knocks means come in. It does not mean help yourself
+to my buttons.”
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.

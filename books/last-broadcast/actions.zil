@@ -95,7 +95,7 @@
 		<CRLF> <RTRUE>)
 		(<VERB? SMELL> <TELL "Damp cardboard and pencil shavings." CR> <RTRUE>)
 		(<VERB? RUB> <TELL "Stiff card, softened at the corners by handling." CR> <RTRUE>)
-		(<VERB? LOOK-UNDER> <COND (<AND <IN? ,LB-LEDGER ,LB-ARCHIVE> <NOT <FSET? ,LB-LEDGER ,TOUCHBIT>>> <TELL "Under the sleeve, the corner of a wage ledger pokes out." CR>) (T <TELL "Nothing but the scarred top of the reading table." CR>)> <RTRUE>)>>
+		(<VERB? LOOK-UNDER> <COND (<AND <IN? ,LB-LEDGER ,LB-ARCHIVE> <NOT <FSET? ,LB-LEDGER ,TOUCHBIT>>> <TELL "Under the sleeve, the corner of a wage ledger pokes out." CR>) (T <TELL "Nothing but the scarred top of " THE ,LB-READING-TABLE ,PERIOD>)> <RTRUE>)>>
 <ROUTINE LB-DISC-F ()
 	<COND
 		(<AND <VERB? ATTACK KICK> <EQUAL? ,PRSO ,LB-DISC>> <TELL "There is only one copy of those six minutes. You keep it intact." CR> <RTRUE>)
@@ -162,7 +162,7 @@
 	<COND (<NOT <ACCESSIBLE? ,LB-PLAYER>> <TELL "The playback apparatus is in the control room." CR>)
 		(<NOT <IN? ,LB-DISC ,LB-PLAYER>> <TELL "Put the archive disc in the gramophone first." CR>)
 		(<AND <NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <HELD? ,LB-STYLUS>> <TELL "The pickup is bare. You are carrying the playback stylus; fit it to the gramophone first." CR>)
-		(<NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <TELL "The pickup is bare. Bring the stylus from the workshop and fit it to the gramophone." CR>)
+		(<NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <TELL "The pickup is bare. Bring the stylus from the workshop and fit it to " THE ,LB-PLAYER ,PERIOD>)
 		(T <SETG LB-SOUND T>
 		<TELL "The disc turns. Ada's voice asks the mainland for help. A gull coughs twice; she says, “Even this old island can learn to speak.”|Two coughs, then that sentence: the sequence in your opening note, now turning beneath a needle. A later stutter repeats the first syllable with mechanical patience. This appeal existed in a groove before it was supposedly spoken live.|At the centre, a pencilled timing mark sets the start at 9:17. Six minutes would carry the voice past 9:22. Ruth in the studio may recognise the rehearsal; the cutting register can authenticate its origin." CR>)>
 	<RTRUE>>
@@ -635,7 +635,7 @@
     <COND (<VERB? READ> <TELL "REQUISITION. Below it are spaces for a date, an item and a signature. The lines are blank." CR>)
 		(<VERB? SEARCH> <TELL "You leaf through them. Every sheet is a blank requisition form, curling in the damp." CR> <RTRUE>)
 		(<VERB? RUB> <TELL "The paper is cold and limp with damp." CR> <RTRUE>)
-		(<VERB? LOOK-UNDER> <TELL "Only the scarred top of the reading table." CR> <RTRUE>)>>
+		(<VERB? LOOK-UNDER> <TELL "Only the scarred top of " THE ,LB-READING-TABLE ,PERIOD> <RTRUE>)>>
 
 <ROUTINE DETAIL-WAX-DAB-F ()
     <COND (<VERB? RUB> <TELL "You touch the wax on the guard. Its broken edge fits the piece on the switch at DISC." CR>)
@@ -752,7 +752,7 @@
 <ROUTINE LB-PIPES-F ()
 	<COND
 		(<VERB? RUB> <TELL "Cold and wet. A drop runs down your wrist." CR> <RTRUE>)
-		(<VERB? LISTEN> <TELL "Water ticks somewhere inside the pipes." CR> <RTRUE>)>>
+		(<VERB? LISTEN> <TELL "Water ticks somewhere inside " THE ,LB-PIPES ,PERIOD> <RTRUE>)>>
 
 <ROUTINE LB-RANGE-F ()
 	<COND

@@ -159,12 +159,12 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-MASK-FRAME>> <TELL "You leave the mask frame in its place. The frame sits upside down so its face can drop into place without pushing the paper aside." CR>)>>
 
 <ROUTINE MS-EXPIRY-LEVER-F ()
- <COND (<VERB? EXAMINE> <COND (,MS-STORE-DONE <TELL "The clear cover holds the practice slip. Its catalogue column is still blank." CR>) (T <TELL "The lever will set the slip aside without destroying it, provided you have read the distinction on the disposal list." CR>)>)
+ <COND (<VERB? EXAMINE> <COND (,MS-STORE-DONE <TELL "The clear cover holds the practice slip. Its catalogue column is still blank." CR>) (T <TELL "The lever will set the slip aside without destroying it, provided you have read the distinction on " THE ,MS-DISPOSAL-LIST ,PERIOD>)>)
        (<VERB? MOVE>
-        <COND (<NOT <AND ,MS-STORE-CHECK ,MS-STORE-MASK>> <TELL "You leave the slip where it is. Read the disposal list and lower the mask frame before you pull the expiry lever." CR>)
+        <COND (<NOT <AND ,MS-STORE-CHECK ,MS-STORE-MASK>> <TELL "You leave the slip where it is. Read the disposal list and lower the mask frame before you pull " THE ,MS-EXPIRY-LEVER ,PERIOD>)
               (,MS-STORE-DONE <TELL "The clear cover holds the practice slip. Its catalogue column is still blank." CR>)
               (T <SETG MS-STORE-DONE T> <TELL "The lever drops. The unnumbered slip lies under a transparent cover: still present, no longer a public entry." CR>)>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-EXPIRY-LEVER>> <TELL "You leave the expiry lever in its place. The lever will set the slip aside without destroying it, provided you have read the distinction on the disposal list." CR>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-EXPIRY-LEVER>> <TELL "You leave the expiry lever in its place. The lever will set the slip aside without destroying it, provided you have read the distinction on " THE ,MS-DISPOSAL-LIST ,PERIOD>)>>
 
 <ROUTINE MS-TWO-WAY-SHELF-F ()
  <COND (<VERB? EXAMINE> <TELL "One edge is rubbed by hands taking things off. The other is rubbed by hands putting them back." CR>)

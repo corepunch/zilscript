@@ -45,6 +45,30 @@ assuming that declaring a surface is sufficient.
 | **A tool can change without changing identity.** [LANTERN-F](../infocom/beyondzork/things.zil#L478) uses switch, damage and battery life in its response. [NEXT-WAND?](../infocom/beyondzork/things.zil#L3246) separates appearance from assigned behavior and, when used, places the object in the chosen room. | Use authored state before random variation. Make it possible to infer a condition from ordinary handling, and retest recognition, reach and persistence as it changes. |
 | **A plausible action can just be funny.** The rug's smell, the onion's unstable seat and the [Coconut's handling](../infocom/beyondzork/things.zil#L13139) answer sensible experiments without turning every experiment into progress. | Write a few specific responses for what an unspoiled player would try. Leave physically irrelevant actions to ordinary fallbacks; do not add ten interchangeable reply lines merely to hit a count. |
 
+## The trench: one state, three hooks
+
+[TRENCH-F](../infocom/beyondzork/things.zil#L4643) contributes an automatic
+description, handles being looked into or used as a destination, and can
+intercept actions targeting something in the trench. The fallen horse is
+a real object in the trench, not a decorative line. It explains why
+examining the trench and reaching for the contents can give different
+answers. This is more expressive than pretending that an open pit has an
+open/closed lid. A named fixture is worth special attention when it changes
+the way the player can use a second fixture or object.
+
+| Property | What works on our Zork base | What not to assume |
+| --- | --- | --- |
+| `ACTION` | Receives the parsed action for the object, with PRSO and PRSI available. One routine can handle the relevant roles explicitly and let other verbs fall through. | A parser preaction or another handler may run first. Dispatching the same action to the same objects can re-enter it. |
+| `DESCFCN` | [Called with M-OBJDESC](../zork/verbs.zil#L946) by the normal level-zero listing. Print from current state, don't move the object or advance time. | An untouched FDESC can win earlier in PRINT-CONT; NDESCBIT hides the listing. EXAMINE is a separate command. |
+| `CONTFCN` | The [dispatcher](../zork/main.zil#L231) checks the immediate parent of PRSO after an eligible PRSI action and before PRSO's ACTION. The hook receives **no** M-CONT argument; check the operands and allow everyday fallback. | Beyond's [parser](../infocom/beyondzork/parser.zil#L932) checks both operands' containers and passes M-CONT. Our hook doesn't change general accessibility, grammar, what LOOK lists, or what actions a reader offers. Test each path you promise. |
+| `SDESC` | Not needed for these patterns. Our default THE/CTHE renderer obtains the normal DESC. Use DESCFCN for the automatic paragraph. | Don't assume that adding Beyond's SDESC property to a common book automatically gives it Beyond's dynamic name renderer. |
+
+Blackwood's boundary bell now exercises all three first-class hooks. The
+same hood changes the bell's automatic listing; direct listening reveals
+whatever is audible; the bell's container callback redirects an attempt to
+look under the still-wrapped hood without preventing the player from taking
+it off. Looking underneath after removal reaches the hood's own ACTION.
+
 ## How to add a thing to one of our books
 
 1. **Start with a fact the reader can act on.** State what the player can see
@@ -71,6 +95,31 @@ assuming that declaring a surface is sufficient.
    repeat, distinguish “already done” from triggering it again. A failed
    placement must leave the item where it was. Companion cards must submit
    the same parser command and reflect scope; opening the list is not an action.
+
+### Write the object regression in ZIL
+
+For a focal object with a stateful rule, add
+`books/<slug>/test/test-object-<name>.zil`. Run
+`make test-object-interactions` for the set or
+`lua5.4 run-zil-test.lua books/<slug>/test/test-object-<name>` for one file.
+These run with the book playtests and GitHub CI.
+
+Import the shipped book, start its GO coroutine with CO-CREATE, and use
+CO-RESUME with the same text a player would type. Pair ASSERT-TEXT or
+ASSERT-NOT-TEXT with actual state assertions like LOC, IN?, ACCESSIBLE?, and
+the relevant flag. For a guard, test disclosure, an unsuccessful attempt,
+removing the blocker, successful access, and reinstalling the blocker if
+possible. Add a natural phrasal verb and a misleadingly similar target when
+the motif depends on them. Synthetic placement is fine to isolate a
+long-route fixture when a complete walkthrough still proves it is reached
+normally. Don't set the effect you're about to claim the command caused.
+
+Four examples: [bell/hood](../books/blackwood-horror/test/test-object-boundary-bell.zil),
+[grate/clamp](../books/station-minus-one/test/test-object-floor-grate.zil),
+[warm tiles/catch](../books/pocket-weather/test/test-object-warm-tiles.zil),
+and [locked box](../books/limehouse-killings/test/test-object-locked-box.zil).
+Use host tests for UI/snapshot integration separately; don't replace an
+object test with a Lua call to its handler.
 
 ## Applied to our books
 

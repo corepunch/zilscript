@@ -121,8 +121,8 @@
                       <SETG REPORT-DETAIL 4>)
                      (T <SETG LOUD T> <TELL "The cover strikes the pipe. Something at the foot of the stairs taps three times in reply." CR>)>)
               (<0? <GET ,EVIDENCE-CHECK 0>>
-               <TELL "Leave the cover until you've tried to separate the voices on the tape." CR>)
-              (T <TELL "There's no reason to pry it again. You can take the work order to the telephone." CR>)>
+               <TELL "Leave the cover until you've tried to separate the voices on " THE ,TAPE ,PERIOD>)
+              (T <TELL "There's no reason to pry it again. You can take the work order to " THE ,TELEPHONE ,PERIOD>)>
         <RTRUE>)>>
 
 <ROUTINE TRACK-F ()

@@ -41,7 +41,7 @@
        (<EQUAL? ,HERE ,BT-WIND-ROOM>
         <TELL "Before winding the spring, turn the shadow crank on the Weight Stair." CR>)
        (<EQUAL? ,HERE ,BT-LAST-SEAM>
-        <TELL "A ribbon from the rag table can bridge a fold on the mending comb." CR>)
+        <TELL "A ribbon from the rag table can bridge a fold on " THE ,BT-MENDING-COMB ,PERIOD>)
        (<EQUAL? ,HERE ,BT-WHOLE-SKY-COURT>
         <TELL "Knock on the louver bell, then lower the bell guard before opening the shutter." CR>)
        (T <TELL "The side rooms will wait. Examine what is in reach or follow the next passage; you can always return to the main library." CR>)>>
@@ -169,7 +169,7 @@
 <ROUTINE BT-COMMUNAL-TRIVET-F ()
  <COND (<VERB? EXAMINE> <TELL "The shallow square in it is shaped for the proof tile, and worn marks show the edge where neighbours set their loaves." CR>)
        (<AND <VERB? PUT-ON> <EQUAL? ,PRSI ,BT-COMMUNAL-TRIVET>>
-        <COND (<NOT <EQUAL? ,PRSO ,BT-PROOF-TILE>> <TELL "The square recess is made for the proof tile." CR>)
+        <COND (<NOT <EQUAL? ,PRSO ,BT-PROOF-TILE>> <TELL "The square recess is made for " THE ,BT-PROOF-TILE ,PERIOD>)
               (,BT-HEAT-DONE <TELL "You settle the proof tile into the communal trivet. Its pale rim spreads evenly around all four edges. When you lift it out again, the shelf stays warm on both sides." CR>)
               (T <SETG BT-HEAT-DONE T> <TELL "You settle the proof tile into the communal trivet. Its pale rim spreads evenly around all four edges. When you lift it out again, the shelf stays warm on both sides." CR>)>)
        (<VERB? RUB> <TELL "It is nearly as warm at either edge as in the middle. Heat was never meant to belong to whoever reached the oven first." CR>)
@@ -300,7 +300,7 @@
 <ROUTINE BT-RETURN-SPRING-F ()
  <COND (<VERB? EXAMINE> <TELL "The spring winds the instruction cog, but only after the shadow crank has lifted the return weight." CR>)
        (<VERB? WIND>
-        <COND (<NOT ,BT-CLOCK-RETURN> <TELL "The spring slips loose. At Weight Stair, turn the shadow crank back past noon before winding the return spring." CR>)
+        <COND (<NOT ,BT-CLOCK-RETURN> <TELL "The spring slips loose. At Weight Stair, turn the shadow crank back past noon before winding " THE ,BT-RETURN-SPRING ,PERIOD>)
               (,BT-CLOCK-DONE <TELL "You wind until the two clocks agree to leave a space after each stroke. A hand that is late now has time to catch up." CR>)
               (T <SETG BT-CLOCK-DONE T> <TELL "You wind until the two clocks agree to leave a space after each stroke. A hand that is late now has time to catch up." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-RETURN-SPRING>> <TELL "You leave the return spring in its place. The spring winds the instruction cog, but only after the shadow crank has lifted the return weight." CR>)>>

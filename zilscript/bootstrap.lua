@@ -20,6 +20,12 @@ TELL_THE = 0xBAADF010
 TELL_CTHE = 0xBAADF011
 TELL_CA = 0xBAADF012
 
+-- Infocom idiom: `<TELL THE ,OBJECT ,PERIOD>` ends a sentence and line.
+-- A private, non-state token avoids allocating a story string or changing
+-- existing save layouts. Historical sources can still define their own PERIOD.
+local TELL_PERIOD = {}
+PERIOD = TELL_PERIOD
+
 OQANY=1
 
 PSQOBJECT=128
@@ -1288,6 +1294,7 @@ function TELL(...)
 					PRINTD(v)
 				end
 			end
+		elseif v == TELL_PERIOD then io_write(".\n")
 		elseif number then number = false io_write(tostring(v))
 		elseif v == nil or v == false then -- FALSE expressions print nothing
 		elseif type(v) == "number" then io_write(mem:string(v))
@@ -1299,7 +1306,9 @@ end
 
 -- PRINT takes a string handle, or text a global or property already holds.
 function PRINT(n)
-	if type(n) == "string" then io_write(n) else io_write(mem:string(n) or "") end
+	if n == TELL_PERIOD then io_write(".\n")
+	elseif type(n) == "string" then io_write(n)
+	else io_write(mem:string(n) or "") end
 	return true
 end
 function PRINTD(ptr)

@@ -18,6 +18,8 @@
  <COND (<EQUAL? ,PRSO ,BH-COVERED-WALK-PROP>
         <COND (<VERB? EXAMINE>
                <TELL "The hood swung forward to keep rain off the ticket checker. It can be drawn clear. The red lining is thick enough to muffle a bell." CR>)
+              (<VERB? LOOK-INSIDE LOOK-UNDER SEARCH>
+               <TELL "Nell's name is stitched inside between two little red knots" ,PERIOD>)
               (<VERB? MOVE TAKE>
                <COND (<HELD? ,BH-COVERED-WALK-PROP>
                       <TELL "You've already got the hood." CR>)
@@ -53,14 +55,23 @@
        (<AND <VERB? TAKE> <NOT <IN? ,BH-STABLE-STORE-PROP ,WINNER>>>
         <TELL "The tag shifts in the light. This side was worn on a jacket, rather than nailed to the lodge door." CR> <RFALSE>)>>
 
-<ROUTINE BH-BOUNDARY-BELL-F (CTX)
- <COND (<EQUAL? .CTX ,M-LOOK>
-        <TELL "Buddleia has grown into the mouth of the boundary bell. ">
+<ROUTINE BH-BOUNDARY-BELL-DESC (CTX)
+ <COND (<EQUAL? .CTX ,M-OBJDESC>
+        <TELL "Buddleia has grown into the mouth of " THE ,BH-BOUNDARY-BELL-PROP ". ">
         <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
-               <TELL "A strip of red lining shows where the canvas hood cushions the clapper. ">)
-              (T <TELL "Its longest branch brushes the clapper in the wind. ">)>
-        <TELL "Paths: west to Stable Store; north to Stile Yard; northeast to Wood Pile." CR>
-        <RTRUE>)>>
+               <TELL "A strip of red lining shows where the canvas hood cushions the clapper" ,PERIOD>)
+              (T <TELL "Its longest branch brushes the clapper in the wind" ,PERIOD>)>)
+       (T <RFALSE>)>>
+
+;"Our dispatcher calls the container of PRSO without an M-CONT argument.
+  The hood is still visible and removable; its folded lining is not inspectable
+  as a pocket until the player frees it."
+<ROUTINE BH-BOUNDARY-BELL-CONT ()
+ <COND (<AND <EQUAL? ,PRSO ,BH-COVERED-WALK-PROP>
+             <IN? ,PRSO ,BH-BOUNDARY-BELL-PROP>
+             <VERB? LOOK-INSIDE LOOK-UNDER SEARCH>>
+        <TELL "The hood is folded tight around the clapper. Pull it free if you want to look underneath" ,PERIOD>)
+       (T <RFALSE>)>>
 
 <ROUTINE BH-BOUNDARY-BELL-PROP-F ()
  <COND (<AND <EQUAL? ,PRSI ,BH-BOUNDARY-BELL-PROP> <VERB? PUT PUT-ON>>

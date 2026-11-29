@@ -18,6 +18,10 @@ ALT_TEST = {
     "the-water-that-answers": "test_walkthrough_investigation.lua",
 }
 OPTIONAL_SCENES = {
+    "pocket-weather": ("The spring that makes the rook answer",
+        ["north", "walk across warm tiles", "up", "listen to weather vane",
+         "touch weather vane", "touch spring catch"],
+        "two dry clucks"),
     "station-minus-one": ("The contact under the grate",
         ["east", "east", "look under floor grate", "walk across floor grate",
          "east", "listen", "turn wire clamp"],

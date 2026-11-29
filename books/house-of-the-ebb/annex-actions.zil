@@ -250,7 +250,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "A heel was repaired in this clamp, but the little screw has not got all the way round." CR>)
   (<VERB? TURN SPIN>
    <COND (,EBB-KEEP-6-USED <TELL "The clamp no longer seems as small as it did." CR>)
-         (T <SETG EBB-KEEP-6-USED T> <TELL "The screw lets go of a thin strip of sole. You recognise the chipped edge: it made a pause in every second step you heard on the causeway." CR>)>)
+         (T <SETG EBB-KEEP-6-USED T> <TELL "The screw lets go of a thin strip of sole. You recognise the chipped edge: it made a pause in every second step you heard on " THE ,ECAUSE ,PERIOD>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-KEEP-7-FIX-F ()
  <COND
@@ -533,7 +533,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The blind is meant to be raised from the dry route. Even more current in the sump would not make it stick." CR>)
   (<VERB? MOVE>
    <COND (,EBB-PUMP-6-USED <TELL "The line through the relief tube stays open." CR>)
-         (<NOT ,EBB-PUMP-5-USED> <TELL "The float is still holding the blind's interlock. Open the lift valve and test the cedar float." CR>)
+         (<NOT ,EBB-PUMP-5-USED> <TELL "The float is still holding the blind's interlock. Open the lift valve and test " THE ,EBB-PUMP-5-FIX ,PERIOD>)
          (T <SETG EBB-PUMP-6-USED T> <TELL "The wall opens on a passage lit by the relief tube. The evacuation route was dry within minutes of the call." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-PUMP-7-FIX-F ()
@@ -833,7 +833,7 @@
          (T <TELL "Try to push cedar float." CR>)>
    <RTRUE>)
   (<EQUAL? ,HERE ,EBB-PUMP-6>
-   <COND (<NOT ,EBB-PUMP-5-USED> <TELL "The float is still holding the blind's interlock. Open the lift valve and test the cedar float." CR>)
+   <COND (<NOT ,EBB-PUMP-5-USED> <TELL "The float is still holding the blind's interlock. Open the lift valve and test " THE ,EBB-PUMP-5-FIX ,PERIOD>)
          (T <TELL "Try to pull wall blind." CR>)>
    <RTRUE>)
   (<EQUAL? ,HERE ,EBB-PUMP-7>
