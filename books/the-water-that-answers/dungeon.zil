@@ -660,9 +660,9 @@
 
 <ROOM WT-BOAT-OFFICE
  (IN ROOMS) (DESC "Boat Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A clay cup dries beside a narrow hatch, the only one of the job windows left open. Paths: west to Ferryman's Steps; east to Fog Lookout.")
+ (LDESC "A clay cup dries beside a narrow hatch, the only one of the job windows left open. Paths: west to Ferryman's Steps; east to Fog Lookout; north to the tally porch.")
  (WEST TO WT-FERRYMAN-S-STEPS)
- (EAST TO WT-FOG-LOOKOUT)>
+ (EAST TO WT-FOG-LOOKOUT) (NORTH TO WT-TALLY-PORCH)>
 
 <OBJECT WT-BOAT-OFFICE-PROP
  (IN WT-BOAT-OFFICE) (DESC "job docket") (SYNONYM DOCKET ACCOUNT) (ADJECTIVE JOB RETURN)
@@ -692,9 +692,9 @@
 
 <ROOM WT-BOATHOUSE
  (IN ROOMS) (DESC "Boathouse") (FLAGS RLANDBIT ONBIT)
- (LDESC "A bench carries a tea tin with an everyday lid. Water knocks against the wall from somewhere underneath. Paths: west to Staithe Store; east to Dispatch Alcove.")
+ (LDESC "A bench carries a tea tin with an everyday lid. Water knocks against the wall from somewhere underneath. Paths: west to Staithe Store; east to Dispatch Alcove; north to Cup Step.")
  (WEST TO WT-STAITHE-STORE)
- (EAST TO WT-DISPATCH-ALCOVE)>
+ (EAST TO WT-DISPATCH-ALCOVE) (NORTH TO WT-CUP-STEP)>
 
 <OBJECT WT-BOATHOUSE-PROP
  (IN WT-BOATHOUSE) (DESC "tea tin") (SYNONYM TIN LID) (ADJECTIVE TEA)
@@ -702,10 +702,10 @@
 
 <ROOM WT-DISPATCH-ALCOVE
  (IN ROOMS) (DESC "Dispatch Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "The corner where a fire used to burn holds an enamel microphone housing. Paths: west to Boathouse; north to Fog Lookout; up to Public Repeater.")
+ (LDESC "The corner where a fire used to burn holds an enamel microphone housing. Paths: west to Boathouse; north to Fog Lookout; up to Public Repeater; east to Quay Turn.")
  (WEST TO WT-BOATHOUSE)
  (NORTH TO WT-FOG-LOOKOUT)
- (UP TO WT-PUBLIC-REPEATER)>
+ (UP TO WT-PUBLIC-REPEATER) (EAST TO WT-QUAY-TURN)>
 
 <OBJECT WT-DISPATCH-ALCOVE-PROP
  (IN WT-DISPATCH-ALCOVE) (DESC "emergency horn") (SYNONYM HORN HOUSING MICROPHONE) (ADJECTIVE EMERGENCY ENAMEL)
@@ -807,3 +807,57 @@
 <OBJECT WT-BYPASS-STAIR-PROP
  (IN WT-BYPASS-STAIR) (DESC "lead plate") (SYNONYM PLATE) (ADJECTIVE LEAD YOUNG)
  (FLAGS NDESCBIT READBIT) (ACTION WT-BYPASS-STAIR-PROP-F)>
+
+;"The tally gallery is optional. Its marks belong to people crossing,
+  not to the Gate Four work order or the numbered shunt."
+
+<ROOM WT-TALLY-PORCH (IN ROOMS) (DESC "Tally Porch") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO WT-BOAT-OFFICE) (NORTH TO WT-PEG-SHELF) (EAST TO WT-CHALK-CORRIDOR)
+ (LDESC "A dry rope has been hung up leaving one loose end at the height of your wrist. Here it's easier to picture the hand that tied it than the boat it tied. Boat Office is south, the peg shelf north and the chalk corridor east.")>
+
+<ROOM WT-PEG-SHELF (IN ROOMS) (DESC "Peg Shelf") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO WT-TALLY-PORCH) (EAST TO WT-TALLY-LANDING)
+ (LDESC "A pale square on the shelf matches a board that has been set on its edge. Someone left a space to get a finger under it without scraping the paint. Tally Porch is south and the tally landing east.")>
+
+<ROOM WT-CHALK-CORRIDOR (IN ROOMS) (DESC "Chalk Corridor") (FLAGS RLANDBIT ONBIT)
+ (WEST TO WT-TALLY-PORCH) (NORTH TO WT-TALLY-LANDING) (EAST TO WT-CUP-STEP)
+ (LDESC "The wall is dark with water, except for a chalk strip above the rising line. The tally porch is west, the tally landing north and Cup Step east.")>
+
+<ROOM WT-TALLY-LANDING (IN ROOMS) (DESC "Tally Landing") (FLAGS RLANDBIT ONBIT)
+ (WEST TO WT-PEG-SHELF) (SOUTH TO WT-CHALK-CORRIDOR) (EAST TO WT-VIEWING-SLIT)
+ (LDESC "Two short hooks face away from you, set back where they will not catch a wet coat. The board would face the quay here, on the other side of the stone. The peg shelf is west, the chalk corridor south and the viewing slit east.")>
+
+<ROOM WT-VIEWING-SLIT (IN ROOMS) (DESC "Viewing Slit") (FLAGS RLANDBIT ONBIT)
+ (WEST TO WT-TALLY-LANDING) (SOUTH TO WT-CUP-STEP) (NORTH TO WT-QUAY-TURN)
+ (LDESC "A thin slit in the stone opens at the height of a person standing in a moored boat. The tally landing is west, Cup Step south and Quay Turn north.")>
+
+<ROOM WT-CUP-STEP (IN ROOMS) (DESC "Cup Step") (FLAGS RLANDBIT ONBIT)
+ (WEST TO WT-CHALK-CORRIDOR) (NORTH TO WT-VIEWING-SLIT) (SOUTH TO WT-BOATHOUSE)
+ (LDESC "A little step is wide enough for one cup and narrow enough to make you put it down carefully. The chalk corridor is west, the slit north and Boathouse south.")>
+
+<ROOM WT-QUAY-TURN (IN ROOMS) (DESC "Quay Turn") (FLAGS RLANDBIT ONBIT)
+ (WEST TO WT-DISPATCH-ALCOVE) (SOUTH TO WT-VIEWING-SLIT)
+ (LDESC "From the turn you can see where a boat would stop but not who is in it. The old wall turns here to take the weather instead of the people. Dispatch Alcove is west and the viewing slit south.")>
+
+<OBJECT WT-QUAY-ROPE (IN WT-TALLY-PORCH) (DESC "dry rope")
+ (SYNONYM ROPE LINE) (ADJECTIVE DRY) (FLAGS NDESCBIT) (ACTION WT-QUAY-ROPE-F)>
+<OBJECT WT-TALLY-BOARD (IN WT-PEG-SHELF) (DESC "tally board")
+ (SYNONYM BOARD TALLY SIGN) (ADJECTIVE TALLY PAINTED)
+ (FLAGS TURNBIT TAKEBIT READBIT) (SIZE 3) (ACTION WT-TALLY-BOARD-F)>
+<OBJECT WT-BOARD-SHELF (IN WT-PEG-SHELF) (DESC "peg shelf")
+ (SYNONYM SHELF PEG) (ADJECTIVE PEG) (FLAGS NDESCBIT) (ACTION WT-BOARD-SHELF-F)>
+<OBJECT WT-CHALK-STRIP (IN WT-CHALK-CORRIDOR) (DESC "chalk strip")
+ (SYNONYM CHALK STRIP MARKS) (ADJECTIVE CHALK)
+ (FLAGS NDESCBIT READBIT) (ACTION WT-CHALK-STRIP-F)>
+<OBJECT WT-TALLY-HOOKS (IN WT-TALLY-LANDING) (DESC "tally hooks")
+ (SYNONYM HOOK HOOKS CLIP CLIPS) (ADJECTIVE TALLY SHORT)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT) (CAPACITY 6) (ACTION WT-TALLY-HOOKS-F)>
+<OBJECT WT-QUAY-SLIT (IN WT-VIEWING-SLIT) (DESC "sight slit")
+ (SYNONYM SLIT SLOT OPENING) (ADJECTIVE SIGHT THIN)
+ (FLAGS NDESCBIT) (ACTION WT-QUAY-SLIT-F)>
+<OBJECT WT-WAITING-CUP (IN WT-CUP-STEP) (DESC "waiting cup")
+ (SYNONYM CUP MUG) (ADJECTIVE WAITING CUP EMPTY)
+ (FLAGS NDESCBIT) (ACTION WT-WAITING-CUP-F)>
+<OBJECT WT-RISA (IN WT-QUAY-TURN) (DESC "Risa")
+ (SYNONYM RISA WATCHER WARDEN) (ADJECTIVE QUAY)
+ (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN WT-RISA-F) (ACTION WT-RISA-F)>

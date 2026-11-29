@@ -53,6 +53,8 @@ the fact of release, and how well the player understands the release separate.
   workplace. The covered walk's boundary bell has a real cord/cloth state;
   inspecting an attachment is different from moving it.
 
+**Visiting Passage (optional).** Patient Ward east ↔ Overgrown Garden west. The weighted partition masks the quieter sill without blocking the route. A felt clog or the old portable hood damps it; the ward drawing and Patient 189 can then read differently.
+
 ## State and boundaries
 
 - `PATIENT-189-RESOLUTION-F` checks the patient's actual room and usable
@@ -66,6 +68,8 @@ the fact of release, and how well the player understands the release separate.
 - The patient also has autonomous behavior. It must not turn a missed line
   into a permanent lock on a scene. Keep NPC awareness, surface cues and
   progression facts distinct.
+
+- `BH-VISIT-HEARD` is durable understanding, not lore or access. Current sound reads the pad’s actual location. Find `BH-VISIT-APRON`, `BH-VISIT-SILL`, `BH-VISIT-LEAF-F` and `BH-VISIT-PINE-F`; test the [sill](test/test-object-visiting-sill.zil) and [visit](test/test_walkthrough_visiting_passage.lua).
 
 ## Where to edit
 

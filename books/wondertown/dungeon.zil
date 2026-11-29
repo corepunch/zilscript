@@ -67,11 +67,12 @@
 <ROOM MAILBOX-CORNER
       (IN ROOMS)
       (DESC "Mailbox Corner")
-      (LDESC "This is a quiet corner at the east end of the square, where the wind has piled the snow into deep drifts. It is colder here, and the wind whistles softly between the houses. The little fox footprints stop here, turn around and go back the way they came. The old path is west, back to Clock Square. Meltwater goes down into a little sorting place the night post still uses. Pip can follow it.")
+      (LDESC "This is a quiet corner at the east end of the square, where the wind has piled the snow into deep drifts. It is colder here, and the wind whistles softly between the houses. The little fox footprints stop here, turn around and go back the way they came. The old path is west, back to Clock Square. Meltwater goes down into a little sorting place the night post still uses. Pip can follow it. A narrow shop door to the north bears a paw at the height of its latch.")
       (WEST TO CLOCK-SQUARE)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL MOON TOWN TOPIC-FOX TOPIC-TOLLIVER FOOTPRINTS CLOCK-TOWER)
-      (DOWN TO WT-WARM-POST-STEP)>
+      (DOWN TO WT-WARM-POST-STEP)
+      (NORTH TO WT-PORTER-WINDOW)>
 
 <ROOM SCRAP-YARD
       (IN ROOMS)
@@ -81,7 +82,8 @@
       (EAST TO FOX-DEN IF CART-MOVED)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL MOON TOPIC-FOX)
-      (DOWN TO WT-SWARF-STOOP)>
+      (DOWN TO WT-SWARF-STOOP)
+      (WEST TO WT-TILTING-STAIR)>
 
 <ROOM FOX-DEN
       (IN ROOMS)
@@ -921,6 +923,38 @@
     (TEXT "The countertop is polished smooth and dark, with a ring where Grandfather always sets his teacup. From its edge Pip can see right across the moonlit workshop.")
     (ACTION COUNTER-TOP-F)>
 
+
+; === THE PORTER'S BENCH ===
+
+<ROOM WT-TILTING-STAIR (IN ROOMS) (DESC "Tilting Stair") (FLAGS RLANDBIT ONBIT)
+ (LDESC "One step is cut the right size for Pip; the others are broad enough for someone with boots instead of paws. The scrap-yard is east. The tilting bench is north, and a square opening goes west to the spool shelf. The wide steps go up around the bench to the spare apron.")
+ (EAST TO SCRAP-YARD) (NORTH TO WT-PORTER-BENCH) (WEST TO WT-REEL-SHELF) (UP TO WT-SPARE-APRON)>
+
+<ROOM WT-REEL-SHELF (IN ROOMS) (DESC "Reel Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Three empty spools stand where smaller things won't roll off the shelf. One brass reel still has its old cord around it. East is the tilting stair; north is a low passage beside the bench.")
+ (EAST TO WT-TILTING-STAIR) (NORTH TO WT-PAW-PASSAGE)>
+
+<ROOM WT-PAW-PASSAGE (IN ROOMS) (DESC "Paw Passage") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A trail of paw prints has worn two smooth ridges along the floor. The reel shelf is south; a narrow door leads east to the bench. The ground-level rest lies north.")
+ (SOUTH TO WT-REEL-SHELF) (EAST TO WT-PORTER-BENCH) (NORTH TO WT-GROUND-REST)>
+
+<ROOM WT-GROUND-REST (IN ROOMS) (DESC "Ground Rest") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An old carpet off the street lies right on the ground. A coat peg is short enough for a paper hare to reach. The paw passage is south. The floor joins the bench west only when the bench is low.")
+ (SOUTH TO WT-PAW-PASSAGE) (WEST PER WT-REST-TO-BENCH)>
+
+<ROOM WT-PORTER-BENCH (IN ROOMS) (DESC "Porter's Bench") (FLAGS RLANDBIT ONBIT)
+ (ACTION WT-PORTER-BENCH-F)
+ (SOUTH TO WT-TILTING-STAIR) (WEST TO WT-PAW-PASSAGE)
+ (NE PER WT-BENCH-TO-WINDOW) (EAST PER WT-BENCH-TO-REST)>
+
+<ROOM WT-PORTER-WINDOW (IN ROOMS) (DESC "Porter Window") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A small delivery window looks onto the snow at Mailbox Corner, south. The high sill leads southwest to the tilting bench only when its near end rises. A short stair east leads to a spare apron.")
+ (SOUTH TO MAILBOX-CORNER) (SW PER WT-WINDOW-TO-BENCH) (EAST TO WT-SPARE-APRON)>
+
+<ROOM WT-SPARE-APRON (IN ROOMS) (DESC "Spare Apron") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A clean apron stretches across an empty chair. It is high enough to hide somebody sitting underneath. The window is west. The side door south goes down around the bench to the tilting stair.")
+ (WEST TO WT-PORTER-WINDOW) (SOUTH TO WT-TILTING-STAIR)>
+
 ; === WRENFOLD NIGHT ROUNDS ===
 
 ; === UNFINISHED SHELF ===
@@ -1439,3 +1473,37 @@
  (FDESC "A tin mule with a crooked hind leg waits beside the jack.")
  (LDESC "The tin mule braces its own weight on a crooked hind leg.")
  (INTERACTIONS "rub,listen") (ACTION WT-TIN-MULE-F)>
+
+
+; === PORTER'S BENCH FIXTURES ===
+
+<OBJECT WT-PORTER-TRAY (IN WT-PORTER-BENCH) (DESC "slatted bench tray")
+ (SYNONYM BENCH TRAY TRESTLE) (ADJECTIVE SLATTED PORTER)
+ (FLAGS NDESCBIT) (ACTION WT-PORTER-TRAY-F)>
+
+<OBJECT WT-COUNTER-CUP (IN WT-PORTER-BENCH) (DESC "counterweight cup")
+ (SYNONYM CUP COUNTERWEIGHT PAN) (ADJECTIVE COUNTERWEIGHT)
+ (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 20) (ACTION WT-COUNTER-CUP-F)>
+
+<OBJECT WT-BRASS-REEL (IN WT-REEL-SHELF) (DESC "brass reel")
+ (SYNONYM REEL SPOOL) (ADJECTIVE BRASS) (FLAGS TAKEBIT)
+ (INTERACTIONS "PUT-ON:WT-COUNTER-CUP;SHOW:WT-PURL;GIVE:WT-PURL") (ACTION WT-BRASS-REEL-F)>
+
+<OBJECT WT-PURL (IN WT-PORTER-BENCH) (DESC "Purl the paper hare")
+ (SYNONYM PURL HARE RABBIT PORTER) (ADJECTIVE PAPER)
+ (FLAGS ACTORBIT) (DESCFCN WT-PURL-DESC) (INTERACTIONS "SHOW:WT-BRASS-REEL;GIVE:WT-BRASS-REEL") (ACTION WT-PURL-F)>
+
+<OBJECT WT-PAW-SILL (IN WT-PORTER-WINDOW) (DESC "paw-height sill")
+ (SYNONYM SILL WINDOW) (ADJECTIVE PAW HEIGHT) (FLAGS NDESCBIT) (ACTION WT-PAW-SILL-F)>
+
+<OBJECT WT-COAT-PEG (IN WT-GROUND-REST) (DESC "short coat peg")
+ (SYNONYM PEG HOOK) (ADJECTIVE SHORT COAT) (FLAGS NDESCBIT) (ACTION WT-COAT-PEG-F)>
+
+<OBJECT WT-AIRY-APRON (IN WT-SPARE-APRON) (DESC "spare apron")
+ (SYNONYM APRON CLOTH) (ADJECTIVE SPARE CLEAN) (FLAGS NDESCBIT) (ACTION WT-AIRY-APRON-F)>
+
+<OBJECT WT-PAW-RIDGES (IN WT-PAW-PASSAGE) (DESC "worn paw ridges")
+ (SYNONYM RIDGES PRINTS TRACKS) (ADJECTIVE WORN PAW) (FLAGS NDESCBIT PLURALBIT) (ACTION WT-PAW-RIDGES-F)>
+
+<OBJECT WT-SHORT-STEP (IN WT-TILTING-STAIR) (DESC "short stair step")
+ (SYNONYM STAIR STEP) (ADJECTIVE SHORT LOW) (FLAGS NDESCBIT) (ACTION WT-SHORT-STEP-F)>

@@ -44,6 +44,8 @@ atlas](walkthrough.txt) show a 25-command route and samples of 70 rooms.
 Optional circuits connect across the public buildings. These shortcuts
 change travel, never whether the hearing can be concluded.
 
+**Witness passage (optional).** Break Room east ↔ Window Seat Archive east. Looking at the same narrow slot from different sides gives a fair reason to correct Nell’s impression of a cuff. Ives can read her copy without the tribunal seeing new proof.
+
 ## State and boundaries
 
 The panel checks `SCALE-SEEN` and `LEDGER-READ` for WHEN, `SEAL-SEEN` and `CAB-SEEN`
@@ -52,6 +54,8 @@ for WHERE, and `REG-READ` for WHO. Only the verified reconstruction sets
 form does not write a core column. `LDG-RETURN-DETAIL` selects one applicable
 optional payoff in a fixed priority order; an independently filed pulse
 impression can add its own line. There is no score or deadline.
+
+- `LDG-WITNESS-SLOT-F`, `LDG-AIRING-ARM-F`, `LDG-NELL-F`, `LDG-NELL-COPY-F` and `LDG-IVES-READ-COPY` own the scene. `LDG-SAW-CUFF`, `LDG-TRIED-RACK` and `LDG-IVES-HEARD-COPY` are independent of the case. See [slot probes](test/test-object-witness-slot.zil) and the [witness route](test/test_walkthrough_witness_passage.lua).
 
 ## Where to edit
 

@@ -38,6 +38,7 @@
 <ROOM CLINIC (IN ROOMS) (DESC "Clinic")
  (EAST TO VX-BED)
 	(ACTION CLINIC-F)
+	(WEST TO SV-WARD-LOCK)
 	(SOUTH TO HUB)
 	(NORTH TO LAB)
 	(GLOBAL TOPIC-SIGNAL TOPIC-CREW TOPIC-DAUGHTER)
@@ -512,7 +513,8 @@
 ;"Respiratory service"
 
 <ROOM VX-ANTER (IN ROOMS) (DESC "Air Plenum Lobby") (FLAGS RLANDBIT ONBIT)
- (LDESC "The warmth here comes from behind you, rather than from the ventilator grille ahead. A lint pad has an edge that stirs against the grille. Ways lead south to Service Spine, north to Unpowered Duct, east to Fine Fittings and west to Suit Service.")
+ (LDESC "The warmth here comes from behind you, rather than from the ventilator grille ahead. A lint pad has an edge that stirs against the grille. Ways lead south to Service Spine, north to Unpowered Duct, east to Fine Fittings and west to Suit Service. A step drops into the Manometer Walk.")
+ (DOWN TO SV-MANOMETER)
  (SOUTH TO SERVICE)
  (NORTH TO VX-SOUND)
  (EAST TO VX-CLIPJOINT)
@@ -920,3 +922,83 @@
 <OBJECT VX-TRANSFER-PROP (IN VX-TRANSFER) (DESC "packet press")
  (SYNONYM PRESS SEAL TRAY) (ADJECTIVE PACKET)
  (FLAGS NDESCBIT) (ACTION VX-TRANSFER-PROP-F)>
+
+;"The ward pressure cut. Both ends have independent ways home."
+
+<ROOM SV-MANOMETER (IN ROOMS) (DESC "Manometer Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The passage narrows until you have to turn a shoulder. A glass gauge has two needles and only one scale. Above is the Air Plenum Lobby; the return shutter is west in the Relief Recess, an old inspection blister east.")
+ (UP TO VX-ANTER) (WEST TO SV-RELIEF) (EAST TO SV-BLISTER)>
+
+<ROOM SV-BLISTER (IN ROOMS) (DESC "Inspection Blister") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A handrail bows around the blister, leaving a good place to brace yourself. The paint under it is worn in a short straight line. The gauge passage is back west; a double-glazed alcove lies north.")
+ (WEST TO SV-MANOMETER) (NORTH TO SV-GLASS)>
+
+<ROOM SV-GLASS (IN ROOMS) (DESC "Double Glazing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two panes divide the walkway from the evacuated test space. Your reflection hangs on the farther pane until you lay your sleeve against the near glass. Back south is the inspection blister.")
+ (SOUTH TO SV-BLISTER)>
+
+<ROOM SV-RELIEF (IN ROOMS) (DESC "Relief Recess") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The flat exhaust duct ends at a return shutter. A ribbed bypass handle stands an arm's length away on a different pipe. North is the treadway landing; east is the gauge passage; a catch pit is down a short ladder.")
+ (NORTH TO SV-LANDING) (EAST TO SV-MANOMETER) (DOWN TO SV-CATCH)>
+
+<ROOM SV-CATCH (IN ROOMS) (DESC "Catch Pit") (FLAGS RLANDBIT ONBIT)
+ (LDESC "You can see the other side of the shutter from the pit. A sprung brass tongue rests flush with the exhaust mouth. The ladder up is your only way out.")
+ (UP TO SV-RELIEF)>
+
+<ROOM SV-LANDING (IN ROOMS) (DESC "Treadway Landing") (FLAGS RLANDBIT ONBIT)
+ (ACTION SV-LANDING-F)
+ (SOUTH TO SV-RELIEF)
+ (NORTH TO SV-TREADWAY IF SV-TREADWAY-OPEN ELSE "The treadway is still upright across the passage. Try the pawl.")>
+
+<ROOM SV-TREADWAY (IN ROOMS) (DESC "Diaphragm Treadway") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Your steps cross a joined strip of dimpled plate. The skin of the diaphragm is just above the level of your heel, entirely behind a safety rail. South is the landing; north is the ward vestibule.")
+ (SOUTH TO SV-LANDING) (NORTH TO SV-WARD-LOCK)>
+
+<ROOM SV-WARD-LOCK (IN ROOMS) (DESC "Ward Vestibule") (FLAGS RLANDBIT ONBIT)
+ (ACTION SV-WARD-LOCK-F)
+ (EAST TO CLINIC)
+ (SOUTH TO SV-TREADWAY IF SV-TREADWAY-OPEN ELSE "The treadway is standing across the frame. The ward release cannot lower it with a pressure difference.")>
+
+<OBJECT SV-LOBBY-GRILLE (IN VX-ANTER) (DESC "ventilator grille")
+ (SYNONYM GRILLE GRILL VENT INTAKE) (ADJECTIVE VENTILATOR LOWER)
+ (FLAGS NDESCBIT) (ACTION SV-LOBBY-GRILLE-F)>
+
+<OBJECT SV-GAUGE (IN SV-MANOMETER) (DESC "glass gauge")
+ (SYNONYM GAUGE MANOMETER NEEDLE NEEDLES SCALE) (ADJECTIVE GLASS DOUBLE)
+ (FLAGS NDESCBIT READBIT) (ACTION SV-GAUGE-F)>
+
+<OBJECT SV-HANDRAIL (IN SV-BLISTER) (DESC "bowed handrail")
+ (SYNONYM HANDRAIL RAIL) (ADJECTIVE BOWED PAINTED)
+ (FLAGS NDESCBIT) (ACTION SV-HANDRAIL-F)>
+
+<OBJECT SV-GLAZING (IN SV-GLASS) (DESC "double glazing")
+ (SYNONYM GLAZING WINDOW GLASS PANE PANES) (ADJECTIVE FAR DOUBLE OUTER)
+ (FLAGS NDESCBIT) (ACTION SV-GLAZING-F)>
+
+<OBJECT SV-SHUTTER (IN SV-RELIEF) (DESC "return shutter")
+ (SYNONYM SHUTTER RETURN EXHAUST) (ADJECTIVE DUCT RETURN EXHAUST)
+ (FLAGS NDESCBIT) (ACTION SV-SHUTTER-F)>
+
+<OBJECT SV-BYPASS (IN SV-RELIEF) (DESC "bypass handle")
+ (SYNONYM BYPASS HANDLE) (ADJECTIVE RIBBED BYPASS)
+ (FLAGS NDESCBIT) (ACTION SV-BYPASS-F)>
+
+<OBJECT SV-TONGUE (IN SV-CATCH) (DESC "brass tongue")
+ (SYNONYM TONGUE FLAP) (ADJECTIVE BRASS SPRUNG)
+ (FLAGS NDESCBIT) (ACTION SV-TONGUE-F)>
+
+<OBJECT SV-PAWL (IN SV-LANDING) (DESC "safety pawl")
+ (SYNONYM PAWL CATCH LATCH) (ADJECTIVE SAFETY RED LANDING)
+ (FLAGS NDESCBIT) (ACTION SV-PAWL-F)>
+
+<OBJECT SV-DIAPHRAGM (IN SV-TREADWAY) (DESC "rubber diaphragm")
+ (SYNONYM DIAPHRAGM SKIN MEMBRANE) (ADJECTIVE RUBBER)
+ (FLAGS NDESCBIT) (ACTION SV-DIAPHRAGM-F)>
+
+<OBJECT SV-RELEASE (IN SV-WARD-LOCK) (DESC "ward release")
+ (SYNONYM RELEASE LEVER LATCH) (ADJECTIVE WARD MANUAL)
+ (FLAGS NDESCBIT) (ACTION SV-PAWL-F)>
+
+<OBJECT SV-CONTACT (IN SV-WARD-LOCK) (DESC "contact strip")
+ (SYNONYM CONTACT STRIP MARK PRINT TRACE) (ADJECTIVE CONTACT SMALL YELLOW)
+ (FLAGS NDESCBIT READBIT) (ACTION SV-CONTACT-F)>

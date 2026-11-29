@@ -1,7 +1,7 @@
 The Limehouse Killings
 ======================
 
-74 playable rooms; 104 objects exercised through the parser (79 with two or more verbs).
+82 playable rooms; 113 objects exercised through the parser (87 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -364,6 +364,24 @@ Score: 65 of 65 points, in 53 moves.
 Rank: Master Detective.
 Evidence: 5 of 5. Suspects: 3 of 3.
 
+PLAYTEST EXCERPT: Let Nell speak out of sight
+---------------------------------------------
+This excerpt starts in Cloth Recess, not at the start of a new game.
+
+> lower canvas blind
+You release the catch and lower the canvas. A thin strip of light stays at the bottom,
+below a seated person's face.
+
+> n
+Nell Baines waits beneath the covered arch. The blind is down. She tilts her head up a
+little without moving her chair. The Brick Arcade is west; the blind's pole is in the
+Cloth Recess to the south.
+
+> show sealed statement to nell
+Nell waits for the thin strip of light to stop moving. “I watched from below because
+that's where I was asked to wait. A glove is what I saw. Someone in a good coat wanted
+me to remember a gentleman. You can put that down too, if you've room.”
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -513,6 +531,140 @@ An oil lantern hangs from one of the trunk handles. You lift the heavy lid. The 
 contains:
   A folded note
 
+Lower Wall
+~~~~~~~~~~
+> d
+The underside of a high garden wall gives a little shelter from the fine rain. Paths:
+east to Walled Beds; south to Fruit Wall; west to Lamp Slope; up to Garden.
+
+> examine wall socket
+The socket is at knee height where an old outside step would fit.
+
+Lamp Slope
+~~~~~~~~~~
+> w
+Lamplight stops about halfway down the bricks, where a cast drain crosses the way. The
+Lower Wall is east. An awning over the Lithographer's Porch shows to the west; the
+Lamp Steps drop south.
+
+> examine drain
+The holes start where the lamp gives out, so the dark way down the steps is not also a
+wet one.
+
+Lamp Steps
+~~~~~~~~~~
+> s
+A groove twists down the old steps, made by carts long before anyone built the porch.
+The Lamp Slope is north and the Inner Turn is south. This way skirts the print window
+entirely.
+
+> look in groove
+There is only water in the groove now. You can feel the two raised lips that used to
+keep a wheel on its way.
+
+Inner Turn
+~~~~~~~~~~
+> s
+The gas mantle gives a little hiss in the corner. From here the wall hides the window
+across the court, no matter where the blind stands. Cloth Recess is west; Lamp Steps
+are north.
+
+> examine gas mantle
+The mantle is tucked round the turn where it can't illuminate a face in the court.
+Someone has fitted a tin wing on the side that points towards Nell.
+
+Cloth Recess
+~~~~~~~~~~~~
+> w
+The inside edge of the canvas blind runs against a recessed guide. The pole is fixed
+to a catch at the level of your shoulder. The waiting room is north and the Inner Turn
+east.
+
+> examine canvas blind
+The blind is rolled against the top of the arch. Without it an artist could make out
+the faces in either window.
+
+Covered Waiting Room
+~~~~~~~~~~~~~~~~~~~~
+> n
+Nell Baines waits beneath the covered arch. She is trying to read the room across the
+court without lifting her own chin. The canvas blind is rolled up. The Brick Arcade is
+west; the blind's pole is in the Cloth Recess to the south.
+
+> listen to nell
+Nell doesn't speak while she can see the window.
+
+Brick Arcade
+~~~~~~~~~~~~
+> w
+The brick arches leave enough room for two people to pass without brushing sleeves.
+Rain runs down a gutter set into the bottom arch. Women's Landing is west, the Print
+Window north and the covered waiting room east.
+
+> examine gutter
+Fine brick dust gathers in a fan at the bend. The arcade draws the rain down the wall
+instead of taking it across the waiting-room step.
+
+Print Window
+~~~~~~~~~~~~
+> n
+The print window has no glass in its bottom row. From this side of the court you can
+see a woman waiting under the opposite arch, at just the distance a sketch would make
+her recognisable. The porch is east. The Brick Arcade runs south; it reaches the
+waiting room without crossing the court.
+
+Lithographer's Porch
+~~~~~~~~~~~~~~~~~~~~
+> e
+Behind the awning, Kit Bell prods a clean corner of his drawing board with a square of
+bread. The Lamp Slope is east and the place where he has been working is west, at the
+Print Window.
+
+> examine drawing board
+Four lines mark the arch; one pencilled oval could be used for a face. Kit has not
+filled it in.
+
+Women's Landing
+~~~~~~~~~~~~~~~
+> w
+A log cover stands between an upright water barrel and the line where dripping clothes
+were hung. Paths: west to Watch Kitchen; south to Portico Flat; east to Brick Arcade;
+down to Pantry.
+
+> examine landing log
+The lines record who waited for news, and which public promises were passed indoors.
+
+Portico Flat
+~~~~~~~~~~~~
+> s
+Half of the upper window rises above a cheap curtain that has been let down hard
+against its ring. Paths: west to Tape Room; north to Women's Landing; south to
+Delivery Stair.
+
+> examine curtain ring
+The ring can part from the rail, letting half the curtain hang freely.
+
+Delivery Stair
+~~~~~~~~~~~~~~
+> s
+On the stair landing a brass mailbox has been fixed between two deep holes in the
+wall. Paths: west to Common Table; north to Portico Flat; down to Bough Ferry.
+
+> examine witness box
+A hinged rail catches statements rather than letters; it would admit proof without
+saying whose hand put it there.
+
+Common Table
+~~~~~~~~~~~~
+> w
+A cold patch of the trestle stands in the cone of the lamp. Paths: west to Work Bench;
+east to Delivery Stair.
+You can reach a sealed statement here.
+
+> examine sealed statement
+The statement identifies an independent witness and says where she was standing,
+without naming anyone she could not see.
+
 Fog Landing
 ~~~~~~~~~~~
 > south
@@ -559,16 +711,6 @@ west to Mooring Quay; east to Candle Dock; north to Bonded Steps.
 > examine iron lug
 The iron lug has a flat edge over which a canvas cover would be drawn tight.
 
-Delivery Stair
-~~~~~~~~~~~~~~
-> up
-On the stair landing a brass mailbox has been fixed between two deep holes in the
-wall. Paths: west to Common Table; north to Portico Flat; down to Bough Ferry.
-
-> examine witness box
-A hinged rail catches statements rather than letters; it would admit proof without
-saying whose hand put it there.
-
 Candle Dock
 ~~~~~~~~~~~
 > south
@@ -600,7 +742,7 @@ would give the time to compare.
 
 Ticket Bench
 ~~~~~~~~~~~~
-> east
+> west
 A paving plate tilts against an upright wedge; the sheltered side is dry. Paths: west
 to Winch Bank; east to Strand Office.
 You can reach a ferry ticket here.
@@ -666,7 +808,7 @@ with fresher ink.
 
 Tack Slip
 ~~~~~~~~~
-> west
+> east
 Fresh straw in the narrow side passage smells of leather dressing. A cropped lead
 strap rests on its hook. Paths: west to Mews Blind; east to Livery Counter; south to
 Horse Trough.
@@ -751,7 +893,7 @@ and weight.
 
 Dosage Room
 ~~~~~~~~~~~
-> west
+> east
 A frame laid between two linseed boards keeps instructions in front of the balance.
 Paths: west to Bottle Rinse; east to Cole's Office.
 
@@ -782,7 +924,7 @@ duplicate has no name.
 
 Sealer Annex
 ~~~~~~~~~~~~
-> east
+> west
 A working taper sits cold in a little cup, set under a flat striking seal. Paths: west
 to Cork Cellar; east to Bond Cell.
 
@@ -839,7 +981,7 @@ The backing carries indentations deep enough to read with sideways light.
 
 Sublease Cages
 ~~~~~~~~~~~~~~
-> west
+> east
 Each old steel cage has a window with a space just wide enough for an official's key.
 Paths: west to Seal Press; east to Inquest Desk.
 
@@ -867,7 +1009,7 @@ The schedule links two notes of debt to the same creditor without repeating his 
 
 Plans Well
 ~~~~~~~~~~
-> east
+> west
 A wide brass cylinder on the sorting table was often rolled ink side up. Paths: west
 to Copy Ledger Room; east to Debt Clerk.
 
@@ -941,7 +1083,7 @@ along the other end.
 
 Crate Walk
 ~~~~~~~~~~
-> east
+> west
 There is a little red sealing ring stuck to a crate side at finger height. Paths: west
 to Lane Cross; east to Fire Basket.
 
@@ -986,15 +1128,6 @@ Cold Peach House.
 > examine fruit bracket
 The outer bracket has bent in only one direction.
 
-Lower Wall
-~~~~~~~~~~
-> north
-The underside of a high garden wall gives a little shelter from the fine rain. Paths:
-east to Walled Beds; south to Fruit Wall; up to Garden.
-
-> examine wall socket
-The socket is at knee height where an old outside step would fit.
-
 Walled Beds
 ~~~~~~~~~~~
 > east
@@ -1025,7 +1158,7 @@ gutter.
 
 West Tool Cell
 ~~~~~~~~~~~~~~
-> west
+> east
 A wooden tool stand remains under the narrow brick arch, its old feet sunk level with
 the floor. Paths: west to Fruit Wall; east to Drain Walk; south to Keeper Steps.
 
@@ -1062,15 +1195,6 @@ Paths: west to Watch Niche; east to Women's Landing.
 The casting is warmer next to the side away from the pipe. Only one watcher would have
 been sitting there.
 
-Women's Landing
-~~~~~~~~~~~~~~~
-> east
-A log cover stands between an upright water barrel and the line where dripping clothes
-were hung. Paths: west to Watch Kitchen; south to Portico Flat; down to Pantry.
-
-> examine landing log
-The lines record who waited for news, and which public promises were passed indoors.
-
 Pantry
 ~~~~~~
 > down
@@ -1083,15 +1207,14 @@ dining room is back to the south. A service stair climbs to the women’s landin
 The shelves hold preserves and spices, dried foxglove with a poison warning, and
 powdered charcoal labeled for swallowed poisons.
 
-Portico Flat
-~~~~~~~~~~~~
-> south
-Half of the upper window rises above a cheap curtain that has been let down hard
-against its ring. Paths: west to Tape Room; north to Women's Landing; south to
-Delivery Stair.
+Tape Room
+~~~~~~~~~
+> west
+In the small rented room a brass guide spoon sits next to a packet of fraying red
+cotton tape. Paths: west to Witness Court; east to Portico Flat.
 
-> examine curtain ring
-The ring can part from the rail, letting half the curtain hang freely.
+> examine pin tray
+The metal tray is lined with cheap wrapping tissue, printed on one side.
 
 Work Bench
 ~~~~~~~~~~
@@ -1102,27 +1225,8 @@ template. Paths: east to Common Table; north to Witness Court.
 > examine rubbing template
 The template is made to copy a stamp backwards, away from the original flat face.
 
-Tape Room
-~~~~~~~~~
-> east
-In the small rented room a brass guide spoon sits next to a packet of fraying red
-cotton tape. Paths: west to Witness Court; east to Portico Flat.
-
-> examine pin tray
-The metal tray is lined with cheap wrapping tissue, printed on one side.
-
-Common Table
-~~~~~~~~~~~~
-> east
-A cold patch of the trestle stands in the cone of the lamp. Paths: west to Work Bench;
-east to Delivery Stair.
-You can reach a sealed statement here.
-
-> examine sealed statement
-The statement identifies an independent witness and says where she was standing,
-without naming anyone she could not see.
-
 Source: real deterministic parser runs. Test commands not shown here are in:
+  books/limehouse-killings/test/test_walkthrough_crescent.lua
   books/limehouse-killings/test/test_walkthrough_expansion.lua
   books/limehouse-killings/test/test_walkthrough_late_evidence.lua
   books/limehouse-killings/test/test_walkthrough_regressions.lua

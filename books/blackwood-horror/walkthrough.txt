@@ -1,7 +1,7 @@
 Sanitarium
 ==========
 
-72 playable rooms; 106 objects exercised through the parser (62 with two or more verbs).
+79 playable rooms; 115 objects exercised through the parser (65 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -203,7 +203,8 @@ Distant footsteps echo from somewhere above you.
 This is the patient ward, a long room lined with rusted bed frames. Tattered curtains
 hang between them, and broken glass crunches under your feet. A child's crayon drawing
 is pinned to the nearest frame. At the far end, a heavy door is bound shut with chains
-and a leather strap. The entrance hall is back to the west.
+and a leather strap. The entrance hall is back to the west. A narrow visiting passage
+opens east.
 
 > examine thick chains
 The iron chain hangs slack: the padlock has rusted through. What holds the handles
@@ -248,7 +249,8 @@ terrible mistake. God forgive me, I must seal this place.”
 This is the patient ward, a long room lined with rusted bed frames. Tattered curtains
 hang between them, and broken glass crunches under your feet. A child's crayon drawing
 is pinned to the nearest frame. At the far end, the heavy door stands open on darkness
-to the north. The entrance hall is back to the west.
+to the north. The entrance hall is back to the west. A narrow visiting passage opens
+east.
 The building settles with a deep structural groan, as if exhaling.
 A cold draft makes you shiver, though there are no open windows.
 
@@ -605,7 +607,7 @@ have swallowed the paths, and broken stone benches lie tipped among them. Over i
 a dead oak holds up its bare branches. At the end of a barely visible path to the
 north stands a small stone chapel. Its oak door is held shut by a heavy iron lock. A
 closed shutter stands in the east wall. The cafeteria is back to the south. Stone
-steps go down to the lower garden, beside a painted sundial.
+steps go down to the lower garden, beside a painted sundial. A rain porch is west.
 
 > east
 The shutter on the east side of the garden opens only from inside.
@@ -693,7 +695,8 @@ have swallowed the paths, and broken stone benches lie tipped among them. Over i
 a dead oak holds up its bare branches. At the end of a barely visible path to the
 north stands a small stone chapel. Its oak door is held shut by a heavy iron lock. An
 open shutter leads east into the testimony room. The cafeteria is back to the south.
-Stone steps go down to the lower garden, beside a painted sundial.
+Stone steps go down to the lower garden, beside a painted sundial. A rain porch is
+west.
 
 > east
 You are in the testimony room. The witness register lies open, its outer pages curled
@@ -705,7 +708,8 @@ have swallowed the paths, and broken stone benches lie tipped among them. Over i
 a dead oak holds up its bare branches. At the end of a barely visible path to the
 north stands a small stone chapel. Its oak door is held shut by a heavy iron lock. An
 open shutter leads east into the testimony room. The cafeteria is back to the south.
-Stone steps go down to the lower garden, beside a painted sundial.
+Stone steps go down to the lower garden, beside a painted sundial. A rain porch is
+west.
 
 > open chapel door
 You insert the chapel key into the lock. It turns with a heavy clunk. The door swings
@@ -826,6 +830,24 @@ You fold the hood around the clapper. The branch still moves, but the bell can't
 With the bell muffled, you hear three small knocks from below the wall. Then a child's
 voice, too low to make out. The pause after it is long enough for someone to answer.
 
+PLAYTEST EXCERPT: Quieten the partition, then listen
+----------------------------------------------------
+This excerpt starts in Weighted Leaf, not at the start of a new game.
+
+> put clog in partition
+You guide the heel down onto the child's clog. The iron stops speaking for the whole
+passage.
+
+> east
+A pine sill projects just far enough for two palms from opposite sides to rest on the
+same length of wood. The weighted leaf is west and a covered porch is east.
+
+> listen
+With the iron quiet, the two strokes come clearly through the pine. The second is a
+little softer. You knew how to wait for it before you knew why. Someone could lay a
+hand here without knocking to be let out. You cannot remember which side of the sill
+your hand was on.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -935,7 +957,8 @@ Patient Ward
 This is the patient ward, a long room lined with rusted bed frames. Tattered curtains
 hang between them, and broken glass crunches under your feet. A child's crayon drawing
 is pinned to the nearest frame. At the far end, a heavy door is bound shut with chains
-and a leather strap. The entrance hall is back to the west.
+and a leather strap. The entrance hall is back to the west. A narrow visiting passage
+opens east.
 
 > examine thick chains
 The iron chain hangs slack: the padlock has rusted through. What holds the handles
@@ -1159,7 +1182,7 @@ have swallowed the paths, and broken stone benches lie tipped among them. Over i
 a dead oak holds up its bare branches. At the end of a barely visible path to the
 north stands a small stone chapel. Its oak door is held shut by a heavy iron lock. A
 closed shutter stands in the east wall. The cafeteria is back to the south. Stone
-steps go down to the lower garden, beside a painted sundial.
+steps go down to the lower garden, beside a painted sundial. A rain porch is west.
 
 Night Office
 ~~~~~~~~~~~~
@@ -1594,8 +1617,76 @@ to miss behind its post. Paths: west to Night Shelter; east to Tin Shed.
 > examine garden hitch
 The knot is split so that one side can be opened without disturbing the other.
 
+Visiting Apron
+~~~~~~~~~~~~~~
+> east
+The glass ends at a line of uncovered nailheads. The last bed can see straight up the
+narrow visiting passage. The ward is west, a cobbled recess north, and a little shoe
+room east.
+
+Shoe Room
+~~~~~~~~~
+> east
+There are two shoe shelves, both too low for a grown person reaching without looking.
+The apron is west. A listening bench is north and a narrow leaf hangs east.
+One felt clog has been turned on its side so the hard sole stays clear of the shelf.
+
+> search shelves
+The maker left a child's reach between them. Beneath the lowest are two small
+unpainted footprints, close enough for one person waiting.
+
+Listening Bench
+~~~~~~~~~~~~~~~
+> north
+A bench straddles the wall instead of facing it. The paint below is rubbed to plaster
+where a person could sit with both legs turned to the side. The cobbled recess is
+west, the shoe room south and the hinge southeast.
+
+> look under bench
+Under the bench, someone cut away the old kickboard. Two skirts or two pairs of
+trousers could hang here without brushing.
+
+Cobbled Recess
+~~~~~~~~~~~~~~
+> west
+Pebbles set on edge would rasp under hard shoes. At one end a band of oak is worn down
+into a cradle the length of a hand. The apron is south; the listening bench lies east.
+
+> examine handhold
+The oak is worn beside the cobbles, not above them. Somebody sitting could hold on
+while someone unsteady took the next step.
+
+Weighted Leaf
+~~~~~~~~~~~~~
+> southeast
+The edge of a wooden partition drags a pale half-circle across the floor. It is
+possible to go around its foot, to Hush Sill east. The shoe room is west and the
+listening bench northwest.
+The heel of the wooden partition rests directly on a bare iron stop.
+
+Hush Sill
+~~~~~~~~~
+> east
+A pine sill projects just far enough for two palms from opposite sides to rest on the
+same length of wood. The weighted leaf is west and a covered porch is east.
+
+> listen to sill
+Two unhurried strokes. A pause long enough to let someone choose whether to answer.
+That is all.
+
+Rain Porch
+~~~~~~~~~~
+> east
+Rain from the open eaves taps the flagstone in the outline of a mat somebody took
+away. The sill is west and the overgrown garden east.
+
+> look under mat
+One corner of the rectangle is rounded off. Each of the little marks there would let a
+person without much reach find the stone beyond the mat.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackwood-horror/test/test_walkthrough_expansion.lua
   books/blackwood-horror/test/test_walkthrough_hood.lua
   books/blackwood-horror/test/test_walkthrough_regressions.lua
   books/blackwood-horror/test/test_walkthrough_story.lua
+  books/blackwood-horror/test/test_walkthrough_visiting_passage.lua

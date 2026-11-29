@@ -27,8 +27,9 @@ and Karma. The book uses newly written scenes and hero presets.
 
 ## Evacuation route
 
-The main routes still use 32 playable locations. The 38 additional
-optional rooms bring the total to 70. The hero-selection room is separate.
+The main routes still use 32 playable locations. The optional 38 relief rooms and
+six parcel-shelf rooms bring the total to 76. The hero-selection room is separate.
+The parcel shelf is an original local story, not a scene from the tabletop module.
 
 1. From the repair shop, go north through Dispatch Yard, Rain Cistern,
    Dry Crossing, Survey Station, Beacon Bluff, Flare Court, and Signal Loft.

@@ -56,6 +56,8 @@ reconstruction, counts as a person.
   and moves Mara to prepare for it. The player returns to `CORE` for the
   irreversible decision. A bound records packet changes either coda.
 
+**Ward pressure cut (optional).** Air Plenum Lobby down ↔ Clinic west. Observe a real pressure volume, isolate the return, and lock a traversable treadway without making another recording. The contact strip explains a physical trace but does not adjudicate Lena.
+
 ## State and boundaries
 
 - `PROOF`, `CONSENT`, `COOLING`, `TERMINATED`, `ISOLATED`,
@@ -69,6 +71,8 @@ reconstruction, counts as a person.
   alternate decoder, replacement for Ivo's consent, or vote on custody.
 - The beacon, the console's physical cover/interlock and the final verb
   have differing jobs. Preparing or inspecting anything must never commit.
+
+- The [pressure-cut test](test/test_walkthrough_pressure_cut.lua) checks both entrances, reversal and saving on the actual treadway. The new volume and fixture are book-local and do not set existing radio authenticity or either ending.
 
 ## Where to edit
 

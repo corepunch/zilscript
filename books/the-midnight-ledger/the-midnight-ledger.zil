@@ -19,6 +19,6 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<GLOBAL SNAPSHOT-LAYOUT "the-midnight-ledger:dungeon-actions-1">
+<GLOBAL SNAPSHOT-LAYOUT "the-midnight-ledger:witness-passage-1">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

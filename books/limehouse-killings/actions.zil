@@ -2275,7 +2275,7 @@ had been pressed correctly."
 
 <ROUTINE PRE-LIMEHOUSE-MOVE ()
     <COND (<OR <EQUAL? ,PRSO ,BELL-WIRE>
-               <EQUAL? ,PRSO ,SERVANT-BELL>>
+               <EQUAL? ,PRSO ,SERVANT-BELL ,LH-COURT-BLIND>>
            <RFALSE>)
           (<HELD? ,PRSO>
            <TELL "You aren't an accomplished enough juggler." CR>
@@ -2664,3 +2664,124 @@ witness is asked about, shown or accused while they are in another room."
           (<VERB? LOOK-INSIDE>
            <TELL "Through the misted glass you can make out green leaves and a splash of purple." CR>
            <RTRUE>)>>
+
+;"The witness can be heard without being shown. This changes confidence, not proof."
+<GLOBAL LH-NELL-SPOKE <>>
+
+<ROUTINE LH-COURT-VIEW ()
+ <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
+        <TELL "a woman waiting under the opposite arch, at just the distance a sketch would make her recognisable.">)
+       (T <TELL "only boots under the opposite arch. The canvas blind starts at the ankles and hides everything above.">)>>
+
+<ROUTINE LH-PRINT-WINDOW-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The print window has no glass in its bottom row. From this side of the court you can see ">
+        <LH-COURT-VIEW>
+        <TELL " The porch is east. The Brick Arcade runs south; it reaches the waiting room without crossing the court." CR>)
+       (T <RFALSE>)>>
+
+<ROUTINE LH-PRINT-OPENING-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <TELL "The lower pane is missing. From the sill you see ">
+        <LH-COURT-VIEW> <CRLF> <RTRUE>)
+       (<VERB? OPEN CLOSE>
+        <TELL "The empty frame has no moving parts. The near way round the court is through the arcade." CR> <RTRUE>)
+       (<VERB? CLIMB-THROUGH ENTER THROUGH>
+        <TELL "There is nothing just outside the sill to take your weight. The ground is nearer if you use the arcade." CR> <RTRUE>)>>
+
+<ROUTINE LH-WAITING-ROOM-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Nell Baines waits beneath the covered arch. ">
+        <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
+               <TELL "She is trying to read the room across the court without lifting her own chin. The canvas blind is rolled up. ">)
+              (,LH-NELL-SPOKE
+               <TELL "She has put her chair sideways so she needn't look at the window to talk to you. The blind is down. ">)
+              (T <TELL "The blind is down. She tilts her head up a little without moving her chair. ">)>
+        <TELL "The Brick Arcade is west; the blind's pole is in the Cloth Recess to the south." CR>)
+       (T <RFALSE>)>>
+
+<ROUTINE LH-COURT-BLIND-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE LOOK-BEHIND>
+        <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
+               <TELL "The blind is rolled against the top of the arch. Without it an artist could make out the faces in either window." CR>)
+              (T <TELL "The blind cuts the view across the court, except for a little gap under it where a person can see whether anyone has approached." CR>)>)
+       (<VERB? OPEN CLOSE LOWER RAISE MOVE>
+        <COND (<NOT <EQUAL? ,HERE ,LH-CLOTH-RECESS>>
+               <COND (<EQUAL? ,HERE ,LH-PRINT-WINDOW>
+                      <TELL "The blind's pole is on the far side. You can walk round by the Brick Arcade; you can't reach it from this window." CR>)
+                     (T <TELL "The catch and pole are just south, inside the Cloth Recess. There is no handle on this face of the blind." CR>)>)
+              (<OR <VERB? OPEN RAISE>
+                   <AND <VERB? MOVE> <NOT <FSET? ,LH-COURT-BLIND ,OPENBIT>>>>
+               <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT> <TELL "The blind is already gathered above the arch." CR>)
+                     (T <FSET ,LH-COURT-BLIND ,OPENBIT>
+                        <TELL "You roll up the blind against the pole. There is a clear line from one window to the other again." CR>)>)
+              (<FSET? ,LH-COURT-BLIND ,OPENBIT>
+               <FCLEAR ,LH-COURT-BLIND ,OPENBIT>
+               <TELL "You release the catch and lower the canvas. A thin strip of light stays at the bottom, below a seated person's face." CR>)
+              (T <TELL "The blind is down as far as the guide will let it go." CR>)>)
+       (<VERB? TAKE PUSH ENTER THROUGH>
+        <TELL "The canvas is fixed to the arch. The public way between the two sides is through the Brick Arcade." CR>)>>
+
+<ROUTINE LH-NELL-STATEMENT ()
+ <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
+        <TELL "Nell glances up and directly into the print window. “Not in front of that glass. I put down what I saw. I didn't promise to put my face beside it.” She nods towards the blind's pole in the recess." CR>)
+       (,LH-NELL-SPOKE
+        <TELL "Nell draws her chair a little nearer. “You can tell them where I stood. That doesn't mean you have to tell them where I'm sitting now.”" CR>)
+       (T <SETG LH-NELL-SPOKE T>
+          <TELL "Nell waits for the thin strip of light to stop moving. “I watched from below because that's where I was asked to wait. A glove is what I saw. Someone in a good coat wanted me to remember a gentleman. You can put that down too, if you've room.”" CR>)>
+ <RTRUE>>
+
+<ROUTINE LH-NELL-BAINES-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
+               <TELL "Nell lies one thumb across the other, not to stop them shaking but to stop the window seeing them." CR>)
+              (,LH-NELL-SPOKE
+               <TELL "She has uncrossed her hands. There is a spot of ink on the tip of each forefinger." CR>)
+              (T <TELL "Nell checks the line of light under the blind before she looks you over. Her hands are still." CR>)>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSO ,LH-NELL-BAINES>
+             <EQUAL? ,PRSI ,LH-CRESCENT-WITNESS-TOPIC ,LH-COMMON-TABLE-PROP>>
+        <LH-NELL-STATEMENT>)
+       (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,LH-NELL-BAINES>
+             <EQUAL? ,PRSO ,LH-COMMON-TABLE-PROP>>
+        <COND (<VERB? GIVE>
+               <TELL "She doesn't take the statement. “If it goes anywhere, put it in the witness box on Delivery Stair. I've already signed it once.”" CR>)
+              (T <LH-NELL-STATEMENT>)>)
+       (<VERB? LISTEN>
+        <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT> <TELL "Nell doesn't speak while she can see the window." CR>)
+              (T <TELL "“That's better,” she says quietly. “I can still hear if somebody's coming.”" CR>)>)>>
+
+<ROUTINE LH-KIT-BELL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The crumbs on Kit's drawing board have picked up graphite. He wipes them away with the edge of his hand, then dusts his sleeve." CR>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSO ,LH-KIT-BELL>
+             <EQUAL? ,PRSI ,LH-CRESCENT-WITNESS-TOPIC ,LH-COMMON-TABLE-PROP>>
+        <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
+               <TELL "“I was drawing where a witness could stand,” Kit says. “A face gets the paper bought. It also gets a person recognised in the queue for bread.” He looks down at the board." CR>)
+              (T <TELL "“I can still draw where she stood,” Kit says. He turns the board on its side. “A chair and a window are plenty for that.”" CR>)>)
+       (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,LH-KIT-BELL>
+             <EQUAL? ,PRSO ,LH-COMMON-TABLE-PROP>>
+        <TELL "Kit turns his board over rather than looking at the signature. “Your statement isn't mine to copy. There's a difference between showing the street and giving it a name.” He leaves the paper with you." CR>)>>
+
+<ROUTINE LH-PRINT-BOARD-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
+               <TELL "Four lines mark the arch; one pencilled oval could be used for a face. Kit has not filled it in." CR>)
+              (T <TELL "The board shows the arch and an empty chair. You can see where a person would sit without knowing who." CR>)>)
+       (<VERB? RUB> <TELL "A square of stale bread sits at the edge; it has picked up half a finger-print in graphite." CR>)
+       (<VERB? TAKE> <TELL "Kit lays his palm along the bottom. “The board's mine, please. There isn't anybody's face on it.”" CR>)>>
+
+<ROUTINE LH-FLOOR-GUIDE-F ()
+ <COND (<VERB? EXAMINE> <TELL "The groove is just wide enough to turn a cart wheel, and well outside the view from the print window." CR>)
+       (<VERB? RUB LOOK-INSIDE> <TELL "There is only water in the groove now. You can feel the two raised lips that used to keep a wheel on its way." CR>)>>
+
+<ROUTINE LH-PEWTER-GUTTER-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE> <TELL "Fine brick dust gathers in a fan at the bend. The arcade draws the rain down the wall instead of taking it across the waiting-room step." CR>)
+       (<VERB? LISTEN> <TELL "A drop strikes at the bend where the wall shelters it. The woman in the waiting room could hear somebody coming this way." CR>)>>
+
+<ROUTINE LH-SLOPE-DRAIN-F ()
+ <COND (<VERB? EXAMINE> <TELL "The holes start where the lamp gives out, so the dark way down the steps is not also a wet one." CR>)
+       (<VERB? RUB LOOK-INSIDE> <TELL "Cold iron. There is a single long leaf folded across the lowest hole, where it won't dam the water." CR>)>>
+
+<ROUTINE LH-GAS-MANTLE-F ()
+ <COND (<VERB? EXAMINE> <TELL "The mantle is tucked round the turn where it can't illuminate a face in the court. Someone has fitted a tin wing on the side that points towards Nell." CR>)
+       (<VERB? LISTEN> <TELL "You can just make out the gas over the scrape of your sleeve against the bricks." CR>)>>

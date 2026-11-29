@@ -1,7 +1,7 @@
 The Midnight Ledger
 ===================
 
-70 playable rooms; 89 objects exercised through the parser (76 with two or more verbs).
+76 playable rooms; 98 objects exercised through the parser (81 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -193,6 +193,24 @@ at last. He does not thank you until you are both out under the same rain.
 
 THE END: THE WEIGHT OF THE RECORD
 There is no score and no deadline.
+
+PLAYTEST EXCERPT: What fits through a witness slot
+--------------------------------------------------
+This excerpt starts in Witness Lookout, not at the start of a new game.
+
+> look through slot
+There's only a white seam in the dark. You could swear to the seam, and nothing that
+might be standing behind it.
+
+> tell Nell about slot
+“A sleeve can go by when nobody goes by.” Nell says it once in a question and the
+second time without one. She strikes through her sentence instead of rubbing it away.
+“I'll keep the first copy with the mistake on. If I only leave the right part, it
+looks as if I never said the other.” She takes her pencil round to the copy hatch.
+
+> read draft
+Nell left the draft crossed through once, still legible. At the foot: SEE CORRECTION.
+She hasn't torn it up.
 
 ROOM SAMPLER
 ------------
@@ -445,7 +463,8 @@ Break Room
 ~~~~~~~~~~
 > east
 One accordion shelf spreads the width of the break room so nobody can lean over an
-opened page unseen. Ways lead west to Laundry Steps and north to Window by the Bell.
+opened page unseen. Ways lead west to Laundry Steps and north to Window by the Bell. A
+narrow door leads east to the witness passage.
 
 > examine accordion shelf
 There are stable folds for the people taking turns on the scale. The fold where Ives
@@ -660,7 +679,8 @@ Window Seat Archive
 ~~~~~~~~~~~~~~~~~~~
 > down
 Four private ticks on the cabinet tally end against a grin of missing veneer. Ways
-lead up to Binder's Shelf and north to Faded Bench.
+lead up to Binder's Shelf and north to Faded Bench. A low passage leads east to the
+copy hatch.
 
 > examine cabinet tally
 The cabinet supplies a duplicate for those unable to pay a copy fee. The last tick is
@@ -966,8 +986,73 @@ A closed passage runs southeast toward Release Counter.
 The shutter separates the waiting hall from the morning run; boat hands can see an
 accepted lot when it is ready.
 
+Witness Door
+~~~~~~~~~~~~
+> east
+Handprints have worn a dark band into the wall at the height of a small person's
+shoulder. A pin by the door holds a notice nobody took down when the shift changed.
+The break room is west. You can follow the handprints north to the lookout.
+
+> read door notice
+RUNNERS WAIT AT THE SLOT. When you see a porter cross, write down who it was. In
+smaller type: Only what you saw. A pin goes through the O in Only.
+
+Witness Lookout
+~~~~~~~~~~~~~~~
+> north
+The sight slot is a long cut through the wall at shoulder height. The polished strip
+below it is just wide enough for both elbows. Nell, the junior runner, has set her
+draft statement beside it. She's drawn little squares around two words, leaving just
+enough space to draw a third. The witness door is south. East the wall turns, with
+steps leading behind it.
+
+> read draft statement
+The draft reads I SAW THE PORTER GO OUT. Nell's pencil has gone twice round SAW and
+once round PORTER.
+
+Damp Turn
+~~~~~~~~~
+> east
+The wall turns here; the varnish stops where two wet doorframes meet. The lookout is
+west, and a set of shoe-scraped treads leads down behind the wall.
+
+Shift Stair
+~~~~~~~~~~~
+> down
+Two steps have a polished stripe along the outside edge. Over the stripe someone has
+fitted a short handrail, much lower than an adult needs. The turn is up; the airing
+bay is east.
+
+> examine low handrail
+A smaller handrail was fitted below the old screw holes. From beside it you can see
+the slot from the back, but not a person standing at it.
+
+Airing Bay
+~~~~~~~~~~
+> east
+The air coming through the wall dries the canvas sack they keep over the night staff's
+coats. The cover's hem has been rolled up to form a cuff. A swinging rack holds it
+directly behind the slot. The shift stair is west, and the copy hatch is north.
+
+> examine swinging rack
+A single iron arm carries the wet cover. You can push it flat against the wall or pull
+it back to the slit. There is nothing inside the cuff except the arm.
+
+Copy Hatch
+~~~~~~~~~~
+> north
+At the copy hatch there is a stone ledge at the height of a piece of paper, not a
+face. The archive is west. The airing bay is south. Nell stands with ink on the side
+of her hand where she steadied it.
+A corrected witness copy is on the copy ledge.
+
+> examine ledge
+A shallow groove catches papers before they slip inward. From here, you can reach a
+copy without seeing anyone bent over the page behind it.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/the-midnight-ledger/test/test_walkthrough_annexes.lua
   books/the-midnight-ledger/test/test_walkthrough_register.lua
   books/the-midnight-ledger/test/test_walkthrough_regressions.lua
   books/the-midnight-ledger/test/test_walkthrough_story.lua
+  books/the-midnight-ledger/test/test_walkthrough_witness_passage.lua

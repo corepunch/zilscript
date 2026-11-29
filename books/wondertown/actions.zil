@@ -1,6 +1,7 @@
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX PLAY WITH OBJECT = V-PLAY>
 <SYNTAX FIT OBJECT (HELD HAVE) ON OBJECT = V-PUT-ON PRE-PUT>
+<SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
 
 ; === CUSTOM SYNTAX ===
 
@@ -170,7 +171,7 @@
            <TELL " Everything smells of rust and cold snow. Clock Square is back to the north.">
            <COND (,CART-MOVED <TELL " An iron gate to the east stands open now." CR>)
                  (T <TELL " An iron gate leads east, but the way is blocked." CR>)>
-        <TELL "The bright scraps lie over a dry run beneath the yard. You can climb down to where toys' loose joints get mended." CR>)>>
+        <TELL "The bright scraps lie over a dry run beneath the yard. You can climb down to where toys' loose joints get mended. A broad stair with one small step goes west." CR>)>>
 
 "The doll head lies INVISIBLE in the scrap piles until Pip searches them."
 
@@ -3793,3 +3794,114 @@ coat, and the pages in his handwriting."
            (T
             <SCENE "heart.silent"
                    "The vast silent heart chamber, toys waiting in the shadows.">)>)>>
+
+;"The tray changes thresholds with the weight itself. It gives Purl a choice."
+<ROUTINE WT-BENCH-RAISED? () <IN? ,WT-BRASS-REEL ,WT-COUNTER-CUP>>
+
+<ROUTINE WT-BENCH-TO-WINDOW ()
+ <COND (<WT-BENCH-RAISED?> <RETURN ,WT-PORTER-WINDOW>)
+       (T <TELL "The delivery sill is above the bench. The counterweight cup can raise it." CR> <RFALSE>)>>
+
+<ROUTINE WT-WINDOW-TO-BENCH ()
+ <COND (<WT-BENCH-RAISED?> <RETURN ,WT-PORTER-BENCH>)
+       (T <TELL "The near edge of the bench is well below the sill. Use the spare apron and the side door." CR> <RFALSE>)>>
+
+<ROUTINE WT-BENCH-TO-REST ()
+ <COND (<NOT <WT-BENCH-RAISED?>> <RETURN ,WT-GROUND-REST>)
+       (T <TELL "Pip can see the carpet, but it is too far below the raised bench to step down. The paw passage goes around." CR> <RFALSE>)>>
+
+<ROUTINE WT-REST-TO-BENCH ()
+ <COND (<NOT <WT-BENCH-RAISED?>> <RETURN ,WT-PORTER-BENCH>)
+       (T <TELL "The bench is above Pip's reach. The low paw passage stays open." CR> <RFALSE>)>>
+
+<ROUTINE WT-PORTER-BENCH-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A slatted bench tray pivots over a central pin. A counterweight cup hangs off the far end. South is the stair and west is the paw passage.">
+        <COND (<WT-BENCH-RAISED?> <TELL " The bench reaches the high delivery sill to the northeast. The carpet to the east is too far down.">)
+              (T <TELL " The bench lies level with the ground rest to the east. The delivery sill is high to the northeast.">)>
+        <CRLF>)>>
+
+<ROUTINE WT-PORTER-TRAY-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The slats and the cup are on opposite sides of the pin. Weight in the cup presses one end down and lifts the slats to the sill." CR> <RTRUE>)
+       (<VERB? LOOK-UNDER>
+        <TELL "Two wooden stops limit its swing. The bench can't fall into the gap, or rise higher than the delivery sill." CR> <RTRUE>)
+       (<VERB? PUSH MOVE>
+        <TELL "The tray tilts under Pip's hand and settles when he lets go. It needs a weight that can stay in the cup." CR> <RTRUE>)>>
+
+<ROUTINE WT-COUNTER-CUP-F ()
+ <COND (<AND <EQUAL? ,PRSI ,WT-COUNTER-CUP> <VERB? PUT PUT-ON>>
+        <COND (<AND <EQUAL? ,PRSO ,WT-BRASS-REEL> <HELD? ,PRSO>>
+               <MOVE ,WT-BRASS-REEL ,WT-COUNTER-CUP>
+               <TELL "The brass reel seats in the cup. The near edge rises gently until the slats meet the high sill." CR>
+               <COND (<IN? ,WT-PURL ,WT-PORTER-BENCH>
+                      <TELL "Purl spreads both paws flat. “I can deliver things up here. That doesn't mean I want to stay up here.”" CR>)>)
+              (T <TELL "That won't seat in the round cup. It would be all too easy to lose it in the gap." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE>
+        <COND (<WT-BENCH-RAISED?> <TELL "The reel sits right against the inside wall. The cup holds the far end down." CR>)
+              (T <TELL "The round base is the width of a reel. A square thing would have to sit on its edge." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE WT-BRASS-REEL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "It is heavier than an empty spool. The shallow rim would sit flat in a round cup instead of rolling off." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "The cord lies in its own worn groove; there is no loose loop to catch a paw." CR> <RTRUE>)
+       (<AND <VERB? TAKE> <IN? ,WT-BRASS-REEL ,WT-COUNTER-CUP>>
+        <MOVE ,WT-BRASS-REEL ,WINNER>
+        <TELL "Pip lifts the reel out. The bench sinks until the near edge meets the carpet again." CR> <RTRUE>)>>
+
+<ROUTINE WT-PURL-DESC (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
+               <TELL "Purl has tucked one paper paw under the carpet. The other is still out, as though he has not quite decided to stop working." CR>)
+              (<WT-BENCH-RAISED?>
+               <TELL "Purl holds the high edge with one flat paw and looks at the carpet without leaning over." CR>)
+              (T <TELL "Purl stands at the end of the slats, rocking once from heel to toe as he tries the ground." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE WT-PURL-F ()
+ <COND (<AND <VERB? SHOW> <EQUAL? ,PRSI ,WT-PURL> <EQUAL? ,PRSO ,WT-BRASS-REEL>>
+        <TELL "Purl taps the round base with a paper forefinger. “That's a fine weight. Only one part of this bench needs to get lower when you put it down.”" CR> <RTRUE>)
+       (<AND <VERB? GIVE GIVE-TO> <EQUAL? ,PRSI ,WT-PURL> <EQUAL? ,PRSO ,WT-BRASS-REEL>>
+        <TELL "Purl holds up both paws. “I've carried enough today. If you want it to move the bench, put it in the cup yourself.”" CR> <RTRUE>)
+       (<VERB? EXAMINE>
+        <TELL "Purl is folded from an old delivery list. Half a dozen names run across his white back, and there is one fold right through his own." CR> <RTRUE>)
+       (<VERB? TAKE RUB>
+        <TELL "Purl takes half a step back. “I can carry a parcel. I don't want to be the parcel.”" CR> <RTRUE>)
+       (<VERB? TELL>
+        <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
+               <TELL "Purl glances toward the window, then tucks his second paw under the carpet. “It can wait till morning. There'll still be letters.”" CR>)
+              (<WT-BENCH-RAISED?>
+               <TELL "Purl speaks without letting go of the slats. “The sill is fine for the letters. What I'd like is some ground with nothing underneath it.”" CR>)
+              (T <MOVE ,WT-PURL ,WT-GROUND-REST>
+                 <TELL "Purl puts one foot on the carpet, then the other. “I can stop here without falling short of anything.” He goes off toward the peg under his own power." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE WT-PAW-SILL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The sill has a wide place for a parcel and a narrow place for the toes of someone passing it through." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "A cold crescent is worn where a paper paw used to rest while it waited for an answer." CR> <RTRUE>)>>
+
+<ROUTINE WT-COAT-PEG-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The hook is strong enough for a paper coat, and the end is soft where someone folded it over to keep it from tearing." CR> <RTRUE>)>>
+
+<ROUTINE WT-AIRY-APRON-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "Under the apron the light goes honey-colored. There is room for a child or a paper hare, but nothing hidden on the floor." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "The newer stitches are hard to find until Pip rubs the hem from underneath." CR> <RTRUE>)>>
+
+<ROUTINE WT-PAW-RIDGES-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The marks follow the ground around the pivot. Somebody wore them in by leaving room for the bigger feet." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "The ridges feel like the inside of the worn yellow pencil tray at home." CR> <RTRUE>)>>
+
+<ROUTINE WT-SHORT-STEP-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Somebody cut a smaller step into the big one without taking away the place a big foot needs." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "The smaller step is polished all the way up the inside." CR> <RTRUE>)>>
+
+<ROUTINE V-SHOW ()
+ <TELL "Pip holds " THE ,PRSO " up for " THE ,PRSI ". It does not change hands." CR>
+ <RTRUE>>

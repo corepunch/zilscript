@@ -1406,7 +1406,9 @@
 <ROUTINE BWD-AFTERMATH ()
  <COND (,BWD-RIDGE-SENT <TELL "The people from the ridge shelters use two knocks to find each other at the door." CR>)>
  <COND (,BWD-BEDDING-SENT <TELL "Ren and her grandfather step across carrying one bundle by its two corners." CR>)>
- <COND (,BWD-WITNESS-SENT <TELL "The Worldship no longer answers for the people. It has left enough silence after each call for someone to say no." CR>)>>
+ <COND (,BWD-WITNESS-SENT <TELL "The Worldship no longer answers for the people. It has left enough silence after each call for someone to say no." CR>)>
+ <COND (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>
+        <TELL "Before he crosses, Tavi sets the horse on the threshold and lets Lina push it through first." CR>)>>
 
 <ROUTINE BWD-CHOICES ()
  <COND (<AND <EQUAL? ,HERE ,RIDGE> ,BW-SHIELD> <CHOICE "bwd.ridge.east" "Visit the shelter passages" "east" ,CHOICE-RETURN 66>)
@@ -2023,3 +2025,141 @@
  <SHEET-IDENTITY .NAME <TAKE-OUTPUT>>
  <EXPORT-SHEET-RANKS ,HERO>
  <RTRUE>>
+
+;"The old parcel shelf: a high hatch and a lower return, with one real toy."
+
+<SYNTAX ROLL OBJECT (HELD CARRIED ON-GROUND IN-ROOM) = V-BW-ROLL>
+<ROUTINE V-BW-ROLL () <COND (<NOT <PRE-MOVE>> <V-MOVE>)>>
+
+
+<ROUTINE BW-COUNTER-SHELF-F (R)
+ <COND (<AND <EQUAL? .R ,M-BEG> <VERB? TAKE>
+             <EQUAL? ,PRSO ,BW-TIN-HORSE> <IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
+             <NOT <FSET? ,BW-PARCEL-HATCH ,OPENBIT>>>
+        <TELL "The bars are too close. Balance the hatch with the dish or head down to the return tray." CR>)
+       (<EQUAL? .R ,M-LOOK>
+        <TELL "A barred parcel hatch is built into the height of the old counter. Its hinge is linked to a shallow dish on a sliding arm.">
+        <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT> <TELL " The hatch stands open.">)>
+        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
+               <TELL " A tin horse has rolled in far enough that one wheel still catches the light.">)>
+        <TELL " The parcel arch is west. A passage lined with claim tags is east. A short stair goes down to the return tray." CR>)>>
+
+<ROUTINE BW-SHORT-BENCH-F (R)
+ <COND (<AND <EQUAL? .R ,M-BEG> <VERB? TAKE> <EQUAL? ,PRSO ,BW-TIN-HORSE>
+             <IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>>
+        <TELL "He's on his way to give it back. No need to take it away again." CR>)
+       (<EQUAL? .R ,M-LOOK>
+        <TELL "The short bench was meant for two people and a parcel. Tavi ">
+        <COND (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>
+               <TELL "has left the other half clear for his neighbor. He keeps one hand on the tin horse where it stands on the bench.">)
+              (T <TELL "sits at one end with his coat folded on his lap. He won't put it on yet.">)>
+        <TELL " The village commons is east, the old tags north, and the return tray west." CR>)>>
+
+<ROUTINE BW-PARCEL-SCALE-F ()
+ <COND (<VERB? EXAMINE LOOK-ON SEARCH>
+        <COND (<IN? ,BW-PARCEL-WEIGHT ,BW-PARCEL-SCALE>
+               <TELL "The little iron weight and the brass counter balance. Nobody thought to take the weight when they closed the station." CR>)
+              (T <TELL "With the square weight gone, the pan is too light to touch its stop." CR>)>)
+       (<VERB? TOUCH FIDDLE RUB> <TELL "The edges are cold except where a thumb used to steady the pan." CR>)>>
+
+<ROUTINE BW-PARCEL-WEIGHT-F ()
+ <COND (<VERB? EXAMINE> <TELL "There is a raised square on the bottom, the size of the seat on the hatch's balance dish." CR>)
+       (<AND <EQUAL? ,PRSO ,BW-PARCEL-WEIGHT> <VERB? TAKE>
+             <IN? ,BW-PARCEL-WEIGHT ,BW-HATCH-DISH> <FSET? ,BW-PARCEL-HATCH ,OPENBIT>>
+        <TELL "Close the hatch first. It will drop hard if you lift the weight now." CR>)>>
+
+<ROUTINE BW-PARCEL-HATCH-F ()
+ <COND (<EQUAL? ,PRSI ,BW-PARCEL-HATCH>
+        <COND (<VERB? PUT PUT-ON> <TELL "The shelf narrows behind the hatch. Better not send any more parcels in after the horse." CR>)>)
+       (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
+               <TELL "The tin horse has rolled onto the sloping bed. Its near wheel is too far back to touch through the bars." CR>)
+              (T <TELL "There is nothing left on the sloping bed." CR>)>
+        <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT> <TELL "The weight on the dish is holding the hatch open." CR>)
+              (T <TELL "The hatch is heavy. The dish's arm lifts it when a weight pulls the far end down." CR>)>)
+       (<VERB? OPEN PULL RAISE>
+        <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT> <TELL "It is already open." CR>)
+              (<NOT <IN? ,BW-PARCEL-WEIGHT ,BW-HATCH-DISH>>
+               <TELL "You lift a corner, but the full weight of the shutter comes back at you. Fit the iron parcel weight into the dish to counter it." CR>)
+              (T <FSET ,BW-PARCEL-HATCH ,OPENBIT>
+                 <TELL "The dish sinks and the hatch lifts clear. The opening is wide enough for both hands." CR>)>)
+       (<VERB? CLOSE LOWER>
+        <COND (<NOT <FSET? ,BW-PARCEL-HATCH ,OPENBIT>> <TELL "The hatch is closed already." CR>)
+              (T <FCLEAR ,BW-PARCEL-HATCH ,OPENBIT> <TELL "You guide the hatch onto its ledge. The shallow dish comes free." CR>)>)>>
+
+<ROUTINE BW-HATCH-DISH-F ()
+ <COND (<EQUAL? ,PRSI ,BW-HATCH-DISH>
+        <COND (<VERB? PUT PUT-ON BW-FIT>
+               <COND (<EQUAL? ,PRSO ,BW-PARCEL-WEIGHT>
+                      <MOVE ,PRSO ,BW-HATCH-DISH>
+                      <TELL "The raised square fits the dish. It lowers a little, taking up the slack in the hatch arm." CR>)
+                     (T <TELL "That won't sit flat in the square recess. You keep it in your hand." CR>)>)>)
+       (<VERB? EXAMINE TOUCH FIDDLE RUB SEARCH>
+        <TELL "The dish has a square recess, polished in exactly the shape of the old parcel weight." CR>)>>
+
+<ROUTINE BW-TIN-HORSE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "One wheel was mended with a loop of wire. Two different hands painted the mane: one neat streak and three little dabs over the edge." CR>)
+       (<VERB? WIND TURN BW-TURN MOVE BW-ROLL TOUCH FIDDLE RUB>
+        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
+               <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT>
+                      <TELL "One light touch turns its wheels. Better pick it up before it rolls again." CR>)
+                     (T <TELL "You can see the small wire wheel, but your fingers can't pass the bars." CR>)>)
+              (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH> <TELL "Tavi moves his hand to the far side of the horse so it won't roll off the bench." CR>)
+              (T <TELL "One wheel clicks on every turn. You know when its bad side comes round without having to watch." CR>)>)>>
+
+<ROUTINE BW-PARCEL-TRAY-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE LOOK-ON>
+        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-TRAY>
+               <TELL "The tin horse rests on the felt, facing the wrong end of the tray." CR>)
+              (T <TELL "A parcel landing here would travel just far enough to meet the roll of felt, not fall over the far edge." CR>)>)
+       (<VERB? TOUCH FIDDLE RUB KNOCK> <TELL "You hear the brush of felt where you'd expect a wooden knock." CR>)>>
+
+<ROUTINE BW-PARCEL-SLIDER-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "The slider runs the length of the shelf. Pulling it toward you tips the high parcel bed into the return tray." CR>)
+       (<VERB? PULL MOVE>
+        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
+               <MOVE ,BW-TIN-HORSE ,BW-PARCEL-TRAY>
+               <TELL "The board comes toward you with a dry scrape. Click, click, click: the little horse rolls down the empty parcel bed and stops on the felt." CR>)
+              (T <TELL "The board dips and returns. There is nothing left on the parcel bed to tip out." CR>)>)
+       (<VERB? PUSH>
+        <TELL "It goes flush with the wall. The handle stays out so you can pull the board toward you." CR>)>>
+
+<ROUTINE BW-LOAN-ARROW-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "The arrow is painted on the underside of each tread so a person coming down with a parcel can read it. Under the point: RETURNS." CR>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "The white edges feel like salt on a coat cuff." CR>)>>
+
+<ROUTINE BW-CLAIM-CLIPS-F ()
+ <COND (<VERB? EXAMINE READ SEARCH>
+        <TELL "Below one place in the list, someone has added a little horse with four uneven legs. The name beside it is TAVI. An arrow points down the passage toward the bench." CR>)
+       (<VERB? TOUCH FIDDLE RUB PULL>
+        <TELL "An empty clip springs shut. People took the tags with them this time instead of leaving them for the next train." CR>)>>
+
+<ROUTINE BW-TAVI-RETURN ()
+ <MOVE ,BW-TIN-HORSE ,BW-TAVI-BENCH>
+ <TELL "Tavi turns the horse round so it faces him on its own wheels. “Lina only lent it to me till dinner. She'll know why I'm late when she sees the wheel.” He puts on his coat at last." CR>>
+
+<ROUTINE BW-TAVI-F ()
+ <COND (<AND <EQUAL? ,PRSI ,BW-TAVI> <VERB? GIVE>>
+        <COND (<EQUAL? ,PRSO ,BW-TIN-HORSE> <BW-TAVI-RETURN>)
+              (T <TELL "Tavi checks your hand, then the floor behind you. “Not mine. I'm waiting for something I borrowed.”" CR>)>)
+       (<VERB? OPEN CLOSE SEARCH>
+        <TELL "Tavi moves his hands closer together. “What are you doing?”" CR>)
+       (<VERB? EXAMINE TALK TELL ASK HELLO ANSWER LISTEN>
+        <COND (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>
+               <TELL "“Do you think she'll want to race it before dinner?” Tavi rolls the horse across one knee and stops it before it reaches the edge." CR>)
+              (T <TELL "“Lina let me take her horse while she packed. It went down the old parcel shelf.” Tavi squeezes the corners of his coat. “I don't want her to think I stopped looking.”" CR>)>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
+
+<ROUTINE BW-TAVI-BENCH-F ()
+ <COND (<AND <EQUAL? ,PRSI ,BW-TAVI-BENCH> <EQUAL? ,PRSO ,BW-TIN-HORSE>
+             <VERB? PUT PUT-ON BW-FIT>> <BW-TAVI-RETURN>)
+       (<VERB? EXAMINE>
+        <TELL "Old felt in the seat keeps small round things from rolling. There's room at the other end." CR>)
+       (<VERB? SIT ENTER BOARD CLIMB-ON>
+        <COND (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>
+               <TELL "Tavi slides over to leave one clear spot in the felt, a handspan from the horse." CR>)
+              (T <TELL "The boy shifts his feet so that you can sit. For a moment you both watch the passage in case somebody comes looking." CR>)>)>>

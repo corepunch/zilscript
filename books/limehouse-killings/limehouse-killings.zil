@@ -27,6 +27,6 @@
 
 ;"Book-specific overrides"
 
-<GLOBAL SNAPSHOT-LAYOUT "limehouse-killings:dungeon-actions-1">
+<GLOBAL SNAPSHOT-LAYOUT "limehouse-killings:covered-crescent-1">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

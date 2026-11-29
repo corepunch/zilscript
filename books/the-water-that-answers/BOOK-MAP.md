@@ -23,12 +23,16 @@ A station abandoned nineteen years ago asks for Gate Four to be opened. Preserve
 | Outside Witness Network | Up from `PUMP-LANDING` to `WT-SIGNAL-SHELTER`. Working and surviving human witnesses are part of the story, not replacements for the tape. |
 | The Old Public Line | The billing-room district and the bypass stair connect the paper record to the old circuit. The lead plate states the three checks for the return vane; the vane sends the warning toward the shelter rather than forwarding the voice. |
 
+**Quay tally (optional).** Boat Office, Boathouse, and Dispatch Alcove all lead into this seven-room loop. The board is legible from the quay only while mounted; the slit gives sight, not reach. Risa moves between Quay Turn and Cup Step according to the visible face.
+
 ## State and boundaries
 
 - `HAVE-MARKER` is the only proof required to finish the short case. `EVIDENCE-CHECK` is a one-cell attempt record rather than repeatable d100 farming. `REPORT-DETAIL`, `LOUD`, `RESPONSE-LOGGED` and `CALLED-PARTNER` describe optional observations or their cost.
 - `WT-CHART-READ` gates electrical isolation. A numbered shunt in hand proves the island return (`WT-PROVEN`). The warning and isolation allow the manual release (`WT-RELEASED`). Reading the lead plate plus isolation, local proof and release permits `WT-DIVERTED`. These operations don't use character checks.
 - `WT-MAP-COPY` and `WT-SIGNED` are independent proofs. The physical name patch from the washdown rack is needed for the latter, rather than merely hearing a name. In the current phone epilogue the redirected-return clause takes precedence over the survey clause; the signed name may appear alongside either.
 - Doctor, reporter and mechanic are still available at the case file before any investigation. They share the base clue and physical routes but interpret optional corroboration differently. Composure affects reactions and advice, not whether the telephone accepts the work order.
+
+- The real board must be on `WT-TALLY-HOOKS` with `WT-BOARD-ASHORE` true for its optional note. `WT-TALLY-BOARD-F`, `WT-QUAY-SLIT-F` and `WT-UPDATE-QUAY` keep orientation, visibility and position consistent. This never sets `HAVE-MARKER`, `WT-PROVEN`, `WT-DIVERTED` or `WT-SIGNED`. Test the [native scope](test/test-object-quay-tally.zil) and [report route](test/test_walkthrough_quay_tally.lua).
 
 ## Where to edit
 

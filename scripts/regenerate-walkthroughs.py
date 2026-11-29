@@ -41,6 +41,29 @@ OPTIONAL_SCENES = {
 # Editorial cuts of existing native playtests, not alternative scripted routes.
 # Markers are inclusive: select a continuous stretch of the real transcript.
 PLAYTEST_EXCERPTS = {
+    "the-water-that-answers": (
+        ("Read the word from the quay", "quay_tally", "close hooks", "read sight slit"),
+    ),
+
+    "blackwood-horror": (
+        ("Quieten the partition, then listen", "visiting_passage", "put clog in partition", "listen"),
+    ),
+    "last-door-of-battleworld": (
+        ("The parcel shelf from above", "parcel_shelf", "open hatch", "take weight"),
+    ),
+    "limehouse-killings": (
+        ("Let Nell speak out of sight", "crescent", "lower canvas blind", "show sealed statement to nell"),
+    ),
+    "silent-vector": (
+        ("Cross the ward pressure cut", "pressure_cut", "turn bypass", "touch diaphragm"),
+    ),
+    "the-midnight-ledger": (
+        ("What fits through a witness slot", "witness_passage", "look through slot", "read draft"),
+    ),
+    "wondertown": (
+        ("A porter and two bench heights", "porter_bench", "show reel to purl", "take reel"),
+    ),
+
     "blackout-at-meridian": (
         ("A cot over the tool hatch", "underbridge", "look under cot", "get off cot"),
     ),

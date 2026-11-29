@@ -80,6 +80,7 @@
       (IN ROOMS)
       (DESC "Patient Ward")
       (ACTION PATIENT-WARD-FCN)
+      (EAST TO BH-VISIT-APRON)
       (WEST TO SANITARIUM-ENTRANCE)
       (NORTH TO MORGUE IF CHAINS-CUT-FLAG ELSE "The heavy door at the far end is still bound shut.")
       (FLAGS RLANDBIT ONBIT)>
@@ -217,6 +218,7 @@
       (IN ROOMS)
       (DESC "Overgrown Garden")
       (ACTION OVERGROWN-GARDEN-FCN)
+      (WEST TO BH-VISIT-PORCH)
       (SOUTH TO CAFETERIA)
       (EAST PER BLACKWOOD-GARDEN-PASSAGE)
       (NORTH TO CHAPEL IF CHAPEL-UNLOCKED ELSE "The chapel door is locked.")
@@ -233,6 +235,41 @@
       (GLOBAL TOPIC-MORDECAI TOPIC-TREATMENT TOPIC-IDENTITY TOPIC-SANITARIUM TOPIC-CHAPEL)>
 
 ; === Service road, workrooms, and gardens ===
+
+<ROOM BH-VISIT-APRON
+ (IN ROOMS) (DESC "Visiting Apron") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The glass ends at a line of uncovered nailheads. The last bed can see straight up the narrow visiting passage. The ward is west, a cobbled recess north, and a little shoe room east.")
+ (WEST TO PATIENT-WARD) (NORTH TO BH-VISIT-COBBLES) (EAST TO BH-VISIT-SHOES)>
+
+<ROOM BH-VISIT-COBBLES
+ (IN ROOMS) (DESC "Cobbled Recess") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Pebbles set on edge would rasp under hard shoes. At one end a band of oak is worn down into a cradle the length of a hand. The apron is south; the listening bench lies east.")
+ (SOUTH TO BH-VISIT-APRON) (EAST TO BH-VISIT-BENCH)>
+
+<ROOM BH-VISIT-SHOES
+ (IN ROOMS) (DESC "Shoe Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "There are two shoe shelves, both too low for a grown person reaching without looking. The apron is west. A listening bench is north and a narrow leaf hangs east.")
+ (WEST TO BH-VISIT-APRON) (NORTH TO BH-VISIT-BENCH) (EAST TO BH-VISIT-HINGE)>
+
+<ROOM BH-VISIT-BENCH
+ (IN ROOMS) (DESC "Listening Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A bench straddles the wall instead of facing it. The paint below is rubbed to plaster where a person could sit with both legs turned to the side. The cobbled recess is west, the shoe room south and the hinge southeast.")
+ (WEST TO BH-VISIT-COBBLES) (SOUTH TO BH-VISIT-SHOES) (SE TO BH-VISIT-HINGE)>
+
+<ROOM BH-VISIT-HINGE
+ (IN ROOMS) (DESC "Weighted Leaf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The edge of a wooden partition drags a pale half-circle across the floor. It is possible to go around its foot, to Hush Sill east. The shoe room is west and the listening bench northwest.")
+ (WEST TO BH-VISIT-SHOES) (NW TO BH-VISIT-BENCH) (EAST TO BH-VISIT-SILL)>
+
+<ROOM BH-VISIT-SILL
+ (IN ROOMS) (DESC "Hush Sill") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A pine sill projects just far enough for two palms from opposite sides to rest on the same length of wood. The weighted leaf is west and a covered porch is east.")
+ (WEST TO BH-VISIT-HINGE) (EAST TO BH-VISIT-PORCH)>
+
+<ROOM BH-VISIT-PORCH
+ (IN ROOMS) (DESC "Rain Porch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Rain from the open eaves taps the flagstone in the outline of a mat somebody took away. The sill is west and the overgrown garden east.")
+ (WEST TO BH-VISIT-SILL) (EAST TO OVERGROWN-GARDEN)>
 
 <ROOM BH-TICKET-LODGE
  (IN ROOMS) (DESC "Ticket Lodge") (FLAGS RLANDBIT ONBIT)
@@ -1885,3 +1922,39 @@
 <OBJECT BH-BACK-WALL-PROP
  (IN BH-BACK-WALL) (DESC "wooden brace") (SYNONYM BRACE) (ADJECTIVE WOODEN)
  (FLAGS NDESCBIT) (ACTION BH-BACK-WALL-PROP-F)>
+
+;"Visiting passage fixtures. The leaf holds materials; it is not an exit door."
+<OBJECT BH-VISIT-NAILS (IN BH-VISIT-APRON) (DESC "bare nailheads")
+ (SYNONYM NAILHEADS NAILS HEADS) (ADJECTIVE BARE)
+ (FLAGS NDESCBIT PLURALBIT) (ACTION BH-VISIT-NAILS-F)>
+
+<OBJECT BH-VISIT-OAK (IN BH-VISIT-COBBLES) (DESC "oak handhold")
+ (SYNONYM HANDHOLD OAK HOLD) (ADJECTIVE WORN OAK)
+ (FLAGS NDESCBIT) (ACTION BH-VISIT-OAK-F)>
+
+<OBJECT BH-VISIT-SHELF (IN BH-VISIT-SHOES) (DESC "shelves")
+ (SYNONYM SHELF SHELVES RACK)
+ (FLAGS NDESCBIT PLURALBIT) (ACTION BH-VISIT-SHELF-F)>
+
+<OBJECT BH-VISIT-CLOG (IN BH-VISIT-SHOES) (DESC "child's clog")
+ (SYNONYM CLOG SHOE FOOTWEAR) (ADJECTIVE CHILD SMALL)
+ (FLAGS TAKEBIT) (SIZE 2)
+ (FDESC "One felt clog has been turned on its side so the hard sole stays clear of the shelf.")
+ (ACTION BH-VISIT-CLOG-F)>
+
+<OBJECT BH-VISIT-SEAT (IN BH-VISIT-BENCH) (DESC "bench")
+ (SYNONYM BENCH SEAT)
+ (FLAGS NDESCBIT) (ACTION BH-VISIT-SEAT-F)>
+
+<OBJECT BH-VISIT-LEAF (IN BH-VISIT-HINGE) (DESC "wooden partition")
+ (SYNONYM PARTITION LEAF PANEL) (ADJECTIVE WOODEN)
+ (FLAGS CONTBIT OPENBIT) (CAPACITY 4)
+ (DESCFCN BH-VISIT-LEAF-DESC) (ACTION BH-VISIT-LEAF-F)>
+
+<OBJECT BH-VISIT-PINE (IN BH-VISIT-SILL) (DESC "sill of pine")
+ (SYNONYM SILL PINE LEDGE)
+ (FLAGS NDESCBIT) (ACTION BH-VISIT-PINE-F)>
+
+<OBJECT BH-VISIT-MAT (IN BH-VISIT-PORCH) (DESC "dry rectangle")
+ (SYNONYM RECTANGLE MAT OUTLINE STONE) (ADJECTIVE DRY BARE)
+ (FLAGS NDESCBIT) (ACTION BH-VISIT-MAT-F)>

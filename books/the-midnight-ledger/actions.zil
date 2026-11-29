@@ -82,6 +82,8 @@
 
 <ROUTINE MIVES-F ()
  <COND
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,LDG-NELL-COPY>>
+   <LDG-IVES-READ-COPY> <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,MCOAT ,MPOCKETS>>
    <TELL "“One piece of chalk for a whole shift.” Ives holds finger and thumb an inch apart. “If I'd taken the crate apart, don't you think I'd have had more than that in my pockets?”" CR>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,MRADIATOR>>
@@ -280,6 +282,10 @@
   (<VERB? EXAMINE> <TELL "Turning this tab would record that Orr removed the astrolabe. Venn waits for you to turn it, if that is your finding. The mark would put the loss on Orr and make him answer for it." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <SETG CASE-DONE T>
     <TELL "Orr signing out of the registry proved nothing on its own. The key, the unbroken dispatch mark and the missing eleven pounds prove enough. Without a word, Orr draws the long brass instrument out of his document sleeve and lays it on the table, as neatly as if he were entering it in a column. Ives takes his coat down from the wall at last. He does not thank you until you are both out under the same rain." CR CR> <LDG-RETURN-DETAIL>
+    <COND (,LDG-IVES-HEARD-COPY
+           <COND (<HELD? ,LDG-NELL-COPY>
+                  <TELL "Under the awning he asks if you would read Nell's last line aloud. He keeps walking while you do, so you have to go with him." CR CR>)
+                 (T <TELL "Under the awning he asks if you remember Nell's last line. He waits while you fit the words back in their old order." CR CR>)>)>
     <COND (,LDG-IMPRESSION-FILED <TELL "Tomorrow the recovered instrument and your authenticated pulse impression will sit side by side. Nobody will be able to call the time a matter of opinion again." CR CR>)>
     <TELL "THE END: THE WEIGHT OF THE RECORD" CR> <FINISH>)
     (T <TELL "No finding is available yet." CR>)>)>>
@@ -1386,7 +1392,8 @@
    <CHOICE "ldg.crew.4.examine" "Inspect the accordion shelf" "examine accordion shelf" ,CHOICE-INVESTIGATE 93>
    <CHOICE "ldg.crew.4.act" "Open the accordion shelf" "open accordion shelf" ,CHOICE-INTERACT 91>
    <CHOICE "ldg.crew.4.west" "Go west to Laundry Steps" "west" ,CHOICE-RETURN 85>
-   <CHOICE "ldg.crew.4.north" "Go north to Window by the Bell" "north" ,CHOICE-RETURN 85>)
+   <CHOICE "ldg.crew.4.north" "Go north to Window by the Bell" "north" ,CHOICE-RETURN 85>
+   <CHOICE "ldg.crew.4.east" "Go east to Witness Door" "east" ,CHOICE-RETURN 85>)
   (<EQUAL? ,HERE ,LDG-CREW-5>
    <CHOICE "ldg.crew.5.examine" "Inspect the enamel lid" "examine enamel lid" ,CHOICE-INVESTIGATE 93>
    <CHOICE "ldg.crew.5.act" "Open the enamel lid" "open enamel lid" ,CHOICE-INTERACT 91>
@@ -1497,7 +1504,8 @@
    <CHOICE "ldg.file.7.examine" "Inspect the cabinet tally" "examine cabinet tally" ,CHOICE-INVESTIGATE 93>
    <CHOICE "ldg.file.7.act" "Rub the cabinet tally" "rub cabinet tally" ,CHOICE-INTERACT 91>
    <CHOICE "ldg.file.7.up" "Go up to Binder's Shelf" "up" ,CHOICE-RETURN 85>
-   <CHOICE "ldg.file.7.north" "Go north to Faded Bench" "north" ,CHOICE-RETURN 85>)
+   <CHOICE "ldg.file.7.north" "Go north to Faded Bench" "north" ,CHOICE-RETURN 85>
+   <CHOICE "ldg.file.7.east" "Go east to Copy Hatch" "east" ,CHOICE-RETURN 85>)
   (<EQUAL? ,HERE ,LDG-FILE-8>
    <CHOICE "ldg.file.8.examine" "Inspect the empty name line" "examine empty name line" ,CHOICE-INVESTIGATE 93>
    <CHOICE "ldg.file.8.act" "Feel the empty name line" "touch empty name line" ,CHOICE-INTERACT 91>
@@ -1671,3 +1679,137 @@
    <CHOICE "ldg-file-9.through" "Take the northeast passage to Staff Postroom" "northeast" ,CHOICE-RETURN 84>)  (<AND <EQUAL? ,HERE ,LDG-CREW-8> ,LDG-FILE-6-USED>
    <CHOICE "ldg-crew-8.through" "Take the southwest passage to Arbitrator’s Return" "southwest" ,CHOICE-RETURN 84>)
 >>
+
+;"The cuff in the slot belongs to a cover, not the coat in evidence."
+<GLOBAL LDG-SAW-CUFF <>>
+<GLOBAL LDG-TRIED-RACK <>>
+<GLOBAL LDG-IVES-HEARD-COPY <>>
+
+<ROUTINE LDG-WITNESS-NOTICE-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "RUNNERS WAIT AT THE SLOT. When you see a porter cross, write down who it was. In smaller type: Only what you saw. A pin goes through the O in Only." CR>)
+       (<VERB? RUB> <TELL "The rain has lifted one corner. Only the wet underside is still white." CR>)
+       (<VERB? TAKE> <TELL "You leave the notice where the next runner could read it." CR>)>>
+
+<ROUTINE LDG-WITNESS-LOOKOUT-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <TELL "The sight slot is a long cut through the wall at shoulder height. The polished strip below it is just wide enough for both elbows.">
+        <COND (<IN? ,LDG-NELL ,HERE>
+               <TELL " Nell, the junior runner, has set her draft statement beside it. She's drawn little squares around two words, leaving just enough space to draw a third.">)
+              (T <TELL " Nell has left the strip clear, with the old draft lying beside it.">)>
+        <TELL " The witness door is south. East the wall turns, with steps leading behind it." CR>)>>
+
+<ROUTINE LDG-WITNESS-SLOT-F ()
+ <COND (<AND <EQUAL? ,HERE ,LDG-SHIFT-STAIR> <VERB? EXAMINE LOOK-INSIDE LOOK-THROUGH>>
+        <TELL "From the back the slot is a narrow cut at the top of a much broader open bay. You can see light but not whoever pressed their face into it. To reach the bay floor, go east." CR>)
+       (<VERB? EXAMINE LOOK-INSIDE LOOK-THROUGH>
+        <COND (<FSET? ,LDG-AIRING-ARM ,TOUCHBIT>
+               <TELL "There's only a white seam in the dark. You could swear to the seam, and nothing that might be standing behind it." CR>)
+              (T <SETG LDG-SAW-CUFF T>
+                 <TELL "A wet grey cuff hangs in the strip of light. It is just far enough away that you can't see the hand you expected to be in it. Below and above, there is only wood." CR>)>)
+       (<VERB? LISTEN> <TELL "The wall gives you the scrape of the rack. It does nothing for voices." CR>)
+       (<VERB? LOOK-UNDER RUB> <TELL "Two grooves mark where someone shorter than you rested her elbows." CR>)
+       (<VERB? OPEN PUSH> <TELL "It's a hole cut through wood, not a window. You could try the steps on the other side." CR>)>>
+
+<ROUTINE LDG-INITIAL-SLIP-F ()
+ <COND (<VERB? EXAMINE READ>
+        <COND (<IN? ,LDG-NELL ,HERE>
+               <TELL "The draft reads I SAW THE PORTER GO OUT. Nell's pencil has gone twice round SAW and once round PORTER." CR>)
+              (T <TELL "Nell left the draft crossed through once, still legible. At the foot: SEE CORRECTION. She hasn't torn it up." CR>)>)
+       (<VERB? TAKE> <TELL "It's her draft. You can read it, but you can't carry her words off while she's still deciding on them." CR>)
+       (<VERB? RUB> <TELL "Where the pencil has gone twice round, the paper is almost worn through." CR>)>>
+
+<ROUTINE LDG-VARNISH-F ()
+ <COND (<VERB? EXAMINE> <TELL "A single run of rust leads from a screw in the frame down to a puddle. There's no line leading out of the puddle." CR>)
+       (<VERB? RUB> <TELL "Old rust dust, gritty rather than greasy. This isn't the orange oil by the crate." CR>)
+       (<VERB? SMELL> <TELL "Wet iron. The orange is the colour, not the smell." CR>)>>
+
+<ROUTINE LDG-WITNESS-RAIL-F ()
+ <COND (<VERB? EXAMINE> <TELL "A smaller handrail was fitted below the old screw holes. From beside it you can see the slot from the back, but not a person standing at it." CR>)
+       (<VERB? RUB> <TELL "Your hand covers the bit worn bright by the runners. It's no wider than three of your fingers." CR>)
+       (<VERB? CLIMB-ON CLIMB-FOO> <TELL "Your weight would pull it out of the wall. You take the tread beside it." CR>)>>
+
+<ROUTINE LDG-AIRING-BAY-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <TELL "The air coming through the wall dries the canvas sack they keep over the night staff's coats. The cover's hem has been rolled up to form a cuff. A swinging rack holds it">
+        <COND (<FSET? ,LDG-AIRING-ARM ,TOUCHBIT> <TELL " against the wall, clear of the slot.">)
+              (T <TELL " directly behind the slot.">)>
+        <TELL " The shift stair is west, and the copy hatch is north." CR>)>>
+
+<ROUTINE LDG-AIRING-ARM-F ()
+ <COND (<VERB? EXAMINE LOOK-BEHIND>
+        <TELL "A single iron arm carries the wet cover. You can push it flat against the wall or pull it back to the slit. There is nothing inside the cuff except the arm." CR>)
+       (<AND <VERB? PUSH MOVE SPIN>
+             <NOT <EQUAL? <GET ,P-VTBL 0> ,W?PULL ,W?TUG ,W?YANK>>>
+        <COND (<FSET? ,LDG-AIRING-ARM ,TOUCHBIT> <TELL "It is already folded back." CR>)
+              (T <FSET ,LDG-AIRING-ARM ,TOUCHBIT> <SETG LDG-TRIED-RACK T>
+                 <TELL "You swing the arm flat. The empty cuff makes a little farewell that would pass for a wave from the other side of the wall." CR>)>)
+       (<OR <VERB? PULL OPEN>
+            <AND <VERB? MOVE> <EQUAL? <GET ,P-VTBL 0> ,W?PULL ,W?TUG ,W?YANK>>>
+        <COND (<FSET? ,LDG-AIRING-ARM ,TOUCHBIT>
+               <FCLEAR ,LDG-AIRING-ARM ,TOUCHBIT>
+               <TELL "You pull the arm out again. The cuff hangs in the slot as if it had just come back." CR>)
+              (T <TELL "The arm is already out, letting the cover dry." CR>)>)
+       (<VERB? RUB SMELL> <TELL "Damp canvas, not coat wool. Up close no one would mistake one for the other." CR>)
+       (<VERB? TAKE> <TELL "It belongs over the night staff's coats. The hinge will swing; it needn't come off." CR>)>>
+
+<ROUTINE LDG-NELL-F ()
+ <COND
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,LDG-WITNESS-SLOT ,LDG-INITIAL-SLIP>>
+   <COND (<NOT ,LDG-SAW-CUFF>
+          <TELL "“Try looking through it first,” Nell says. “I want to know which part you would have put down.”" CR>
+          <COND (<FSET? ,LDG-AIRING-ARM ,TOUCHBIT>
+                 <TELL "She squints. “It's empty now. Can you put back whatever was there?”" CR>)>)
+         (<NOT ,LDG-TRIED-RACK>
+          <TELL "“You saw a cuff too?” Her pencil goes back to the word PORTER. “There's a way round behind the wall. I couldn't see a hand from here.”" CR>)
+         (T <MOVE ,LDG-NELL ,LDG-COPY-HATCH>
+            <MOVE ,LDG-NELL-COPY ,LDG-COPY-LEDGE>
+            <FCLEAR ,LDG-NELL-COPY ,INVISIBLE>
+            <TELL "“A sleeve can go by when nobody goes by.” Nell says it once in a question and the second time without one. She strikes through her sentence instead of rubbing it away. “I'll keep the first copy with the mistake on. If I only leave the right part, it looks as if I never said the other.” She takes her pencil round to the copy hatch." CR>)>
+   <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,LDG-NELL-COPY>>
+   <TELL "“That one's for him,” Nell says. “I would bring it myself, but I think he has had enough people he doesn't know look in on him tonight.”" CR>
+   <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
+  (<VERB? EXAMINE HELLO TELL>
+   <COND (<IN? ,LDG-NELL ,LDG-COPY-HATCH>
+          <TELL "Nell puts her pencil in her hair. “I'm going to remember what that felt like,” she says. “Not the mistake. The bit just before it, when I thought I was sure.”" CR>)
+         (T <TELL "“They wrote my name on the line for witnesses.” Nell presses both her elbows into the polished strip. “It looked very fine there. I don't want it on the wrong line.”" CR>)>
+   <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
+  (<VERB? LISTEN> <TELL "She says her sentence so quietly you can only hear where she stops for breath." CR>)>>
+
+<ROUTINE LDG-COPY-HATCH-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <TELL "At the copy hatch there is a stone ledge at the height of a piece of paper, not a face. The archive is west. The airing bay is south.">
+        <COND (<IN? ,LDG-NELL ,HERE>
+               <TELL " Nell stands with ink on the side of her hand where she steadied it.">)>
+        <CRLF>)>>
+
+<ROUTINE LDG-COPY-LEDGE-F ()
+ <COND (<AND <EQUAL? ,PRSI ,LDG-COPY-LEDGE> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,LDG-NELL-COPY>
+               <MOVE ,LDG-NELL-COPY ,LDG-COPY-LEDGE>
+               <TELL "You lay it flat on the copy ledge. The little lip holds the paper above the draught." CR>)
+              (T <TELL "The lip of the ledge is narrow enough for one sheet of paper. You leave it clear." CR>)>)
+       (<VERB? EXAMINE LOOK-INSIDE>
+        <TELL "A shallow groove catches papers before they slip inward. From here, you can reach a copy without seeing anyone bent over the page behind it." CR>)
+       (<VERB? KNOCK> <TELL "The ledge gives back the brief tick of a pen being laid down." CR>)
+       (<VERB? RUB> <TELL "There are worn patches on both sides, where somebody held a sheet and somebody else took it." CR>)>>
+
+<ROUTINE LDG-NELL-COPY-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "Nell has written, I SAW A GREY CUFF. I DID NOT SEE A HAND OR A FACE. Below it there is a smaller sentence: I am sorry I used your name for the words I didn't have." CR>)
+       (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MIVES>>
+        <LDG-IVES-READ-COPY> <RTRUE>)
+       (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MVENN>>
+        <TELL "Venn keeps her pen down. “That's addressed to Ives. Don't turn it into evidence that says more than she saw.” You keep the copy." CR>
+        <RTRUE>)
+       (<VERB? RUB LOOK-BEHIND>
+        <TELL "The new ink has sunk through at the full stop, no farther." CR>)>>
+
+<ROUTINE LDG-IVES-READ-COPY ()
+ <COND (<NOT <HELD? ,LDG-NELL-COPY>>
+        <TELL "Bring him her own words, not another version of them." CR>)
+       (,LDG-IVES-HEARD-COPY
+        <TELL "“I've read it.” Ives looks at the folded page. “Read that last line twice.” You still have the copy." CR>)
+       (T <SETG LDG-IVES-HEARD-COPY T>
+          <TELL "Ives puts one thumb on the paper to stop it curling. “She left my name out of the right sentence and put it in the right one.” He waits until you can read both lines too, then slides the copy back." CR>)>>
