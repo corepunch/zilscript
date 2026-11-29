@@ -75,6 +75,27 @@ ZILScript already [compiles authored TELL token patterns](../zilscript/compiler/
 
 If we later add selectable references, keep the printed prose and optional semantic metadata independent. A fragment can contain a book-scoped object identity and a separately rendered, localized span. E.g. produce either “старый моряк” or “старого моряка,” or “der alte Seemann” or “den alten Seemann,” using the same identity. Neither THE nor “click the same English spelling” can infer the intended case, distinguish two similar names, or tell whether the object is in scope. Our [transcript processing](../zilscript/reader/Session.lua#L196) normalizes carriage returns and splits/trims headings and paragraphs, so offsets into the raw stream are not automatically valid in the UI. Use structured fragments or map metadata through normalization. The same transcript must read naturally without metadata; current-scope validated actions should go back through the parser, and old transcript references must not enable unreachable actions or reveal hidden objects. This is an optional reader feature, not a prerequisite for writing dynamic TELL text in a book.
 
+### Review a batch of existing object references
+
+```sh
+python3 scripts/object-prose.py scan                               # all books, read-only
+python3 scripts/object-prose.py scan --book station-minus-one --plan /tmp/prose.json
+# Review the actual room, scope and intended noun in each row. Mark only chosen rows approved: true.
+python3 scripts/object-prose.py apply /tmp/prose.json --dry-run
+python3 scripts/object-prose.py apply /tmp/prose.json
+```
+
+The scanner proposes sentence-final exact object descriptions in literal
+TELL calls. It skips ambiguous descriptions, named or hidden objects,
+topics, obvious dialogue and dynamic names. It can still confuse two things
+called the same name colloquially; approved choices remain editorial
+decisions. Before writing, the tool re-scans current files and renders both
+forms in the real named book; one stale selection or different byte of
+output aborts the batch. Rendering checks the loaded state, not every
+possible case or play context. Test the live parser path for a changed
+object, especially when a book can rename it. The scanner intentionally
+leaves mid-sentence, plural agreement, and foreign-language prose to humans.
+
 ## Player interface and persistence
 
 The [manual](https://www.mocagh.org/infocom/beyondzork-manual.pdf), printed pp. 4–7 and 14–17, documents normal/enhanced mode, display modes and status, automap, key definitions, and the equipment-dependent controls. The archive shows how those features work.
