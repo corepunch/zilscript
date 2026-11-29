@@ -13,7 +13,9 @@
 <ROUTINE MSG-EMPTY-SCALES () <TELL "The pans hang level now. A single apple sends the needle bobbing." CR>>
 <ROUTINE MSG-CLAPPER () <TELL "A loop at one end, a polished spot on either cheek. This little tongue has spent years swinging inside something." CR>>
 <ROUTINE MSG-VILLAGE ()
- <TELL "Red dust sweeps through the village. Zsaji stands by a bell. The market is east." CR>>
+ <TELL "Red dust sweeps through the village. Zsaji stands by a bell. The market is east and the commons north." CR>
+ <COND (<EQUAL? ,BW-SIGNAL-ROUTE 1> <TELL "A blue flag is up. People are gathering for Mill Walk." CR>)
+       (<EQUAL? ,BW-SIGNAL-ROUTE 2> <TELL "An amber flag is up. People are gathering for the ferry." CR>)>>
 <ROUTINE MSG-BELL ()
  <TELL "The bell hangs silent. Inside is an empty hook where its clapper should hang." CR>>
 <ROUTINE MSG-BELL-FITTED () <TELL "The brass loop sits snug on the hook. The bell is ready for someone to pull its rope." CR>>

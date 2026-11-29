@@ -56,7 +56,8 @@
  <TELL "Pick your hero: Spider-Man, Storm or Iron Man. Type 'choose spider-man' or pick a name from the menu." CR>>
 
 <ROUTINE MSG-CAMP ()
- <TELL "Ms. Marvel runs camp in half a schoolyard. A brass beacon crackles beside her. The bridge is north, and the sheltered ridge is south." CR>>
+ <TELL "Ms. Marvel runs camp in half a schoolyard. A brass beacon crackles beside her. The bridge is north and the sheltered ridge is south." CR>
+ <COND (,BW-SIGNAL-ROUTE <TELL "The steps up to the gatehouse are open." CR>)>>
 
 <ROUTINE MSG-SPAN ()
  <TELL "A small boat hangs below the broken bridge. Its passengers sit very still. A hand winch grips the rope. The boat blocks the way north to market. Camp is south." CR>>
@@ -70,14 +71,14 @@
  <TELL "The empty boat taps against the bridge. A red mitten hangs from the rail. The market is now open to the north. Camp is south." CR>>
 
 <ROUTINE MSG-MARKET ()
- <TELL "The market tilts downhill. Tags flap above a mirror and supply chest. The repair shop is east, Doom's tower north, and the bridge south." CR>
+ <TELL "The market tilts downhill. Tags flap above a mirror and supply chest. The repair shop is east, Doom's tower north, and the bridge south. A stair leads up to the receiving house." CR>
  <MSG-MARKET-SCALES>>
 
 <ROUTINE MSG-MARKET-TAGS ()
  <TELL "One tag says LEFT SOCK. Another says ECHO, BARELY USED. The apples have all rolled into the same corner." CR>>
 
 <ROUTINE MSG-WORKSHOP ()
- <TELL "Chalk outlines show where the tools hang. By the bench, a cable runs from an empty power socket up to the tower. The market is west." CR>>
+ <TELL "Chalk outlines show where the tools hang. By the bench, a cable runs from the power socket up to the tower. The market is west and the dispatch yard north." CR>>
 
 <ROUTINE MSG-TOWER ()
  <TELL "The Loom tugs a bright thread from a half-open door. Doctor Doom flickers beside it. The stairs south lead to market. A bridge north leads to Galactus's ship." CR>>
@@ -87,7 +88,7 @@
 
 <ROUTINE MSG-HELPER ()
  <COND (,EVACUATED
-        <TELL "Ms. Marvel pours soup for the passengers. 'Doom ran a cable from the repair shop to the tower. Try it if the Loom gives you trouble.'" CR>)
+        <TELL "Ms. Marvel pours soup for the passengers. 'Doom ran a cable from the repair shop to the tower. Before you open the door, read the passenger board north of the shop and let the village know who's coming.'" CR>)
        (T <TELL "'The rope is holding for now,' says Ms. Marvel. 'Use your power to rescue the boat, or pull the winch. I'll get the soup ready.'" CR>
           <TELL "At the bridge, try 'rescue boat' or 'pull winch'." CR>)>>
 
@@ -156,7 +157,8 @@
  <TELL "Your blow cuts across Doom's cape and hits nothing. Green light knits back together, button by button. 'If I intended to be punched, I would have attended in person.' The real work is still happening at the Loom." CR>>
 
 <ROUTINE MSG-LOOM ()
- <TELL "Two drawings show how to free the door:" CR "• Turn the market mirror to send sunlight into the tower." CR "• Put a battery in the repair shop socket." CR>>
+ <TELL "Two drawings show how to free the door:" CR "• Turn the market mirror to send sunlight into the tower." CR "• Put a battery in the repair shop socket." CR>
+ <COND (<NOT ,BW-EVAC-ROUTE> <MSG-BW-EVACUATION-BLOCK>)>>
 
 <ROUTINE MSG-LOOM-BLOCK ()
  <TELL "The thread is too tight. Try the mirror at the market or the power socket in the repair shop. The stairs south are clear." CR>>
@@ -184,6 +186,7 @@
  <BW-EARLY-CHOICES>
  <BW-VILLAGE-CHOICES>
  <BW-LATE-CHOICES>
+ <BWX-CHOICES>
  <COND (<AND <NOT ,BW-CHARGED> <IN? ,CELL ,HERE>>
         <CHOICE "bw.cell.retake" "Pick the power cell back up" "take cell" ,CHOICE-PROGRESS 98>)>
  <COND (<==? ,HERE ,SETUP-DESK>
@@ -222,9 +225,9 @@
               (T <CHOICE "bw.shop.socket" "Check where the emergency cable goes" "examine socket" ,CHOICE-INVESTIGATE 90>)>
         <CHOICE "bw.shop.market" "Go back to the market square" "west" ,CHOICE-RETURN 95>)
        (<==? ,HERE ,TOWER>
-        <COND (,BW-ALIGNED
+        <COND (<AND ,BW-EVAC-ROUTE ,BW-ALIGNED>
                <CHOICE "bw.tower.light" "Use the daylight to unwind the last stitch" "use loom" ,CHOICE-PROGRESS 100>)>
-        <COND (,BW-CHARGED
+        <COND (<AND ,BW-EVAC-ROUTE ,BW-CHARGED>
                <CHOICE "bw.tower.charge" "Send emergency power through the Loom" "focus loom" ,CHOICE-PROGRESS 99>)>
         <CHOICE "bw.tower.loom" "Read the diagrams on the Loom" "examine loom" ,CHOICE-INVESTIGATE 95>
         <CHOICE "bw.tower.doom" "Hear Doom's argument for closing the exits" "examine doom" ,CHOICE-INVESTIGATE 80>

@@ -16,6 +16,23 @@ Define what game is being built before coding.
 4. State constraints that affect design fairness and parser guessability.
 5. Confirm this stage does not create ZIL code yet.
 
+## Full-length adventure scope
+
+Apply this scope to new adventures and projects being expanded into full-length
+releases. An explicitly requested short story, demo, or prototype may set its
+own scope in `DESIGN.md`.
+
+- Plan **30–70 playable rooms**, with **50** as the usual target. Count distinct
+  locations a player can reach, including optional areas with their own purpose.
+- Plan **at least 30 distinct interactable objects**. Portable tools, evidence,
+  containers, and fixed mechanisms qualify when interacting with them reveals
+  usable information, changes the world, or enables a meaningful choice.
+- Record the room and object targets in `DESIGN.md`. Outline the story by
+  connected areas. For each area, say what the player wants there, what they
+  discover or change, and where that discovery or change matters later. Put
+  required story developments across multiple areas, with at least one clue,
+  tool, or consequence that carries from one area into another.
+
 ## Infocom Praise Alignment
 - Treat text as the rendering engine: descriptions should be compact, concrete, and spatial.
 - Define a memorable opening with one landmark, one visible object, one blocker, and one quick reward.
@@ -34,6 +51,7 @@ Define what game is being built before coding.
 - No puzzle or prose contradicts world rules.
 - Opening scene is instantly actionable and teaches parser play naturally.
 - Core fantasy and emotional target are strong enough to pitch in one sentence.
+- Scope and the sequence of discoveries can support the planned map.
 
 ## Reference Sources
 - `skills/source_zil_text_adventure_agents.md`: sections 0, 1.1, 2.1, 2.2

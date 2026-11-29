@@ -1,14 +1,15 @@
-# Blackout at Meridian — prototype
+# Blackout at Meridian
 
 Original setting, characters and prose; no licensed superhero identities.
 
 ## Architecture
 
 The entry file `blackout-at-meridian.zil` loads the superhero ruleset and
-the book's presets, locations, dialogue, and actions. `logic.zil` defines
-the world state and actions. `dungeon.zil` adds object details, room
-descriptions, parser syntax, and companion choices. `rules.zil` overrides
-the shared opening, score, version and USE routines.
+the book's presets, locations, dialogue, and actions. `logic.zil` and
+`dungeon.zil` cover the opening call. The district files describe the city
+map. `city.zil` and `city-choices.zil` handle the evacuation, power, and
+companion choices. `rules.zil` overrides the shared opening, score,
+version and USE routines.
 
 The hero and the drone are both characters (stat tables); the profiles are
 archetypes (`BULWARK-RANKS`, `ARC-RANKS`, `LENS-RANKS`). The hero actions are
@@ -20,8 +21,8 @@ Historical references: TSR Marvel Super Heroes (1984), seven attributes, Health 
 
 ## Play
 
-Three rooms: Dispatch, Meridian Bridge (north) and the Relay Station (east of
-the bridge). Choose Bulwark, Arc or Lens on the duty board (EXAMINE a card to
+Meridian has 32 playable rooms. The first call runs from Dispatch to the
+bridge and relay station. Choose Bulwark, Arc or Lens on the duty board (EXAMINE a card to
 compare; one choice per game). NAME SHEET asks for a hero name: READ stores it
 lowercase, so each word is capitalised; spaces are collapsed, a name longer
 than 32 characters is cut at the last whole word, a blank line keeps the
@@ -29,13 +30,19 @@ current name and a line with non-ASCII characters is refused. The unnamed
 hero is called Meridian. Rescue the passengers (Strength, Agility or Power,
 by profile; a failure costs 5 Health), then either strike the drone
 (Fighting; it counters for 10 Health until it falls) or throw the bypass
-lever (Reason, strong success needed; a failure costs 10 Health). A downed
+lever (Reason, with the required tier shown on the console; a failure costs 10 Health). A downed
 drone leaves the lever unguarded. The emergency kit works once, costs 10
 Karma, restores up to 20 Health and refuses an unhurt hero. Victory and
 defeat (0 Health) both end through FINISH, which prints the hero. Taking or
-climbing the tram does not attempt the rescue, and opening the kit or console
-is inspection only. HELP
-explains the rules and the next step.
+climbing the tram leaves the rescue to the appropriate hero action. Opening
+the kit or console inspects it. HELP explains the rules and the next step.
+
+Once you take control of the relay, head west from the bridge to River Stairs.
+Rescue the deckhand and decide which district her crew should help. The
+clinic and market each have a manual route for the hero to use if the crew
+is elsewhere. Follow both rescues through to the roof reports. In the Heights,
+the two districts have to answer before the city can take power again.
+[Story design](DESIGN.md)
 
 Adventure Arena and the story tests keep the game
 in one process, so the name prompt works. The CLI (`llm.lua`) restores its
@@ -60,7 +67,9 @@ a toy d20 system. `make test-book-walkthroughs` runs the book's tests in
   targets, the typed name, exits and scenery in each state.
 * `test_walkthrough_story.lua`: every profile by typed commands, and
   the companion's first card to an ending.
+* `test_walkthrough_city.lua`: both crew choices, all 32 rooms, the
+  district gates, and a companion-only victory.
 
 `test/hero.lua` holds their shared helpers. The CLI plays the book with
-`lua5.4 llm.lua --new-game --game blackout-at-meridian`. The native build
-and the iOS reader have not been verified.
+`lua5.4 llm.lua --new-game --game blackout-at-meridian`.
+[Interaction audit and commands](test/TESTING.md)

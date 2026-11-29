@@ -88,7 +88,7 @@ for _, step in ipairs({
 	{ "examine station", "squat concrete" }, { "examine door", "torn off its lock" }, { "close door", "will not close" },
 	{ "listen", "cable creaking" }, { "jump", "think better of it" }, { "swim", "current would take you" },
 	{ "east", "Rescue them first." }, { "enter station", "Rescue them first." }, { "down", "The crew has the riverbank." },
-	{ "north", "You can't go that way." }, { "west", "You can't go that way." },
+	{ "north", "You can't go that way." }, { "west", "Ask the relay console to clear the river stairs first." },
 }) do h:expect(step[1], step[2]) end
 assert(h:running(), "no scenery verb ends the story")
 h:expect("south", "emergency dispatch office")
@@ -118,8 +118,10 @@ h:expect("out", "passengers are safe")
 h:expect("east", "concrete hall")
 assert(h:running() and h:state().health == 60, "nothing in the station hurts until the hero acts")
 
-h:expect("disable console", "Meridian is safe.")
-assert(not h:running(), "the lever ends the story")
+h:expect("disable console", "console wakes")
+assert(h:running(), "the lever clears the first call")
+h:finishCity(1)
+assert(not h:running(), "the cleared city feed ends the story")
 
 -- Downed drone, used kit and the bridge after the rescue.
 h = Hero.new()

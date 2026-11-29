@@ -1,4 +1,5 @@
 local Walk = require("tests.story_walk")
+local Evacuation = require("books.last-door-of-battleworld.test.evacuation_walk")
 local cases = {
 		choose = "choose storm",
 		coil = "take coil",
@@ -49,9 +50,11 @@ local c = cases
 do
 	local walk = reachMarket(c)
 	local e = walk.env
-	for _, command in ipairs({c.scales, c.clapper, c.west, c.fit, c.bell, c.east, c.north}) do
+	for _, command in ipairs({c.scales, c.clapper, c.west, c.fit, c.bell, c.east}) do
 		play(walk, command)
 	end
+	Evacuation.readyVillage(walk, 2)
+	play(walk, c.north)
 	assert(e.BW_BELL_RUNG and e.HERE == e.TOWER)
 	play(walk, c.accept)
 	assert(not e.BW_WON and not e.BW_OFFER_SEEN, "Doom must explain the bargain first")
@@ -74,6 +77,13 @@ do
 	assert(not e.BW_WON and walk:running(), "The plan explains how to reverse the converter")
 	play(walk, c.plans)
 	assert(e.BW_PLAN_READ)
+	assert(play(walk, c.control):find("empty line", 1, true))
+	play(walk, c.east)
+	assert(play(walk, c.returnSouth):find("Set the bridge brake", 1, true))
+	assert(e.HERE == e.BWX_RETURN_STATION)
+	play(walk, c.west)
+	play(walk, c.returnSouth)
+	Evacuation.readyShip(walk)
 	local ending = play(walk, c.control)
 	assert(e.BW_WON == 3 and not walk:running() and walk.finishes == 1)
 	assert(ending:find(c.ending, 1, true) and ending:find(c.farewell, 1, true), ending)
@@ -96,6 +106,7 @@ assert(not mirror.env.BW_CHARGED and not mirror.env.BW_PLAN_READ)
 play(mirror, "west")
 play(mirror, "examine mirror")
 play(mirror, "turn mirror")
+Evacuation.readyVillage(mirror, 1)
 play(mirror, "north")
 local reflected = play(mirror, "use loom")
 assert(reflected:find("bar of daylight", 1, true), reflected)

@@ -27,7 +27,7 @@ local function play(key, seed, plan)
 		end
 	end
 	if h:running() then h:expect("east", "concrete hall") end
-	while h:running() do
+	while h:running() and not h.env.ZIL_TRUE(h.env.MD_RELAY) do
 		local s = h:state()
 		if plan == "strike" and not s.boosted and s.health <= s.max - 20 then
 			local out, before, after = step("use kit")
@@ -56,10 +56,11 @@ local function play(key, seed, plan)
 			if not before.disabled and report.tier < required then
 				assert(after.health == math.max(0, before.health - 10) and after.karma == before.karma, out)
 			else
-				assert(out:find("THE END: THE LIGHTS OF MERIDIAN", 1, true) and after.karma == before.karma + 20, out)
+				assert(out:find("console wakes", 1, true) and after.karma == before.karma + 20, out)
 			end
 		end
 	end
+	if h:running() then h:finishCity(1) end
 	assert(h.w.finishes == 1, "every game ends through FINISH")
 	if h.output:find("THE LIGHTS OF MERIDIAN", 1, true) then
 		outcomes.victory = outcomes.victory + 1

@@ -64,7 +64,7 @@ do
     assert(env.STAT(env.HERO, env.A_HEALTH) == profile.health - 15)
     roll = profile.cutoff
     command(words.restore)
-    assert(env.ZIL_TRUE(env.DISABLED) and walk.finishes == 1)
+    assert(env.ZIL_TRUE(env.DISABLED) and env.ZIL_TRUE(env.MD_RELAY) and walk:running())
     assert(env.STAT(env.HERO, env.A_KARMA) == profile.karma + 30)
   end
 end

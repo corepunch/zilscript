@@ -33,7 +33,7 @@
  <TELL D ,HERE CR>>
 
 <ROUTINE MSG-HELP-HOW ()
- <TELL "Type commands such as LOOK, EXAMINE BOARD or NORTH. Each hero action rolls d100 against one of your ranks, and higher rolls are better. A failure costs Health, and at 0 Health your night is over. READ SHEET shows your ranks, DIAGNOSE your Health and Karma, and NAME SHEET gives your hero a name." CR>>
+ <TELL "Type commands such as LOOK, EXAMINE BOARD or NORTH. The tram rescue and relay encounter roll d100 against your ranks. Higher rolls are better. A failure costs Health, and at 0 Health your night is over. District rescues depend on finding a safe route and getting help. READ SHEET shows your ranks, DIAGNOSE your Health and Karma, and NAME SHEET gives your hero a name." CR>>
 
 <ROUTINE MSG-HELP-UNREGISTERED ()
  <TELL "Right now: examine the profiles on the duty board and CHOOSE BULWARK, ARC or LENS." CR>>
@@ -106,6 +106,7 @@
  <TELL "The front carriage of a tram hangs through the broken rails. Every time it swings, the overhead cable pulls a little straighter. Faces crowd the high end of the tram. Far below, the rescue crew holds a net over the river. The relay station stands at the east end of the bridge, but the passengers come first.">>
 
 <ROUTINE MSG-BRIDGE-LOOK-END ()
+ <COND (,MD-RELAY <TELL " The river stairs are open to the west.">)>
  <TELL " Dispatch is back to the south." CR>>
 
 <ROUTINE MSG-RELAY-LOOK-START ()
@@ -368,7 +369,11 @@
  <TELL "Its stun beam catches you.">>
 
 <ROUTINE MSG-CONSOLE-EXAMINE ()
- <TELL "A wall of dark screens around a single manual bypass lever, the only control that still answers by hand. Pull it, and the city takes back its own power.">>
+ <COND (,MD-CLEAR
+        <TELL "The clinic and market lights are both green. The feeder has called in. Pull the manual bypass lever to restore power.">)
+       (,MD-RELAY
+        <TELL "The manual bypass lever is live. The clinic and market still need to clear their feeds before the lever can restore power. Take the river stairs west from the bridge.">)
+       (T <TELL "The ready lamp shines above a single manual bypass lever. The district screens are dark. Pull the lever to take control of the relay.">)>>
 
 <ROUTINE MSG-CONSOLE-EXAMINE-NOT-DISABLED ()
  <TELL " The drone hovers between you and it. You could fight it first, taking its return fire, or risk a Reason check to reach the lever directly.">>
@@ -386,10 +391,10 @@
  <TELL "Register a profile at dispatch first." CR>>
 
 <ROUTINE MSG-CONSOLE-WIN-START ()
- <TELL "You throw the bypass lever. The hum of the hall drops to a murmur, the screens wake one by one, and the relay returns to local control. Across the river, Meridian lights up street by street. On the bridge, the boy in the yellow raincoat points up at the first lit window, and the rescue crew cheers. (Karma +20.)" CR CR "Your radio crackles, and dispatch calls your name: ">>
+ <TELL "On the bridge, the boy in the yellow raincoat points up at the first lit window, and the rescue crew cheers." CR CR "Your radio crackles, and dispatch calls your name: ">>
 
 <ROUTINE MSG-CONSOLE-WIN-END ()
- <TELL ". Meridian is safe." CR CR "THE END: THE LIGHTS OF MERIDIAN" CR CR>>
+ <TELL ". The city is safe." CR CR "THE END: THE LIGHTS OF MERIDIAN" CR CR>>
 
 <ROUTINE MSG-CONSOLE-COUNTER ()
  <TELL "The drone's beam catches you before you reach the lever.">>
@@ -536,8 +541,10 @@
 
 <ROOM DISPATCH (DESC "Dispatch") (NORTH TO BRIDGE IF HERO-CLASS ELSE "Dispatch will not send an unregistered hero into the storm. Choose a profile first: Bulwark, Arc or Lens.") (OUT TO BRIDGE IF HERO-CLASS ELSE "Dispatch will not send an unregistered hero into the storm. Choose a profile first: Bulwark, Arc or Lens.")>
 
-<ROOM BRIDGE (DESC "Meridian Bridge") (SOUTH TO DISPATCH) (EAST TO RELAY IF RESCUED ELSE "Not while the passengers are hanging over the river. Rescue them first.") (DOWN "The crew has the riverbank. The passengers need you up here.")>
-<ROOM RELAY (DESC "Relay Station") (WEST TO BRIDGE) (OUT TO BRIDGE)>
+<ROOM BRIDGE (DESC "Meridian Bridge") (SOUTH TO DISPATCH) (EAST TO RELAY IF RESCUED ELSE "Not while the passengers are hanging over the river. Rescue them first.") (DOWN "The crew has the riverbank. The passengers need you up here.")
+ (WEST TO MD-RIVER-STAIRS IF MD-RELAY ELSE "Ask the relay console to clear the river stairs first.")>
+<ROOM RELAY (DESC "Relay Station") (WEST TO BRIDGE) (OUT TO BRIDGE)
+ (UP TO MD-FEEDER-LANDING IF MD-CLEAR ELSE "The feeder stairs open after the Heights sends clearance.")>
 
 <OBJECT STREET-DOOR (IN DISPATCH) (DESC "street door") (SYNONYM DOOR RELEASE PANE) (ADJECTIVE STREET STEEL NARROW) (FLAGS NDESCBIT DOORBIT) (ACTION STREET-DOOR-F)>
 
@@ -572,6 +579,7 @@
 <OBJECT STATION-DOOR (DESC "station door") (SYNONYM DOOR DOORWAY) (ADJECTIVE STATION STEEL)>
 
 <ROUTINE SUGGEST-ACTIONS ()
+ <MD-CITY-CHOICES>
  <COND (<EQUAL? ,HERE ,DISPATCH>
   <COND (<0? ,HERO-CLASS>
    <CHOICE "profile.bulwark" "Choose Bulwark" "choose bulwark" ,CHOICE-INVESTIGATE 99>
@@ -579,12 +587,17 @@
    <CHOICE "profile.lens" "Choose Lens" "choose lens" ,CHOICE-INVESTIGATE 97>)
   (T <CHOICE "dispatch.go" "Go to the bridge" "north" ,CHOICE-INVESTIGATE 99>)>)
  (<EQUAL? ,HERE ,BRIDGE>
+  <COND (<AND ,MD-RELAY <NOT ,MD-CLEAR>>
+         <CHOICE "bridge.districts" "Go west to the river stairs" "west" ,CHOICE-PROGRESS 110>)>
   <COND (,RESCUED <CHOICE "bridge.go" "Enter the relay" "east" ,CHOICE-INVESTIGATE 99>)
   (T <CHOICE "bridge.rescue" "Rescue the passengers" "rescue tram" ,CHOICE-INVESTIGATE 99>)>
   <CHOICE "bridge.back" "Return to dispatch" "south" ,CHOICE-INVESTIGATE 80>)
  (<EQUAL? ,HERE ,RELAY>
   <COND (<NOT ,DISABLED> <CHOICE "relay.strike" "Strike the drone" "strike drone" ,CHOICE-INVESTIGATE 99>)>
-  <CHOICE "relay.bypass" "Throw the bypass lever" "disable console" ,CHOICE-INVESTIGATE 98>
+  <COND (,MD-CLEAR <CHOICE "relay.restore" "Restore power to Meridian" "disable console" ,CHOICE-PROGRESS 120>
+                   <CHOICE "relay.feeder" "Go up to the feeder landing" "up" ,CHOICE-RETURN 88>)
+        (<NOT ,MD-RELAY> <CHOICE "relay.bypass" "Take control of the relay" "disable console" ,CHOICE-PROGRESS 98>)
+        (T <CHOICE "relay.districts" "Return to the bridge and head for the river stairs" "west" ,CHOICE-PROGRESS 110>)>
   <COND (<AND <NOT ,BOOSTED> <L? <STAT ,HERO ,A-HEALTH> <MAX-STAT ,HERO ,A-HEALTH>>> <CHOICE "relay.kit" "Use the recovery kit" "use kit" ,CHOICE-INVESTIGATE 95>)>
   <CHOICE "relay.back" "Return to the bridge" "west" ,CHOICE-INVESTIGATE 80>)>
  <COND (<NOT <0? ,HERO-CLASS>> <CHOICE "hero.sheet" "Read character sheet" "read sheet" ,CHOICE-INVESTIGATE 90>)>>

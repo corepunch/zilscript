@@ -24,6 +24,10 @@ Run these ten stages in order. Never skip ahead. Each stage has a corresponding 
 
 Stages 1-8 build the adventure. Stages 9-10 harden it through four independent release perspectives: technical validation, blind functional play, artistic review, and audience/accessibility testing. Remediate each finding with the skill that owns its layer, then repeat only the affected confirmation passes. Never give a blind tester findings or solution knowledge from an earlier pass.
 
+Load the foundation, working-materials, and packaging skills at their respective
+stages. They set the scope, check the map and object plan before implementation,
+and verify the playable content before release.
+
 ## Non-Negotiable Rules
 
 1. **Play as you build** — after each vertical slice (one room or puzzle), test the exact player commands through `llm.lua` before proceeding. Never write the entire adventure before playing.

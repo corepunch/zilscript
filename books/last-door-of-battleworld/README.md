@@ -4,6 +4,11 @@ An unofficial family adventure inspired by *Secret Wars*. Pick
 Spider-Man, Storm or Iron Man. When a voice orders Earth's heroes to fight,
 there are people on this new planet who have other things to ask of you.
 
+The adventure has 32 playable locations. After the skiff rescue, follow the
+passengers' names to the dispatch yard. You can send the rescue crew along the
+ridge or down to the ferry. That decision changes whom you meet on the way to
+shelter and which signal answers aboard the Worldship.
+
 ## Start a family game
 
 From the **lua-objc** checkout run `make battleworld`. The first screen offers three

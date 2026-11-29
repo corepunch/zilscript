@@ -23,9 +23,9 @@
  <TELL "Galactus's ship hums like a singing glass. ">
  <COND (,BW-KLAW-FREE <TELL "Klaw stands beside the open prism. ">)
        (T <TELL "Klaw is trapped in a clear prism. ">)>
- <TELL "The converter room is north. The tower is south." CR>>
+ <TELL "The converter room is north, the dock landing east, and the tower south." CR>>
 <ROUTINE MSG-BW-CONVERTER ()
- <TELL "Huge pipes hum in the converter room. Doom's plans lie beside a lever. The sound gallery is south." CR>>
+ <TELL "Huge pipes hum in the converter room. Doom's plans lie beside a lever. The sound gallery is south and the return station east." CR>>
 <ROUTINE MSG-BW-KLAW ()
  <COND (,BW-KLAW-FREE <TELL "'Galactus built the converter to drain the planet,' says Klaw. 'Doom meant to steal that power. You can send it back.'" CR>)
        (T <TELL "Klaw is made of sound. In the prism he can barely squeak. 'Doom locked me in. Please open the catch!'" CR>)>>
@@ -61,5 +61,5 @@
         <CHOICE "bw.ship.tower" "Return to the tower" "south" ,CHOICE-RETURN 80>)
        (<EQUAL? ,HERE ,BW-CONVERTER>
         <COND (<NOT ,BW-PLAN-READ> <CHOICE "bw.converter.plans" "Read Doom's plans" "read plans" ,CHOICE-INVESTIGATE 99>)
-              (T <CHOICE "bw.converter.reverse" "Return the stolen energy" "turn lever" ,CHOICE-PROGRESS 100>)>
+              (,BW-RETURN-READY <CHOICE "bw.converter.reverse" "Return the stolen energy" "turn lever" ,CHOICE-PROGRESS 100>)>
         <CHOICE "bw.converter.gallery" "Return to the sound gallery" "south" ,CHOICE-RETURN 80>)>>
