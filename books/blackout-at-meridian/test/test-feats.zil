@@ -32,8 +32,15 @@
  <ASSERT "karma is the sum of mental ranks" <==? <STAT ,HERO ,A-KARMA> 26>>
  <ASSERT "karma has no ceiling" <==? <MAX-STAT ,HERO ,A-KARMA> ,NO-LIMIT>>
  <ASSERT "the archetype's ranks are the attributes" <AND <==? <STAT ,HERO ,A-FIGHTING> 30> <==? <STAT ,HERO ,A-POWER> 30>>>
- <ASSERT "a check rolls a d100 against the attribute's rank" <AND <NOT <L? <SYSTEM-ROLL ,HERO ,A-FIGHTING 0> 1>> <NOT <G? <SYSTEM-ROLL ,HERO ,A-FIGHTING 0> 100>>>>
- <ASSERT "grading uses the attribute's rank" <AND <==? <SYSTEM-GRADE ,HERO ,A-REASON 0 50> 0> <==? <SYSTEM-GRADE ,HERO ,A-REASON 0 51> 1> <==? <SYSTEM-GRADE ,HERO ,A-FIGHTING 0 66> 2> <==? <SYSTEM-GRADE ,HERO ,A-FIGHTING 0 95> 3>>>
+ <CHECK ,HERO ,A-FIGHTING 0 1>
+ <ASSERT "a check grades one d100 against the live attribute"
+  <AND <NOT <L? ,LAST-ROLL 1>> <NOT <G? ,LAST-ROLL 100>>
+       <==? ,LAST-TIER <RANK-TIER <STAT ,HERO ,A-FIGHTING> ,LAST-ROLL>>>>
+ <ASSERT "two live attributes use different thresholds"
+  <AND <==? <RANK-TIER <STAT ,HERO ,A-REASON> 50> 0>
+       <==? <RANK-TIER <STAT ,HERO ,A-REASON> 51> 1>
+       <==? <RANK-TIER <STAT ,HERO ,A-FIGHTING> 66> 2>
+       <==? <RANK-TIER <STAT ,HERO ,A-FIGHTING> 95> 3>>>
  <ASSERT "below green" <==? <RANK-TIER 40 30> 0>>
  <ASSERT "green boundary" <==? <RANK-TIER 40 31> 1>>
  <ASSERT "yellow boundary" <==? <RANK-TIER 40 61> 2>>
