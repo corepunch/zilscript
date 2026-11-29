@@ -1,0 +1,1147 @@
+The Pocket Weather Bureau
+=========================
+
+72 playable rooms; 86 objects exercised through the parser (75 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.pocket-weather.pocket-weather
+
+A COMPLETE ROUTE (56 commands)
+--------------------------------
+
+The Pocket Weather Bureau
+Studio Null, 2026
+Release 1
+
+You are the newest apprentice at the Pocket Weather Bureau, in a town so small it
+measures rain in a thimble. This morning your very first forecast got away from you:
+Nimbus, the town's only rain cloud, has slipped off to hide. The weather vane will not
+turn, the garden is thirsty, and the Postmaster wants the cloud brought back before
+the parade.
+
+Dispatch Post
+You are in the Dispatch Post, a round office barely wider than a garden shed. The
+letter pigeonholes go right up to the ceiling, and rain beads on the brass dispatch
+bell on the counter. Postmaster Mica stands beside the bell with an unfinished
+forecast, tapping one foot. The warm terrace is north, and the kitchen, smelling of
+baking, is west. The archive is down to the south, and the forecast balcony is east.
+An unused weather card waits beside the bell.
+
+> examine official forecast
+The official forecast orders continuous rain over the parade. Mica wants it delivered.
+Nimbus does not. You may need a revised forecast, not a captured cloud.
+
+> examine postmaster mica
+Mica's fingers tap an impatient rhythm, then stop when you look. Ask about the
+forecast, yesterday, or a promise.
+
+> tell postmaster mica about yesterday
+“I filed the report without asking how Nimbus felt,” Mica admits. “It is in the
+archive south of the dispatch post. I should have opened yesterday before writing
+tomorrow.”
+
+> examine dispatch bell
+The small, solid bell smells of wet brass. Its note cannot order anyone about. One
+corner of a blank weather card sticks out from under its base.
+
+> take weather card
+Taken.
+
+> south
+You are in the Folded Yesterday Archive, a cool cellar where the Bureau keeps its old
+weather. It smells of old string and damp stone, and somewhere in the dark a drip
+keeps time. In the middle of the floor sits a brass weatherbox, its corners cold and
+beaded with damp. Steps lead back up north to the dispatch post.
+Light leaks from the public intake floor above. Go up if you want to see what the
+Bureau refused to file.
+
+> search brass weatherbox
+You open the weatherbox. Inside lies a tightly folded report.
+
+> take folded report
+Taken.
+
+> read folded report
+The fold resists. Warm steam would relax it; dry pulling would tear the old paper.
+
+> north
+You are in the Dispatch Post, a round office barely wider than a garden shed. The
+letter pigeonholes go right up to the ceiling, and rain beads on the brass dispatch
+bell on the counter. Postmaster Mica stands beside the bell with an unfinished
+forecast, tapping one foot. The warm terrace is north, and the kitchen, smelling of
+baking, is west. The archive is down to the south, and the forecast balcony is east.
+
+> west
+You are in the Steam Kitchen, where the Bureau's biscuits are baked. The air is warm
+and damp, and a fine dust of flour lies over everything. A steaming kettle puffs away
+on the stove, and Baker Pip hums beside it very badly, with excellent rhythm. The
+laundry is west, and the dispatch post is back to the east.
+Below the stove, warmth comes up on your shoes. There's a way down to Cinder
+Vestibule.
+A narrow spoon rests on a flour-dusted saucer.
+
+> look
+You are in the Steam Kitchen, where the Bureau's biscuits are baked. The air is warm
+and damp, and a fine dust of flour lies over everything. A steaming kettle puffs away
+on the stove, and Baker Pip hums beside it very badly, with excellent rhythm. The
+laundry is west, and the dispatch post is back to the east.
+Below the stove, warmth comes up on your shoes. There's a way down to Cinder
+Vestibule.
+A narrow spoon rests on a flour-dusted saucer.
+
+> examine steaming kettle
+The kettle breathes a steady, gentle plume. Warm damp air relaxes a stubborn fold
+without tearing paper. Pip keeps the hot metal safely out of reach. A narrow spoon
+hangs by its handle beside the kettle. Your folded report could be held over it.
+
+> take narrow spoon
+Taken.
+
+> examine steaming kettle
+The kettle breathes a steady, gentle plume. Warm damp air relaxes a stubborn fold
+without tearing paper. Pip keeps the hot metal safely out of reach. Your folded report
+could be held over it.
+
+> steam folded report over steaming kettle
+You hold the report in the kettle's gentle steam, safely above the hot metal. The fold
+uncurls like a waking leaf. Now you can read it.
+
+> read folded report
+The report says: “Yesterday: continuous rain, as ordered. Ludo asked Nimbus to stop.
+Nimbus said stopping would mean failing the Bureau. The parade went home. Ludo left
+this to say he wasn't cross with the cloud.”
+A pressed flower slips free inside the opened report. Someone has flattened each blue
+petal with care.
+
+> show folded report to baker pip
+Pip reads it quietly. “Show Nimbus. Evidence is kinder than telling someone they
+shouldn't feel that way.”
+
+> west
+You are in the Pocket Laundry, a steamy little room criss-crossed with drying lines.
+Clothes pegs click in the warm air, and a tub of lemon suds stands underneath. A
+laundry apron hangs from a hook beside it, its pockets bulging. The kitchen is east,
+and the rookery is up to the north.
+
+> examine laundry apron
+The cloth is stiff with dried soap. You turn out the pockets. A brass button and a
+soft ribbon tumble free. Neither has an owner now. Pip believes in useful pockets.
+
+> take brass button
+Taken.
+
+> take soft ribbon
+Taken.
+
+> north
+You are in the Button Rookery, a loft lined with untidy nests. Bottle tops and
+thimbles are wedged into them, and warm puffs of lemony soap drift up from the laundry
+below. Aster the rook stands with one foot on the vane's counterweight, humming a
+weather joke he never quite finishes. The vane perch is east, and the laundry is
+below, to the south.
+Above the nests, the roof slates catch the light. You can climb up to Gutter Crown.
+
+> give brass button to aster rook
+Aster accepts the brass button. He releases the counterweight and hops east to the
+perch. “A fair exchange! You may turn the vane now.”
+
+> east
+You are on the Weathercock Perch, a little railed ledge at the very top of the post.
+The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm
+tiles of the terrace look like fish scales. Aster the rook sits on the rail beside
+you, admiring his new treasure. The ladder leads down to the terrace, and the rookery
+is west.
+
+> down
+You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
+from the morning, the tiles tick and click underfoot. High overhead, the vane rocks
+free for the first time today. Up on the perch you could test where the wind will
+carry the rain. The dispatch post is back to the south, and the rain garden lies east.
+The whisper arch is north, and a short ladder climbs up to the vane perch.
+
+> up
+You are on the Weathercock Perch, a little railed ledge at the very top of the post.
+The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm
+tiles of the terrace look like fish scales. Aster the rook sits on the rail beside
+you, admiring his new treasure. The ladder leads down to the terrace, and the rookery
+is west.
+
+> spin weather vane
+You turn the vane gently, then let it find its own answer. The breeze runs from the
+hollow toward the rain garden, away from the parade. You have measured a safe route.
+
+> down
+You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
+from the morning, the tiles tick and click underfoot. A steady breeze blows from the
+hollow toward the garden, and the vane overhead swings with it. The dispatch post is
+back to the south, and the rain garden lies east. The whisper arch is north, and a
+short ladder climbs up to the vane perch.
+
+> east
+You are in the Thimble Rain Garden, a patch of soil no bigger than a tablecloth. In
+the sun the thirsty seedlings curl their leaves into spoons, with nothing to catch. A
+narrow gutter winds between them, but a dry crust of soil blocks it. The warm terrace
+is back to the west, and the seed shed stands to the east.
+The empty channels all run downhill. You can follow them down to the Sill of Twelve
+Saucers.
+
+> dig garden gutter with narrow spoon
+You scoop the dry soil with the spoon, making a winding gutter around the seedlings.
+No roots break. A very small amount of rain will now reach them all.
+
+> west
+You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
+from the morning, the tiles tick and click underfoot. A steady breeze blows from the
+hollow toward the garden, and the vane overhead swings with it. The dispatch post is
+back to the south, and the rain garden lies east. The whisper arch is north, and a
+short ladder climbs up to the vane perch.
+
+> north
+You are beneath the Whisper Arch, a curved stone gateway draped in ivy. A wind chime
+of hard metal tubes hangs from its keystone. It clangs so hard in every gust that
+words break against it. Through the arch to the east lies Cloud Hollow, and the path
+runs back south to the terrace.
+
+> tie wind chime to soft ribbon
+You tie the soft ribbon around the chime's clapper. CLANG becomes tok. From the east,
+a small voice says, “Oh. There you are.”
+
+> east
+You are in Cloud Hollow, a round dip in the hillside carpeted with soft moss. It is
+cool and damp here, like the inside of a watering can. Nimbus the cloud hangs just
+above your knees, so full of rain that it trembles. The original path runs back west
+through the whisper arch.
+A track of pressed moss climbs out of the hollow toward the quiet shelters. You can
+follow it up.
+
+> listen to nimbus cloud
+You let Nimbus finish. “I didn't stop yesterday. They told me not to stop. Then
+everyone was unhappy. If I stay here, I can't do it wrong again.” The cloud waits. You
+do not fill the quiet with instructions.
+
+> show folded report to nimbus cloud
+Nimbus reads the report. “Ludo wasn't cross with me?” The rain inside loosens. You say
+the Bureau should have listened when Ludo asked. For the first time, Nimbus stops
+apologizing. “Then we need a different promise. One with a pause.”
+
+> tell nimbus cloud about pause rule
+“If anyone says pause, I stop,” Nimbus says. “Including me. We listen, then decide
+together whether to continue. Could that be part of the promise?”
+
+> tell nimbus cloud about promise
+You promise rain for the garden, a clear gutter for the roots, and a pause whenever
+anyone asks. Including Nimbus. The cloud unfolds. “Then I would like to come back.” It
+slips west and south to the warm terrace, keeping pace with no one but itself.
+
+> west
+You are beneath the Whisper Arch, a curved stone gateway draped in ivy. A wind chime
+of hard metal tubes hangs from its keystone. With its clapper wrapped in the soft
+ribbon, it makes only a soft wooden chuckle, and you can hear the breeze again.
+Through the arch to the east lies Cloud Hollow, and the path runs back south to the
+terrace.
+
+> untie wind chime from soft ribbon
+You untie the ribbon and take it back. The chime clangs again. You can pad it again
+whenever you like.
+
+> tie wind chime to soft ribbon
+You tie the soft ribbon around the chime's clapper. CLANG becomes tok. In the quiet,
+you can hear the warm tiles ticking back to the south.
+
+> south
+You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
+from the morning, the tiles tick and click underfoot. Nimbus the cloud hovers just
+above them, ready to choose the rain together. The dispatch post is back to the south,
+and the rain garden lies east. The whisper arch is north, and a short ladder climbs up
+to the vane perch.
+
+> tell nimbus cloud
+“We have agreed,” Nimbus says. “Write our forecast on your weather card so the town
+can hear it too.”
+
+> write weather card
+You write the wind route you measured and the gutter you cleared, then the part in the
+largest letters: PAUSE WHEN ANYONE ASKS. INCLUDING THE CLOUD. Mica should read this
+card before it goes out.
+
+> south
+You are in the Dispatch Post, a round office barely wider than a garden shed. The
+letter pigeonholes go right up to the ceiling, and rain beads on the brass dispatch
+bell on the counter. Mica waits beside the bell for your revised forecast, her fingers
+still for once. The warm terrace is north, and the kitchen, smelling of baking, is
+west. The archive is down to the south, and the forecast balcony is east.
+
+> show weather card to postmaster mica
+Mica reads every line, approves the card, and hands it back. “I am sorry about
+yesterday. An instruction should never be louder than someone asking to stop. Put this
+in the broadcast slot east of the post.”
+
+> east
+You are on the Forecast Balcony, a narrow ledge above the town square. The parade
+bunting snaps below your knees, where the rows of little roofs begin. Your card grows
+warm as you near the humming broadcast slot in the railing. The dispatch post is back
+through the door to the west.
+
+> put weather card in broadcast slot
+You place the card in the slot. Its quiet hum carries the garden route and the pause
+rule through town. Mica comes to listen beside you. “Now,” she says, “let the weather
+have the last word.” Nimbus waits on the terrace north of the post.
+
+> west
+You are in the Dispatch Post, a round office barely wider than a garden shed. The
+letter pigeonholes go right up to the ceiling, and rain beads on the brass dispatch
+bell on the counter. The Postmaster is out just now. The warm terrace is north, and
+the kitchen, smelling of baking, is west. The archive is down to the south, and the
+forecast balcony is east.
+
+> north
+You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
+from the morning, the tiles tick and click underfoot. Nimbus the cloud hovers just
+above them as the revised forecast hums overhead. The dispatch post is back to the
+south, and the rain garden lies east. The whisper arch is north, and a short ladder
+climbs up to the vane perch.
+
+> examine nimbus cloud
+Nimbus is light around the edges. “Shall we drizzle or make a puddle-sized shower?
+Either way, anyone may ask for a pause.”
+
+> examine light drizzle
+Nimbus holds out a wispy edge. A few small drops hang far apart, with room for the
+breeze between them.
+
+> examine short shower
+Nimbus bunches up a corner. Heavy drops crowd together there, enough to fill a little
+hollow in the soil.
+
+> ask nimbus about drizzle
+Nimbus holds out a wispy edge. A few small drops hang far apart, with room for the
+breeze between them.
+
+> choose a drizzle
+You and Nimbus choose a soft drizzle. Rain whispers down the clear gutter to every
+waiting root. Ludo's old flower would hardly bend under it. From the garden, Ludo
+calls “Pause.” Nimbus stops at once. This time, the small voice reaches everyone. A
+parade drummer catches her own stick in midair. In the quiet, you hear the last drop
+reach the bottom of the gutter.
+
+Mica returns to the post and rings the dispatch bell once. Tomorrow's forecast has
+room for an apprentice's observations, a child's voice, and a cloud that can say no.
+Nimbus folds itself small enough to rest beside you, and leaves the pocket of air over
+your shoulder dry.
+
+THE END -- A FORECAST YOU CAN KEEP
+Bureau record: a promise published. No deadline. Good weather work takes listening.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Dispatch Post
+~~~~~~~~~~~~~
+> opening
+The Pocket Weather Bureau
+Studio Null, 2026
+Release 1
+
+You are the newest apprentice at the Pocket Weather Bureau, in a town so small it
+measures rain in a thimble. This morning your very first forecast got away from you:
+Nimbus, the town's only rain cloud, has slipped off to hide. The weather vane will not
+turn, the garden is thirsty, and the Postmaster wants the cloud brought back before
+the parade.
+
+Dispatch Post
+You are in the Dispatch Post, a round office barely wider than a garden shed. The
+letter pigeonholes go right up to the ceiling, and rain beads on the brass dispatch
+bell on the counter. Postmaster Mica stands beside the bell with an unfinished
+forecast, tapping one foot. The warm terrace is north, and the kitchen, smelling of
+baking, is west. The archive is down to the south, and the forecast balcony is east.
+An unused weather card waits beside the bell.
+
+> examine official forecast
+The official forecast orders continuous rain over the parade. Mica wants it delivered.
+Nimbus does not. You may need a revised forecast, not a captured cloud.
+
+Folded Yesterday Archive
+~~~~~~~~~~~~~~~~~~~~~~~~
+> south
+You are in the Folded Yesterday Archive, a cool cellar where the Bureau keeps its old
+weather. It smells of old string and damp stone, and somewhere in the dark a drip
+keeps time. In the middle of the floor sits a brass weatherbox, its corners cold and
+beaded with damp. Steps lead back up north to the dispatch post.
+Light leaks from the public intake floor above. Go up if you want to see what the
+Bureau refused to file.
+
+> search brass weatherbox
+You open the weatherbox. Inside lies a tightly folded report.
+
+Steam Kitchen
+~~~~~~~~~~~~~
+> west
+You are in the Steam Kitchen, where the Bureau's biscuits are baked. The air is warm
+and damp, and a fine dust of flour lies over everything. A steaming kettle puffs away
+on the stove, and Baker Pip hums beside it very badly, with excellent rhythm. The
+laundry is west, and the dispatch post is back to the east.
+Below the stove, warmth comes up on your shoes. There's a way down to Cinder
+Vestibule.
+A narrow spoon rests on a flour-dusted saucer.
+
+> examine steaming kettle
+The kettle breathes a steady, gentle plume. Warm damp air relaxes a stubborn fold
+without tearing paper. Pip keeps the hot metal safely out of reach. A narrow spoon
+hangs by its handle beside the kettle. Your folded report could be held over it.
+
+Pocket Laundry
+~~~~~~~~~~~~~~
+> west
+You are in the Pocket Laundry, a steamy little room criss-crossed with drying lines.
+Clothes pegs click in the warm air, and a tub of lemon suds stands underneath. A
+laundry apron hangs from a hook beside it, its pockets bulging. The kitchen is east,
+and the rookery is up to the north.
+
+> examine laundry apron
+The cloth is stiff with dried soap. You turn out the pockets. A brass button and a
+soft ribbon tumble free. Neither has an owner now. Pip believes in useful pockets.
+
+Button Rookery
+~~~~~~~~~~~~~~
+> north
+You are in the Button Rookery, a loft lined with untidy nests. Bottle tops and
+thimbles are wedged into them, and warm puffs of lemony soap drift up from the laundry
+below. Aster the rook stands with one foot on the vane's counterweight, humming a
+weather joke he never quite finishes. The vane perch is east, and the laundry is
+below, to the south.
+Above the nests, the roof slates catch the light. You can climb up to Gutter Crown.
+
+> search nests
+You leave the rooks' treasures where they are. Aster is watching, and a rook never
+forgets a thief.
+
+Weathercock Perch
+~~~~~~~~~~~~~~~~~
+> east
+You are on the Weathercock Perch, a little railed ledge at the very top of the post.
+The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm
+tiles of the terrace look like fish scales. Aster the rook sits on the rail beside
+you, admiring his new treasure. The ladder leads down to the terrace, and the rookery
+is west.
+
+> examine aster rook
+Aster turns the brass button until its tiny sunrise catches his eye. His foot is off
+the counterweight.
+
+Warm Tile Terrace
+~~~~~~~~~~~~~~~~~
+> down
+You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
+from the morning, the tiles tick and click underfoot. High overhead, the vane rocks
+free for the first time today. Up on the perch you could test where the wind will
+carry the rain. The dispatch post is back to the south, and the rain garden lies east.
+The whisper arch is north, and a short ladder climbs up to the vane perch.
+
+> examine nimbus cloud
+Nimbus is light around the edges. “Shall we drizzle or make a puddle-sized shower?
+Either way, anyone may ask for a pause.”
+
+Thimble Rain Garden
+~~~~~~~~~~~~~~~~~~~
+> east
+You are in the Thimble Rain Garden, a patch of soil no bigger than a tablecloth. In
+the sun the thirsty seedlings curl their leaves into spoons, with nothing to catch. A
+narrow gutter winds between them, but a dry crust of soil blocks it. The warm terrace
+is back to the west, and the seed shed stands to the east.
+The empty channels all run downhill. You can follow them down to the Sill of Twelve
+Saucers.
+
+Whisper Arch
+~~~~~~~~~~~~
+> north
+You are beneath the Whisper Arch, a curved stone gateway draped in ivy. A wind chime
+of hard metal tubes hangs from its keystone. It clangs so hard in every gust that
+words break against it. Through the arch to the east lies Cloud Hollow, and the path
+runs back south to the terrace.
+
+Cloud Hollow
+~~~~~~~~~~~~
+> east
+You are in Cloud Hollow, a round dip in the hillside carpeted with soft moss. It is
+cool and damp here, like the inside of a watering can. Nimbus the cloud hangs just
+above your knees, so full of rain that it trembles. The original path runs back west
+through the whisper arch.
+A track of pressed moss climbs out of the hollow toward the quiet shelters. You can
+follow it up.
+
+> listen to nimbus cloud
+You let Nimbus finish. “I didn't stop yesterday. They told me not to stop. Then
+everyone was unhappy. If I stay here, I can't do it wrong again.” The cloud waits. You
+do not fill the quiet with instructions.
+
+Forecast Balcony
+~~~~~~~~~~~~~~~~
+> east
+You are on the Forecast Balcony, a narrow ledge above the town square. The parade
+bunting snaps below your knees, where the rows of little roofs begin. Your card grows
+warm as you near the humming broadcast slot in the railing. The dispatch post is back
+through the door to the west.
+
+Gutter Crown
+~~~~~~~~~~~~
+> up
+At each creak of the roof, the slates rise a hair and settle again. The tin pennant
+has twisted itself around its pole. Paths lead north to Eaves Observatory, east to
+Vane Needlehouse, south to Roof Signal Desk, west to Swallow Landing, and down to
+Button Rookery.
+
+> examine tin pennant
+The pennant shows a windy-side arrow and a still-side dot. It ought to show both, not
+point forever.
+
+Eaves Observatory
+~~~~~~~~~~~~~~~~~
+> north
+Rain has polished a coin-size window in the soot. A roof spyglass rests on a thimble
+base, tilted toward the parade route. Paths lead south to Gutter Crown, north to
+Pigeon Post, and west to Apron Shelf.
+
+> examine roof spyglass
+Through the glass you can see a child cover both ears when the drummer practices. The
+needlehouse lets you send a warning the drummer can see.
+
+Vane Needlehouse
+~~~~~~~~~~~~~~~~
+> east
+Thin sunlight makes the floorboards warm on alternate stripes. A double pointer stands
+at the end of a bundle of threads. Paths lead north to Echo Cornice, west to Gutter
+Crown, and east to Skylight Turn.
+
+> examine double pointer
+One arm marks wind; the other faces the people who must see STOP. The echo dish tells
+you whether the second line reaches them.
+
+Roof Signal Desk
+~~~~~~~~~~~~~~~~
+> south
+The desk's weatherproof paper curls only at the left edge. A green stamp sits in its
+own shallow cup. Paths lead east to Kite Loft, north to Gutter Crown, and south to
+Gull Step.
+
+> examine green stamp
+This is the roof crew's copy of the stop signal. The needlehouse pointer and the
+witness in the spyglass need to agree before you stamp it.
+
+Swallow Landing
+~~~~~~~~~~~~~~~
+> west
+A loose hinge interrupts the flutter of wings. Beside a shortened railing, a reed mat
+rests under the wooden rail. Paths lead south to Quiet Service Walk, east to Gutter
+Crown, and north to Apron Shelf.
+
+> examine reed mat
+The roof crew walks on reed instead of tin here. The swallow nest underneath has an
+undisturbed feather lining.
+
+Pigeon Post
+~~~~~~~~~~~
+> north
+The plaster here is warm from the chimney. A wicker pouch hangs at one pigeon's good
+height, a full head above the others. Paths lead south to Eaves Observatory and east
+to Echo Cornice.
+
+> examine wicker pouch
+One tag says HOME on both sides. These deliveries bring their own answers back.
+
+Apron Shelf
+~~~~~~~~~~~
+> west
+The breeze smells of warm flour; the sill is colored orange by old brick dust. A felt
+stop lies beneath a loose flap. Paths lead south to Swallow Landing and east to Eaves
+Observatory.
+
+> examine felt stop
+It fits between the flap and the frame. A good stop is something soft in exactly the
+right place.
+
+Echo Cornice
+~~~~~~~~~~~~
+> east
+A boot scuffs three houses away, sharp as a pebble in your shoe. A copper dish faces
+the open roofs. Paths lead west to Pigeon Post and south to Vane Needlehouse.
+
+> examine copper dish
+Aster fitted the dish so signals could be heard across the roofs. The brass label asks
+for one quiet signal, not a louder one.
+
+Skylight Turn
+~~~~~~~~~~~~~
+> east
+A rectangle of warm laundry light inches across the slate. Someone has put a wooden
+wedge beside the rattling window. Paths lead west to Vane Needlehouse and south to
+Kite Loft.
+
+> examine wooden wedge
+The wedge is cut with the grain so the roof can swell in rain without breaking the
+glass.
+
+Kite Loft
+~~~~~~~~~
+> south
+Frayed tails brush your neck as you pass beneath the rack. The orange bridle is the
+only one tied loosely enough to release in a hurry. Paths lead north to Skylight Turn
+and west to Roof Signal Desk.
+
+> examine orange bridle
+The crew ties one wide loop that anyone in mittens can find. They do not tie a knot
+that only one person knows.
+
+Gull Step
+~~~~~~~~~
+> south
+A tail feather is plastered flat to the stone. Salt has gathered along the lower edge
+of a lead sill. Paths lead north to Roof Signal Desk and west to Quiet Service Walk.
+
+> examine lead sill
+The sunny end is smooth from small hands; the shady end carries the ridges that make a
+secure grip.
+
+Quiet Service Walk
+~~~~~~~~~~~~~~~~~~
+> west
+An unused rain chain shivers at each beat from the square. One black link is thicker
+and heavier than the rest. Paths lead east to Gull Step and north to Swallow Landing.
+
+> examine black link
+The heavy link keeps most of the vibration at this end instead of sending it into the
+desks below.
+
+Sill of Twelve Saucers
+~~~~~~~~~~~~~~~~~~~~~~
+> down
+Twelve wet rings stain the stepped brick. A cracked saucer rocks on the lowest one.
+Paths lead north to Downpour Stair, east to Burrow Lookout, northwest to Bend Notice,
+and up to Thimble Rain Garden.
+
+> examine cracked saucer
+Children used the rings to compare how much landed at different levels. Water cannot
+tell whether a mark is official.
+
+Downpour Stair
+~~~~~~~~~~~~~~
+> north
+Dry soil has left a tiny river delta on each wooden tread. A knotted grip is stretched
+beside the lowest step. Paths lead south to Sill of Twelve Saucers and up to Root
+Measure.
+
+> examine knotted grip
+A single knot means deep water. There are three knots on the bottom step; a fast rain
+once made the stairs a little waterfall.
+
+Burrow Lookout
+~~~~~~~~~~~~~~
+> east
+No water drops here, but a milky tide line wraps around the bole. A reed snorkel
+sticks out between two woody ridges. Paths lead north to Slug Verge, south to Droplet
+Kiln, and west to Sill of Twelve Saucers.
+
+> examine reed snorkel
+A fact in tiny letters near the top: two grown mice and a nursery live below this
+line.
+
+Bend Notice
+~~~~~~~~~~~
+> nw
+During the dry spell, mud sank and left the lowest leaf hanging well above the bank. A
+tin notice is pegged into the grass. Paths lead east to Flood Table, south to Sundew
+Basin, and southeast to Sill of Twelve Saucers.
+
+> examine tin notice
+The old signal points above burrow level. At the fork, turn the copper diverter to
+send the water low. Then come back and raise the tin notice so the crews open only the
+lower route.
+
+Root Measure
+~~~~~~~~~~~~
+> up
+The roots have pushed the bricks into a crooked grin. A white dipstick lies alongside
+the channel, smeared with brown to a sharp edge. Paths lead down to Downpour Stair and
+east to Lichen Dock.
+
+> examine white dipstick
+The low notch marks slow watering for roots. The high one is where burrow mouths
+flood.
+
+Lichen Dock
+~~~~~~~~~~~
+> east
+Moss has drawn a green line around the small landing. A wooden float is tethered
+through a slit in the planking. Paths lead west to Root Measure and down to Runnel
+Fork.
+
+> examine wooden float
+The float slips easily toward the lower garden and sticks on the narrow way back. The
+land is lower down there, not the other way around.
+
+Runnel Fork
+~~~~~~~~~~~
+> down
+A rusty stain splits in two across a limestone slab. A copper diverter tilts stiffly
+where the stripes part. Paths lead up to Lichen Dock and east to Slug Verge.
+
+> examine copper diverter
+Set low when the dipstick says roots and the sand table says a safe direction. A high
+setting floods the lookout at the far bend.
+
+Slug Verge
+~~~~~~~~~~
+> north
+Cooling stone pushes a damp smell out of the undergrowth. A shard footbridge holds
+itself just clear of a glistening trail. Paths lead west to Runnel Fork and south to
+Burrow Lookout.
+
+> examine shard footbridge
+A painted toe on the tile marks the way for an animal small enough to disappear under
+a raindrop.
+
+Droplet Kiln
+~~~~~~~~~~~~
+> south
+A shelf of mist pots leaves silver dots on the cold plaster. An unglazed cup is still
+pale enough to show through. Paths lead north to Burrow Lookout and west to Web Toll.
+
+> examine unglazed cup
+Damp clay smells like earth just before rain. An unglazed cup leaks slowly instead of
+spilling all at once.
+
+Web Toll
+~~~~~~~~
+> west
+Every board trembles when the wind hits the side. A spider ladder climbs from below to
+a dark knot in the railing. Paths lead east to Droplet Kiln and north to Flood Table.
+
+> examine spider ladder
+Each of the lower strings goes tight and slack like a different note when a little
+water passes.
+
+Flood Table
+~~~~~~~~~~~
+> north
+A layer of sand fits neatly between rounded rims. The carved divider makes a humped
+line in the upper half. Paths lead south to Web Toll and west to Bend Notice.
+
+> examine carved divider
+The last cloud's drop went over the low bend in the foreground. The nursery should
+have been marked there.
+
+Sundew Basin
+~~~~~~~~~~~~
+> south
+A hooked leaf springs back when a breeze shakes the wall. Beside it, a tiny reservoir
+clicks between sun and shadow. Paths lead north to Bend Notice.
+
+> examine tiny reservoir
+The reservoir's broken clock collects moisture one drop late. The extra time lets
+insects crawl out before the next drop.
+
+Cinder Vestibule
+~~~~~~~~~~~~~~~~
+> down
+A door-shaped square of baked clay makes the cellar warmer on one side. Beside it an
+ash poker leans in a thumbprint of soot. Paths lead west to Dough Ramp, north to Steam
+Balance, east to Kneading Ledge, and up to Steam Kitchen.
+
+> examine ash poker
+Its handle is clean only where a small hand could reach. Someone shorter than you
+takes care of these coals.
+
+Dough Ramp
+~~~~~~~~~~
+> west
+A scatter of flour hides the slope until a fleck begins to roll. An oiled wheel turns
+in a bent track beneath the railing. Paths lead east to Cinder Vestibule and west to
+Loaf Laboratory.
+
+> examine oiled wheel
+The wheel once hauled bread uphill. Now it lets the baker decide how fast heat rises.
+
+Steam Balance
+~~~~~~~~~~~~~
+> north
+A whisper follows every little twitch of the balance arm. Its glass bob is fogged only
+on one side. Paths lead west to Butter Shelter, east to Crumb Chute, north to Kettle
+Listening Stop, and south to Cinder Vestibule.
+
+> examine glass bob
+The bob rotates until steam leaks quietly along the edge. Pip's plate explains why the
+loud setting is never better.
+
+Kneading Ledge
+~~~~~~~~~~~~~~
+> east
+The sill carries the dull shine of many clean palms. A notched paddle rests flat
+enough to be a bench for one person. Paths lead north to Proofing Gallery, east to
+Silver Coil, and west to Cinder Vestibule.
+
+> examine notched paddle
+Each notch is too small for a baker's thumb, exactly the size of a cloud ribbon notch.
+
+Loaf Laboratory
+~~~~~~~~~~~~~~~
+> west
+Two loaves have risen to different heights under an old wire frame. A cooling plate
+has notes chalked into the baked-on flour. Paths lead east to Dough Ramp and north to
+Flue Fork.
+
+> examine cooling plate
+LOUD makes a hard crust. A steady leak makes a warm loaf. Underneath that: stop and
+listen before adding heat.
+
+Flue Fork
+~~~~~~~~~
+> north
+Water beads on one fork; the other limb dries as you watch. A bronze valve sits in the
+elbow, too cool to burn. Paths lead south to Loaf Laboratory and north to Butter
+Shelter.
+
+> examine bronze valve
+Open the cool limb part way and leave the dry limb shut. Somebody scratched a
+bread-shaped mark on the dial.
+
+Butter Shelter
+~~~~~~~~~~~~~~
+> north
+Warm yellow light fills a snug recess. A linen curtain smells faintly of butter even
+when there is nothing behind it. Paths lead south to Flue Fork and east to Steam
+Balance.
+
+> examine linen curtain
+A hem stitched with three different threads makes this a repair, not a replacement.
+The old holes are still square.
+
+Crumb Chute
+~~~~~~~~~~~
+> east
+Sloping boards rattle like dried rice. Two spilled seeds are held fast in a wire sieve
+at the bottom. Paths lead west to Steam Balance and south to Proofing Gallery.
+
+> examine wire sieve
+A spare peg lets crumbs slip outside without sending larger seeds down the flue.
+
+Kettle Listening Stop
+~~~~~~~~~~~~~~~~~~~~~
+> north
+A far kettle warms the rail one inch at a time. A wooden cup, upside down over a tiny
+pipe, catches a rattle. Paths lead southeast to Test Oven and south to Steam Balance.
+
+> examine wooden cup
+The cup is made of wood because metal would send the noise down all twelve rafters.
+
+Proofing Gallery
+~~~~~~~~~~~~~~~~
+> south
+The handrail vibrates until you let it go. A rubber gasket lies partly separated from
+the quiet flue. Paths lead north to Crumb Chute and south to Kneading Ledge.
+
+> examine rubber gasket
+The gasket holds only once the steam balance is set low. Fitting it sooner would trap
+the pressure.
+
+Silver Coil
+~~~~~~~~~~~
+> east
+One pipe sounds exactly like a kettle being taken off the fire. The silver coil is
+cold enough to make your fingers tingle. Paths lead west to Kneading Ledge and north
+to Test Oven.
+
+> examine silver coil
+The liquid running here is already cool again. The sound is the vapor losing heat, not
+the baking getting hotter.
+
+Test Oven
+~~~~~~~~~
+> north
+The front bricks still feel soft in the dark. A striped oven door has two small
+catches: one for baking and one for venting. Paths lead south to Silver Coil and
+northwest to Kettle Listening Stop.
+
+> examine striped oven door
+Open the shallow vent only after the gasket holds. A vigorous blast would spoil the
+tender biscuit that proves the setting.
+
+Intake Rail
+~~~~~~~~~~~
+> up
+The brass rail is greasy at the height of a child's hands and sparkling anywhere
+higher. A folded intake form has nowhere to sign for a cloud. Paths lead east to
+Unmailed Tray, northwest to Quiet Index, south to Footnote Press, southwest to Proof
+Bench, and down to Folded Yesterday Archive.
+
+> examine folded intake form
+Here are spaces for Forecaster, Witness and Date. The sky is only a place to put a
+stamp.
+
+Unmailed Tray
+~~~~~~~~~~~~~
+> east
+A rusted key has stained a ring into the wood. Three rejected slips bow around it in
+an unmailed tray. Paths lead west to Intake Rail and north to Carbon Stair.
+
+> examine unmailed tray
+All three slips were sent back to the children who wrote them. Their content was
+judged too small to file.
+
+Quiet Index
+~~~~~~~~~~~
+> nw
+Paper tabs rasp softly against one another in the dark. A fringe index card has a new
+notch at the top. Paths lead up to Unissued Shelf, south to High Witness Shelf, and
+southeast to Intake Rail.
+
+> examine fringe index card
+Someone sorted this stack by effect: crops, people, and things that never put their
+names on a form.
+
+Footnote Press
+~~~~~~~~~~~~~~
+> south
+The printing plate is colder than the table by almost a hand. A little ink roller lies
+across a cork rest. Paths lead east to High Witness Shelf, up to Correction Slot, and
+north to Intake Rail.
+
+> examine ink roller
+The printmaker can only see the letters backward; the person outside sees them the
+right way round.
+
+Proof Bench
+~~~~~~~~~~~
+> sw
+The edge of the seat is threaded with a comb of splinters. A damp broadsheet dries
+with two blank inches down the middle. Paths lead east to Correction Slot and
+northeast to Intake Rail.
+
+> examine damp broadsheet
+The two blank inches were left for another account. Not an advertisement and not
+another official signature.
+
+Carbon Stair
+~~~~~~~~~~~~
+> north
+Black dust comes off on the edge of your cuff. A wax carbon sheet sticks to the
+underboard of the stair. Paths lead south to Unmailed Tray and east to Watermark Well.
+
+> examine wax carbon sheet
+The copied line is still there if the top sheet is gone. The numbers in the stamp
+don't copy well, but the words do.
+
+Watermark Well
+~~~~~~~~~~~~~~
+> east
+A hanging lamp makes the windowsill look much closer than it is. A frosted viewing
+pane shines from below the sloped floor. Paths lead west to Carbon Stair and up to
+Weight Shelf.
+
+> examine frosted viewing pane
+Use the child's witness wording to locate the misfiled report. The archive once sorted
+by size of voice, not subject.
+
+Weight Shelf
+~~~~~~~~~~~~
+> up
+The unsupported end of a wooden shelf pulls down like a lip. A clay paperweight is
+shaped like a tiny thunderhead. Paths lead down to Watermark Well and west to Typeset
+Cage.
+
+> examine clay paperweight
+The artist has cut an open eye into the bottom. Even a very small cloud deserves to
+see where its papers go.
+
+Typeset Cage
+~~~~~~~~~~~~
+> west
+Steel letters tap the little cage each time the wind changes. A crooked letter lies
+face down on the inkless felt. Paths lead east to Weight Shelf and west to Unissued
+Shelf.
+
+> examine crooked letter
+There is an empty space to read from left to right. A reversed date should not be
+printed as though it were public memory.
+
+Unissued Shelf
+~~~~~~~~~~~~~~
+> up
+The shelves are dustiest in the spaces between covers. A blank spine has no corner
+mark at all, not even a year. Paths lead east to Typeset Cage and down to Quiet Index.
+
+> examine blank spine
+The forecasters used to put clean copies in front of any that admitted a mistake. This
+was the coat they put on the mistakes.
+
+High Witness Shelf
+~~~~~~~~~~~~~~~~~~
+> south
+A box has been slid back against the far wall above eye level. A child's wool bookmark
+hangs just far enough to reach. Paths lead north to Quiet Index and west to Footnote
+Press.
+
+> examine wool bookmark
+The attached sheet is light. It takes less courage to move it around the archive than
+to write it in the first place.
+
+Correction Slot
+~~~~~~~~~~~~~~~
+> up
+A narrow slot breathes cool air onto the palms of anyone standing near it. Its brass
+catch is worn into a crescent. Paths lead down to Footnote Press and west to Proof
+Bench.
+
+> examine brass catch
+The archive accepts full corrections, not scraps of embarrassing history. Send the
+reversed heading and a correctly placed witness to the public file.
+
+Hush Walk
+~~~~~~~~~
+> up
+The air at your feet is warmer than the air above your hat. A wool line separates the
+shallow shelter from the path. Paths lead south to Sleeping Rail, north to Shelter
+Kitchenette, east to Caesura Arch, west to West Blanket Stop, and down to Cloud
+Hollow.
+
+> examine wool line
+The wool is strung loosely so birds will not get caught and children need not be
+lifted over it.
+
+Sleeping Rail
+~~~~~~~~~~~~~
+> south
+The underside of the railing is dark with old steam, but the top is dry. A shallow
+hush cup hanging from it has a false bottom. Paths lead north to Hush Walk and east to
+Cot Alcove.
+
+> examine shallow hush cup
+It carries noises from the rooms below and lets them come out a little later. No
+surprise noises should land here.
+
+Shelter Kitchenette
+~~~~~~~~~~~~~~~~~~~
+> north
+A row of empty pegs is warm against the back of your wrist. A chipped teapot rocks in
+a little soot-dark circle. Paths lead east to Pairing Place, west to Consent Board,
+and south to Hush Walk.
+
+> examine chipped teapot
+The steam smells sweet. The pot wasn't set aside because it leaks; it was left for
+whoever chooses to stay.
+
+Caesura Arch
+~~~~~~~~~~~~
+> east
+One wet step is separated from the rest by a white chalk stripe. A chalk mark rests
+just on the dry side. Paths lead up to Rain Mantel, north to Pairing Place, and west
+to Hush Walk.
+
+> examine chalk mark
+People stop here before finishing a sentence. The comma is small enough to smudge out
+and draw again.
+
+West Blanket Stop
+~~~~~~~~~~~~~~~~~
+> west
+You can feel people shifting through the grass before you see where they sit. A
+patched blanket has a space cut to fit around a small tree. Paths lead north to
+Consent Board and east to Hush Walk.
+
+> examine patched blanket
+Its patches all show hands facing open-side-up. The hands never touch the edges of the
+picture.
+
+Cot Alcove
+~~~~~~~~~~
+> east
+A shape the size of a sleeve looks like a sleeping person until it turns in the
+breeze. A quilt tally is stitched into a low rail. Paths lead west to Sleeping Rail
+and up to Paper Weather Theater.
+
+> examine quilt tally
+The shelter counts visitors with bright stitches. The last bright stitch has a note:
+ask before thunder, even an imitation.
+
+Paper Weather Theater
+~~~~~~~~~~~~~~~~~~~~~
+> up
+Shadows move when the paper scenery curls, not when the sun does. A miniature drum is
+tied underneath a stage. Paths lead down to Cot Alcove and west to Shade Frame.
+
+> examine miniature drum
+There is a child's thumb mark on the muted side. Practice rain can be quiet without
+being pretend.
+
+Shade Frame
+~~~~~~~~~~~
+> west
+Leaves send a tremor across the ground. A quiet canopy folds against the square edge
+of its frame. Paths lead east to Paper Weather Theater and north to Soft Knock Stop.
+
+> examine quiet canopy
+It is big enough for a group of people to wait beneath, and small enough to lower
+before rain.
+
+Soft Knock Stop
+~~~~~~~~~~~~~~~
+> north
+The path gives a little inward under a damp step. A cork knocker hangs where a tall
+child can reach it. Paths lead south to Shade Frame and east to Rain Mantel.
+
+> examine cork knocker
+The instruction under the knocker says quiet does not mean silence. Three taps if
+you'd like to be heard.
+
+Rain Mantel
+~~~~~~~~~~~
+> up
+Cool air falls from an overhanging slab as though it were liquid. A dry mirror doesn't
+quite reflect enough to show your face. Paths lead west to Soft Knock Stop and down to
+Caesura Arch.
+
+> examine dry mirror
+Water has left a pale outline around a bare patch. A face as small as the missing
+reflection was here before.
+
+Pairing Place
+~~~~~~~~~~~~~
+> north
+Something on the hill squeals once and settles. The oak slider on a window moves with
+two hands, not one big hand. Paths lead south to Caesura Arch and west to Shelter
+Kitchenette.
+
+> examine oak slider
+A quiet visitor slides this after the approved knock. It makes a private cue visible
+outside without turning it into a public announcement.
+
+Consent Board
+~~~~~~~~~~~~~
+> west
+Two drawings of clouds face each other across a gap. The green name peg on the ledge
+has no assigned hole. Paths lead east to Shelter Kitchenette and south to West Blanket
+Stop.
+
+> examine green name peg
+Fitted after the shelter agrees, this means wait for a question and leave room for a
+no. It does not mean that quiet visitors want no visitors.
+
+Seed Shed
+~~~~~~~~~
+> east
+You are in the Seed Shed, a cramped wooden hut that smells of seed sacks and dry
+earth. A large rain chart is pinned to the back wall, its corners curling in the dry
+air. The only way out is back west to the garden.
+
+> examine rain chart
+The chart shows rain passing downwind into a winding garden channel. One picture has
+no words at all: a small hand raised, and rain stopping. The vane agrees with the
+picture: today's wind runs toward the garden.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/pocket-weather/test/test_walkthrough_field_routes.lua
+  books/pocket-weather/test/test_walkthrough_object_play.lua
+  books/pocket-weather/test/test_walkthrough_regressions.lua
+  books/pocket-weather/test/test_walkthrough_story.lua

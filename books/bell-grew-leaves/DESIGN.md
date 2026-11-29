@@ -16,3 +16,7 @@ more than once, retrieved after fitting, dried by no timer, or left on the
 floor. Closing the shutter will not destroy anything; the bell will tell
 you where the pressure goes. The bell stays mounted; the puzzle is about
 changing its medium, not finding a stronger tool.
+
+## Optional districts
+
+See [field routes](FIELD-ROUTES.md) for the wider playable map, district mysteries, and review notes. The short route described above is still playable.

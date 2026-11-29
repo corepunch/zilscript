@@ -1,0 +1,784 @@
+The Water That Answers
+======================
+
+74 playable rooms; 76 objects exercised through the parser (74 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+The transcript uses test dice where the story has checks; live rolls can differ.
+
+Play: lua5.4 main.lua --text books.the-water-that-answers.the-water-that-answers
+
+A COMPLETE ROUTE (5 commands)
+--------------------------------
+
+THE WATER THAT ANSWERS
+
+To open the case, type CHOOSE DOCTOR, CHOOSE REPORTER, or CHOOSE MECHANIC.
+
+> choose doctor
+At 02:13 Noor forwarded a call from the old pumping station. The caller asked for
+someone to open Gate Four. That gate was bricked up nineteen years ago.
+
+Silt has dried in crescents up the pump-room wall. A desk lamp still works. Beside it:
+a running tape machine and a relay cover bowed around one rusted screw. The passage
+east leads to the landing and the station telephone. You could call Noor from there,
+or follow the fresh cable south to the switch bay. The tape is still turning, and
+whatever is on it may be the only warning you get.
+
+> examine tape
+A woman reads a work order in a level voice: 'Gate Four. Counterweight jammed. Isolate
+circuit C before opening.' You write it down. Her chair scrapes. From much farther
+away, a second voice gives your name.
+d100; need 65 or less; rolled 1; success.
+You can listen to the second track or carry what you know east to Noor.
+You can study the recording for corroboration. It isn't needed to report the work
+order.
+
+> study recording
+d100; need 40 or less; rolled 35; success.
+Between the two voices you hear one long inhalation, then none. The first woman was
+reading an instruction. The second voice speaks without breathing.
+
+> east
+The landing smells of cold iron. A telephone with a waxed cord is bolted to the wall.
+Through the doorway to the west, the tape reels turn in their circle of yellow light.
+A survey stair goes down. A service ladder climbs to the signal shelter.
+
+> use telephone
+You read back the order: Gate Four, circuit C. Noor has enough to shut the line from
+her end.
+She logs your corroborating detail as a separate piece of evidence, leaving the
+original work order intact for the crew.
+She adds: 'second speaker, no breath.'
+In the pump room the reels slow to a stop. For the first time tonight, the telephone
+has a dial tone.
+CASE CLOSED
+Composure 63 of 65.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Pumping station
+~~~~~~~~~~~~~~~
+> choose doctor
+At 02:13 Noor forwarded a call from the old pumping station. The caller asked for
+someone to open Gate Four. That gate was bricked up nineteen years ago.
+
+Silt has dried in crescents up the pump-room wall. A desk lamp still works. Beside it:
+a running tape machine and a relay cover bowed around one rusted screw. The passage
+east leads to the landing and the station telephone. You could call Noor from there,
+or follow the fresh cable south to the switch bay. The tape is still turning, and
+whatever is on it may be the only warning you get.
+
+> examine tape
+A woman reads a work order in a level voice: 'Gate Four. Counterweight jammed. Isolate
+circuit C before opening.' You write it down. Her chair scrapes. From much farther
+away, a second voice gives your name.
+d100; need 65 or less; rolled 1; success.
+You can listen to the second track or carry what you know east to Noor.
+You can study the recording for corroboration. It isn't needed to report the work
+order.
+
+Landing
+~~~~~~~
+> east
+The landing smells of cold iron. A telephone with a waxed cord is bolted to the wall.
+Through the doorway to the west, the tape reels turn in their circle of yellow light.
+A survey stair goes down. A service ladder climbs to the signal shelter.
+
+Switch Bay
+~~~~~~~~~~
+> south
+A white porcelain backboard hangs where the fresh cable ends. Paths: east to Operator
+Booth; south to Meter Bank; north to Pumping station.
+
+> examine wiring chart
+The tracing shows where circuit C leaves the human exchange. The handoff is marked on
+the meter downstairs.
+
+Meter Bank
+~~~~~~~~~~
+> south
+One meter stands a little proud of a row of square holes. Paths: east to Fuse Room;
+north to Switch Bay; south to Patch Balcony.
+
+> examine spare meter
+The white needle has settled in an inked crescent, not against its stop.
+
+Operator Booth
+~~~~~~~~~~~~~~
+> east
+A padded headset rests on a folded tea towel, clear of the damp wall. Paths: west to
+Switch Bay; east to Clock Gallery; south to Fuse Room.
+
+> examine cracked headset
+Both earpieces are wired into the exchange, but only the left one has a microphone
+return.
+
+Fuse Room
+~~~~~~~~~
+> south
+The wire has been lashed to an empty fuse frame rather than run behind it. Paths: west
+to Meter Bank; east to Cable Well; north to Operator Booth.
+
+> examine bypass fuse
+The fuse mount has been reseated around a deliberate copper jumper. There is no sign
+of a short.
+
+Clock Gallery
+~~~~~~~~~~~~~
+> east
+Three clocks share a chain, with the middle clock turned to face the wall. Paths: west
+to Operator Booth; south to Cable Well.
+
+> examine brass clock
+The middle clock is hinged, not stalled. Turning it would expose the stamping plate.
+
+Cable Well
+~~~~~~~~~~
+> south
+The ducts bend into the floor at equal intervals, except for one that comes back up.
+Paths: west to Fuse Room; north to Clock Gallery; south to Telephone Walk.
+
+> examine return duct
+The broken conduit forms a shallow U beneath the sill. Someone covered the open end
+with a plate.
+
+Patch Balcony
+~~~~~~~~~~~~~
+> south
+A balcony runs along the top of the switching frames, with a selector at eye height.
+Paths: east to Counter Relay; north to Meter Bank.
+
+> examine patch lever
+A chalk arrow directs you to the selector. The chart in the switch bay explains which
+branch is safe to isolate.
+
+Telephone Walk
+~~~~~~~~~~~~~~
+> south
+A waxed cord runs behind a hand plate the size of a postcard. Paths: west to Counter
+Relay; north to Cable Well; up to Billing Room.
+
+> examine inspection plate
+The small plate is sprung for a quick look at the conductor behind it.
+
+Counter Relay
+~~~~~~~~~~~~~
+> west
+The floor hums without vibrating. A Bakelite divider keeps an air gap between the
+rails. Paths: west to Patch Balcony; east to Telephone Walk.
+You can reach a numbered shunt here.
+
+> examine numbered shunt
+The shunt is stamped C/4, then again with a second set of initials. It could fit the
+black test socket in the island sampler.
+
+Billing Room
+~~~~~~~~~~~~
+> up
+An old counter divides account windows from a weather-stripped box fixed to the wall.
+Paths: east to Mail Cache; south to Band Chamber; down to Telephone Walk.
+
+> examine account ledger
+The pages were numbered only after the flooded gate was reported sealed.
+
+Survey Landing
+~~~~~~~~~~~~~~
+> down
+The stairs flatten into a passage smelling of wet chalk, with a relief plan at the
+rail. Paths: east to High Mark; south to Flood Door; up to Landing.
+
+> examine raised plan
+The map has one depression where the relief should show an island.
+
+Flood Door
+~~~~~~~~~~
+> south
+Here the raised granite sill is big enough to stand on with both feet. Paths: east to
+Survey Bed; north to Survey Landing; south to Outflow Bend.
+
+> examine iron tidegate
+The broad cast door is bolted through to the next bay.
+
+High Mark
+~~~~~~~~~
+> east
+A ruled oak stave stands ankle deep in a white mineral crust. Paths: west to Survey
+Landing; east to Stone Gage.
+
+> examine oak stave
+Pencil crosses mark previous high water. The newest cross was made below the oldest
+layer of scale.
+
+Stone Gage
+~~~~~~~~~~
+> east
+The wall is pale to waist level and black above it. A boxed measuring face sits
+halfway between. Paths: west to High Mark; south to Crack Room.
+
+> examine wall gauge
+The two shutters are hinged to protect a paper screen from the spray.
+
+Crack Room
+~~~~~~~~~~
+> south
+Every hairline leads to a sheet of glass clipped over one joint. Paths: west to Survey
+Bed; north to Stone Gage; south to Map Cabinet; up to Island Approach.
+
+> examine travel glass
+The micrometer glass keeps a record of movement between the halves of the joint.
+
+Outflow Bend
+~~~~~~~~~~~~
+> south
+The channel curves into a set of deep spoon marks. A rubber bellows is left pinned
+under a block. Paths: east to Roost; north to Flood Door.
+
+> examine test bellows
+A dry bellows is fitted over the sample pipe. A puff would show where that pipe ends.
+
+Survey Bed
+~~~~~~~~~~
+> east
+Copper marks have been pressed into the mouth of a dry channel. Paths: west to Flood
+Door; east to Crack Room; south to Roost.
+
+> examine datum peg
+One reference stud has an arrow with a short shaft. Its collar can be turned to
+uncover an old number.
+
+Roost
+~~~~~
+> south
+High on the walkway a line of tiny white marks stops at a painted rung. Paths: west to
+Outflow Bend; east to Map Cabinet; north to Survey Bed.
+
+> examine height strip
+The maintenance tick marks end where boots can stand without wet ankles.
+
+Map Cabinet
+~~~~~~~~~~~
+> south
+A steel map cabinet stands closed under a little enamel mushroom of light. Paths: west
+to Roost; north to Crack Room; south to Instruction Hall.
+
+> examine steel cabinet
+The cabinet contains the blank registration board that should hold a whole second
+survey.
+
+Island Approach
+~~~~~~~~~~~~~~~
+> up
+The station shrinks behind you through a round hatch. A wind-split marker hangs over
+the short crossing. Paths: east to Rubble Slip; south to Reed Bed; down to Crack Room.
+
+> examine split marker
+The marker is rotten through except for an iron number plate.
+
+Instruction Hall
+~~~~~~~~~~~~~~~~
+> south
+Rubber footprints stop at a waist-high demonstration stand. Paths: east to Hearing
+Bench; south to Lifeline Store; north to Map Cabinet.
+
+> examine demonstration stand
+The stand teaches a door release with the actual weight of the lock removed.
+
+Lifeline Store
+~~~~~~~~~~~~~~
+> south
+A small winding drum stands where the line could be reeled out without crossing the
+doorway. Paths: east to Instructor Box; north to Instruction Hall; south to Launch
+Gantry.
+
+> examine winding drum
+The crank turns through an unusual free arc before touching the ratchet.
+
+Hearing Bench
+~~~~~~~~~~~~~
+> east
+Cotton wool has gone yellow in the cups of a tabletop hearing rig. Paths: west to
+Instruction Hall; east to Rescue Mockup.
+
+> examine hearing fork
+The fork hangs far enough from the board to vibrate without hitting it.
+
+Rescue Mockup
+~~~~~~~~~~~~~
+> east
+A dry manhole sits in a plywood floor. A harness is stretched out beside it. Paths:
+west to Hearing Bench; south to Breathing Rig.
+
+> examine rescue harness
+The harness can be tugged where a second worker would hold it. The return webbing has
+a worn white handprint.
+
+Breathing Rig
+~~~~~~~~~~~~~
+> south
+A canvas hood sags beside a gauge thick with dust. Paths: west to Instructor Box;
+north to Rescue Mockup; south to Assessment Desk.
+
+> examine canvas hood
+The hood is too stiff to unfold without starting at the seam.
+
+Launch Gantry
+~~~~~~~~~~~~~
+> south
+The little boat trainer hangs from a monorail painted yellow down one side. Paths:
+east to Washdown Rack; north to Lifeline Store.
+
+> examine launch catch
+A spring catch holds the boat trainer vertically clear of the floor.
+
+Instructor Box
+~~~~~~~~~~~~~~
+> east
+A tin pointer has been pinned beside the stub of a marked-up slate. Paths: west to
+Lifeline Store; east to Breathing Rig.
+
+> examine instruction slate
+An instructor has drawn the release signal twice and then crossed out the second
+drawing.
+
+Assessment Desk
+~~~~~~~~~~~~~~~
+> south
+The inventory count is scratched into an iron frame that is bolted directly to the
+wall. Paths: west to Washdown Rack; north to Breathing Rig.
+
+> examine training register
+The register classifies failed runs in red and successful rescues in pencil.
+
+Washdown Rack
+~~~~~~~~~~~~~
+> west
+A narrow shelf under bent spray heads has a clean square between old water marks.
+Paths: west to Launch Gantry; east to Assessment Desk.
+You can reach a name patch here.
+
+> examine name patch
+A white cloth patch carries the printed name of Elin Reed. An embossed safety register
+ought to still accept it.
+
+Reed Bed
+~~~~~~~~
+> south
+The reedy edge of a gravel ledge moves from east to west without any wind. Paths: east
+to Span Footing; north to Island Approach; south to Rescue Slip.
+
+> examine reed screen
+A screen of willow hides the edge of the approach. One tie seems much younger than the
+others.
+
+Rubble Slip
+~~~~~~~~~~~
+> east
+Small stones have been brushed out of the launch track by a heavy rubber shoe. Paths:
+west to Island Approach; east to Samplers' Nook.
+
+> examine iron cradle
+The wheels of the sloping cradle are fixed at the same angle, as if made for one
+narrow boat.
+
+Samplers' Nook
+~~~~~~~~~~~~~~
+> east
+A sampler with a black socket is clipped to the slate wall. Paths: west to Rubble
+Slip; south to Hide of Bells.
+
+> examine sampler knob
+The sampler tang has the same C/4 prefix as the numbered shunt. An insulated
+inspection point leads into the gate return.
+
+Hide of Bells
+~~~~~~~~~~~~~
+> south
+A child's glass jar has been set upside down over an electric bell. Paths: west to
+Span Footing; north to Samplers' Nook; south to Shingle Perch.
+
+> examine glass jar
+A jar makes a neat rain cover without muffling the sound completely.
+
+Rescue Slip
+~~~~~~~~~~~
+> south
+The floor slopes toward a narrow landing and carries a long rubber skid mark. Paths:
+east to Rope Loft; north to Reed Bed.
+
+> examine ring buoy
+The rope of the lifebuoy has been spliced at a different point from its twin on the
+wall.
+
+Span Footing
+~~~~~~~~~~~~
+> east
+A brass bearing foot is polished by an almost invisible run of water. Paths: west to
+Reed Bed; east to Hide of Bells.
+
+> examine bearing foot
+The stone pier is old. The bright grease in the bearing slots is not.
+
+Shingle Perch
+~~~~~~~~~~~~~
+> south
+Pebbles click below without disappearing beneath the surface. A vane brushes the
+parapet. Paths: west to Rope Loft; north to Hide of Bells; east to Relay Stair.
+
+> examine parapet vane
+The vane has no compass letters. Its maker used it to match current direction from
+above.
+
+Rope Loft
+~~~~~~~~~
+> west
+Up here is the first dry rope in the station. A rolled jacket sits where the slates
+meet. Paths: west to Rescue Slip; east to Shingle Perch; up to Fog Lookout.
+
+> examine rolled jacket
+The jacket has an old diagonal repair where a wet belt might tear through.
+
+Fog Lookout
+~~~~~~~~~~~
+> up
+A shutter sticks where white paint has run down into its guide. Paths: west to Boat
+Office; north to Night Hut; south to Dispatch Alcove; down to Rope Loft.
+
+> examine lookout shutter
+The sill gives a clear sightline to the lost rescue slip.
+
+Relay Stair
+~~~~~~~~~~~
+> east
+The stair nosing is copper all the way up. One step has a row of little black coils
+pinned to it. Paths: east to Message Landing; south to Interlock Cage; west to Shingle
+Perch.
+
+> examine induction coil
+The coil core has been stripped thin enough to pick up signal without a physical line.
+
+Interlock Cage
+~~~~~~~~~~~~~~
+> south
+A network of bronze rods ends in one short catch like a crooked finger. Paths: east to
+Call Register; north to Relay Stair; south to Lamp Test.
+
+> examine interlock pawl
+The end of the catch is plated in newer metal than the rest.
+
+Message Landing
+~~~~~~~~~~~~~~~
+> east
+A tin lip sticks out under a numbered window. Behind it a fresh paper strip moves
+slowly... or seems to. Paths: west to Relay Stair; east to Capstan Crown; south to
+Call Register.
+
+> examine teletype slip
+The carriage can stamp either a message received or a message merely punched for
+delivery.
+
+Call Register
+~~~~~~~~~~~~~
+> south
+A lit porcelain panel has a reflected line where every little screw head looks
+doubled. Paths: west to Interlock Cage; east to Drain Loom; north to Message Landing.
+
+> examine call counter
+The face shows a count instead of a volume. The last digit cannot be zeroed by its own
+switch.
+
+Capstan Crown
+~~~~~~~~~~~~~
+> east
+A flat roof opens just enough for a squat spindle that has rubbed against the tiles.
+Paths: west to Message Landing; south to Drain Loom.
+
+> examine roof capstan
+A small capstan may have swung the antenna before overhead power arrived.
+
+Drain Loom
+~~~~~~~~~~
+> south
+Here the wire turns from green to brown along a set of horizontal fingers. Paths: west
+to Call Register; north to Capstan Crown; south to Copper Cistern.
+
+> examine copper comb
+The loom keeps the terminal ends from touching. A few teeth are free of corrosion.
+
+Lamp Test
+~~~~~~~~~
+> south
+A single emergency lightbulb stands in a ruined socket box. Paths: east to Recorder
+Niche; north to Interlock Cage.
+
+> examine amber lamp
+The lamp has a separate test switch with a position marked LOW WATER.
+
+Copper Cistern
+~~~~~~~~~~~~~~
+> south
+A covered water basin is roofed in thin hammered copper. Paths: west to Recorder
+Niche; north to Drain Loom; down to Sill Corridor.
+
+> examine float arm
+The float arm bends almost at a right angle above the top of the basin.
+
+Recorder Niche
+~~~~~~~~~~~~~~
+> west
+One guide roller sits out of line with the others. Paths: west to Lamp Test; east to
+Copper Cistern.
+You can reach a blue leader here.
+
+> examine blue leader
+The unmagnetized length of tape serves as a divider. A moving replay cannot copy what
+is on it.
+
+Sill Corridor
+~~~~~~~~~~~~~
+> down
+The whitewashed passage gets perceptibly narrower toward a broad wooden disk hanging
+at your shoulder. Paths: east to Balancing Pit; south to Relief Channel; up to Copper
+Cistern.
+
+> examine wooden disk
+The broad disc is a warning board on a single pin, with a faded arrow and nothing else
+obvious.
+
+Relief Channel
+~~~~~~~~~~~~~~
+> south
+A little jet has carved a groove around a shut bypass wheel. Paths: east to Gate
+Tunnel; north to Sill Corridor; south to Weir Bridge.
+
+> examine relief wheel
+The relief wheel has its slot set against a white register line.
+
+Balancing Pit
+~~~~~~~~~~~~~
+> east
+A counterweight hangs one step above the concrete where the shut gate should leave it.
+Paths: west to Sill Corridor; east to Hand Latch.
+
+> examine suspended weight
+The bottom of the concrete weight is wet, though the whole pit is dry.
+
+Hand Latch
+~~~~~~~~~~
+> east
+Two rings of brass wood-screw marks surround a hand-operated latch. Paths: west to
+Balancing Pit; south to Bearing Walk.
+
+> examine gate latch
+The gate latch is a manual safety release, not a lock. The warning in the sill
+corridor gives the safe sequence.
+
+Bearing Walk
+~~~~~~~~~~~~
+> south
+Here the grating waves just above a steel slide marked in old enamel numbers. Paths:
+west to Gate Tunnel; north to Hand Latch; south to Baffle Yard.
+
+> examine bearing slide
+The steel slide could move the end of the gate without exposing the whole linkage.
+
+Weir Bridge
+~~~~~~~~~~~
+> south
+A short trestle crosses the lost drain. A bucket hangs from a loose chain. Paths: east
+to Blind Opening; north to Relief Channel.
+
+> examine sounding bucket
+The bucket is weighted to reach the base of the weir.
+
+Gate Tunnel
+~~~~~~~~~~~
+> east
+The smell of river mud here is sharp as a struck match. A thin bronze bush lies where
+a drive shaft ran. Paths: west to Relief Channel; east to Bearing Walk; south to Blind
+Opening.
+
+> examine bronze collar
+The collar's brass screws have no heads. They were filed down after the bush was
+installed.
+
+Blind Opening
+~~~~~~~~~~~~~
+> south
+Here the original portal is almost completely walled across. A small sample brick
+sticks starkly out of the mortar. Paths: west to Weir Bridge; east to Baffle Yard;
+north to Gate Tunnel.
+
+> examine sample brick
+The stretch of mortar around the one standing brick is soft under a nail.
+
+Baffle Yard
+~~~~~~~~~~~
+> south
+Flowing air flattens soggy leaves against a low screen, then falls completely quiet.
+Paths: west to Blind Opening; north to Bearing Walk; up to Bypass Stair.
+
+> examine mesh baffle
+The movable screen stops large objects but still lets the water by.
+
+Bypass Stair
+~~~~~~~~~~~~
+> up
+At the edge of the platform, a young lead plate lies on an old round banister. Paths:
+west to Answer Bench; north to Proving Room; down to Baffle Yard.
+
+> examine lead plate
+The plate was etched by somebody who expected the station crew to read it on the way
+back up.
+
+Proving Room
+~~~~~~~~~~~~
+> north
+A round seal can be swung down over a concrete test hole. Paths: west to Line Shop;
+north to Public Repeater; south to Bypass Stair.
+
+> examine rubber seal
+The seal was made to exclude the wind without resting its weight on the working
+conduit.
+
+Public Repeater
+~~~~~~~~~~~~~~~
+> north
+A repeater stands in a service bracket that holds it off the damp wall. Paths: west to
+Mail Cache; south to Proving Room; down to Dispatch Alcove.
+
+> examine public repeater
+A service repeater repeats the same pulse in either direction, but this bracket only
+has one input pair.
+
+Dispatch Alcove
+~~~~~~~~~~~~~~~
+> down
+The corner where a fire used to burn holds an enamel microphone housing. Paths: west
+to Boathouse; north to Fog Lookout; up to Public Repeater.
+
+> examine emergency horn
+The horn has two routes to the outside world. The cord is not the one running back to
+Noor.
+
+Night Hut
+~~~~~~~~~
+> north
+A railway peg hangs crookedly underneath a round dial. Paths: west to Watch Walk;
+south to Fog Lookout.
+You can reach a railway cap here.
+
+> examine railway cap
+The label inside the cap has been rubbed through, except for one legible line:
+INFORMATION POINT.
+
+Watch Walk
+~~~~~~~~~~
+> west
+Fresh wire passes above an old mechanical alarm. The two do not touch. Paths: west to
+Signal Shelter; east to Night Hut.
+
+> examine alarm wire
+A little pair is stretched tightly between a modern insulator and the original bell.
+
+Signal Shelter
+~~~~~~~~~~~~~~
+> west
+A frosted shelter light makes the painted numbers seem to float above the bench.
+Paths: east to Watch Walk; south to Ferryman's Steps; down to Landing.
+
+> examine splintered bench
+Under the board are scratches made from the side that faces the river.
+
+Ferryman's Steps
+~~~~~~~~~~~~~~~~
+> south
+The bottom step is dry. A blue beam has been dragged across the upper step to keep out
+a vehicle. Paths: east to Boat Office; north to Signal Shelter; south to Staithe
+Store.
+
+> examine launch beam
+The beam is light enough to drag but lies roughly where it was placed.
+
+Staithe Store
+~~~~~~~~~~~~~
+> south
+The roof is too low to stand straight, but the service handrail carries on at shoulder
+height. Paths: east to Boathouse; north to Ferryman's Steps.
+
+> examine service handrail
+The support tube is much wider than it needs to be.
+
+Boat Office
+~~~~~~~~~~~
+> east
+A clay cup dries beside a narrow hatch, the only one of the job windows left open.
+Paths: west to Ferryman's Steps; east to Fog Lookout.
+
+> examine job docket
+The docket is filed as a boat with no passengers, but a mark by the weight has been
+changed.
+
+Boathouse
+~~~~~~~~~
+> west
+A bench carries a tea tin with an everyday lid. Water knocks against the wall from
+somewhere underneath. Paths: west to Staithe Store; east to Dispatch Alcove.
+
+> examine tea tin
+Only the screw on its lid has been polished by use.
+
+Mail Cache
+~~~~~~~~~~
+> west
+Old carbide scratches a black corner into the underside of a battered postal rack.
+Paths: west to Billing Room; east to Public Repeater.
+
+> examine postmark sleeve
+The envelope is gone; the keep-dry sleeve preserves the postmark impression.
+
+Band Chamber
+~~~~~~~~~~~~
+> south
+There is space to stand in the middle of a thick white loop of wire laid in the wall.
+Paths: east to Line Shop; north to Billing Room; south to Return Vane.
+
+> examine white loop
+The insulated band is a receiving antenna, open under a transformer rather than
+through the earth.
+
+Line Shop
+~~~~~~~~~
+> west
+A bench with an old planer's gouges now has a tall frame for cutting cable. Paths:
+west to Band Chamber; east to Proving Room.
+
+> examine service cutter
+The cutter has one sharp jaw and a blunt wooden stop.
+
+Return Vane
+~~~~~~~~~~~
+> south
+The weather-board of the open shed has been rubbed clean by one thin reaching rod.
+Paths: east to Answer Bench; north to Band Chamber.
+
+> examine return vane
+The vane changes the direction in which the return line radiates. Read the emergency
+instruction before turning a blind transmitter.
+
+Answer Bench
+~~~~~~~~~~~~
+> west
+A spring seat dips beside a clay writing tablet covered in negatives. Paths: west to
+Return Vane; east to Bypass Stair.
+
+> examine clay tablet
+A dark cloth will take an impression from the underside of the writing where it was
+pressed too hard.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/the-water-that-answers/test/test_walkthrough_expansion.lua
+  books/the-water-that-answers/test/test_walkthrough_investigation.lua

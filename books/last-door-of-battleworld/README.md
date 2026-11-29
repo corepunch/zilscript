@@ -4,10 +4,19 @@ An unofficial family adventure inspired by *Secret Wars*. Pick
 Spider-Man, Storm or Iron Man. When a voice orders Earth's heroes to fight,
 there are people on this new planet who have other things to ask of you.
 
-The adventure has 32 playable locations. After the skiff rescue, follow the
+The adventure has 70 playable locations, plus the separate hero-selection room.
+After the skiff rescue, follow the
 passengers' names to the dispatch yard. You can send the rescue crew along the
 ridge or down to the ferry. That decision changes whom you meet on the way to
 shelter and which signal answers aboard the Worldship.
+
+Three districts are optional: visit the shelter passages east of the Ridge
+after fixing its shield, Chalk Court west of Zsaji, or the records deck up
+from the Sound Gallery. Their puzzles change who answers you at the last
+door. The old evacuation and ending routes still work on their own.
+
+Reader saves restore by replaying your commands. Start a fresh binary VM
+snapshot if you are updating the standalone engine from the older map.
 
 ## Start a family game
 

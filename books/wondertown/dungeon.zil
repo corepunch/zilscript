@@ -63,7 +63,8 @@
       (ACTION WORKBENCH-TOP-FCN)
       (DOWN PER WORKBENCH-DOWN-EXIT)
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL WORKBENCH TOPIC-TOLLIVER)>
+      (GLOBAL WORKBENCH TOPIC-TOLLIVER)
+      (UP PER WT-BENCH-ROUNDS)>
 
 <ROOM TOOL-BENCH
       (IN ROOMS)
@@ -85,10 +86,11 @@
 <ROOM STORAGE-LOFT
       (IN ROOMS) (ACTION STORAGE-LOFT-LOOK)
       (DESC "Storage Loft")
-      (LDESC "This is the storage loft, a low, dusty room tucked under the roof beams. Grey cobwebs hang from the rafters like curtains, and the air smells of old cardboard. A dusty cardboard box sits in the middle of the floor. Pip can climb the ladder back down to the workshop floor.")
+      (LDESC "This is the storage loft, a low, dusty room tucked under the roof beams. Grey cobwebs hang from the rafters like curtains, and the air smells of old cardboard. A dusty cardboard box sits in the middle of the floor. Pip can climb the ladder back down to the workshop floor. A scrap of red curtain hangs overhead. Pip could climb up into the old toy theater.")
       (DOWN TO WORKSHOP-FLOOR)
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL TOPIC-TOLLIVER)>
+      (GLOBAL TOPIC-TOLLIVER)
+      (UP TO WT-RAFTER-NOOK)>
 
 <ROOM SNOWY-ALLEY
       (IN ROOMS)
@@ -102,20 +104,22 @@
 <ROOM CLOCK-SQUARE
       (IN ROOMS)
       (DESC "Clock Square")
-      (LDESC "This is Clock Square, in the middle of the little town of Wrenfold. A giant clock tower stands over the cobbles, and its great face counts the hours until dawn. Tin toy lamps flicker weakly beside the winding paths, and a wooden baker stands frozen in the window of the old bakery. Paths lead west to the snowy alley, east to the mailbox corner and south to the scrap-yard.")
+      (LDESC "This is Clock Square, in the middle of the little town of Wrenfold. A giant clock tower stands over the cobbles, and its great face counts the hours until dawn. Tin toy lamps flicker weakly beside the winding paths, and a wooden baker stands frozen in the window of the old bakery. Paths lead west to the snowy alley, east to the mailbox corner and south to the scrap-yard. The lowest ladder to the streetlamps is within reach. You can climb up into the amber light.")
       (WEST TO SNOWY-ALLEY)
       (EAST TO MAILBOX-CORNER)
       (SOUTH TO SCRAP-YARD)
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL MOON TOWN TOPIC-FOX TOPIC-TOLLIVER BAKERY)>
+      (GLOBAL MOON TOWN TOPIC-FOX TOPIC-TOLLIVER BAKERY)
+      (UP TO WT-LADDER-OF-AMBER)>
 
 <ROOM MAILBOX-CORNER
       (IN ROOMS)
       (DESC "Mailbox Corner")
-      (LDESC "This is a quiet corner at the east end of the square, where the wind has piled the snow into deep drifts. It is colder here, and the wind whistles softly between the houses. The little fox footprints stop here, turn around and go back the way they came. The only way out is west, back to Clock Square.")
+      (LDESC "This is a quiet corner at the east end of the square, where the wind has piled the snow into deep drifts. It is colder here, and the wind whistles softly between the houses. The little fox footprints stop here, turn around and go back the way they came. The old path is west, back to Clock Square. Meltwater goes down into a little sorting place the night post still uses. Pip can follow it.")
       (WEST TO CLOCK-SQUARE)
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL MOON TOWN TOPIC-FOX TOPIC-TOLLIVER FOOTPRINTS CLOCK-TOWER)>
+      (GLOBAL MOON TOWN TOPIC-FOX TOPIC-TOLLIVER FOOTPRINTS CLOCK-TOWER)
+      (DOWN TO WT-WARM-POST-STEP)>
 
 <ROOM SCRAP-YARD
       (IN ROOMS)
@@ -124,7 +128,8 @@
       (NORTH TO CLOCK-SQUARE)
       (EAST TO FOX-DEN IF CART-MOVED)
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL MOON TOPIC-FOX)>
+      (GLOBAL MOON TOPIC-FOX)
+      (DOWN TO WT-SWARF-STOOP)>
 
 <ROOM FOX-DEN
       (IN ROOMS)
@@ -963,3 +968,522 @@
     (FLAGS NDESCBIT) (INTERACTIONS "")
     (TEXT "The countertop is polished smooth and dark, with a ring where Grandfather always sets his teacup. From its edge Pip can see right across the moonlit workshop.")
     (ACTION COUNTER-TOP-F)>
+
+; === WRENFOLD NIGHT ROUNDS ===
+
+; === UNFINISHED SHELF ===
+
+<ROOM WT-LAMP-PLATFORM (IN ROOMS) (DESC "Lamp Platform") (FLAGS RLANDBIT ONBIT)
+ (LDESC "From up here the work lamp looks like a peach with the skin off. A scarred clamp marks the place Pip can get past without tangling in the wire. Paths lead north to Taper Alley, east to Duck Framing Board, south to Paint Drying Bay, west to Duck Release Bay, and down to Workbench Top.")
+ (NORTH TO WT-TAPER-ALLEY) (EAST TO WT-DUCK-FRAMING-BOARD) (SOUTH TO WT-PAINT-DRYING-BAY) (WEST TO WT-DUCK-RELEASE-BAY) (DOWN TO WORKBENCH-TOP)>
+
+<ROOM WT-TAPER-ALLEY (IN ROOMS) (DESC "Taper Alley") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A line of curled shavings stops at a crack in the board. A long paint stirrer keeps the first shaving from falling down. Paths lead south to Lamp Platform, north to Wax Impressions, and west to Sanding Pocket.")
+ (SOUTH TO WT-LAMP-PLATFORM) (NORTH TO WT-WAX-IMPRESSIONS) (WEST TO WT-SANDING-POCKET)>
+
+<ROOM WT-WAX-IMPRESSIONS (IN ROOMS) (DESC "Wax Impressions") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Each thumbprint in the wax has a deep side and a shallow side. A double mould lies half covered by grey dust. Paths lead south to Taper Alley and east to Fingertip Rail.")
+ (SOUTH TO WT-TAPER-ALLEY) (EAST TO WT-FINGERTIP-RAIL)>
+
+<ROOM WT-FINGERTIP-RAIL (IN ROOMS) (DESC "Fingertip Rail") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Small hammer strokes have made the railing feel like bark. A leather guard folds around one splintered end. Paths lead west to Wax Impressions and south to Duck Framing Board.")
+ (WEST TO WT-WAX-IMPRESSIONS) (SOUTH TO WT-DUCK-FRAMING-BOARD)>
+
+<ROOM WT-DUCK-FRAMING-BOARD (IN ROOMS) (DESC "Duck Framing Board") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The upright board is printed with a worn outline of a duck's belly. A bent caliper holds the outline by its throat. Paths lead north to Fingertip Rail, west to Lamp Platform, and east to Axle Slot.")
+ (NORTH TO WT-FINGERTIP-RAIL) (WEST TO WT-LAMP-PLATFORM) (EAST TO WT-AXLE-SLOT)>
+
+<ROOM WT-AXLE-SLOT (IN ROOMS) (DESC "Axle Slot") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A splinter makes the slot look shut until Pip leans low. A peg gauge sits in a second slot with clear edges. Paths lead west to Duck Framing Board and south to Apron Turn.")
+ (WEST TO WT-DUCK-FRAMING-BOARD) (SOUTH TO WT-APRON-TURN)>
+
+<ROOM WT-APRON-TURN (IN ROOMS) (DESC "Apron Turn") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Dust lies on the sill except for one sharp heel print. A paper pattern has been folded across its toe. Paths lead north to Axle Slot and west to Paint Drying Bay.")
+ (NORTH TO WT-AXLE-SLOT) (WEST TO WT-PAINT-DRYING-BAY)>
+
+<ROOM WT-PAINT-DRYING-BAY (IN ROOMS) (DESC "Paint Drying Bay") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Tiny strips of reflected light move across the boards. A blue counterweight keeps the drying lines from touching. Paths lead east to Apron Turn, north to Lamp Platform, and south to Duck Test Track.")
+ (EAST TO WT-APRON-TURN) (NORTH TO WT-LAMP-PLATFORM) (SOUTH TO WT-DUCK-TEST-TRACK)>
+
+<ROOM WT-DUCK-TEST-TRACK (IN ROOMS) (DESC "Duck Test Track") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A dry yellow track circles where a shaving has been rubbed to powder. An adjustable ramp gives the duck its first few inches. Paths lead north to Paint Drying Bay and west to Pattern Cupboard.")
+ (NORTH TO WT-PAINT-DRYING-BAY) (WEST TO WT-PATTERN-CUPBOARD)>
+
+<ROOM WT-PATTERN-CUPBOARD (IN ROOMS) (DESC "Pattern Cupboard") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A row of pattern cards clicks together when the boards shrink in the cold. A little dividers comb holds the uncut ones apart. Paths lead east to Duck Test Track and north to Duck Release Bay.")
+ (EAST TO WT-DUCK-TEST-TRACK) (NORTH TO WT-DUCK-RELEASE-BAY)>
+
+<ROOM WT-DUCK-RELEASE-BAY (IN ROOMS) (DESC "Duck Release Bay") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Pip's own shadow flutters across the duck's painted outline. A spring catch holds the yellow test track closed at its top. Paths lead south to Pattern Cupboard, east to Lamp Platform, and north to Sanding Pocket.")
+ (SOUTH TO WT-PATTERN-CUPBOARD) (EAST TO WT-LAMP-PLATFORM) (NORTH TO WT-SANDING-POCKET)>
+
+<ROOM WT-SANDING-POCKET (IN ROOMS) (DESC "Sanding Pocket") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A pocket of dry cedar holds the smell of breakfast. A felt brush has a flat patch where the newest apprentice stopped short. Paths lead south to Duck Release Bay and east to Taper Alley.")
+ (SOUTH TO WT-DUCK-RELEASE-BAY) (EAST TO WT-TAPER-ALLEY)>
+
+; === WRENFOLD LAMPS ===
+
+<ROOM WT-LADDER-OF-AMBER (IN ROOMS) (DESC "Ladder of Amber") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Pip can hear the wind before stepping high enough to feel it. A laced rung has bent in front of the unopened lamp. Paths lead north to Painted Lantern Step, east to Blue Wick Box, northwest to Lantern Blessing, and down to Clock Square.")
+ (NORTH TO WT-PAINTED-LANTERN-STEP) (EAST TO WT-BLUE-WICK-BOX) (NW TO WT-LANTERN-BLESSING) (DOWN TO CLOCK-SQUARE)>
+
+<ROOM WT-PAINTED-LANTERN-STEP (IN ROOMS) (DESC "Painted Lantern Step") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Warm glass smells faintly of dust. A yellow lens lies across one of the old windows like a closed eye. Paths lead south to Ladder of Amber and up to Sparrow Ledge.")
+ (SOUTH TO WT-LADDER-OF-AMBER) (UP TO WT-SPARROW-LEDGE)>
+
+<ROOM WT-SPARROW-LEDGE (IN ROOMS) (DESC "Sparrow Ledge") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A dirty spoon has collected a thin sheet of clear ice. A seed tray is propped just above it, where feet stay dry. Paths lead down to Painted Lantern Step and east to Keeper's Rest.")
+ (DOWN TO WT-PAINTED-LANTERN-STEP) (EAST TO WT-KEEPER-S-REST)>
+
+<ROOM WT-KEEPER-S-REST (IN ROOMS) (DESC "Keeper's Rest") (FLAGS RLANDBIT ONBIT)
+ (LDESC "At the bend the draft passes just behind Pip's ears. A wadded keeper log is wedged against the lamp frame. Paths lead west to Sparrow Ledge and down to Stained Pane Gallery.")
+ (WEST TO WT-SPARROW-LEDGE) (DOWN TO WT-STAINED-PANE-GALLERY)>
+
+<ROOM WT-STAINED-PANE-GALLERY (IN ROOMS) (DESC "Stained Pane Gallery") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Old bubbles in the glass make the snow look as though it floats upward. A milky pane swings loosely from two short pins. Paths lead up to Keeper's Rest and east to Signal Mirror.")
+ (UP TO WT-KEEPER-S-REST) (EAST TO WT-SIGNAL-MIRROR)>
+
+<ROOM WT-SIGNAL-MIRROR (IN ROOMS) (DESC "Signal Mirror") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The copper handrail warms where the lamp's reflection wanders. A tilted mirror sends it past the houses and into the sky. Paths lead west to Stained Pane Gallery and south to Blue Wick Box.")
+ (WEST TO WT-STAINED-PANE-GALLERY) (SOUTH TO WT-BLUE-WICK-BOX)>
+
+<ROOM WT-BLUE-WICK-BOX (IN ROOMS) (DESC "Blue Wick Box") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The inside of the beam smells of old candle ends. A wick drum has wound itself too tightly around its centre. Paths lead north to Signal Mirror, south to Cross-Draft Stop, and west to Ladder of Amber.")
+ (NORTH TO WT-SIGNAL-MIRROR) (SOUTH TO WT-CROSS-DRAFT-STOP) (WEST TO WT-LADDER-OF-AMBER)>
+
+<ROOM WT-CROSS-DRAFT-STOP (IN ROOMS) (DESC "Cross-Draft Stop") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A cold draft presses Pip's jacket flat. A sprung shutter sits across the one gap where warm light could escape. Paths lead north to Blue Wick Box and west to Low Lamp Platform.")
+ (NORTH TO WT-BLUE-WICK-BOX) (WEST TO WT-LOW-LAMP-PLATFORM)>
+
+<ROOM WT-LOW-LAMP-PLATFORM (IN ROOMS) (DESC "Low Lamp Platform") (FLAGS RLANDBIT ONBIT)
+ (LDESC "One shallow beam hides the wind. A stranded chain keeps the low lamp from dropping into its socket. Paths lead east to Cross-Draft Stop and north to Swallow Glass.")
+ (EAST TO WT-CROSS-DRAFT-STOP) (NORTH TO WT-SWALLOW-GLASS)>
+
+<ROOM WT-SWALLOW-GLASS (IN ROOMS) (DESC "Swallow Glass") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wing-shaped gaps in the wood catch light on their bottom edges. A cedar plug covers the oldest one. Paths lead south to Low Lamp Platform and west to Lantern Blessing.")
+ (SOUTH TO WT-LOW-LAMP-PLATFORM) (WEST TO WT-LANTERN-BLESSING)>
+
+<ROOM WT-LANTERN-BLESSING (IN ROOMS) (DESC "Lantern Blessing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The sill is warm enough for the first time tonight. A double catch connects the low lamp's belt to the small lamps around the square. Paths lead east to Swallow Glass, south to Gable Cup, and southeast to Ladder of Amber.")
+ (EAST TO WT-SWALLOW-GLASS) (SOUTH TO WT-GABLE-CUP) (SE TO WT-LADDER-OF-AMBER)>
+
+<ROOM WT-GABLE-CUP (IN ROOMS) (DESC "Gable Cup") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A drop clicks against a white rim. A china cup catches a second drop without disturbing the first one. Paths lead north to Lantern Blessing.")
+ (NORTH TO WT-LANTERN-BLESSING)>
+
+; === UNSENT TOY LETTERS ===
+
+<ROOM WT-WARM-POST-STEP (IN ROOMS) (DESC "Warm Post Step") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An old stove below the step makes a warm patch exactly Pip-shaped. A hinged slot opens beneath the longest blank on the wall. Paths lead west to Snow Stairs, north to Empty Nameboard, east to Forwarding Clock, and up to Mailbox Corner.")
+ (WEST TO WT-SNOW-STAIRS) (NORTH TO WT-EMPTY-NAMEBOARD) (EAST TO WT-FORWARDING-CLOCK) (UP TO MAILBOX-CORNER)>
+
+<ROOM WT-SNOW-STAIRS (IN ROOMS) (DESC "Snow Stairs") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Every step here looks freshly powdered. A chalk route is half scuffed away, leading toward a handrail. Paths lead east to Warm Post Step and west to Twine Counter.")
+ (EAST TO WT-WARM-POST-STEP) (WEST TO WT-TWINE-COUNTER)>
+
+<ROOM WT-TWINE-COUNTER (IN ROOMS) (DESC "Twine Counter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Linen string smells of peppermint where it has passed through somebody's hand. A red spool has three new turns and a split rim. Paths lead east to Snow Stairs and north to Dead Letter Shelf.")
+ (EAST TO WT-SNOW-STAIRS) (NORTH TO WT-DEAD-LETTER-SHELF)>
+
+<ROOM WT-DEAD-LETTER-SHELF (IN ROOMS) (DESC "Dead Letter Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The shelf squares up each envelope except one curled scrap. A blue ledger is weighed open at the page with a torn corner. Paths lead south to Twine Counter and north to Sorting Bench.")
+ (SOUTH TO WT-TWINE-COUNTER) (NORTH TO WT-SORTING-BENCH)>
+
+<ROOM WT-SORTING-BENCH (IN ROOMS) (DESC "Sorting Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Snow melts to dots along the lip of the bench. One thin flap has been slid under the edge and kept flat by the wood. Paths lead south to Dead Letter Shelf and east to Empty Nameboard.")
+ (SOUTH TO WT-DEAD-LETTER-SHELF) (EAST TO WT-EMPTY-NAMEBOARD)>
+
+<ROOM WT-EMPTY-NAMEBOARD (IN ROOMS) (DESC "Empty Nameboard") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Little square patches of varnish show where brass names once hung. A blank slider is the only piece still in its groove. Paths lead west to Sorting Bench, east to Reply Stair, north to Paper Mill Sill, and south to Warm Post Step.")
+ (WEST TO WT-SORTING-BENCH) (EAST TO WT-REPLY-STAIR) (NORTH TO WT-PAPER-MILL-SILL) (SOUTH TO WT-WARM-POST-STEP)>
+
+<ROOM WT-REPLY-STAIR (IN ROOMS) (DESC "Reply Stair") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The lowest step has a trace of blue wax in a thumb-sized dent. A stamp pad leans against it at an angle. Paths lead west to Empty Nameboard and south to Parcel Bend.")
+ (WEST TO WT-EMPTY-NAMEBOARD) (SOUTH TO WT-PARCEL-BEND)>
+
+<ROOM WT-PARCEL-BEND (IN ROOMS) (DESC "Parcel Bend") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Frayed cardboard cushions the corner where each narrow parcel turns. A brass guide keeps the biggest packages out of the post box. Paths lead north to Reply Stair and south to Forwarding Clock.")
+ (NORTH TO WT-REPLY-STAIR) (SOUTH TO WT-FORWARDING-CLOCK)>
+
+<ROOM WT-FORWARDING-CLOCK (IN ROOMS) (DESC "Forwarding Clock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The pendulum makes two small knocks for every large one. A red lever redirects letters to their new name before the large knock lands. Paths lead north to Parcel Bend, east to Glue Kitchen, and west to Warm Post Step.")
+ (NORTH TO WT-PARCEL-BEND) (EAST TO WT-GLUE-KITCHEN) (WEST TO WT-WARM-POST-STEP)>
+
+<ROOM WT-GLUE-KITCHEN (IN ROOMS) (DESC "Glue Kitchen") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The air smells sweet and sticky enough to keep fleas. A cool gluepot rests on a ring of small burn marks. Paths lead west to Forwarding Clock and north to Night Dispatch.")
+ (WEST TO WT-FORWARDING-CLOCK) (NORTH TO WT-NIGHT-DISPATCH)>
+
+<ROOM WT-NIGHT-DISPATCH (IN ROOMS) (DESC "Night Dispatch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A muted chime reaches one small filing slot. A wooden mouth faces the dispatch stair, not the square. Paths lead south to Glue Kitchen and northwest to Paper Mill Sill.")
+ (SOUTH TO WT-GLUE-KITCHEN) (NW TO WT-PAPER-MILL-SILL)>
+
+<ROOM WT-PAPER-MILL-SILL (IN ROOMS) (DESC "Paper Mill Sill") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The forms hang dry in long pale strips. A roller frame squeaks at the screw that keeps them from reaching the floor. Paths lead southeast to Night Dispatch and south to Empty Nameboard.")
+ (SE TO WT-NIGHT-DISPATCH) (SOUTH TO WT-EMPTY-NAMEBOARD)>
+
+; === SCRAP MENDERS ===
+
+<ROOM WT-SWARF-STOOP (IN ROOMS) (DESC "Swarf Stoop") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ice tacks bright scraps of tin to the floor like little hand mirrors. A rung cradle divides the big pieces from the sharp ones. Paths lead east to Odd Parts Hook, northwest to Wool Crate, south to First Step Bend, southwest to Brush Rinse, and up to Scrap Yard.")
+ (EAST TO WT-ODD-PARTS-HOOK) (NW TO WT-WOOL-CRATE) (SOUTH TO WT-FIRST-STEP-BEND) (SW TO WT-BRUSH-RINSE) (UP TO SCRAP-YARD)>
+
+<ROOM WT-ODD-PARTS-HOOK (IN ROOMS) (DESC "Odd Parts Hook") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A dry wooden wheel clatters against a wet one. A whisker brush hooks loosely to a bent nail. Paths lead west to Swarf Stoop and north to Broken Trot Ledger.")
+ (WEST TO WT-SWARF-STOOP) (NORTH TO WT-BROKEN-TROT-LEDGER)>
+
+<ROOM WT-BROKEN-TROT-LEDGER (IN ROOMS) (DESC "Broken Trot Ledger") (FLAGS RLANDBIT ONBIT)
+ (LDESC "One corner of the paper feels polished rather than soft. A checked ledger records caster sizes in a different pencil for each repair. Paths lead south to Odd Parts Hook and east to Crooked Hoop Alley.")
+ (SOUTH TO WT-ODD-PARTS-HOOK) (EAST TO WT-CROOKED-HOOP-ALLEY)>
+
+<ROOM WT-CROOKED-HOOP-ALLEY (IN ROOMS) (DESC "Crooked Hoop Alley") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Bent hoops make several almost-doors in the dim. A narrow wobble frame has one shoe sunk into mud. Paths lead west to Broken Trot Ledger and up to Bent Axle Tent.")
+ (WEST TO WT-BROKEN-TROT-LEDGER) (UP TO WT-BENT-AXLE-TENT)>
+
+<ROOM WT-BENT-AXLE-TENT (IN ROOMS) (DESC "Bent Axle Tent") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Light makes the canvas look warmer than it is. A cast socket waits in the one place with no tracks through the dust. Paths lead down to Crooked Hoop Alley and west to Pivoting Rack.")
+ (DOWN TO WT-CROOKED-HOOP-ALLEY) (WEST TO WT-PIVOTING-RACK)>
+
+<ROOM WT-PIVOTING-RACK (IN ROOMS) (DESC "Pivoting Rack") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A small shelf swings inward at the slightest touch. A pivot pin balances in a groove with both ends chipped. Paths lead east to Bent Axle Tent and west to Lamp Oil Drain.")
+ (EAST TO WT-BENT-AXLE-TENT) (WEST TO WT-LAMP-OIL-DRAIN)>
+
+<ROOM WT-LAMP-OIL-DRAIN (IN ROOMS) (DESC "Lamp Oil Drain") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The spill has gone opaque with cold. A felt filter blocks half the mouth where the lamp drains itself. Paths lead east to Pivoting Rack and down to Wool Crate.")
+ (EAST TO WT-PIVOTING-RACK) (DOWN TO WT-WOOL-CRATE)>
+
+<ROOM WT-WOOL-CRATE (IN ROOMS) (DESC "Wool Crate") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The underside of a slat has stored the smell of dry mittens. A wool pad shows six stitched rectangles and one round patch. Paths lead up to Lamp Oil Drain, south to Mule Trial Pen, and southeast to Swarf Stoop.")
+ (UP TO WT-LAMP-OIL-DRAIN) (SOUTH TO WT-MULE-TRIAL-PEN) (SE TO WT-SWARF-STOOP)>
+
+<ROOM WT-MULE-TRIAL-PEN (IN ROOMS) (DESC "Mule Trial Pen") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The plank ends lift at different heights. A short jack holds the tin mule off its original legs. Paths lead north to Wool Crate and west to First Step Bend.")
+ (NORTH TO WT-WOOL-CRATE) (WEST TO WT-FIRST-STEP-BEND)>
+
+<ROOM WT-FIRST-STEP-BEND (IN ROOMS) (DESC "First Step Bend") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A tiny scrap jackknife shines from all sides in the cold. A thin counter mat covers the one big gap that a hoof could snare. Paths lead east to Mule Trial Pen, up to Knee-High Gate, and north to Swarf Stoop.")
+ (EAST TO WT-MULE-TRIAL-PEN) (UP TO WT-KNEE-HIGH-GATE) (NORTH TO WT-SWARF-STOOP)>
+
+<ROOM WT-KNEE-HIGH-GATE (IN ROOMS) (DESC "Knee-High Gate") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Someone has rubbed the paint off at a mule's shoulder instead of a person's hand. A side bolt has a padded knob on its loose end. Paths lead down to First Step Bend and west to Brush Rinse.")
+ (DOWN TO WT-FIRST-STEP-BEND) (WEST TO WT-BRUSH-RINSE)>
+
+<ROOM WT-BRUSH-RINSE (IN ROOMS) (DESC "Brush Rinse") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Dirty brush water has gone clear at the surface. A paste jar is warm on its uphill side where one face still sees lamplight. Paths lead east to Knee-High Gate and northeast to Swarf Stoop.")
+ (EAST TO WT-KNEE-HIGH-GATE) (NE TO WT-SWARF-STOOP)>
+
+; === MEMORY LOFT ===
+
+<ROOM WT-RAFTER-NOOK (IN ROOMS) (DESC "Rafter Nook") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Pip can see the low lights through a slot in the boards. A woven hasp hangs against the shallow side of an old chest. Paths lead south to Costume Sill, north to Roll of Applause, east to Corner Prompt, west to Seat Cushion, and down to Storage Loft.")
+ (SOUTH TO WT-COSTUME-SILL) (NORTH TO WT-ROLL-OF-APPLAUSE) (EAST TO WT-CORNER-PROMPT) (WEST TO WT-SEAT-CUSHION) (DOWN TO STORAGE-LOFT)>
+
+<ROOM WT-COSTUME-SILL (IN ROOMS) (DESC "Costume Sill") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Faded ribbons move when the roof breathes. A wooden slipper is wedged between one ribbon and the casement. Paths lead north to Rafter Nook and east to Names on the Beam.")
+ (NORTH TO WT-RAFTER-NOOK) (EAST TO WT-NAMES-ON-THE-BEAM)>
+
+<ROOM WT-NAMES-ON-THE-BEAM (IN ROOMS) (DESC "Names on the Beam") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The old curtain left a strip of vermilion on the wall. A notched cast list hangs at the bright end, written tiny enough for dolls. Paths lead west to Costume Sill and up to Sounding Sill.")
+ (WEST TO WT-COSTUME-SILL) (UP TO WT-SOUNDING-SILL)>
+
+<ROOM WT-SOUNDING-SILL (IN ROOMS) (DESC "Sounding Sill") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A light knock returns under Pip's heel two ticks late. A paper cone rests pointing toward the thickest curtain. Paths lead down to Names on the Beam and west to Dancer's Hook.")
+ (DOWN TO WT-NAMES-ON-THE-BEAM) (WEST TO WT-DANCER-S-HOOK)>
+
+<ROOM WT-DANCER-S-HOOK (IN ROOMS) (DESC "Dancer's Hook") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Three thread loops are knotted in the beam. An iron costume hook is smooth in a square no wider than a claw. Paths lead east to Sounding Sill and north to Wing Pulley.")
+ (EAST TO WT-SOUNDING-SILL) (NORTH TO WT-WING-PULLEY)>
+
+<ROOM WT-WING-PULLEY (IN ROOMS) (DESC "Wing Pulley") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The faded red curtain holds back a little warm air. A hidden pulley shows through one tear, tied wrong way round. Paths lead south to Dancer's Hook and east to Foxtail Mat.")
+ (SOUTH TO WT-DANCER-S-HOOK) (EAST TO WT-FOXTAIL-MAT)>
+
+<ROOM WT-FOXTAIL-MAT (IN ROOMS) (DESC "Foxtail Mat") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A floor mat is silver where feet haven't rubbed the nap the wrong way. An embroidered tail disappears into its centre. Paths lead west to Wing Pulley and down to Corner Prompt.")
+ (WEST TO WT-WING-PULLEY) (DOWN TO WT-CORNER-PROMPT)>
+
+<ROOM WT-CORNER-PROMPT (IN ROOMS) (DESC "Corner Prompt") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A stool is heavy enough to keep a page flat when the wind rises. A cloth-backed cue is bent around one leg. Paths lead up to Foxtail Mat, north to Half-Light Stage, and west to Rafter Nook.")
+ (UP TO WT-FOXTAIL-MAT) (NORTH TO WT-HALF-LIGHT-STAGE) (WEST TO WT-RAFTER-NOOK)>
+
+<ROOM WT-HALF-LIGHT-STAGE (IN ROOMS) (DESC "Half-Light Stage") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A thumbnail of light falls where a careful foot could avoid it. A dimmer tongue holds the reflector half closed. Paths lead south to Corner Prompt and west to Roll of Applause.")
+ (SOUTH TO WT-CORNER-PROMPT) (WEST TO WT-ROLL-OF-APPLAUSE)>
+
+<ROOM WT-ROLL-OF-APPLAUSE (IN ROOMS) (DESC "Roll of Applause") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A roll of old paper has been weighted to stop it making a bang. A soft stopper rests on the cobble at one end. Paths lead east to Half-Light Stage, west to Curtain Return, and south to Rafter Nook.")
+ (EAST TO WT-HALF-LIGHT-STAGE) (WEST TO WT-CURTAIN-RETURN) (SOUTH TO WT-RAFTER-NOOK)>
+
+<ROOM WT-CURTAIN-RETURN (IN ROOMS) (DESC "Curtain Return") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Warm air from the floor bends around a knee-height step. A padded cleat supports the return cord with one easy turn. Paths lead east to Roll of Applause and south to Seat Cushion.")
+ (EAST TO WT-ROLL-OF-APPLAUSE) (SOUTH TO WT-SEAT-CUSHION)>
+
+<ROOM WT-SEAT-CUSHION (IN ROOMS) (DESC "Seat Cushion") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A wrought frame creaks when the wind moves. A velvet scrap fits the one otherwise uncomfortable seat. Paths lead north to Curtain Return and east to Rafter Nook.")
+ (NORTH TO WT-CURTAIN-RETURN) (EAST TO WT-RAFTER-NOOK)>
+
+
+; === FIXTURES: WRENFOLD NIGHT ROUNDS ===
+
+; === UNFINISHED SHELF FIXTURES ===
+
+<OBJECT WT-SCARRED-CLAMP (IN WT-LAMP-PLATFORM) (DESC "scarred clamp")
+ (SYNONYM CLAMP GRIP VISE) (ADJECTIVE SCARRED)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-SCARRED-CLAMP-F)>
+
+<OBJECT WT-PAINT-STIRRER (IN WT-TAPER-ALLEY) (DESC "paint stirrer")
+ (SYNONYM PADDLE ROD STIRRER) (ADJECTIVE PAINT)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-PAINT-STIRRER-F)>
+
+<OBJECT WT-DOUBLE-MOULD (IN WT-WAX-IMPRESSIONS) (DESC "double mould")
+ (SYNONYM IMPRESSION MOLD MOULD) (ADJECTIVE DOUBLE)
+ (FLAGS NDESCBIT) (INTERACTIONS "search") (ACTION WT-DOUBLE-MOULD-F)>
+
+<OBJECT WT-LEATHER-GUARD (IN WT-FINGERTIP-RAIL) (DESC "leather guard")
+ (SYNONYM GUARD MITT SHIELD) (ADJECTIVE LEATHER)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION WT-LEATHER-GUARD-F)>
+
+<OBJECT WT-BENT-CALIPER (IN WT-DUCK-FRAMING-BOARD) (DESC "bent caliper")
+ (SYNONYM CALIPER CALIPERS GAUGE) (ADJECTIVE BENT)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-BENT-CALIPER-F)>
+
+<OBJECT WT-PEG-GAUGE (IN WT-AXLE-SLOT) (DESC "peg gauge")
+ (SYNONYM DEPTH GAUGE RULER) (ADJECTIVE PEG)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION WT-PEG-GAUGE-F)>
+
+<OBJECT WT-PAPER-PATTERN (IN WT-APRON-TURN) (DESC "paper pattern")
+ (SYNONYM PATTERN SKIRT TEMPLATE) (ADJECTIVE PAPER)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION WT-PAPER-PATTERN-F)>
+
+<OBJECT WT-BLUE-COUNTERWEIGHT (IN WT-PAINT-DRYING-BAY) (DESC "blue counterweight")
+ (SYNONYM COBBLER COUNTERWEIGHT WEIGHT) (ADJECTIVE BLUE)
+ (FLAGS NDESCBIT) (INTERACTIONS "raise") (ACTION WT-BLUE-COUNTERWEIGHT-F)>
+
+<OBJECT WT-ADJUSTABLE-RAMP (IN WT-DUCK-TEST-TRACK) (DESC "adjustable ramp")
+ (SYNONYM RAMP SLOPE) (ADJECTIVE ADJUSTABLE)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-ADJUSTABLE-RAMP-F)>
+
+<OBJECT WT-DIVIDERS-COMB (IN WT-PATTERN-CUPBOARD) (DESC "dividers comb")
+ (SYNONYM COMB SPACER) (ADJECTIVE DIVIDERS)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-DIVIDERS-COMB-F)>
+
+<OBJECT WT-SPRING-CATCH (IN WT-DUCK-RELEASE-BAY) (DESC "spring catch")
+ (SYNONYM CATCH LATCH RELEASE) (ADJECTIVE SPRING)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-SPRING-CATCH-F)>
+
+<OBJECT WT-FELT-BRUSH (IN WT-SANDING-POCKET) (DESC "felt brush")
+ (SYNONYM BRISTLES BRUSH SWEEPER) (ADJECTIVE FELT)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION WT-FELT-BRUSH-F)>
+
+; === WRENFOLD LAMPS FIXTURES ===
+
+<OBJECT WT-LACED-RUNG (IN WT-LADDER-OF-AMBER) (DESC "laced rung")
+ (SYNONYM BRACE RUNG STEP) (ADJECTIVE LACED)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-LACED-RUNG-F)>
+
+<OBJECT WT-YELLOW-LENS (IN WT-PAINTED-LANTERN-STEP) (DESC "yellow lens")
+ (SYNONYM GLASS LENS OPTIC) (ADJECTIVE YELLOW)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-YELLOW-LENS-F)>
+
+<OBJECT WT-SEED-TRAY (IN WT-SPARROW-LEDGE) (DESC "seed tray")
+ (SYNONYM HOPPER PAN TRAY) (ADJECTIVE SEED)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION WT-SEED-TRAY-F)>
+
+<OBJECT WT-KEEPER-LOG (IN WT-KEEPER-S-REST) (DESC "keeper log")
+ (SYNONYM BOOK LEDGER LOG) (ADJECTIVE KEEPER)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION WT-KEEPER-LOG-F)>
+
+<OBJECT WT-MILKY-PANE (IN WT-STAINED-PANE-GALLERY) (DESC "milky pane")
+ (SYNONYM PANE SHEET WINDOW) (ADJECTIVE MILKY)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION WT-MILKY-PANE-F)>
+
+<OBJECT WT-TILTED-MIRROR (IN WT-SIGNAL-MIRROR) (DESC "tilted mirror")
+ (SYNONYM GLASS MIRROR REFLECTOR) (ADJECTIVE TILTED)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-TILTED-MIRROR-F)>
+
+<OBJECT WT-WICK-DRUM (IN WT-BLUE-WICK-BOX) (DESC "wick drum")
+ (SYNONYM DRUM REEL SPOOL) (ADJECTIVE WICK)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-WICK-DRUM-F)>
+
+<OBJECT WT-SPRUNG-SHUTTER (IN WT-CROSS-DRAFT-STOP) (DESC "sprung shutter")
+ (SYNONYM DRAFT LID SHUTTER) (ADJECTIVE SPRUNG)
+ (FLAGS NDESCBIT) (INTERACTIONS "close") (ACTION WT-SPRUNG-SHUTTER-F)>
+
+<OBJECT WT-STRANDED-CHAIN (IN WT-LOW-LAMP-PLATFORM) (DESC "stranded chain")
+ (SYNONYM CHAIN LAMP LINK) (ADJECTIVE STRANDED)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-STRANDED-CHAIN-F)>
+
+<OBJECT WT-CEDAR-PLUG (IN WT-SWALLOW-GLASS) (DESC "cedar plug")
+ (SYNONYM BUNG PLUG WEDGE) (ADJECTIVE CEDAR)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION WT-CEDAR-PLUG-F)>
+
+<OBJECT WT-DOUBLE-CATCH (IN WT-LANTERN-BLESSING) (DESC "double catch")
+ (SYNONYM CATCH FASTENER LATCH) (ADJECTIVE DOUBLE)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-DOUBLE-CATCH-F)>
+
+<OBJECT WT-CHINA-CUP (IN WT-GABLE-CUP) (DESC "china cup")
+ (SYNONYM BOWL CUP MUG) (ADJECTIVE CHINA)
+ (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION WT-CHINA-CUP-F)>
+
+; === UNSENT TOY LETTERS FIXTURES ===
+
+<OBJECT WT-HINGED-SLOT (IN WT-WARM-POST-STEP) (DESC "hinged slot")
+ (SYNONYM HATCH INTAKE SLOT) (ADJECTIVE HINGED)
+ (FLAGS NDESCBIT DOORBIT) (INTERACTIONS "open") (ACTION WT-HINGED-SLOT-F)>
+
+<OBJECT WT-CHALK-ROUTE (IN WT-SNOW-STAIRS) (DESC "chalk route")
+ (SYNONYM ARROW DRAWING ROUTE) (ADJECTIVE CHALK)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION WT-CHALK-ROUTE-F)>
+
+<OBJECT WT-RED-SPOOL (IN WT-TWINE-COUNTER) (DESC "red spool")
+ (SYNONYM BOBBIN REEL SPOOL) (ADJECTIVE RED)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-RED-SPOOL-F)>
+
+<OBJECT WT-BLUE-LEDGER (IN WT-DEAD-LETTER-SHELF) (DESC "blue ledger")
+ (SYNONYM BOOK LEDGER REGISTER) (ADJECTIVE BLUE)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION WT-BLUE-LEDGER-F)>
+
+<OBJECT WT-THIN-FLAP (IN WT-SORTING-BENCH) (DESC "thin flap")
+ (SYNONYM COVER ENVELOPE FLAP) (ADJECTIVE THIN)
+ (FLAGS NDESCBIT) (INTERACTIONS "lift") (ACTION WT-THIN-FLAP-F)>
+
+<OBJECT WT-BLANK-SLIDER (IN WT-EMPTY-NAMEBOARD) (DESC "blank slider")
+ (SYNONYM MARKER PLATE SLIDER) (ADJECTIVE BLANK)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION WT-BLANK-SLIDER-F)>
+
+<OBJECT WT-STAMP-PAD (IN WT-REPLY-STAIR) (DESC "stamp pad")
+ (SYNONYM INK PAD) (ADJECTIVE STAMP)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION WT-STAMP-PAD-F)>
+
+<OBJECT WT-BRASS-GUIDE (IN WT-PARCEL-BEND) (DESC "brass guide")
+ (SYNONYM DIVIDER GUIDE RAIL) (ADJECTIVE BRASS)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-BRASS-GUIDE-F)>
+
+<OBJECT WT-RED-LEVER (IN WT-FORWARDING-CLOCK) (DESC "red lever")
+ (SYNONYM HANDLE LEVER SWITCH) (ADJECTIVE RED)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-RED-LEVER-F)>
+
+<OBJECT WT-COOL-GLUEPOT (IN WT-GLUE-KITCHEN) (DESC "cool gluepot")
+ (SYNONYM GLUEPOT PASTE POT) (ADJECTIVE COOL)
+ (FLAGS NDESCBIT) (INTERACTIONS "smell") (ACTION WT-COOL-GLUEPOT-F)>
+
+<OBJECT WT-WOODEN-MOUTH (IN WT-NIGHT-DISPATCH) (DESC "wooden mouth")
+ (SYNONYM LETTERBOX MOUTH SLOT) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION WT-WOODEN-MOUTH-F)>
+
+<OBJECT WT-ROLLER-FRAME (IN WT-PAPER-MILL-SILL) (DESC "roller frame")
+ (SYNONYM FRAME ROLLER SPINDLE) (ADJECTIVE ROLLER)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-ROLLER-FRAME-F)>
+
+; === SCRAP MENDERS FIXTURES ===
+
+<OBJECT WT-RUNG-CRADLE (IN WT-SWARF-STOOP) (DESC "rung cradle")
+ (SYNONYM CRADLE HOLDER RACK) (ADJECTIVE RUNG)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION WT-RUNG-CRADLE-F)>
+
+<OBJECT WT-WHISKER-BRUSH (IN WT-ODD-PARTS-HOOK) (DESC "whisker brush")
+ (SYNONYM BRUSH SCRAPER SCRUBBER) (ADJECTIVE WHISKER)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION WT-WHISKER-BRUSH-F)>
+
+<OBJECT WT-CHECKED-LEDGER (IN WT-BROKEN-TROT-LEDGER) (DESC "checked ledger")
+ (SYNONYM BOOK LEDGER TALLY) (ADJECTIVE CHECKED)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION WT-CHECKED-LEDGER-F)>
+
+<OBJECT WT-WOBBLE-FRAME (IN WT-CROOKED-HOOP-ALLEY) (DESC "wobble frame")
+ (SYNONYM BRACKET FRAME SUPPORT) (ADJECTIVE WOBBLE)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION WT-WOBBLE-FRAME-F)>
+
+<OBJECT WT-CAST-SOCKET (IN WT-BENT-AXLE-TENT) (DESC "cast socket")
+ (SYNONYM COUPLING SOCKET) (ADJECTIVE CAST)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-CAST-SOCKET-F)>
+
+<OBJECT WT-PIVOT-PIN (IN WT-PIVOTING-RACK) (DESC "pivot pin")
+ (SYNONYM AXLE DOWEL PIN) (ADJECTIVE PIVOT)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-PIVOT-PIN-F)>
+
+<OBJECT WT-FELT-FILTER (IN WT-LAMP-OIL-DRAIN) (DESC "felt filter")
+ (SYNONYM FILTER PLUG STRAINER) (ADJECTIVE FELT)
+ (FLAGS NDESCBIT) (INTERACTIONS "raise") (ACTION WT-FELT-FILTER-F)>
+
+<OBJECT WT-WOOL-PAD (IN WT-WOOL-CRATE) (DESC "wool pad")
+ (SYNONYM CUSHION PACKING PAD) (ADJECTIVE WOOL)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION WT-WOOL-PAD-F)>
+
+<OBJECT WT-SHORT-JACK (IN WT-MULE-TRIAL-PEN) (DESC "short jack")
+ (SYNONYM JACK LIFTER) (ADJECTIVE SHORT)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-SHORT-JACK-F)>
+
+<OBJECT WT-COUNTER-MAT (IN WT-FIRST-STEP-BEND) (DESC "counter mat")
+ (SYNONYM MAT RUG TREAD) (ADJECTIVE COUNTER)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-COUNTER-MAT-F)>
+
+<OBJECT WT-SIDE-BOLT (IN WT-KNEE-HIGH-GATE) (DESC "side bolt")
+ (SYNONYM BAR BOLT LOCK) (ADJECTIVE SIDE)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-SIDE-BOLT-F)>
+
+<OBJECT WT-PASTE-JAR (IN WT-BRUSH-RINSE) (DESC "paste jar")
+ (SYNONYM CUP JAR) (ADJECTIVE PASTE)
+ (FLAGS NDESCBIT) (INTERACTIONS "smell") (ACTION WT-PASTE-JAR-F)>
+
+; === MEMORY LOFT FIXTURES ===
+
+<OBJECT WT-WOVEN-HASP (IN WT-RAFTER-NOOK) (DESC "woven hasp")
+ (SYNONYM HASP LATCH STRAP) (ADJECTIVE WOVEN)
+ (FLAGS NDESCBIT) (INTERACTIONS "lift") (ACTION WT-WOVEN-HASP-F)>
+
+<OBJECT WT-WOODEN-SLIPPER (IN WT-COSTUME-SILL) (DESC "wooden slipper")
+ (SYNONYM CLOG SHOE SLIPPER) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION WT-WOODEN-SLIPPER-F)>
+
+<OBJECT WT-NOTCHED-CAST-LIST (IN WT-NAMES-ON-THE-BEAM) (DESC "notched cast list")
+ (SYNONYM LIST ROSTER) (ADJECTIVE CAST NOTCHED)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION WT-NOTCHED-CAST-LIST-F)>
+
+<OBJECT WT-PAPER-CONE (IN WT-SOUNDING-SILL) (DESC "paper cone")
+ (SYNONYM CONE FUNNEL HORN) (ADJECTIVE PAPER)
+ (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION WT-PAPER-CONE-F)>
+
+<OBJECT WT-IRON-COSTUME-HOOK (IN WT-DANCER-S-HOOK) (DESC "iron costume hook")
+ (SYNONYM HANGER HOOK PEG) (ADJECTIVE COSTUME IRON)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION WT-IRON-COSTUME-HOOK-F)>
+
+<OBJECT WT-HIDDEN-PULLEY (IN WT-WING-PULLEY) (DESC "hidden pulley")
+ (SYNONYM BLOCK PULLEY SHEAVE) (ADJECTIVE HIDDEN)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-HIDDEN-PULLEY-F)>
+
+<OBJECT WT-EMBROIDERED-TAIL (IN WT-FOXTAIL-MAT) (DESC "embroidered tail")
+ (SYNONYM STITCH TAIL) (ADJECTIVE EMBROIDERED)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION WT-EMBROIDERED-TAIL-F)>
+
+<OBJECT WT-BACKED-CUE (IN WT-CORNER-PROMPT) (DESC "backed cue")
+ (SYNONYM CARD CUE PROMPT) (ADJECTIVE BACKED)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION WT-BACKED-CUE-F)>
+
+<OBJECT WT-DIMMER-TONGUE (IN WT-HALF-LIGHT-STAGE) (DESC "dimmer tongue")
+ (SYNONYM SHADING SWITCH TONGUE) (ADJECTIVE DIMMER)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION WT-DIMMER-TONGUE-F)>
+
+<OBJECT WT-SOFT-STOPPER (IN WT-ROLL-OF-APPLAUSE) (DESC "soft stopper")
+ (SYNONYM BUFFER PLUG STOPPER) (ADJECTIVE SOFT)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION WT-SOFT-STOPPER-F)>
+
+<OBJECT WT-PADDED-CLEAT (IN WT-CURTAIN-RETURN) (DESC "padded cleat")
+ (SYNONYM CLEAT FASTENER TIE) (ADJECTIVE PADDED)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION WT-PADDED-CLEAT-F)>
+
+<OBJECT WT-VELVET-SCRAP (IN WT-SEAT-CUSHION) (DESC "velvet scrap")
+ (SYNONYM CLOTH PATCH SCRAP) (ADJECTIVE VELVET)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION WT-VELVET-SCRAP-F)>
+
+; Toys that still occupy the world after their trials.
+
+<OBJECT WT-TIN-DUCK (IN WT-DUCK-RELEASE-BAY) (DESC "tin test duck")
+ (SYNONYM DUCK MODEL) (ADJECTIVE TIN TEST)
+ (FDESC "A little tin test duck waits above the track. It is a model of the unfinished wooden duck downstairs.")
+ (LDESC "The little tin test duck waits on the track, balanced on both wheels.")
+ (INTERACTIONS "push,knock") (ACTION WT-TIN-DUCK-F)>
+
+<OBJECT WT-TIN-MULE (IN WT-MULE-TRIAL-PEN) (DESC "tin mule")
+ (SYNONYM MULE TOY) (ADJECTIVE TIN CROOKED)
+ (FDESC "A tin mule with a crooked hind leg waits beside the jack.")
+ (LDESC "The tin mule braces its own weight on a crooked hind leg.")
+ (INTERACTIONS "rub,listen") (ACTION WT-TIN-MULE-F)>

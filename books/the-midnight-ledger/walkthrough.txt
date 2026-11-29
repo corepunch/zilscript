@@ -1,0 +1,973 @@
+The Midnight Ledger
+===================
+
+70 playable rooms; 89 objects exercised through the parser (76 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.the-midnight-ledger.the-midnight-ledger
+
+A COMPLETE ROUTE (25 commands)
+--------------------------------
+
+The Midnight Ledger
+Studio Null, 2026
+Release 1
+
+You are the examiner the harbour auction house sends for when something goes missing,
+and tonight it has called you out through the rain. At the midnight weigh-in, Lot 9, a
+brass astrolabe, turned out to be gone from its sealed transit crate. The porter,
+Ives, is already being told to sign for the loss. Before anyone signs anything, the
+hearing wants your finding: where the astrolabe was taken, when, and by whom. Ives can
+refuse to sign, but his wages will be held while the accusation stands. Every detail
+you put before the hearing may give him a way to contest it.
+
+Auction Vestibule
+You are in the vestibule of the auction house, a draughty entrance hall with wet
+footprints all over the tiles. In the corner, a coffee urn has cooked down to mud, and
+nobody here has the authority to empty it. A damp notice is pinned to the wall. The
+hearing chamber is to the north, and from it comes a low murmur of voices. The
+cloakroom, where the porter is waiting, is to the east. The ferry arcade on the public
+quay is west.
+
+> read auction notice
+A typed notice from the auction syndicate. Lot 9, a brass astrolabe, was packed into a
+transit crate after the public viewing. At the midnight weigh-in it was gone, and
+Porter Ives is to sign for the loss. Below, the clerk has added in ink: a public
+finding must state where, when and by whom the lot was taken, not merely who needed
+the money.
+
+> east
+This is the narrow cloakroom. The hissing radiator has steamed up the wall behind the
+brass pegs. Porter Ives has hung up his wet coat to stop himself searching its
+pockets. His hands keep returning to the place in midair where those pockets used to
+be. The vestibule is back to the west. The staff drying room is through the passage to
+the east.
+
+> examine porter ives
+Ives folds his big arms. “The chalk in my pocket is for the dispatch marks,” he says.
+“I chalk every crate when it's packed. I did my turn at the scale all night, and I
+never touched a key.” He waits, angry and silent, for you to try to catch him out.
+
+> west
+You are in the vestibule of the auction house, a draughty entrance hall with wet
+footprints all over the tiles. In the corner, a coffee urn has cooked down to mud, and
+nobody here has the authority to empty it. A damp notice is pinned to the wall. The
+hearing chamber is to the north, and from it comes a low murmur of voices. The
+cloakroom, where the porter is waiting, is to the east. The ferry arcade on the public
+quay is west.
+
+> north
+This is the hearing chamber. The backs of the empty chairs shine where generations of
+witnesses have gripped them. Clerk Venn sits at the head of the long table, her pen
+poised over a blank form. The hinged evidence panel is set where everyone must look at
+it. The weigh room is to the west and the records room to the east. The public
+registry is to the north, and the vestibule is back to the south.
+
+> spin evidence panel
+WHEN is blank. You need to know when the crate lost its weight: compare the scale in
+the weigh room with the original record.
+
+> west
+This is the weigh room, where every crate is weighed into the auction and out again.
+Dust lies over the floor, except in clean squares where crates were standing. The big
+platform weigh scale has stopped swinging, and a paper strip hangs from its printer. A
+clock ticks on the wall above it. The hearing chamber is back to the east. The
+regulator shop is west, on the other side of the pulse wire.
+
+> examine weigh scale
+The scale prints a paper strip for every weighing. Tonight's strip shows the same
+crate weighed twice, six minutes apart. The second time it was exactly eleven pounds
+lighter: the weight of the astrolabe and its felt tray. The times on the strip are
+stamped by a separate pulse sent down the speaking tube, not taken from the wall
+clock.
+
+> examine wall clock
+The second hand still sweeps round, but the minute hand is missing; someone took it
+off for repairs. Only the hour hand is left, pointing at twelve, so for a whole hour
+this clock says twelve, whatever the minute. Nobody could tell the time to the minute
+by it.
+
+> east
+This is the hearing chamber. The backs of the empty chairs shine where generations of
+witnesses have gripped them. Clerk Venn sits at the head of the long table, her pen
+poised over a blank form. The hinged evidence panel is set where everyone must look at
+it. The weigh room is to the west and the records room to the east. The public
+registry is to the north, and the vestibule is back to the south.
+
+> east
+This is the records room, shelves of old record books under a leaking ceiling.
+Tonight's book, the midnight ledger, lies face up under the one dry square of ceiling.
+A key cabinet hangs on the wall, and it smells very faintly of oranges. Beyond an open
+grille to the north, the transit cage is unlit. The hearing chamber is back to the
+west. East is the filing lobby of the arbitration offices.
+
+> read midnight ledger
+Tonight's entries, in the scale clerk's neat hand. He copied both time stamps from the
+scale strip: at 11:57 the crate weighed eleven pounds more; at 12:03, the same crate
+weighed eleven pounds less. In the margin a bracket joins the two lines, and Ives has
+signed it. The bracket records two WEIGHINGS of the crate, not two visits to the cage.
+
+> examine key cabinet
+Every cage key hangs on its own brass tag. Ives's key is still chained to the wall,
+under a printed rule that a porter must stay beside the scale during a weigh-in. The
+assessor's tag, Orr's, is back on its hook now, and it is smeared with the
+orange-scented oil used on fresh hinge pins.
+
+> north
+This is the transit cage, where sold lots wait to go out on the morning boats. The
+wire walls throw a net of shadows across the boards. A syndicate seal dangles crooked
+from a hook above a transit crate, which has its lid resting at a slant. The lit
+records room is back to the south. The sample bench in the packing workshop is north.
+
+> examine syndicate seal
+A wax seal on a signed paper tag. But it is the ASSAY seal, the one fixed through the
+crate's inside hinge, not the dispatch seal. Ives's chalked dispatch mark is on the
+lid, somewhere else entirely. So the lid could be lifted from the hinge side without
+disturbing Ives's chalk, but not without an assessor's key.
+
+> examine transit crate
+The crate is empty except for two felt corners from the astrolabe's tray. On the hinge
+edge, newly exposed, is a half-circle of oil. Ives's chalk mark on the outside of the
+lid is unbroken; nobody had to touch it.
+
+> south
+This is the records room, shelves of old record books under a leaking ceiling.
+Tonight's book, the midnight ledger, lies face up under the one dry square of ceiling.
+A key cabinet hangs on the wall, and it smells very faintly of oranges. Beyond an open
+grille to the north, the transit cage is unlit. The hearing chamber is back to the
+west. East is the filing lobby of the arbitration offices.
+
+> west
+This is the hearing chamber. The backs of the empty chairs shine where generations of
+witnesses have gripped them. Clerk Venn sits at the head of the long table, her pen
+poised over a blank form. The hinged evidence panel is set where everyone must look at
+it. The weigh room is to the west and the records room to the east. The public
+registry is to the north, and the vestibule is back to the south.
+
+> north
+This is the public registry, where everyone who comes or goes on the night shift signs
+the book. Rain dripping from the people who leaned over to sign has softened the pages
+of the shift register. Across the room, Assessor Orr, a neat, narrow man in a grey
+suit, keeps unbuttoning and rebuttoning one cuff, a long document sleeve clamped under
+his other arm. The hearing chamber is back to the south. The bidders’ tally lobby is
+north; the morning dispatch concourse is east.
+
+> read shift register
+The night's signatures. At 11:55, Orr signs out of the registry; at 12:06, he signs
+back in. Beside those lines, the crossing guard has initialled Ives as present in the
+weigh room the whole time. And the assessor's cage key is marked OUT for that same
+interval. It was not a key the porter could have borrowed.
+
+> examine assessor orr
+“You'll see I signed out of the registry at eleven fifty-five,” Orr says. “Where I
+went after that? The register is not a diary.”
+
+> south
+This is the hearing chamber. The backs of the empty chairs shine where generations of
+witnesses have gripped them. Clerk Venn sits at the head of the long table, her pen
+poised over a blank form. The hinged evidence panel is set where everyone must look at
+it. The weigh room is to the west and the records room to the east. The public
+registry is to the north, and the vestibule is back to the south.
+
+> spin evidence panel
+You lay the three columns together. WHEN: the crate got eleven pounds lighter between
+11:57 and 12:03. WHERE: it was opened through the assay hinge, which needn't disturb a
+dispatch mark. WHO: that latch needed the assessor's key, and the key was out for the
+whole interval. Venn slides down two paper tabs, an Ives tab and an Orr tab, each with
+a mark for your thumb. Turn the tab you think the evidence supports.
+
+> spin ives tab
+You hesitate. Ives made the chalk mark, not the inner seal, so where could he have got
+a key? Venn leaves both tabs open and the finding unsigned. Across the table Ives
+releases the breath he was holding; Orr looks down at the sleeve in his lap. The
+evidence still needs an explanation, not a convenient name.
+
+> spin orr tab
+Orr signing out of the registry proved nothing on its own. The key, the unbroken
+dispatch mark and the missing eleven pounds prove enough. Without a word, Orr draws
+the long brass instrument out of his document sleeve and lays it on the table, as
+neatly as if he were entering it in a column. Ives takes his coat down from the wall
+at last. He does not thank you until you are both out under the same rain.
+
+THE END: THE WEIGHT OF THE RECORD
+There is no score and no deadline.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Auction Vestibule
+~~~~~~~~~~~~~~~~~
+> opening
+The Midnight Ledger
+Studio Null, 2026
+Release 1
+
+You are the examiner the harbour auction house sends for when something goes missing,
+and tonight it has called you out through the rain. At the midnight weigh-in, Lot 9, a
+brass astrolabe, turned out to be gone from its sealed transit crate. The porter,
+Ives, is already being told to sign for the loss. Before anyone signs anything, the
+hearing wants your finding: where the astrolabe was taken, when, and by whom. Ives can
+refuse to sign, but his wages will be held while the accusation stands. Every detail
+you put before the hearing may give him a way to contest it.
+
+Auction Vestibule
+You are in the vestibule of the auction house, a draughty entrance hall with wet
+footprints all over the tiles. In the corner, a coffee urn has cooked down to mud, and
+nobody here has the authority to empty it. A damp notice is pinned to the wall. The
+hearing chamber is to the north, and from it comes a low murmur of voices. The
+cloakroom, where the porter is waiting, is to the east. The ferry arcade on the public
+quay is west.
+
+> read auction notice
+A typed notice from the auction syndicate. Lot 9, a brass astrolabe, was packed into a
+transit crate after the public viewing. At the midnight weigh-in it was gone, and
+Porter Ives is to sign for the loss. Below, the clerk has added in ink: a public
+finding must state where, when and by whom the lot was taken, not merely who needed
+the money.
+
+Cloakroom
+~~~~~~~~~
+> east
+This is the narrow cloakroom. The hissing radiator has steamed up the wall behind the
+brass pegs. Porter Ives has hung up his wet coat to stop himself searching its
+pockets. His hands keep returning to the place in midair where those pockets used to
+be. The vestibule is back to the west. The staff drying room is through the passage to
+the east.
+
+> examine porter ives
+Ives folds his big arms. “The chalk in my pocket is for the dispatch marks,” he says.
+“I chalk every crate when it's packed. I did my turn at the scale all night, and I
+never touched a key.” He waits, angry and silent, for you to try to catch him out.
+
+Hearing Chamber
+~~~~~~~~~~~~~~~
+> north
+This is the hearing chamber. The backs of the empty chairs shine where generations of
+witnesses have gripped them. Clerk Venn sits at the head of the long table, her pen
+poised over a blank form. The hinged evidence panel is set where everyone must look at
+it. The weigh room is to the west and the records room to the east. The public
+registry is to the north, and the vestibule is back to the south.
+
+> listen to clerk venn
+Her pen scratches steadily. She is writing down everything anyone says, including you.
+
+Weigh Room
+~~~~~~~~~~
+> west
+This is the weigh room, where every crate is weighed into the auction and out again.
+Dust lies over the floor, except in clean squares where crates were standing. The big
+platform weigh scale has stopped swinging, and a paper strip hangs from its printer. A
+clock ticks on the wall above it. The hearing chamber is back to the east. The
+regulator shop is west, on the other side of the pulse wire.
+
+> examine weigh scale
+The scale prints a paper strip for every weighing. Tonight's strip shows the same
+crate weighed twice, six minutes apart. The second time it was exactly eleven pounds
+lighter: the weight of the astrolabe and its felt tray. The times on the strip are
+stamped by a separate pulse sent down the speaking tube, not taken from the wall
+clock.
+
+Records Room
+~~~~~~~~~~~~
+> east
+This is the records room, shelves of old record books under a leaking ceiling.
+Tonight's book, the midnight ledger, lies face up under the one dry square of ceiling.
+A key cabinet hangs on the wall, and it smells very faintly of oranges. Beyond an open
+grille to the north, the transit cage is unlit. The hearing chamber is back to the
+west. East is the filing lobby of the arbitration offices.
+
+> read midnight ledger
+Tonight's entries, in the scale clerk's neat hand. He copied both time stamps from the
+scale strip: at 11:57 the crate weighed eleven pounds more; at 12:03, the same crate
+weighed eleven pounds less. In the margin a bracket joins the two lines, and Ives has
+signed it. The bracket records two WEIGHINGS of the crate, not two visits to the cage.
+
+Transit Cage
+~~~~~~~~~~~~
+> north
+This is the transit cage, where sold lots wait to go out on the morning boats. The
+wire walls throw a net of shadows across the boards. A syndicate seal dangles crooked
+from a hook above a transit crate, which has its lid resting at a slant. The lit
+records room is back to the south. The sample bench in the packing workshop is north.
+
+> examine syndicate seal
+A wax seal on a signed paper tag. But it is the ASSAY seal, the one fixed through the
+crate's inside hinge, not the dispatch seal. Ives's chalked dispatch mark is on the
+lid, somewhere else entirely. So the lid could be lifted from the hinge side without
+disturbing Ives's chalk, but not without an assessor's key.
+
+Public Registry
+~~~~~~~~~~~~~~~
+> north
+This is the public registry, where everyone who comes or goes on the night shift signs
+the book. Rain dripping from the people who leaned over to sign has softened the pages
+of the shift register. Across the room, Assessor Orr, a neat, narrow man in a grey
+suit, keeps unbuttoning and rebuttoning one cuff, a long document sleeve clamped under
+his other arm. The hearing chamber is back to the south. The bidders’ tally lobby is
+north; the morning dispatch concourse is east.
+
+> read shift register
+The night's signatures. At 11:55, Orr signs out of the registry; at 12:06, he signs
+back in. Beside those lines, the crossing guard has initialled Ives as present in the
+weigh room the whole time. And the assessor's cage key is marked OUT for that same
+interval. It was not a key the porter could have borrowed.
+
+Ferry Arcade
+~~~~~~~~~~~~
+> west
+The air in the ferry arcade tastes of coins. Under the glass, a folded tariff is
+pinned low enough for passengers to read sitting down. Ways lead west to Cobbled Ramp
+and east to Auction Vestibule.
+
+> examine folded tariff
+The outside lists passenger fares. A staff rate has been tucked under the lower flap,
+below the printed line.
+
+Cobbled Ramp
+~~~~~~~~~~~~
+> west
+The cobbled ramp has one clean dispatch groove where the ferry wheels still guide a
+crate downhill. Ways lead east to Ferry Arcade, down to Steps to Berth Nine and north
+to Public Crane.
+
+> examine dispatch groove
+The groove turns outward toward the holding pen. A crate weighing eleven pounds less
+would be easy to take by hand, but not a whole new crate.
+
+Steps to Berth Nine
+~~~~~~~~~~~~~~~~~~~
+> down
+A numbered mooring stands before the last dry step, the black water reflected in the
+wet top. Ways lead up to Cobbled Ramp and south to Quay Duty Box.
+
+> examine numbered mooring
+The freight schedules use a different nine: lot numbers and berth numbers were never
+meant to match.
+
+Quay Duty Box
+~~~~~~~~~~~~~
+> south
+A furled inspection flag is kept under a wooden lip in the duty box. The way leads
+north to Steps to Berth Nine.
+A closed connecting way runs west toward Harbour Exit.
+
+> examine inspection flag
+The flag hangs white end out for a freight exemption. The assessor’s sleeve would
+count as hand baggage, not freight.
+
+Public Crane
+~~~~~~~~~~~~
+> north
+The crane clutch holds under a dusty lip where a person could reach it without leaving
+the public ramp. Ways lead south to Cobbled Ramp and west to Seaward Clock Peg.
+
+> examine crane clutch
+The clutch has two stops: a crate lift, and a hand-carry setting for testing the
+bearings. The receiving groove tells which load could have come off the ramp.
+
+Seaward Clock Peg
+~~~~~~~~~~~~~~~~~
+> west
+On a dry peg under the stair, a stamped tide pin has been laid out as if it were
+smaller than a rule. Ways lead east to Public Crane and south to Rain Shelter.
+
+> examine tide pin
+The pin is tagged for use after the night’s last freight boat, not by the hour visible
+in the weigh room.
+
+Rain Shelter
+~~~~~~~~~~~~
+> south
+Three people could fit behind the frayed oilskin curtain if none of them wanted to say
+who'd arrived first. Ways lead north to Seaward Clock Peg and west to Quay Lap.
+
+> examine oilskin curtain
+The curtain hides the space behind the duty box. Its lower edge has rubbed a
+waist-high brass fastener.
+
+Quay Lap
+~~~~~~~~
+> west
+A sprung receipt clip still clicks in the wind. Long ago it was somebody’s last job of
+an evening. Ways lead east to Rain Shelter and down to Harbour Exit.
+
+> examine receipt clip
+The clip holds one impression, not a receipt. Staff carries are usually indicated with
+a short blind notch.
+
+Harbour Exit
+~~~~~~~~~~~~
+> down
+Boots have made a wet crescent around the worn turnplate. Everybody turns aside at the
+same spot. The way leads up to Quay Lap.
+A closed connecting way runs east toward Quay Duty Box.
+
+> examine worn turnplate
+The plate governs public exit; the quay behind it can never establish who used the
+cage latch.
+
+Drying Room
+~~~~~~~~~~~
+> east
+The drying room smells of soap except for a darning hoop crossed with white thread.
+Ways lead east to Relief Desk and west to Cloakroom.
+
+> examine darning hoop
+The cloth is marked for a split seam, not a missing pocket. A porter could not have
+carried a cage key in this coat without it showing.
+
+Relief Desk
+~~~~~~~~~~~
+> east
+A battered wage card stands in a slot at the relief desk; the wood behind it is a
+shade darker. Ways lead west to Drying Room and down to Laundry Steps.
+A closed connecting way runs northeast toward Return Landing.
+
+> examine wage card
+The front lists hours, not sums. The reverse could distinguish withholding pay from a
+suspension of work.
+
+Laundry Steps
+~~~~~~~~~~~~~
+> down
+There is a thin white chalk bar on the outermost laundry step and shoe polish on all
+the others. Ways lead up to Relief Desk and east to Break Room.
+
+> examine white chalk bar
+The mark has fallen from the pocket that brushed this step every night. It is uniform
+white without the wax or pigment of a seal.
+
+Break Room
+~~~~~~~~~~
+> east
+One accordion shelf spreads the width of the break room so nobody can lean over an
+opened page unseen. Ways lead west to Laundry Steps and north to Window by the Bell.
+
+> examine accordion shelf
+There are stable folds for the people taking turns on the scale. The fold where Ives
+would cover somebody else is left blank.
+
+Window by the Bell
+~~~~~~~~~~~~~~~~~~
+> north
+The enamel lid trembles whenever someone comes up the stairs. The tea has not been
+touched. Ways lead south to Break Room and up to Porters' Stair.
+
+> examine enamel lid
+The small handle was fitted that evening rather than at the foundry. It is cold
+because no one official bothered to fetch someone off the scale.
+
+Porters' Stair
+~~~~~~~~~~~~~~
+> up
+A loose bootplate keeps up a knock of its own as the building settles. Ways lead down
+to Window by the Bell and east to Piecework Alcove.
+
+> examine loose bootplate
+A spot of graphite under the plate marks where the porters repair their boots. The
+stairs are no path for someone claiming to have handled hinge oil.
+
+Piecework Alcove
+~~~~~~~~~~~~~~~~
+> east
+The overtime wheel advances a click when the wall shakes but always falls back to the
+same division. Ways lead west to Porters' Stair and south to Staff Postroom.
+
+> examine overtime wheel
+It is not a clock. It indexes the wage-card faces for a wall tally; you need to know
+which face is current.
+
+Staff Postroom
+~~~~~~~~~~~~~~
+> south
+A dull tin union tube protrudes from between two bits of dark panelling in the
+postroom. Ways lead north to Piecework Alcove and up to Return Landing.
+A closed passage runs southwest toward Arbitrator’s Return.
+
+> examine union tube
+The staff could send a wages appeal anonymously once the hours withheld had been
+entered.
+
+Return Landing
+~~~~~~~~~~~~~~
+> up
+A wooden whistle sits on the top step, long since whittled out of true. The way leads
+down to Staff Postroom.
+A closed connecting way runs southwest toward Relief Desk.
+
+> examine wooden whistle
+It cannot call a ship; it calls people on a shared shift down for tea. The mouthpiece
+was worn smooth by more than one person.
+
+Regulator Shop
+~~~~~~~~~~~~~~
+> west
+A spring catch shines on a pendulum that has stopped just short of the case. Ways lead
+west to Clock Vise and east to Weigh Room.
+
+> examine pendulum catch
+The workshop catches the local pendulum for service. The scale receives the harbour
+pulse on a separate wire.
+
+Clock Vise
+~~~~~~~~~~
+> west
+A square minute socket is clamped loose in the vise, perfectly clean of the rest of
+the shop's grease. Ways lead east to Regulator Shop, north to Governor Steps and up to
+Tone Pipe.
+
+> examine minute socket
+It fits the missing hand on the weigh-room clock. The replacement is filed square but
+has never been fitted.
+
+Governor Steps
+~~~~~~~~~~~~~~
+> north
+The amber rotor creeps in well-governed quarter turns. The big steps around it seem
+slow by comparison. Ways lead south to Clock Vise and west to Pulse Bench.
+
+> examine amber rotor
+A wound governor brings a small irregular circuit to one pulse per minute. The
+pendulum circuit cannot pull it off speed.
+
+Tone Pipe
+~~~~~~~~~
+> up
+On a loose length of pipe, a wire striker stays clear of the wall by less than an
+inch. The way leads down to Clock Vise.
+A closed connecting way runs north toward Proof Window.
+
+> listen to tone striker
+The striker isn't charged yet. Wind the amber rotor on the governor steps.
+
+Pulse Bench
+~~~~~~~~~~~
+> west
+The printer comb is balanced on one brass tooth at the far end of the bench. Ways lead
+east to Governor Steps and down to Cable Return.
+
+> examine printer comb
+One tooth leaves a double notch. It is meant to distinguish a harbour pulse from a
+paper clock someone reset by hand.
+
+Cable Return
+~~~~~~~~~~~~
+> down
+A green flange has been sealed with living moss, apparently the one material that will
+swell in just the right weather. Ways lead up to Pulse Bench and north to Recorder's
+Landing.
+
+> examine moss gasket
+The gasket keeps the tone cable away from standing water. If it let water through, a
+clean double notch would be impossible.
+
+Recorder's Landing
+~~~~~~~~~~~~~~~~~~
+> north
+Punched tape runs down the landing and curls softly against the wall like the strip at
+the scale. Ways lead south to Cable Return and west to Quiet Dial.
+
+> search punched tape
+Compare the double mark from the printer comb before aligning the punched tape.
+
+Quiet Dial
+~~~~~~~~~~
+> west
+The stop dial sits behind soundproof felt that doesn't quite reach the floor. Ways
+lead east to Recorder's Landing and up to Proof Window.
+
+> examine stop dial
+One scale is for pulses; the lower scale is for time elapsed. You do not need to read
+both to know the difference.
+
+Proof Window
+~~~~~~~~~~~~
+> up
+A calibrated slide cants toward a light out over the scale house. The way leads down
+to Quiet Dial.
+A closed connecting way runs south toward Tone Pipe.
+
+> examine calibrated slide
+The slide holds the accepted standard. The independent tests belong alongside it only
+if the two time marks are accounted for.
+
+Filing Lobby
+~~~~~~~~~~~~
+> east
+A lockbox docket presses a dry rectangle into the filing-lobby carpet. Ways lead east
+to Copying Seat and west to Records Room.
+
+> examine lockbox docket
+The docket assigns one box to a public record and gives a second number to the copy
+obtainable by an interested person.
+
+Copying Seat
+~~~~~~~~~~~~
+> east
+The copying seat is rubbed smooth where the double carbon used to be weighted. Ways
+lead west to Filing Lobby and south to Mandate Landing.
+A closed connecting way runs north toward Arbitrator's Return.
+
+> examine double carbon
+Two faces of the same carbon bear different names. Only the bottom face records who
+asked for each copy.
+
+Mandate Landing
+~~~~~~~~~~~~~~~
+> south
+A clause is rolled into a narrow scroll of the same red as the panel screen. Ways lead
+north to Copying Seat and east to Copper Vent.
+
+> examine shutters clause
+Under the public finding there is one way to withhold names temporarily: those of
+observers, not the names of principals.
+
+Copper Vent
+~~~~~~~~~~~
+> east
+A copper grille angles air toward papers drying on hooks in the arbitration rooms.
+Ways lead west to Mandate Landing and up to Red Thread Room.
+
+> examine vent grille
+The grille lets an unauthenticated note fall through a narrow slot without touching
+the finding seal.
+
+Red Thread Room
+~~~~~~~~~~~~~~~
+> up
+A red tie lies untied exactly wide enough to admit a one-page correction. Ways lead
+down to Copper Vent and northeast to Binder's Shelf.
+
+> examine fine red tie
+Rebinding will mark a correction as addendum rather than an alteration. The copying
+chair can tell whose request a correction may be mistaken for.
+
+Binder's Shelf
+~~~~~~~~~~~~~~
+> northeast
+The bronze clasp die has a polished handle and a face rough with old red wax. Ways
+lead southwest to Red Thread Room and down to Window Seat Archive.
+
+> examine clasp die
+A public copy is made with the day stamp while the original stays untarnished. There
+is a narrow setting for an acknowledged amendment.
+
+Window Seat Archive
+~~~~~~~~~~~~~~~~~~~
+> down
+Four private ticks on the cabinet tally end against a grin of missing veneer. Ways
+lead up to Binder's Shelf and north to Faded Bench.
+
+> examine cabinet tally
+The cabinet supplies a duplicate for those unable to pay a copy fee. The last tick is
+the only one that wasn't charged.
+
+Faded Bench
+~~~~~~~~~~~
+> north
+A blank line runs through the faded bench's unused exhibit strip. Ways lead south to
+Window Seat Archive and west to Arbitrator's Return.
+
+> examine empty name line
+The strip is only for an exhibited object. Filing additional evidence on a finding
+wouldn't put it there without authentication.
+
+Arbitrator's Return
+~~~~~~~~~~~~~~~~~~~
+> west
+The posted addendum has a small unlaced eye where an appeal can be attached. The way
+leads east to Faded Bench.
+A closed connecting way runs south toward Copying Seat.
+A closed passage runs northeast toward Staff Postroom.
+
+> read posted addendum
+A legitimate correction needs an authenticated entry, not just a thread. Press the
+clasp die in the binder's room.
+
+Sample Bench
+~~~~~~~~~~~~
+> north
+A fluted hinge template quivers on a narrow bench with every draught through the
+transit cage. Ways lead north to Pin Bath and south to Transit Cage.
+
+> examine fluted template
+The long edge matches the assay hinge, not the seal at the other end of the crate.
+Neither would need to touch the outer chalk.
+
+Pin Bath
+~~~~~~~~
+> north
+The orange oilpot carries a sharp smell even with its lid down. Ways lead south to
+Sample Bench and north to Double Form.
+
+> examine orange oilpot
+A bottle of citrus oil was used for freeing hinge pins. The bath draws the scent under
+the metal, not onto a dispatch mark.
+
+Double Form
+~~~~~~~~~~~
+> north
+A block of wooden backing sits under a paper shape that does not quite cover it. Ways
+lead south to Pin Bath and west to Wax Sample Room.
+A closed connecting way runs northeast toward Release Counter.
+
+> examine wooden backing
+The backing keeps the chalk on the package while an assessor leans the weight forward
+to open the other end.
+
+Wax Sample Room
+~~~~~~~~~~~~~~~
+> west
+The yellow rosette is crisp at one edge, shallow at the other. Ways lead east to
+Double Form and up to Packing Loom.
+
+> examine pressed rosette
+An assay stamp would return to the first mark. A dispatch mark, made with chalk, would
+smear if somebody disturbed that end.
+
+Packing Loom
+~~~~~~~~~~~~
+> up
+A felt stretcher keeps a square of material at the size of an open sleeve. Ways lead
+down to Wax Sample Room and northeast to Testing Table.
+
+> examine felt stretcher
+Four brass corners have already been cut out; they mark where someone could lift the
+instrument without folding its tray.
+
+Testing Table
+~~~~~~~~~~~~~
+> northeast
+At the testing table, a chalk trial board stands so low that a scratch needn't be
+visible from the door. Ways lead southwest to Packing Loom and east to Sacking Stair.
+
+> examine trial board
+The two samples let someone examine the effect of ordinary lifting without handling
+actual evidence.
+
+Sacking Stair
+~~~~~~~~~~~~~
+> east
+A packing strap holds a door open on a stair that no carriage could climb. Ways lead
+west to Testing Table and up to Assay Window.
+
+> examine packing strap
+The canvas is fulled smooth along the inside. Anything dragged out under it would have
+left darker streaks.
+
+Assay Window
+~~~~~~~~~~~~
+> up
+A narrow brass profile places a shadow just the length of Orr’s sleeve on the assay
+window. Ways lead down to Sacking Stair and east to Release Counter.
+
+> examine brass profile
+The light makes the shadow for one thing of that length. Shape is corroboration and
+not as strong as finding the instrument.
+
+Release Counter
+~~~~~~~~~~~~~~~
+> east
+The dented practice latch is the farthest bit of workshop anyone could reach from the
+locked cage. The way leads west to Assay Window.
+A closed connecting way runs southwest toward Double Form.
+A closed passage runs northwest toward Departure Arch.
+
+> examine dented practice latch
+Someone cast it deliberately without a lock so apprentices could see how an assessor
+opens the far edge without leaving a split trace.
+
+Tally Lobby
+~~~~~~~~~~~
+> north
+A copper reservation tag is clipped beneath the public copy of the viewing allocation.
+Ways lead north to Side Parlour and south to Public Registry.
+
+> examine copper reservation
+Reservations for Lots 8 and 10 stand in ink. The number between them bears neither a
+bid nor an exit clearance.
+
+Side Parlour
+~~~~~~~~~~~~
+> north
+The blue enamel opera glasses are resting on a saucer where their owner forgot to keep
+watching. Ways lead south to Tally Lobby and west to Registry Overlook.
+
+> examine blue opera glasses
+The glasses only face the gallery. They could give someone a look at an object without
+any way to know who carried it away later.
+
+Registry Overlook
+~~~~~~~~~~~~~~~~~
+> west
+A pleated viewing screen lets rain shadows move across its back without worrying the
+paper records. Ways lead east to Side Parlour and up to Auctioneer's Spare Room.
+
+> examine viewing screen
+The panel folds inward so an assessor standing in the gallery cannot see a private
+bidder’s confirmation desk.
+
+Auctioneer's Spare Room
+~~~~~~~~~~~~~~~~~~~~~~~
+> up
+A folded paper rostrum has a square of blank black velvet ready to show something
+round. Ways lead down to Registry Overlook and north to Inspection Landing.
+A closed connecting way runs southwest toward Overlook Return.
+
+> examine paper rostrum
+You can place a brass instrument here without displaying its paperwork. The same model
+could be sold twice if nobody asks which sale transfers title.
+
+Inspection Landing
+~~~~~~~~~~~~~~~~~~
+> north
+A folded blue guarantee is inside the iron lip of a break in the stairs. Ways lead
+south to Auctioneer's Spare Room and west to Clerk's Side Room.
+
+> read blue guarantee
+Read the reservation tag before treating a guarantee as proof of a finished auction.
+
+Clerk's Side Room
+~~~~~~~~~~~~~~~~~
+> west
+The calling slate holds two columns. In the near-dark the later one looks surprisingly
+like the first. Ways lead east to Inspection Landing, down to Small Contract Room and
+north to Parlour Sink.
+
+> examine calling slate
+The columns record request and authority. A powerful person can insist those are the
+same entry until another person reads them aloud.
+
+Small Contract Room
+~~~~~~~~~~~~~~~~~~~
+> down
+A little silver dealer's clasp joins two copies of a contract. The earlier copy is not
+the one on top. The way leads up to Clerk's Side Room.
+
+> examine silver clasp
+The clasp opens from the lower end. The guarantee has a date; it might tell you which
+of two different copies could be genuine.
+
+Parlour Sink
+~~~~~~~~~~~~
+> north
+The dried brush has been rinsed just enough that its bristles don't quite lie down.
+Ways lead south to Clerk's Side Room and west to Overlook Return.
+
+> examine dried brush
+It is the size of a signature stroke; it could touch paper without holding enough oil
+to free a hinge.
+
+Overlook Return
+~~~~~~~~~~~~~~~
+> west
+A muted schedule sits in a felt strip to keep the window from rattling against the
+auctioneer's names. The way leads east to Parlour Sink.
+A closed connecting way runs northeast toward Auctioneer's Spare Room.
+
+> read muted schedule
+Read both contract copies first. An advantageous motive is not enough to know what
+each bidder expected.
+
+Dispatch Concourse
+~~~~~~~~~~~~~~~~~~
+> east
+Coarse rope snakes down into the morning dispatch concourse where the dispatch bell is
+too small for a ship to hear. Ways lead east to Sorting Table and west to Public
+Registry.
+
+> examine morning bell rope
+The rope calls one shift before dawn. There is a notch that would let a clerk sound
+only one side of the pier.
+
+Sorting Table
+~~~~~~~~~~~~~
+> east
+A divided felt tray still keeps wet documents away from dry evidence at the sorting
+table. Ways lead west to Dispatch Concourse and south to Sack Room.
+A closed connecting way runs northeast toward Departure Arch.
+
+> search divided tray
+Check which side of the concourse answers the bell before relying on the morning tray.
+
+Sack Room
+~~~~~~~~~
+> south
+Every carrier band is hung flat in the sack room except one with no knot. Ways lead
+north to Sorting Table and up to Floodlit Stair.
+
+> examine carrier band
+Listening to a porter doesn't establish that he carried something. The numbered linen
+band claims who was assigned a load, not who touched it.
+
+Floodlit Stair
+~~~~~~~~~~~~~~
+> up
+A hooded outside lantern can reach the steps without lighting anyone inside the annex.
+Ways lead down to Sack Room and east to Landing of Empty Hooks.
+
+> examine hooded lantern
+There is a dry place to stand before accusing someone in the rain. The lantern hinge
+is free of the orange oil used on the assay equipment.
+
+Landing of Empty Hooks
+~~~~~~~~~~~~~~~~~~~~~~
+> east
+An empty place in the dispatch tag rail has the brightness of work left undone. Ways
+lead west to Floodlit Stair and south to Forward Registers.
+
+> examine absent dispatch tag
+The bright tag edge is for a consignment not actually accepted. The morning tray puts
+any disputed consignment on the hold side.
+
+Forward Registers
+~~~~~~~~~~~~~~~~~
+> south
+A plain receipt book on a cord is the only paper out here that can't be put inside a
+coat. Ways lead north to Landing of Empty Hooks and up to Witness Rail.
+
+> examine plain receipt book
+The last completed column was entered before nine. The blank next column does not let
+a carrier manufacture a request.
+
+Witness Rail
+~~~~~~~~~~~~
+> up
+A tallow marker prevents a coat lining from moving in a little draft over the rail.
+Ways lead down to Forward Registers and west to Holding Turn.
+
+> examine tallow marker
+The wax is worn at the back where observers stood, not where loaders needed to see the
+consignments.
+
+Holding Turn
+~~~~~~~~~~~~
+> west
+The double catch at the holding turn is bright only where paper will pass through.
+Ways lead east to Witness Rail and north to Departure Arch.
+
+> examine double catch
+Disputed tags and completed receipts go through separate openings. The rail and books
+together can show which way a missing object should come back.
+
+Departure Arch
+~~~~~~~~~~~~~~
+> north
+Cold light makes a line through the thin dawn shutter and does not yet touch the
+water. The way leads south to Holding Turn.
+A closed connecting way runs southwest toward Sorting Table.
+A closed passage runs southeast toward Release Counter.
+
+> examine dawn shutter
+The shutter separates the waiting hall from the morning run; boat hands can see an
+accepted lot when it is ready.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/the-midnight-ledger/test/test_walkthrough_annexes.lua
+  books/the-midnight-ledger/test/test_walkthrough_register.lua
+  books/the-midnight-ledger/test/test_walkthrough_regressions.lua
+  books/the-midnight-ledger/test/test_walkthrough_story.lua

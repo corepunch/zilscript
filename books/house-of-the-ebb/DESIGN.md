@@ -5,3 +5,26 @@ The return to the tide-house begins as a sibling reconciliation and turns into r
 Map: Causeway → Hall; Kitchen and Office are separate wings, Stairs leads up to Lantern, and Gallery leads back to Lantern. Every edge is bidirectional and there are no inventory gates, timers or deaths.
 
 Clue order is unconstrained. The mug proves whose initials survive; the tally establishes the falsified berth; the plate teaches the lighthouse sequence and distinguishes the two endings. Shutter physically opens; lens refuses the shutter closed, names missing evidence, and never resets. Early bell redisplays the constraint instead of ending. Route checks exercise premature turn and both endings with typed commands. Companion explicitly routes every room, separates the closing choices, and never advertises the concealed brake before the light comes on.
+
+## Expanded exploration
+
+Seven optional, reversible walks leave the original seven-room route intact.
+Each has nine places and a local reveal, not a mandatory collection counter.
+
+| Walk | Entrance | What participation establishes |
+| --- | --- | --- |
+| Rescue shore | Causeway west | Free the line and open the landward emergency chart. The rescuers went out twice. |
+| Ticket shore | Causeway east | Test a child's fare punch, learn how the fare hung, and remove the stub without destroying it. |
+| Keeper's quarters | Hall northwest | Warm the wall, clear the nameplate, and understand who had been expected home. |
+| First-aid pantry | Kitchen west | Check the linen jar and lift the basin to recover evidence of care deliberately left out of the tally. |
+| Station wire | Office east | Trace the backwards feed, wind the relay, and hear somebody repeat Kit's name. |
+| Underfloor works | Lantern Landing east | Test the alarm, lift the valve, clear the blind and check the habitable dry route. |
+| Witness walk | Gallery east | Set a flap toward shore or prepare the silent rest. Neither makes the ending decision for you. |
+
+All routes have a walk-back from either side of every opened shortcut. The
+soaked button is an optional, portable thread between the rescue shore, the
+nameplate, and Kit, with native drop/take behavior. Declining every walk does
+not remove either original ending. Shelf cues and short room descriptions
+are deliberately separated from evidence that needs handling. Command
+checkpoints replay; standalone snapshots from the smaller address layout
+reject before modifying the new game.

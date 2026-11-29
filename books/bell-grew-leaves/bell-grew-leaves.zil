@@ -19,6 +19,8 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
+<GLOBAL SNAPSHOT-LAYOUT "bell-grew-leaves:field-routes-1">
 <INSERT-FILE "actions">
+<INSERT-FILE "field-routes">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "companion">

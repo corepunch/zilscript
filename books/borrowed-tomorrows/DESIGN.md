@@ -19,3 +19,50 @@ can fold/return/borrow again without losing the one page. Reading the receipt
 and examining the guide unlock no magical knowledge gate; they make the
 companion's wording honest. Ending is deterministic and requires reading the
 shared page while it is mounted, not merely inspecting the terrace.
+
+## The working library
+
+The original four-room route remains the short read. Six optional districts
+show how the town once managed to share a day before the narrow name box
+became the rule. None is a mandatory errand before reading from the frame.
+A player who spends time in a district can make a tangible repair and hear
+its particular effect at the original ending.
+
+| District | Entry from the original route | Play and payoff |
+|---|---|---|
+| Witness desks | West from Lending Hall | Petition, split index and counting beads establish that a mark can count without naming an owner. Lift the die bail, then press the blank stamp. The service steps open. |
+| Bakery undercroft | Down from Lending Hall | Compare the uneven grate with the shared shelf. Carry the proof tile to the communal trivet. Heating the whole rim opens the shared way to the roof outlet; the tile can be retrieved. |
+| Seed terraces | North from Dry Basin | Find the wax cork and clear the tailrace before pulling the louver cord. The copper spout confirms a steady flow and the splitter demonstrates sharing without sealing the first channel. |
+| Clockworks | East from Folding Room | The counting lines in the half-minute glass and the slow chair establish the problem. Turn the shadow crank back before winding the return spring. The second dial now waits for the slower hand. |
+| Menders' wing | South from Folding Room | Read an unfinished sampler, take the linen ribbon and fit it over the mending comb. Opening the empty binding shows that a repair can support a new sheet without sealing the old ones. The menders' hatch opens. |
+| Roof and night reading | East from Reading Terrace | Knock on the louver bell, lower the felt guard, and open the sky shutter. The light reaches windows that the balcony reader cannot see. |
+
+The six wings have eleven real rooms each and link to the four original
+rooms, with three earned shortcuts between districts. The book has **70
+playable rooms and 78 authored object IDs**, including two new carryable
+implements. Those implements can be dropped, picked back up, reused and
+cannot replace or consume the tomorrow leaf. Wrong instrument, wrong order
+and premature exits explain a physical obstruction. The dry basin still
+shows the cost of a private loan; seed-terrace water is the rain that the
+roof was storing, not a second private loan. The book retains its original
+ending and synopsis.
+
+### Play and editorial checks
+
+- The old short route and numeric-only ending still pass. The longer route
+  visits all 70 rooms, examines all 66 new fixtures, plays the six repairs,
+  crosses the earned shortcuts both ways and then reads the shared leaf.
+  Branch probes cover trying shortcuts while closed, unfinished clocks and
+  shutters, wrong instrument, deliberate drop/recovery, repeated use, and
+  restoring a pre-operation save before trying the same command again.
+- In the long route, the worn corner of the low stool and the handprint on
+  the petition make the problem concrete before the machinery makes it
+  solvable. The oven pause and the quiet clock chair provide small rests
+  between the hinge-and-latch scenes. The clock needs exact nouns, so the
+  failed wind names the route back to the crank and does not create a timer.
+- This is still a child-sized encounter: no foreknowledge, score grind, time
+  pressure or one-way traps. Directions are printed in the prose and
+  offered as companion moves. Returning to the Reading Terrace does not
+  require all six repairs. The raw VM memory layout changed, so the book
+  rejects previous raw saves; command-replay readers retain the original
+  commands and ending.

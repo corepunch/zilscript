@@ -153,7 +153,7 @@ player never stands in the dark."
            <COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT>
                   <TELL " An open shutter leads east into the testimony room.">)
                  (T <TELL " A closed shutter stands in the east wall.">)>
-           <TELL " The cafeteria is back to the south." CR>)>>
+           <TELL " The cafeteria is back to the south. Stone steps go down to the lower garden, beside a painted sundial." CR>)>>
 
 <ROUTINE OAK-DESK-DESC-F (RARG)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
@@ -1155,6 +1155,8 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
            <TELL "The candles go out. In the silence, you hear your own breathing where the voice used to be. The air suddenly smells like rain and grass—ordinary, living air. You're free." CR>
            <COND (.PROOF
                   <TELL "At the gates, you unfold Vale's statement. Below her signature you write the name you remember, and beneath it, what they did after you said no. This time there will be a copy outside Blackwood." CR>)>
+           <COND (,BH-PUBLIC
+                  <TELL "You leave the copy in the night shelter, beside the other names, where the first person down the road will see it. The departure record and the film disagree with Mordecai in ways he cannot explain away. Someone has to answer for the people besides you." CR>)>
            <SETG GAME-WON T>
            <SETG PATIENT-STATE 3>
            <SCORE-UPD 5> ;"rooms 43 + things 20 + this = SCORE-MAX"

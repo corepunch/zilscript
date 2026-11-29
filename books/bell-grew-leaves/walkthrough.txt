@@ -1,0 +1,920 @@
+The Bell That Grew Leaves
+=========================
+
+70 playable rooms; 76 objects exercised through the parser (72 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.bell-grew-leaves.bell-grew-leaves
+
+A COMPLETE ROUTE (16 commands)
+--------------------------------
+
+The Bell That Grew Leaves
+Studio Null, 2026
+Release 1
+
+Three soft taps come up through the fog: tap, tap, tap. That is the village across the
+hollow, asking whether your village is still there. Your old bell is made of wood, too
+brittle to strike, and for the first time the grown-ups have left it to you to answer.
+You have come up to the Bell Court to find a way.
+
+Bell Court
+You are in the Bell Court, a small cobbled yard at the top of the village. Fog beads
+on the low wall. One cobble rocks under your shoe with a tiny clack. In the middle
+hangs the old root bell, carved from wood and low enough to touch, with pale roots
+growing down around its rim. The reed store is through a low doorway to the east, and
+the spring walk lies uphill to the north.
+A hint of warm ash drifts up from the lower gate. Go down for the lamps along the safe
+side of the bridge. Pale leaf backs catch the light up on the roof gardens. You can
+climb up to them.
+
+> ring root bell
+Tuk. The wooden bell gives one dull knock that doesn't even reach the wall, and a pale
+root curls away like a dry finger. Ringing harder won't help. This bell will have to
+speak some other way.
+
+> east
+This is the Reed Store, a narrow wooden shed that smells like a field in August. Tied
+bundles of reeds lean in the corners, and a painted signal tile hangs on the wall
+above a plain shelf. The original path runs back west to the bell court.
+The boards underfoot smell of river water. You can go down to the damp store foot. The
+fresh reeds click together overhead in the draft. You can climb up to the shelf hatch.
+A short reed wick has been laid on the shelf underneath the tile.
+
+> read signal tile
+There are no words on the tile, only three painted pictures in a row, like a lesson
+for someone too young to read. First, a reed wick standing in a bowl of water. Second,
+the wick tucked into a hole in the bell's roots. Third, three white leaves floating
+out through an open shutter. Underneath, someone painted a fourth leaf, then thought
+better of it and crossed it out.
+
+> take reed wick
+Taken.
+
+> west
+You are in the Bell Court, a small cobbled yard at the top of the village. Fog beads
+on the low wall. One cobble rocks under your shoe with a tiny clack. In the middle
+hangs the old root bell, carved from wood and low enough to touch, with pale roots
+growing down around its rim. The reed store is through a low doorway to the east, and
+the spring walk lies uphill to the north.
+A hint of warm ash drifts up from the lower gate. Go down for the lamps along the safe
+side of the bridge. Pale leaf backs catch the light up on the roof gardens. You can
+climb up to them.
+
+> north
+You are on the Spring Walk, a mossy ledge where a cold spring bubbles out of the
+hillside. A brass turning spout pokes out of the rock beside a shallow stone soaking
+bowl. The bowl is dry, though you can hear water running away somewhere nearby. The
+bell court is back down the hill to the south, and stone steps lead east to the
+shutter landing.
+Some of the spring water comes from higher up. You can follow its sound up toward the
+warming hut.
+
+> spin brass spout
+You turn the spout with a squeak. Water gushes into the soaking bowl, and the bowl
+fills faster than the crack leaks.
+
+> examine soaking bowl
+Clear water spills over the low edge of the bowl. It is just deep enough to soak
+something small, like a wick. You hold the reed wick above the water.
+
+> put reed wick in soaking bowl
+You dip the reed wick in the water. It goes dark from one end to the other as it
+drinks. You lift it out before it can float away.
+
+> east
+This is the Shutter Landing, a little stone platform at the edge of the village. Here
+the wall ends and the white sky seems to start below your feet. A closed frost
+shutter, square and wooden, covers the wall that faces the hollow. Frost glitters at
+its corners, and everything is very quiet. The stone steps lead back west to the
+spring walk.
+The fog goes thinner above you. You can climb up to the ridge to find out what carries
+all the way across.
+
+> open frost shutter
+You lift the peg and swing the shutter open. Fog comes in as quietly as a cat.
+
+> west
+You are on the Spring Walk, a mossy ledge where a cold spring bubbles out of the
+hillside. A brass turning spout pokes out of the rock beside a shallow stone soaking
+bowl. Water pours into the bowl, and the bowl holds a shaking picture of the sky. The
+bell court is back down the hill to the south, and stone steps lead east to the
+shutter landing.
+Some of the spring water comes from higher up. You can follow its sound up toward the
+warming hut.
+
+> south
+You are in the Bell Court, a small cobbled yard at the top of the village. Fog beads
+on the low wall. One cobble rocks under your shoe with a tiny clack. In the middle
+hangs the old root bell, carved from wood and low enough to touch, with pale roots
+growing down around its rim. A cool draft drifts down from the north and stirs the
+roots. The reed store is through a low doorway to the east, and the spring walk lies
+uphill to the north.
+A hint of warm ash drifts up from the lower gate. Go down for the lamps along the safe
+side of the bridge. Pale leaf backs catch the light up on the roof gardens. You can
+climb up to them.
+
+> examine root bell
+The bell is carved from one piece of old wood, not metal, so hitting it hard would
+only crack it. Pale roots grow down around its rim, dry and thin. One of them has a
+small round hole in it, just the right size for a wick. The reed wick you are carrying
+would fit.
+
+> put reed wick in root bell
+You push the reed wick into the hole, and the root takes hold of it. There's enough
+left showing to pull it free again.
+
+> ring root bell
+The bell makes no sound at all. Water climbs the wet wick and three small leaves
+uncurl from the rim. All three let go and sail through the shutter. The first turns
+its white side up, then the second, then the third. You wait until your fingers go
+cold. Then, in the far fog, three white leaves turn over in answer. Someone has been
+standing out in the cold with you this whole time.
+
+THE END -- THREE LEAVES FOR YES
+The bell has a clear path across the fog.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Bell Court
+~~~~~~~~~~
+> opening
+The Bell That Grew Leaves
+Studio Null, 2026
+Release 1
+
+Three soft taps come up through the fog: tap, tap, tap. That is the village across the
+hollow, asking whether your village is still there. Your old bell is made of wood, too
+brittle to strike, and for the first time the grown-ups have left it to you to answer.
+You have come up to the Bell Court to find a way.
+
+Bell Court
+You are in the Bell Court, a small cobbled yard at the top of the village. Fog beads
+on the low wall. One cobble rocks under your shoe with a tiny clack. In the middle
+hangs the old root bell, carved from wood and low enough to touch, with pale roots
+growing down around its rim. The reed store is through a low doorway to the east, and
+the spring walk lies uphill to the north.
+A hint of warm ash drifts up from the lower gate. Go down for the lamps along the safe
+side of the bridge. Pale leaf backs catch the light up on the roof gardens. You can
+climb up to them.
+
+> examine root bell
+The bell is carved from one piece of old wood, not metal, so hitting it hard would
+only crack it. Pale roots grow down around its rim, dry and thin. One of them has a
+small round hole in it, just the right size for a wick. The reed wick you are carrying
+would fit.
+
+Reed Store
+~~~~~~~~~~
+> east
+This is the Reed Store, a narrow wooden shed that smells like a field in August. Tied
+bundles of reeds lean in the corners, and a painted signal tile hangs on the wall
+above a plain shelf. The original path runs back west to the bell court.
+The boards underfoot smell of river water. You can go down to the damp store foot. The
+fresh reeds click together overhead in the draft. You can climb up to the shelf hatch.
+A short reed wick has been laid on the shelf underneath the tile.
+
+> read signal tile
+There are no words on the tile, only three painted pictures in a row, like a lesson
+for someone too young to read. First, a reed wick standing in a bowl of water. Second,
+the wick tucked into a hole in the bell's roots. Third, three white leaves floating
+out through an open shutter. Underneath, someone painted a fourth leaf, then thought
+better of it and crossed it out.
+
+Spring Walk
+~~~~~~~~~~~
+> north
+You are on the Spring Walk, a mossy ledge where a cold spring bubbles out of the
+hillside. A brass turning spout pokes out of the rock beside a shallow stone soaking
+bowl. The bowl is dry, though you can hear water running away somewhere nearby. The
+bell court is back down the hill to the south, and stone steps lead east to the
+shutter landing.
+Some of the spring water comes from higher up. You can follow its sound up toward the
+warming hut.
+
+> examine soaking bowl
+Clear water spills over the low edge of the bowl. It is just deep enough to soak
+something small, like a wick. You hold the reed wick above the water.
+
+Shutter Landing
+~~~~~~~~~~~~~~~
+> east
+This is the Shutter Landing, a little stone platform at the edge of the village. Here
+the wall ends and the white sky seems to start below your feet. A closed frost
+shutter, square and wooden, covers the wall that faces the hollow. Frost glitters at
+its corners, and everything is very quiet. The stone steps lead back west to the
+spring walk.
+The fog goes thinner above you. You can climb up to the ridge to find out what carries
+all the way across.
+
+Lower Gate
+~~~~~~~~~~
+> down
+Soft fog gathers in the grooves where the new gate meets the old wall. A rope handle
+hangs close to the children's side. Paths lead north to Ash Bakehouse, east to Shaded
+Jeweler, south to Elbow Wall, west to Hand Lamp Bridge, and up to Bell Court.
+
+> examine rope handle
+A child can open the gate without reaching the iron bolt. On the hill side, a knot
+makes the handle impossible to pull through.
+
+Ash Bakehouse
+~~~~~~~~~~~~~
+> north
+Warm ash smells sweeter than the bread that was baked in it. An iron peel leans across
+the oven opening, holding up a little brick. Paths lead south to Lower Gate and north
+to Notches in the Stair.
+
+> examine iron peel
+Without the brick, the opening is big enough to let in enough fog to put the flame
+out.
+
+Shaded Jeweler
+~~~~~~~~~~~~~~
+> east
+A stray thread burns like copper when it catches the afternoon light. A tin lantern
+hood has a slit too wide for one flame. Paths lead north to First Lamp Step, west to
+Lower Gate, and east to Chalk Crawl.
+
+> examine tin lantern hood
+The watchman once shortened this slit to take the light off the bridge railing. A
+small second wing screws in underneath.
+
+Elbow Wall
+~~~~~~~~~~
+> south
+One stone points into the path like a bent elbow. A spare brass collar is warm from
+the day's last light. Paths lead east to Bridge Alcove, north to Lower Gate, and south
+to Rest Seat.
+
+> examine brass collar
+It fits under a lamp tube, where metal that is too thick sends heat into the stone.
+
+Hand Lamp Bridge
+~~~~~~~~~~~~~~~~
+> west
+The bridge rail is mottled green where everyone has crossed with a wet sleeve. A
+three-window cover rests on the lit near lamp. Paths lead south to Watchman's Nook and
+east to Lower Gate.
+
+> examine three-window cover
+Lift when the narrow hood lets the bridge reflect the safe path. The three windows
+each show one of the low lights.
+
+Notches in the Stair
+~~~~~~~~~~~~~~~~~~~~
+> north
+The stone has been rubbed shiny in three separate places near the base. A white
+boundary tablet stands flush with the last step. Paths lead south to Ash Bakehouse and
+east to First Lamp Step.
+
+> examine white boundary tablet
+Light no higher than this tablet in fog. Anyone looking up sees only the fog; anyone
+looking down can count the flames.
+
+First Lamp Step
+~~~~~~~~~~~~~~~
+> east
+A wind warms one ankle and chills the other. A low lamp cup sits in a scraped cradle
+where a big flame would not fit. Paths lead west to Notches in the Stair and south to
+Shaded Jeweler.
+
+> examine low lamp cup
+The old soot shows that the lamp was set with its light facing the path. You can turn
+it without touching the flame.
+
+Chalk Crawl
+~~~~~~~~~~~
+> east
+The ground is warm enough to smell of wet chalk. A wax span line is stretched against
+the spongy wall. Paths lead west to Shaded Jeweler and south to Bridge Alcove.
+
+> examine wax span line
+The wax resists the damp on one side but not the other. Two knots send counting
+fingers toward the bridge.
+
+Bridge Alcove
+~~~~~~~~~~~~~
+> south
+Someone carved a foot-sized hollow to stand in out of the wind. A square mask covers
+part of one square opening. Paths lead north to Chalk Crawl and west to Elbow Wall.
+
+> examine square mask
+The shorter slit shows a footstep without showing a face. The instruction on the riser
+calls this the second light.
+
+Rest Seat
+~~~~~~~~~
+> south
+The seat stands far enough back from the path for two feet to meet without touching. A
+heavy felt footpad preserves a strip of dry stone. Paths lead north to Elbow Wall and
+west to Watchman's Nook.
+
+> examine felt footpad
+A short seam stops the rain wicked in from the path from crossing the mat. A wet
+person can stay put here.
+
+Watchman's Nook
+~~~~~~~~~~~~~~~
+> west
+Damp rings widen around a series of little peg holes. A dark rattle holds three dry
+pebbles. Paths lead east to Rest Seat and north to Hand Lamp Bridge.
+
+> examine dark rattle
+The smallest pebble is too light to make a sound until you hold the whole thing close
+to your ear.
+
+Frost Trellis
+~~~~~~~~~~~~~
+> up
+The upright wood smells of a wet green bean. One pliant rib has slipped free of the
+highest weaving. Paths lead north to Green Tile Shelf, east to Garden Sink, northwest
+to Roof Bed Signal, and down to Bell Court.
+
+> examine pliant rib
+The break points away from the wind. Someone wove one soft rib between two hard ones
+so the strongest piece would not have to hold alone.
+
+Green Tile Shelf
+~~~~~~~~~~~~~~~~
+> north
+Frost is white on the shaded side of the shelf, translucent in the sun. A green tile
+lies against the living branch. Paths lead south to Frost Trellis and up to Shadow
+Stool.
+
+> examine green tile
+Leaf sides are marked Pale for Answer and Green for Wait. Hold each edge in the same
+wind before moving a leaf one way or the other.
+
+Garden Sink
+~~~~~~~~~~~
+> east
+The stone pipe is warm at the end, icy further up. A stiff rose tap moves against a
+felt cushion. Paths lead north to Practice Leaf Rail, south to Pale Leeward, and west
+to Frost Trellis.
+
+> examine stiff rose tap
+The small holes have worn down enough to make drops, not needles. Someone worked on
+that instead of buying a new tap.
+
+Roof Bed Signal
+~~~~~~~~~~~~~~~
+> nw
+A faded groove in the soil follows the shape of an S. A woven marker has a pale turn
+of thread showing on only one side. Paths lead east to Dew Watch and southeast to
+Frost Trellis.
+
+> examine woven marker
+Set pale on purpose once the rail and catcher agree. This will answer the gardener's
+question without blowing too far down the hollow.
+
+Shadow Stool
+~~~~~~~~~~~~
+> up
+Each leg touches a different dry mark. A narrow turntable lifts the stool one slat
+higher than the rest of the roof. Paths lead down to Green Tile Shelf and east to
+Passage of Tangles.
+
+> examine narrow turntable
+It does not have a lock. A gardener can watch the direction of a twig without standing
+up after every turn.
+
+Passage of Tangles
+~~~~~~~~~~~~~~~~~~
+> east
+A billow of damp grass breaks into the shape of the passage. A frayed tassel stretches
+across it at waist height. Paths lead west to Shadow Stool and down to Walled Pots.
+
+> examine frayed tassel
+A handful of old leaves has rubbed a smooth place in the tassel. This is a corner
+where the fog rests.
+
+Walled Pots
+~~~~~~~~~~~
+> down
+Pebbles rattle even under the softest wind. An unglazed trough sits in a shallow
+groove, warmer than the wall. Paths lead up to Passage of Tangles and east to Practice
+Leaf Rail.
+
+> examine unglazed trough
+The soil cracks at its edges, though the centre is wet. A roof garden takes its time
+drinking.
+
+Practice Leaf Rail
+~~~~~~~~~~~~~~~~~~
+> north
+The rail is just damp enough to darken a sleeve. A folded test leaf rests under the
+thinnest of three clips. Paths lead west to Walled Pots and south to Garden Sink.
+
+> examine folded test leaf
+Turn it pale-side-up as the green tile showed. The leaf must travel on the wind toward
+the hollow, not slap its face into the court.
+
+Pale Leeward
+~~~~~~~~~~~~
+> south
+The fog leaves the top of the wall and runs slowly back to the plants. A glass baffle
+stops it reaching the lowest tender stem. Paths lead north to Garden Sink and west to
+Leaf Catcher.
+
+> examine glass baffle
+A corner of the baffle is clear; the old gardener left exactly one hand-height
+unpainted.
+
+Leaf Catcher
+~~~~~~~~~~~~
+> west
+The air goes still between two low banks of pots. A knit landing net wears one white
+strand across the top. Paths lead east to Pale Leeward and north to Dew Watch.
+
+> examine knit landing net
+Windblown leaves tumble over the net. Pale-side-up answers stick in the white strand
+if you raise it after the practice leaf behaves.
+
+Dew Watch
+~~~~~~~~~
+> north
+Droplets stand one deep along a narrow wooden ridge. A silver gutter runs out on the
+first side facing the hollow. Paths lead south to Leaf Catcher and west to Roof Bed
+Signal.
+
+> examine silver gutter
+The drain makes a high note when its slope is clear. Fog gathers silently if there is
+a bend in a pipe.
+
+Damp Store Foot
+~~~~~~~~~~~~~~~
+> down
+The wooden steps smell of river water, not rain. A boot scraper wears a dark green
+band half way up its teeth. Paths lead west to Tile Weir, north to Sleeve Rack, east
+to Bend Pedal, and up to Reed Store.
+
+> examine boot scraper
+The upper teeth remain clean. Mud stopped washing over this step when the slips
+stopped trying to go too deep.
+
+Tile Weir
+~~~~~~~~~
+> west
+River grit circles softly on the bedrock. A rounded gate marker moves when a strong
+eddy hits the foot of the bank. Paths lead east to Damp Store Foot and west to Reed
+Ledger.
+
+> examine rounded gate marker
+The mark leans into the quiet route. A hand can feel its narrow side without seeing
+the water.
+
+Sleeve Rack
+~~~~~~~~~~~
+> north
+Bundles click quietly enough to sound like rain on a far-off roof. A brown binding
+lies wrapped beside one slender straight reed. Paths lead west to Reed Splitter, east
+to Wet Test Chair, and south to Damp Store Foot.
+
+> examine brown binding
+Draw this over the hard upright the way the ledger picture showed. Tying it below the
+bend will crack the wet stalk.
+
+Bend Pedal
+~~~~~~~~~~
+> east
+The planking shines where feet can't dry. A beech treadle leans on a mounting bone
+rubbed smooth by bindings. Paths lead north to Moored Sketch, east to Far Post Cradle,
+and west to Damp Store Foot.
+
+> examine beech treadle
+Only press after the sleeve bends without splitting. It lets the mounting bone grip
+the pole without biting through the new sleeve.
+
+Reed Ledger
+~~~~~~~~~~~
+> west
+The cover of the book has a faint stiff crest where it got wet once. A plank ledger
+rests in a carved slot above the wet line. Paths lead east to Tile Weir and north to
+Quiet Sonar.
+
+> examine plank ledger
+Do not join a strong reed to another strong reed: together they split. The boat signal
+is a soft sleeve with one hard upright in it.
+
+Quiet Sonar
+~~~~~~~~~~~
+> north
+A stone's bounce returns in a low hollow sound. The small plumb bob on its cord rests
+against a shallow scratch. Paths lead south to Reed Ledger and north to Reed Splitter.
+
+> examine small plumb bob
+Its maker flattened the side facing the weir. When you turn it backward it makes the
+wrong kind of hollow noise.
+
+Reed Splitter
+~~~~~~~~~~~~~
+> north
+A bed of long curls keeps feet dry on the damp stone. A bone separator lies flat on a
+warm burlap wrap. Paths lead south to Quiet Sonar and east to Sleeve Rack.
+
+> examine bone separator
+Hold it low and the reed can curve with its own ribs. A short wedging motion hurts the
+skin but leaves the stem whole.
+
+Wet Test Chair
+~~~~~~~~~~~~~~
+> east
+A worn seat stays dry only along the inside seam. A tin basin sits where the next drop
+catches the most sun. Paths lead west to Sleeve Rack and south to Moored Sketch.
+
+> examine tin basin
+Copper flecks in the basin are swept all the way to one side. Almost no water in the
+canal takes the other way.
+
+Moored Sketch
+~~~~~~~~~~~~~
+> south
+The paper smells like a glove lost in the river. A slate outline has been retouched
+wherever the horn gave way. Paths lead north to Wet Test Chair and south to Bend
+Pedal.
+
+> examine slate outline
+The top line used to read No Use. Someone drew a boat under it instead.
+
+Far Post Cradle
+~~~~~~~~~~~~~~~
+> east
+The dark wraps leave red shadows in the bend of the white cord. A curved holder can
+spin without pulling on the bank. Paths lead west to Bend Pedal and north to
+Reedkeeper's Pole.
+
+> examine curved holder
+The curved end follows the boat after it passes. A straight end would suggest the boat
+must turn back.
+
+Reedkeeper's Pole
+~~~~~~~~~~~~~~~~~
+> north
+Dry splinters make the holder rough on its high side. A heel latch keeps the
+reedkeepers' signal below their deck. Paths lead south to Far Post Cradle.
+
+> examine heel latch
+Lift this only when the binding has taken the load on the bend pedal. Otherwise the
+signal won't survive the first bow wave.
+
+Shelf Hatch
+~~~~~~~~~~~
+> up
+A thin dust of reeds lies where a warm loft starts above a closed store. A slotted
+hatch is hinged along its short side. Paths lead east to Wrap Crossing, northwest to
+Shelter Table, south to Upturned Tile, and down to Reed Store.
+
+> examine slotted hatch
+Air runs out of the slots sideways. Open the lid too far and the fresh reeds along the
+loft would dry at their tips before their roots.
+
+Wrap Crossing
+~~~~~~~~~~~~~
+> east
+A bundle skids like an eel whenever the loft breathes. A wool binding crosses the
+loose ends without folding any of them. Paths lead west to Shelf Hatch and north to
+Lot Marks.
+
+> examine wool binding
+It looks tight, but the inside face is brushed loose. New reeds do not like a knot
+touching their skin.
+
+Shelter Table
+~~~~~~~~~~~~~
+> nw
+Three tiny bowls keep the table from pulling toward the wall. A notched reed comb
+stands upright in the shallowest one. Paths lead up to Rain Silk, south to White
+Curtain, and southeast to Shelf Hatch.
+
+> examine notched reed comb
+Once the soft grooves bend together, draw the comb past the top to keep them even. The
+three smallest teeth go last.
+
+Upturned Tile
+~~~~~~~~~~~~~
+> south
+A grey tile has its painted side pressed into warm wood. A three-toothed rake lies in
+its shallow groove. Paths lead east to White Curtain, up to Waiting Arch, and north to
+Shelf Hatch.
+
+> examine three-toothed rake
+One tooth went blunt from pushing away wet reed curls. The two sharp ones have hardly
+touched the ground.
+
+Lot Marks
+~~~~~~~~~
+> north
+Names are scratched in an unusually low board. A dove-grey tag hangs below the word
+SHELTER, not below the numbered marks. Paths lead south to Wrap Crossing and east to
+Drying Beam.
+
+> examine dove-grey tag
+Set three reeds out together and roll their tips down under their own weight; a broken
+tip can't tell waiting from leaving.
+
+Drying Beam
+~~~~~~~~~~~
+> east
+One line of reeds dry faster than the rest when the wind gets under it. A flat elbow
+peg sticks out below the thinnest one. Paths lead west to Lot Marks and up to Rib Bed.
+
+> examine flat elbow peg
+The peg holds the wet end steady. It should not press it dry.
+
+Rib Bed
+~~~~~~~
+> up
+Sweeping the floor here would bury the very small shoots beneath the dust. A grooved
+rib bed holds marks for little fingers. Paths lead down to Drying Beam and west to
+Felt Lid Case.
+
+> examine grooved rib bed
+The tag distinguishes shelter stock from signal stock. Line the gentle groove with
+reeds from the shelter bundle.
+
+Felt Lid Case
+~~~~~~~~~~~~~
+> west
+Old glue leaves a stripe under the felt. A sewn bellows sits in a gap no wider than a
+wrist. Paths lead east to Rib Bed and west to Rain Silk.
+
+> examine sewn bellows
+Push gradually. A quick puff spins out the damp fibres and makes the reeds look rotten
+when they aren't.
+
+Rain Silk
+~~~~~~~~~
+> up
+The curtain lets enough water in to make long drips without letting the drops hit
+anyone. A hem weight is smooth on its dry side. Paths lead east to Felt Lid Case and
+down to Shelter Table.
+
+> examine hem weight
+The weight follows the wind until the water can fall behind it. Pull it off all the
+way and the wet side will fly inward.
+
+White Curtain
+~~~~~~~~~~~~~
+> south
+A square of unlaced cloth is warm as cheek skin in the sheltered air. A loose shuttle
+hangs between two loops. Paths lead north to Shelter Table and west to Upturned Tile.
+
+> examine loose shuttle
+Someone left enough thread at the end to tie the cloth back without cutting either
+side.
+
+Waiting Arch
+~~~~~~~~~~~~
+> up
+A sound reaches you here gently, like someone speaking under their breath. A soft
+armature holds three bands open on the dry side. Paths lead down to Upturned Tile.
+
+> examine soft armature
+Shape the shelter once the comb has made its arch. Leave three gaps so the people
+beneath can see an answer without having to stand.
+
+Warming Hut
+~~~~~~~~~~~
+> up
+A rock retains the day's warmth behind the hut, even as its front cools. A small
+thermometer has two knots where the cord rubbed against the rock. Paths lead south to
+Spring Secret, north to Day-Seal Lane, east to Cottage Thread, and down to Spring
+Walk.
+
+> examine small thermometer
+Blue below the stone means freeze. Red in the water is shallow sunlight, not enough
+heat to loosen a knot in a pipe.
+
+Spring Secret
+~~~~~~~~~~~~~
+> south
+A second thread of water vanishes under a dry ledge. A fluted pipe is stamped with an
+unreadable line of tiny dots. Paths lead north to Warming Hut and east to Drop Cell.
+
+> examine fluted pipe
+The high side conducts the fast stream; the fluting makes a lower note when the
+cottages have water too.
+
+Day-Seal Lane
+~~~~~~~~~~~~~
+> north
+Three red roof tiles stand where the cottage gate used to be. A small sealing stamp
+rests above the plate for the final check. Paths lead east to Wet Foot Cup, west to
+Far-Cottage Valve, and south to Warming Hut.
+
+> examine small sealing stamp
+One side says enough, the other side says more. More is not welcome if it arrives
+before anyone is ready.
+
+Cottage Thread
+~~~~~~~~~~~~~~
+> east
+A brick has its dry side up in the middle of the flow. A grooved lever keeps the
+silver water from disappearing before it reaches the low spurs. Paths lead up to
+Sluice Steps, north to Wet Foot Cup, and west to Warming Hut.
+
+> examine grooved lever
+Once set at the gauge, move this lever to hold a thin flow. The high stream and the
+low stream should each have a way onward.
+
+Drop Cell
+~~~~~~~~~
+> east
+A stone panel sweats into clear air. A drip pan is lower on one side by just one lump
+of clay. Paths lead west to Spring Secret and up to Stepping Stone.
+
+> examine drip pan
+Drips are supposed to run out of the pan vaguely in the right direction. If the clay
+lump is too high, drips become somebody else's ice.
+
+Stepping Stone
+~~~~~~~~~~~~~~
+> up
+The middle of the stone is warmer than both edges. A birch splint wedges the near end
+away from the spongy floor. Paths lead down to Drop Cell and west to Roundhouse Gauge.
+
+> examine birch splint
+The inside grain makes a hollow that can catch a heel. It was cut for fingers, not a
+carpenter's hammer.
+
+Roundhouse Gauge
+~~~~~~~~~~~~~~~~
+> west
+The inside wall glows a little where the sun hit it at noon. A two-way screw belongs
+to the spur that crosses the hollow. Paths lead east to Stepping Stone and north to
+Ice Screw Yard.
+
+> examine two-way screw
+The low-note route gets a quarter turn only. More would send all the water away from
+the bowl in the court.
+
+Ice Screw Yard
+~~~~~~~~~~~~~~
+> north
+Clear grains of old ice look like grains of sugar. A cork collar fits loosely around a
+seized peg. Paths lead south to Roundhouse Gauge and east to Sluice Steps.
+
+> examine cork collar
+A little gap between collar and iron lets the soft cork stay dry when ice grows
+underneath it.
+
+Sluice Steps
+~~~~~~~~~~~~
+> up
+The sound of running water grows louder as the steps get lower. An elbow stopper
+carries a crosshatch groove on its wet side. Paths lead west to Ice Screw Yard and
+down to Cottage Thread.
+
+> examine elbow stopper
+The crosshatch drains excess from the downhill bank when the cottage route is open.
+The groove should just barely show.
+
+Wet Foot Cup
+~~~~~~~~~~~~
+> north
+Water leaves small waves on the wood that a hand can follow. A brown dipping cup
+stands on the dry half. Paths lead south to Cottage Thread and west to Day-Seal Lane.
+
+> examine brown dipping cup
+The wet side of the cup smells like a hazelnut split in rain. The dry side used to
+carry hot porridge.
+
+Far-Cottage Valve
+~~~~~~~~~~~~~~~~~
+> west
+A line of ripples reaches the border of dry land. A final balance valve holds the
+spurs even on both sides of the hollow. Paths lead east to Day-Seal Lane.
+
+> examine final balance valve
+Release once the cottage thread is steady. A shared supply should be small but not
+broken.
+
+Shards of Light
+~~~~~~~~~~~~~~~
+> up
+Gravel clicks through the cracks and leaves small triangles of light. A rope cleat is
+stiff on the side that faces down. Paths lead west to Double Echo Case, east to Quiet
+Turn, north to Ridge Listening Rail, and down to Shutter Landing.
+
+> examine rope cleat
+The hard half holds the ridge guide, the soft half lets go if someone falls against
+it. Safety has two faces here.
+
+Double Echo Case
+~~~~~~~~~~~~~~~~
+> west
+The air is clear enough to hear the grain in the wood. A copper sounding plate stands
+at the end of the least windy path. Paths lead east to Shards of Light and up to
+Hanging Grip.
+
+> examine copper sounding plate
+After the bell, two returning sounds have different shapes. The second arrives from
+below, not from nearer the bell.
+
+Quiet Turn
+~~~~~~~~~~
+> east
+Wet footprints turn together away from the steepest edge. A red hood lies collapsed
+across one square of dry wood. Paths lead east to Shelter Coat Rail, south to Ridge
+Listening Rail, and west to Shards of Light.
+
+> examine red hood
+The hood is there for the listener, not the horn. Raise its dry end first and the wet
+end won't wet your hair.
+
+Ridge Listening Rail
+~~~~~~~~~~~~~~~~~~~~
+> north
+A sheltered rail feels warm against the stiff side of your hand. A grooved listening
+reed points the other way from the expected echo. Paths lead north to Quiet Turn and
+south to Shards of Light.
+
+> examine grooved listening reed
+The horn and baffle can send the late note here. Wait for it instead of answering your
+own quick tap.
+
+Hanging Grip
+~~~~~~~~~~~~
+> up
+The ladder smells of flax after the wet air gets into it. A loose hand-loop lies flat
+below the most slippery step. Paths lead down to Double Echo Case and east to Weather
+Seat.
+
+> examine loose hand-loop
+Its bottom knot is one fist below where a person would grab in a hurry.
+
+Weather Seat
+~~~~~~~~~~~~
+> east
+A folding seat swings as far as the cold side of the rail. A hinge pin is low enough
+to touch without leaving the step. Paths lead west to Hanging Grip and north to
+Second-Sound Frame.
+
+> examine hinge pin
+Grease has gone black around the corner, leaving the middle clear. Cut it too short
+and the seat wags in the wind.
+
+Second-Sound Frame
+~~~~~~~~~~~~~~~~~~
+> north
+A bright window opens through the fog only one breath at a time. A horn pivot faces
+down toward your own bell. Paths lead south to Weather Seat and up to Counting Wall.
+
+> examine horn pivot
+Point it for the delayed answer, away from the quick echo of your own bell. Lower and
+a little left.
+
+Counting Wall
+~~~~~~~~~~~~~
+> up
+Stone dust sweetens the air like a sharpened piece of chalk. A scored board has a deep
+channel down its left side. Paths lead down to Second-Sound Frame and east to Hanging
+Sleeve.
+
+> examine scored board
+A single high line was for the village that talks. The lower three lines are a space
+left for the other voice.
+
+Hanging Sleeve
+~~~~~~~~~~~~~~
+> east
+The ridge air comes through a sleeve with a soft snoring sound. A black gasket wraps
+its mouth like a worn-out collar. Paths lead west to Counting Wall and south to
+Watcher Seat.
+
+> examine black gasket
+Push it onto the quiet edge without shutting all the wind out. A little air needs to
+reach the horn to carry its sound.
+
+Shelter Coat Rail
+~~~~~~~~~~~~~~~~~
+> east
+The stone keeps the rain from the inward edge of the rail. A felt coat patch is still
+attached where no coat hangs. Paths lead up to Watcher Seat and west to Quiet Turn.
+
+> examine felt coat patch
+You can slip one finger underneath the patch without lifting a label that has been
+washed clean.
+
+Watcher Seat
+~~~~~~~~~~~~
+> up
+Two smooth steps reach a seat out of the white air. A willow baffle protects the far
+side without closing it. Paths lead north to Hanging Sleeve and down to Shelter Coat
+Rail.
+
+> examine willow baffle
+After aiming the horn, turn the baffle against the abrupt side gusts. The far side
+should stay open for the late tap.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/bell-grew-leaves/test/test_walkthrough_companion.lua
+  books/bell-grew-leaves/test/test_walkthrough_field_routes.lua
+  books/bell-grew-leaves/test/test_walkthrough_qa.lua
+  books/bell-grew-leaves/test/test_walkthrough_story.lua

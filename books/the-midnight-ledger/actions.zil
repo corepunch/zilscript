@@ -25,10 +25,11 @@
        (T <TELL "There is nothing here to sit on or climb, and the hearing is waiting." CR>)>>
 
 <ROUTINE V-BOOK-HINT ()
+ <COND (<LDG-ANNEX-HINT> <RTRUE>)>
  <COND (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "Compare the scale and the midnight ledger. One clock is untrustworthy." CR>) (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "The seal and cabinet explain how the crate can change without a dispatch mark breaking." CR>) (<NOT ,REG-READ> <TELL "Read the public shift register and compare who left with the interval of the loss." CR>) (<NOT ,CASE-READY> <TELL "Turn the evidence panel when all three columns are established." CR>) (T <TELL "Choose the named tab that matches the access and time evidence." CR>)>>
 
 <ROUTINE VESTIBULE-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are in the vestibule of the auction house, a draughty entrance hall with wet footprints all over the tiles. In the corner, a coffee urn has cooked down to mud, and nobody here has the authority to empty it. A damp notice is pinned to the wall. The hearing chamber is to the north, and from it comes a low murmur of voices. The cloakroom, where the porter is waiting, is to the east." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are in the vestibule of the auction house, a draughty entrance hall with wet footprints all over the tiles. In the corner, a coffee urn has cooked down to mud, and nobody here has the authority to empty it. A damp notice is pinned to the wall. The hearing chamber is to the north, and from it comes a low murmur of voices. The cloakroom, where the porter is waiting, is to the east." " The ferry arcade on the public quay is west." CR>)>>
 
 <ROUTINE CHAMBER-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the hearing chamber. The backs of the empty chairs shine where generations of witnesses have gripped them. Clerk Venn sits at the head of the long table, her pen poised over a blank form. The hinged evidence panel is set where everyone must look at it.">
@@ -36,22 +37,22 @@
  <TELL " The weigh room is to the west and the records room to the east. The public registry is to the north, and the vestibule is back to the south." CR>)>>
 
 <ROUTINE CLOAKROOM-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the narrow cloakroom. The hissing radiator has steamed up the wall behind the brass pegs. Porter Ives has hung up his wet coat to stop himself searching its pockets. His hands keep returning to the place in midair where those pockets used to be. The vestibule is back to the west." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the narrow cloakroom. The hissing radiator has steamed up the wall behind the brass pegs. Porter Ives has hung up his wet coat to stop himself searching its pockets. His hands keep returning to the place in midair where those pockets used to be. The vestibule is back to the west." " The staff drying room is through the passage to the east." CR>)>>
 
 <ROUTINE SCALEHOUSE-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the weigh room, where every crate is weighed into the auction and out again. Dust lies over the floor, except in clean squares where crates were standing. The big platform weigh scale has stopped swinging, and a paper strip hangs from its printer. A clock ticks on the wall above it. The hearing chamber is back to the east." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the weigh room, where every crate is weighed into the auction and out again. Dust lies over the floor, except in clean squares where crates were standing. The big platform weigh scale has stopped swinging, and a paper strip hangs from its printer. A clock ticks on the wall above it. The hearing chamber is back to the east." " The regulator shop is west, on the other side of the pulse wire." CR>)>>
 
 <ROUTINE RECORDS-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the records room, shelves of old record books under a leaking ceiling. Tonight's book, the midnight ledger, lies face up under the one dry square of ceiling. A key cabinet hangs on the wall, and it smells very faintly of oranges. Beyond an open grille to the north, the transit cage is unlit. The hearing chamber is back to the west." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the records room, shelves of old record books under a leaking ceiling. Tonight's book, the midnight ledger, lies face up under the one dry square of ceiling. A key cabinet hangs on the wall, and it smells very faintly of oranges. Beyond an open grille to the north, the transit cage is unlit. The hearing chamber is back to the west." " East is the filing lobby of the arbitration offices." CR>)>>
 
 <ROUTINE CAGE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the transit cage, where sold lots wait to go out on the morning boats. The wire walls throw a net of shadows across the boards. A syndicate seal dangles crooked from a hook above a transit crate, which">
        <COND (,CRATE-CLOSED <TELL " sits with its lid down.">)
              (T <TELL " has its lid resting at a slant.">)>
-       <TELL " The lit records room is back to the south." CR>)>>
+       <TELL " The lit records room is back to the south." " The sample bench in the packing workshop is north." CR>)>>
 
 <ROUTINE REGISTRY-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the public registry, where everyone who comes or goes on the night shift signs the book. Rain dripping from the people who leaned over to sign has softened the pages of the shift register. Across the room, Assessor Orr, a neat, narrow man in a grey suit, keeps unbuttoning and rebuttoning one cuff, a long document sleeve clamped under his other arm. The hearing chamber is back to the south." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the public registry, where everyone who comes or goes on the night shift signs the book. Rain dripping from the people who leaned over to sign has softened the pages of the shift register. Across the room, Assessor Orr, a neat, narrow man in a grey suit, keeps unbuttoning and rebuttoning one cuff, a long document sleeve clamped under his other arm. The hearing chamber is back to the south." " The bidders’ tally lobby is north; the morning dispatch concourse is east." CR>)>>
 
 <ROUTINE MNOTICE-F ()
  <COND
@@ -278,7 +279,9 @@
  <COND
   (<VERB? EXAMINE> <TELL "Turning this tab would record that Orr removed the astrolabe. Venn waits for you to turn it, if that is your finding. The mark would put the loss on Orr and make him answer for it." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <SETG CASE-DONE T>
-    <TELL "Orr signing out of the registry proved nothing on its own. The key, the unbroken dispatch mark and the missing eleven pounds prove enough. Without a word, Orr draws the long brass instrument out of his document sleeve and lays it on the table, as neatly as if he were entering it in a column. Ives takes his coat down from the wall at last. He does not thank you until you are both out under the same rain." CR CR "THE END: THE WEIGHT OF THE RECORD" CR> <FINISH>)
+    <TELL "Orr signing out of the registry proved nothing on its own. The key, the unbroken dispatch mark and the missing eleven pounds prove enough. Without a word, Orr draws the long brass instrument out of his document sleeve and lays it on the table, as neatly as if he were entering it in a column. Ives takes his coat down from the wall at last. He does not thank you until you are both out under the same rain." CR CR> <LDG-RETURN-DETAIL>
+    <COND (,LDG-IMPRESSION-FILED <TELL "Tomorrow the recovered instrument and your authenticated pulse impression will sit side by side. Nobody will be able to call the time a matter of opinion again." CR CR>)>
+    <TELL "THE END: THE WEIGHT OF THE RECORD" CR> <FINISH>)
     (T <TELL "No finding is available yet." CR>)>)>>
 
 <ROUTINE MFOOT-F ()

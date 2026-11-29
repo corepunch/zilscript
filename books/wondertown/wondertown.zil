@@ -26,6 +26,8 @@
 
 ;"Book-specific overrides"
 
+<GLOBAL SNAPSHOT-LAYOUT "wondertown:field-routes-1">
 <INSERT-FILE "actions">
+<INSERT-FILE "field-routes">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "companion">

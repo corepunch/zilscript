@@ -1,0 +1,75 @@
+# Bureau Field Routes
+
+60 new playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+
+The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
+
+<details><summary>Technical walkthrough (spoilers)</summary>
+
+### Roof Dispatch
+
+Enter from `ROOKERY` by `up`.
+
+- 3. Eaves Observatory: `turn roof spyglass`.
+
+- 1. Echo Cornice: `listen to copper dish`.
+
+- 2. Vane Needlehouse: `turn double pointer`.
+
+- 4. Roof Signal Desk: `press green stamp`.
+
+### Downstream Gardens
+
+Enter from `GARDEN` by `down`.
+
+- 1. Root Measure: `read white dipstick`.
+
+- 3. Runnel Fork: `turn copper diverter`.
+
+- 2. Flood Table: `push carved divider`.
+
+- 4. Bend Notice: `raise tin notice`.
+
+### Steam Works
+
+Enter from `KITCHEN` by `down`.
+
+- 1. Loaf Laboratory: `read cooling plate`.
+
+- 2. Steam Balance: `turn glass bob`.
+
+- 3. Proofing Gallery: `push rubber gasket`.
+
+- 4. Test Oven: `open striped oven door`.
+
+### Wrong Forecasts Archive
+
+Enter from `ARCHIVE` by `up`.
+
+- 2. Watermark Well: `turn frosted viewing pane`.
+
+- 3. Typeset Cage: `press crooked letter`.
+
+- 1. High Witness Shelf: `pull wool bookmark`.
+
+- 4. Correction Slot: `pull brass catch`.
+
+### Quiet Air Grounds
+
+Enter from `HOLLOW` by `up`.
+
+- 1. Cot Alcove: `read quilt tally`.
+
+- 2. Soft Knock Stop: `knock on cork knocker`.
+
+- 3. Pairing Place: `push oak slider`.
+
+- 4. Consent Board: `turn green name peg`.
+
+</details>
+
+## Craft and playtest
+
+- The route from the children's record to the correction slot turns the original consent theme into an institutional one: who gets heard, and who gets recorded. The mouse nursery and steam balance make the same theme physical without repeating the archive's paperwork.
+- Turning the garden diverter before reading the dipstick and following the flood model fails with a specific clue. None of the optional actions can steal the weather card or derail Nimbus's original route. Visiting a roof after a repair retains both its return path and its contribution to the parade.
+- Author playtest: short route still reaches both original decisions. Completed the roof repair through the ordinary parser and reached the successful drizzle with its new stop signal explicitly in the ending. These checks do not substitute for a fresh child's reading of the larger map.

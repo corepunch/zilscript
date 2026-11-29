@@ -1,0 +1,975 @@
+The Station at Minus One
+========================
+
+78 playable rooms; 86 objects exercised through the parser (77 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.station-minus-one.station-minus-one
+
+A COMPLETE ROUTE (13 commands)
+--------------------------------
+
+The Station at Minus One
+AdventureArena, 2026
+Release 1
+
+The last lift to the surface left an hour ago. You are alone on the night shift at the
+colony's deepest railway station, far under the ice of a frozen moon. You have locked
+the gates open and rinsed your cup. Then the platform bell rings. A train is asking to
+stop, and by the timetable it was due yesterday. It is calling in from the wrong side
+of midnight, and somebody has to decide whether to let it in.
+
+Ticket Hall
+You stand in the ticket hall, a box of concrete under the ice. The ceiling lamps are
+off; green glow strips light your breath from below. Above the ticket wickets, the
+station clock keeps creeping toward midnight. The staff room is to the west and the
+track instruments are in the gauge room to the east. Steps lead north to the lower
+platform. Up lies Closed Entrance.
+
+> examine station clock
+The second hand sweeps up toward twelve, and every time it crosses, the clock jerks
+back and comes out one second behind midnight again. It has been one second to
+midnight for an hour. Beneath it hangs the arrivals board.
+
+> west
+This is the staff room, a narrow, warm room that smells of stewed tea. There is a
+scuffed table, and beside it a little sink, where two cups stand upside down on the
+drainer, both rinsed, though tonight was a one-person shift. The night operator's
+logbook lies open on the table. The ticket hall is back to the east. North lies Second
+Shift Window.
+A white ceramic puck sits on the table beside the logbook.
+
+> read shift logbook
+The night operator's last entry is in pencil: “Yesterday's test train ran empty, and
+an empty run can leave a reflection on the rail, an echo that looks like a train
+arriving. To tell the difference, seat the ceramic puck in the gauge cradle and push
+the calibration stud. A reflection weighs nothing. I didn't build this station to wave
+at ghosts.”
+
+> take ceramic puck
+Taken.
+
+> east
+You stand in the ticket hall, a box of concrete under the ice. The ceiling lamps are
+off; green glow strips light your breath from below. Above the ticket wickets, the
+station clock keeps creeping toward midnight. The staff room is to the west and the
+track instruments are in the gauge room to the east. Steps lead north to the lower
+platform. Up lies Closed Entrance.
+
+> east
+This is the gauge room, where the station weighs whatever stands on its track. It is
+bitterly cold, and the floor hums at the edge of hearing. Frost furs the old dials and
+pipes. Only two things on the console are clear of it: a round receiver cradle, and a
+square calibration stud beside it. The ticket hall is back to the west. The cradle and
+stud offer a way to weigh the caller before you commit the platform controls. East
+lies Acoustic Walk.
+
+> inventory
+You are carrying:
+  A ceramic puck
+
+> put ceramic puck in receiver cradle
+The puck settles into the cradle with a ceramic click. Beside it, the calibration stud
+glows once: the gauge has its reference weight.
+
+> push calibration stud
+The needle sweeps twice. First reading: nothing. Second reading: the full weight of a
+train, on a track where you can see no train. Then the last digits flicker by a few
+kilos, the way a scale does when a person shifts from one foot to the other. A
+reflection cannot do that. Someone is aboard.
+
+> west
+You stand in the ticket hall, a box of concrete under the ice. The ceiling lamps are
+off; green glow strips light your breath from below. Above the ticket wickets, the
+station clock keeps creeping toward midnight. The staff room is to the west and the
+track instruments are in the gauge room to the east. Steps lead north to the lower
+platform. Up lies Closed Entrance.
+
+> north
+You are on the lower platform. The track comes out of one black tunnel and runs into
+another, and there is no train in sight. Even so, a little warmth rises off the rails,
+like breath on your wrist. Two controls stand on a post at the platform edge: a red
+rescue switch and a grey quarantine latch. The steps back up to the ticket hall are to
+the south. West lies Ice Bridge.
+
+> examine quarantine latch
+A grey latch marked QUARANTINE. Pressing it closes the berth and rings one signal back
+down the rail, telling its driver to brake and stay in yesterday. The train would be
+safe there, but it would never arrive here, and you would never see who is aboard.
+
+> push quarantine latch
+You press the latch, and the berth closes. A single note travels out along the rail
+under the frost; after a long pause, another comes back. The driver has heard you and
+is braking, safe in yesterday. The warmth fades from the rails. You keep your hand on
+the latch until the answering note has died, so the last thing you give the driver is
+not silence. Later, back in the staff room, you draw two small circles in the logbook
+for the two signals, so whoever works here alone tomorrow will know there was an
+answer.
+
+ENDING: OUTSIDE THE TIMETABLE
+The station register is closed.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Ticket Hall
+~~~~~~~~~~~
+> opening
+The Station at Minus One
+AdventureArena, 2026
+Release 1
+
+The last lift to the surface left an hour ago. You are alone on the night shift at the
+colony's deepest railway station, far under the ice of a frozen moon. You have locked
+the gates open and rinsed your cup. Then the platform bell rings. A train is asking to
+stop, and by the timetable it was due yesterday. It is calling in from the wrong side
+of midnight, and somebody has to decide whether to let it in.
+
+Ticket Hall
+You stand in the ticket hall, a box of concrete under the ice. The ceiling lamps are
+off; green glow strips light your breath from below. Above the ticket wickets, the
+station clock keeps creeping toward midnight. The staff room is to the west and the
+track instruments are in the gauge room to the east. Steps lead north to the lower
+platform. Up lies Closed Entrance.
+
+> examine station clock
+The second hand sweeps up toward twelve, and every time it crosses, the clock jerks
+back and comes out one second behind midnight again. It has been one second to
+midnight for an hour. Beneath it hangs the arrivals board.
+
+Staff Room
+~~~~~~~~~~
+> west
+This is the staff room, a narrow, warm room that smells of stewed tea. There is a
+scuffed table, and beside it a little sink, where two cups stand upside down on the
+drainer, both rinsed, though tonight was a one-person shift. The night operator's
+logbook lies open on the table. The ticket hall is back to the east. North lies Second
+Shift Window.
+A white ceramic puck sits on the table beside the logbook.
+
+> read shift logbook
+The night operator's last entry is in pencil: “Yesterday's test train ran empty, and
+an empty run can leave a reflection on the rail, an echo that looks like a train
+arriving. To tell the difference, seat the ceramic puck in the gauge cradle and push
+the calibration stud. A reflection weighs nothing. I didn't build this station to wave
+at ghosts.”
+
+Gauge Room
+~~~~~~~~~~
+> east
+This is the gauge room, where the station weighs whatever stands on its track. It is
+bitterly cold, and the floor hums at the edge of hearing. Frost furs the old dials and
+pipes. Only two things on the console are clear of it: a round receiver cradle, and a
+square calibration stud beside it. The ticket hall is back to the west. The cradle and
+stud offer a way to weigh the caller before you commit the platform controls. East
+lies Acoustic Walk.
+
+Lower Platform
+~~~~~~~~~~~~~~
+> north
+You are on the lower platform. The track comes out of one black tunnel and runs into
+another, and there is no train in sight. Even so, a little warmth rises off the rails,
+like breath on your wrist. Two controls stand on a post at the platform edge: a red
+rescue switch and a grey quarantine latch. The steps back up to the ticket hall are to
+the south. West lies Ice Bridge.
+
+> examine quarantine latch
+A grey latch marked QUARANTINE. Pressing it closes the berth and rings one signal back
+down the rail, telling its driver to brake and stay in yesterday. The train would be
+safe there, but it would never arrive here, and you would never see who is aboard.
+
+Closed Entrance
+~~~~~~~~~~~~~~~
+> up
+Wind presses the outer shutter inward in little bursts. A cable on the inspection drum
+vanishes into its stone frame. Ways lead down to Ticket Hall, east to Dispatch Booth
+and south to Drying Cupboard.
+
+> examine inspection drum
+The reel carries the reader from the outer entrance to the first platform. Someone has
+spliced one turn of copper into the usual grey wire.
+
+Dispatch Booth
+~~~~~~~~~~~~~~
+> east
+The little room is warm enough to dry a sleeve. A folded dispatch slip rests between
+the rollers of a ticket printer. Ways lead west to Closed Entrance and south to Cloak
+Gallery.
+
+> examine dispatch slip
+One end of the slip is torn along a row of perforations. The printed end is still
+legible.
+
+Cloak Gallery
+~~~~~~~~~~~~~
+> south
+Pegs are sunk directly into the wall. A stiff platform coat hangs by one arm in a
+current of warm air. Ways lead north to Dispatch Booth, west to Drying Cupboard and
+northeast to Bell Wire Desk.
+
+> examine platform coat
+The left sleeve has a grease patch at exactly the height of a winding drum.
+
+Drying Cupboard
+~~~~~~~~~~~~~~~
+> west
+Canvas flaps against the back wall every time a draught comes up the shaft. A wick
+basket sits in the lowest slot. Ways lead east to Cloak Gallery, south to Old Tile
+Landing and north to Closed Entrance.
+
+> examine wick basket
+Everything in the basket is carefully sorted by length, except for a new wick bent
+round the edge.
+
+Old Tile Landing
+~~~~~~~~~~~~~~~~
+> south
+The original blue tiles have crazed under layers of white enamel. A diagram tile
+survives with one corner missing. Ways lead north to Drying Cupboard, east to Shutter
+Foot and south to Porter's Nook.
+
+> examine diagram tile
+The line dividing upper and lower platforms is painted in permanent blue.
+
+Shutter Foot
+~~~~~~~~~~~~
+> east
+The big shutter is only as high as your waist on this side. Its iron hinge knocks
+against the jamb at each tremor. Ways lead west to Old Tile Landing and south to Lost
+Property Locker.
+
+> examine iron hinge
+The hinge is well greased but sprung slightly open; the tension comes from the far end
+of the corridor.
+
+Lost Property Locker
+~~~~~~~~~~~~~~~~~~~~
+> south
+Inside the open grille everything still shines with a rules-room cleanliness. An
+unmatched fabric glove sits on the sorting shelf. Ways lead north to Shutter Foot and
+west to Porter's Nook.
+
+> examine fabric glove
+A small glove, child's size, with a holdfast loop sewn at the wrist.
+
+Porter's Nook
+~~~~~~~~~~~~~
+> west
+Two dents in the wood mark where a kettle stood. A porcelain token is trapped under
+the end of the counter. Ways lead east to Lost Property Locker, north to Old Tile
+Landing and west to Grit Store.
+
+> examine porcelain token
+A painted cup and the initials N.V. show on opposite faces of the token.
+
+Grit Store
+~~~~~~~~~~
+> west
+Drifts of old grainy sand slope away from the scoop. The iron grit hopper is far too
+heavy to tip from here. Ways lead north to Siding Lamp Room, east to Porter's Nook and
+northeast to Freight Ramp.
+
+> examine grit hopper
+Dry sand gives a wheel something to grip. The hopper has been filled from bags marked
+for a line south of the colony.
+
+Siding Lamp Room
+~~~~~~~~~~~~~~~~
+> north
+There is a faint smell of lamp oil and no light of its own. A lamp shutter screens off
+the nearest yellow stripe from the crossing. Ways lead south to Grit Store and west to
+Expansion Joint.
+
+> examine lamp shutter
+The shutter restricts the beam to drivers on the old cross-tunnel. It only needs
+enough light to show an open siding.
+
+Expansion Joint
+~~~~~~~~~~~~~~~
+> west
+The adjoining rails make two nearly touching ends. A steel expansion plate over the
+connection is cold enough to sting. Ways lead east to Siding Lamp Room, south to Test
+Slope and northeast to Sleet Vent.
+
+> examine expansion plate
+Both ends have marks made by a tracking pencil. At rest they should be exactly an inch
+apart.
+
+Test Slope
+~~~~~~~~~~
+> south
+A waist-high hand brake sits at the head of a steep, short rail spur. Its teeth have
+been greased with something that smells of cloves. Ways lead north to Expansion Joint,
+west to Sleet Vent and south to Ice Bridge.
+
+> examine hand brake
+This lever operated a test bogie. Someone has marked the amount of travel needed to
+stop it on ice.
+
+Sleet Vent
+~~~~~~~~~~
+> west
+A puddle of soft white slush fans out from under the vent frame. Tiny flakes spin
+upward when you get close. Ways lead east to Test Slope, south to Sleeper Bench and
+southwest to Expansion Joint.
+
+> examine vent frame
+A vent for the switch heaters, not the warm-air main. It has only one visible vane.
+
+Sleeper Bench
+~~~~~~~~~~~~~
+> south
+The sound of your boots changes, wood replacing stone. A split test sleeper shows
+rings almost as fine as paper. Ways lead north to Sleet Vent and east to Ice Bridge.
+
+> examine test sleeper
+The split widens across one knot but the solid half stays fast against the mounting.
+
+Ice Bridge
+~~~~~~~~~~
+> east
+The bridge has cable strands in place of a handrail. A little ice gauge hangs off the
+warmer side. Ways lead east to Lower Platform, west to Sleeper Bench, south to Heater
+Sump and north to Test Slope.
+
+> examine ice gauge
+Its working scale is visible through a strip of glass sweating on the inside.
+
+Heater Sump
+~~~~~~~~~~~
+> south
+Below the crossing a shallow iron pan catches a fan of meltwater. The sump plug is a
+heavy handle with a soft leather seal. Ways lead north to Ice Bridge and south to
+Heater Manifold.
+
+> examine sump plug
+The handle also throws the drainage bypass, keeping the walking path from icing over.
+
+Heater Manifold
+~~~~~~~~~~~~~~~
+> south
+Warmth reaches you in uneven waves. The narrow heater manifold has a notch for an
+older, larger supply pipe. Ways lead east to Runoff Walk, north to Heater Sump and
+south to Model Cabinet.
+
+> examine heater manifold
+One side has been blanked off before the modern gauge was fitted. The casing around
+the blind end is warm.
+
+Runoff Walk
+~~~~~~~~~~~
+> east
+Sheets of ice stack against the curve of a retaining wall. A scoop of blue grit rests
+on its lip. Ways lead west to Heater Manifold and south to Warming Screen.
+
+> examine blue scoop
+Blue grit marks a walking path intended to refreeze under someone else's feet; it
+isn't for the track.
+
+Warming Screen
+~~~~~~~~~~~~~~
+> south
+Shallow horizontal blades make the whole room breathe. A room louver is still tied
+shut with a bit of plastic packing. Ways lead north to Runoff Walk and west to Thermal
+Inspection Bay.
+
+> examine room louver
+The louver admits warm air without letting steam cloud a driver's sight line. The tie
+holds it during transport.
+
+Thermal Inspection Bay
+~~~~~~~~~~~~~~~~~~~~~~
+> west
+The temperature feels like stepping from rain into sun. A thermal mirror faces the
+wall instead of the path. Ways lead east to Warming Screen, south to Emergency Linen
+Store and west to Low Water Cut.
+
+> examine thermal mirror
+The lining throws heat from one side only. A technician used it to check for leaks
+without clouding plain glass.
+
+Emergency Linen Store
+~~~~~~~~~~~~~~~~~~~~~
+> south
+Coarse blankets lean at an angle against a narrow cabinet. A blanket roll has one end
+stitched in a bright red seam. Ways lead north to Thermal Inspection Bay and east to
+Wash Closet.
+
+> examine blanket roll
+The nearest blanket is packed for strangers: a broad red seam makes the fastener easy
+to find in poor light.
+
+Wash Closet
+~~~~~~~~~~~
+> east
+Cold water hisses up a thin riser. A netted drying sock has been pinned squarely over
+the drip trough. Ways lead west to Emergency Linen Store and east to First Aid Wash.
+
+> examine drying sock
+It is an indoor sock; the heel is rubbed white but won't bear ice underfoot.
+
+First Aid Wash
+~~~~~~~~~~~~~~
+> east
+A small wash basin is locked into a metal frame. The handle turns without disturbing
+the basin's silent contents. Ways lead west to Wash Closet, south to Low Water Cut and
+north to Old Call Box.
+
+> examine wash basin
+One rim is worn away: it was set up for a person to lean on with one hand while
+another dresses an injury.
+
+Low Water Cut
+~~~~~~~~~~~~~
+> south
+You can cross here without stepping on metal. A low bypass hatch shakes softly above
+the meltwater channel. Ways lead north to First Aid Wash, east to Thermal Inspection
+Bay and northwest to Freight Ramp.
+
+> examine bypass hatch
+It is too short to climb through, but long enough to swing out once the sump is
+draining freely.
+
+Freight Ramp
+~~~~~~~~~~~~
+> nw
+Beneath your feet the ramp is scored into tiny steps. An iron chock lies captive under
+a short length of chain. Ways lead north to Crate Cage, east to Return Bus, southwest
+to Grit Store and southeast to Low Water Cut.
+
+> examine iron chock
+Heavy enough for a full cage, but small enough to fit between the old gauge rails.
+
+Crate Cage
+~~~~~~~~~~
+> north
+Pallets almost block the way towards the ramp. A numbered cargo clasp stands clear of
+the wall. Ways lead south to Freight Ramp and east to Stretcher Bay.
+
+> examine cargo clasp
+A hinged clasp whose stamping is clearer than the rest of the locker.
+
+Stretcher Bay
+~~~~~~~~~~~~~
+> east
+The wall hook is low, horseshoe-shaped and polished on the inside. A leather sling
+hangs from it, off-center. Ways lead west to Crate Cage, north to Freight Office and
+east to Porter's Hatch.
+
+> examine leather sling
+Wide enough to support a person's knees. Someone added short wide ties so a porter
+could move it alone.
+
+Freight Office
+~~~~~~~~~~~~~~
+> north
+There is no chair behind the office counter. A late docket is held flat under its
+square glass weight. Ways lead south to Stretcher Bay, west to Cable Loft and east to
+Date Press.
+
+> examine late docket
+The paper underneath the glass carries a purple goods stamp and a blank destination
+field.
+
+Cable Loft
+~~~~~~~~~~
+> west
+A little loft under the rearmost freight roof. The dry running groove of a rope pulley
+is the only polished thing here. Ways lead east to Freight Office and north to Bogies
+on Blocks.
+
+> examine rope pulley
+The pulley has two channels of very different widths; the newer one is for a single
+lift cable.
+
+Bogies on Blocks
+~~~~~~~~~~~~~~~~
+> north
+An old set of axle blocks supports the frame of an empty bogie. Thin vibration
+sometimes shivers the label riveted to it. Ways lead south to Cable Loft, west to
+Freight Return and northeast to Transfer Archive.
+
+> examine axle label
+The axle label is made for a removable vehicle, stamped in block lettering.
+
+Freight Return
+~~~~~~~~~~~~~~
+> west
+A brass lane marker projects from the end of a long rail recess. It glows blue in the
+sharp light. Ways lead east to Bogies on Blocks, south to Porter's Hatch and west to
+Calibration Drain.
+
+> examine brass marker
+Black wax fills the old lettering, obscuring where the return lane was meant to meet
+the main walk.
+
+Porter's Hatch
+~~~~~~~~~~~~~~
+> south
+A wide tray catches things handed through the hatch. Its edge has one worn notch
+exactly at the middle of the opening. Ways lead north to Freight Return, west to
+Stretcher Bay and east to Appeals Desk.
+
+> examine hand-off tray
+The upper face has no destination marks. The only writing is a line of notches beneath
+its lip.
+
+Appeals Desk
+~~~~~~~~~~~~
+> east
+The work lamp has been taken away but left its outline on the bench. A brass identity
+wheel is still fitted to the record slot. Ways lead north to Exhibit Shelf, west to
+Porter's Hatch and east to Old Call Box.
+
+> examine identity wheel
+The wheel offers three settings: unknown, mechanical copy, or named passenger report.
+
+Exhibit Shelf
+~~~~~~~~~~~~~
+> north
+The shelves are made of a warm composite that retains pencil marks. A blue exhibit tag
+hangs upside down from the tallest box. Ways lead west to Recorder's Alcove and south
+to Appeals Desk.
+
+> examine exhibit tag
+The string holds it backwards so yesterday's blue stamp cannot show through the black
+stamp over it.
+
+Recorder's Alcove
+~~~~~~~~~~~~~~~~~
+> west
+A padded alcove muffles the rest of the archive. A voice tube bends toward a wax catch
+tray. Ways lead north to Appeals Table, east to Exhibit Shelf and west to Transfer
+Archive.
+
+> examine voice tube
+The tube ends in wax rather than a microphone. It was designed to leave a local record
+when all the electric cables failed.
+
+Appeals Table
+~~~~~~~~~~~~~
+> north
+Two uneven holes have been drilled in the back of a hearing bench. The near end bends
+where a nameplate used to be attached. Ways lead west to Model Cabinet and south to
+Recorder's Alcove.
+
+> examine appeal bench
+The shorter side has been packed with card to stop it rocking when somebody stands up.
+
+Model Cabinet
+~~~~~~~~~~~~~
+> west
+A scale rail map curves across the cabinet like a river. The only straight line
+crosses the arrival berth. Ways lead west to Shelf of Cancelled Calls, east to Appeals
+Table and north to Heater Manifold.
+
+> examine rail map
+Raised brass lines track current signalling into the old emergency bypass. Two pins
+mark a place that isn't a station anymore.
+
+Shelf of Cancelled Calls
+~~~~~~~~~~~~~~~~~~~~~~~~
+> west
+Rows of curled card crowd a slot marked CLOSED. One unfinished call ticket is still
+clamped by its flap. Ways lead south to Date Press and east to Model Cabinet.
+
+> examine call ticket
+The card was written on soft blue paper, with one signature printed from a different
+nib than the other.
+
+Date Press
+~~~~~~~~~~
+> south
+The yellow floor is streaked with faded ink. A date stamp on a pivot overhangs the
+press bed. Ways lead east to Transfer Archive, north to Shelf of Cancelled Calls and
+west to Freight Office.
+
+> examine date stamp
+It has two hands like a clock, one for the day of departure, one for receipt. They
+disagree by one day.
+
+Transfer Archive
+~~~~~~~~~~~~~~~~
+> east
+Laminated sheets click gently against each other in a rack. The double ledger is too
+wide to sit open without spanning both slots. Ways lead west to Date Press, south to
+Noise Baffle, southwest to Bogies on Blocks and east to Recorder's Alcove.
+
+> examine double ledger
+One spine covers a grey register and a yellow register. There is room for both only
+because the width of the counter was doubled.
+
+Noise Baffle
+~~~~~~~~~~~~
+> south
+Heavy felt parts around a passage in this wall. A hinged baffle leaves a handbreadth
+of daylight over the control slot. Ways lead west to Signal Valve, south to
+Calibration Drain and north to Transfer Archive.
+
+> examine hinged baffle
+The upper hinge is warmer than the lower; the companion ladder runs right under this
+wall.
+
+Signal Valve
+~~~~~~~~~~~~
+> west
+Green mineral dust gathers around the contact screw. It falls in a new little ring
+every time the line twitches. Ways lead north to Reed Cabinet, east to Noise Baffle
+and west to Bell Wire Desk.
+
+> examine contact screw
+The screw bears against the outer pickup. Its faint notch identifies the position that
+isolates the next block.
+
+Reed Cabinet
+~~~~~~~~~~~~
+> north
+The room is narrow enough to brush both sides with your coat. A bent reed vibrates
+silently behind a mica window. Ways lead west to Anechoic Stair and south to Signal
+Valve.
+
+> examine bent reed
+The reed's own frequency is marked by a pencil line and it keeps crossing the mark
+without touching.
+
+Anechoic Stair
+~~~~~~~~~~~~~~
+> west
+Felt has been nailed over the stairwell. A proof bell, tiny enough to miss on the way
+down, is set into the rail junction. Ways lead south to Bell Wire Desk and east to
+Reed Cabinet.
+
+> examine proof bell
+The bell has one hammer and two different stop blocks, giving it an alarm and an
+answer.
+
+Bell Wire Desk
+~~~~~~~~~~~~~~
+> south
+Three measured curves are scratched around the wire clamp on the desk. The room smells
+of graphite and hot solder. Ways lead west to Acoustic Walk, north to Anechoic Stair,
+southwest to Cloak Gallery and east to Signal Valve.
+
+> examine wire clamp
+The clamp can pivot to grip either one conductor or both. Setting it across both would
+short the return path.
+
+Acoustic Walk
+~~~~~~~~~~~~~
+> west
+The floor grate makes a low hum as you step on it, then drops a note under your full
+weight. Ways lead west to Gauge Room and east to Bell Wire Desk.
+
+> examine floor grate
+The grate is hung on two steel straps, leaving room underneath for the old signalling
+conduit.
+
+Calibration Drain
+~~~~~~~~~~~~~~~~~
+> south
+Water freezes as fast as it drips from the ceiling. The end of a calibrated drip pipe
+rings as the drops strike it. Ways lead north to Noise Baffle, west to Return Bus and
+east to Freight Return.
+
+> examine drip pipe
+There is ice on the drain, but none over its calibrated graduation. A hand has warmed
+the metal there recently.
+
+Return Bus
+~~~~~~~~~~
+> west
+A dry array of ceramic spacers runs behind the desk. You can reach the insulated bus
+isolator through a hand-sized space. Ways lead east to Calibration Drain and west to
+Freight Ramp.
+
+> examine bus isolator
+The isolator leaves the old fallback wire connected even when the station amplifier is
+cold.
+
+Old Call Box
+~~~~~~~~~~~~
+> east
+Gobbet-shaped deposits of solder sit above the old window. The signal handle points
+toward the tunnel instead of the room. Ways lead north to Double-Route Box, west to
+Appeals Desk and south to First Aid Wash.
+
+> examine signal handle
+A single lead runs to the gauge circuit. Pulling the handle sends a low signal without
+changing the berth interlock.
+
+Double-Route Box
+~~~~~~~~~~~~~~~~
+> north
+A line of pencil corrections crosses a panel large enough to be read from the doorway.
+One blue plug fits the wrong socket. Ways lead south to Old Call Box, east to Pitched
+Glass and west to Second Shift Window.
+
+> examine blue plug
+A cross-connection from the new route to the old. It has been braced with a card to
+prevent contact on both sides.
+
+Pitched Glass
+~~~~~~~~~~~~~
+> east
+One row of overhead glass has a different colour from the rest. A small glass
+resonator rattles its copper frame. Ways lead west to Double-Route Box, south to
+Recorder Walk and east to Marker Rail.
+
+> examine glass resonator
+Two scored marks show notes to check for before reporting that the second stop is
+real.
+
+Recorder Walk
+~~~~~~~~~~~~~
+> south
+A thin motor turns just enough to turn another motor, without carrying anything along.
+Its loop roller has a shiny band down the centre. Ways lead north to Pitched Glass and
+east to Voice Duct.
+
+> examine loop roller
+There is no recording stock on the spindle. A small contact uses the travel of the
+roller to measure how long the machine would have been running.
+
+Voice Duct
+~~~~~~~~~~
+> east
+The bend in the voice passage is too shallow to quiet a cough. A mouthpiece holds a
+ribbon of coarse red cloth. Ways lead west to Recorder Walk and north to Marker Rail.
+
+> examine red mouthpiece
+The red cloth kept wet breath out of the pickup. A wire carries its vibrations down to
+an older part of the station.
+
+Marker Rail
+~~~~~~~~~~~
+> north
+Three short strips of steel step up to the far wall. A coded marker shivers, humming
+only if something else does. Ways lead south to Voice Duct, east to Change Pocket and
+west to Pitched Glass.
+
+> examine coded marker
+Each groove programs a note. Straight cuts are short and a diagonal cut would sound
+the signal for a confirmed hold.
+
+Change Pocket
+~~~~~~~~~~~~~
+> east
+Rows of coin marks speckle a dark shelf. A station coin is jammed in a loop of
+conductor under the record slot. Ways lead west to Marker Rail and south to Old Signal
+Room.
+
+> examine station coin
+The loop holds a coin stamped with this station's founding year. It is not part of the
+fare system.
+
+Old Signal Room
+~~~~~~~~~~~~~~~
+> south
+A big dial runs one gentle inch every time the platform bell sounds. An insulated
+answer key is set outside its influence. Ways lead north to Change Pocket, south to
+Upper Return and east to Above the Old Berth.
+
+> examine answer key
+This key replies without granting access to the platforms. It was put there for
+emergency calls from inside an unstable section.
+
+Upper Return
+~~~~~~~~~~~~
+> south
+The return walk is clear except for a strip of old sheet laid to catch melting snow. A
+tread sheet still takes the impression of your sole. Ways lead east to Unsent Post,
+north to Old Signal Room and south to Rest Alcove.
+
+> examine tread sheet
+The rubber holds impressions from two differently sized pairs of boots. Neither is
+your own.
+
+Unsent Post
+~~~~~~~~~~~
+> east
+A short slot above the postal scale is held open with a strip of leather. A return
+envelope is wedged between it and the wall. Ways lead west to Upper Return, east to
+Warrant Branch and north to Ice Window.
+
+> examine return envelope
+Blank on the outside except for a smudge where a stamp was peeled off.
+
+Warrant Branch
+~~~~~~~~~~~~~~
+> east
+There is fresh white paint where a warrant slot replaced the return window. The slot
+is carved a little too broadly for a normal ticket. Ways lead west to Unsent Post and
+north to Glass Timetable.
+
+> examine warrant slot
+Through the slot you can see an old square of daylight that no longer reaches the new
+parts of the station.
+
+Glass Timetable
+~~~~~~~~~~~~~~~
+> north
+A sheet of translucent glass leans directly against the wall, unstuck along one
+corner. You can get a finger between it and the paper. Ways lead south to Warrant
+Branch and west to Old Platform Notch.
+
+> examine timetable glass
+On the near face the line ends here. Through the loose corner, the paper underneath is
+warmer in exactly the shape of a missing branch.
+
+Old Platform Notch
+~~~~~~~~~~~~~~~~~~
+> west
+The last stone before the shaft is cut into a rounded hollow. A brass edge rim shines
+on the fingers of your gloves. Ways lead east to Glass Timetable, north to
+Counterweight Check and northeast to Above the Old Berth.
+
+> examine edge rim
+The curve is for a hand about to steady someone onto a platform without a step. It was
+a service approach, not a public entry.
+
+Counterweight Check
+~~~~~~~~~~~~~~~~~~~
+> north
+Loose strands of cable hang above a steel testing box. Its chain fork is the only part
+that moves under your hand. Ways lead south to Old Platform Notch and east to Ice
+Window.
+
+> examine chain fork
+The two branches let one person signal to the upper deck while keeping the platform
+gate's separate control untouched.
+
+Ice Window
+~~~~~~~~~~
+> east
+You stand beside clear ice and a strip of polished bench. A bright condensation lens
+bends the smallest lights into arcs. Ways lead west to Counterweight Check, north to
+Transfer Desk and south to Unsent Post.
+
+> examine condensation lens
+The lens only magnifies outside light falling over the platform track. It could not
+invent a bright object of its own.
+
+Transfer Desk
+~~~~~~~~~~~~~
+> north
+A heavy wooden shoe backs the desk from the wall. A carbon presser carries a second
+return receipt beneath the first. Ways lead south to Ice Window, west to Above the Old
+Berth and east to Watch Platform.
+
+> examine carbon presser
+Two receipts can travel together. They must not be separated until a waiting driver
+confirms a signature.
+
+Above the Old Berth
+~~~~~~~~~~~~~~~~~~~
+> west
+The sound of the working station rises and falls beneath you, without a trace of train
+noise. A handrail tablet faces the empty siding. Ways lead east to Transfer Desk, west
+to Old Signal Room, north to Watch Platform and southwest to Old Platform Notch.
+
+> examine handrail tablet
+The plate is worn exactly where fingers linger. It is at the height of an arriving
+passenger's hand.
+
+Watch Platform
+~~~~~~~~~~~~~~
+> north
+Steam rolls up into the footbridge from the mouth of the old shaft. A watch plate in
+the sill bears an unlit amber lamp. Ways lead east to Footbridge Seat, south to Above
+the Old Berth and west to Transfer Desk.
+
+> examine watch plate
+The light is wired to keep a waiter's place rather than call a train for the platform.
+
+Footbridge Seat
+~~~~~~~~~~~~~~~
+> east
+The landing has a low wooden seat where the stair changes direction. A brass footboard
+holds it clear of the stone. Ways lead south to Upper Wash, west to Watch Platform and
+southwest to Relief Nook.
+
+> examine brass footboard
+The raised end is on the downhill side. An exhausted person would not have their
+weight sent down the stair.
+
+Upper Wash
+~~~~~~~~~~
+> south
+A long low shelf supports an old insulated bottle with a bare copper lid. Water beads
+on it without ever running down. Ways lead east to Back Office Kitchen and north to
+Footbridge Seat.
+
+> examine insulated bottle
+The seal is sound. It is just warm enough inside to have come from the relief
+quarters.
+
+Back Office Kitchen
+~~~~~~~~~~~~~~~~~~~
+> east
+The room smells of a hotplate long since unplugged. A small milk jug is inverted to
+dry over an enamel tray. Ways lead south to Relief Desk and west to Upper Wash.
+
+> examine milk jug
+Ordinary kitchen enamel, chipped only on the side nearest the handle.
+
+Relief Desk
+~~~~~~~~~~~
+> south
+An edge of glass overhangs a desk with one corner worn hollow. The glass covers a
+shift tally. Ways lead west to Rest Alcove, north to Back Office Kitchen and east to
+Second Shift Window.
+
+> examine shift tally
+The tally has two columns, duty and relief, and one page folded into its spine.
+
+Rest Alcove
+~~~~~~~~~~~
+> west
+There is a folded bed that takes up nearly the whole wall. One linen strap keeps it
+from lowering all the way down. Ways lead south to Uniform Cupboard, east to Relief
+Desk and north to Upper Return.
+
+> examine linen strap
+A strap for restraining the bed itself. Its hook can be lowered to make a hand rest
+for an injured passenger.
+
+Uniform Cupboard
+~~~~~~~~~~~~~~~~
+> south
+In the stale air old cloth has the smell of a warm bus. A relief badge is pinned to
+the left strap of a hanger. Ways lead east to Relief Nook and north to Rest Alcove.
+
+> examine relief badge
+The letters are small enough that you have to lift the badge a little to read the
+type.
+
+Relief Nook
+~~~~~~~~~~~
+> east
+The floor is marked by the slow orbit of a worn stool. A book rest has been built into
+the rim at the right height for a child. Ways lead south to Second Shift Window, west
+to Uniform Cupboard and northeast to Footbridge Seat.
+
+> examine rotating stool
+The stool was designed to face the door or the desk. In one direction its spindle
+locks where somebody made a hand stop.
+
+Second Shift Window
+~~~~~~~~~~~~~~~~~~~
+> south
+A blind leaves a narrow slot where lamplight ought to show. The window catch looks as
+if it has been greased with tea. Ways lead south to Staff Room, north to Relief Nook,
+east to Double-Route Box and west to Relief Desk.
+
+> examine window catch
+The catch is an old screen control, not a window lock. Someone has set it so a person
+can speak without lifting anything up.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/station-minus-one/test/test_walkthrough_companion.lua
+  books/station-minus-one/test/test_walkthrough_districts.lua
+  books/station-minus-one/test/test_walkthrough_reader.lua

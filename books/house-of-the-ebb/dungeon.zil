@@ -11,25 +11,25 @@
 <GLOBAL EBB-ENDING <>>
 
 <ROOM CAUSEWAY (DESC "Drowned Causeway") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (NORTH TO HALL) (ACTION CAUSEWAY-F)>
+ (NORTH TO HALL) (WEST TO EBB-SLIP-1) (EAST TO EBB-FARE-1) (ACTION CAUSEWAY-F)>
 
 <ROOM HALL (DESC "The Waiting Hall") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (SOUTH TO CAUSEWAY) (WEST TO KITCHEN) (EAST TO OFFICE) (NORTH TO LANTERN-LANDING) (GLOBAL ESTAIRS) (ACTION HALL-F)>
+ (SOUTH TO CAUSEWAY) (WEST TO KITCHEN) (EAST TO OFFICE) (NORTH TO LANTERN-LANDING) (GLOBAL ESTAIRS) (NW TO EBB-KEEP-1) (ACTION HALL-F)>
 
 <ROOM KITCHEN (DESC "Cold Kitchen") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (EAST TO HALL) (ACTION KITCHEN-F)>
+ (EAST TO HALL) (WEST TO EBB-AID-1) (ACTION KITCHEN-F)>
 
 <ROOM OFFICE (DESC "Tally Office") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (WEST TO HALL) (ACTION OFFICE-F)>
+ (WEST TO HALL) (EAST TO EBB-WIRE-1) (ACTION OFFICE-F)>
 
 <ROOM LANTERN-LANDING (DESC "Lantern Landing") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (SOUTH TO HALL) (UP TO LANTERN) (GLOBAL ESTAIRS) (ACTION STAIRS-F)>
+ (SOUTH TO HALL) (UP TO LANTERN) (GLOBAL ESTAIRS) (EAST TO EBB-PUMP-1) (ACTION STAIRS-F)>
 
 <ROOM LANTERN (DESC "Lantern Room") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (DOWN TO LANTERN-LANDING) (EAST TO GALLERY) (ACTION LANTERN-F)>
 
 <ROOM GALLERY (DESC "The Outside Gallery") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (WEST TO LANTERN) (ACTION GALLERY-F)>
+ (WEST TO LANTERN) (EAST TO EBB-WITNESS-1) (ACTION GALLERY-F)>
 
 <OBJECT EBENCH (IN HALL) (DESC "waiting bench")
  (SYNONYM BENCH SEAT WOOD) (ADJECTIVE WAITING WOODEN) (FLAGS NDESCBIT) (ACTION EBENCH-F)>
@@ -94,3 +94,461 @@
 <OBJECT EGALLERY (IN GALLERY) (DESC "gallery")
  (SYNONYM GALLERY WALKWAY ROOF RAIL WIND) (ADJECTIVE OUTSIDE NARROW) (FLAGS NDESCBIT) (ACTION EGALLERY-F)>
 
+; The rescue shore
+
+<ROOM EBB-SLIP-1 (IN ROOMS) (DESC "Slipway Steps") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-SLIP-1-LOOK)
+ (WEST TO EBB-SLIP-2) (SOUTH TO EBB-SLIP-8 IF EBB-SLIP-8-USED ELSE "The connecting way is still closed. Take the open way around.") (EAST TO CAUSEWAY)>
+<OBJECT EBB-SLIP-1-FIX (IN EBB-SLIP-1) (DESC "launch drum")
+ (SYNONYM DRUM ROLLER) (ADJECTIVE LAUNCH RUSTED) (FLAGS NDESCBIT TURNBIT)
+ (ACTION EBB-SLIP-1-FIX-F)>
+
+<ROOM EBB-SLIP-2 (IN ROOMS) (DESC "Brake Canopy") (FLAGS RLANDBIT ONBIT)
+ (LDESC "One plank overhead keeps a strip of weather off the bronze launch pawl. Ways lead east to Slipway Steps and west to Rescue Shed.")
+ (EAST TO EBB-SLIP-1) (WEST TO EBB-SLIP-3)>
+<OBJECT EBB-SLIP-2-FIX (IN EBB-SLIP-2) (DESC "launch pawl")
+ (SYNONYM PAWL BRAKE) (ADJECTIVE LAUNCH BRONZE) (FLAGS NDESCBIT)
+ (ACTION EBB-SLIP-2-FIX-F)>
+
+<ROOM EBB-SLIP-3 (IN ROOMS) (DESC "Rescue Shed") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Everything that could float was hung high here. At the height of a child's shoulder hangs one patched cork float. Ways lead east to Brake Canopy and south to Tally Post.")
+ (EAST TO EBB-SLIP-2) (SOUTH TO EBB-SLIP-4)>
+<OBJECT EBB-SLIP-3-FIX (IN EBB-SLIP-3) (DESC "cork float")
+ (SYNONYM FLOAT CORK LIFEBUOY) (ADJECTIVE CORK PATCHED) (FLAGS NDESCBIT)
+ (ACTION EBB-SLIP-3-FIX-F)>
+
+<ROOM EBB-SLIP-4 (IN ROOMS) (DESC "Tally Post") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The tide line is drowned in semicircles around a white peg. Ways lead north to Rescue Shed and east to Life-line Arch.")
+ (NORTH TO EBB-SLIP-3) (EAST TO EBB-SLIP-5)>
+<OBJECT EBB-SLIP-4-FIX (IN EBB-SLIP-4) (DESC "white peg")
+ (SYNONYM PEG TALLY) (ADJECTIVE WHITE WOODEN) (FLAGS NDESCBIT)
+ (ACTION EBB-SLIP-4-FIX-F)>
+
+<ROOM EBB-SLIP-5 (IN ROOMS) (DESC "Life-line Arch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Nothing rattles under the arch: a spliced hawser takes even the smallest lash of wind. Ways lead west to Tally Post and east to Boathook Loft.")
+ (WEST TO EBB-SLIP-4) (EAST TO EBB-SLIP-6)>
+<OBJECT EBB-SLIP-5-FIX (IN EBB-SLIP-5) (DESC "spliced hawser")
+ (SYNONYM HAWSER ROPE LINE) (ADJECTIVE SPLICED HEMP) (FLAGS NDESCBIT)
+ (ACTION EBB-SLIP-5-FIX-F)>
+
+<ROOM EBB-SLIP-6 (IN ROOMS) (DESC "Boathook Loft") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Dry salt stains the ceiling of a loft hardly bigger than a rowing boat. Ways lead west to Life-line Arch and up to Wet Chain Room.")
+ (WEST TO EBB-SLIP-5) (UP TO EBB-SLIP-7)>
+<OBJECT EBB-SLIP-6-FIX (IN EBB-SLIP-6) (DESC "hinged boathook")
+ (SYNONYM BOATHOOK HOOK) (ADJECTIVE HINGED BRASS) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-SLIP-6-FIX-F)>
+
+<ROOM EBB-SLIP-7 (IN ROOMS) (DESC "Wet Chain Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The dripping chain keeps time against a wall too thick for the sea to get through. Ways lead down to Boathook Loft and north to Launch Boundary.")
+ (DOWN TO EBB-SLIP-6) (NORTH TO EBB-SLIP-8)>
+<OBJECT EBB-SLIP-7-FIX (IN EBB-SLIP-7) (DESC "dripping chain")
+ (SYNONYM CHAIN LINKS) (ADJECTIVE DRIPPING WET) (FLAGS NDESCBIT)
+ (ACTION EBB-SLIP-7-FIX-F)>
+
+<ROOM EBB-SLIP-8 (IN ROOMS) (DESC "Launch Boundary") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-SLIP-8-LOOK)
+ (SOUTH TO EBB-SLIP-7) (WEST TO EBB-SLIP-9) (NORTH TO EBB-SLIP-1 IF EBB-SLIP-8-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-SLIP-8-FIX (IN EBB-SLIP-8) (DESC "sliding grille")
+ (SYNONYM GRILLE BARS SCREEN) (ADJECTIVE SLIDING IRON) (FLAGS NDESCBIT)
+ (ACTION EBB-SLIP-8-FIX-F)>
+
+<ROOM EBB-SLIP-9 (IN ROOMS) (DESC "Return Steps") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-BUTTON-LOOK)
+ (EAST TO EBB-SLIP-8)
+ (NE TO EBB-FARE-8 IF EBB-SLIP-8-USED ELSE "The launch return grille still holds the rope footway across the two shores.")>
+<OBJECT EBB-SLIP-9-FIX (IN EBB-SLIP-9) (DESC "soaked button")
+ (SYNONYM BUTTON FASTENER) (ADJECTIVE SOAKED COAT) (FLAGS NDESCBIT TAKEBIT) (SIZE 1)
+ (ACTION EBB-SLIP-9-FIX-F)>
+
+; The ticket shore
+
+<ROOM EBB-FARE-1 (IN ROOMS) (DESC "Ferry Footbridge") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A painted band on the footbridge runs knee-high, where money could be passed from the ferry without stepping ashore. Ways lead east to Ticket Booth and west to Drowned Causeway.")
+ (EAST TO EBB-FARE-2) (WEST TO CAUSEWAY)>
+<OBJECT EBB-FARE-1-FIX (IN EBB-FARE-1) (DESC "fare skirting")
+ (SYNONYM SKIRTING TRIM BAND) (ADJECTIVE FARE PAINTED BAND) (FLAGS NDESCBIT)
+ (ACTION EBB-FARE-1-FIX-F)>
+
+<ROOM EBB-FARE-2 (IN ROOMS) (DESC "Ticket Booth") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The horn punch is cold and light against the back of the booth where someone hung it with the jaw open. Ways lead west to Ferry Footbridge, up to Queue Shelter and east to Landing Beam.")
+ (WEST TO EBB-FARE-1) (UP TO EBB-FARE-3) (EAST TO EBB-FARE-4)>
+<OBJECT EBB-FARE-2-FIX (IN EBB-FARE-2) (DESC "horn punch")
+ (SYNONYM PUNCH NIPPER) (ADJECTIVE HORN TICKET) (FLAGS NDESCBIT)
+ (ACTION EBB-FARE-2-FIX-F)>
+
+<ROOM EBB-FARE-3 (IN ROOMS) (DESC "Queue Shelter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wind combs the wicker screen thinner at the height of a child's head. The way leads down to Ticket Booth.")
+ (DOWN TO EBB-FARE-2)>
+<OBJECT EBB-FARE-3-FIX (IN EBB-FARE-3) (DESC "wicker screen")
+ (SYNONYM SCREEN DIVIDER) (ADJECTIVE WICKER QUEUE) (FLAGS NDESCBIT)
+ (ACTION EBB-FARE-3-FIX-F)>
+
+<ROOM EBB-FARE-4 (IN ROOMS) (DESC "Landing Beam") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The landing beam is black except at the lead tallyhook, where the ticket collector put his hand every morning. Ways lead west to Ticket Booth, down to School Ferry Mooring and north to Shore Run.")
+ (WEST TO EBB-FARE-2) (DOWN TO EBB-FARE-5) (NORTH TO EBB-FARE-7)>
+<OBJECT EBB-FARE-4-FIX (IN EBB-FARE-4) (DESC "lead tallyhook")
+ (SYNONYM TALLYHOOK HOOK) (ADJECTIVE LEAD NUMBERED) (FLAGS NDESCBIT)
+ (ACTION EBB-FARE-4-FIX-F)>
+
+<ROOM EBB-FARE-5 (IN ROOMS) (DESC "School Ferry Mooring") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An unusually short chain ties the upper rail to a ring at a child's shoulder. Ways lead up to Landing Beam and east to Keeper's Turnstile.")
+ (UP TO EBB-FARE-4) (EAST TO EBB-FARE-6)>
+<OBJECT EBB-FARE-5-FIX (IN EBB-FARE-5) (DESC "short chain")
+ (SYNONYM CHAIN MOORING) (ADJECTIVE SHORT MOORING) (FLAGS NDESCBIT)
+ (ACTION EBB-FARE-5-FIX-F)>
+
+<ROOM EBB-FARE-6 (IN ROOMS) (DESC "Keeper's Turnstile") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-FARE-6-LOOK)
+ (WEST TO EBB-FARE-5) (NORTH TO EBB-FARE-9 IF EBB-FARE-4-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-FARE-6-FIX (IN EBB-FARE-6) (DESC "wooden counter")
+ (SYNONYM COUNTER WHEEL) (ADJECTIVE WOODEN FARE) (FLAGS NDESCBIT TURNBIT)
+ (ACTION EBB-FARE-6-FIX-F)>
+
+<ROOM EBB-FARE-7 (IN ROOMS) (DESC "Shore Run") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Half the chalk arrows on the boards were redrawn at the height of a child's hand. Ways lead south to Landing Beam and east to Ferry Eaves.")
+ (SOUTH TO EBB-FARE-4) (EAST TO EBB-FARE-8)>
+<OBJECT EBB-FARE-7-FIX (IN EBB-FARE-7) (DESC "chalk arrows")
+ (SYNONYM ARROWS MARKS) (ADJECTIVE CHALK SHORELINE) (FLAGS NDESCBIT)
+ (ACTION EBB-FARE-7-FIX-F)>
+
+<ROOM EBB-FARE-8 (IN ROOMS) (DESC "Ferry Eaves") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-FARE-8-LOOK)
+ (WEST TO EBB-FARE-7) (DOWN TO EBB-FARE-9)
+ (SW TO EBB-SLIP-9 IF EBB-SLIP-8-USED ELSE "The launch return grille still holds the rope footway across the two shores.")>
+<OBJECT EBB-FARE-8-FIX (IN EBB-FARE-8) (DESC "pewter raincup")
+ (SYNONYM RAINCUP CUP) (ADJECTIVE PEWTER RAIN) (FLAGS NDESCBIT)
+ (ACTION EBB-FARE-8-FIX-F)>
+
+<ROOM EBB-FARE-9 (IN ROOMS) (DESC "Ledge at Low Water") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-FARE-9-LOOK)
+ (UP TO EBB-FARE-8) (SOUTH TO EBB-FARE-6 IF EBB-FARE-4-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-FARE-9-FIX (IN EBB-FARE-9) (DESC "fare stub")
+ (SYNONYM STUB TICKET) (ADJECTIVE FARE SOAKED) (FLAGS NDESCBIT)
+ (ACTION EBB-FARE-9-FIX-F)>
+
+; The keeper's quarters
+
+<ROOM EBB-KEEP-1 (IN ROOMS) (DESC "Keeper's Half Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A strip of wall behind the bleached pegrail has not yellowed with the rest of the house. Ways lead northwest to Evening Room and southeast to Waiting Hall.")
+ (NW TO EBB-KEEP-2) (SE TO HALL)>
+<OBJECT EBB-KEEP-1-FIX (IN EBB-KEEP-1) (DESC "bleached pegrail")
+ (SYNONYM PEGRAIL PEGS) (ADJECTIVE BLEACHED WOODEN) (FLAGS NDESCBIT)
+ (ACTION EBB-KEEP-1-FIX-F)>
+
+<ROOM EBB-KEEP-2 (IN ROOMS) (DESC "Evening Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The stone warmer has a circle of ash round it but there is no draught to move the ash. Ways lead southeast to Keeper's Half Landing, north to Mending Niche and west to Common Bed.")
+ (SE TO EBB-KEEP-1) (NORTH TO EBB-KEEP-3) (WEST TO EBB-KEEP-4)>
+<OBJECT EBB-KEEP-2-FIX (IN EBB-KEEP-2) (DESC "stone warmer")
+ (SYNONYM WARMER STOVE) (ADJECTIVE STONE LOW) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-KEEP-2-FIX-F)>
+
+<ROOM EBB-KEEP-3 (IN ROOMS) (DESC "Mending Niche") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A bone mending shuttle has been wedged in a crack where it will not roll away. Ways lead south to Evening Room, northeast to Boot Room and northwest to Box Room.")
+ (SOUTH TO EBB-KEEP-2) (NE TO EBB-KEEP-6) (NW TO EBB-KEEP-7)>
+<OBJECT EBB-KEEP-3-FIX (IN EBB-KEEP-3) (DESC "mending shuttle")
+ (SYNONYM SHUTTLE BOBBIN) (ADJECTIVE MENDING BONE) (FLAGS NDESCBIT)
+ (ACTION EBB-KEEP-3-FIX-F)>
+
+<ROOM EBB-KEEP-4 (IN ROOMS) (DESC "Common Bed") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A folded quilt sits at the foot of the common bed. Ways lead east to Evening Room and up to Round Window Room.")
+ (EAST TO EBB-KEEP-2) (UP TO EBB-KEEP-5)>
+<OBJECT EBB-KEEP-4-FIX (IN EBB-KEEP-4) (DESC "folded quilt")
+ (SYNONYM QUILT COVER) (ADJECTIVE FOLDED PATCHWORK) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-KEEP-4-FIX-F)>
+
+<ROOM EBB-KEEP-5 (IN ROOMS) (DESC "Round Window Room") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-KEEP-5-LOOK)
+ (DOWN TO EBB-KEEP-4) (NORTH TO EBB-KEEP-9 IF EBB-KEEP-8-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-KEEP-5-FIX (IN EBB-KEEP-5) (DESC "round hasp")
+ (SYNONYM HASP CATCH) (ADJECTIVE ROUND IRON) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-KEEP-5-FIX-F)>
+
+<ROOM EBB-KEEP-6 (IN ROOMS) (DESC "Boot Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The iron sole clamp is still set too small for either of your boots. The way leads southwest to Mending Niche.")
+ (SW TO EBB-KEEP-3)>
+<OBJECT EBB-KEEP-6-FIX (IN EBB-KEEP-6) (DESC "sole clamp")
+ (SYNONYM CLAMP VISE) (ADJECTIVE SOLE IRON) (FLAGS NDESCBIT TURNBIT)
+ (ACTION EBB-KEEP-6-FIX-F)>
+
+<ROOM EBB-KEEP-7 (IN ROOMS) (DESC "Box Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The return trunk smells like cupboard salt. Everything else in the room has long since been taken ashore. Ways lead southeast to Mending Niche and up to Narrow Fire Stair.")
+ (SE TO EBB-KEEP-3) (UP TO EBB-KEEP-8)>
+<OBJECT EBB-KEEP-7-FIX (IN EBB-KEEP-7) (DESC "return trunk")
+ (SYNONYM TRUNK CHEST) (ADJECTIVE RETURN TRAVEL) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-KEEP-7-FIX-F)>
+
+<ROOM EBB-KEEP-8 (IN ROOMS) (DESC "Narrow Fire Stair") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The feather damper shivers when the sea touches the lower steps. Ways lead down to Box Room and west to Keeper's Desk.")
+ (DOWN TO EBB-KEEP-7) (WEST TO EBB-KEEP-9)>
+<OBJECT EBB-KEEP-8-FIX (IN EBB-KEEP-8) (DESC "feather damper")
+ (SYNONYM DAMPER VENT) (ADJECTIVE FEATHER IRON) (FLAGS NDESCBIT)
+ (ACTION EBB-KEEP-8-FIX-F)>
+
+<ROOM EBB-KEEP-9 (IN ROOMS) (DESC "Keeper's Desk") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-KEEP-9-LOOK)
+ (EAST TO EBB-KEEP-8) (SOUTH TO EBB-KEEP-5 IF EBB-KEEP-8-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-KEEP-9-FIX (IN EBB-KEEP-9) (DESC "enameled nameplate")
+ (SYNONYM NAMEPLATE PLAQUE) (ADJECTIVE ENAMELED DESK) (FLAGS NDESCBIT)
+ (ACTION EBB-KEEP-9-FIX-F)>
+
+; The pantry of first aid
+
+<ROOM EBB-AID-1 (IN ROOMS) (DESC "Dry Crock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The still air smells faintly of a sealed stoneware jar. Ways lead west to Water Shelf, south to Salt Store and east to Cold Kitchen.")
+ (WEST TO EBB-AID-2) (SOUTH TO EBB-AID-3) (EAST TO KITCHEN)>
+<OBJECT EBB-AID-1-FIX (IN EBB-AID-1) (DESC "stoneware jar")
+ (SYNONYM JAR CROCK) (ADJECTIVE STONEWARE SEALED) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-AID-1-FIX-F)>
+
+<ROOM EBB-AID-2 (IN ROOMS) (DESC "Water Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The copper dipper makes the only clean reflection on the water shelf. Ways lead east to Dry Crock and north to Towel Niche.")
+ (EAST TO EBB-AID-1) (NORTH TO EBB-AID-4)>
+<OBJECT EBB-AID-2-FIX (IN EBB-AID-2) (DESC "graduated dipper")
+ (SYNONYM DIPPER LADLE) (ADJECTIVE GRADUATED COPPER) (FLAGS NDESCBIT)
+ (ACTION EBB-AID-2-FIX-F)>
+
+<ROOM EBB-AID-3 (IN ROOMS) (DESC "Salt Store") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The rock salt box has sweated its name out through the grain. Ways lead north to Dry Crock and south to Medicine Recess.")
+ (NORTH TO EBB-AID-1) (SOUTH TO EBB-AID-7)>
+<OBJECT EBB-AID-3-FIX (IN EBB-AID-3) (DESC "rock salt box")
+ (SYNONYM BOX SALT) (ADJECTIVE ROCK SALT WOODEN) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-AID-3-FIX-F)>
+
+<ROOM EBB-AID-4 (IN ROOMS) (DESC "Towel Niche") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A hemmed towel spans the only open bit of stone. Ways lead south to Water Shelf, west to Tissue Cupboard and up to Bread Bench.")
+ (SOUTH TO EBB-AID-2) (WEST TO EBB-AID-5) (UP TO EBB-AID-6)>
+<OBJECT EBB-AID-4-FIX (IN EBB-AID-4) (DESC "hemmed towel")
+ (SYNONYM TOWEL LINEN) (ADJECTIVE HEMMED LINEN) (FLAGS NDESCBIT)
+ (ACTION EBB-AID-4-FIX-F)>
+
+<ROOM EBB-AID-5 (IN ROOMS) (DESC "Tissue Cupboard") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-AID-5-LOOK)
+ (EAST TO EBB-AID-4) (SOUTH TO EBB-AID-8 IF EBB-AID-8-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-AID-5-FIX (IN EBB-AID-5) (DESC "brown wrapping")
+ (SYNONYM WRAPPING PAPER) (ADJECTIVE BROWN STIFF) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-AID-5-FIX-F)>
+
+<ROOM EBB-AID-6 (IN ROOMS) (DESC "Bread Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The notched board on the bench has kept a dry streak where a cloth lay over it. The way leads down to Towel Niche.")
+ (DOWN TO EBB-AID-4)>
+<OBJECT EBB-AID-6-FIX (IN EBB-AID-6) (DESC "notched board")
+ (SYNONYM BOARD BREADBOARD) (ADJECTIVE NOTCHED BREAD) (FLAGS NDESCBIT)
+ (ACTION EBB-AID-6-FIX-F)>
+
+<ROOM EBB-AID-7 (IN ROOMS) (DESC "Medicine Recess") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The clinking vial is small enough to rattle in its last wooden cell. Ways lead north to Salt Store and west to Aid Washroom.")
+ (NORTH TO EBB-AID-3) (WEST TO EBB-AID-8)>
+<OBJECT EBB-AID-7-FIX (IN EBB-AID-7) (DESC "clinking vial")
+ (SYNONYM VIAL BOTTLE) (ADJECTIVE CLINKING GLASS) (FLAGS NDESCBIT)
+ (ACTION EBB-AID-7-FIX-F)>
+
+<ROOM EBB-AID-8 (IN ROOMS) (DESC "Aid Washroom") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-AID-8-LOOK)
+ (EAST TO EBB-AID-7) (DOWN TO EBB-AID-9) (NORTH TO EBB-AID-5 IF EBB-AID-8-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-AID-8-FIX (IN EBB-AID-8) (DESC "lifting basin")
+ (SYNONYM BASIN SINK) (ADJECTIVE PORCELAIN LIFTING) (FLAGS NDESCBIT)
+ (ACTION EBB-AID-8-FIX-F)>
+
+<ROOM EBB-AID-9 (IN ROOMS) (DESC "Cupboard of Loans") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A tin canteen has been allowed to rust round its cap, but not where a child would have gripped it. The way leads up to Aid Washroom.")
+ (UP TO EBB-AID-8)>
+<OBJECT EBB-AID-9-FIX (IN EBB-AID-9) (DESC "tin canteen")
+ (SYNONYM CANTEEN FLASK) (ADJECTIVE TIN LOANED) (FLAGS NDESCBIT)
+ (ACTION EBB-AID-9-FIX-F)>
+
+; The station wire
+
+<ROOM EBB-WIRE-1 (IN ROOMS) (DESC "Message Arch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A tin mouthpiece is built into the arch where even a passing deckhand could speak. Ways lead east to Paper Dry Rack and west to Tally Office.")
+ (EAST TO EBB-WIRE-2) (WEST TO OFFICE)>
+<OBJECT EBB-WIRE-1-FIX (IN EBB-WIRE-1) (DESC "tin mouthpiece")
+ (SYNONYM MOUTHPIECE TUBE) (ADJECTIVE TIN SPEAKING) (FLAGS NDESCBIT)
+ (ACTION EBB-WIRE-1-FIX-F)>
+
+<ROOM EBB-WIRE-2 (IN ROOMS) (DESC "Paper Dry Rack") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wind from the wire passage passes evenly between the wooden slats of the drying rack. Ways lead west to Message Arch and east to Wire Splice.")
+ (WEST TO EBB-WIRE-1) (EAST TO EBB-WIRE-3)>
+<OBJECT EBB-WIRE-2-FIX (IN EBB-WIRE-2) (DESC "drying rack")
+ (SYNONYM RACK SLATS) (ADJECTIVE DRYING PAPER) (FLAGS NDESCBIT)
+ (ACTION EBB-WIRE-2-FIX-F)>
+
+<ROOM EBB-WIRE-3 (IN ROOMS) (DESC "Wire Splice") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A porcelain bobbin keeps wire off the wet outside wall. Ways lead west to Paper Dry Rack, down to Wire Bench and east to Apprentice's Step.")
+ (WEST TO EBB-WIRE-2) (DOWN TO EBB-WIRE-4) (EAST TO EBB-WIRE-6)>
+<OBJECT EBB-WIRE-3-FIX (IN EBB-WIRE-3) (DESC "porcelain bobbin")
+ (SYNONYM BOBBIN INSULATOR) (ADJECTIVE PORCELAIN SPOOL) (FLAGS NDESCBIT TURNBIT)
+ (ACTION EBB-WIRE-3-FIX-F)>
+
+<ROOM EBB-WIRE-4 (IN ROOMS) (DESC "Wire Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A spring relay waits beneath a dust plate in the middle of the wire bench. Ways lead up to Wire Splice and north to Copper Desk.")
+ (UP TO EBB-WIRE-3) (NORTH TO EBB-WIRE-5)>
+<OBJECT EBB-WIRE-4-FIX (IN EBB-WIRE-4) (DESC "spring relay")
+ (SYNONYM RELAY SPRING) (ADJECTIVE SPRING WIRE) (FLAGS NDESCBIT)
+ (ACTION EBB-WIRE-4-FIX-F)>
+
+<ROOM EBB-WIRE-5 (IN ROOMS) (DESC "Copper Desk") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-WIRE-5-LOOK)
+ (SOUTH TO EBB-WIRE-4) (EAST TO EBB-WIRE-8 IF EBB-WIRE-4-USED ELSE "The connecting way is still closed. Take the open way around.")
+ (DOWN TO EBB-PUMP-7 IF EBB-PUMP-6-USED ELSE "The inspection passage has no airflow. The raised wall blind would make it safe to use.")>
+<OBJECT EBB-WIRE-5-FIX (IN EBB-WIRE-5) (DESC "copper negative")
+ (SYNONYM NEGATIVE PLATE) (ADJECTIVE COPPER IMPRESSED) (FLAGS NDESCBIT TURNBIT)
+ (ACTION EBB-WIRE-5-FIX-F)>
+
+<ROOM EBB-WIRE-6 (IN ROOMS) (DESC "Apprentice's Step") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The end of an ear trumpet has been left at a height small enough for an apprentice to reach. Ways lead west to Wire Splice, south to Cable Room and up to Repeater's Walk.")
+ (WEST TO EBB-WIRE-3) (SOUTH TO EBB-WIRE-7) (UP TO EBB-WIRE-8)>
+<OBJECT EBB-WIRE-6-FIX (IN EBB-WIRE-6) (DESC "ear trumpet")
+ (SYNONYM TRUMPET HORN) (ADJECTIVE EAR CURLED) (FLAGS NDESCBIT)
+ (ACTION EBB-WIRE-6-FIX-F)>
+
+<ROOM EBB-WIRE-7 (IN ROOMS) (DESC "Cable Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The shale fuse is in a ceramic bed though the bed is larger than the fuse. The way leads north to Apprentice's Step.")
+ (NORTH TO EBB-WIRE-6)>
+<OBJECT EBB-WIRE-7-FIX (IN EBB-WIRE-7) (DESC "shale fuse")
+ (SYNONYM FUSE SHALE) (ADJECTIVE SHALE SOCKET) (FLAGS NDESCBIT)
+ (ACTION EBB-WIRE-7-FIX-F)>
+
+<ROOM EBB-WIRE-8 (IN ROOMS) (DESC "Repeater's Walk") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-WIRE-8-LOOK)
+ (DOWN TO EBB-WIRE-6) (NORTH TO EBB-WIRE-9) (WEST TO EBB-WIRE-5 IF EBB-WIRE-4-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-WIRE-8-FIX (IN EBB-WIRE-8) (DESC "wax receiver")
+ (SYNONYM RECEIVER RECORDER) (ADJECTIVE WAX CYLINDRICAL) (FLAGS NDESCBIT)
+ (ACTION EBB-WIRE-8-FIX-F)>
+
+<ROOM EBB-WIRE-9 (IN ROOMS) (DESC "Signal Return") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The outgoing clipboard is damp on one side and warm on the other. The way leads south to Repeater's Walk.")
+ (SOUTH TO EBB-WIRE-8)>
+<OBJECT EBB-WIRE-9-FIX (IN EBB-WIRE-9) (DESC "outgoing clipboard")
+ (SYNONYM CLIPBOARD CLIP) (ADJECTIVE OUTGOING WOOD) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-WIRE-9-FIX-F)>
+
+; Below the floor
+
+<ROOM EBB-PUMP-1 (IN ROOMS) (DESC "Sump Steps") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A rusty sump chain hangs only an inch above the last clean step. Ways lead down to Pump Foot and west to Lantern Landing.")
+ (DOWN TO EBB-PUMP-2) (WEST TO LANTERN-LANDING)>
+<OBJECT EBB-PUMP-1-FIX (IN EBB-PUMP-1) (DESC "sump chain")
+ (SYNONYM CHAIN PULL) (ADJECTIVE SUMP RUSTY) (FLAGS NDESCBIT)
+ (ACTION EBB-PUMP-1-FIX-F)>
+
+<ROOM EBB-PUMP-2 (IN ROOMS) (DESC "Pump Foot") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The lift valve sighs through a leather cuff. Above it the boards are dry enough to walk on. Ways lead up to Sump Steps and east to Gauge Hall.")
+ (UP TO EBB-PUMP-1) (EAST TO EBB-PUMP-3)>
+<OBJECT EBB-PUMP-2-FIX (IN EBB-PUMP-2) (DESC "lift valve")
+ (SYNONYM VALVE CAP) (ADJECTIVE LIFT LEATHER) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-PUMP-2-FIX-F)>
+
+<ROOM EBB-PUMP-3 (IN ROOMS) (DESC "Gauge Hall") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The painted gauge is at the height of an adult's knee where the water should seldom have gone. Ways lead west to Pump Foot and down to Underfloor Turn.")
+ (WEST TO EBB-PUMP-2) (DOWN TO EBB-PUMP-4)>
+<OBJECT EBB-PUMP-3-FIX (IN EBB-PUMP-3) (DESC "painted gauge")
+ (SYNONYM GAUGE MARK) (ADJECTIVE PAINTED FLOOD) (FLAGS NDESCBIT)
+ (ACTION EBB-PUMP-3-FIX-F)>
+
+<ROOM EBB-PUMP-4 (IN ROOMS) (DESC "Underfloor Turn") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A bent spanner rests at the turn just short of the largest leak. Ways lead up to Gauge Hall and north to Float Chamber.")
+ (UP TO EBB-PUMP-3) (NORTH TO EBB-PUMP-5)>
+<OBJECT EBB-PUMP-4-FIX (IN EBB-PUMP-4) (DESC "bent spanner")
+ (SYNONYM SPANNER WRENCH) (ADJECTIVE BENT STEEL) (FLAGS NDESCBIT)
+ (ACTION EBB-PUMP-4-FIX-F)>
+
+<ROOM EBB-PUMP-5 (IN ROOMS) (DESC "Float Chamber") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Cedar smells sweet where the swollen float rests on water that should be further down. Ways lead south to Underfloor Turn, east to Wall Aperture and west to Drain Slot.")
+ (SOUTH TO EBB-PUMP-4) (EAST TO EBB-PUMP-6) (WEST TO EBB-PUMP-7)>
+<OBJECT EBB-PUMP-5-FIX (IN EBB-PUMP-5) (DESC "cedar float")
+ (SYNONYM FLOAT BUOY) (ADJECTIVE CEDAR SWOLLEN) (FLAGS NDESCBIT)
+ (ACTION EBB-PUMP-5-FIX-F)>
+
+<ROOM EBB-PUMP-6 (IN ROOMS) (DESC "Wall Aperture") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The slats in the wall blind slide out of one another in fractions of an inch. Ways lead west to Float Chamber and down to Underkeep Hatch.")
+ (WEST TO EBB-PUMP-5) (DOWN TO EBB-PUMP-9)>
+<OBJECT EBB-PUMP-6-FIX (IN EBB-PUMP-6) (DESC "wall blind")
+ (SYNONYM BLIND SCREEN) (ADJECTIVE WALL SLATTED) (FLAGS NDESCBIT)
+ (ACTION EBB-PUMP-6-FIX-F)>
+
+<ROOM EBB-PUMP-7 (IN ROOMS) (DESC "Drain Slot") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-PUMP-7-LOOK)
+ (EAST TO EBB-PUMP-5) (NORTH TO EBB-PUMP-8)
+ (UP TO EBB-WIRE-5 IF EBB-PUMP-6-USED ELSE "The inspection passage has no airflow. The raised wall blind would make it safe to use.")>
+<OBJECT EBB-PUMP-7-FIX (IN EBB-PUMP-7) (DESC "rustling mesh")
+ (SYNONYM MESH SCREEN) (ADJECTIVE RUSTLING BRASS) (FLAGS NDESCBIT)
+ (ACTION EBB-PUMP-7-FIX-F)>
+
+<ROOM EBB-PUMP-8 (IN ROOMS) (DESC "Dry Valve Porch") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-PUMP-8-LOOK)
+ (SOUTH TO EBB-PUMP-7) (EAST TO EBB-PUMP-9 IF EBB-PUMP-6-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-PUMP-8-FIX (IN EBB-PUMP-8) (DESC "long telltale")
+ (SYNONYM TELLTALE PENNANT) (ADJECTIVE LONG RED) (FLAGS NDESCBIT)
+ (ACTION EBB-PUMP-8-FIX-F)>
+
+<ROOM EBB-PUMP-9 (IN ROOMS) (DESC "Underkeep Hatch") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-PUMP-9-LOOK)
+ (UP TO EBB-PUMP-6) (WEST TO EBB-PUMP-8 IF EBB-PUMP-6-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-PUMP-9-FIX (IN EBB-PUMP-9) (DESC "salt hatch")
+ (SYNONYM HATCH TRAPDOOR) (ADJECTIVE SALT CRUSTED) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-PUMP-9-FIX-F)>
+
+; Shore witness walk
+
+<ROOM EBB-WITNESS-1 (IN ROOMS) (DESC "Low Witness Rail") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-WITNESS-1-LOOK)
+ (EAST TO EBB-WITNESS-2) (NE TO EBB-WITNESS-9 IF EBB-WITNESS-7-USED ELSE "The connecting way is still closed. Take the open way around.") (WEST TO GALLERY)>
+<OBJECT EBB-WITNESS-1-FIX (IN EBB-WITNESS-1) (DESC "rail nick")
+ (SYNONYM NICK MARK) (ADJECTIVE RAIL LOW) (FLAGS NDESCBIT)
+ (ACTION EBB-WITNESS-1-FIX-F)>
+
+<ROOM EBB-WITNESS-2 (IN ROOMS) (DESC "Second Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A rolled witness list stays dry inside the elbow of the staircase. Ways lead west to Low Witness Rail and up to Beam Well.")
+ (WEST TO EBB-WITNESS-1) (UP TO EBB-WITNESS-3)>
+<OBJECT EBB-WITNESS-2-FIX (IN EBB-WITNESS-2) (DESC "rolled list")
+ (SYNONYM LIST SCROLL) (ADJECTIVE ROLLED WITNESS) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-WITNESS-2-FIX-F)>
+
+<ROOM EBB-WITNESS-3 (IN ROOMS) (DESC "Beam Well") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A bone shutter opens on the underside of the lantern, not on the sea. Ways lead down to Second Landing and north to Memorial Recess.")
+ (DOWN TO EBB-WITNESS-2) (NORTH TO EBB-WITNESS-4)>
+<OBJECT EBB-WITNESS-3-FIX (IN EBB-WITNESS-3) (DESC "bone shutter")
+ (SYNONYM SHUTTER BLIND) (ADJECTIVE BONE NARROW) (FLAGS NDESCBIT CONTBIT)
+ (ACTION EBB-WITNESS-3-FIX-F)>
+
+<ROOM EBB-WITNESS-4 (IN ROOMS) (DESC "Memorial Recess") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A red wool hook under the roof is the one thing wind cannot shake. Ways lead south to Beam Well and down to Back of the Listen Wall.")
+ (SOUTH TO EBB-WITNESS-3) (DOWN TO EBB-WITNESS-5)>
+<OBJECT EBB-WITNESS-4-FIX (IN EBB-WITNESS-4) (DESC "red wool hook")
+ (SYNONYM HOOK HANGER) (ADJECTIVE RED WOOL) (FLAGS NDESCBIT)
+ (ACTION EBB-WITNESS-4-FIX-F)>
+
+<ROOM EBB-WITNESS-5 (IN ROOMS) (DESC "Back of the Listen Wall") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The hollow horn comes through the wall from the listening side, mouth turned inward. Ways lead up to Memorial Recess and north to Watcher Seat.")
+ (UP TO EBB-WITNESS-4) (NORTH TO EBB-WITNESS-6)>
+<OBJECT EBB-WITNESS-5-FIX (IN EBB-WITNESS-5) (DESC "hollow horn")
+ (SYNONYM HORN MOUTH) (ADJECTIVE HOLLOW WALL) (FLAGS NDESCBIT)
+ (ACTION EBB-WITNESS-5-FIX-F)>
+
+<ROOM EBB-WITNESS-6 (IN ROOMS) (DESC "Watcher Seat") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The loose slate on the watcher seat is chipped where a person would lower themselves in the cold. Ways lead south to Back of the Listen Wall and west to Listener's Corner.")
+ (SOUTH TO EBB-WITNESS-5) (WEST TO EBB-WITNESS-7)>
+<OBJECT EBB-WITNESS-6-FIX (IN EBB-WITNESS-6) (DESC "loose slate")
+ (SYNONYM SLATE TILE) (ADJECTIVE LOOSE WRITE) (FLAGS NDESCBIT)
+ (ACTION EBB-WITNESS-6-FIX-F)>
+
+<ROOM EBB-WITNESS-7 (IN ROOMS) (DESC "Listener's Corner") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The hinged ear is fixed in a position that catches what someone whispers to the roof. Ways lead east to Watcher Seat and up to Bell Keeper's Return.")
+ (EAST TO EBB-WITNESS-6) (UP TO EBB-WITNESS-8)>
+<OBJECT EBB-WITNESS-7-FIX (IN EBB-WITNESS-7) (DESC "hinged ear")
+ (SYNONYM EAR FLAP) (ADJECTIVE HINGED LEAD) (FLAGS NDESCBIT TURNBIT)
+ (ACTION EBB-WITNESS-7-FIX-F)>
+
+<ROOM EBB-WITNESS-8 (IN ROOMS) (DESC "Bell Keeper's Return") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The felt rest still has one dark crease where the clapper used to settle. Ways lead down to Listener's Corner and south to Last Walk.")
+ (DOWN TO EBB-WITNESS-7) (SOUTH TO EBB-WITNESS-9)>
+<OBJECT EBB-WITNESS-8-FIX (IN EBB-WITNESS-8) (DESC "felt rest")
+ (SYNONYM REST BLOCK) (ADJECTIVE FELT CLAPPER) (FLAGS NDESCBIT)
+ (ACTION EBB-WITNESS-8-FIX-F)>
+
+<ROOM EBB-WITNESS-9 (IN ROOMS) (DESC "Last Walk") (FLAGS RLANDBIT ONBIT)
+ (ACTION EBB-WITNESS-9-LOOK)
+ (NORTH TO EBB-WITNESS-8) (SW TO EBB-WITNESS-1 IF EBB-WITNESS-7-USED ELSE "The connecting way is still closed. Take the open way around.")>
+<OBJECT EBB-WITNESS-9-FIX (IN EBB-WITNESS-9) (DESC "empty peg")
+ (SYNONYM PEG HOOK) (ADJECTIVE EMPTY WAITING) (FLAGS NDESCBIT)
+ (ACTION EBB-WITNESS-9-FIX-F)>

@@ -27,5 +27,8 @@
 
 ;"Book-specific overrides"
 
+<GLOBAL SNAPSHOT-LAYOUT "limehouse-killings:expanded-1">
+<INSERT-FILE "district-actions">
+
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

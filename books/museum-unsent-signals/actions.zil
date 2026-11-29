@@ -218,6 +218,7 @@
        (<VERB? PUSH>
         <COND (<ROUTING-READY>
           <SETG MUSEUM-END 1>
+          <MS-DISTRICT-CODA>
           <TELL "You type four words into the return register, “Nobody had to wait,” and press the key. The indicator takes an unreasonably long time to answer. Then it prints RECEIVED, and under it a second line that someone must have typed by hand: I STILL LEFT THE LIGHT ON." CR CR "ENDING: PRIVATE RETURN" CR>
           <FINISH>)>
         <RTRUE>)
@@ -233,6 +234,7 @@
        (<VERB? PUSH>
         <COND (<ROUTING-READY>
           <SETG MUSEUM-END 2>
+          <MS-DISTRICT-CODA>
           <TELL "You press the key and send the minute without the voice. Across the dome, every speaker announces nothing at all. You had expected complaints asking what went wrong. Instead, the night dispatcher sends one short message: “Please wait to reset. Someone is still listening.”" CR CR "ENDING: A MINUTE FOR THE LIVING" CR>
           <FINISH>)>
         <RTRUE>)
@@ -270,5 +272,6 @@
  <COND (<EQUAL? ,HERE ,ADMISSIONS> <PERFORM ,V?LISTEN ,LOBBY>)
        (<EQUAL? ,HERE ,DEAD-LETTERS> <PERFORM ,V?LISTEN ,GALLERY>)
        (<EQUAL? ,HERE ,QUIET-HALL> <PERFORM ,V?LISTEN ,QUIET-ROOM>)
+       (<NOT <EQUAL? ,HERE ,SIGNAL-BOOTH>> <MS-DISTRICT-LISTEN>)
        (T <PERFORM ,V?LISTEN ,READING-BASIN>)>
  <RTRUE>>

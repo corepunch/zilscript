@@ -560,7 +560,7 @@
 			<COND (<NOT ,LB-RECONSTRUCTED> <TELL "Ada waits. A theory needs a reconstructed sequence, not a collection of suspicions. Consult your casebook and reconstruct it before making this charge." CR>)
 				(T <SETG LB-WON T>
 				<TELL "“The voice stayed here,” you say. “You did not.”|Ada looks once at the heel repair. “I recorded an appeal to save the place. Then he said he would burn my father's name with the accounts. I started the disc because I knew what I was going to do. Not because the machine failed. Because it worked.”|She describes the counterweight, the hatch, and the spanner returned at nine-twenty. You write the admission beneath the facts which earned it. The ledger will go to the workers; the rest goes to the police. You tear the carbon copy carefully along its perforation, leaving Ada's confession attached to the evidence. Neither fact cancels the other.|Ruth makes one last announcement. No music, no rehearsal: Julian Vane is dead; the station will remain silent until morning. Outside, the gulls have returned. They have nothing prepared.||THE LAST BROADCAST -- CASE SOLVED.||" >
-				<FINISH>)>)
+				<LX-CODA> <FINISH>)>)
 		(T <TELL "Accuse a person, with evidence sufficient to withstand an answer." CR>)>
 	<RTRUE>>
 
@@ -780,3 +780,6 @@
 	<COND
 		(<VERB? THROUGH ENTER WALK-TO> <DO-WALK ,P?NORTH> <RTRUE>)
 		(<VERB? LISTEN> <TELL "Over the wind you can hear the generator thumping somewhere underneath it, steady as a ship's engine." CR> <RTRUE>)>>
+
+
+<ROUTINE SUGGEST-ACTIONS () <LX-ANNEX-CHOICES>>

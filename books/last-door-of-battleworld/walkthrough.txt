@@ -1,0 +1,978 @@
+The Last Door of Battleworld
+============================
+
+70 playable rooms; 90 objects exercised through the parser (54 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+The transcript uses test dice where the story has checks; live rolls can differ.
+
+Play: lua5.4 main.lua --text books.last-door-of-battleworld.last-door-of-battleworld
+
+A COMPLETE ROUTE (54 commands)
+--------------------------------
+
+Pick your hero: Spider-Man, Storm or Iron Man. Type 'choose spider-man' or pick a name
+from the menu.
+
+> choose spider-man
+A machine in Central Park snatched you from Earth. Now you're on Battleworld, and you
+hear cries for help.
+
+Grass gives way to red stone on this wide plain. Magneto stands by the wreck. The
+cries come from beyond the ridge to the north.
+There is a copper coil here.
+
+> take coil
+Taken.
+
+> north
+A shield relay stands on the ridge. Kang's shots hit the rocks on the path north to
+camp. The plain lies south. The exposed way east is unsafe until the relay is fixed.
+
+> put coil in relay
+Click! A shield catches Kang's next shot. Magneto lifts a slab out of the way, and
+people run north to camp.
+Doom's face flashes above camp. 'My Loom will stitch shut your last door home!' The
+path north is safe now.
+
+> north
+Ms. Marvel runs camp in half a schoolyard. A brass beacon crackles beside her. The
+bridge is north and the sheltered ridge is south.
+
+> north
+A small boat hangs below the broken bridge. Its passengers sit very still. A hand
+winch grips the rope. The boat blocks the way north to market. Camp is south.
+
+> north
+The boat blocks the bridge. Try 'rescue boat' or 'pull winch'.
+
+> rescue boat
+Rank 40; d100 100; exceptional success.
+Challenge 30; needs success.
+Two web lines catch the bow. You stretch a third into a handrail, and the passengers
+cross one by one. 'Please keep your arms inside the ride until it has come to a
+complete stop.' The girl steps off and asks if she can go again.
+
+> pull winch
+Everyone is already walking toward the soup pot. Let the boat rock.
+
+> north
+The market tilts downhill. Tags flap above a mirror and supply chest. The repair shop
+is east, Doom's tower north, and the bridge south. A stair leads up to the receiving
+house.
+One pan of the market scales hangs crooked. The village lies west.
+
+> north
+The Loom tugs a bright thread from a half-open door. Doctor Doom flickers beside it.
+The stairs south lead to market. A bridge north leads to Galactus's ship.
+Doom's offer glows on a sign.
+
+> use loom
+The thread is too tight. Try the mirror at the market or the power socket in the
+repair shop. The stairs south are clear.
+
+> strike doom
+Your blow cuts across Doom's cape and hits nothing. Green light knits back together,
+button by button. 'If I intended to be punched, I would have attended in person.' The
+real work is still happening at the Loom.
+
+> south
+The market tilts downhill. Tags flap above a mirror and supply chest. The repair shop
+is east, Doom's tower north, and the bridge south. A stair leads up to the receiving
+house.
+One pan of the market scales hangs crooked. The village lies west.
+
+> turn mirror
+The swivel turns, but you have no idea where to aim it. Two painted marks are almost
+hidden under its lip. Examine the mirror first.
+
+> examine mirror
+A sun and a tower are painted on the frame. Turn the mirror to line them up and send
+daylight into the tower.
+
+> turn mirror
+Sun meets tower with a little click. A bar of yellow light springs across the square
+and holds steady on the teeth at the top of the tower. Way up above, something gives a
+bright and very definite chime.
+
+> east
+Chalk outlines show where the tools hang. By the bench, a cable runs from the power
+socket up to the tower. The market is west and the dispatch yard north.
+
+> north
+An old bus stop stands in a yard of broken paving. The passenger board has a column
+for anyone who needs a hand. The cistern is north and the repair shop south.
+
+> read passenger board
+The skiff passengers are all on the board. One of them, Ren, has asked to stay beside
+her grandfather. Copy their names for the village. The ridge is quicker on foot. The
+canal ferry can carry people who need a rest.
+
+> north
+A waterwheel stands half in a stone cistern. Every few seconds the wind blows a skein
+of rain back up over the rim. The crossing is north and the dispatch yard south.
+
+> turn waterwheel
+Water climbs above the old tide mark and spills into the canal. Far below, a ferry
+rises from the mud.
+
+> north
+A gangplank stands upright. Someone has drawn a procession of boots across its
+underside. The survey station is north across the gap and the cistern south.
+
+> push gangplank
+The gangplank tips over and rests on the far stone. The survey station is north.
+
+> north
+This was a streetcar stop on some other world. A survey chart has been pinned where
+the timetable used to hang. Beacon Bluff is north and the crossing south.
+
+> read survey chart
+The survey chart has two lines. The blue ridge path serves people who can walk in the
+wind. The amber canal path lets them ride, but its ferry sits too low until the
+cistern fills. The gatehouse signal tells the crew which line to work.
+
+> north
+On the bluff a weather vane points straight down. There is a clean handprint on its
+shaft where someone tested it. Flare Court is north and the survey station south.
+
+> examine weather vane
+The vane drops when the gusts come from below. The wind screen at Mill Walk should
+face the valley to keep the ridge crossing calm.
+
+> north
+A sandstone court holds a flare locker, stenciled with a flag that can be seen from
+far below. The signal loft is north and the bluff south.
+
+> open flare locker
+Inside the locker is a folded signal flag.
+
+> take signal flag
+Taken.
+
+> north
+A signal mast rises through the roof. At this height a shout dies before it reaches
+the next room. The gatehouse is north and the flare court south.
+
+> put signal flag in signal mast
+The loop catches. From the gatehouse you can lift either face of the same flag.
+
+> north
+Two painted levers stand in this gatehouse, one marked RIDGE and one CANAL. Through
+the open wall you can see how the two paths diverge below. The signal loft is south.
+Steps down to camp open once a route is sent.
+
+> pull ridge lever
+The flag shows blue. The dispatch crew heads for Mill Walk beyond the village commons.
+The camp steps are open below you.
+
+> down
+Ms. Marvel runs camp in half a schoolyard. A brass beacon crackles beside her. The
+bridge is north and the sheltered ridge is south.
+The steps up to the gatehouse are open.
+
+> north
+The empty boat taps against the bridge. A red mitten hangs from the rail. The market
+is now open to the north. Camp is south.
+
+> north
+The market tilts downhill. Tags flap above a mirror and supply chest. The repair shop
+is east, Doom's tower north, and the bridge south. A stair leads up to the receiving
+house.
+One pan of the market scales hangs crooked. The village lies west.
+
+> west
+Red dust sweeps through the village. Zsaji stands by a bell. The market is east, the
+commons north, and Chalk Court west.
+A blue flag is up. People are gathering for Mill Walk.
+
+> north
+A family board stands where four pieces of roadway meet. Someone has rubbed out the
+word STRANGERS. The village is south, the ridge path north, and the canal path east.
+The signal determines which path the dispatch crew can reach.
+
+> read family board
+You match the families to the names from the passenger board. Ren has drawn a loop
+around herself and her grandfather. You leave their names together for the muster
+roll.
+
+> north
+A wind screen leans over a narrow walk on the ridge. You can hear the people below
+over the noise of the wind. The commons is south and the granary east.
+
+> push wind screen
+You set the screen toward the valley. In the quiet behind it, Ren takes her
+grandfather's arm and the two walk through.
+
+> east
+It smells of warm grain. A grain scoop hangs low, where a child can reach it. The
+assembly room is north. The walk to the ridge is west and the reed path south.
+
+> pull grain scoop
+You fill enough sacks for everyone on the family board. The granary runner takes them
+into the assembly room.
+
+> north
+There is a ration chest in the middle of this room and room for a circle of people
+around it. Muster Court is north and the granary south.
+
+> open ration chest
+You open the chest and divide the bundles by household. Everyone going to the
+receiving gate has food for the crossing.
+
+> north
+A muster roll lies on a bench. At the bottom someone left a blank line for a person
+who had not decided whether to stay. The receiving house is east and the assembly room
+south.
+
+> read muster roll
+Everyone is accounted for on the ridge list. The receiving gate can open.
+
+> east
+Through the receiving gate you can see a covered place to sit. The muster court is
+west and a stair goes down to the market.
+
+> open receiving gate
+The ridge crew brings the last walkers under cover. Ren taps her grandfather's boot to
+show him they made it.
+The people are ready for a way home. Take the stair down to the market for the Loom or
+the Worldship.
+
+> down
+The market tilts downhill. Tags flap above a mirror and supply chest. The repair shop
+is east, Doom's tower north, and the bridge south. A stair leads up to the receiving
+house.
+One pan of the market scales hangs crooked. The village lies west.
+
+> north
+The Loom tugs a bright thread from a half-open door. Doctor Doom flickers beside it.
+The stairs south lead to market. A bridge north leads to Galactus's ship.
+Doom's offer glows on a sign.
+
+> use loom
+You feed the bar of daylight into the Loom's eye. Its needles start walking backward.
+The last stitch slips loose, then the next, and the doorway swings wide without
+tearing a single edge. On the far side, a kettle begins to whistle. Doom reaches to
+mute it, but his green fingers go straight through.
+
+The Loom goes quiet with its thread still on the spool. Whoever eventually repairs
+these seams will have something to work with.
+The ridge walkers go through in pairs. Ren waits until her grandfather steps over,
+then follows him with their two packs.
+At the doorway Ms. Marvel hands you the red mitten. 'A thank-you gift. Apparently she
+wants you to keep it in case you have to rescue a cold hand.' Beyond her the skiff
+passengers are already finding their way home.
+
+THE END: THE LAST DOOR STAYS OPEN
+Health 120 of 120, Karma 100.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+The Heroes' Plain
+~~~~~~~~~~~~~~~~~
+> choose spider-man
+A machine in Central Park snatched you from Earth. Now you're on Battleworld, and you
+hear cries for help.
+
+Grass gives way to red stone on this wide plain. Magneto stands by the wreck. The
+cries come from beyond the ridge to the north.
+There is a copper coil here.
+
+> examine magneto
+'The Beyonder put me on your side,' says Magneto. 'He promised a prize if we beat our
+enemies. I say we help those people instead.' He points north.
+
+The Ridge
+~~~~~~~~~
+> north
+A shield relay stands on the ridge. Kang's shots hit the rocks on the path north to
+camp. The plain lies south. The exposed way east is unsafe until the relay is fixed.
+
+> examine relay
+The relay makes a shield when it has power. Its empty slot is just the size of a small
+coil and has a shield mark.
+
+The Makeshift Camp
+~~~~~~~~~~~~~~~~~~
+> north
+Ms. Marvel runs camp in half a schoolyard. A brass beacon crackles beside her. The
+bridge is north and the sheltered ridge is south.
+
+> examine marvel
+'The rope is holding for now,' says Ms. Marvel. 'Use your power to rescue the boat, or
+pull the winch. I'll get the soup ready.'
+At the bridge, try 'rescue boat' or 'pull winch'.
+
+The Hanging Span
+~~~~~~~~~~~~~~~~
+> north
+A small boat hangs below the broken bridge. Its passengers sit very still. A hand
+winch grips the rope. The boat blocks the way north to market. Camp is south.
+
+The Tilted Market
+~~~~~~~~~~~~~~~~~
+> north
+The market tilts downhill. Tags flap above a mirror and supply chest. The repair shop
+is east, Doom's tower north, and the bridge south. A stair leads up to the receiving
+house.
+One pan of the market scales hangs crooked. The village lies west.
+
+> examine mirror
+A sun and a tower are painted on the frame. Turn the mirror to line them up and send
+daylight into the tower.
+
+The Loom Tower
+~~~~~~~~~~~~~~
+> north
+The Loom tugs a bright thread from a half-open door. Doctor Doom flickers beside it.
+The stairs south lead to market. A bridge north leads to Galactus's ship.
+Doom's offer glows on a sign.
+
+> read offer
+'I can send you all home,' says Doom. 'In return, you must always obey me.'
+Type 'accept offer' to take the deal and end the story, or 'refuse offer' to keep
+looking for your own way.
+
+The Repair Shop
+~~~~~~~~~~~~~~~
+> east
+Chalk outlines show where the tools hang. By the bench, a cable runs from the power
+socket up to the tower. The market is west and the dispatch yard north.
+
+> examine socket
+Three grooves run into the emergency socket under a crossed-out picture of a kettle.
+It needs a charged power cell; the matching connector will slot straight in.
+
+Dispatch Yard
+~~~~~~~~~~~~~
+> north
+An old bus stop stands in a yard of broken paving. The passenger board has a column
+for anyone who needs a hand. The cistern is north and the repair shop south.
+
+> read passenger board
+The skiff passengers are all on the board. One of them, Ren, has asked to stay beside
+her grandfather. Copy their names for the village. The ridge is quicker on foot. The
+canal ferry can carry people who need a rest.
+
+Rain Cistern
+~~~~~~~~~~~~
+> north
+A waterwheel stands half in a stone cistern. Every few seconds the wind blows a skein
+of rain back up over the rim. The crossing is north and the dispatch yard south.
+
+Dry Crossing
+~~~~~~~~~~~~
+> north
+A gangplank stands upright. Someone has drawn a procession of boots across its
+underside. The survey station is north across the gap and the cistern south.
+
+Survey Station
+~~~~~~~~~~~~~~
+> north
+This was a streetcar stop on some other world. A survey chart has been pinned where
+the timetable used to hang. Beacon Bluff is north and the crossing south.
+
+> read survey chart
+The survey chart has two lines. The blue ridge path serves people who can walk in the
+wind. The amber canal path lets them ride, but its ferry sits too low until the
+cistern fills. The gatehouse signal tells the crew which line to work.
+
+Beacon Bluff
+~~~~~~~~~~~~
+> north
+On the bluff a weather vane points straight down. There is a clean handprint on its
+shaft where someone tested it. Flare Court is north and the survey station south.
+
+> examine weather vane
+The vane drops when the gusts come from below. The wind screen at Mill Walk should
+face the valley to keep the ridge crossing calm.
+
+Flare Court
+~~~~~~~~~~~
+> north
+A sandstone court holds a flare locker, stenciled with a flag that can be seen from
+far below. The signal loft is north and the bluff south.
+
+Signal Loft
+~~~~~~~~~~~
+> north
+A signal mast rises through the roof. At this height a shout dies before it reaches
+the next room. The gatehouse is north and the flare court south.
+
+Gatehouse
+~~~~~~~~~
+> north
+Two painted levers stand in this gatehouse, one marked RIDGE and one CANAL. Through
+the open wall you can see how the two paths diverge below. The signal loft is south.
+Steps down to camp open once a route is sent.
+
+Zsaji's Village
+~~~~~~~~~~~~~~~
+> west
+Red dust sweeps through the village. Zsaji stands by a bell. The market is east, the
+commons north, and Chalk Court west.
+A blue flag is up. People are gathering for Mill Walk.
+
+> examine zsaji
+Zsaji sees you rubbing the bruise from the skiff line. She offers her hand. Warmth
+slips under your sleeve and the ache eases. You regain 5 Health.
+Zsaji draws two shepherds in the dust. A faint whistle comes from the hill. She points
+to the bell: they're lost and need a sound to follow.
+
+The Village Commons
+~~~~~~~~~~~~~~~~~~~
+> north
+A family board stands where four pieces of roadway meet. Someone has rubbed out the
+word STRANGERS. The village is south, the ridge path north, and the canal path east.
+The signal determines which path the dispatch crew can reach.
+
+> read family board
+You match the families to the names from the passenger board. Ren has drawn a loop
+around herself and her grandfather. You leave their names together for the muster
+roll.
+
+Mill Walk
+~~~~~~~~~
+> north
+A wind screen leans over a narrow walk on the ridge. You can hear the people below
+over the noise of the wind. The commons is south and the granary east.
+
+The Granary
+~~~~~~~~~~~
+> east
+It smells of warm grain. A grain scoop hangs low, where a child can reach it. The
+assembly room is north. The walk to the ridge is west and the reed path south.
+
+Assembly Room
+~~~~~~~~~~~~~
+> north
+There is a ration chest in the middle of this room and room for a circle of people
+around it. Muster Court is north and the granary south.
+
+Muster Court
+~~~~~~~~~~~~
+> north
+A muster roll lies on a bench. At the bottom someone left a blank line for a person
+who had not decided whether to stay. The receiving house is east and the assembly room
+south.
+
+> read muster roll
+Everyone is accounted for on the ridge list. The receiving gate can open.
+
+Receiving House
+~~~~~~~~~~~~~~~
+> east
+Through the receiving gate you can see a covered place to sit. The muster court is
+west and a stair goes down to the market.
+
+Reed Path
+~~~~~~~~~
+> east
+Water laps softly against the ferry chain. The reeds keep the canal out of the wind.
+The commons is west and the granary north.
+
+Hinge Mouth
+~~~~~~~~~~~
+> east
+An iron hinge clicks in the mouth of an old storm shelter. Air comes through the crack
+warm enough to dry your eyelashes. Nail Hall lies east. Steps go down to the Drain
+Pit, and the ridge lies west.
+
+> examine iron hinge
+The lower pin has worn to a bright half-moon. The door is gone; its hinge still moves
+when the shelters breathe.
+
+Nail Hall
+~~~~~~~~~
+> east
+Flood nails driven sideways into the wall mark how high the last flood came. They ring
+quietly every time the ridge shield takes a hit. The hinge is west; a shelf rises
+north above the sluice, and the bench is east.
+
+> examine flood nails
+The top nail is green; the water must have stood that high for a long while. The north
+passage was built higher than this one.
+
+Wire Bench
+~~~~~~~~~~
+> east
+A groove runs along the wire bench. The wood is blue where a thin wire once rubbed it
+smooth. Nail Hall is west and the measuring alcove is north. The reed cupboard is set
+in a niche east of here.
+
+> examine wire bench
+The groove takes one fine strand. A warning signal needs a note fine enough to pass
+through the slotted rotor.
+
+Measuring Alcove
+~~~~~~~~~~~~~~~~
+> north
+A depth peg leans out over the black edge of a low crossing. Drops from it land a beat
+apart. The sluice shelf is west and the wire bench south. The low crossing points
+north toward Rag Grating.
+Water covers the crossing treads. The piston pump can lower it.
+
+> examine depth peg
+Above the blue line is safe footing. Below it the crossing is too deep to see the next
+tread. The drain pit controls this water.
+
+Sluice Shelf
+~~~~~~~~~~~~
+> west
+The sluice gauge hangs close enough to the stone to scrape it. A thin line of brown
+water stains the wall. Nail Hall is south. You can head east to the alcove or west to
+the intake counter.
+The float keeps knocking against its stop.
+
+> examine sluice gauge
+The blue notch marks a safe depth. The float has dropped below it; the treads on the
+crossing are clear.
+
+Intake Counter
+~~~~~~~~~~~~~~
+> west
+The intake counter was made for someone sitting down. On your side, the lip is padded
+with felt. East is the sluice shelf; the steps south descend to the drain.
+
+> examine intake counter
+There is a shallow circle cut into the felt. Someone set a hot cup here often enough
+to burn its shape into the stone.
+
+Drain Pit
+~~~~~~~~~
+> south
+A piston pump stands in the shallow end of the drain pit. The water moves slowly
+around your ankles. The hinge is up the steps. The intake counter stands north of
+here.
+
+> examine piston pump
+A bent tube leads to a channel farther down the slope. Push the piston to send water
+out of the shelter.
+
+Reed Cupboard
+~~~~~~~~~~~~~
+> east
+A reed cupboard stands in a shallow niche. Its spring makes a little plucked note if
+the door moves. The workbench is west. A draft comes down from the telltale to the
+north.
+
+> examine reed cupboard
+The cupboard has a spring catch, not a lock. Open it to look for a part small enough
+to fit the ridge rotor.
+
+Pressure Telltale
+~~~~~~~~~~~~~~~~~
+> north
+A pressure strip stitched to the wall lifts in the draft. Its run of quiet clicks ends
+in a long pause. The cupboard is south and the rotor is north. The low crossing points
+west toward Rag Grating.
+Water has fallen below the treads. You can cross without getting your feet wet.
+
+> examine pressure strip
+The strip lifts twice. Two short notes meant shelter, not an order to run. The rotor
+was cut to make that warning.
+
+Rag Grating
+~~~~~~~~~~~
+> west
+A rag grating keeps scraps out of a freshly cut trench. Its wet cloth gives off a
+faint soap smell. A still-air recess lies north. The low crossing runs south to
+Measuring Alcove and east to Pressure Telltale.
+Water has fallen below the treads. You can cross without getting your feet wet.
+
+> examine rag grating
+The bars protect a drainage channel, not a doorway. Past the grating the duct comes up
+against the old rotor.
+
+Still-Air Recess
+~~~~~~~~~~~~~~~~
+> north
+A little paper wind sock is limp in this pocket of still air. Two footsteps through
+the outer corridor sound like four here. The grating is south and the rotor east.
+
+> examine paper wind sock
+Two layers of paper fold the echoes inward. You can hear the rotor from this recess
+without the storm drowning it out.
+
+Wind Rotor
+~~~~~~~~~~
+> east
+Tiny slots cut into a wind rotor pick out the noise of the storm. The nearest lies in
+reach. West is quiet enough to listen; south is the telltale, north the lookout.
+
+> examine wind rotor
+A reed would fit in the near slot. That slot speaks at the end of a pulse; a bare
+rotor just rattles.
+
+Line Lookout
+~~~~~~~~~~~~
+> north
+A shelter crank points out over the slump in the ridge. Beyond it the camp dimples
+like a set of thumbprints. The rotor is just south.
+
+> examine shelter crank
+The crank lets wind into the rotor. With a fitted reed and the duct drained, turning
+it sends a two-note warning down to camp.
+
+Chalk Court
+~~~~~~~~~~~
+> west
+Near the village, a chalk slate is set across two stones. The chalk sits where a child
+can reach it. East lies the village and west the warming bench. The bedding ward is
+north.
+
+> examine chalk slate
+The people collecting bedding wrote down names, not numbers. Ren put her name and her
+grandfather’s on one line.
+
+Warming Bench
+~~~~~~~~~~~~~
+> west
+A stone warmer underneath the bench holds the heat of the bread oven. You can set your
+palms against it. East is Chalk Court. Bread Steps climb north and the rookery is
+tucked away west.
+
+> examine stone warmer
+The top is too hot, the sides just right. The marks at knee height are from children
+warming their hands.
+
+Bread Steps
+~~~~~~~~~~~
+> north
+A heel of bread is pinned to a bread clamp above the warm steps. Somebody without
+hands free must have asked for that. The queue shelter starts north. The ward is east
+and the warming bench south.
+
+> examine bread clamp
+The clamp can hold bread with one hand, the way a neighbor might hold a door. The bite
+marks are small.
+
+Bedding Ward
+~~~~~~~~~~~~
+> east
+A bedding tally hangs beside a low threshold. A square on the sheet has been marked
+twice. Back south is Chalk Court. The blanket store lies east and the bread steps
+west.
+
+> examine bedding tally
+The tally reads REN + GRANDFATHER: RED BIRD. The tag they need is on the nest cord in
+the rookery. Match it to the bedding basket when you take it out.
+
+Blanket Store
+~~~~~~~~~~~~~
+> east
+The edge of a bedding basket shows under a slatted shelf. The room smells of linen
+stored with soap. The tally in the bedding ward is west. North is the child’s sill.
+
+> examine bedding basket
+The lid closes over a neat shallow notch. A red-bird tag would catch there without
+ripping the linen.
+
+Child’s Sill
+~~~~~~~~~~~~
+> north
+A measuring ribbon runs up a south-facing sill. A tiny grubby knot has been moved up
+and up. The blankets are south. A short stair leads down to Play Court.
+
+> examine measuring ribbon
+The marks stop at Ren’s chin. The last one was added while her grandfather was sitting
+close enough to hold the ribbon taut.
+
+Play Court
+~~~~~~~~~~
+> down
+A shallow hopscotch line slopes toward a drain. Whoever drew it skipped number seven
+and crowded a new square in later. Steps rise to the child’s sill. The quilt table is
+east, the queue south, and the river window west.
+
+> examine hopscotch line
+The crowded square has an extra footprint in it. They must have given someone a turn
+who showed up late.
+
+Queue Shelter
+~~~~~~~~~~~~~
+> south
+The queue rail is smooth at the height of a child’s hand. No one has been asked to
+stand on a mark. The queue stretches between the apron west and the chapel east. The
+bread steps are south, Play Court north.
+
+> examine queue rail
+The rail is worn at the corner where families wait. Marks for the next place are
+carved in chalk, easy to rub out.
+
+Rain Apron
+~~~~~~~~~~
+> west
+Rainwater runs down an apron chain into a small stone gutter. You can make out queue
+voices through the splashing. The rookery shelters you south, the queue east. The
+window north faces the river.
+
+> examine apron chain
+The bottom link hangs in the gutter so water doesn’t drum on the windows. A loop above
+it was repaired with a crooked bit of wire.
+
+The Rookery
+~~~~~~~~~~~
+> south
+A nest cord dangles from two hooks in a dry corner, the bottom loop picked out in red
+thread. The warming bench is east and the rain apron lies north.
+The nest cord contains:
+  A red bird tag
+
+> examine nest cord
+The cord is worn at the red-bird loop. Families hung their bedding tags here so they
+could carry a basket with both hands.
+
+River Window
+~~~~~~~~~~~~
+> north
+From the low window the river looks flat enough to fold. A crew hook swings where it
+can signal people coming from the queue. The apron is south and Play Court east.
+
+> examine crew hook
+Pull the hook to tell the bedding crew that the packets are ready. They should stay
+where there is shelter until the blankets are identified and tied.
+
+Mending Chapel
+~~~~~~~~~~~~~~
+> east
+There is a mending needle held upright in a piece of cork. The chapel is quiet enough
+that the cork creaks. The queue is west; the quilt table is north under the same roof.
+
+> examine mending needle
+The point is blunt so it won’t split thick linen. A tag on a loose blanket can be
+mended without unpicking the whole thing.
+
+Quilt Table
+~~~~~~~~~~~
+> north
+A quilt frame rests above a padded table. That makes it possible to mend and talk at
+the same height. The chapel is south and Play Court west.
+
+> examine quilt frame
+Tightening this frame will hold a whole household’s blankets together. First match the
+tag to its bedding basket so the right patch will show.
+
+Taa II: Sound Gallery
+~~~~~~~~~~~~~~~~~~~~~
+> north
+Galactus's ship hums like a singing glass. Klaw is trapped in a clear prism. The
+converter room is north, the dock landing east, and the tower south. A ladder rises to
+the records deck.
+
+> examine klaw
+Klaw is made of sound. In the prism he can barely squeak. 'Doom locked me in. Please
+open the catch!'
+
+Wake Walk
+~~~~~~~~~
+> up
+The upper deck trembles, then catches itself. A bit of tape on the wake handrail peels
+up in time with the motion. A ladder goes down to the sound gallery. The lens stair
+starts north; the supply cradle is east.
+
+> examine wake handrail
+The handrail is doubled where a place on the deck used to move. A crew that had to run
+here wanted one thing that would stay put.
+
+Lens Stair
+~~~~~~~~~~
+> north
+A glass eye sits at the turn in the stair. It switches its attention between the sound
+gallery and the rooms above. The wake walk stretches south. Inkless Hall is up the
+stair to the north, the print queue east.
+
+> examine glass eye
+The pupil is a tiny clock. It records one change after another, whether or not anyone
+has agreed to it.
+
+Inkless Hall
+~~~~~~~~~~~~
+> north
+A row of impressions runs through a pressure ruler that smells faintly of ozone. No
+ink was used here. The stair is south. A listening booth opens east, and the custody
+drawer is north.
+
+> examine pressure ruler
+One long shadow appears at the same point every time. It is the length of a single
+press, not the length of a voice.
+
+Listening Booth
+~~~~~~~~~~~~~~~
+> east
+A copper ear trumpet points back into its own mouth. It repeats a tiny click after
+each click in the printing rack. The booth is between Inkless Hall west and the voice
+register north. The print queue is south and the cloak pocket east.
+
+> examine copper ear trumpet
+The horn curls toward its source instead of out to a room. Listen through it to
+compare a live answer with a playback.
+
+Print Queue
+~~~~~~~~~~~
+> south
+A printing rack clicks every few seconds. Each pulse moves an empty clip as neatly as
+a real delivery. The stair is west, the supply cradle south. The booth for listening
+is north, where the sound carries.
+
+> examine printing rack
+The rack loads a recording one strip at a time. An empty strip goes through the
+printing bed farther in, not here.
+
+Supply Cradle
+~~~~~~~~~~~~~
+> south
+A paper sleeve hangs in a cradle by the wall. Many deliveries have worn the edge of
+the cradle smooth. West lies the wake walk. The print queue begins north.
+
+> examine paper sleeve
+The envelope keeps a blank strip from curling in dry air. There is a thumb tab to open
+it.
+
+Voice Register
+~~~~~~~~~~~~~~
+> north
+A voice register waits under a glass pressure bar. The marks at the far end appear
+exactly one after another. The listening booth is south. Originals stay at the custody
+drawer west, samples are made at the printing bed east.
+
+> examine voice register
+The original was a command to stay; the repeat was stored as an answer. Nothing here
+proves anybody spoke back.
+
+Custody Drawer
+~~~~~~~~~~~~~~
+> west
+A bolt holds the stamped custody plate halfway out of a slot. Its marks are just
+inside the light. The impressions start in Inkless Hall south. Westward is solid
+bulkhead; the voice register is east and the counterfoil cage north.
+
+> examine custody plate
+The plate says HOLD THE ORIGINAL. In smaller type: leave the duplicate in circulation.
+The record was built to keep the two apart.
+
+Counterfoil Cage
+~~~~~~~~~~~~~~~~
+> north
+A narrow window lets you see a counterfoil spool through a grate. The spool turns out
+one clean loop at a time. The custody drawer is south of the cage; the service hatch
+is east.
+
+> examine counterfoil spool
+One notch per loop makes the repeat length visible. You could count the intervals
+without understanding a single word.
+
+Service Hatch
+~~~~~~~~~~~~~
+> east
+A slot under the service speaker opens to the deck below. This part of the ship sounds
+like an empty room after a meeting. The bed is south; past the bulkhead to the west
+sits the counterfoil cage.
+
+> examine service speaker
+A printed strip can travel down the slot to the crew. They can hear the repeated
+answer beside their own live call.
+
+Printing Bed
+~~~~~~~~~~~~
+> south
+A shallow printing bed sits under a press. Two stops mark where a blank strip should
+lie. South is the cloak pocket, west the register. The service hatch lets you speak
+down to the crew from the north.
+
+> examine printing bed
+The bed holds a strip tight to record a sample. Compare the recording through the ear
+trumpet before choosing what to print.
+
+Cloak Pocket
+~~~~~~~~~~~~
+> south
+Someone left a conductor sleeve rolled around a hook. The air is cool and there is
+just room to sit. The listening booth is west. The printing bed is just north, out of
+the draft.
+
+> examine conductor sleeve
+Inside the turned cuff there is a repaired seam, and a small thumb mark in the dust.
+It belonged to someone who expected to come back.
+
+Dock Landing
+~~~~~~~~~~~~
+> east
+A dock slate is strapped to the landing rail. Beyond it the Worldship holds
+unnaturally still against the moving sky. The counterweight walk is north and the
+sound gallery west.
+
+> read dock slate
+The slate warns that the converter rocks the deck once each cycle. Push the bridge
+brake when the deck dips on your side. A return chart in the map vault shows where
+power can go.
+
+Counterweight Walk
+~~~~~~~~~~~~~~~~~~
+> north
+A bridge brake is built into the deck. Beyond, the floor rocks in time with a far-off
+pulse. The cargo hold is north and the dock landing south.
+
+The Cargo Hold
+~~~~~~~~~~~~~~
+> north
+A cargo drawer has been left halfway out. A chalk diagram on its face shows a small
+piece that can join two separated lines. The map vault is north and the counterweight
+walk south.
+
+Map Vault
+~~~~~~~~~
+> north
+A return chart hangs against a wall that seems too thin to keep out the sky. The echo
+hall is north and the cargo hold south.
+
+> read return chart
+Two lines lead back toward Battleworld. Either can return power, but only the one
+receiving a live answer is safe. Listen at the echo grille to hear which route the
+people are using.
+
+Echo Hall
+~~~~~~~~~
+> north
+An echo grille repeats the sound of your shoes a beat late. The ballast walk is north
+and the map vault south.
+
+> listen to echo grille
+Klaw taps a note beside the open prism. An answer comes through the grille. Three
+brisk footfalls answer from the ridge. That is the line carrying the live signal.
+
+Ballast Walk
+~~~~~~~~~~~~
+> north
+A ballast socket stops just short of a bright line. Someone has drawn two little
+arrows toward the gap. The return station is north and the echo hall south.
+
+Return Station
+~~~~~~~~~~~~~~
+> north
+A return dial has two empty positions at the edge of a tiny map. Through a west
+passage comes the low hum of the converter. The ballast walk is south.
+
+Taa II: Converter Chamber
+~~~~~~~~~~~~~~~~~~~~~~~~~
+> west
+Huge pipes hum in the converter room. Doom's plans lie beside a lever. The sound
+gallery is south and the return station east.
+
+> read plans
+Doom planned to steal the power that Galactus drained from Battleworld. The drawing
+shows a way to send it back: turn the lever to RETURN.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/last-door-of-battleworld/test/test_walkthrough_battleworld.lua
+  books/last-door-of-battleworld/test/test_walkthrough_districts.lua
+  books/last-door-of-battleworld/test/test_walkthrough_early.lua
+  books/last-door-of-battleworld/test/test_walkthrough_evacuation.lua
+  books/last-door-of-battleworld/test/test_walkthrough_reading_pace.lua
+  books/last-door-of-battleworld/test/test_walkthrough_rescue_feedback.lua
+  books/last-door-of-battleworld/test/test_walkthrough_story.lua
+  books/last-door-of-battleworld/test/test_walkthrough_village.lua
+  books/last-door-of-battleworld/test/test_walkthrough_worldship.lua

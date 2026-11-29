@@ -12,3 +12,26 @@ Engineering suspense for teens and adults, around 12 turns on a straight route. 
 | Lower Platform | south or up to Hall | Rescue switch and quarantine latch; two in-world tradeoffs |
 
 Calibration requires the puck in the cradle; taking it out doesn't erase already observed comparison. Using a control without the test gives a specific reason, not a hidden door. A second test is safe, and both choices remain visible after proof. The parser accepts compass directions and names of the visible apparatus.
+
+## Expanded station
+
+The four-room route remains a valid way to establish a real train and decide
+its fate. The original station under and alongside it is a second route, not a
+mandatory checklist. Its 74 additional rooms leave four distinct access points
+from the working station. The old arrival annex and staffed rooms tell the
+story of an erased relief shift. The freight, heater, and archive regions show
+who expected to be carried and what an unscheduled arrival will actually cost.
+
+Checking the gauge, isolating the outer pickup, and sending and acknowledging
+a call opens a line to the actual passengers without committing to a stop.
+Nella's exhibit tag makes a named record possible. The sump avoids a long way
+round, and the louver lets you prepare a warmer welcome. The latter three
+decisions can change what is recorded or what people find after the ending.
+A late player needn't backtrack to recover any of the evidence or switch back
+from participation to neutrality. The fallback route by the modern controls
+does not change.
+
+Infocom reference: the kitchen/window and cellar/slide exchanges in Zork I
+teach place through a failed act and give asymmetric clues without requiring
+a modal puzzle UI. The older station adapts that use of small physical
+changes; it does not copy any room or solution.

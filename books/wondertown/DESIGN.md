@@ -29,8 +29,8 @@ Pip has one night to find out what happened and rewind the town's heart before t
 ## Length
 
 - **Playtime:** 60-90 minutes
-- **Rooms:** 10-12
-- **Objects:** 25-30
+- **Rooms:** 12 on the short route; 72 across all districts
+- **Objects:** 154 authored object definitions, including toys and scenery
 - **NPCs:** 4 (Bertrand, Old Tick, Marzipan, Nutmeg)
 - **Puzzles:** 6-8 (character-driven, not just locks)
 
@@ -164,3 +164,7 @@ state and actions; only their rendering differs. See
 - NPCs feel like characters with arcs
 - The ending provides emotional payoff
 - Winning feels earned through kindness, not just cleverness
+
+## Optional districts
+
+See [field routes](FIELD-ROUTES.md) for the wider playable map, district mysteries, and review notes. The short route described above is still playable.

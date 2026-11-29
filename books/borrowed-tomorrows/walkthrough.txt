@@ -1,0 +1,845 @@
+The Library of Borrowed Tomorrows
+=================================
+
+70 playable rooms; 74 objects exercised through the parser (71 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.borrowed-tomorrows.borrowed-tomorrows
+
+A COMPLETE ROUTE (14 commands)
+--------------------------------
+
+The Library of Borrowed Tomorrows
+Studio Null, 2026
+Release 1
+
+“See you tomorrow,” the baker said this morning as she set out the first chair at the
+market. You promised you'd fetch tomorrow from the library for everyone. It was an
+easy thing to promise while the ovens were warm and people were still arriving. Now
+you're in the library, and when you call for a librarian, even the echo fails to come
+back.
+
+Lending Hall
+You are in the Lending Hall of the library, a hushed room whose shelves climb out of
+sight into the rafters. Someone has pushed a wooden lending cabinet right up against
+the big window. Two stripes of sunlight fall across the floor: today's, and beside it
+a narrow golden stripe that must be tomorrow's. An arch to the east opens into the
+folding room, and a passage leads north to the dry basin. West leads to Witness Porch.
+Down leads to Flour Stair.
+
+> open lending cabinet
+You open the cabinet's little door. Inside, all alone on the shelf, lies a tomorrow
+leaf.
+
+> search lending cabinet
+One tomorrow leaf lies on the shelf of the open cabinet. There's room for many more,
+but there is only one.
+
+> take tomorrow leaf
+As you lift it out, the leaf records your name: it appears in the little box in gold.
+At the same moment the narrow stripe of tomorrow's sunlight on the floor goes out, so
+neatly that for a moment you think you blinked. Tomorrow is on loan now, to you, and
+only to you.
+
+> search lending cabinet
+The open cabinet holds only a pale, page-shaped patch where a piece of paper used to
+lie.
+
+> north
+You are in the Dry Basin, a cool stone room where a long stone trough runs along one
+wall and out through a gap toward the market. The trough is empty now. Every drop has
+backed out of it, even the one that was falling, and the room is silent. An old loan
+receipt has been pressed flat against the stone wall. The lending hall is back to the
+south, and a doorway to the east opens onto the reading terrace. North leads to Water
+Stair.
+
+> read loan receipt
+It's an old library receipt, written in careful letters: SUN ON A PRIVATE LOAN IS SUN
+THE VILLAGE CAN'T USE. FOR EVERYONE, FIT AN UNFOLDED PAGE IN THE FRAME AND READ FROM
+THE FRAME. Underneath, in a different, scratchier hand, someone has added: I was here
+first.
+
+> south
+You are in the Lending Hall of the library, a hushed room whose shelves climb out of
+sight into the rafters. Someone has pushed a wooden lending cabinet right up against
+the big window. Only one stripe of sunlight falls across the floor now, today's, and
+beside it the boards have gone grey and still. An arch to the east opens into the
+folding room, and a passage leads north to the dry basin. West leads to Witness Porch.
+Down leads to Flour Stair.
+
+> east
+This is the Folding Room, a bright room barely wider than its long wooden folding
+board. Sunlight picks out the furrows in the grain. The edges shine from years of
+elbows; the middle looks almost untouched. The lending hall is back through the arch
+to the west, and a staircase climbs north to the reading terrace. East leads to Second
+Floor. South leads to Scrap Steps.
+
+> read folding board
+Words are carved into the wood of the board: LAY A LEAF ON THE BOARD, GOLD SIDE UP. TO
+SHARE YOUR DAY, OPEN THE OLD FOLDS. Nothing anywhere says you aren't allowed to. You
+have the tomorrow leaf in your hand.
+
+> put tomorrow leaf in folding board
+You lay the tomorrow leaf on the board, gold side up, and smooth the old folds open
+with your palm. Fold after fold lets go, and the little square opens out to the width
+of your arms. Your name is still there in its corner, with plenty of room alongside it
+now. You lift it back up carefully.
+
+> north
+You are on the Reading Terrace, a stone balcony high above the town. Far below, the
+striped awnings in the market look like squares cut from a quilt. A brass reading
+frame stands at the railing, facing out over the market. Down below, the shadows have
+stopped getting longer under the stalls, and a fruit seller holds a basket halfway to
+her cart, waiting for an evening that isn't coming. Stairs lead south down to the
+folding room, and a doorway to the west leads back to the dry basin. East leads to
+Moon Turn.
+
+> examine reading frame
+A brass stand with two clips, made to hold a page up for the whole market to see. The
+clips are set very far apart, much too far for an ordinary little folded page. The
+wide tomorrow leaf might fit them both.
+
+> put tomorrow leaf in reading frame
+You clip the wide page in. Both clips hold, and the tomorrow leaf points out toward
+the roofs of the town.
+
+> read reading frame
+Standing at the frame, you read the one word on the page out loud, as clearly as you
+can: TOMORROW. The wide page glows, and down in the market a hundred names call back,
+one after another, until all the empty space beside yours is full. A cart wheel
+finishes a turn. The shadows lengthen. The baker sets her chair down among the stalls.
+“See you tomorrow,” she calls again, and this time the answer comes from every side of
+the square.
+
+THE END -- ROOM FOR EVERY NAME
+Library record: a day shared.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Lending Hall
+~~~~~~~~~~~~
+> opening
+The Library of Borrowed Tomorrows
+Studio Null, 2026
+Release 1
+
+“See you tomorrow,” the baker said this morning as she set out the first chair at the
+market. You promised you'd fetch tomorrow from the library for everyone. It was an
+easy thing to promise while the ovens were warm and people were still arriving. Now
+you're in the library, and when you call for a librarian, even the echo fails to come
+back.
+
+Lending Hall
+You are in the Lending Hall of the library, a hushed room whose shelves climb out of
+sight into the rafters. Someone has pushed a wooden lending cabinet right up against
+the big window. Two stripes of sunlight fall across the floor: today's, and beside it
+a narrow golden stripe that must be tomorrow's. An arch to the east opens into the
+folding room, and a passage leads north to the dry basin. West leads to Witness Porch.
+Down leads to Flour Stair.
+
+> search lending cabinet
+One tomorrow leaf lies on the shelf of the open cabinet. There's room for many more,
+but there is only one.
+
+Dry Basin
+~~~~~~~~~
+> north
+You are in the Dry Basin, a cool stone room where a long stone trough runs along one
+wall and out through a gap toward the market. The trough is empty now. Every drop has
+backed out of it, even the one that was falling, and the room is silent. An old loan
+receipt has been pressed flat against the stone wall. The lending hall is back to the
+south, and a doorway to the east opens onto the reading terrace. North leads to Water
+Stair.
+
+> read loan receipt
+It's an old library receipt, written in careful letters: SUN ON A PRIVATE LOAN IS SUN
+THE VILLAGE CAN'T USE. FOR EVERYONE, FIT AN UNFOLDED PAGE IN THE FRAME AND READ FROM
+THE FRAME. Underneath, in a different, scratchier hand, someone has added: I was here
+first.
+
+Folding Room
+~~~~~~~~~~~~
+> east
+This is the Folding Room, a bright room barely wider than its long wooden folding
+board. Sunlight picks out the furrows in the grain. The edges shine from years of
+elbows; the middle looks almost untouched. The lending hall is back through the arch
+to the west, and a staircase climbs north to the reading terrace. East leads to Second
+Floor. South leads to Scrap Steps.
+
+> read folding board
+Words are carved into the wood of the board: LAY A LEAF ON THE BOARD, GOLD SIDE UP. TO
+SHARE YOUR DAY, OPEN THE OLD FOLDS. Nothing anywhere says you aren't allowed to. You
+have the tomorrow leaf in your hand.
+
+Reading Terrace
+~~~~~~~~~~~~~~~
+> north
+You are on the Reading Terrace, a stone balcony high above the town. Far below, the
+striped awnings in the market look like squares cut from a quilt. A brass reading
+frame stands at the railing, facing out over the market. Down below, the shadows have
+stopped getting longer under the stalls, and a fruit seller holds a basket halfway to
+her cart, waiting for an evening that isn't coming. Stairs lead south down to the
+folding room, and a doorway to the west leads back to the dry basin. East leads to
+Moon Turn.
+
+> examine reading frame
+A brass stand with two clips, made to hold a page up for the whole market to see. The
+clips are set very far apart, much too far for an ordinary little folded page. The
+wide tomorrow leaf might fit them both.
+
+Witness Porch
+~~~~~~~~~~~~~
+> west
+The name rack is low enough that small visitors can reach it without asking. South
+leads to Copying Alcove. West leads to Petition Niche. East leads to Lending Hall.
+
+> examine waist-high name rack
+Name tags fill the rack except at the bottom, where the rail is rubbed bare.
+
+Copying Alcove
+~~~~~~~~~~~~~~
+> south
+A carbon book lies face down and flattened from use. North leads to Witness Porch.
+South leads to Scribes' Step. West leads to Witness Rail.
+
+> examine carbon book
+The spine reads LOAN COPIES, NOT BORROWER COPIES. Some of its pages are half their
+usual width.
+
+Petition Niche
+~~~~~~~~~~~~~~
+> west
+The folded petition sits in a niche kept clear of dust by passing hands. East leads to
+Witness Porch. South leads to Witness Rail. West leads to Seal Passage.
+
+> examine folded petition
+The paper has been folded and unfolded so often that one crease has a hairline split.
+
+Scribes' Step
+~~~~~~~~~~~~~
+> south
+A short stool bears two little shoe prints on its seat. North leads to Copying Alcove.
+South leads to Index Bridge. West leads to Page Turn.
+
+> examine short stool
+The feet have been cut down and made level by hand. No two legs are quite the same
+length.
+
+Witness Rail
+~~~~~~~~~~~~
+> west
+A row of counting beads runs along a rail that has no final mark. East leads to
+Copying Alcove. North leads to Petition Niche. South leads to Page Turn. West leads to
+Witness Desk.
+
+> examine counting beads
+One bead is glass, all the rest clay. It is a stopping point, not a special vote.
+
+Index Bridge
+~~~~~~~~~~~~
+> south
+A split index straddles the narrow passage. Each side can turn independently. North
+leads to Scribes' Step. West leads to Appeals Seat.
+
+> examine split index
+The left leaves list people by name. The right leaves list places by what happens in
+them, not by who owns them.
+
+Page Turn
+~~~~~~~~~
+> west
+A hinged leafrest has a narrow stop on one side and a wide stop on the other. East
+leads to Scribes' Step. North leads to Witness Rail. South leads to Appeals Seat. West
+leads to Seal Landing.
+
+> examine hinged leafrest
+The narrow stop is polished. The wide stop has pencil marks where a group of hands
+would steady a page.
+
+Appeals Seat
+~~~~~~~~~~~~
+> west
+A waiting cushion has been sewn from pieces of different coats. East leads to Index
+Bridge. North leads to Page Turn.
+
+> examine waiting cushion
+One piece has a knee patch. Another has a stitched letter which is no longer anybody's
+initial.
+
+Seal Passage
+~~~~~~~~~~~~
+> west
+A wooden frame holds the uncut die at the end of the passage. A hinged bail sticks out
+like a handle on a lunch pail. East leads to Petition Niche. South leads to Witness
+Desk.
+
+> examine uncut die
+Someone prepared this die for a name, then carefully left its face blank. The bail
+rests on a stop. You could lift it without disturbing the face.
+
+Witness Desk
+~~~~~~~~~~~~
+> west
+The blank stamp hangs above a bare strip of paper just wide enough for a handprint.
+East leads to Witness Rail. North leads to Seal Passage. South leads to Seal Landing.
+
+> examine blank stamp
+No letters remain in its face. A slack bail beneath the die must be lifted before the
+stamp can travel. The uncut die is in the seal passage.
+
+Seal Landing
+~~~~~~~~~~~~
+> west
+The return placard hangs at a height which makes adults bend to read it. East leads to
+Page Turn. North leads to Witness Desk. A service way up leads toward Day Drum, though
+it may not be open.
+
+> examine return placard
+Its painted arrow has been rubbed off and redrawn to point back toward the hall.
+
+Flour Stair
+~~~~~~~~~~~
+> down
+A flour rail leaves a pale stripe on any sleeve that brushes its inside edge. East
+leads to Dough Room. South leads to Ember Shelf. Up leads to Lending Hall.
+
+> examine flour rail
+The flour has collected on the warmer side of the rail rather than the side people
+hold.
+
+Dough Room
+~~~~~~~~~~
+> east
+An empty rising bowl is turned halfway toward the place that used to be warm. West
+leads to Flour Stair. East leads to Tile Locker. South leads to Loaf Walk.
+
+> examine rising bowl
+The bowl has three rings in it, each left by a different day's rising dough.
+
+Ember Shelf
+~~~~~~~~~~~
+> south
+The ember rake rests just beyond the warm edge of the shelf. North leads to Flour
+Stair. East leads to Loaf Walk. South leads to Overburnt Oven.
+
+> examine ember rake
+A flat hook at its tip will pull things toward you without tipping them.
+
+Tile Locker
+~~~~~~~~~~~
+> east
+A proof tile, no bigger than a sandwich, rests on its short side. West leads to Dough
+Room. South leads to Proof Landing.
+
+> examine proof tile
+Two scratched marks on the rim distinguish the shared shelf from the hottest spot.
+
+Loaf Walk
+~~~~~~~~~
+> south
+A loaf paddle lies across a gap just wider than a plate. North leads to Dough Room.
+West leads to Ember Shelf. East leads to Proof Landing. South leads to Common Oven.
+
+> examine loaf paddle
+Its lower edge is scorched and has been pared back twice.
+
+Overburnt Oven
+~~~~~~~~~~~~~~
+> south
+The charred grate is so clean on one edge that somebody must still polish it. North
+leads to Ember Shelf. East leads to Common Oven.
+
+> examine charred grate
+The middle is bowed, as if a single fire once worked hard enough to bring it down.
+
+Proof Landing
+~~~~~~~~~~~~~
+> south
+A hanging cloth moves almost imperceptibly whenever the warm air shifts. North leads
+to Tile Locker. West leads to Loaf Walk. South leads to Oven Ledger. East leads to
+Bread Court.
+
+> examine hanging cloth
+There is a square darn in one corner and a whole second cloth in the other, spread
+over a bad tear.
+
+Common Oven
+~~~~~~~~~~~
+> south
+A communal trivet keeps this shelf the same height across its full width. North leads
+to Loaf Walk. West leads to Overburnt Oven. East leads to Oven Ledger.
+
+> examine communal trivet
+The shallow square in it is shaped for the proof tile, and worn marks show the edge
+where neighbours set their loaves.
+
+Oven Ledger
+~~~~~~~~~~~
+> south
+A heat register hangs where a baker could turn its page without leaving an oven
+unattended. North leads to Proof Landing. West leads to Common Oven. East leads to
+Panning Window.
+
+> examine heat register
+Its earliest column has one name per firing. Later rows record which sides of the oven
+stayed warm.
+
+Bread Court
+~~~~~~~~~~~
+> east
+A bread tray sits between two benches, precisely at the point where either bench can
+reach. South leads to Panning Window. West leads to Proof Landing. A service way up
+leads toward Roof Outlet, though it may not be open.
+
+> examine bread tray
+A knife mark stops at each sixth loaf. Nobody thought to cut one family out of the
+measurement.
+
+Panning Window
+~~~~~~~~~~~~~~
+> east
+Light falls through a sift screen in a pattern that widens toward the wall. West leads
+to Oven Ledger. North leads to Bread Court.
+
+> examine sift screen
+The mesh is finer where somebody repeatedly mended it with lengths of thread instead
+of buying another screen.
+
+Water Stair
+~~~~~~~~~~~
+> north
+The wash gauge stands over a dark stripe in the mortar. East leads to Strainer Court.
+South leads to Dry Basin.
+
+> examine wash gauge
+The bowl-shaped marks are lower here than they are on the sunny side of the library.
+
+Strainer Court
+~~~~~~~~~~~~~~
+> east
+A seed sieve hangs half in the sun so you can see through every hole but one. West
+leads to Water Stair. East leads to Greenhouse Fold. South leads to Seed Kitchen.
+
+> examine seed sieve
+One hole is plugged with a twist of waxed thread. The others let fine husks fall
+through.
+
+Greenhouse Fold
+~~~~~~~~~~~~~~~
+> east
+The frost board has kept a narrow dry patch on its lower back. West leads to Strainer
+Court. East leads to First Plot.
+
+> examine frost board
+A shallow line made by a nail marks the height water reaches just before frost.
+
+Seed Kitchen
+~~~~~~~~~~~~
+> south
+A steeping jar stands in the warm bend of the stone, neither covered nor empty. East
+leads to Tailrace. North leads to Strainer Court. South leads to Parallel Rill.
+
+> examine steeping jar
+Beans have swollen halfway up the jar. The room is warm enough to grow them but cool
+enough not to spoil them.
+
+First Plot
+~~~~~~~~~~
+> east
+The seed drawer opens on its own when you touch the edge. West leads to Greenhouse
+Fold. South leads to Valve Step.
+
+> examine seed drawer
+A quilt of little dividers separates beans so similar that names have been written on
+their slots.
+
+Valve Step
+~~~~~~~~~~
+> south
+A grain screw threads its way down a chute cut into the stone. North leads to First
+Plot. West leads to Tailrace.
+
+> examine grain screw
+It has a stop marked RETURN and a rough spot where someone tried to turn it farther
+than that.
+
+Tailrace
+~~~~~~~~
+> west
+A wax cork has been pushed into the channel at the spot where the stone changes
+colour. East leads to Valve Step. West leads to Seed Kitchen.
+
+> examine wax cork
+A tuft of waxed string protrudes where small fingers can find it. This does not look
+like part of the masonry.
+
+Parallel Rill
+~~~~~~~~~~~~~
+> south
+A stone splitter sits where one channel becomes two. North leads to Seed Kitchen. West
+leads to Nettle Walk. South leads to Roof Outlet.
+
+> examine stone splitter
+Its lower corner is rounded so it can be moved slightly without stopping either
+channel completely.
+
+Nettle Walk
+~~~~~~~~~~~
+> west
+A root comb leans where the nettles are strong enough to stay upright by themselves.
+East leads to Parallel Rill. South leads to Rain Shelf.
+
+> examine root comb
+The tines are curved away from the new growth so they can free trapped roots without
+cutting them.
+
+Roof Outlet
+~~~~~~~~~~~
+> south
+The copper spout juts just far enough to let you get one ear beside it without leaning
+out. West leads to Rain Shelf. North leads to Parallel Rill. A service way down leads
+toward Bread Court, though it may not be open.
+
+> examine copper spout
+Water has worn a thin crescent into the lower lip. The crescent goes all the way
+across.
+
+Rain Shelf
+~~~~~~~~~~
+> south
+A louver cord hangs just at the place where rain would hit the wall first. North leads
+to Nettle Walk. East leads to Roof Outlet.
+
+> examine louver cord
+Its pulley connects the roof louvers to the seed rill. With a blocked tailrace,
+pulling it could make a flood.
+
+Second Floor
+~~~~~~~~~~~~
+> east
+A second pendulum crosses the mouth of the stair slowly enough to watch. South leads
+to Half Landing. East leads to Weight Stair. West leads to Folding Room.
+
+> examine second pendulum
+The arc has been drawn as if someone expected every foot to match it.
+
+Half Landing
+~~~~~~~~~~~~
+> south
+A half-minute glass waits on the wide ledge of the landing. North leads to Second
+Floor. South leads to Weigh Beam. East leads to Slow Seat.
+
+> examine half-minute glass
+Somebody inked two different halfway marks, then left them both.
+
+Weight Stair
+~~~~~~~~~~~~
+> east
+A shadow crank sits above a groove whose shadow does not quite meet the hand that cast
+it. West leads to Second Floor. South leads to Slow Seat.
+
+> examine shadow crank
+The handle goes all the way around. The counting mechanism only engages if you turn it
+back past noon.
+
+Weigh Beam
+~~~~~~~~~~
+> south
+The counterweight chain emerges through a gap wide enough for its links but not for a
+hand. North leads to Half Landing. East leads to Key Shelf.
+
+> examine counterweight chain
+Some links are dark and smooth, but the one that carries the weight is bright on both
+sides.
+
+Slow Seat
+~~~~~~~~~
+> east
+A clock chair has been pushed back against the place where the ticking is softest.
+West leads to Half Landing. North leads to Weight Stair. South leads to Key Shelf.
+East leads to Practice Face.
+
+> examine clock chair
+A child has glued a strip under one short leg so the seat won't tip on the floor.
+
+Key Shelf
+~~~~~~~~~
+> east
+An instruction cog sits upright with its worn teeth uppermost. West leads to Weigh
+Beam. North leads to Slow Seat. South leads to Minute Frame. East leads to Day Drum.
+
+> examine instruction cog
+A mark on one spoke says WIND ONLY AFTER RETURN. The forward teeth do not have room
+for a child's slower count.
+
+Practice Face
+~~~~~~~~~~~~~
+> east
+A practice hand on a blank face points somewhere that is not six. West leads to Slow
+Seat. South leads to Day Drum.
+
+> examine practice hand
+It moves independently from any clock. A low mark at the edge isn't a numeral, just a
+convenient place to rest it.
+
+Minute Frame
+~~~~~~~~~~~~
+> south
+The pause lever is greased through the middle of its travel and dry at both ends.
+North leads to Key Shelf. East leads to Wind Room.
+
+> examine pause lever
+A little play in the lever keeps one missed beat from bringing everything to a stop.
+
+Day Drum
+~~~~~~~~
+> east
+A wooden drum refuses the echo from the passage beyond. West leads to Key Shelf. North
+leads to Practice Face. South leads to Wind Room. A service way down leads toward Seal
+Landing, though it may not be open.
+
+> examine wooden drum
+Its head is made of end grain. There is a narrow patch where a felt hammer always
+struck late.
+
+Wind Room
+~~~~~~~~~
+> east
+The return spring follows a loose curve, as if carefully spared its last turn. West
+leads to Minute Frame. North leads to Day Drum. East leads to Open Dials.
+
+> examine return spring
+The spring winds the instruction cog, but only after the shadow crank has lifted the
+return weight.
+
+Open Dials
+~~~~~~~~~~
+> east
+The double dial has two hands of different lengths pointing at the same scuffed place.
+West leads to Wind Room.
+
+> examine double dial
+One is marked FOR THE READER, one WAIT FOR THE SQUARE.
+
+Scrap Steps
+~~~~~~~~~~~
+> south
+A scrap bucket has been set with its broken handle toward the wall. East leads to Rag
+Table. North leads to Folding Room.
+
+> examine scrap bucket
+Pieces of sturdy cloth are sorted by width, not colour.
+
+Rag Table
+~~~~~~~~~
+> east
+A linen ribbon lies flat; it would scarcely take up room in a pocket. West leads to
+Scrap Steps. East leads to Thread Arch. South leads to Menders' Seat.
+
+> examine linen ribbon
+Rather than hem the worn edges, someone worked a second strip of cloth underneath
+them.
+
+Thread Arch
+~~~~~~~~~~~
+> east
+A thread guide follows the curvature of the lowest arch into the repair rooms. West
+leads to Rag Table. South leads to Paste Corner.
+
+> examine thread guide
+Somebody pencilled arrows at the turns so one person could thread the whole path
+alone.
+
+Menders' Seat
+~~~~~~~~~~~~~
+> south
+A two-hand cushion is made to tip inward just enough to catch a dropped needle. South
+leads to Yarn Turn. West leads to Last Seam. North leads to Rag Table.
+
+> examine two-hand cushion
+A red thread crosses a blue one without either disappearing into the other.
+
+Paste Corner
+~~~~~~~~~~~~
+> south
+The paste stone holds a faint print of an open hand. North leads to Thread Arch. East
+leads to Narrow Press. South leads to Map Darn.
+
+> examine paste stone
+The paste around the print is nearly transparent. Whoever worked here scraped the
+excess off before it could stain the page.
+
+Narrow Press
+~~~~~~~~~~~~
+> east
+A repair press has a handle long enough to reach from either side of the bench. West
+leads to Paste Corner. South leads to Darning Bay.
+
+> examine repair press
+The pressure plate has a hollow in the centre so it won't flatten an original fold.
+
+Map Darn
+~~~~~~~~
+> south
+The street sampler is mounted sideways, with the unfinished edge pointing down. East
+leads to Darning Bay. North leads to Paste Corner. West leads to Yarn Turn.
+
+> examine street sampler
+The stitches look like roads: one route was moved slightly aside so it could meet two
+others.
+
+Darning Bay
+~~~~~~~~~~~
+> south
+The mending comb is wedged near the edge where both hands can reach it. North leads to
+Narrow Press. West leads to Map Darn.
+
+> examine mending comb
+Its teeth hold cloth without piercing the paper beneath. Lay a linen ribbon on it to
+bridge the wide fold.
+
+Yarn Turn
+~~~~~~~~~
+> west
+A loose bobbin has a flat side made by resting too long in one spot. East leads to Map
+Darn. North leads to Menders' Seat. West leads to Cabinet Ledge.
+
+> examine loose bobbin
+There is a little more thread left on it than you can see from the top.
+
+Cabinet Ledge
+~~~~~~~~~~~~~
+> west
+A repair tally has a pencil tied low enough to use without climbing. North leads to
+Last Seam. East leads to Yarn Turn. A service way up leads toward Last Ledge, though
+it may not be open.
+
+> examine repair tally
+The last maker recorded a repair with a mark but left the name column empty.
+
+Last Seam
+~~~~~~~~~
+> west
+An empty binding has been laid flat at the last bench rather than put away. East leads
+to Menders' Seat. South leads to Cabinet Ledge.
+
+> examine empty binding
+The bottom stitch is missing on purpose. A binding like this can still make room for
+one more sheet.
+
+Moon Turn
+~~~~~~~~~
+> east
+The moon hook protrudes from the bright side of the bend, well above the handrail.
+South leads to Roof Shelter. West leads to Reading Terrace.
+
+> examine moon hook
+It once held a shade so people below could keep looking up without being blinded.
+
+Roof Shelter
+~~~~~~~~~~~~
+> south
+A lamp hood is angled down over a box which no longer has a lamp in it. North leads to
+Moon Turn. East leads to High Vent. South leads to Parapet Corner.
+
+> examine lamp hood
+The hood has a lip at the bottom, to stop the last of the light from spilling onto a
+window.
+
+High Vent
+~~~~~~~~~
+> east
+The sash weight vibrates against its tube whenever the roof breathes out. West leads
+to Roof Shelter. East leads to Dusk Watch.
+
+> examine sash weight
+A warning was written here and softened to a suggestion by erasing the word NEVER.
+
+Parapet Corner
+~~~~~~~~~~~~~~
+> south
+At the corner the night rail bends inward toward the smaller hands that would need it.
+East leads to Guard Cot. North leads to Roof Shelter. South leads to Whole-Sky Court.
+
+> examine night rail
+The bend is older than the straight bronze installed on top of it.
+
+Dusk Watch
+~~~~~~~~~~
+> east
+A watchman's pad lies open on the left-hand foothold. West leads to High Vent. South
+leads to Bell Walk.
+
+> examine watchman's pad
+Rather than counting visitors, the writer has recorded how long some stayed and where
+they paused.
+
+Bell Walk
+~~~~~~~~~
+> south
+The louver bell has a dull patch where a hand can stop the ringing before it becomes
+too loud. North leads to Dusk Watch. West leads to Guard Cot. South leads to Story
+Wall.
+
+> examine louver bell
+The wood mount makes it knock twice, with space in between.
+
+Guard Cot
+~~~~~~~~~
+> west
+The bell guard is a lid padded with thick felt, set against the ringing edge. East
+leads to Bell Walk. West leads to Parapet Corner.
+
+> examine bell guard
+It is high enough to let sound out but can be lowered without touching the bell.
+
+Story Wall
+~~~~~~~~~~
+> south
+The wall mirror is hinged so somebody in a lower window can see what the roof reader
+sees. West leads to Star Shelf. North leads to Bell Walk. South leads to Last Ledge.
+
+> examine wall mirror
+No name has been engraved on its trim. There is one deep thumbprint in the solder
+where somebody held it still.
+
+Whole-Sky Court
+~~~~~~~~~~~~~~~
+> south
+The sky shutter covers a clean opening above the book-shaped recess in the coping.
+North leads to Parapet Corner. East leads to Star Shelf.
+
+> examine sky shutter
+It swings toward the market. Wait for the louver bell's two knocks before opening it,
+or the light will surprise the people below.
+
+Star Shelf
+~~~~~~~~~~
+> east
+A clear slate catches scratches only at an angle. West leads to Whole-Sky Court. East
+leads to Story Wall.
+
+> examine clear slate
+The scratches mark one bright star and everything that is possible to see around it.
+
+Last Ledge
+~~~~~~~~~~
+> south
+The night list ends at the fold of the last page, where a new line could still fit.
+North leads to Story Wall. A service way down leads toward Cabinet Ledge, though it
+may not be open.
+
+> examine night list
+Two entirely different hands labelled the list WHAT A WINDOW CAN SEE.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/borrowed-tomorrows/test/test_walkthrough_adversarial.lua
+  books/borrowed-tomorrows/test/test_walkthrough_companion.lua
+  books/borrowed-tomorrows/test/test_walkthrough_districts.lua
+  books/borrowed-tomorrows/test/test_walkthrough_qa.lua
+  books/borrowed-tomorrows/test/test_walkthrough_story.lua

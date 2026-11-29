@@ -1,0 +1,827 @@
+The Museum of Unsent Signals
+============================
+
+70 playable rooms; 76 objects exercised through the parser (69 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.museum-unsent-signals.museum-unsent-signals
+
+A COMPLETE ROUTE (12 commands)
+--------------------------------
+
+The Museum of Unsent Signals
+AdventureArena, 2026
+Release 1
+
+The museum is closing for good. Tonight is the last night of the Museum of Unsent
+Signals, the place where the city kept every message that was recorded and never sent.
+Tomorrow morning the old relay under the dome will be switched off. The caretaker left
+you in charge of the last shift. There is a note on the plaque and one piece of
+advice: “You don't have to make everything speak.”
+
+Admissions
+You're in the admissions lobby. Only one light is still on, above the ticket counter
+and a brass plaque. Beneath the hum of the relay, you can hear each of your own steps
+on the tiles. The Dead Letters gallery lies east, the Quiet Hall west, and the signal
+booth north. Up leads to Register Landing. South leads to Night Entrance.
+
+> read museum plaque
+The plaque gives the museum's one rule in raised letters: NOTHING HERE WAS EVER SENT.
+PLEASE LET IT REST. Taped underneath is a strip of paper in the caretaker's
+handwriting: “The wooden spool in Dead Letters was filed as blank. But someone handled
+it every day for forty years. Please check it before we switch the relay off.”
+
+> east
+You're in the Dead Letters gallery. The glass cases run down both walls. At first the
+dark glass shows you only your own reflection; the inspection lens on its stand was
+put there for a closer look. The door back to admissions is west. East leads to
+Accession Walk. North leads to Worker's Gate.
+One wooden spool has been taken out of its case and left beside the lens, with a paper
+tag tied to it.
+
+> examine inspection lens
+Looking straight through, you see the catalogue card of the empty case swim up large
+and clear. The spool's line says only BLANK. The rim of the lens isn't fixed, though:
+it hangs loose in its brass collar, and you could tilt it toward the light.
+
+> tilt inspection lens
+You tilt the lens toward the ceiling light. Fine scratches on the glass, invisible a
+moment ago, catch the light and shine: an old instruction from the relay staff. Three
+cuts on the wooden edge mean RETURN ONLY. No public forwarding. Someone has underlined
+the word edge.
+
+> take wooden spool
+Taken.
+
+> west
+You're in the admissions lobby. Only one light is still on, above the ticket counter
+and a brass plaque. Beneath the hum of the relay, you can hear each of your own steps
+on the tiles. The Dead Letters gallery lies east, the Quiet Hall west, and the signal
+booth north. Up leads to Register Landing. South leads to Night Entrance.
+
+> north
+You are in the signal booth, a small glass room at the heart of the relay. The relay
+hums under your feet. The glass is warm enough to lean your forehead against. Set into
+the desk is a shallow reading basin for playing spools, with a round audition stud
+beside it. Below them are two sending keys: the return key on the left and the
+memorial key on the right, with a little address indicator above them. The corridor
+leads back south to admissions.
+
+> inventory
+You are carrying:
+  A wooden spool
+
+> put wooden spool in reading basin
+You set the spool into the basin. It catches and starts to turn, and the audition stud
+begins to glow on the basin's rim.
+
+> push audition stud
+A woman's voice says, “I made it.” Then, for a whole minute, you hear nothing but her
+breathing, slow and steady, as if she is waiting for someone to answer. The address
+indicator matches the three cuts on the spool to the private return register: this was
+never a public announcement. She was talking to one person, whoever used to wait up
+for her. Below the basin, both sending keys light up. One offers an uncertain private
+reply; the other shares only silence with the room. Neither will send her voice.
+
+> examine return key
+A small key marked RETURN. A single press sends one new reply back down the private
+return register to whoever first sent the message. It will not send the woman's voice,
+and it never touches the public feed. A reply may reach a person who has waited a very
+long time; you cannot know whether they still want an answer. It is lit now, softly.
+
+> push return key
+You type four words into the return register, “Nobody had to wait,” and press the key.
+The indicator takes an unreasonably long time to answer. Then it prints RECEIVED, and
+under it a second line that someone must have typed by hand: I STILL LEFT THE LIGHT
+ON.
+
+ENDING: PRIVATE RETURN
+The museum has entered its last exhibit.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Admissions
+~~~~~~~~~~
+> opening
+The Museum of Unsent Signals
+AdventureArena, 2026
+Release 1
+
+The museum is closing for good. Tonight is the last night of the Museum of Unsent
+Signals, the place where the city kept every message that was recorded and never sent.
+Tomorrow morning the old relay under the dome will be switched off. The caretaker left
+you in charge of the last shift. There is a note on the plaque and one piece of
+advice: “You don't have to make everything speak.”
+
+Admissions
+You're in the admissions lobby. Only one light is still on, above the ticket counter
+and a brass plaque. Beneath the hum of the relay, you can hear each of your own steps
+on the tiles. The Dead Letters gallery lies east, the Quiet Hall west, and the signal
+booth north. Up leads to Register Landing. South leads to Night Entrance.
+
+> read museum plaque
+The plaque gives the museum's one rule in raised letters: NOTHING HERE WAS EVER SENT.
+PLEASE LET IT REST. Taped underneath is a strip of paper in the caretaker's
+handwriting: “The wooden spool in Dead Letters was filed as blank. But someone handled
+it every day for forty years. Please check it before we switch the relay off.”
+
+Dead Letters
+~~~~~~~~~~~~
+> east
+You're in the Dead Letters gallery. The glass cases run down both walls. At first the
+dark glass shows you only your own reflection; the inspection lens on its stand was
+put there for a closer look. The door back to admissions is west. East leads to
+Accession Walk. North leads to Worker's Gate.
+One wooden spool has been taken out of its case and left beside the lens, with a paper
+tag tied to it.
+
+> examine inspection lens
+Looking straight through, you see the catalogue card of the empty case swim up large
+and clear. The spool's line says only BLANK. The rim of the lens isn't fixed, though:
+it hangs loose in its brass collar, and you could tilt it toward the light.
+
+Signal Booth
+~~~~~~~~~~~~
+> north
+You are in the signal booth, a small glass room at the heart of the relay. The relay
+hums under your feet. The glass is warm enough to lean your forehead against. Set into
+the desk is a shallow reading basin for playing spools, with a round audition stud
+beside it. Below them are two sending keys: the return key on the left and the
+memorial key on the right, with a little address indicator above them. The corridor
+leads back south to admissions.
+
+> examine return key
+A small key marked RETURN. A single press sends one new reply back down the private
+return register to whoever first sent the message. It will not send the woman's voice,
+and it never touches the public feed. A reply may reach a person who has waited a very
+long time; you cannot know whether they still want an answer. It is lit now, softly.
+
+Register Landing
+~~~~~~~~~~~~~~~~
+> up
+The register rack is almost empty, with one weight still bearing down on it. East
+leads to Inspector's Bench. South leads to Seal Booth. Down leads to Admissions.
+
+> examine register rack
+Address books were kept flat here so a curled edge could not expose a name.
+
+Inspector's Bench
+~~~~~~~~~~~~~~~~~
+> east
+There is exactly one dummy seal on the bench, conspicuously larger than any real one.
+West leads to Register Landing. East leads to Registry Cage. South leads to Lead
+Locker.
+
+> examine dummy seal
+It says PRACTICE in raised letters and has a cord so a trainee can bring it back.
+
+Seal Booth
+~~~~~~~~~~
+> south
+A wax slip catches above the old seal slot, as if somebody tried to decide whether to
+push it in. North leads to Register Landing. East leads to Lead Locker. South leads to
+Cork Corridor.
+
+> examine wax slip
+The writing is gray wax rubbed into black paper. No addresses appear underneath it.
+
+Registry Cage
+~~~~~~~~~~~~~
+> east
+A hinged grille has been left between you and a drawing of the old address cabinets.
+West leads to Inspector's Bench. East leads to Winding Gallery. South leads to Circuit
+Bay.
+
+> examine hinged grille
+The delicate hinge is original; the space behind it is deliberately empty.
+
+Lead Locker
+~~~~~~~~~~~
+> south
+A practice lead lies in a shallow recess. Its protective sleeve has been repaired with
+a paper label. North leads to Inspector's Bench. West leads to Seal Booth. East leads
+to Circuit Bay. South leads to Tone Fold.
+
+> examine practice lead
+One end is flat, one round: the round one belongs to the test circuit. You could take
+it without exposing any record.
+
+Winding Gallery
+~~~~~~~~~~~~~~~
+> east
+The drum brake stands beside a barrel with a pale circle worked into its side. West
+leads to Registry Cage. South leads to Comparison Cell.
+
+> examine drum brake
+It is built to rest on the barrel without keeping it from turning by hand.
+
+Circuit Bay
+~~~~~~~~~~~
+> south
+The return socket is mounted in an isolated demonstration cabinet. North leads to
+Registry Cage. West leads to Lead Locker. East leads to Comparison Cell. South leads
+to Clerk's Balcony.
+
+> examine return socket
+Two spring contacts sit at different depths. The label says to fit the practice lead,
+not a recording.
+
+Comparison Cell
+~~~~~~~~~~~~~~~
+> south
+The parity glass pivots from a brass edge fastened high enough not to cast a shadow
+over the rail. North leads to Winding Gallery. West leads to Circuit Bay.
+
+> examine parity glass
+The glass has a pale line on the unlit side. Turning it lets you compare two traces
+without reading their addresses.
+
+Cork Corridor
+~~~~~~~~~~~~~
+> south
+A cork panel swallows your footsteps but not the little vibration near the threshold.
+North leads to Seal Booth. East leads to Tone Fold.
+
+> examine cork panel
+Its corners are much darker than the centre. Someone must have leaned in to hear
+something through it.
+
+Tone Fold
+~~~~~~~~~
+> south
+The verification bell is flattened on one side, where a failed experiment once dropped
+it. North leads to Lead Locker. West leads to Cork Corridor. East leads to Clerk's
+Balcony.
+
+> examine verification bell
+Instead of a clapper, a magnetic pin holds a narrow gap above its inner edge.
+
+Clerk's Balcony
+~~~~~~~~~~~~~~~
+> south
+An empty inscriber looks down toward the registry over the edge of the balcony. North
+leads to Circuit Bay. West leads to Tone Fold. A service way up leads toward Grey
+Stairs, though it may not be open.
+
+> examine empty inscriber
+Only the part that marks a successful test has been left in the machine. Its type
+cannot print any other mark.
+
+Accession Walk
+~~~~~~~~~~~~~~
+> east
+A transfer wrapper sits neatly folded, with the town's newest museum stamp on its
+oldest crease. East leads to Packing Bench. South leads to Lacquer Room. West leads to
+Dead Letters.
+
+> examine transfer wrapper
+Three previous labels have been carefully lifted without peeling the paper underneath.
+
+Packing Bench
+~~~~~~~~~~~~~
+> east
+The foam cradle does not fit anything the size of a human head. West leads to
+Accession Walk. East leads to Cabinet of Lists. South leads to Label Dryer.
+
+> examine foam cradle
+Small pieces of foam were trimmed out of its edges to fit the spool without trapping
+it.
+
+Lacquer Room
+~~~~~~~~~~~~
+> south
+A lacquer brush has been left resting over a tin, not touching the bottom. North leads
+to Accession Walk. East leads to Label Dryer. South leads to Number Bed.
+
+> examine lacquer brush
+The handle is worn on two opposite sides. It has passed through left and right hands.
+
+Cabinet of Lists
+~~~~~~~~~~~~~~~~
+> east
+The disposal list is clipped high enough to keep its blank bottom from flapping. West
+leads to Packing Bench. South leads to Glass Cupboard.
+
+> examine disposal list
+One column says HELD TOO LONG. A second, narrower one, says HELD WITHOUT ASKING.
+
+Label Dryer
+~~~~~~~~~~~
+> south
+A peeling strip catches the light where it curls back from the dryer. North leads to
+Packing Bench. West leads to Lacquer Room. East leads to Glass Cupboard. South leads
+to Mask Bench.
+
+> examine peeling strip
+The old glue has come away cleanly. The reverse is blank, which makes it difficult to
+tell what was removed.
+
+Number Bed
+~~~~~~~~~~
+> south
+The impression tray has tiny rectangles sunk into it, like the negative of a row of
+houses. North leads to Lacquer Room. East leads to Mask Bench.
+
+> examine impression tray
+The faint marks around the centre rectangle make it clear something was checked but
+not kept.
+
+Glass Cupboard
+~~~~~~~~~~~~~~
+> south
+A blank block in the cupboard is pale all the way down on both sides. North leads to
+Cabinet of Lists. West leads to Label Dryer. South leads to Red Stamp Room. East leads
+to Cold Store.
+
+> examine blank block
+It was cast with no name on it. A cork back allows it to be laid on a bench without
+slipping.
+
+Mask Bench
+~~~~~~~~~~
+> south
+A mask frame holds another piece of empty cloth just clear of the paper under it.
+North leads to Label Dryer. West leads to Number Bed. East leads to Red Stamp Room.
+
+> examine mask frame
+The frame sits upside down so its face can drop into place without pushing the paper
+aside.
+
+Red Stamp Room
+~~~~~~~~~~~~~~
+> south
+The expiry lever is raised over a small, unnumbered practice slip. North leads to
+Glass Cupboard. West leads to Mask Bench. East leads to Shelving Turn.
+
+> examine expiry lever
+The lever will set the slip aside without destroying it, provided you have read the
+distinction on the disposal list.
+
+Cold Store
+~~~~~~~~~~
+> east
+The thermometer bulb projects from the wall far enough to protect the paper jacket
+beside it. South leads to Shelving Turn. West leads to Glass Cupboard. A service way
+up leads toward Off-duty Room, though it may not be open.
+
+> examine thermometer bulb
+The scale is marked in pencil only, and its highest mark has faded first.
+
+Shelving Turn
+~~~~~~~~~~~~~
+> east
+A two-way shelf can be reached from a short opening at either end. West leads to Red
+Stamp Room. North leads to Cold Store.
+
+> examine two-way shelf
+One edge is rubbed by hands taking things off. The other is rubbed by hands putting
+them back.
+
+Quiet Hall
+~~~~~~~~~~
+> west
+This is the Quiet Hall, the one room in the museum built for listening to nothing. The
+thick carpet stops your footsteps so suddenly that you hear the sleeve of your coat
+brush your wrist. A straight wooden bench faces the far wall, where an old service
+diagram shows how the relay used to work. Admissions is back to the east. North leads
+to Dome Foot. West leads to Night Stair.
+
+Dome Foot
+~~~~~~~~~
+> north
+The speaker skirt surrounds a stone stair without taking any weight from it. East
+leads to Public Steps. South leads to Quiet Hall.
+
+> examine speaker skirt
+Sound once travelled out from all sides. The bottom lip has a narrow gap so the stair
+could stay quiet.
+
+Public Steps
+~~~~~~~~~~~~
+> east
+A broadcast diagram runs sideways up the first few steps. West leads to Dome Foot.
+East leads to Pillar Turn. South leads to Blind Horn.
+
+> examine broadcast diagram
+The test loop is blue. The line to the public speakers is black and ends at a real
+address.
+
+Pillar Turn
+~~~~~~~~~~~
+> east
+The echo collar rotates loosely around a pillar that has learned to vibrate in
+sympathy. West leads to Public Steps. East leads to Sound Cage.
+
+> examine echo collar
+A thin wedge holds one curve a little farther out than the other.
+
+Blind Horn
+~~~~~~~~~~
+> south
+The muted horn has its mouth turned into a soft wall. East leads to Wire Stair. North
+leads to Public Steps. South leads to Visitor Rail.
+
+> examine muted horn
+There is a seam across one quadrant, fitted without a single sharp edge showing.
+
+Sound Cage
+~~~~~~~~~~
+> east
+A dry reed hangs over a quiet cone. You can see the sliver move although it doesn't
+sound. West leads to Pillar Turn. South leads to Speaker Store.
+
+> examine dry reed
+It can measure a one-second dry interval without sending speech. Its lower pin only
+swings free with the public feed isolated.
+
+Speaker Store
+~~~~~~~~~~~~~
+> south
+A cloth speaker has been wrapped in a jacket sleeve cut off at the shoulder. North
+leads to Sound Cage. West leads to Wire Stair.
+
+> examine cloth speaker
+The outer cloth is softer than the cloth touching its narrow end.
+
+Wire Stair
+~~~~~~~~~~
+> west
+The feed switch sits in a box with space on both sides to approach it. East leads to
+Speaker Store. West leads to Blind Horn.
+
+> examine feed switch
+The label names both ends of the black feed. There is no note about where the city
+might have rerouted it since.
+
+Visitor Rail
+~~~~~~~~~~~~
+> south
+A thick strap connects a speaker shelf to the visitor rail well below shoulder level.
+North leads to Blind Horn. West leads to Test Gallery. South leads to Far Dais.
+
+> examine thick strap
+It is cut from a strip originally used to hold a door open for a line of people.
+
+Test Gallery
+~~~~~~~~~~~~
+> west
+The isolation stud is the only control on a broad panel of painted circles. East leads
+to Visitor Rail. South leads to Dome Sill.
+
+> examine isolation stud
+It marks an interval without broadcasting it. Lower the feed switch and test the reed
+before you press it.
+
+Far Dais
+~~~~~~~~
+> south
+A test scorecard sits clean and almost unreadably white on the dais. West leads to
+Dome Sill. North leads to Visitor Rail. A service way up leads toward Sky Court,
+though it may not be open.
+
+> examine test scorecard
+The embossed line near the bottom leaves room to record one quiet test, not its
+contents.
+
+Dome Sill
+~~~~~~~~~
+> south
+A silence counter has been set where the last curve of the dome drops out of sight.
+North leads to Test Gallery. East leads to Far Dais.
+
+> examine silence counter
+The scale runs from ONE PERSON to ROOMFUL. There is no setting for everyone.
+
+Worker's Gate
+~~~~~~~~~~~~~
+> north
+An enamel badge hangs from a low catch with a marked place to hang it back. North
+leads to Cutting Shelf. West leads to Tuning Corner. South leads to Dead Letters.
+
+> examine enamel badge
+Some of the last letters have chipped away. They could not make the lettering smaller
+without losing the job title.
+
+Cutting Shelf
+~~~~~~~~~~~~~
+> north
+A cutting jig has a blank strip where its measuring rule ought to be. South leads to
+Worker's Gate. North leads to Perforation Bridge. West leads to Finisher's Shop.
+
+> examine cutting jig
+The jaws have soft edges to avoid marking anything more clearly than intended.
+
+Tuning Corner
+~~~~~~~~~~~~~
+> west
+The tuning fork stands upright on a short cloth pad. East leads to Worker's Gate.
+North leads to Finisher's Shop.
+
+> examine tuning fork
+The two arms are different shades of dull metal because one has been repaired.
+
+Perforation Bridge
+~~~~~~~~~~~~~~~~~~
+> north
+The perforation screen is halfway set into a slot that ends short of the outer wall.
+South leads to Cutting Shelf. West leads to Pattern Well.
+
+> examine perforation screen
+Looking through it, you see more procedure than message. A training card can be read
+if the hand prism is set into the holder.
+
+Finisher's Shop
+~~~~~~~~~~~~~~~
+> west
+A hand prism stands on three felt feet. Someone has left the place where a fourth foot
+used to go uncovered. East leads to Cutting Shelf. South leads to Tuning Corner. North
+leads to Pattern Well. West leads to Practice Loft.
+
+> examine hand prism
+A bevel was ground off one side so a worker could tell by touch which side lights the
+perforation screen. It is small enough to carry.
+
+Pattern Well
+~~~~~~~~~~~~
+> west
+The prism holder is a square slot beside the tester's route. East leads to Perforation
+Bridge. South leads to Finisher's Shop. North leads to Token Shelf. West leads to
+Worker's Landing.
+
+> examine prism holder
+The felt in its floor is worn flat into the outline of the hand prism. Its outer wall
+is made to stop light spilling across the screen.
+
+Practice Loft
+~~~~~~~~~~~~~
+> west
+The training card is black except for the two holes nearest its outer edge. East leads
+to Finisher's Shop. North leads to Worker's Landing.
+
+> examine training card
+Two rows resemble an address, but the card has no contact strips and cannot enter a
+register.
+
+Token Shelf
+~~~~~~~~~~~
+> north
+A carbon pad lies on its back to keep the useful face out of the light. South leads to
+Pattern Well. West leads to Output Table.
+
+> examine carbon pad
+Dark patches mark the places used by people who always signed on the same line.
+
+Worker's Landing
+~~~~~~~~~~~~~~~~
+> west
+The nameplate tray has a clean patch almost as long as the tray itself. East leads to
+Pattern Well. South leads to Practice Loft. North leads to Output Table.
+
+> examine nameplate tray
+Marks around the clean patch show that more than one plate had the same holder.
+
+Output Table
+~~~~~~~~~~~~
+> west
+A release catch holds the training screen's shutter a little lower than its stop. East
+leads to Token Shelf. South leads to Worker's Landing. West leads to Grey Stairs.
+
+> examine release catch
+With the hand prism in the holder, the catch releases the screen to project the
+training difference and no address.
+
+Grey Stairs
+~~~~~~~~~~~
+> west
+A work apron hangs across two hooks so the pocket cannot crease closed. East leads to
+Output Table. A service way down leads toward Clerk's Balcony, though it may not be
+open.
+
+> examine work apron
+The wear at the front has the shape of a bench no longer in the room.
+
+Night Entrance
+~~~~~~~~~~~~~~
+> south
+A timetable sleeve hangs at the first bend with one empty cell in each row. East leads
+to Parcel Walk. North leads to Admissions.
+
+> examine timetable sleeve
+The emptiest cells are marked WAIT, not INVALID. The museum once had dispatchers as
+well as visitors.
+
+Parcel Walk
+~~~~~~~~~~~
+> east
+The parcel scale is large enough to weigh everything somebody could carry in both
+hands. West leads to Night Entrance. East leads to Sorting Steps. South leads to
+Waiting Room.
+
+> examine parcel scale
+A second pointer measures the weight of the container before anything goes in it.
+
+Sorting Steps
+~~~~~~~~~~~~~
+> east
+The sorting tray has a rim raised high at two corners and low at the other two. West
+leads to Parcel Walk. South leads to Coach Alcove.
+
+> examine sorting tray
+The raised corners catch paper strips when a train moves off. The low corners let a
+tray be emptied in a hurry.
+
+Waiting Room
+~~~~~~~~~~~~
+> south
+A seat catch holds a slatted seat barely off its rest. South leads to Hall of Places.
+West leads to Last Platform. North leads to Parcel Walk.
+
+> examine seat catch
+Somebody engineered it to stay open without needing to leave a coat to save the seat.
+
+Coach Alcove
+~~~~~~~~~~~~
+> south
+A window shade hangs over a frame with no glass left in it. North leads to Sorting
+Steps. East leads to Transit Clock. South leads to Quiet Crossing.
+
+> examine window shade
+It finishes with a roll of cloth that would keep a passenger from pinching a finger on
+the sill.
+
+Transit Clock
+~~~~~~~~~~~~~
+> east
+The arrival dial is mounted with its face pointing at the place the track used to meet
+the wall. West leads to Coach Alcove. South leads to Late Desk.
+
+> examine arrival dial
+It labels a particular arrival, but not the person who saw it. The WAIT cell on the
+timetable deliberately has no name.
+
+Quiet Crossing
+~~~~~~~~~~~~~~
+> south
+A crossing mat is woven with the outer edge bent under the walkway. East leads to Late
+Desk. North leads to Coach Alcove. West leads to Hall of Places.
+
+> examine crossing mat
+Threads at the bent edge have worn thin. The edges of the level centre are still
+whole.
+
+Late Desk
+~~~~~~~~~
+> south
+A delay ticket lies printed face down in the lamplight. North leads to Transit Clock.
+West leads to Quiet Crossing.
+
+> examine delay ticket
+The paper has been handled more often on one side. Somebody was offered a reason they
+did not want to hear again.
+
+Hall of Places
+~~~~~~~~~~~~~~
+> west
+The route map lines are smooth enough for a finger to follow them. East leads to Quiet
+Crossing. North leads to Waiting Room. West leads to Off-duty Room.
+
+> examine route map
+There is no mark for the seat next to the conductor. People had learned where it was
+without being told.
+
+Off-duty Room
+~~~~~~~~~~~~~
+> west
+A staff mug has been left on the cleanest piece of wooden shelf in the room. North
+leads to Last Platform. East leads to Hall of Places. A service way down leads toward
+Cold Store, though it may not be open.
+
+> examine staff mug
+Someone keeps turning the handle inward so it can't catch on the coat behind it.
+
+Last Platform
+~~~~~~~~~~~~~
+> west
+The dispatch shutter covers the mock timetable display. East leads to Waiting Room.
+South leads to Off-duty Room.
+
+> examine dispatch shutter
+The note on the back says not to approve a name. It asks for the dial to be set to the
+recorded arrival instead.
+
+Night Stair
+~~~~~~~~~~~
+> west
+The night rail is cool through an exceptionally smooth layer of paint. South leads to
+Lamp Nook. East leads to Quiet Hall.
+
+> examine night rail
+There is one deep finger mark near the end where everybody must find the start.
+
+Lamp Nook
+~~~~~~~~~
+> south
+The lamp hood leaves one little sector bright beyond the stairs. North leads to Night
+Stair. East leads to Roof Cell. South leads to Cable Rest.
+
+> examine lamp hood
+It spreads just enough light for a single visitor without asking people in other rooms
+to look over.
+
+Roof Cell
+~~~~~~~~~
+> east
+A weather glass stands midway between the warm wall and the edge of the roof. West
+leads to Lamp Nook. East leads to Sideline Walk.
+
+> examine weather glass
+The line inside the glass is cleanest where the needle was most often low.
+
+Cable Rest
+~~~~~~~~~~
+> south
+The dummy plug hangs from a short wire ending in a cap rather than a wall. East leads
+to Unsent Window. North leads to Lamp Nook. South leads to Cold Roof.
+
+> examine dummy plug
+Brass contact points are blank. The little sleeve says it holds a place when the line
+has to be kept clear.
+
+Sideline Walk
+~~~~~~~~~~~~~
+> east
+The sight shutter is set where the roof would otherwise look straight into an
+apartment. West leads to Roof Cell. South leads to Rooftop Bowl.
+
+> examine sight shutter
+A slant cut lets you see down into the empty sideline, not the faces in the opposite
+building.
+
+Rooftop Bowl
+~~~~~~~~~~~~
+> south
+The copper catch balances on the outer lip of a broad roof opening. North leads to
+Sideline Walk. West leads to Unsent Window. South leads to Watchman's Turn.
+
+> examine copper catch
+Older rain has left rings inside it; the nearest ring is thinner than the others.
+
+Unsent Window
+~~~~~~~~~~~~~
+> west
+A window blank sits on a slant in front of a rectangle of old glass. East leads to
+Rooftop Bowl. West leads to Cable Rest.
+
+> examine window blank
+The board stops a lamp reflection without taking away the view from inside.
+
+Watchman's Turn
+~~~~~~~~~~~~~~~
+> south
+The watch flag hangs high enough to be seen without having to pass the roof steps.
+West leads to Watchkeeper's Seat. North leads to Rooftop Bowl. South leads to Sky
+Court.
+
+> examine watch flag
+Lowering it ends the watch without drawing attention, but the sideline must be visible
+and the lamp must be dimmed first.
+
+Cold Roof
+~~~~~~~~~
+> south
+The roof brace has been doubled along the seam where the wind can most easily reach
+it. North leads to Cable Rest. East leads to Watchkeeper's Seat.
+
+> examine roof brace
+The new part is lighter. The old part is larger than it need have been, originally
+keen to show its work.
+
+Watchkeeper's Seat
+~~~~~~~~~~~~~~~~~~
+> east
+A slotted journal has been left where a second pair of knees could take some of its
+weight. West leads to Cold Roof. East leads to Watchman's Turn.
+
+> examine slotted journal
+Its last pages offer one column for what was checked and no column for whom it was
+checked on.
+
+Sky Court
+~~~~~~~~~
+> south
+A painted baseline follows the bottom of the roof frame without rising with it. North
+leads to Watchman's Turn. A service way down leads toward Far Dais, though it may not
+be open.
+
+> examine painted baseline
+The paint stops where it would have met a little peg for a flag.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/museum-unsent-signals/test/test_walkthrough_companion.lua
+  books/museum-unsent-signals/test/test_walkthrough_districts.lua
+  books/museum-unsent-signals/test/test_walkthrough_reader.lua

@@ -25,7 +25,8 @@
 
 <ROUTINE MSG-CAMP ()
  <TELL "Ms. Marvel runs camp in half a schoolyard. A brass beacon crackles beside her. The bridge is north and the sheltered ridge is south." CR>
- <COND (,BW-SIGNAL-ROUTE <TELL "The steps up to the gatehouse are open." CR>)>>
+ <COND (,BW-SIGNAL-ROUTE <TELL "The steps up to the gatehouse are open." CR>)>
+ <COND (,BWD-RIDGE-SENT <TELL "Two small knocks come from under the ridge shelter and Ms. Marvel answers from the yard." CR>)>>
 
 <ROUTINE MSG-SPAN ()
  <TELL "A small boat hangs below the broken bridge. Its passengers sit very still. A hand winch grips the rope. The boat blocks the way north to market. Camp is south." CR>>
@@ -155,6 +156,7 @@
  <BW-VILLAGE-CHOICES>
  <BW-LATE-CHOICES>
  <BWX-CHOICES>
+ <BWD-CHOICES>
  <COND (<AND <NOT ,BW-CHARGED> <IN? ,CELL ,HERE>>
         <CHOICE "bw.cell.retake" "Pick the power cell back up" "take cell" ,CHOICE-PROGRESS 98>)>
  <COND (<==? ,HERE ,SETUP-DESK>
@@ -216,7 +218,9 @@
  <TELL "A shield relay stands on the ridge. ">
  <COND (,BW-SHIELD <TELL "A shield covers the path north to camp. ">)
        (T <TELL "Kang's shots hit the rocks on the path north to camp. ">)>
- <TELL "The plain lies south." CR>>
+ <TELL "The plain lies south. ">
+ <COND (,BW-SHIELD <TELL "The shelter passages are east under the shield." CR>)
+       (T <TELL "The exposed way east is unsafe until the relay is fixed." CR>)>>
 <ROUTINE MSG-RELAY ()
  <COND (,BW-SHIELD <MSG-RELAY-DONE>)
        (T <TELL "The relay makes a shield when it has power. Its empty slot is just the size of a small coil and has a shield mark." CR>)>>
@@ -258,7 +262,7 @@
 <ROUTINE MSG-EMPTY-SCALES () <TELL "The pans hang level now. A single apple sends the needle bobbing." CR>>
 <ROUTINE MSG-CLAPPER () <TELL "A loop at one end, a polished spot on either cheek. This little tongue has spent years swinging inside something." CR>>
 <ROUTINE MSG-VILLAGE ()
- <TELL "Red dust sweeps through the village. Zsaji stands by a bell. The market is east and the commons north." CR>
+ <TELL "Red dust sweeps through the village. Zsaji stands by a bell. The market is east, the commons north, and Chalk Court west." CR>
  <COND (<EQUAL? ,BW-SIGNAL-ROUTE 1> <TELL "A blue flag is up. People are gathering for Mill Walk." CR>)
        (<EQUAL? ,BW-SIGNAL-ROUTE 2> <TELL "An amber flag is up. People are gathering for the ferry." CR>)>>
 <ROUTINE MSG-BELL ()
@@ -307,7 +311,7 @@
  <TELL "Galactus's ship hums like a singing glass. ">
  <COND (,BW-KLAW-FREE <TELL "Klaw stands beside the open prism. ">)
        (T <TELL "Klaw is trapped in a clear prism. ">)>
- <TELL "The converter room is north, the dock landing east, and the tower south." CR>>
+ <TELL "The converter room is north, the dock landing east, and the tower south. A ladder rises to the records deck." CR>>
 <ROUTINE MSG-BW-CONVERTER ()
  <TELL "Huge pipes hum in the converter room. Doom's plans lie beside a lever. The sound gallery is south and the return station east." CR>>
 <ROUTINE MSG-BW-KLAW ()

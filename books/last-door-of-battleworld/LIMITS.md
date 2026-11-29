@@ -27,8 +27,8 @@ and Karma. The book uses newly written scenes and hero presets.
 
 ## Evacuation route
 
-The 32 playable locations include 22 new locations across three districts.
-The hero-selection screen is separate.
+The main routes still use 32 playable locations. The 38 additional
+optional rooms bring the total to 70. The hero-selection room is separate.
 
 1. From the repair shop, go north through Dispatch Yard, Rain Cistern,
    Dry Crossing, Survey Station, Beacon Bluff, Flare Court, and Signal Loft.
@@ -53,7 +53,7 @@ The hero-selection screen is separate.
 ## Play evidence
 
 The [evacuation walkthrough](test/test_walkthrough_evacuation.lua) reaches
-all 32 playable locations across its runs, including a route played
+all 32 main-route locations across its runs, including a route played
 entirely by choosing companion cards. It changes the signal after
 mustering, checks that the previous roll cannot open the receiving gate,
 and verifies that the new route changes the return signal and ending.
@@ -61,8 +61,28 @@ The [daylight and backup walkthrough](test/test_walkthrough_battleworld.lua)
 and [Worldship walkthrough](test/test_walkthrough_worldship.lua) cover the
 other endings, including Doom's bargain.
 
-The walkthrough suite exercises 43 distinct meaningful objects. Readable
-objects here supply a usable clue or record knowledge used elsewhere.
+The [district walkthrough](test/test_walkthrough_districts.lua) reaches all
+38 additional rooms and exercises 41 added objects. It traverses each new
+internal passage in both directions, including the gate after drainage,
+runs typed and companion actions, and sees the effects of all three
+districts in the existing ending. It also tests wrong tools, attempts to
+force progress out of order, dropping and retrieving new objects, and
+restoring the evidence circuit immediately before delivery.
+
+Across the legacy and new routes the suites exercise at least 84 distinct
+objects: 43 in the original campaign below and 41 in the new districts.
+The source has 95 unique object IDs, including NPCs and the three
+hero-selection cards. The room and object declarations are all in
+dungeon.zil; districts.zil contains behavior, not a second world map.
+
+| Optional area | Playable rooms | Objects exercised | Player job |
+| --- | ---: | ---: | --- |
+| Ridge shelters | 13 | 14 | Read the old warning cues, drain the duct and give the rotor its voice. |
+| Village bedding district | 13 | 14 | Match a tag to a household, bind the bedding and call the carriers. |
+| Taa II records deck | 12 | 13 | Notice that a reply is a copy, make a separate sample, and give people a chance to answer for themselves. |
+
+Forty-three legacy objects exercised by the walkthroughs are grouped below.
+Readable props supply usable clues or build knowledge used elsewhere.
 
 | Area | Objects exercised | Count |
 | --- | --- | ---: |

@@ -273,6 +273,15 @@ lint-zil:
 	@echo "Playing common verbs on every object..."
 	@lua5.4 scripts/check-responses.lua $(BOOK_DIRS)
 
+.PHONY: test-book-scale test-book-expansion-coverage
+test-book-scale:
+	@lua5.4 scripts/check-book-scale.lua 70
+
+test-book-expansion-coverage:
+	@set -e; for book in $(notdir $(BOOK_DIRS)); do \
+		lua5.4 scripts/trace-book-walkthroughs.lua "$$book" --require-70; \
+	done
+
 .PHONY: test-book-vocabulary
 test-book-vocabulary:
 	@lua5.4 tests/test_check_vocab.lua

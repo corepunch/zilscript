@@ -25,7 +25,7 @@ jobs:
       run: lua5.4 tests/run_all.lua
 
     - name: Verify independent adventure packages
-      run: make test-adventure-packages
+      run: make test-adventure-packages test-book-scale
 
     - name: Run Meridian character mechanics assertions
       run: |

@@ -11,3 +11,25 @@ Three acts: restore and map; compare incompatible evidence and isolate the recei
 Cast: Mara Vale, physician, demands physical evidence; Ivo Chen, communications, uses procedural jokes to avoid admitting grief; Senn Orlov, reconstruction researcher, cannot tell whether a copied plea for his daughter is a person. All survive both conclusions. Content: involuntary memory, bereavement, identity disturbance, isolation; no gore, jump scares, or timed death.
 
 Fairness: unique wrench, ceramic shears, witness strip, null spool, memory wafer. Visible fittings teach tool roles. The strip/comparator/crew and spool/bus/shears/receiver chains carry deductions between rooms. The postcard feelie records the read-only physical checksum protocol. Native TURN WITH and standard verbs, plus narrowly declared COMPARE, FIT, SHOW, PRESERVE, ERASE, HINT. No hidden mandatory noun or exact-word password.
+
+## Expanded Asterion
+
+The original 14 rooms still expose the safety chain, cold-core interlock,
+and two accountable endings. Fifty-six further rooms expand the mechanical
+periphery, greenhouse, ward, replay test benches and clean cargo decks.
+Their records make an independent case rather than multiplying specimens.
+The pressure interlock releases a reference cut after the reference is
+checked; the evacuation ladder has a separate mechanical shortcut. Neither
+bypasses a live receive circuit or an old interlock.
+
+Read the physical pressure counter and the sleep tally. Terminate the real
+incoming bus, ground the retired monitor bridge, and inspect the unemitted
+optical index. Isolate the clean cargo tray before binding these independent
+records with the packet press; it cannot process anyone's voice. A sealed
+physical proof changes the account the crew passes to the rescue team, no
+matter which endpoint decision they make.
+
+Infocom reference: the route vocabulary around Planetfall's laboratories and
+elevator booths makes architecture legible while instruments remain credible
+operations, not riddles. The clinical voice and the argument about the fifth
+person belong to Asterion.

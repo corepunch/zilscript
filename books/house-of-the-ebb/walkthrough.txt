@@ -1,0 +1,890 @@
+House of the Ebb
+================
+
+70 playable rooms; 74 objects exercised through the parser (65 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.house-of-the-ebb.house-of-the-ebb
+
+A COMPLETE ROUTE (16 commands)
+--------------------------------
+
+House of the Ebb
+Studio Null, 2026
+Release 1
+
+You have come home to the tide-house, the old ferry-keeper's house out on the rocks,
+for the first time in nine winters. Your younger brother Kit promised he would wait
+for you on the causeway, and tonight he was there, just as he said, his boots ringing
+on the stones exactly like yours. No one has kept the house since the last ferry was
+lost. Yet a light is burning in its window.
+
+Drowned Causeway
+You are on the causeway, a raised stone road across the tidal flats that the sea
+covers twice a day. Seaweed has dried into the mortar between the stones in little
+commas, and the water sucks at them on either side. Kit walks a pace behind you, close
+enough to touch. Ahead to the north stands the tide-house where you grew up, and
+someone has left a light burning in a house that has never had electricity. To the
+west the old slipway steps are still out of the water, and east the ticket footbridge
+gives against the tide.
+
+> north
+Kit sets his bag beside the bench.
+This is the waiting hall, where ferry passengers once sat out the weather until the
+boat came. Rain has blown in through a broken pane and settles in the crease of a long
+wooden bench. Your brother Kit stands by the bench, watching rainwater creep toward
+his bag. Stairs lead north and up into the house, and from them comes the sound of a
+boot being set down very carefully. The cold kitchen is to the west, and the tally
+office, which smells of vinegar, is to the east. The causeway is back to the south.
+The keeper’s half landing is off to the northwest.
+
+> examine younger kit
+Kit still looks nineteen, in his old oilskin coat, rain beaded on the collar. “You
+promised you wouldn't disappear on me again,” he says. Strange: you had always
+remembered that promise as one he made to you.
+
+> west
+In the kitchen, a strip of moonlight crosses the black iron range where there used to
+be a fire. One small white child's mug sits on the ledge, clean around the lip; the
+rest of the shelf is furred with dust. The hall, a little warmer, is back to the east.
+The dry crock is around the pantry corner to the west.
+
+> examine child mug
+The white glaze is chipped where Kit always knocked his teeth on it. Someone has
+scraped his initials off the side. But under the handle, where no one else would think
+to look, he scratched them in again himself: K. R.
+
+> east
+This is the waiting hall, where ferry passengers once sat out the weather until the
+boat came. Rain has blown in through a broken pane and settles in the crease of a long
+wooden bench. Your brother Kit stands by the bench, watching rainwater creep toward
+his bag. Stairs lead north and up into the house, and from them comes the sound of a
+boot being set down very carefully. The cold kitchen is to the west, and the tally
+office, which smells of vinegar, is to the east. The causeway is back to the south.
+The keeper’s half landing is off to the northwest.
+
+> east
+This is the tally office, where the keeper counted every passenger out on the ferry
+and every passenger back. It smells sharply of vinegar, and the damp has got into
+everything. An old tally sheet is pinned to a board on the wall, its corners curled
+with damp. The hall is back to the west. The message arch in the wire wing is east.
+
+> read old sheet
+The sheet records the ferry's last crossing. Three names went out on the boat, and
+only two were counted back. The keeper did not count the third; he struck the line out
+instead. In the margin, in your own handwriting, are the words “I said the third was
+never there.” Under the struck line, the initials K. R. can still be made out.
+
+> west
+This is the waiting hall, where ferry passengers once sat out the weather until the
+boat came. Rain has blown in through a broken pane and settles in the crease of a long
+wooden bench. Your brother Kit stands by the bench, watching rainwater creep toward
+his bag. Stairs lead north and up into the house, and from them comes the sound of a
+boot being set down very carefully. The cold kitchen is to the west, and the tally
+office, which smells of vinegar, is to the east. The causeway is back to the south.
+The keeper’s half landing is off to the northwest.
+
+> north
+You are on the landing at the top of the stairs. Drops of water are creeping UP the
+wall here, one bead at a time, against all sense. A brass signal plate of instructions
+is screwed to the wall. The stairs go back down to the hall to the south, and a short
+ladder climbs up to the lantern room. The old sump steps go into the underfloor works
+to the east.
+
+> read signal plate
+Instructions for a search at sea, stamped in brass. OPEN the seaward shutter. TURN the
+lens until it holds the missing berth, the place where the lost boat should be, in its
+light. Then, on the gallery, RING the bell to call the shore as witnesses, or PULL the
+brake to keep a private vigil instead. NEVER sound the bell into an unlit sea.
+
+> up
+This is the lantern room at the top of the house, a small glass room built to signal
+the ferry. In the middle stands the great signal lens, and it turns the rain on the
+windows violet. A narrow shutter in the seaward wall is shut tight against the sea.
+You can climb back down to the landing, and the outside gallery runs off to the east.
+
+> spin signal lens
+The beam breaks on the closed shutter. The light needs somewhere to go first.
+
+> open seaward shutter
+You lift the catch and swing the shutter out. The wind steps into the room like
+somebody late for dinner. It smells of Kit's wet coat.
+
+> spin signal lens
+You turn the glass to the extra notch at the end of the rim. The beam swings out over
+the water and settles on an empty berth, where no boat is. On the stair below you hear
+the boot buckle you heard on the causeway, and you realize Kit is no longer with you.
+Out on the gallery to the east, someone is calling his name in your voice.
+
+> east
+You are on the outside gallery, a narrow walkway that runs around the top of the house
+under a little roof. The wind up here sounds almost homely, like someone humming to
+themselves in the next room. A brass witness bell hangs just within reach. Beside it
+stands Kit, his thumb resting on the bell's clapper brake. The lantern room is back to
+the west. Farther east, the walk goes past the low witness rail.
+
+> ring witness bell
+The first note is ugly. The second wakes a light across the water. Between the second
+note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay
+on the gallery until the first lantern ashore turns this way. Someone on shore will
+have to open the tally and find the space where his name was scraped away.
+
+THE END: THE SHORE HEARS
+There is no score and no deadline.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Drowned Causeway
+~~~~~~~~~~~~~~~~
+> opening
+House of the Ebb
+Studio Null, 2026
+Release 1
+
+You have come home to the tide-house, the old ferry-keeper's house out on the rocks,
+for the first time in nine winters. Your younger brother Kit promised he would wait
+for you on the causeway, and tonight he was there, just as he said, his boots ringing
+on the stones exactly like yours. No one has kept the house since the last ferry was
+lost. Yet a light is burning in its window.
+
+Drowned Causeway
+You are on the causeway, a raised stone road across the tidal flats that the sea
+covers twice a day. Seaweed has dried into the mortar between the stones in little
+commas, and the water sucks at them on either side. Kit walks a pace behind you, close
+enough to touch. Ahead to the north stands the tide-house where you grew up, and
+someone has left a light burning in a house that has never had electricity. To the
+west the old slipway steps are still out of the water, and east the ticket footbridge
+gives against the tide.
+
+The Waiting Hall
+~~~~~~~~~~~~~~~~
+> north
+Kit sets his bag beside the bench.
+This is the waiting hall, where ferry passengers once sat out the weather until the
+boat came. Rain has blown in through a broken pane and settles in the crease of a long
+wooden bench. Your brother Kit stands by the bench, watching rainwater creep toward
+his bag. Stairs lead north and up into the house, and from them comes the sound of a
+boot being set down very carefully. The cold kitchen is to the west, and the tally
+office, which smells of vinegar, is to the east. The causeway is back to the south.
+The keeper’s half landing is off to the northwest.
+
+> examine younger kit
+Kit still looks nineteen, in his old oilskin coat, rain beaded on the collar. “You
+promised you wouldn't disappear on me again,” he says. Strange: you had always
+remembered that promise as one he made to you.
+
+Cold Kitchen
+~~~~~~~~~~~~
+> west
+In the kitchen, a strip of moonlight crosses the black iron range where there used to
+be a fire. One small white child's mug sits on the ledge, clean around the lip; the
+rest of the shelf is furred with dust. The hall, a little warmer, is back to the east.
+The dry crock is around the pantry corner to the west.
+
+> examine child mug
+The white glaze is chipped where Kit always knocked his teeth on it. Someone has
+scraped his initials off the side. But under the handle, where no one else would think
+to look, he scratched them in again himself: K. R.
+
+Tally Office
+~~~~~~~~~~~~
+> east
+This is the tally office, where the keeper counted every passenger out on the ferry
+and every passenger back. It smells sharply of vinegar, and the damp has got into
+everything. An old tally sheet is pinned to a board on the wall, its corners curled
+with damp. The hall is back to the west. The message arch in the wire wing is east.
+
+> read old sheet
+The sheet records the ferry's last crossing. Three names went out on the boat, and
+only two were counted back. The keeper did not count the third; he struck the line out
+instead. In the margin, in your own handwriting, are the words “I said the third was
+never there.” Under the struck line, the initials K. R. can still be made out.
+
+Lantern Landing
+~~~~~~~~~~~~~~~
+> north
+You are on the landing at the top of the stairs. Drops of water are creeping UP the
+wall here, one bead at a time, against all sense. A brass signal plate of instructions
+is screwed to the wall. The stairs go back down to the hall to the south, and a short
+ladder climbs up to the lantern room. The old sump steps go into the underfloor works
+to the east.
+
+> read signal plate
+Instructions for a search at sea, stamped in brass. OPEN the seaward shutter. TURN the
+lens until it holds the missing berth, the place where the lost boat should be, in its
+light. Then, on the gallery, RING the bell to call the shore as witnesses, or PULL the
+brake to keep a private vigil instead. NEVER sound the bell into an unlit sea.
+
+Lantern Room
+~~~~~~~~~~~~
+> up
+This is the lantern room at the top of the house, a small glass room built to signal
+the ferry. In the middle stands the great signal lens, and it turns the rain on the
+windows violet. A narrow shutter in the seaward wall is shut tight against the sea.
+You can climb back down to the landing, and the outside gallery runs off to the east.
+
+> examine signal lens
+The signal lens is a great ring of violet glass, turned by hand by a finger-shaped
+hollow in its rim. Instead of compass points, the rim is marked with the ferry's
+berths, the places out on the water where each boat should be. The maker cut one extra
+notch at the very end.
+
+The Outside Gallery
+~~~~~~~~~~~~~~~~~~~
+> east
+You are on the outside gallery, a narrow walkway that runs around the top of the house
+under a little roof. The wind up here sounds almost homely, like someone humming to
+themselves in the next room. A brass witness bell hangs just within reach. Beside it
+stands Kit, his thumb resting on the bell's clapper brake. The lantern room is back to
+the west. Farther east, the walk goes past the low witness rail.
+
+Slipway Steps
+~~~~~~~~~~~~~
+> west
+The steps have sea grass caught halfway up, although the last launch was in daylight.
+Rust flakes from the launch drum at their edge. Ways lead west to Brake Canopy and
+east to Drowned Causeway.
+A closed connecting way runs south toward Launch Boundary.
+
+> examine launch drum
+The drum still has half a turn left; the line runs to the brake canopy, not into the
+water.
+
+Brake Canopy
+~~~~~~~~~~~~
+> west
+One plank overhead keeps a strip of weather off the bronze launch pawl. Ways lead east
+to Slipway Steps and west to Rescue Shed.
+
+> examine launch pawl
+The pawl holds a line that has already paid out. There is a spare notch just above the
+rust tide.
+
+Rescue Shed
+~~~~~~~~~~~
+> west
+Everything that could float was hung high here. At the height of a child's shoulder
+hangs one patched cork float. Ways lead east to Brake Canopy and south to Tally Post.
+
+> examine cork float
+The patch hides a seam. The float was mended with three different stitches, none meant
+to look alike.
+
+Tally Post
+~~~~~~~~~~
+> south
+The tide line is drowned in semicircles around a white peg. Ways lead north to Rescue
+Shed and east to Life-line Arch.
+
+> examine white peg
+White pegs meant a person had been seen. Black pegs meant the boat had only been
+heard.
+
+Life-line Arch
+~~~~~~~~~~~~~~
+> east
+Nothing rattles under the arch: a spliced hawser takes even the smallest lash of wind.
+Ways lead west to Tally Post and east to Boathook Loft.
+
+> examine spliced hawser
+The splice was done from shore. It runs back toward the empty line under the canopy.
+
+Boathook Loft
+~~~~~~~~~~~~~
+> east
+Dry salt stains the ceiling of a loft hardly bigger than a rowing boat. Ways lead west
+to Life-line Arch and up to Wet Chain Room.
+
+> examine hinged boathook
+The boathook hinge lets one person reach below the planks without leaning over. Its
+hinge is stuck half-open.
+
+Wet Chain Room
+~~~~~~~~~~~~~~
+> up
+The dripping chain keeps time against a wall too thick for the sea to get through.
+Ways lead down to Boathook Loft and north to Launch Boundary.
+
+> examine dripping chain
+This is a return chain. It would have rattled over the launch, behind the rescuers
+once they turned in.
+
+Launch Boundary
+~~~~~~~~~~~~~~~
+> north
+The black water is visible between the bars. A sliding grille is the only dry part of
+the wall. Ways lead south to Wet Chain Room and west to Return Steps.
+A closed connecting way runs north toward Slipway Steps.
+
+> examine sliding grille
+The grille is not the sea gate. It protects a landward emergency release; the release
+was held by the pawl upstream.
+
+Return Steps
+~~~~~~~~~~~~
+> west
+The edge of each step is round where the launch dragged home. A soaked button is on
+the stones by a shallow socket. The way leads east to Launch Boundary.
+A closed passage runs northeast toward Ferry Eaves.
+
+> examine soaked button
+The button is too small for a keeper's coat and has navy thread on the underside.
+
+Ferry Eaves
+~~~~~~~~~~~
+> northeast
+It takes a long time for water to find the pewter raincup under the old ferry eaves.
+Ways lead west to Shore Run and down to Ledge at Low Water.
+An open passage leads southwest to Return Steps.
+
+> examine pewter raincup
+The cup catches the leak just beyond the seat kept for the last fare of the day.
+
+Ferry Footbridge
+~~~~~~~~~~~~~~~~
+> east
+A painted band on the footbridge runs knee-high, where money could be passed from the
+ferry without stepping ashore. Ways lead east to Ticket Booth and west to Drowned
+Causeway.
+
+> examine painted band
+The lowest strip is the fare skirting. An adult could reach over it; a child had to
+pass a fare through the hand gap.
+
+Ticket Booth
+~~~~~~~~~~~~
+> east
+The horn punch is cold and light against the back of the booth where someone hung it
+with the jaw open. Ways lead west to Ferry Footbridge, up to Queue Shelter and east to
+Landing Beam.
+
+> examine horn punch
+The punch makes a different shape for each child fare. A crescent is just visible in
+the anvil, half rubbed out.
+
+Queue Shelter
+~~~~~~~~~~~~~
+> up
+Wind combs the wicker screen thinner at the height of a child's head. The way leads
+down to Ticket Booth.
+
+> examine wicker screen
+The screen let small people hear the footbridge without seeing the churning water
+under it.
+
+Landing Beam
+~~~~~~~~~~~~
+> east
+The landing beam is black except at the lead tallyhook, where the ticket collector put
+his hand every morning. Ways lead west to Ticket Booth, down to School Ferry Mooring
+and north to Shore Run.
+
+> search lead tallyhook
+The tiny crescent is hard to distinguish from damage. Test the horn punch in the booth
+and see its shape first.
+
+School Ferry Mooring
+~~~~~~~~~~~~~~~~~~~~
+> down
+An unusually short chain ties the upper rail to a ring at a child's shoulder. Ways
+lead up to Landing Beam and east to Keeper's Turnstile.
+
+> examine short chain
+The school boat was tethered closer to shore, so small passengers could board without
+a leap.
+
+Keeper's Turnstile
+~~~~~~~~~~~~~~~~~~
+> east
+The wooden counter ticks in a polite, nearly exhausted voice. The way leads west to
+School Ferry Mooring.
+A closed connecting way runs north toward Ledge at Low Water.
+
+> examine wooden counter
+It counts turns rather than people. The small service gap on the side lets a keeper
+through without registering.
+
+Shore Run
+~~~~~~~~~
+> north
+Half the chalk arrows on the boards were redrawn at the height of a child's hand. Ways
+lead south to Landing Beam and east to Ferry Eaves.
+
+> examine chalk arrows
+They point to the booth by the shortest dry route; none goes toward a place to hide
+from the collector.
+
+Ledge at Low Water
+~~~~~~~~~~~~~~~~~~
+> down
+From the low-water ledge you can reach a stiff corner of a fare stub pressed between
+two rocks. The way leads up to Ferry Eaves.
+A closed connecting way runs south toward Keeper's Turnstile.
+
+> examine fare stub
+The corner visible in the gap looks blank; no name or amount can be read from here.
+
+Keeper's Half Landing
+~~~~~~~~~~~~~~~~~~~~~
+> northwest
+A strip of wall behind the bleached pegrail has not yellowed with the rest of the
+house. Ways lead northwest to Evening Room and southeast to Waiting Hall.
+
+> examine bleached pegrail
+The two lowest pegs have shadows of equal width. Two small coats would have dried
+here, neither borrowed.
+
+Evening Room
+~~~~~~~~~~~~
+> northwest
+The stone warmer has a circle of ash round it but there is no draught to move the ash.
+Ways lead southeast to Keeper's Half Landing, north to Mending Niche and west to
+Common Bed.
+
+> examine stone warmer
+The stove closes an iron sleeve around hot stone. It still has a spring, though no
+flame.
+
+Mending Niche
+~~~~~~~~~~~~~
+> north
+A bone mending shuttle has been wedged in a crack where it will not roll away. Ways
+lead south to Evening Room, northeast to Boot Room and northwest to Box Room.
+
+> examine mending shuttle
+The shuttle holds two ends of one blue thread: no patch could have been finished
+without putting both ends under the same stitch.
+
+Common Bed
+~~~~~~~~~~
+> west
+A folded quilt sits at the foot of the common bed. Ways lead east to Evening Room and
+up to Round Window Room.
+
+> examine folded quilt
+No patch repeats. A small square of ferry blue was added before the brown square above
+it started to fray.
+
+Round Window Room
+~~~~~~~~~~~~~~~~~
+> up
+The round hasp gives up a pin of orange light every time it moves in the frame. The
+way leads down to Common Bed.
+A closed connecting way runs north toward Keeper's Desk.
+
+> examine round hasp
+This is the hasp on a window that once faced a painted panel, not the outside wall.
+
+Boot Room
+~~~~~~~~~
+> northeast
+The iron sole clamp is still set too small for either of your boots. The way leads
+southwest to Mending Niche.
+
+> examine sole clamp
+A heel was repaired in this clamp, but the little screw has not got all the way round.
+
+Box Room
+~~~~~~~~
+> northwest
+The return trunk smells like cupboard salt. Everything else in the room has long since
+been taken ashore. Ways lead southeast to Mending Niche and up to Narrow Fire Stair.
+
+> examine return trunk
+The trunk has a lid and two slots so air would still reach a wet coat.
+
+Narrow Fire Stair
+~~~~~~~~~~~~~~~~~
+> up
+The feather damper shivers when the sea touches the lower steps. Ways lead down to Box
+Room and west to Keeper's Desk.
+
+> examine feather damper
+It once sent kitchen heat all the way up the hollow wall. To send anything through,
+there would have to be warmth somewhere below.
+
+Keeper's Desk
+~~~~~~~~~~~~~
+> west
+The enameled nameplate catches a rectangle of grey light just past the edge of the
+desk. The way leads east to Narrow Fire Stair.
+A closed connecting way runs south toward Round Window Room.
+
+> examine enameled nameplate
+Its screws were painted over more than once. There is room for two names if you count
+the gap between the screws.
+
+Dry Crock
+~~~~~~~~~
+> west
+The still air smells faintly of a sealed stoneware jar. Ways lead west to Water Shelf,
+south to Salt Store and east to Cold Kitchen.
+
+> examine stoneware jar
+The lid says only that it must be returned dry. It has no weights or measures on it.
+
+Water Shelf
+~~~~~~~~~~~
+> west
+The copper dipper makes the only clean reflection on the water shelf. Ways lead east
+to Dry Crock and north to Towel Niche.
+
+> examine graduated dipper
+Three marks inside the dipper measure drinking water, wash water, and an amount too
+small to spill in a boat.
+
+Salt Store
+~~~~~~~~~~
+> south
+The rock salt box has sweated its name out through the grain. Ways lead north to Dry
+Crock and south to Medicine Recess.
+
+> examine rock salt box
+The box has two slats. The inner one keeps the wet salt from reaching the reserve.
+
+Towel Niche
+~~~~~~~~~~~
+> north
+A hemmed towel spans the only open bit of stone. Ways lead south to Water Shelf, west
+to Tissue Cupboard and up to Bread Bench.
+
+> examine hemmed towel
+One edge is doubled with sail thread. The same towel could have become a sling without
+cutting it.
+
+Tissue Cupboard
+~~~~~~~~~~~~~~~
+> west
+A brown wrapping lies flat against the dark wood of the cupboard. The way leads east
+to Towel Niche.
+A closed connecting way runs south toward Aid Washroom.
+
+> examine brown wrapping
+It was folded and refolded around something small with two round corners.
+
+Bread Bench
+~~~~~~~~~~~
+> up
+The notched board on the bench has kept a dry streak where a cloth lay over it. The
+way leads down to Towel Niche.
+
+> examine notched board
+The deep cut in it is made at a child's angle; someone has marked the place to keep
+fingers out of the way.
+
+Medicine Recess
+~~~~~~~~~~~~~~~
+> south
+The clinking vial is small enough to rattle in its last wooden cell. Ways lead north
+to Salt Store and west to Aid Washroom.
+
+> examine clinking vial
+It contains no medicine now. The stopper was tied down for going out in a storm.
+
+Aid Washroom
+~~~~~~~~~~~~
+> west
+The lifting basin is the one place the house has a tap that looks well used. Ways lead
+east to Medicine Recess and down to Cupboard of Loans.
+A closed connecting way runs north toward Tissue Cupboard.
+
+> examine lifting basin
+The basin can be raised as a clean shelf. In that position the dry linen would stay
+clear of the standing water.
+
+Cupboard of Loans
+~~~~~~~~~~~~~~~~~
+> down
+A tin canteen has been allowed to rust round its cap, but not where a child would have
+gripped it. The way leads up to Aid Washroom.
+
+> search tin canteen
+Check who had the clean shift at the aid washroom before guessing who left this
+canteen.
+
+Message Arch
+~~~~~~~~~~~~
+> east
+A tin mouthpiece is built into the arch where even a passing deckhand could speak.
+Ways lead east to Paper Dry Rack and west to Tally Office.
+
+> examine tin mouthpiece
+It is a speaking tube to the message room. A pull-cord stops it carrying a loud tone
+into the kitchen.
+
+Paper Dry Rack
+~~~~~~~~~~~~~~
+> east
+Wind from the wire passage passes evenly between the wooden slats of the drying rack.
+Ways lead west to Message Arch and east to Wire Splice.
+
+> examine drying rack
+Wet signal forms are put between two slats and left alone. An unwitnessed alteration
+would have to wait for the ink to dry.
+
+Wire Splice
+~~~~~~~~~~~
+> east
+A porcelain bobbin keeps wire off the wet outside wall. Ways lead west to Paper Dry
+Rack, down to Wire Bench and east to Apprentice's Step.
+
+> examine porcelain bobbin
+The bobbin was wound backwards after the splice. The end would have carried a signal
+from shore into the house, not out to sea.
+
+Wire Bench
+~~~~~~~~~~
+> down
+A spring relay waits beneath a dust plate in the middle of the wire bench. Ways lead
+up to Wire Splice and north to Copper Desk.
+
+> examine spring relay
+The relay spring can carry a pulse if the shore feed is wound through the white bobbin
+correctly.
+
+Copper Desk
+~~~~~~~~~~~
+> north
+A copper negative sits with its damaged side turned to the ceiling. The way leads
+south to Wire Bench.
+A closed connecting way runs east toward Repeater's Walk.
+A closed passage runs down toward Drain Slot.
+
+> examine copper negative
+The plate was for stamping messages in reverse, so an apprentice could take down a
+form without seeing the name.
+
+Apprentice's Step
+~~~~~~~~~~~~~~~~~
+> east
+The end of an ear trumpet has been left at a height small enough for an apprentice to
+reach. Ways lead west to Wire Splice, south to Cable Room and up to Repeater's Walk.
+
+> examine ear trumpet
+The curved end was for hearing the wire when the grown people asked you to stay out of
+the way.
+
+Cable Room
+~~~~~~~~~~
+> south
+The shale fuse is in a ceramic bed though the bed is larger than the fuse. The way
+leads north to Apprentice's Step.
+
+> examine shale fuse
+This fuse is a brace for a wet circuit. If it failed, somebody would have written the
+time on the notch.
+
+Repeater's Walk
+~~~~~~~~~~~~~~~
+> up
+The wax receiver is in enough shadow to see the shallow deep marks in it. Ways lead
+down to Apprentice's Step and north to Signal Return.
+A closed connecting way runs west toward Copper Desk.
+
+> examine wax receiver
+A receiver was kept wound only as long as someone answered: it should have recorded
+noise before a silence, not a deliberate reply.
+
+Signal Return
+~~~~~~~~~~~~~
+> north
+The outgoing clipboard is damp on one side and warm on the other. The way leads south
+to Repeater's Walk.
+
+> examine outgoing clipboard
+The clip holds a blind strip under its jaw. Wind or accident could never open it from
+this side.
+
+Sump Steps
+~~~~~~~~~~
+> east
+A rusty sump chain hangs only an inch above the last clean step. Ways lead down to
+Pump Foot and west to Lantern Landing.
+
+> examine sump chain
+You can lift a float by the chain even when the sump is full; that was for testing the
+alarm without a rising flood.
+
+Pump Foot
+~~~~~~~~~
+> down
+The lift valve sighs through a leather cuff. Above it the boards are dry enough to
+walk on. Ways lead up to Sump Steps and east to Gauge Hall.
+
+> examine lift valve
+The valve lifts clear where the sump float tests the line. Its cuff would otherwise
+draw air and never lift water.
+
+Gauge Hall
+~~~~~~~~~~
+> east
+The painted gauge is at the height of an adult's knee where the water should seldom
+have gone. Ways lead west to Pump Foot and down to Underfloor Turn.
+
+> examine painted gauge
+Tonight's water stands below where they reported the floor impassable. A mark above it
+has a different binder in the paint.
+
+Underfloor Turn
+~~~~~~~~~~~~~~~
+> down
+A bent spanner rests at the turn just short of the largest leak. Ways lead up to Gauge
+Hall and north to Float Chamber.
+
+> examine bent spanner
+The narrow end was bent on purpose so it could reach bolts from the dry side, without
+wading.
+
+Float Chamber
+~~~~~~~~~~~~~
+> north
+Cedar smells sweet where the swollen float rests on water that should be further down.
+Ways lead south to Underfloor Turn, east to Wall Aperture and west to Drain Slot.
+
+> examine cedar float
+Its stem is furred with salt. The top stamp says it should be run through the pipe
+with the valve raised.
+
+Wall Aperture
+~~~~~~~~~~~~~
+> east
+The slats in the wall blind slide out of one another in fractions of an inch. Ways
+lead west to Float Chamber and down to Underkeep Hatch.
+
+> examine wall blind
+The blind is meant to be raised from the dry route. Even more current in the sump
+would not make it stick.
+
+Drain Slot
+~~~~~~~~~~
+> west
+In the drain slot the rustling mesh makes a lighter noise than water. Ways lead east
+to Float Chamber and north to Dry Valve Porch.
+A closed passage runs up toward Copper Desk.
+
+> examine rustling mesh
+The mesh catches things from the relief route: folded paper, small buttons,
+fingernails of wood.
+
+Dry Valve Porch
+~~~~~~~~~~~~~~~
+> north
+The long telltale is red only at the end that hangs free. The way leads south to Drain
+Slot.
+A closed connecting way runs east toward Underkeep Hatch.
+
+> examine long telltale
+The painted tip reports absence of a draft, not a flood. The false gauge and this
+little pennant could lie together without a single forged document.
+
+Underkeep Hatch
+~~~~~~~~~~~~~~~
+> down
+The salt hatch squeaks once even though the whole underkeep is moving with the sea.
+The way leads up to Wall Aperture.
+A closed connecting way runs west toward Dry Valve Porch.
+
+> examine salt hatch
+Its seal is stuck without a draft behind it. The raised blind would let it open;
+someone added a thumb turn to make sure no key was needed.
+
+Low Witness Rail
+~~~~~~~~~~~~~~~~
+> east
+At the low witness rail there is a nick wide enough to fit a child's thumbnail. Ways
+lead east to Second Landing and west to Outside Gallery.
+A closed connecting way runs northeast toward Last Walk.
+
+> examine rail nick
+The mark was cut right where shore witnesses could see a child pressing both hands to
+the rail.
+
+Second Landing
+~~~~~~~~~~~~~~
+> east
+A rolled witness list stays dry inside the elbow of the staircase. Ways lead west to
+Low Witness Rail and up to Beam Well.
+
+> examine rolled list
+The weights at its ends are mismatched. Someone has read it often from the left, but
+kept the right corner firmly closed.
+
+Beam Well
+~~~~~~~~~
+> up
+A bone shutter opens on the underside of the lantern, not on the sea. Ways lead down
+to Second Landing and north to Memorial Recess.
+
+> examine bone shutter
+Anyone who wanted to keep a private vigil could still ask for an uninterrupted beam,
+using this little shutter.
+
+Memorial Recess
+~~~~~~~~~~~~~~~
+> north
+A red wool hook under the roof is the one thing wind cannot shake. Ways lead south to
+Beam Well and down to Back of the Listen Wall.
+
+> examine red wool hook
+A scarf once hung here to signal that someone had not been accounted for; the bell
+could call the same thing louder.
+
+Back of the Listen Wall
+~~~~~~~~~~~~~~~~~~~~~~~
+> down
+The hollow horn comes through the wall from the listening side, mouth turned inward.
+Ways lead up to Memorial Recess and north to Watcher Seat.
+
+> examine hollow horn
+It gathers the voice of anyone saying a name to the sea. It was not supposed to be
+used without a listener on the other side.
+
+Watcher Seat
+~~~~~~~~~~~~
+> north
+The loose slate on the watcher seat is chipped where a person would lower themselves
+in the cold. Ways lead south to Back of the Listen Wall and west to Listener's Corner.
+
+> examine loose slate
+There are chalk marks near both ends. Someone waited here long enough to use the board
+as a record of their own breathing.
+
+Listener's Corner
+~~~~~~~~~~~~~~~~~
+> west
+The hinged ear is fixed in a position that catches what someone whispers to the roof.
+Ways lead east to Watcher Seat and up to Bell Keeper's Return.
+
+> examine hinged ear
+The flap can be set toward land instead of sea. The unnamed neighbours would have
+heard better this way.
+
+Bell Keeper's Return
+~~~~~~~~~~~~~~~~~~~~
+> up
+The felt rest still has one dark crease where the clapper used to settle. Ways lead
+down to Listener's Corner and south to Last Walk.
+
+> examine felt rest
+People who asked for privacy put the rest against the clapper and left it for the
+morning keeper. It did not make the loss less official.
+
+Last Walk
+~~~~~~~~~
+> south
+The empty peg is the only one beside the outer door at the end of the walk. The way
+leads north to Bell Keeper's Return.
+A closed connecting way runs southwest toward Low Witness Rail.
+
+> examine empty peg
+There was a place for either kind of witness here. Anyone could hang their coat and
+stay while a name was said, or leave the peg empty.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/house-of-the-ebb/test/test_walkthrough_annexes.lua
+  books/house-of-the-ebb/test/test_walkthrough_story.lua

@@ -5,9 +5,9 @@ Original setting, characters and prose; no licensed superhero identities.
 ## Architecture
 
 The entry file `blackout-at-meridian.zil` loads the shared Zork base, then
-the book's character logic, presets, locations, dialogue and actions. `logic.zil` and
-`dungeon.zil` cover the opening call. The district files describe the city
-map. `city.zil` and `city-choices.zil` handle the evacuation, power, and
+the book's character logic, presets, dialogue and actions. All room and object
+declarations, including the district and exploration routes, are in `dungeon.zil`.
+`logic.zil` and `descriptions.zil` cover the opening call. `city.zil` and `city-choices.zil` handle the evacuation, power, and
 companion choices. `rules.zil` overrides the shared opening, score,
 version and USE routines.
 
@@ -56,10 +56,7 @@ RESTART/RESTORE/QUIT prompt after an ending, arrives as an ordinary command.
 
 ## Validation
 
-`lua5.4 run-zil-test.lua tests/test-superhero-system` checks the system: every
-rank band's cutoffs at both ends, damage, healing to the maximum and Karma
-that never goes below zero; `tests/test-rpg-kernel` checks the kernel against
-a toy d20 system. `make test-book-walkthroughs` runs the book's tests in
+`lua5.4 run-zil-test.lua books/blackout-at-meridian/test/test-feats` checks the book's percentile ranks, damage, healing, and resource guards. `make test-book-walkthroughs` runs the book's tests in
 `books/blackout-at-meridian/test/`.
 
 * `test_walkthrough_rules.lua`: a seeded typed walkthrough.
