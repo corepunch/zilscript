@@ -1,0 +1,144 @@
+The Last Resort — The Phantom Jamboree
+======================================
+
+6 playable rooms. No dice or character statistics.
+
+SPOILERS: a solved route and separate room samples follow.
+
+Play: lua5.4 main.lua --text prototypes.marvel.mh7.mh7
+
+A COMPLETE ROUTE (8 commands)
+--------------------------------
+
+The Last Resort: The Phantom Jamboree
+
+On the flight into Idaho, the West Coast Avengers agreed on one thing: no meetings
+until Monday.
+
+You are Hawkeye. Mockingbird, Tigra and Wonder Man haven't even collected their keys,
+and Rick Jones already has you by the elbow. Jim Rhodes came up ahead of you to visit
+a scout jamboree as Iron Man. He checked in. Now nobody can find him.
+
+Lodge Lobby
+Pine needles crunch on the floorboards. Your party's room keys are laid out in a neat
+row, except one. Rick Jones is waiting by the key rack. Rhodes's room is east; the
+road north leads to the ranger station.
+
+> talk to Rick
+'Jim's key went off the hook yesterday. His bed's still made. The scouts are missing
+too.' He points toward the road north. 'The ranger can get you to camp.'
+
+> north
+A ranger has opened the route ledger on the counter. Mud dries on her boots in
+irregular fans. The lodge is south. The marked trail runs north to the jamboree
+clearing.
+
+> north
+A camp made for a crowd, without a single voice in it. A tipped mug lies close to a
+cold firepit. One corner of the pit has been scraped down to bare dirt. The tents are
+east, the ranger station south, and a narrow path runs north to the trail bend.
+
+> search firepit
+You part the cold ash with two fingers. A power cell rolls out and stops with its gold
+contact upright.
+
+> take cell
+Taken. The gold contact is unmistakable: it came from Rhodes's armor.
+
+> north
+Beyond a rope laid low across the path, the campground gives way to darker trees.
+Shallow footprints cross one another in the wash. The marked path returns south to the
+clearing; a tent path runs southeast. An old service cut goes north beyond the rope.
+
+> examine prints
+The ordinary shoe prints mill in both directions. One set of square heel strikes
+crosses them without turning: hard edges, set deep in wet ground. They run north. You
+can follow the tracks once you have a reason to think these are Rhodes's.
+
+> follow tracks
+The contact and the square heel marks belong to one suit. Jim left you something you
+could recognize before whoever took him got him into the trees.
+You call back down the path to the others, then step over the rope. The search goes
+north from here.
+
+END OF PROTOTYPE: THE SERVICE CUT
+You have a lead: the service cut north of the jamboree.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Lodge Lobby
+~~~~~~~~~~~
+> opening
+The Last Resort: The Phantom Jamboree
+
+On the flight into Idaho, the West Coast Avengers agreed on one thing: no meetings
+until Monday.
+
+You are Hawkeye. Mockingbird, Tigra and Wonder Man haven't even collected their keys,
+and Rick Jones already has you by the elbow. Jim Rhodes came up ahead of you to visit
+a scout jamboree as Iron Man. He checked in. Now nobody can find him.
+
+Lodge Lobby
+Pine needles crunch on the floorboards. Your party's room keys are laid out in a neat
+row, except one. Rick Jones is waiting by the key rack. Rhodes's room is east; the
+road north leads to the ranger station.
+
+Ranger Station
+~~~~~~~~~~~~~~
+> north
+A ranger has opened the route ledger on the counter. Mud dries on her boots in
+irregular fans. The lodge is south. The marked trail runs north to the jamboree
+clearing.
+
+> read route ledger
+The scouts signed in on the old route sheet. There is no matching sign-out. An ink
+note beside the ruled margin marks the disused service cut beyond the clearing.
+
+Jamboree Clearing
+~~~~~~~~~~~~~~~~~
+> north
+A camp made for a crowd, without a single voice in it. A tipped mug lies close to a
+cold firepit. One corner of the pit has been scraped down to bare dirt. The tents are
+east, the ranger station south, and a narrow path runs north to the trail bend.
+
+> search firepit
+You part the cold ash with two fingers. A power cell rolls out and stops with its gold
+contact upright.
+
+Trail Bend
+~~~~~~~~~~
+> north
+Beyond a rope laid low across the path, the campground gives way to darker trees.
+Shallow footprints cross one another in the wash. The marked path returns south to the
+clearing; a tent path runs southeast. An old service cut goes north beyond the rope.
+
+> examine prints
+The ordinary shoe prints mill in both directions. One set of square heel strikes
+crosses them without turning: hard edges, set deep in wet ground. They run north. You
+can follow the tracks once you have a reason to think these are Rhodes's.
+
+Rhodes's Room
+~~~~~~~~~~~~~
+> east
+The water pitcher still has a paper seal over its lip. A travel bag sits on a bench at
+the foot of a bed that hasn't been slept in. The lobby is west.
+
+> look under bed
+Tight corners on the sheets, and an unopened mint on the pillow. Jim spent the night
+somewhere else.
+
+Tent Row
+~~~~~~~~
+> east
+An empty tent sags where someone didn't quite roll back its flap. A canvas satchel is
+wedged beneath the flap, too square a lump to be ground underneath it. The clearing is
+west and a footpath leads northwest to the trail bend.
+
+> search satchel
+Undo the buckles and open the satchel first.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  prototypes/marvel/mh7/test/test_opening.lua
