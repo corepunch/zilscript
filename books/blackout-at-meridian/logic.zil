@@ -53,11 +53,13 @@
  <MSG-HELP-HOW>
  <COND (<0? ,HERO-CLASS> <MSG-HELP-UNREGISTERED>)
        (<NOT ,RESCUED> <MSG-HELP-RESCUE <EQUAL? ,HERE ,BRIDGE>>)
+       (,MD-RELAY <MD-CITY-HELP>)
        (T <MSG-HELP-RELAY>)>>
 
 <ROUTINE V-BOOK-LISTEN ()
  <COND (<EQUAL? ,HERE ,DISPATCH> <MSG-LISTEN-DISPATCH>)
        (<EQUAL? ,HERE ,BRIDGE> <MSG-LISTEN-BRIDGE>)
+       (<NOT <EQUAL? ,HERE ,RELAY>> <TELL "Listen to anything nearby that seems worth checking. Across the city, rain is still falling." CR>)
        (,DISABLED <MSG-LISTEN-RELAY-DRONE-DOWN>)
        (T <MSG-LISTEN-RELAY>)>>
 
@@ -284,11 +286,17 @@
        (<VERB? RPG-ATTACK> <MSG-CONSOLE-ATTACK>)
        (<VERB? RPG-DISABLE PULL MOVE PUSH TURN USE>
         <COND (<0? ,HERO-CLASS> <MSG-CONSOLE-DISABLE-UNREGISTERED> <RTRUE>)>
-        <COND (<OR ,DISABLED <HERO-CHECK-REASON>>
-               <SETG DISABLED T> <SET-STAT ,DRONE-STATS ,A-HEALTH 0> <GAIN ,HERO ,A-KARMA 20>
-               <MSG-CONSOLE-WIN-START>
-               <HERO-PRINT-NAME> <MSG-CONSOLE-WIN-END>
+        <COND (,MD-CLEAR
+               <MD-CITY-ENDING>
+               <MSG-CONSOLE-WIN-START> <HERO-PRINT-NAME> <MSG-CONSOLE-WIN-END>
                <FINISH>)
+              (,MD-RELAY
+               <TELL "The relay is waiting for the city's clearance. The river stairs are west from the bridge." CR>
+               <MD-CITY-HELP>)
+              (<OR ,DISABLED <HERO-CHECK-REASON>>
+               <SETG DISABLED T> <SET-STAT ,DRONE-STATS ,A-HEALTH 0> <GAIN ,HERO ,A-KARMA 20>
+               <SETG MD-RELAY T>
+               <TELL "The console wakes. The guard's last order was to hold the relay until the streets were clear. The crews need to clear both district feeds before the city can take power. The rescue crew opens the river stairs west from the bridge. (Karma +20.)" CR>)
               (T <MSG-CONSOLE-COUNTER> <HERO-HURT 10>)>
         <RTRUE>)>>
 

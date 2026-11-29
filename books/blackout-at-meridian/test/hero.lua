@@ -1,5 +1,6 @@
 -- Story and companion regressions.
 local Walk = require("tests.story_walk")
+local City = require("books.blackout-at-meridian.test.city_walk")
 
 local Hero = {}
 Hero.module = "books.blackout-at-meridian.blackout-at-meridian"
@@ -58,6 +59,10 @@ function Session:state()
 end
 
 function Session:running() return self.w:running() end
+
+function Session:finishCity(crew)
+	City.finish(self.w, crew, function(_, command) return self:send(command) end)
+end
 
 -- Sends a typed command, checks every reported roll against the table and
 -- the invariants that hold after any command: Health in 0..max, Karma >= 0.

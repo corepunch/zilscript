@@ -16,4 +16,6 @@
 ;"Book-specific overrides"
 
 <INSERT-FILE "actions">
+<INSERT-FILE "actions-investigation">
 <INSERT-FILE "dungeon">
+<INSERT-FILE "dungeon-investigation">

@@ -1,5 +1,6 @@
 -- Story and companion regressions.
 local Walk = require("tests.story_walk")
+local City = require("books.blackout-at-meridian.test.city_walk")
 local module = "books.blackout-at-meridian.blackout-at-meridian"
 
 local function until_text(w, command, text)
@@ -23,10 +24,10 @@ for i, profile in ipairs({ "bulwark", "arc", "lens" }) do
 	w:play({ { "east", expect = "guard drone" }, { "examine relay console", expect = "bypass lever" } })
 	-- Arc downs the drone first; the others go for the lever.
 	if profile == "arc" then until_text(w, "strike guard drone", "crashes to the floor") end
-	while w:running() do
-
+	while w:running() and not w.env.ZIL_TRUE(w.env.MD_RELAY) do
 		w:command("disable relay console")
 	end
+	if w:running() then City.finish(w, i == 2 and 2 or 1) end
 	if w.output:find("THE LIGHTS OF MERIDIAN", 1, true) then
 		assert(w.output:find("boy in the yellow raincoat", 1, true), "the rescued passenger appears in the ending")
 	end
@@ -41,7 +42,7 @@ for seed = 1, 6 do
 	local steps = 0
 	while w:running() do
 		steps = steps + 1
-		assert(steps < 60, "the companion route did not end")
+		assert(steps < 140, "the companion route did not end")
 		local choices = w.env.COMPANION_QUERY()
 		assert(choices.ok and #choices.choices > 0, "no companion card in " .. w:room())
 		local card = choices.choices[1]

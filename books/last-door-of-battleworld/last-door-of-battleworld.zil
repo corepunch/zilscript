@@ -16,4 +16,6 @@
 <INSERT-FILE "books.last-door-of-battleworld.dungeon-village">
 <INSERT-FILE "books.last-door-of-battleworld.late-world">
 <INSERT-FILE "books.last-door-of-battleworld.dungeon-late">
+<INSERT-FILE "books.last-door-of-battleworld.evacuation">
+<INSERT-FILE "books.last-door-of-battleworld.dungeon-evacuation">
 <INSERT-FILE "books.last-door-of-battleworld.rules">

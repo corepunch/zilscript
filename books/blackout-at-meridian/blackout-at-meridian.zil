@@ -10,5 +10,10 @@
 <INSERT-FILE "rulesets.superhero.init">
 <INSERT-FILE "books.blackout-at-meridian.presets">
 <INSERT-FILE "books.blackout-at-meridian.logic">
+<INSERT-FILE "books.blackout-at-meridian.city">
+<INSERT-FILE "books.blackout-at-meridian.city-choices">
 <INSERT-FILE "books.blackout-at-meridian.dungeon">
+<INSERT-FILE "books.blackout-at-meridian.dungeon-riverbank">
+<INSERT-FILE "books.blackout-at-meridian.dungeon-districts">
+<INSERT-FILE "books.blackout-at-meridian.dungeon-heights">
 <INSERT-FILE "books.blackout-at-meridian.rules">

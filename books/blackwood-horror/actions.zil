@@ -64,7 +64,7 @@ searched, as Zork I hides the grating under the leaves."
                   <TELL " Damp papers cover the floor, and something glints among them.">)
                  (T
                   <TELL " Damp papers cover the floor.">)>
-           <TELL " In the cold fireplace, a bird's nest sits on a bed of old ashes. The only way out is east, back to the entrance hall." CR>)>>
+           <TELL " In the cold fireplace, a bird's nest sits on a bed of old ashes. The records annex is north, and the entrance hall is back to the east." CR>)>>
 
 <ROUTINE PATIENT-WARD-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -129,7 +129,7 @@ player never stands in the dark."
                   <TELL " Across the room, water runs down a medicine cabinet where its frost has melted.">)
                  (T
                   <TELL " Across the room, a medicine cabinet is sealed beneath a thick skin of white frost, and the air is cold enough to sting.">)>
-           <TELL " The only way out is west, back to the flooded chamber." CR>)>>
+           <TELL " The linen landing is east, and the flooded chamber is west." CR>)>>
 
 <ROUTINE FLOODING-CHAMBER-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -150,6 +150,9 @@ player never stands in the dark."
                   <TELL " Its oak door stands open on darkness.">)
                  (T
                   <TELL " Its oak door is held shut by a heavy iron lock.">)>
+           <COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT>
+                  <TELL " An open shutter leads east into the testimony room.">)
+                 (T <TELL " A closed shutter stands in the east wall.">)>
            <TELL " The cafeteria is back to the south." CR>)>>
 
 <ROUTINE OAK-DESK-DESC-F (RARG)
@@ -245,7 +248,7 @@ player never stands in the dark."
                 <COND (<NOT ,PATIENT-FILE-LORE>
                        <SETG PATIENT-FILE-LORE T>
                        <SETG PATIENT-LORE <+ ,PATIENT-LORE 1>>)>
-                <TELL "A file folder labeled “Patient 189 - CONFIDENTIAL”. Inside are medical records and notes. “Subject shows extraordinary resistance to pain. Mental state deteriorating. Recommending transfer to isolation wing. Dr. Mordecai has expressed personal interest in this case. Update: Patient transferred to chapel for experimental treatment. Nov 1, 1952.”" CR>
+                <TELL "A file folder labeled “Patient 189 - CONFIDENTIAL”. Inside are medical records and notes. “Subject shows extraordinary resistance to pain. Mental state deteriorating. Recommending transfer to isolation wing. Dr. Mordecai has expressed personal interest in this case. Update: Patient transferred to chapel for experimental treatment. Nov 1, 1952.” Below it, a filing note sends the transfer slip to the records annex." CR>
                 <RTRUE>)
           (<VERB? SMELL>
            <TELL "Old paper and stale cigarette smoke, as if someone read this file many times, late at night." CR>)
@@ -262,7 +265,7 @@ ajar, so examining it swings the door wide, as opening it does."
                   <TELL " A metal cabinet stands open beside the tiers.">)
                  (T
                   <TELL " A metal cabinet stands beside the tiers, its door slightly ajar.">)>
-           <TELL " The only way out is the sagging door to the south, back to the entrance hall." CR>)>>
+           <TELL " The reading room is north. The sagging door to the south leads back to the entrance hall." CR>)>>
 
 <ROUTINE CABINET-DESC-F (RARG)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
@@ -1130,7 +1133,8 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
 <ROUTINE BLACKWOOD-AT-HAND? (OBJ)
     <AND <HELD? .OBJ> <ACCESSIBLE? .OBJ>>>
 
-<ROUTINE PATIENT-189-RESOLUTION-F ()
+<ROUTINE PATIENT-189-RESOLUTION-F ("AUX" (PROOF <AND ,BLACKWOOD-STATEMENT-SHOWN
+                                                    <BLACKWOOD-AT-HAND? ,BLACKWOOD-WITNESS-STATEMENT>>))
     <COND (<NOT <IN? ,PATIENT-189 ,CHAPEL>>
            <TELL "Patient 189 drifts back a pace for each one you take, always toward the chapel door. Whatever is to be done will be done at the altar." CR>
            <RTRUE>)
@@ -1140,13 +1144,17 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
            <TELL "You hold out the relic. Patient 189 stills completely. You draw the serum into the syringe and step forward—every instinct screaming—and inject it." CR>
            <TELL "The green light in its eyes gutters. Patient 189 shudders, mouth opening in a soundless cry. The green flames around the chapel gutter and die." CR>
            <TELL "Then it speaks, in a voice like someone remembering how: “I remember... who I was.”" CR>
-           <COND (<G? ,PATIENT-LORE 4>
+           <COND (.PROOF
+                  <TELL "It puts a finger on the line in Vale's statement where you asked to go home. The two of you remember it together: waiting in this room for a witness who was locked out. You take its hand. It folds into your shadow, and for the first time since 1947 you are whole." CR>)
+                 (<G? ,PATIENT-LORE 4>
                   <TELL "It looks into you, and the missing years return—not as a story you learned, but as your own memory: the straps, Mordecai's voice, the name Patient 189 replacing yours. The figure is not your double. It is the pain they cut away from you and locked here. When you take its hand, it folds into your shadow, and for the first time since 1947 you are whole." CR>)
                  (<G? ,PATIENT-LORE 2>
                   <TELL "It looks at you with recognition—not as a stranger, but as someone who understands what it endured. It crumbles to ash." CR>)
                  (T
                   <TELL "Its eyes pass over you without recognition. You freed it, but it never knew you. It crumbles to ash." CR>)>
            <TELL "The candles go out. In the silence, you hear your own breathing where the voice used to be. The air suddenly smells like rain and grass—ordinary, living air. You're free." CR>
+           <COND (.PROOF
+                  <TELL "At the gates, you unfold Vale's statement. Below her signature you write the name you remember, and beneath it, what they did after you said no. This time there will be a copy outside Blackwood." CR>)>
            <SETG GAME-WON T>
            <SETG PATIENT-STATE 3>
            <SCORE-UPD 5> ;"rooms 43 + things 20 + this = SCORE-MAX"
@@ -1179,7 +1187,12 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
-    <COND (<NOT ,CHAINS-CUT-FLAG>
+    <COND (<AND <NOT ,BLACKWOOD-STATEMENT-SHOWN>
+                <EQUAL? ,HERE ,RECORDS-ANNEX ,INTAKE-OFFICE ,INDEX-ROOM ,READING-ROOM
+                    ,LINEN-LANDING ,SERVICE-SWITCHROOM ,CABLE-GALLERY ,LISTENING-ROOM
+                    ,NIGHT-OFFICE ,TESTIMONY-ROOM>>
+           <BLACKWOOD-INVESTIGATION-HINT>)
+          (<NOT ,CHAINS-CUT-FLAG>
            <SHOW-HINT 1
               "The chained morgue door is meant to be opened."
               "The operating theater contains a cutting instrument."
@@ -1209,6 +1222,8 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
               "Examine the wooden box beneath it."
               "The scalpel can pry the rusted clasp apart."
               "OPEN BOX">)
+          (<AND ,BLACKWOOD-TRANSFER-READ <NOT ,BLACKWOOD-STATEMENT-SHOWN>>
+           <BLACKWOOD-INVESTIGATION-HINT>)
           (<NOT ,GAME-WON>
            <SHOW-HINT 6
               "Three objects connect Mordecai's experiment to Patient 189."
@@ -1554,7 +1569,9 @@ lost name."
                 <TELL "You reach toward Patient 189, but stop yourself. The air around it feels wrong—cold and electric." CR>
                 <RTRUE>)
                (<VERB? GIVE SHOW>
-                <COND (<EQUAL? ,PRSO ,ANCIENT-RELIC>
+                <COND (<AND <VERB? SHOW> <EQUAL? ,PRSO ,BLACKWOOD-WITNESS-STATEMENT>>
+                       <BLACKWOOD-SHOW-STATEMENT>)
+                      (<EQUAL? ,PRSO ,ANCIENT-RELIC>
                        <PATIENT-189-RESOLUTION-F>)
                       (T
                        <TELL "Patient 189 shows no interest in that. It simply watches you with those glowing eyes." CR>

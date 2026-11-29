@@ -1509,7 +1509,7 @@ Structure your adventure in acts:
 
 #### 8. Room Design
 
-- **8-20 rooms** is the sweet spot for a short adventure (60-90 minutes)
+- Set full-length adventure scope using the [foundation skill](../.opencode/skills/foundation-and-premise/SKILL.md#full-length-adventure-scope). Set a smaller scope in the brief when the project is explicitly a short adventure or prototype.
 - **Every room needs a distinct identity** — if you can swap two room descriptions without anyone noticing, one of them is redundant
 - **Dead ends are frustrating** — every room should have at least 2 exits OR a very clear reason it's a dead end (treasure vault, final boss room)
 - **Spatial logic matters** — if the kitchen is north of the dining room, the dining room should be south of the kitchen
@@ -2048,7 +2048,7 @@ When prompting an LLM to generate an adventure from this format:
 
 1. **Provide the premise in one sentence:** "A lighthouse keeper must relight the lamp before a storm shipwrecks a vessel"
 2. **Specify mood:** horror, comedy, mystery, fantasy, sci-fi
-3. **Specify scope:** number of rooms (8-20 recommended), estimated play time
+3. **Specify scope:** room and interactable object targets from the [foundation skill](../.opencode/skills/foundation-and-premise/SKILL.md#full-length-adventure-scope), plus estimated play time
 4. **Mention key puzzles you want:** "include a lock-and-key, a combination puzzle, and a timed element"
 5. **The LLM should produce a single `.zil` file** with all rooms, objects, routines, globals, and the GO entry point
 

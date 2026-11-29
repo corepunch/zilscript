@@ -1,4 +1,5 @@
 local Walk = require("tests.story_walk")
+local Evacuation = require("books.last-door-of-battleworld.test.evacuation_walk")
 local module = "books.last-door-of-battleworld.last-door-of-battleworld"
 local t = {heroes={"spider-man","storm","iron man"}, choose="choose ", north="north", east="east", west="west", south="south",
     coil="take coil", relay="put coil in relay", rescue="rescue boat", winch="pull winch", mirror="examine mirror", turn="turn mirror", box="open cache",
@@ -67,6 +68,7 @@ for hero=1,3 do
       assert(e.BW_CHARGED and not e.BW_ALIGNED)
       play(w,t.west,true)
     end
+    Evacuation.readyVillage(w, route, Evacuation.choose)
     play(w,t.north,true)
     local out=play(w,route==1 and t.light or t.power,true)
     assert(e.BW_WON==route and not w:running() and w.finishes==1, out)

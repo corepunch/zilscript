@@ -63,6 +63,7 @@
       (DESC "Reception Room")
       (ACTION RECEPTION-ROOM-FCN)
       (EAST TO SANITARIUM-ENTRANCE)
+      (NORTH TO RECORDS-ANNEX)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL FILING-CABINETS)>
 
@@ -71,6 +72,7 @@
       (DESC "Operating Theater")
       (ACTION OPERATING-THEATER-FCN)
       (SOUTH TO SANITARIUM-ENTRANCE)
+      (NORTH TO READING-ROOM)
       (FLAGS RLANDBIT ONBIT)>
 
 <ROOM PATIENT-WARD
@@ -135,6 +137,7 @@
       (DESC "Hydrotherapy Room")
       (ACTION HYDROTHERAPY-ROOM-FCN)
       (WEST TO FLOODING-CHAMBER)
+      (EAST TO LINEN-LANDING)
       (FLAGS RLANDBIT)>
 
 <ROOM ISOLATION-WARD
@@ -192,9 +195,10 @@
 <ROOM STAFF-QUARTERS
       (IN ROOMS)
       (DESC "Staff Quarters")
-      (LDESC "These are the staff quarters, where the night nurses slept between their rounds. Narrow iron beds stand in two rows, stripped down to their springs, and a bank of dented lockers leans crookedly at the far end. The cafeteria is to the west, and the administrative wing is back to the south.")
+      (LDESC "These are the staff quarters, where the night nurses slept between their rounds. Narrow iron beds stand in two rows, stripped down to their springs, and a bank of dented lockers leans crookedly at the far end. The cafeteria is west, the night office east, and the administrative wing south.")
       (SOUTH TO ADMINISTRATIVE-WING)
       (WEST TO CAFETERIA)
+      (EAST TO NIGHT-OFFICE)
       (FLAGS RLANDBIT ONBIT)>
 
 <ROOM CAFETERIA
@@ -210,9 +214,10 @@
       (DESC "Overgrown Garden")
       (ACTION OVERGROWN-GARDEN-FCN)
       (SOUTH TO CAFETERIA)
+      (EAST PER BLACKWOOD-GARDEN-PASSAGE)
       (NORTH TO CHAPEL IF CHAPEL-UNLOCKED ELSE "The chapel door is locked.")
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL SANITARIUM-BUILDING DEAD-OAK-TREE)>
+      (GLOBAL SANITARIUM-BUILDING DEAD-OAK-TREE BLACKWOOD-GARDEN-SHUTTER)>
 
 <ROOM CHAPEL
       (IN ROOMS)

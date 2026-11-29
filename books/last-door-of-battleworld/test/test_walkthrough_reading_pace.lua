@@ -1,4 +1,5 @@
 local Walk = require("tests.story_walk")
+local Evacuation = require("books.last-door-of-battleworld.test.evacuation_walk")
 
 local cases = {
 		choose = "choose spider-man", limit = 68, help = "cries for help", coil = "copper coil",
@@ -41,6 +42,7 @@ do
 
 	walk:command(c.north)
 	includes(walk:command(c.tags), c.joke)
+	Evacuation.readyVillage(walk, 1)
 	walk:command(c.north)
 	includes(walk:command(c.doom), c.doomText)
 	includes(walk:command(c.door), c.home)
@@ -51,6 +53,9 @@ do
 	walk:play({c.north, c.north})
 	includes(walk:command(c.lever), c.converterBlock)
 	includes(walk:command(c.plans), c.returnPower)
+	includes(walk:command(c.lever), "empty line")
+	walk:command("south")
+	Evacuation.readyShip(walk)
 	walk:command(c.lever)
 	assert(env.BW_WON == 3 and not walk:running())
 end

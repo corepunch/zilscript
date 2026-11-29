@@ -43,7 +43,17 @@ Create the design artifacts that externalize world structure and puzzle logic.
 - `TRANSCRIPT_TESTS.md`
 
 ## Acceptance Checks
-- Every room has a role.
+- Before implementation, check `MAP.md` and `OBJECTS.md` against
+  [the full-length scope](../foundation-and-premise/SKILL.md#full-length-adventure-scope)
+  or the explicit short-form scope in `DESIGN.md`. For each counted room,
+  record its reachable route and the discovery, decision, obstacle, or
+  consequence it contributes. For each counted object, record a player
+  command and its meaningful result. Count each location and object once.
+  Exclude setup screens, unreachable rooms, duplicate item states, and
+  examination-only scenery without a usable clue.
+- Trace the cross-area links in `PUZZLES.md` and `STORY_STATE.md`. The typed
+  walkthrough must demonstrate the required discoveries and where they pay
+  off. Add branch transcripts for counted rooms and objects outside that route.
 - Every puzzle has clue chain and reasonable-failure responses.
 - Every critical state transition is represented in `STORY_STATE.md`.
 - Geography is mostly mappable and room naming is consistent enough for player notes.

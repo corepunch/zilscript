@@ -38,6 +38,7 @@ assert(h:state().disabled and h:state().karma == 60, "a direct attack still reso
 h:expect("strike drone", "already out of action")
 h:expect("open console", "a single manual bypass lever")
 assert(h:running() and h:state().karma == 60, "inspection cannot earn the bypass reward")
-h:expect("pull lever", "THE END: THE LIGHTS OF MERIDIAN")
+h:expect("pull lever", "console wakes")
+h:finishCity(1)
 assert(h.w.finishes == 1 and h:state().karma == 80 and not h:running())
 print("ok - Blackout resource costs, direct action target, and one-time rewards")

@@ -17,9 +17,10 @@ for key, p in pairs(Hero.profiles) do
 	assert(h.reports[1].rank == p.rescue and h.reports[1].tier == 3, key .. " rescues with its rescue rank")
 	assert(h:state().karma == p.karma + 10 and h:state().health == p.health, "a rescue earns 10 Karma and costs nothing")
 	h:expect("east", "hovers in front of it")
-	h:expect("disable console", "dispatch calls your name: Meridian. Meridian is safe.")
+	h:expect("disable console", "console wakes")
 	assert(h.reports[1].rank == p.reason, key .. " works the lever with Reason")
 	assert(h:state().karma == p.karma + 30, "the bypass earns 20 Karma")
+	h:finishCity(1)
 	ended(h, "THE LIGHTS OF MERIDIAN")
 	assert(h.output:find("Hero: Meridian (" .. p.name .. ")", 1, true), "the ending prints the hero")
 
@@ -47,8 +48,9 @@ for key, p in pairs(Hero.profiles) do
 	h:expect("examine drone", "gone dark")
 	h:expect("strike drone", "already out of action")
 	h:expect("talk to drone", "says nothing")
-	local out = h:expect("pull lever", "Meridian is safe.")
+	local out = h:expect("pull lever", "console wakes")
 	assert(#h.reports == 0, "an unguarded lever needs no check")
+	h:finishCity(2)
 	ended(h, "THE LIGHTS OF MERIDIAN")
 
 	-- Defeat on the bridge: every rescue fails for 5 Health.

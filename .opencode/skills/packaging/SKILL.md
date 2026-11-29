@@ -31,6 +31,15 @@ Prepare final adventure package and verify definition-of-done criteria.
 - Completed checklist state
 
 ## Acceptance Checks
+- **Size is a release gate.** Reconcile the built room and object IDs with
+  `MAP.md`, `OBJECTS.md`, and parser transcripts. Record the eligible counts
+  and cross-area walkthrough evidence in `test/TESTING.md`. When working in
+  lua-objc, run `lua apps/adventure-arena/tools/adventure-sizes.lua` from the
+  repo root to inventory the packaged source. Use play evidence to determine
+  which IDs qualify. Send a game that misses its
+  [scope](../foundation-and-premise/SKILL.md#full-length-adventure-scope) back
+  to design before release. Full-length games also need demonstrated
+  cross-area progression.
 - Definition of done satisfied for room/object/puzzle/game levels.
 - Packaging files present and coherent with game content.
 - Supplemental artifacts support immersion and optional hinting, not just decoration.
