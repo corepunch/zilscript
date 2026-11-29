@@ -34,17 +34,20 @@
 
 <ROOM ROOKERY (DESC "Button Rookery") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (EAST TO VANE-DECK) (SOUTH TO LAUNDRY)
- (GLOBAL FORECAST PROMISE PAUSE YESTERDAY JOKE) (ACTION ROOKERY-F)>
+ (GLOBAL FORECAST PROMISE PAUSE YESTERDAY JOKE) (ACTION ROOKERY-F)
+      (UP TO PW-GUTTER-CROWN)>
 
 <ROOM LAUNDRY (DESC "Pocket Laundry") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (EAST TO KITCHEN) (NORTH TO ROOKERY) (ACTION LAUNDRY-F)>
 
 <ROOM KITCHEN (DESC "Steam Kitchen") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (EAST TO DISPATCH) (WEST TO LAUNDRY)
- (GLOBAL FORECAST PROMISE PAUSE YESTERDAY JOKE) (ACTION KITCHEN-F)>
+ (GLOBAL FORECAST PROMISE PAUSE YESTERDAY JOKE) (ACTION KITCHEN-F)
+      (DOWN TO PW-CINDER-VESTIBULE)>
 
 <ROOM GARDEN (DESC "Thimble Rain Garden") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (WEST TO TERRACE) (EAST TO SHED) (ACTION GARDEN-F)>
+ (WEST TO TERRACE) (EAST TO SHED) (ACTION GARDEN-F)
+      (DOWN TO PW-SILL-OF-TWELVE-SAUCERS)>
 
 <ROOM SHED (DESC "Seed Shed") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (WEST TO GARDEN) (ACTION SHED-F)>
@@ -53,10 +56,12 @@
  (SOUTH TO TERRACE) (EAST TO HOLLOW) (ACTION ARCH-F)>
 
 <ROOM HOLLOW (DESC "Cloud Hollow") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (WEST TO ARCH) (GLOBAL FORECAST PROMISE PAUSE YESTERDAY JOKE) (ACTION HOLLOW-F)>
+ (WEST TO ARCH) (GLOBAL FORECAST PROMISE PAUSE YESTERDAY JOKE) (ACTION HOLLOW-F)
+      (UP TO PW-HUSH-WALK)>
 
 <ROOM ARCHIVE (DESC "Folded Yesterday Archive") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (NORTH TO DISPATCH) (ACTION ARCHIVE-F)>
+ (NORTH TO DISPATCH) (ACTION ARCHIVE-F)
+      (UP TO PW-INTAKE-RAIL)>
 
 <ROOM BROADCAST (DESC "Forecast Balcony") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (WEST TO DISPATCH) (GLOBAL FORECAST PROMISE PAUSE YESTERDAY JOKE) (ACTION BROADCAST-F)>
@@ -322,3 +327,508 @@
     (FLAGS NDESCBIT) (INTERACTIONS "")
     (TEXT "Paper flags in every colour zigzag across the street, and people below are setting out chairs for the parade. From up here the whole town looks small enough to carry.")
     (ACTION BUNTING-F)>
+
+; === BUREAU FIELD ROUTES ===
+
+; === ROOF DISPATCH ===
+
+<ROOM PW-GUTTER-CROWN (IN ROOMS) (DESC "Gutter Crown") (FLAGS RLANDBIT ONBIT)
+ (LDESC "At each creak of the roof, the slates rise a hair and settle again. The tin pennant has twisted itself around its pole. Paths lead north to Eaves Observatory, east to Vane Needlehouse, south to Roof Signal Desk, west to Swallow Landing, and down to Button Rookery.")
+ (NORTH TO PW-EAVES-OBSERVATORY) (EAST TO PW-VANE-NEEDLEHOUSE) (SOUTH TO PW-ROOF-SIGNAL-DESK) (WEST TO PW-SWALLOW-LANDING) (DOWN TO ROOKERY)>
+
+<ROOM PW-EAVES-OBSERVATORY (IN ROOMS) (DESC "Eaves Observatory") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Rain has polished a coin-size window in the soot. A roof spyglass rests on a thimble base, tilted toward the parade route. Paths lead south to Gutter Crown, north to Pigeon Post, and west to Apron Shelf.")
+ (SOUTH TO PW-GUTTER-CROWN) (NORTH TO PW-PIGEON-POST) (WEST TO PW-APRON-SHELF)>
+
+<ROOM PW-PIGEON-POST (IN ROOMS) (DESC "Pigeon Post") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The plaster here is warm from the chimney. A wicker pouch hangs at one pigeon's good height, a full head above the others. Paths lead south to Eaves Observatory and east to Echo Cornice.")
+ (SOUTH TO PW-EAVES-OBSERVATORY) (EAST TO PW-ECHO-CORNICE)>
+
+<ROOM PW-ECHO-CORNICE (IN ROOMS) (DESC "Echo Cornice") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A boot scuffs three houses away, sharp as a pebble in your shoe. A copper dish faces the open roofs. Paths lead west to Pigeon Post and south to Vane Needlehouse.")
+ (WEST TO PW-PIGEON-POST) (SOUTH TO PW-VANE-NEEDLEHOUSE)>
+
+<ROOM PW-VANE-NEEDLEHOUSE (IN ROOMS) (DESC "Vane Needlehouse") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Thin sunlight makes the floorboards warm on alternate stripes. A double pointer stands at the end of a bundle of threads. Paths lead north to Echo Cornice, west to Gutter Crown, and east to Skylight Turn.")
+ (NORTH TO PW-ECHO-CORNICE) (WEST TO PW-GUTTER-CROWN) (EAST TO PW-SKYLIGHT-TURN)>
+
+<ROOM PW-SKYLIGHT-TURN (IN ROOMS) (DESC "Skylight Turn") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A rectangle of warm laundry light inches across the slate. Someone has put a wooden wedge beside the rattling window. Paths lead west to Vane Needlehouse and south to Kite Loft.")
+ (WEST TO PW-VANE-NEEDLEHOUSE) (SOUTH TO PW-KITE-LOFT)>
+
+<ROOM PW-KITE-LOFT (IN ROOMS) (DESC "Kite Loft") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Frayed tails brush your neck as you pass beneath the rack. The orange bridle is the only one tied loosely enough to release in a hurry. Paths lead north to Skylight Turn and west to Roof Signal Desk.")
+ (NORTH TO PW-SKYLIGHT-TURN) (WEST TO PW-ROOF-SIGNAL-DESK)>
+
+<ROOM PW-ROOF-SIGNAL-DESK (IN ROOMS) (DESC "Roof Signal Desk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The desk's weatherproof paper curls only at the left edge. A green stamp sits in its own shallow cup. Paths lead east to Kite Loft, north to Gutter Crown, and south to Gull Step.")
+ (EAST TO PW-KITE-LOFT) (NORTH TO PW-GUTTER-CROWN) (SOUTH TO PW-GULL-STEP)>
+
+<ROOM PW-GULL-STEP (IN ROOMS) (DESC "Gull Step") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A tail feather is plastered flat to the stone. Salt has gathered along the lower edge of a lead sill. Paths lead north to Roof Signal Desk and west to Quiet Service Walk.")
+ (NORTH TO PW-ROOF-SIGNAL-DESK) (WEST TO PW-QUIET-SERVICE-WALK)>
+
+<ROOM PW-QUIET-SERVICE-WALK (IN ROOMS) (DESC "Quiet Service Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An unused rain chain shivers at each beat from the square. One black link is thicker and heavier than the rest. Paths lead east to Gull Step and north to Swallow Landing.")
+ (EAST TO PW-GULL-STEP) (NORTH TO PW-SWALLOW-LANDING)>
+
+<ROOM PW-SWALLOW-LANDING (IN ROOMS) (DESC "Swallow Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A loose hinge interrupts the flutter of wings. Beside a shortened railing, a reed mat rests under the wooden rail. Paths lead south to Quiet Service Walk, east to Gutter Crown, and north to Apron Shelf.")
+ (SOUTH TO PW-QUIET-SERVICE-WALK) (EAST TO PW-GUTTER-CROWN) (NORTH TO PW-APRON-SHELF)>
+
+<ROOM PW-APRON-SHELF (IN ROOMS) (DESC "Apron Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The breeze smells of warm flour; the sill is colored orange by old brick dust. A felt stop lies beneath a loose flap. Paths lead south to Swallow Landing and east to Eaves Observatory.")
+ (SOUTH TO PW-SWALLOW-LANDING) (EAST TO PW-EAVES-OBSERVATORY)>
+
+; === DOWNSTREAM GARDENS ===
+
+<ROOM PW-SILL-OF-TWELVE-SAUCERS (IN ROOMS) (DESC "Sill of Twelve Saucers") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Twelve wet rings stain the stepped brick. A cracked saucer rocks on the lowest one. Paths lead north to Downpour Stair, east to Burrow Lookout, northwest to Bend Notice, and up to Thimble Rain Garden.")
+ (NORTH TO PW-DOWNPOUR-STAIR) (EAST TO PW-BURROW-LOOKOUT) (NW TO PW-BEND-NOTICE) (UP TO GARDEN)>
+
+<ROOM PW-DOWNPOUR-STAIR (IN ROOMS) (DESC "Downpour Stair") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Dry soil has left a tiny river delta on each wooden tread. A knotted grip is stretched beside the lowest step. Paths lead south to Sill of Twelve Saucers and up to Root Measure.")
+ (SOUTH TO PW-SILL-OF-TWELVE-SAUCERS) (UP TO PW-ROOT-MEASURE)>
+
+<ROOM PW-ROOT-MEASURE (IN ROOMS) (DESC "Root Measure") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The roots have pushed the bricks into a crooked grin. A white dipstick lies alongside the channel, smeared with brown to a sharp edge. Paths lead down to Downpour Stair and east to Lichen Dock.")
+ (DOWN TO PW-DOWNPOUR-STAIR) (EAST TO PW-LICHEN-DOCK)>
+
+<ROOM PW-LICHEN-DOCK (IN ROOMS) (DESC "Lichen Dock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Moss has drawn a green line around the small landing. A wooden float is tethered through a slit in the planking. Paths lead west to Root Measure and down to Runnel Fork.")
+ (WEST TO PW-ROOT-MEASURE) (DOWN TO PW-RUNNEL-FORK)>
+
+<ROOM PW-RUNNEL-FORK (IN ROOMS) (DESC "Runnel Fork") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A rusty stain splits in two across a limestone slab. A copper diverter tilts stiffly where the stripes part. Paths lead up to Lichen Dock and east to Slug Verge.")
+ (UP TO PW-LICHEN-DOCK) (EAST TO PW-SLUG-VERGE)>
+
+<ROOM PW-SLUG-VERGE (IN ROOMS) (DESC "Slug Verge") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Cooling stone pushes a damp smell out of the undergrowth. A shard footbridge holds itself just clear of a glistening trail. Paths lead west to Runnel Fork and south to Burrow Lookout.")
+ (WEST TO PW-RUNNEL-FORK) (SOUTH TO PW-BURROW-LOOKOUT)>
+
+<ROOM PW-BURROW-LOOKOUT (IN ROOMS) (DESC "Burrow Lookout") (FLAGS RLANDBIT ONBIT)
+ (LDESC "No water drops here, but a milky tide line wraps around the bole. A reed snorkel sticks out between two woody ridges. Paths lead north to Slug Verge, south to Droplet Kiln, and west to Sill of Twelve Saucers.")
+ (NORTH TO PW-SLUG-VERGE) (SOUTH TO PW-DROPLET-KILN) (WEST TO PW-SILL-OF-TWELVE-SAUCERS)>
+
+<ROOM PW-DROPLET-KILN (IN ROOMS) (DESC "Droplet Kiln") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A shelf of mist pots leaves silver dots on the cold plaster. An unglazed cup is still pale enough to show through. Paths lead north to Burrow Lookout and west to Web Toll.")
+ (NORTH TO PW-BURROW-LOOKOUT) (WEST TO PW-WEB-TOLL)>
+
+<ROOM PW-WEB-TOLL (IN ROOMS) (DESC "Web Toll") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Every board trembles when the wind hits the side. A spider ladder climbs from below to a dark knot in the railing. Paths lead east to Droplet Kiln and north to Flood Table.")
+ (EAST TO PW-DROPLET-KILN) (NORTH TO PW-FLOOD-TABLE)>
+
+<ROOM PW-FLOOD-TABLE (IN ROOMS) (DESC "Flood Table") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A layer of sand fits neatly between rounded rims. The carved divider makes a humped line in the upper half. Paths lead south to Web Toll and west to Bend Notice.")
+ (SOUTH TO PW-WEB-TOLL) (WEST TO PW-BEND-NOTICE)>
+
+<ROOM PW-BEND-NOTICE (IN ROOMS) (DESC "Bend Notice") (FLAGS RLANDBIT ONBIT)
+ (LDESC "During the dry spell, mud sank and left the lowest leaf hanging well above the bank. A tin notice is pegged into the grass. Paths lead east to Flood Table, south to Sundew Basin, and southeast to Sill of Twelve Saucers.")
+ (EAST TO PW-FLOOD-TABLE) (SOUTH TO PW-SUNDEW-BASIN) (SE TO PW-SILL-OF-TWELVE-SAUCERS)>
+
+<ROOM PW-SUNDEW-BASIN (IN ROOMS) (DESC "Sundew Basin") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A hooked leaf springs back when a breeze shakes the wall. Beside it, a tiny reservoir clicks between sun and shadow. Paths lead north to Bend Notice.")
+ (NORTH TO PW-BEND-NOTICE)>
+
+; === STEAM WORKS ===
+
+<ROOM PW-CINDER-VESTIBULE (IN ROOMS) (DESC "Cinder Vestibule") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A door-shaped square of baked clay makes the cellar warmer on one side. Beside it an ash poker leans in a thumbprint of soot. Paths lead west to Dough Ramp, north to Steam Balance, east to Kneading Ledge, and up to Steam Kitchen.")
+ (WEST TO PW-DOUGH-RAMP) (NORTH TO PW-STEAM-BALANCE) (EAST TO PW-KNEADING-LEDGE) (UP TO KITCHEN)>
+
+<ROOM PW-DOUGH-RAMP (IN ROOMS) (DESC "Dough Ramp") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A scatter of flour hides the slope until a fleck begins to roll. An oiled wheel turns in a bent track beneath the railing. Paths lead east to Cinder Vestibule and west to Loaf Laboratory.")
+ (EAST TO PW-CINDER-VESTIBULE) (WEST TO PW-LOAF-LABORATORY)>
+
+<ROOM PW-LOAF-LABORATORY (IN ROOMS) (DESC "Loaf Laboratory") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two loaves have risen to different heights under an old wire frame. A cooling plate has notes chalked into the baked-on flour. Paths lead east to Dough Ramp and north to Flue Fork.")
+ (EAST TO PW-DOUGH-RAMP) (NORTH TO PW-FLUE-FORK)>
+
+<ROOM PW-FLUE-FORK (IN ROOMS) (DESC "Flue Fork") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Water beads on one fork; the other limb dries as you watch. A bronze valve sits in the elbow, too cool to burn. Paths lead south to Loaf Laboratory and north to Butter Shelter.")
+ (SOUTH TO PW-LOAF-LABORATORY) (NORTH TO PW-BUTTER-SHELTER)>
+
+<ROOM PW-BUTTER-SHELTER (IN ROOMS) (DESC "Butter Shelter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Warm yellow light fills a snug recess. A linen curtain smells faintly of butter even when there is nothing behind it. Paths lead south to Flue Fork and east to Steam Balance.")
+ (SOUTH TO PW-FLUE-FORK) (EAST TO PW-STEAM-BALANCE)>
+
+<ROOM PW-STEAM-BALANCE (IN ROOMS) (DESC "Steam Balance") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A whisper follows every little twitch of the balance arm. Its glass bob is fogged only on one side. Paths lead west to Butter Shelter, east to Crumb Chute, north to Kettle Listening Stop, and south to Cinder Vestibule.")
+ (WEST TO PW-BUTTER-SHELTER) (EAST TO PW-CRUMB-CHUTE) (NORTH TO PW-KETTLE-LISTENING-STOP) (SOUTH TO PW-CINDER-VESTIBULE)>
+
+<ROOM PW-CRUMB-CHUTE (IN ROOMS) (DESC "Crumb Chute") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Sloping boards rattle like dried rice. Two spilled seeds are held fast in a wire sieve at the bottom. Paths lead west to Steam Balance and south to Proofing Gallery.")
+ (WEST TO PW-STEAM-BALANCE) (SOUTH TO PW-PROOFING-GALLERY)>
+
+<ROOM PW-PROOFING-GALLERY (IN ROOMS) (DESC "Proofing Gallery") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The handrail vibrates until you let it go. A rubber gasket lies partly separated from the quiet flue. Paths lead north to Crumb Chute and south to Kneading Ledge.")
+ (NORTH TO PW-CRUMB-CHUTE) (SOUTH TO PW-KNEADING-LEDGE)>
+
+<ROOM PW-KNEADING-LEDGE (IN ROOMS) (DESC "Kneading Ledge") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The sill carries the dull shine of many clean palms. A notched paddle rests flat enough to be a bench for one person. Paths lead north to Proofing Gallery, east to Silver Coil, and west to Cinder Vestibule.")
+ (NORTH TO PW-PROOFING-GALLERY) (EAST TO PW-SILVER-COIL) (WEST TO PW-CINDER-VESTIBULE)>
+
+<ROOM PW-SILVER-COIL (IN ROOMS) (DESC "Silver Coil") (FLAGS RLANDBIT ONBIT)
+ (LDESC "One pipe sounds exactly like a kettle being taken off the fire. The silver coil is cold enough to make your fingers tingle. Paths lead west to Kneading Ledge and north to Test Oven.")
+ (WEST TO PW-KNEADING-LEDGE) (NORTH TO PW-TEST-OVEN)>
+
+<ROOM PW-TEST-OVEN (IN ROOMS) (DESC "Test Oven") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The front bricks still feel soft in the dark. A striped oven door has two small catches: one for baking and one for venting. Paths lead south to Silver Coil and northwest to Kettle Listening Stop.")
+ (SOUTH TO PW-SILVER-COIL) (NW TO PW-KETTLE-LISTENING-STOP)>
+
+<ROOM PW-KETTLE-LISTENING-STOP (IN ROOMS) (DESC "Kettle Listening Stop") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A far kettle warms the rail one inch at a time. A wooden cup, upside down over a tiny pipe, catches a rattle. Paths lead southeast to Test Oven and south to Steam Balance.")
+ (SE TO PW-TEST-OVEN) (SOUTH TO PW-STEAM-BALANCE)>
+
+; === WRONG FORECASTS ARCHIVE ===
+
+<ROOM PW-INTAKE-RAIL (IN ROOMS) (DESC "Intake Rail") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The brass rail is greasy at the height of a child's hands and sparkling anywhere higher. A folded intake form has nowhere to sign for a cloud. Paths lead east to Unmailed Tray, northwest to Quiet Index, south to Footnote Press, southwest to Proof Bench, and down to Folded Yesterday Archive.")
+ (EAST TO PW-UNMAILED-TRAY) (NW TO PW-QUIET-INDEX) (SOUTH TO PW-FOOTNOTE-PRESS) (SW TO PW-PROOF-BENCH) (DOWN TO ARCHIVE)>
+
+<ROOM PW-UNMAILED-TRAY (IN ROOMS) (DESC "Unmailed Tray") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A rusted key has stained a ring into the wood. Three rejected slips bow around it in an unmailed tray. Paths lead west to Intake Rail and north to Carbon Stair.")
+ (WEST TO PW-INTAKE-RAIL) (NORTH TO PW-CARBON-STAIR)>
+
+<ROOM PW-CARBON-STAIR (IN ROOMS) (DESC "Carbon Stair") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Black dust comes off on the edge of your cuff. A wax carbon sheet sticks to the underboard of the stair. Paths lead south to Unmailed Tray and east to Watermark Well.")
+ (SOUTH TO PW-UNMAILED-TRAY) (EAST TO PW-WATERMARK-WELL)>
+
+<ROOM PW-WATERMARK-WELL (IN ROOMS) (DESC "Watermark Well") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A hanging lamp makes the windowsill look much closer than it is. A frosted viewing pane shines from below the sloped floor. Paths lead west to Carbon Stair and up to Weight Shelf.")
+ (WEST TO PW-CARBON-STAIR) (UP TO PW-WEIGHT-SHELF)>
+
+<ROOM PW-WEIGHT-SHELF (IN ROOMS) (DESC "Weight Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The unsupported end of a wooden shelf pulls down like a lip. A clay paperweight is shaped like a tiny thunderhead. Paths lead down to Watermark Well and west to Typeset Cage.")
+ (DOWN TO PW-WATERMARK-WELL) (WEST TO PW-TYPESET-CAGE)>
+
+<ROOM PW-TYPESET-CAGE (IN ROOMS) (DESC "Typeset Cage") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Steel letters tap the little cage each time the wind changes. A crooked letter lies face down on the inkless felt. Paths lead east to Weight Shelf and west to Unissued Shelf.")
+ (EAST TO PW-WEIGHT-SHELF) (WEST TO PW-UNISSUED-SHELF)>
+
+<ROOM PW-UNISSUED-SHELF (IN ROOMS) (DESC "Unissued Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The shelves are dustiest in the spaces between covers. A blank spine has no corner mark at all, not even a year. Paths lead east to Typeset Cage and down to Quiet Index.")
+ (EAST TO PW-TYPESET-CAGE) (DOWN TO PW-QUIET-INDEX)>
+
+<ROOM PW-QUIET-INDEX (IN ROOMS) (DESC "Quiet Index") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Paper tabs rasp softly against one another in the dark. A fringe index card has a new notch at the top. Paths lead up to Unissued Shelf, south to High Witness Shelf, and southeast to Intake Rail.")
+ (UP TO PW-UNISSUED-SHELF) (SOUTH TO PW-HIGH-WITNESS-SHELF) (SE TO PW-INTAKE-RAIL)>
+
+<ROOM PW-HIGH-WITNESS-SHELF (IN ROOMS) (DESC "High Witness Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A box has been slid back against the far wall above eye level. A child's wool bookmark hangs just far enough to reach. Paths lead north to Quiet Index and west to Footnote Press.")
+ (NORTH TO PW-QUIET-INDEX) (WEST TO PW-FOOTNOTE-PRESS)>
+
+<ROOM PW-FOOTNOTE-PRESS (IN ROOMS) (DESC "Footnote Press") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The printing plate is colder than the table by almost a hand. A little ink roller lies across a cork rest. Paths lead east to High Witness Shelf, up to Correction Slot, and north to Intake Rail.")
+ (EAST TO PW-HIGH-WITNESS-SHELF) (UP TO PW-CORRECTION-SLOT) (NORTH TO PW-INTAKE-RAIL)>
+
+<ROOM PW-CORRECTION-SLOT (IN ROOMS) (DESC "Correction Slot") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A narrow slot breathes cool air onto the palms of anyone standing near it. Its brass catch is worn into a crescent. Paths lead down to Footnote Press and west to Proof Bench.")
+ (DOWN TO PW-FOOTNOTE-PRESS) (WEST TO PW-PROOF-BENCH)>
+
+<ROOM PW-PROOF-BENCH (IN ROOMS) (DESC "Proof Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The edge of the seat is threaded with a comb of splinters. A damp broadsheet dries with two blank inches down the middle. Paths lead east to Correction Slot and northeast to Intake Rail.")
+ (EAST TO PW-CORRECTION-SLOT) (NE TO PW-INTAKE-RAIL)>
+
+; === QUIET AIR GROUNDS ===
+
+<ROOM PW-HUSH-WALK (IN ROOMS) (DESC "Hush Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The air at your feet is warmer than the air above your hat. A wool line separates the shallow shelter from the path. Paths lead south to Sleeping Rail, north to Shelter Kitchenette, east to Caesura Arch, west to West Blanket Stop, and down to Cloud Hollow.")
+ (SOUTH TO PW-SLEEPING-RAIL) (NORTH TO PW-SHELTER-KITCHENETTE) (EAST TO PW-CAESURA-ARCH) (WEST TO PW-WEST-BLANKET-STOP) (DOWN TO HOLLOW)>
+
+<ROOM PW-SLEEPING-RAIL (IN ROOMS) (DESC "Sleeping Rail") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The underside of the railing is dark with old steam, but the top is dry. A shallow hush cup hanging from it has a false bottom. Paths lead north to Hush Walk and east to Cot Alcove.")
+ (NORTH TO PW-HUSH-WALK) (EAST TO PW-COT-ALCOVE)>
+
+<ROOM PW-COT-ALCOVE (IN ROOMS) (DESC "Cot Alcove") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A shape the size of a sleeve looks like a sleeping person until it turns in the breeze. A quilt tally is stitched into a low rail. Paths lead west to Sleeping Rail and up to Paper Weather Theater.")
+ (WEST TO PW-SLEEPING-RAIL) (UP TO PW-PAPER-WEATHER-THEATER)>
+
+<ROOM PW-PAPER-WEATHER-THEATER (IN ROOMS) (DESC "Paper Weather Theater") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Shadows move when the paper scenery curls, not when the sun does. A miniature drum is tied underneath a stage. Paths lead down to Cot Alcove and west to Shade Frame.")
+ (DOWN TO PW-COT-ALCOVE) (WEST TO PW-SHADE-FRAME)>
+
+<ROOM PW-SHADE-FRAME (IN ROOMS) (DESC "Shade Frame") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Leaves send a tremor across the ground. A quiet canopy folds against the square edge of its frame. Paths lead east to Paper Weather Theater and north to Soft Knock Stop.")
+ (EAST TO PW-PAPER-WEATHER-THEATER) (NORTH TO PW-SOFT-KNOCK-STOP)>
+
+<ROOM PW-SOFT-KNOCK-STOP (IN ROOMS) (DESC "Soft Knock Stop") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The path gives a little inward under a damp step. A cork knocker hangs where a tall child can reach it. Paths lead south to Shade Frame and east to Rain Mantel.")
+ (SOUTH TO PW-SHADE-FRAME) (EAST TO PW-RAIN-MANTEL)>
+
+<ROOM PW-RAIN-MANTEL (IN ROOMS) (DESC "Rain Mantel") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Cool air falls from an overhanging slab as though it were liquid. A dry mirror doesn't quite reflect enough to show your face. Paths lead west to Soft Knock Stop and down to Caesura Arch.")
+ (WEST TO PW-SOFT-KNOCK-STOP) (DOWN TO PW-CAESURA-ARCH)>
+
+<ROOM PW-CAESURA-ARCH (IN ROOMS) (DESC "Caesura Arch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "One wet step is separated from the rest by a white chalk stripe. A chalk mark rests just on the dry side. Paths lead up to Rain Mantel, north to Pairing Place, and west to Hush Walk.")
+ (UP TO PW-RAIN-MANTEL) (NORTH TO PW-PAIRING-PLACE) (WEST TO PW-HUSH-WALK)>
+
+<ROOM PW-PAIRING-PLACE (IN ROOMS) (DESC "Pairing Place") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Something on the hill squeals once and settles. The oak slider on a window moves with two hands, not one big hand. Paths lead south to Caesura Arch and west to Shelter Kitchenette.")
+ (SOUTH TO PW-CAESURA-ARCH) (WEST TO PW-SHELTER-KITCHENETTE)>
+
+<ROOM PW-SHELTER-KITCHENETTE (IN ROOMS) (DESC "Shelter Kitchenette") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A row of empty pegs is warm against the back of your wrist. A chipped teapot rocks in a little soot-dark circle. Paths lead east to Pairing Place, west to Consent Board, and south to Hush Walk.")
+ (EAST TO PW-PAIRING-PLACE) (WEST TO PW-CONSENT-BOARD) (SOUTH TO PW-HUSH-WALK)>
+
+<ROOM PW-CONSENT-BOARD (IN ROOMS) (DESC "Consent Board") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two drawings of clouds face each other across a gap. The green name peg on the ledge has no assigned hole. Paths lead east to Shelter Kitchenette and south to West Blanket Stop.")
+ (EAST TO PW-SHELTER-KITCHENETTE) (SOUTH TO PW-WEST-BLANKET-STOP)>
+
+<ROOM PW-WEST-BLANKET-STOP (IN ROOMS) (DESC "West Blanket Stop") (FLAGS RLANDBIT ONBIT)
+ (LDESC "You can feel people shifting through the grass before you see where they sit. A patched blanket has a space cut to fit around a small tree. Paths lead north to Consent Board and east to Hush Walk.")
+ (NORTH TO PW-CONSENT-BOARD) (EAST TO PW-HUSH-WALK)>
+
+
+; === FIXTURES: BUREAU FIELD ROUTES ===
+
+; === ROOF DISPATCH FIXTURES ===
+
+<OBJECT PW-TIN-PENNANT (IN PW-GUTTER-CROWN) (DESC "tin pennant")
+ (SYNONYM FLAG PENNANT STREAMER) (ADJECTIVE TIN)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-TIN-PENNANT-F)>
+
+<OBJECT PW-ROOF-SPYGLASS (IN PW-EAVES-OBSERVATORY) (DESC "roof spyglass")
+ (SYNONYM SCOPE SPYGLASS TELESCOPE) (ADJECTIVE ROOF)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-ROOF-SPYGLASS-F)>
+
+<OBJECT PW-WICKER-POUCH (IN PW-PIGEON-POST) (DESC "wicker pouch")
+ (SYNONYM BAG POUCH SATCHEL) (ADJECTIVE WICKER)
+ (FLAGS NDESCBIT) (INTERACTIONS "search") (ACTION PW-WICKER-POUCH-F)>
+
+<OBJECT PW-COPPER-DISH (IN PW-ECHO-CORNICE) (DESC "copper dish")
+ (SYNONYM BOWL DISH EAR) (ADJECTIVE COPPER)
+ (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION PW-COPPER-DISH-F)>
+
+<OBJECT PW-DOUBLE-POINTER (IN PW-VANE-NEEDLEHOUSE) (DESC "double pointer")
+ (SYNONYM MARKER POINTER) (ADJECTIVE DOUBLE)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-DOUBLE-POINTER-F)>
+
+<OBJECT PW-WOODEN-WEDGE (IN PW-SKYLIGHT-TURN) (DESC "wooden wedge")
+ (SYNONYM CHOCK SHIM WEDGE) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION PW-WOODEN-WEDGE-F)>
+
+<OBJECT PW-ORANGE-BRIDLE (IN PW-KITE-LOFT) (DESC "orange bridle")
+ (SYNONYM BRIDLE HARNESS LOOP) (ADJECTIVE ORANGE)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION PW-ORANGE-BRIDLE-F)>
+
+<OBJECT PW-GREEN-STAMP (IN PW-ROOF-SIGNAL-DESK) (DESC "green stamp")
+ (SYNONYM DIE SEAL STAMP) (ADJECTIVE GREEN)
+ (FLAGS NDESCBIT) (INTERACTIONS "press") (ACTION PW-GREEN-STAMP-F)>
+
+<OBJECT PW-LEAD-SILL (IN PW-GULL-STEP) (DESC "lead sill")
+ (SYNONYM LEDGE SILL THRESHOLD) (ADJECTIVE LEAD)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION PW-LEAD-SILL-F)>
+
+<OBJECT PW-BLACK-LINK (IN PW-QUIET-SERVICE-WALK) (DESC "black link")
+ (SYNONYM CHAIN LINK RING) (ADJECTIVE BLACK)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION PW-BLACK-LINK-F)>
+
+<OBJECT PW-REED-MAT (IN PW-SWALLOW-LANDING) (DESC "reed mat")
+ (SYNONYM MAT PAD RUG) (ADJECTIVE REED)
+ (FLAGS NDESCBIT) (INTERACTIONS "move") (ACTION PW-REED-MAT-F)>
+
+<OBJECT PW-FELT-STOP (IN PW-APRON-SHELF) (DESC "felt stop")
+ (SYNONYM BUFFER CUSHION STOP) (ADJECTIVE FELT)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION PW-FELT-STOP-F)>
+
+; === DOWNSTREAM GARDENS FIXTURES ===
+
+<OBJECT PW-CRACKED-SAUCER (IN PW-SILL-OF-TWELVE-SAUCERS) (DESC "cracked saucer")
+ (SYNONYM DISH PLATE SAUCER) (ADJECTIVE CRACKED)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-CRACKED-SAUCER-F)>
+
+<OBJECT PW-KNOTTED-GRIP (IN PW-DOWNPOUR-STAIR) (DESC "knotted grip")
+ (SYNONYM CORD GRIP ROPE) (ADJECTIVE KNOTTED)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION PW-KNOTTED-GRIP-F)>
+
+<OBJECT PW-WHITE-DIPSTICK (IN PW-ROOT-MEASURE) (DESC "white dipstick")
+ (SYNONYM DIPSTICK GAUGE RULE) (ADJECTIVE WHITE)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION PW-WHITE-DIPSTICK-F)>
+
+<OBJECT PW-WOODEN-FLOAT (IN PW-LICHEN-DOCK) (DESC "wooden float")
+ (SYNONYM BUOY CORK FLOAT) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION PW-WOODEN-FLOAT-F)>
+
+<OBJECT PW-COPPER-DIVERTER (IN PW-RUNNEL-FORK) (DESC "copper diverter")
+ (SYNONYM BAFFLE DIVERTER SCOOP) (ADJECTIVE COPPER)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-COPPER-DIVERTER-F)>
+
+<OBJECT PW-SHARD-FOOTBRIDGE (IN PW-SLUG-VERGE) (DESC "shard footbridge")
+ (SYNONYM BRIDGE FOOTBRIDGE TILE) (ADJECTIVE SHARD)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION PW-SHARD-FOOTBRIDGE-F)>
+
+<OBJECT PW-REED-SNORKEL (IN PW-BURROW-LOOKOUT) (DESC "reed snorkel")
+ (SYNONYM PIPE SNORKEL TUBE) (ADJECTIVE REED)
+ (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION PW-REED-SNORKEL-F)>
+
+<OBJECT PW-UNGLAZED-CUP (IN PW-DROPLET-KILN) (DESC "unglazed cup")
+ (SYNONYM CUP JAR) (ADJECTIVE UNGLAZED)
+ (FLAGS NDESCBIT) (INTERACTIONS "smell") (ACTION PW-UNGLAZED-CUP-F)>
+
+<OBJECT PW-SPIDER-LADDER (IN PW-WEB-TOLL) (DESC "spider ladder")
+ (SYNONYM LADDER RUNGS WEB) (ADJECTIVE SPIDER)
+ (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION PW-SPIDER-LADDER-F)>
+
+<OBJECT PW-CARVED-DIVIDER (IN PW-FLOOD-TABLE) (DESC "carved divider")
+ (SYNONYM BANK DAM DIVIDER) (ADJECTIVE CARVED)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION PW-CARVED-DIVIDER-F)>
+
+<OBJECT PW-TIN-NOTICE (IN PW-BEND-NOTICE) (DESC "tin notice")
+ (SYNONYM BOARD NOTICE PLACARD SIGN) (ADJECTIVE TIN)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "raise,read") (ACTION PW-TIN-NOTICE-F)>
+
+<OBJECT PW-TINY-RESERVOIR (IN PW-SUNDEW-BASIN) (DESC "tiny reservoir")
+ (SYNONYM BARREL RESERVOIR TANK) (ADJECTIVE TINY)
+ (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION PW-TINY-RESERVOIR-F)>
+
+; === STEAM WORKS FIXTURES ===
+
+<OBJECT PW-ASH-POKER (IN PW-CINDER-VESTIBULE) (DESC "ash poker")
+ (SYNONYM IRON POKER ROD) (ADJECTIVE ASH)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION PW-ASH-POKER-F)>
+
+<OBJECT PW-OILED-WHEEL (IN PW-DOUGH-RAMP) (DESC "oiled wheel")
+ (SYNONYM CASTER ROLLER WHEEL) (ADJECTIVE OILED)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-OILED-WHEEL-F)>
+
+<OBJECT PW-COOLING-PLATE (IN PW-LOAF-LABORATORY) (DESC "cooling plate")
+ (SYNONYM PLAQUE PLATE TRAY) (ADJECTIVE COOLING)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION PW-COOLING-PLATE-F)>
+
+<OBJECT PW-BRONZE-VALVE (IN PW-FLUE-FORK) (DESC "bronze valve")
+ (SYNONYM LEVER STOPCOCK VALVE) (ADJECTIVE BRONZE)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-BRONZE-VALVE-F)>
+
+<OBJECT PW-LINEN-CURTAIN (IN PW-BUTTER-SHELTER) (DESC "linen curtain")
+ (SYNONYM CURTAIN DRAPE SCREEN) (ADJECTIVE LINEN)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION PW-LINEN-CURTAIN-F)>
+
+<OBJECT PW-GLASS-BOB (IN PW-STEAM-BALANCE) (DESC "glass bob")
+ (SYNONYM BOB PLUMB WEIGHT) (ADJECTIVE GLASS)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-GLASS-BOB-F)>
+
+<OBJECT PW-WIRE-SIEVE (IN PW-CRUMB-CHUTE) (DESC "wire sieve")
+ (SYNONYM MESH SIEVE STRAINER) (ADJECTIVE WIRE)
+ (FLAGS NDESCBIT) (INTERACTIONS "move") (ACTION PW-WIRE-SIEVE-F)>
+
+<OBJECT PW-RUBBER-GASKET (IN PW-PROOFING-GALLERY) (DESC "rubber gasket")
+ (SYNONYM GASKET SEAL WASHER) (ADJECTIVE RUBBER)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION PW-RUBBER-GASKET-F)>
+
+<OBJECT PW-NOTCHED-PADDLE (IN PW-KNEADING-LEDGE) (DESC "notched paddle")
+ (SYNONYM BLADE PADDLE SPATULA) (ADJECTIVE NOTCHED)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION PW-NOTCHED-PADDLE-F)>
+
+<OBJECT PW-SILVER-COIL-FIXTURE (IN PW-SILVER-COIL) (DESC "silver coil")
+ (SYNONYM COIL HELIX SPRING) (ADJECTIVE SILVER)
+ (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION PW-SILVER-COIL-FIXTURE-F)>
+
+<OBJECT PW-STRIPED-OVEN-DOOR (IN PW-TEST-OVEN) (DESC "striped oven door")
+ (SYNONYM DOOR HATCH OVEN) (ADJECTIVE OVEN STRIPED)
+ (FLAGS NDESCBIT DOORBIT) (INTERACTIONS "open") (ACTION PW-STRIPED-OVEN-DOOR-F)>
+
+<OBJECT PW-WOODEN-CUP (IN PW-KETTLE-LISTENING-STOP) (DESC "wooden cup")
+ (SYNONYM CUP MUG VESSEL) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (INTERACTIONS "lift") (ACTION PW-WOODEN-CUP-F)>
+
+; === WRONG FORECASTS ARCHIVE FIXTURES ===
+
+<OBJECT PW-FOLDED-INTAKE-FORM (IN PW-INTAKE-RAIL) (DESC "folded intake form")
+ (SYNONYM FORM SHEET) (ADJECTIVE FOLDED INTAKE)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION PW-FOLDED-INTAKE-FORM-F)>
+
+<OBJECT PW-UNMAILED-TRAY-FIXTURE (IN PW-UNMAILED-TRAY) (DESC "unmailed tray")
+ (SYNONYM BASKET SORTER TRAY) (ADJECTIVE UNMAILED)
+ (FLAGS NDESCBIT) (INTERACTIONS "search") (ACTION PW-UNMAILED-TRAY-FIXTURE-F)>
+
+<OBJECT PW-WAX-CARBON-SHEET (IN PW-CARBON-STAIR) (DESC "wax carbon sheet")
+ (SYNONYM CARBON PAGE SHEET) (ADJECTIVE CARBON WAX)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION PW-WAX-CARBON-SHEET-F)>
+
+<OBJECT PW-FROSTED-VIEWING-PANE (IN PW-WATERMARK-WELL) (DESC "frosted viewing pane")
+ (SYNONYM GLASS PANE SCREEN) (ADJECTIVE FROSTED VIEWING)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-FROSTED-VIEWING-PANE-F)>
+
+<OBJECT PW-CLAY-PAPERWEIGHT (IN PW-WEIGHT-SHELF) (DESC "clay paperweight")
+ (SYNONYM PAPERWEIGHT WEIGHT) (ADJECTIVE CLAY)
+ (FLAGS NDESCBIT) (INTERACTIONS "lift") (ACTION PW-CLAY-PAPERWEIGHT-F)>
+
+<OBJECT PW-CROOKED-LETTER (IN PW-TYPESET-CAGE) (DESC "crooked letter")
+ (SYNONYM LETTER SORT TYPE) (ADJECTIVE CROOKED)
+ (FLAGS NDESCBIT) (INTERACTIONS "press") (ACTION PW-CROOKED-LETTER-F)>
+
+<OBJECT PW-BLANK-SPINE (IN PW-UNISSUED-SHELF) (DESC "blank spine")
+ (SYNONYM BINDER LEDGER SPINE) (ADJECTIVE BLANK)
+ (FLAGS NDESCBIT DOORBIT) (INTERACTIONS "open") (ACTION PW-BLANK-SPINE-F)>
+
+<OBJECT PW-FRINGE-INDEX-CARD (IN PW-QUIET-INDEX) (DESC "fringe index card")
+ (SYNONYM CARD INDEX TAB) (ADJECTIVE FRINGE INDEX)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION PW-FRINGE-INDEX-CARD-F)>
+
+<OBJECT PW-WOOL-BOOKMARK (IN PW-HIGH-WITNESS-SHELF) (DESC "wool bookmark")
+ (SYNONYM BOOKMARK RIBBON TASSEL) (ADJECTIVE WOOL)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION PW-WOOL-BOOKMARK-F)>
+
+<OBJECT PW-INK-ROLLER (IN PW-FOOTNOTE-PRESS) (DESC "ink roller")
+ (SYNONYM BRAYER CYLINDER ROLLER) (ADJECTIVE INK)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-INK-ROLLER-F)>
+
+<OBJECT PW-BRASS-CATCH (IN PW-CORRECTION-SLOT) (DESC "brass catch")
+ (SYNONYM CATCH LATCH SLOT) (ADJECTIVE BRASS)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION PW-BRASS-CATCH-F)>
+
+<OBJECT PW-DAMP-BROADSHEET (IN PW-PROOF-BENCH) (DESC "damp broadsheet")
+ (SYNONYM BROADSHEET NEWSPAPER PRINT) (ADJECTIVE DAMP)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION PW-DAMP-BROADSHEET-F)>
+
+; === QUIET AIR GROUNDS FIXTURES ===
+
+<OBJECT PW-WOOL-LINE (IN PW-HUSH-WALK) (DESC "wool line")
+ (SYNONYM BARRIER CORD LINE) (ADJECTIVE WOOL)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION PW-WOOL-LINE-F)>
+
+<OBJECT PW-SHALLOW-HUSH-CUP (IN PW-SLEEPING-RAIL) (DESC "shallow hush cup")
+ (SYNONYM CUP SAUCER) (ADJECTIVE HUSH SHALLOW)
+ (FLAGS NDESCBIT) (INTERACTIONS "listen") (ACTION PW-SHALLOW-HUSH-CUP-F)>
+
+<OBJECT PW-QUILT-TALLY (IN PW-COT-ALCOVE) (DESC "quilt tally")
+ (SYNONYM PATCH QUILT TALLY) (ADJECTIVE QUILT)
+ (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION PW-QUILT-TALLY-F)>
+
+<OBJECT PW-MINIATURE-DRUM (IN PW-PAPER-WEATHER-THEATER) (DESC "miniature drum")
+ (SYNONYM DRUM HIDE) (ADJECTIVE MINIATURE)
+ (FLAGS NDESCBIT) (INTERACTIONS "knock") (ACTION PW-MINIATURE-DRUM-F)>
+
+<OBJECT PW-QUIET-CANOPY (IN PW-SHADE-FRAME) (DESC "quiet canopy")
+ (SYNONYM AWNING CANOPY SHADE) (ADJECTIVE QUIET)
+ (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION PW-QUIET-CANOPY-F)>
+
+<OBJECT PW-CORK-KNOCKER (IN PW-SOFT-KNOCK-STOP) (DESC "cork knocker")
+ (SYNONYM KNOCKER STRIKER) (ADJECTIVE CORK)
+ (FLAGS NDESCBIT) (INTERACTIONS "knock") (ACTION PW-CORK-KNOCKER-F)>
+
+<OBJECT PW-DRY-MIRROR (IN PW-RAIN-MANTEL) (DESC "dry mirror")
+ (SYNONYM MIRROR REFLECTOR) (ADJECTIVE DRY)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION PW-DRY-MIRROR-F)>
+
+<OBJECT PW-CHALK-MARK (IN PW-CAESURA-ARCH) (DESC "chalk mark")
+ (SYNONYM MARK PAUSE STRIPE) (ADJECTIVE CHALK)
+ (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION PW-CHALK-MARK-F)>
+
+<OBJECT PW-OAK-SLIDER (IN PW-PAIRING-PLACE) (DESC "oak slider")
+ (SYNONYM SHUTTER SLIDER) (ADJECTIVE OAK)
+ (FLAGS NDESCBIT) (INTERACTIONS "push") (ACTION PW-OAK-SLIDER-F)>
+
+<OBJECT PW-CHIPPED-TEAPOT (IN PW-SHELTER-KITCHENETTE) (DESC "chipped teapot")
+ (SYNONYM KETTLE POT TEAPOT) (ADJECTIVE CHIPPED)
+ (FLAGS NDESCBIT) (INTERACTIONS "smell") (ACTION PW-CHIPPED-TEAPOT-F)>
+
+<OBJECT PW-GREEN-NAME-PEG (IN PW-CONSENT-BOARD) (DESC "green name peg")
+ (SYNONYM PEG PIN) (ADJECTIVE GREEN NAME)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-GREEN-NAME-PEG-F)>
+
+<OBJECT PW-PATCHED-BLANKET (IN PW-WEST-BLANKET-STOP) (DESC "patched blanket")
+ (SYNONYM BLANKET COVER THROW) (ADJECTIVE PATCHED)
+ (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION PW-PATCHED-BLANKET-F)>

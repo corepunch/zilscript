@@ -38,9 +38,10 @@
 ; === ROOMS ===
 
 <ROOM SANITARIUM-GATE
+ (SOUTH TO BH-TICKET-LODGE)
       (IN ROOMS)
       (DESC "Sanitarium Gate")
-      (LDESC "You are standing at the gates of Blackwood Sanitarium. The rusted iron gates hang open. A brass plaque has worked loose at one corner. Crows crowd the dead oak beside it without making a sound. The gravel path stops here; the way in lies open to the north, under rows of black windows.")
+      (LDESC "You are standing at the gates of Blackwood Sanitarium. The rusted iron gates hang open. A brass plaque has worked loose at one corner. Crows crowd the dead oak beside it without making a sound. The gravel path enters the building north, under rows of black windows. The old service road goes south to a ticket lodge.")
       (NORTH TO SANITARIUM-ENTRANCE)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL SANITARIUM-BUILDING DEAD-OAK-TREE)>
@@ -168,9 +169,10 @@
       (VALUE 5)>
 
 <ROOM OBSERVATION-DECK
+ (UP TO BH-EXAMINATION-ANNEX)
       (IN ROOMS)
       (DESC "Observation Deck")
-      (LDESC "You are on the observation deck, a long, narrow room where the doctors once watched their treatments. A one-way mirror fills one side of it, and a narrow desk runs beneath it, worn smooth along its edge. Stone stairs lead down to the west, and a door to the north opens into the administrative wing.")
+      (LDESC "You are on the observation deck, a long, narrow room where the doctors once watched their treatments. A one-way mirror fills one side of it, and a narrow desk runs beneath it, worn smooth along its edge. Stone stairs lead down to the west, a door north opens into the administrative wing, and a maintenance ladder goes up to an examination annex.")
       (WEST PER UNLIT-STAIRWAY)
       (NORTH TO ADMINISTRATIVE-WING)
       (FLAGS RLANDBIT ONBIT)>
@@ -193,9 +195,10 @@
       (FLAGS RLANDBIT ONBIT)>
 
 <ROOM STAFF-QUARTERS
+ (UP TO BH-LAUNDRY-PORCH)
       (IN ROOMS)
       (DESC "Staff Quarters")
-      (LDESC "These are the staff quarters, where the night nurses slept between their rounds. Narrow iron beds stand in two rows, stripped down to their springs, and a bank of dented lockers leans crookedly at the far end. The cafeteria is west, the night office east, and the administrative wing south.")
+      (LDESC "These are the staff quarters, where the night nurses slept between their rounds. Narrow iron beds stand in two rows, stripped down to their springs, and a bank of dented lockers leans crookedly at the far end. The cafeteria is west, the night office east, and the administrative wing south. A set of worn stairs goes up to the laundry porch.")
       (SOUTH TO ADMINISTRATIVE-WING)
       (WEST TO CAFETERIA)
       (EAST TO NIGHT-OFFICE)
@@ -210,6 +213,7 @@
       (FLAGS RLANDBIT ONBIT)>
 
 <ROOM OVERGROWN-GARDEN
+ (DOWN TO BH-SUNDIAL-WALK)
       (IN ROOMS)
       (DESC "Overgrown Garden")
       (ACTION OVERGROWN-GARDEN-FCN)
@@ -227,6 +231,280 @@
       (FLAGS RLANDBIT ONBIT)
       (VALUE 15)
       (GLOBAL TOPIC-MORDECAI TOPIC-TREATMENT TOPIC-IDENTITY TOPIC-SANITARIUM TOPIC-CHAPEL)>
+
+; === Service road, workrooms, and gardens ===
+
+<ROOM BH-TICKET-LODGE
+ (IN ROOMS) (DESC "Ticket Lodge") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The old road widens under a pitched ticket roof. A stamped brass rail runs through the little hatch. Paths: east to Vehicle Wash; south to Waiting Shelter; north to Sanitarium Gate.")
+ (EAST TO BH-VEHICLE-WASH)
+ (SOUTH TO BH-WAITING-SHELTER)
+ (NORTH TO SANITARIUM-GATE)>
+
+<ROOM BH-VEHICLE-WASH
+ (IN ROOMS) (DESC "Vehicle Wash") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The wash drain has gathered leaves in the exact shape of a wheel. A metal trough is welded to the side. Paths: west to Ticket Lodge; east to Covered Walk; south to Lamp Niche.")
+ (WEST TO BH-TICKET-LODGE)
+ (EAST TO BH-COVERED-WALK)
+ (SOUTH TO BH-LAMP-NICHE)>
+
+<ROOM BH-COVERED-WALK
+ (IN ROOMS) (DESC "Covered Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A canvas hood has caught on a rusty hook high enough for a conductor's hand. Paths: west to Vehicle Wash; south to Stile Yard.")
+ (WEST TO BH-VEHICLE-WASH)
+ (SOUTH TO BH-STILE-YARD)>
+
+<ROOM BH-WAITING-SHELTER
+ (IN ROOMS) (DESC "Waiting Shelter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "There is room to turn a wheelchair between the seats. The nearer oak bench has a handspan of bare wood at one end. Paths: east to Lamp Niche; north to Ticket Lodge; south to Porter's Booth.")
+ (EAST TO BH-LAMP-NICHE)
+ (NORTH TO BH-TICKET-LODGE)
+ (SOUTH TO BH-PORTER-S-BOOTH)>
+
+<ROOM BH-LAMP-NICHE
+ (IN ROOMS) (DESC "Lamp Niche") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Soot marks a long rectangle above a square glass lantern. Paths: west to Waiting Shelter; east to Stile Yard; north to Vehicle Wash.")
+ (WEST TO BH-WAITING-SHELTER)
+ (EAST TO BH-STILE-YARD)
+ (NORTH TO BH-VEHICLE-WASH)>
+
+<ROOM BH-STILE-YARD
+ (IN ROOMS) (DESC "Stile Yard") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The upright of the boundary stile is smooth except for an iron counter set into the wood. Paths: west to Lamp Niche; north to Covered Walk; south to Boundary Bell.")
+ (WEST TO BH-LAMP-NICHE)
+ (NORTH TO BH-COVERED-WALK)
+ (SOUTH TO BH-BOUNDARY-BELL)>
+
+<ROOM BH-PORTER-S-BOOTH
+ (IN ROOMS) (DESC "Porter's Booth") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A small book sits open under a stone to keep its pages down. Paths: east to Stable Store; north to Waiting Shelter; south to Wood Pile.")
+ (EAST TO BH-STABLE-STORE)
+ (NORTH TO BH-WAITING-SHELTER)
+ (SOUTH TO BH-WOOD-PILE)>
+
+<ROOM BH-STABLE-STORE
+ (IN ROOMS) (DESC "Stable Store") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Someone left a coil of string on the peg that has a dent beneath it. Paths: west to Porter's Booth; east to Boundary Bell; down to Sewing Room.")
+ (WEST TO BH-PORTER-S-BOOTH)
+ (EAST TO BH-BOUNDARY-BELL)
+ (DOWN TO BH-SEWING-ROOM)>
+
+<ROOM BH-BOUNDARY-BELL
+ (IN ROOMS) (DESC "Boundary Bell") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Buddleia has grown into the mouth of the boundary bell, and long fingers of it brush the clapper in the wind. Paths: west to Stable Store; north to Stile Yard; northeast to Wood Pile.")
+ (WEST TO BH-STABLE-STORE)
+ (NORTH TO BH-STILE-YARD)
+ (NE TO BH-WOOD-PILE)>
+
+<ROOM BH-WOOD-PILE
+ (IN ROOMS) (DESC "Wood Pile") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Lengths of rain-dark timber lie under the narrow overhang, held clear of the ground by a wooden block. Paths: north to Porter's Booth; southwest to Boundary Bell; down to Back Wall.")
+ (NORTH TO BH-PORTER-S-BOOTH)
+ (SW TO BH-BOUNDARY-BELL)
+ (DOWN TO BH-BACK-WALL)>
+
+<ROOM BH-LAUNDRY-PORCH
+ (IN ROOMS) (DESC "Laundry Porch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A scrap of dry shirting lies stiff across a bent peg. Paths: east to Dye Room; south to Press Room; down to Staff Quarters.")
+ (EAST TO BH-DYE-ROOM)
+ (SOUTH TO BH-PRESS-ROOM)
+ (DOWN TO STAFF-QUARTERS)>
+
+<ROOM BH-DYE-ROOM
+ (IN ROOMS) (DESC "Dye Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Water has dried white around the mouth of a green vat. Paths: west to Laundry Porch; east to Sewing Room.")
+ (WEST TO BH-LAUNDRY-PORCH)
+ (EAST TO BH-SEWING-ROOM)>
+
+<ROOM BH-SEWING-ROOM
+ (IN ROOMS) (DESC "Sewing Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Three pedal grooves mark the floor. At the nearest table, a wooden frame holds a single blank tab. Paths: west to Dye Room; south to Repair Alcove; up to Stable Store.")
+ (WEST TO BH-DYE-ROOM)
+ (SOUTH TO BH-REPAIR-ALCOVE)
+ (UP TO BH-STABLE-STORE)>
+
+<ROOM BH-PRESS-ROOM
+ (IN ROOMS) (DESC "Press Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The treadle of a narrow press has been pinned halfway to the floor, leaving its jaws open. Paths: east to Ironing Bay; north to Laundry Porch; south to Soap Vault.")
+ (EAST TO BH-IRONING-BAY)
+ (NORTH TO BH-LAUNDRY-PORCH)
+ (SOUTH TO BH-SOAP-VAULT)>
+
+<ROOM BH-IRONING-BAY
+ (IN ROOMS) (DESC "Ironing Bay") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A crease in the white cloth follows a dead-straight line of salt. Paths: west to Press Room; east to Repair Alcove; south to Button Shop.")
+ (WEST TO BH-PRESS-ROOM)
+ (EAST TO BH-REPAIR-ALCOVE)
+ (SOUTH TO BH-BUTTON-SHOP)>
+
+<ROOM BH-REPAIR-ALCOVE
+ (IN ROOMS) (DESC "Repair Alcove") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two straight pins and a sampler lie beside a needlework stool. The stool has a red cushion. Paths: west to Ironing Bay; north to Sewing Room; south to Drying Rig.")
+ (WEST TO BH-IRONING-BAY)
+ (NORTH TO BH-SEWING-ROOM)
+ (SOUTH TO BH-DRYING-RIG)>
+
+<ROOM BH-SOAP-VAULT
+ (IN ROOMS) (DESC "Soap Vault") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An empty soap rack casts a pale ladder down the bricks. A twisted iron mould blocks the drain. Paths: east to Button Shop; north to Press Room; south to Lockers Landing.")
+ (EAST TO BH-BUTTON-SHOP)
+ (NORTH TO BH-PRESS-ROOM)
+ (SOUTH TO BH-LOCKERS-LANDING)>
+
+<ROOM BH-BUTTON-SHOP
+ (IN ROOMS) (DESC "Button Shop") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A little frame for taking impressions sits among rings sorted by size. Paths: west to Soap Vault; east to Drying Rig; north to Ironing Bay.")
+ (WEST TO BH-SOAP-VAULT)
+ (EAST TO BH-DRYING-RIG)
+ (NORTH TO BH-IRONING-BAY)>
+
+<ROOM BH-DRYING-RIG
+ (IN ROOMS) (DESC "Drying Rig") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Iron arms open from the wall like ribs. A canvas proof hangs on their outermost hook. Paths: west to Button Shop; north to Repair Alcove; northeast to Lockers Landing.")
+ (WEST TO BH-BUTTON-SHOP)
+ (NORTH TO BH-REPAIR-ALCOVE)
+ (NE TO BH-LOCKERS-LANDING)>
+
+<ROOM BH-LOCKERS-LANDING
+ (IN ROOMS) (DESC "Lockers Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Warm air from the lower doors has warped a thin bent panel outward. Paths: north to Soap Vault; southwest to Drying Rig; up to Hearing Corridor.")
+ (NORTH TO BH-SOAP-VAULT)
+ (SW TO BH-DRYING-RIG)
+ (UP TO BH-HEARING-CORRIDOR)>
+
+<ROOM BH-EXAMINATION-ANNEX
+ (IN ROOMS) (DESC "Examination Annex") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The long examination bench has a generous window. Even so, someone fitted it with a metal hood to concentrate light. Paths: east to Hearing Corridor; south to Proof Chamber; down to Observation Deck.")
+ (EAST TO BH-HEARING-CORRIDOR)
+ (SOUTH TO BH-PROOF-CHAMBER)
+ (DOWN TO OBSERVATION-DECK)>
+
+<ROOM BH-HEARING-CORRIDOR
+ (IN ROOMS) (DESC "Hearing Corridor") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The wall in this part of the corridor is covered in white plaster buttons and fitted with a speaking tube. Paths: west to Examination Annex; east to Lens Room; down to Lockers Landing.")
+ (WEST TO BH-EXAMINATION-ANNEX)
+ (EAST TO BH-LENS-ROOM)
+ (DOWN TO BH-LOCKERS-LANDING)>
+
+<ROOM BH-LENS-ROOM
+ (IN ROOMS) (DESC "Lens Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A broad ruled frame holds a single glass lens that does not fit any other holder. Paths: west to Hearing Corridor; south to Film Bath.")
+ (WEST TO BH-HEARING-CORRIDOR)
+ (SOUTH TO BH-FILM-BATH)>
+
+<ROOM BH-PROOF-CHAMBER
+ (IN ROOMS) (DESC "Proof Chamber") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A head clamp stands at arm's reach beside a round soft leather rest. Paths: east to Negative Store; north to Examination Annex; south to Trace Alcove.")
+ (EAST TO BH-NEGATIVE-STORE)
+ (NORTH TO BH-EXAMINATION-ANNEX)
+ (SOUTH TO BH-TRACE-ALCOVE)>
+
+<ROOM BH-NEGATIVE-STORE
+ (IN ROOMS) (DESC "Negative Store") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The black drawer is warped where its tongue meets the light-tight case. Paths: west to Proof Chamber; east to Film Bath.")
+ (WEST TO BH-PROOF-CHAMBER)
+ (EAST TO BH-FILM-BATH)>
+
+<ROOM BH-FILM-BATH
+ (IN ROOMS) (DESC "Film Bath") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Dry yellow rings circle a narrow tray on a warped granite ledge. Paths: west to Negative Store; north to Lens Room; south to Tang Landing.")
+ (WEST TO BH-NEGATIVE-STORE)
+ (NORTH TO BH-LENS-ROOM)
+ (SOUTH TO BH-TANG-LANDING)>
+
+<ROOM BH-TRACE-ALCOVE
+ (IN ROOMS) (DESC "Trace Alcove") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The floor gives slightly in front of a hinged green board painted spring green. Paths: east to Still Room; north to Proof Chamber; south to Sealed Records.")
+ (EAST TO BH-STILL-ROOM)
+ (NORTH TO BH-PROOF-CHAMBER)
+ (SOUTH TO BH-SEALED-RECORDS)>
+
+<ROOM BH-STILL-ROOM
+ (IN ROOMS) (DESC "Still Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Dry air slips from the close-fitting cabinet where instruments once cooled. Someone has clipped a warm card to its handle. Paths: west to Trace Alcove; east to Tang Landing.")
+ (WEST TO BH-TRACE-ALCOVE)
+ (EAST TO BH-TANG-LANDING)>
+
+<ROOM BH-TANG-LANDING
+ (IN ROOMS) (DESC "Tang Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "There is a silence here unfamiliar after the pipework. A little clip suspends an iron wire. Paths: west to Still Room; north to Film Bath; northeast to Sealed Records.")
+ (WEST TO BH-STILL-ROOM)
+ (NORTH TO BH-FILM-BATH)
+ (NE TO BH-SEALED-RECORDS)>
+
+<ROOM BH-SEALED-RECORDS
+ (IN ROOMS) (DESC "Sealed Records") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two shelves remain. The high one carries a fat torn sleeve, crushed once across the middle. Paths: north to Trace Alcove; southwest to Tang Landing; up to Evening Room.")
+ (NORTH TO BH-TRACE-ALCOVE)
+ (SW TO BH-TANG-LANDING)
+ (UP TO BH-EVENING-ROOM)>
+
+<ROOM BH-SUNDIAL-WALK
+ (IN ROOMS) (DESC "Sundial Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An ivy leaf lies dry on one wide stone. A carved sundial stands crooked beside it. Paths: east to Cloister Seat; south to Rain Court; up to Overgrown Garden.")
+ (EAST TO BH-CLOISTER-SEAT)
+ (SOUTH TO BH-RAIN-COURT)
+ (UP TO OVERGROWN-GARDEN)>
+
+<ROOM BH-CLOISTER-SEAT
+ (IN ROOMS) (DESC "Cloister Seat") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Dark chalk shows beneath the wooden seat. The writing faces the underside, sheltered from the rain. Paths: west to Sundial Walk; east to Seed House.")
+ (WEST TO BH-SUNDIAL-WALK)
+ (EAST TO BH-SEED-HOUSE)>
+
+<ROOM BH-SEED-HOUSE
+ (IN ROOMS) (DESC "Seed House") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Seed cups stand in a green tray under the last intact pane of the roof. Paths: west to Cloister Seat; south to Evening Room.")
+ (WEST TO BH-CLOISTER-SEAT)
+ (SOUTH TO BH-EVENING-ROOM)>
+
+<ROOM BH-RAIN-COURT
+ (IN ROOMS) (DESC "Rain Court") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An iron chain hangs from the short rain pipe, its old lead collar splashed over the masonry. Paths: east to Letter Bench; north to Sundial Walk; south to Night Shelter.")
+ (EAST TO BH-LETTER-BENCH)
+ (NORTH TO BH-SUNDIAL-WALK)
+ (SOUTH TO BH-NIGHT-SHELTER)>
+
+<ROOM BH-LETTER-BENCH
+ (IN ROOMS) (DESC "Letter Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Under cover of a slat, a black line of old letters crosses the back of the bench. Paths: west to Rain Court; east to Evening Room.")
+ (WEST TO BH-RAIN-COURT)
+ (EAST TO BH-EVENING-ROOM)>
+
+<ROOM BH-EVENING-ROOM
+ (IN ROOMS) (DESC "Evening Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A grate stands out from the adjacent bare walls. A white holder rests on the warm side of it. Paths: west to Letter Bench; north to Seed House; south to Tin Shed; down to Sealed Records.")
+ (WEST TO BH-LETTER-BENCH)
+ (NORTH TO BH-SEED-HOUSE)
+ (SOUTH TO BH-TIN-SHED)
+ (DOWN TO BH-SEALED-RECORDS)>
+
+<ROOM BH-NIGHT-SHELTER
+ (IN ROOMS) (DESC "Night Shelter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A pencil is fixed to a wooden board with string long enough for a child to reach it. Paths: east to Chapel Path; north to Rain Court; south to Back Wall.")
+ (EAST TO BH-CHAPEL-PATH)
+ (NORTH TO BH-RAIN-COURT)
+ (SOUTH TO BH-BACK-WALL)>
+
+<ROOM BH-CHAPEL-PATH
+ (IN ROOMS) (DESC "Chapel Path") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A pool of dry bright patches interrupts a line of dark ivy. The garden hitch is easy to miss behind its post. Paths: west to Night Shelter; east to Tin Shed.")
+ (WEST TO BH-NIGHT-SHELTER)
+ (EAST TO BH-TIN-SHED)>
+
+<ROOM BH-TIN-SHED
+ (IN ROOMS) (DESC "Tin Shed") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wind draws a rake handle across the rusty latch of a low door. Paths: west to Chapel Path; north to Evening Room; northeast to Back Wall.")
+ (WEST TO BH-CHAPEL-PATH)
+ (NORTH TO BH-EVENING-ROOM)
+ (NE TO BH-BACK-WALL)>
+
+<ROOM BH-BACK-WALL
+ (IN ROOMS) (DESC "Back Wall") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Near the ivied boundary the middle of a wooden brace has gone white from handling. Paths: north to Night Shelter; southwest to Tin Shed; up to Wood Pile.")
+ (NORTH TO BH-NIGHT-SHELTER)
+ (SW TO BH-TIN-SHED)
+ (UP TO BH-WOOD-PILE)>
 
 ; === OBJECTS ===
 
@@ -1434,3 +1712,173 @@
 <OBJECT BLACKWOOD-GARDEN-SHUTTER
 	(IN TESTIMONY-ROOM) (DESC "garden shutter") (SYNONYM SHUTTER LATCH) (ADJECTIVE GARDEN)
 	(FLAGS NDESCBIT DOORBIT) (ACTION BLACKWOOD-SHUTTER-F)>
+
+; === Playable expansion fixtures ===
+
+; === THE SERVICE ROAD ===
+
+<OBJECT BH-TICKET-LODGE-PROP
+ (IN BH-TICKET-LODGE) (DESC "brass rail") (SYNONYM RAIL) (ADJECTIVE BRASS)
+ (FLAGS NDESCBIT) (ACTION BH-TICKET-LODGE-PROP-F)>
+
+<OBJECT BH-VEHICLE-WASH-PROP
+ (IN BH-VEHICLE-WASH) (DESC "metal trough") (SYNONYM TROUGH DRAIN) (ADJECTIVE METAL)
+ (FLAGS NDESCBIT) (ACTION BH-VEHICLE-WASH-PROP-F)>
+
+<OBJECT BH-COVERED-WALK-PROP
+ (IN BH-COVERED-WALK) (DESC "canvas hood") (SYNONYM HOOD FABRIC) (ADJECTIVE CANVAS)
+ (FLAGS NDESCBIT) (ACTION BH-COVERED-WALK-PROP-F)>
+
+<OBJECT BH-WAITING-SHELTER-PROP
+ (IN BH-WAITING-SHELTER) (DESC "oak bench") (SYNONYM BENCH SEAT SEATS) (ADJECTIVE OAK)
+ (FLAGS NDESCBIT) (ACTION BH-WAITING-SHELTER-PROP-F)>
+
+<OBJECT BH-LAMP-NICHE-PROP
+ (IN BH-LAMP-NICHE) (DESC "glass lantern") (SYNONYM LANTERN LAMP) (ADJECTIVE GLASS)
+ (FLAGS NDESCBIT) (ACTION BH-LAMP-NICHE-PROP-F)>
+
+<OBJECT BH-STILE-YARD-PROP
+ (IN BH-STILE-YARD) (DESC "iron counter") (SYNONYM COUNTER STRIP COUNTERMARK) (ADJECTIVE IRON)
+ (FLAGS NDESCBIT READBIT) (ACTION BH-STILE-YARD-PROP-F)>
+
+<OBJECT BH-PORTER-S-BOOTH-PROP
+ (IN BH-PORTER-S-BOOTH) (DESC "small book") (SYNONYM BOOK DISPATCH) (ADJECTIVE SMALL)
+ (FLAGS NDESCBIT READBIT) (ACTION BH-PORTER-S-BOOTH-PROP-F)>
+
+<OBJECT BH-STABLE-STORE-PROP
+ (IN BH-STABLE-STORE) (DESC "iron tag") (SYNONYM TAG TOKEN) (ADJECTIVE IRON)
+ (FDESC "You can reach an iron tag here.") (FLAGS TAKEBIT) (ACTION BH-STABLE-STORE-PROP-F)>
+
+<OBJECT BH-BOUNDARY-BELL-PROP
+ (IN BH-BOUNDARY-BELL) (DESC "boundary bell") (SYNONYM BELL BUDDLEIA) (ADJECTIVE BOUNDARY)
+ (FLAGS NDESCBIT) (ACTION BH-BOUNDARY-BELL-PROP-F)>
+
+<OBJECT BH-WOOD-PILE-PROP
+ (IN BH-WOOD-PILE) (DESC "wooden block") (SYNONYM BLOCK GATEPOST) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (ACTION BH-WOOD-PILE-PROP-F)>
+
+; === LAUNDRY AND SEWING ROOMS ===
+
+<OBJECT BH-LAUNDRY-PORCH-PROP
+ (IN BH-LAUNDRY-PORCH) (DESC "bent peg") (SYNONYM PEG HOOK) (ADJECTIVE BENT)
+ (FLAGS NDESCBIT) (ACTION BH-LAUNDRY-PORCH-PROP-F)>
+
+<OBJECT BH-DYE-ROOM-PROP
+ (IN BH-DYE-ROOM) (DESC "green vat") (SYNONYM VAT TROUGH) (ADJECTIVE GREEN)
+ (FLAGS NDESCBIT) (ACTION BH-DYE-ROOM-PROP-F)>
+
+<OBJECT BH-SEWING-ROOM-PROP
+ (IN BH-SEWING-ROOM) (DESC "wooden frame") (SYNONYM FRAME STENCIL TAB) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (ACTION BH-SEWING-ROOM-PROP-F)>
+
+<OBJECT BH-PRESS-ROOM-PROP
+ (IN BH-PRESS-ROOM) (DESC "narrow press") (SYNONYM PRESS TREADLE) (ADJECTIVE NARROW)
+ (FLAGS NDESCBIT) (ACTION BH-PRESS-ROOM-PROP-F)>
+
+<OBJECT BH-IRONING-BAY-PROP
+ (IN BH-IRONING-BAY) (DESC "white cloth") (SYNONYM CLOTH) (ADJECTIVE WHITE)
+ (FLAGS NDESCBIT) (ACTION BH-IRONING-BAY-PROP-F)>
+
+<OBJECT BH-REPAIR-ALCOVE-PROP
+ (IN BH-REPAIR-ALCOVE) (DESC "red cushion") (SYNONYM CUSHION SAMPLER) (ADJECTIVE RED)
+ (FLAGS NDESCBIT) (ACTION BH-REPAIR-ALCOVE-PROP-F)>
+
+<OBJECT BH-SOAP-VAULT-PROP
+ (IN BH-SOAP-VAULT) (DESC "iron mould") (SYNONYM MOULD MOLD) (ADJECTIVE IRON)
+ (FLAGS NDESCBIT) (ACTION BH-SOAP-VAULT-PROP-F)>
+
+<OBJECT BH-BUTTON-SHOP-PROP
+ (IN BH-BUTTON-SHOP) (DESC "brass button") (SYNONYM BUTTON) (ADJECTIVE BRASS)
+ (FDESC "You can reach a brass button here.") (FLAGS TAKEBIT) (ACTION BH-BUTTON-SHOP-PROP-F)>
+
+<OBJECT BH-DRYING-RIG-PROP
+ (IN BH-DRYING-RIG) (DESC "canvas proof") (SYNONYM PROOF COPY) (ADJECTIVE CANVAS)
+ (FLAGS NDESCBIT READBIT) (ACTION BH-DRYING-RIG-PROP-F)>
+
+<OBJECT BH-LOCKERS-LANDING-PROP
+ (IN BH-LOCKERS-LANDING) (DESC "bent panel") (SYNONYM PANEL LOCKER) (ADJECTIVE BENT)
+ (FLAGS NDESCBIT) (ACTION BH-LOCKERS-LANDING-PROP-F)>
+
+; === DISPUTED MEASUREMENTS ===
+
+<OBJECT BH-EXAMINATION-ANNEX-PROP
+ (IN BH-EXAMINATION-ANNEX) (DESC "metal hood") (SYNONYM HOOD LAMP) (ADJECTIVE METAL)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BH-EXAMINATION-ANNEX-PROP-F)>
+
+<OBJECT BH-HEARING-CORRIDOR-PROP
+ (IN BH-HEARING-CORRIDOR) (DESC "speaking tube") (SYNONYM TUBE) (ADJECTIVE SPEAKING)
+ (FLAGS NDESCBIT) (ACTION BH-HEARING-CORRIDOR-PROP-F)>
+
+<OBJECT BH-LENS-ROOM-PROP
+ (IN BH-LENS-ROOM) (DESC "glass lens") (SYNONYM LENS) (ADJECTIVE GLASS)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BH-LENS-ROOM-PROP-F)>
+
+<OBJECT BH-PROOF-CHAMBER-PROP
+ (IN BH-PROOF-CHAMBER) (DESC "leather rest") (SYNONYM REST CLAMP) (ADJECTIVE LEATHER)
+ (FLAGS NDESCBIT) (ACTION BH-PROOF-CHAMBER-PROP-F)>
+
+<OBJECT BH-NEGATIVE-STORE-PROP
+ (IN BH-NEGATIVE-STORE) (DESC "black drawer") (SYNONYM DRAWER NEGATIVE) (ADJECTIVE BLACK)
+ (FLAGS NDESCBIT) (ACTION BH-NEGATIVE-STORE-PROP-F)>
+
+<OBJECT BH-FILM-BATH-PROP
+ (IN BH-FILM-BATH) (DESC "narrow tray") (SYNONYM TRAY) (ADJECTIVE NARROW)
+ (FLAGS NDESCBIT) (ACTION BH-FILM-BATH-PROP-F)>
+
+<OBJECT BH-TRACE-ALCOVE-PROP
+ (IN BH-TRACE-ALCOVE) (DESC "green board") (SYNONYM BOARD) (ADJECTIVE GREEN)
+ (FLAGS NDESCBIT) (ACTION BH-TRACE-ALCOVE-PROP-F)>
+
+<OBJECT BH-STILL-ROOM-PROP
+ (IN BH-STILL-ROOM) (DESC "warm card") (SYNONYM CARD) (ADJECTIVE WARM)
+ (FLAGS NDESCBIT READBIT) (ACTION BH-STILL-ROOM-PROP-F)>
+
+<OBJECT BH-TANG-LANDING-PROP
+ (IN BH-TANG-LANDING) (DESC "iron wire") (SYNONYM WIRE COIL) (ADJECTIVE IRON)
+ (FLAGS NDESCBIT) (ACTION BH-TANG-LANDING-PROP-F)>
+
+<OBJECT BH-SEALED-RECORDS-PROP
+ (IN BH-SEALED-RECORDS) (DESC "torn sleeve") (SYNONYM SLEEVE VELLUM) (ADJECTIVE TORN)
+ (FLAGS NDESCBIT) (ACTION BH-SEALED-RECORDS-PROP-F)>
+
+; === GARDEN REFUGES ===
+
+<OBJECT BH-SUNDIAL-WALK-PROP
+ (IN BH-SUNDIAL-WALK) (DESC "carved sundial") (SYNONYM SUNDIAL DIAL) (ADJECTIVE CARVED)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BH-SUNDIAL-WALK-PROP-F)>
+
+<OBJECT BH-CLOISTER-SEAT-PROP
+ (IN BH-CLOISTER-SEAT) (DESC "wooden seat") (SYNONYM SEAT CHALK) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (ACTION BH-CLOISTER-SEAT-PROP-F)>
+
+<OBJECT BH-SEED-HOUSE-PROP
+ (IN BH-SEED-HOUSE) (DESC "green tray") (SYNONYM TRAY CUPS) (ADJECTIVE GREEN)
+ (FLAGS NDESCBIT) (ACTION BH-SEED-HOUSE-PROP-F)>
+
+<OBJECT BH-RAIN-COURT-PROP
+ (IN BH-RAIN-COURT) (DESC "iron chain") (SYNONYM CHAIN) (ADJECTIVE IRON)
+ (FLAGS NDESCBIT) (ACTION BH-RAIN-COURT-PROP-F)>
+
+<OBJECT BH-LETTER-BENCH-PROP
+ (IN BH-LETTER-BENCH) (DESC "yellow envelope") (SYNONYM ENVELOPE) (ADJECTIVE YELLOW)
+ (FDESC "You can reach a yellow envelope here.") (FLAGS TAKEBIT) (ACTION BH-LETTER-BENCH-PROP-F)>
+
+<OBJECT BH-EVENING-ROOM-PROP
+ (IN BH-EVENING-ROOM) (DESC "white holder") (SYNONYM HOLDER) (ADJECTIVE WHITE)
+ (FLAGS NDESCBIT) (ACTION BH-EVENING-ROOM-PROP-F)>
+
+<OBJECT BH-NIGHT-SHELTER-PROP
+ (IN BH-NIGHT-SHELTER) (DESC "wooden board") (SYNONYM BOARD REGISTER) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT READBIT) (ACTION BH-NIGHT-SHELTER-PROP-F)>
+
+<OBJECT BH-CHAPEL-PATH-PROP
+ (IN BH-CHAPEL-PATH) (DESC "garden hitch") (SYNONYM HITCH ROPE) (ADJECTIVE GARDEN)
+ (FLAGS NDESCBIT) (ACTION BH-CHAPEL-PATH-PROP-F)>
+
+<OBJECT BH-TIN-SHED-PROP
+ (IN BH-TIN-SHED) (DESC "rusty latch") (SYNONYM LATCH) (ADJECTIVE RUSTY)
+ (FLAGS NDESCBIT) (ACTION BH-TIN-SHED-PROP-F)>
+
+<OBJECT BH-BACK-WALL-PROP
+ (IN BH-BACK-WALL) (DESC "wooden brace") (SYNONYM BRACE) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (ACTION BH-BACK-WALL-PROP-F)>

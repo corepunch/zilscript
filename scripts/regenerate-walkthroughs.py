@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Generate readable plain-text transcripts from the real game and parser tests."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import textwrap
+
+ROOT = Path(__file__).resolve().parents[1]
+ALT_TEST = {
+    "last-door-of-battleworld": "test_walkthrough_battleworld.lua",
+    "museum-unsent-signals": "test_walkthrough_reader.lua",
+    "station-minus-one": "test_walkthrough_reader.lua",
+    "the-water-that-answers": "test_walkthrough_investigation.lua",
+}
+PROTOTYPES = {
+    "mh3": ("Murderworld! — Behind the Sky", "test_walkthrough.lua",
+            ["north", "listen to outlet", "squeeze through outlet", "turn cue dial", "down",
+             "pull cutout lever", "up", "east", "south", "open duct hatch", "west",
+             "listen to grille", "pull ring"]),
+    "mh7": ("The Last Resort — The Phantom Jamboree", "test/test_opening.lua",
+            ["talk to Rick", "north", "north", "search firepit", "take cell", "north",
+             "examine prints", "follow tracks"]),
+}
+SETUP = {"SETUP-DESK", "PROFILE-DESK"}
+ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+INSPECT = re.compile(r"^(examine|read|listen to|search|look (at|under|inside|in)) ", re.I)
+GENERIC = ("there's nothing special", "i don't know", "you can't see", "you see no ",
+           "what do you want", "how does one", "you can't do that", "there is nothing but dust")
+
+
+def pretty(text):
+    return "\n\n".join(
+        "\n".join(textwrap.fill(line, width=86, break_long_words=False, break_on_hyphens=False)
+                  for line in paragraph.splitlines())
+        for paragraph in ANSI.sub("", text).strip().split("\n\n") if paragraph.strip()
+    )
+
+
+def capture(lua, scope, tests, target):
+    cmd = [lua, "scripts/capture-walkthrough.lua", str(scope), str(target), *map(str, tests)]
+    done = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", timeout=200)
+    if done.returncode:
+        raise RuntimeError(f"{scope}: {done.stderr.strip()}\n{done.stdout[-1400:]}")
+    return json.loads(target.read_text(encoding="utf-8"))
+
+
+def atlas(traces):
+    rooms = {}
+    for trace in traces:
+        first = trace["firstRoom"]
+        if first and first["id"] not in SETUP:
+            rooms.setdefault(first["id"], [first["title"], "opening", trace["opening"], None])
+        for event in trace["events"]:
+            src, dst = event["before"], event["after"]
+            if not dst or dst["id"] in SETUP:
+                continue
+            desc = event["response"].strip()
+            if src != dst:
+                rooms.setdefault(dst["id"], [dst["title"], event["command"], desc, None])
+            if (src == dst and dst["id"] in rooms and rooms[dst["id"]][3] is None
+                    and INSPECT.match(event["command"]) and desc
+                    and not any(desc.lower().startswith(line) for line in GENERIC)):
+                rooms[dst["id"]][3] = (event["command"], desc)
+    return rooms
+
+
+def title_count(directory):
+    try:
+        m = json.loads((ROOT / directory / "game.json").read_text(encoding="utf-8"))
+        return m["title"]
+    except FileNotFoundError:
+        return PROTOTYPES[directory.name][0]
+
+
+def generate(lua, directory, measured):
+    d = ROOT / directory
+    proto = directory.parts[0] == "prototypes"
+    with tempfile.TemporaryDirectory(prefix="zil-walkthrough-") as tempdir:
+        temp = Path(tempdir)
+        if proto:
+            _, test_name, route = PROTOTYPES[directory.name]
+            main_script = temp / "opening.lua"
+            module = str(directory).replace("/", ".") + "." + directory.name
+            # ASCII typed commands are quoted the same way in JSON and Lua.
+            commands = ", ".join(json.dumps(c) for c in route)
+            main_script.write_text(
+                f'local w = require("tests.story_walk").new("{module}")\nw:play({{{commands}}})\nassert(w.finishes == 1)\n',
+                encoding="utf-8",
+            )
+            tests = [directory / test_name]
+        else:
+            main_script = directory / "test" / ALT_TEST.get(directory.name, "test_walkthrough_story.lua")
+            tests = sorted(p.relative_to(ROOT) for p in (d / "test").glob("test_walkthrough_*.lua"))
+        core = capture(lua, directory, [main_script], temp / "core.json")
+        solved = [r for r in core if r["finished"] and not r["restores"]]
+        if directory.name == "blackout-at-meridian":
+            solved = [r for r in solved if "THE LIGHTS OF MERIDIAN" in r["events"][-1]["response"]]
+        route = next(iter(solved), None)
+        if route is None:
+            raise RuntimeError(f"{directory}: no unbroken solved main route")
+        observations = capture(lua, directory, [t for t in tests if t != main_script], temp / "atlas.json")
+    room_samples = atlas(core + observations)
+    if not proto:
+        expected, objects, multi = measured[directory.name]
+        if len(room_samples) != expected:
+            raise RuntimeError(f"{directory}: captured {len(room_samples)} rooms, expected {expected}")
+        size = f"{expected} playable rooms; {objects} objects exercised through the parser ({multi} with two or more verbs)."
+    else:
+        size = f"{len(room_samples)} playable rooms. No dice or character statistics."
+    heading = title_count(directory)
+    lines = [heading, "=" * len(heading), "", size, "",
+             "SPOILERS: a solved route and separate room samples follow.",
+             "The transcript uses test dice where the story has checks; live rolls can differ." if directory.name in
+             {"blackout-at-meridian", "last-door-of-battleworld", "the-water-that-answers"} else "", "",
+             f"Play: {lua} main.lua --text {str(directory).replace('/', '.')}.{directory.name}",
+             "", f"A COMPLETE ROUTE ({len(route['events'])} commands)",
+             "--------------------------------", "",
+             pretty(route["opening"]), ""]
+    for event in route["events"]:
+        lines.extend(["> " + event["command"], pretty(event["response"]), ""])
+    lines.extend(["ROOM SAMPLER", "------------",
+                  "These are separate visits recorded by the playtests, not one command sequence.",
+                  "Each excerpt shows arrival and, where captured, one object interaction.", ""])
+    for _, (title, command, response, inspected) in room_samples.items():
+        lines.extend([title, "~" * len(title), "> " + command, pretty(response), ""])
+        if inspected:
+            lines.extend(["> " + inspected[0], pretty(inspected[1]), ""])
+    lines.extend(["Source: real deterministic parser runs. Test commands not shown here are in:",
+                  *("  " + str(p) for p in tests), ""])
+    payload = "\n".join(lines)
+    (d / "walkthrough.txt").write_text(payload, encoding="utf-8")
+    return directory, len(route["events"]), len(room_samples)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("slugs", nargs="*", help="Which books/prototypes to regenerate (default: all here)")
+    p.add_argument("--lua", default=os.environ.get("LUA", "lua5.4"))
+    args = p.parse_args()
+    directories = [x.parent.relative_to(ROOT) for x in sorted((ROOT / "books").glob("*/game.json"))]
+    directories.extend(x.relative_to(ROOT) for x in sorted((ROOT / "prototypes/marvel").glob("mh[37]")) if x.is_dir())
+    if args.slugs:
+        directories = [x for x in directories if x.name in args.slugs]
+    assert directories, "no matching game"
+    data = {}
+    report = ROOT / "docs/ADVENTURE-CATALOG-QA.md"
+    if any(d.parts[0] == "books" for d in directories):
+        for slug, rooms, objects, multi in re.findall(r"^\| `([a-z0-9-]+)` \| (\d+)/\d+ \| (\d+) \| (\d+) \|",
+                                                       report.read_text(encoding="utf-8"), re.M):
+            data[slug] = tuple(map(int, (rooms, objects, multi)))
+    with ThreadPoolExecutor(max_workers=4) as jobs:
+        for directory, n, samples in jobs.map(lambda x: generate(args.lua, x, data), directories):
+            print(f"{directory}/walkthrough.txt: {n} commands to an ending, {samples} room samples", flush=True)
+
+
+if __name__ == "__main__":
+    main()

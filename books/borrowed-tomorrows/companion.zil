@@ -1,6 +1,7 @@
 <ROUTINE C-MOVE (ID LABEL CMD)
  <CHOICE .ID .LABEL .CMD ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">>
 <ROUTINE SUGGEST-ACTIONS ()
+ <BT-DISTRICT-CHOICES>
  <COND (<EQUAL? ,HERE ,LENDING>
         <CHOICE "hall.inspect" "Inspect the lending cabinet" "examine lending cabinet" ,CHOICE-INVESTIGATE 72>
         <COND (<NOT <FSET? ,CASE ,OPENBIT>>

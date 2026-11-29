@@ -1,0 +1,1272 @@
+The Last Toymaker's Apprentice
+==============================
+
+72 playable rooms; 105 objects exercised through the parser (87 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.wondertown.wondertown
+
+A COMPLETE ROUTE (63 commands)
+--------------------------------
+
+The Last Toymaker's Apprentice
+Studio Null, 2024
+Release 1
+
+You are Pip, a teacup-sized gnome and Grandfather Tolliver's apprentice. Every night
+Wrenfold's toys wake, but tonight they're growing still. Snow gathers on the roofs,
+Grandfather hasn't come home, and the magic key is gone from its hook. Find it and
+wind the workshop's heart before dawn.
+
+Dawn waits while you explore. Type EASY if you would like to race the morning.
+
+Workshop Floor
+This is the floor of Grandfather Tolliver's workshop. Soft golden sawdust smells of
+cedar and comes halfway up Pip’s boots. The brass key hook is empty, and an old cuckoo
+clock ticks on the wall above the folding loft ladder. The great workbench rises over
+Pip's head like a house. Something glints in the shadows underneath it. A pet door
+leads north to the snowy alley, and the tool bench is to the east.
+
+> examine enormous bench
+Tiny tools and half-finished toys crowd the workbench. Pip's broom leans against one
+leg in the sawdust. Underneath, in the shadows, sits a tiny copper oil can.
+
+> take tiny can
+Taken.
+
+> examine folding ladder
+The ladder folds against the wall beneath the cuckoo clock. Its lifting mechanism is
+rusted solid. A drop of oil might free it.
+
+> lubricate rusty mechanism
+Pip works oil from the tiny copper can into the rusty joints. With a satisfying creak,
+the mechanism loosens. The folding loft ladder can rise now.
+
+> climb folding ladder
+Pip raises the folding ladder and climbs its broad wooden rungs into the loft.
+This is the storage loft, a low, dusty room tucked under the roof beams. Grey cobwebs
+hang from the rafters like curtains, and the air smells of old cardboard. A dusty
+cardboard box sits in the middle of the floor. Pip can climb the ladder back down to
+the workshop floor. A scrap of red curtain hangs overhead. Pip could climb up into the
+old toy theater.
+An old cuckoo clock hangs on the wall, silent and grey with dust.
+
+> wind old clock
+Pip reaches up and winds the old cuckoo clock. Its hands shudder and begin to move. A
+tiny wooden bird emerges from its door and chimes: “The hour of reckoning comes. My
+brother on the workshop wall guards the way, but only the fox knows how to open it.”
+
+> open dusty box
+Pip opens the cardboard box. Inside are broken toy parts: a porcelain doll arm, a
+wooden wheel, and some springs. Tolliver always meant to fix them.
+
+> take porcelain arm
+Taken.
+
+> down
+This is the floor of Grandfather Tolliver's workshop. Soft golden sawdust smells of
+cedar and comes halfway up Pip’s boots. The brass key hook is empty, and an old cuckoo
+clock ticks on the wall above the folding loft ladder. The great workbench rises over
+Pip's head like a house. A pet door leads north to the snowy alley, and the tool bench
+is to the east. The oiled ladder reaches up to the storage loft.
+
+> east
+This is Grandfather's tool bench, a long, low ledge of scarred wood that smells
+sharply of varnish. A wooden tool rack covers the wall, full of tools small enough for
+Pip's hands, and an open varnish pot stands beneath it. Makeshift steps made from a
+crate, an old chair and a pile of books climb toward the countertop above. The
+workshop floor is back to the west.
+A painted nutcracker stands frozen on the chair seat, right in the middle of the
+steps, with a little key in his back.
+
+> wind painted nutcracker
+Pip grips the little wings of the brass key in the nutcracker's back and winds. The
+key comes away in Pip's hand as the spring takes hold. Bertrand's jaw snaps shut with
+a sharp CLACK, then opens wide. “At last! A proper winding! I have been stuck in this
+ridiculous pose for hours. Captain Bertrand of the Nutcracker Brigade, at your
+service!” He clicks his heels and steps aside with a smart salute. The way up is
+clear.
+
+> ask bertrand about heart
+“The heart needs company when it beats,” says Bertrand. “Grandfather always placed a
+toy beside it after winding it.”
+
+> climb makeshift steps
+Pip climbs from crate to chair, steps carefully up the broad books, and pulls onto the
+countertop.
+This is the shop countertop, where Grandfather sets out his finest toys for children
+to admire. Moonlight falls through the frosted shop window and makes the dust sparkle
+on a glass toy display case. From up here the whole workshop looks small and far away.
+The makeshift steps lead back down to the tool bench.
+A rag doll with only one button eye sits against the window, humming softly to
+herself.
+
+> examine rag doll
+A rag doll with one button eye and a stitched smile. Her fabric is patched in places,
+but she is carefully mended -- Tolliver's handiwork. She hums a soft, meandering tune.
+A spare button lies by her foot.
+
+> take spare button
+Taken.
+
+> give spare button to rag doll
+Marzipan takes the button in her fabric hand. “For me?” She looks at it -- then at
+you. Her stitched smile somehow seems wider. She sews the button into place beside her
+other eye. Now both eyes watch you with warmth. “Thank you, little apprentice. Now I
+can see twice as much. Let me sing you a secret.” She leans close and whispers:
+“Behind the ticking, ticking clock, a door that needs no key or lock. But small paws
+only fit the crack -- the fox can push the hidden latch way back.”
+
+> open dusty case
+Pip opens the display case. The tin soldier stands at attention. The silver music box
+is within reach.
+
+> take tin soldier
+Taken.
+
+> take music box
+Taken.
+
+> down
+This is Grandfather's tool bench, a long, low ledge of scarred wood that smells
+sharply of varnish. A wooden tool rack covers the wall, full of tools small enough for
+Pip's hands, and an open varnish pot stands beneath it. Makeshift steps made from a
+crate, an old chair and a pile of books climb toward the countertop above. The
+workshop floor is back to the west.
+Captain Bertrand salutes beside the clear way up.
+
+> west
+This is the floor of Grandfather Tolliver's workshop. Soft golden sawdust smells of
+cedar and comes halfway up Pip’s boots. The brass key hook is empty, and an old cuckoo
+clock ticks on the wall above the folding loft ladder. The great workbench rises over
+Pip's head like a house. A pet door leads north to the snowy alley, and the tool bench
+is to the east. The oiled ladder reaches up to the storage loft.
+
+> north
+This is a narrow alley beside the workshop, deep in fresh snow that sparkles under the
+moon. A flickering streetlamp, made from an old toy lantern, throws a small circle of
+warm light. Tiny footprints cross the snow and hurry away to the east, toward the
+clock square. The workshop and its pet door are back to the south.
+
+> east
+This is Clock Square, in the middle of the little town of Wrenfold. A giant clock
+tower stands over the cobbles, and its great face counts the hours until dawn. Tin toy
+lamps flicker weakly beside the winding paths, and a wooden baker stands frozen in the
+window of the old bakery. Paths lead west to the snowy alley, east to the mailbox
+corner and south to the scrap-yard. The lowest ladder to the streetlamps is within
+reach. You can climb up into the amber light.
+At the foot of the tower, a brass winding mechanism is just out of reach.
+
+> wind brass mechanism
+Pip climbs onto the tin soldier's shoulders and reaches the winding mechanism. With
+all Pip's strength, the brass wheel turns. The clock tower's ticking slows to a deep,
+ponderous beat. Time itself stretches, buying precious extra hours.
+
+> east
+This is a quiet corner at the east end of the square, where the wind has piled the
+snow into deep drifts. It is colder here, and the wind whistles softly between the
+houses. The little fox footprints stop here, turn around and go back the way they
+came. The old path is west, back to Clock Square. Meltwater goes down into a little
+sorting place the night post still uses. Pip can follow it.
+A red mailbox shivers in the snow.
+
+> examine red mailbox
+A red tin mailbox, painted with fading flowers. Its flap hangs open like a mouth, and
+every now and then it shivers as if trying to speak. A crumpled envelope pokes through
+the snow. A wool scarf lies at its foot.
+
+> take red scarf
+Taken.
+
+> west
+This is Clock Square, in the middle of the little town of Wrenfold. A giant clock
+tower stands over the cobbles, and its great face counts the hours until dawn. Tin toy
+lamps flicker weakly beside the winding paths, and a wooden baker stands frozen in the
+window of the old bakery. Paths lead west to the snowy alley, east to the mailbox
+corner and south to the scrap-yard. The lowest ladder to the streetlamps is within
+reach. You can climb up into the amber light.
+The brass winding mechanism at the clock tower's base turns with a slow, deliberate
+rhythm.
+
+> south
+This is the scrap-yard, where broken toys end up when nobody wants them any more.
+Snowy piles of tin, wood and ribbon rise on every side, and something pale shows
+through the nearest one. Everything smells of rust and cold snow. Clock Square is back
+to the north. An iron gate leads east, but the way is blocked.
+The bright scraps lie over a dry run beneath the yard. You can climb down to where
+toys' loose joints get mended.
+A scrap-metal cart creaks along a rusted track.
+
+> examine broken piles
+A three-legged horse lies on its side. Pip brushes the snow from the nearest pile.
+Beneath a tangle of tin and ribbon lies a porcelain doll head with painted eyes.
+
+> take doll head
+Taken.
+
+> give doll head to scrap cart
+Pip holds up the porcelain doll head. The cart pauses. A mechanical arm --
+surprisingly gentle -- extends and takes the head from Pip's hands. It places the head
+beside the headless doll in its bed. For a moment, the cart is perfectly still. Then
+it rumbles -- a low, soft sound, like a purr -- and rolls aside, revealing the iron
+gate to the east.
+
+> east
+This is a snug little den hidden among old crates behind the scrap-yard. Rags and
+twigs have been pulled together into a cosy bed, and a toy candle gives the only
+light, small and steady. The den smells of cedar shavings, just like the workshop at
+home. The narrow entrance leads back west to the scrap-yard.
+A patchy toy fox lies curled in the bed, watching Pip with button eyes. The missing
+workshop key ticks faintly around her neck.
+The fox toy shifts in her nest, watching Pip warily.
+
+> examine cosy bed
+A ball of red yarn nestles in the rags. A cosy nest of rags and twigs. It smells
+faintly of cedar shavings -- the same scent as Tolliver's workshop. Someone has made
+this place into a home.
+
+> take red ball
+Taken.
+
+> give red ball to patchy fox
+Nutmeg looks at the ball of yarn. Despite herself, her paw twitches. She bats it once
+-- twice -- and then catches herself, embarrassed. “I used to do this,” she says
+quietly. “In the shop window. Before I knew nobody was coming for me.” She curls up
+with the yarn tucked under her chin.
+
+> inventory
+You are carrying:
+  A red wool scarf
+  A silver music box
+  A tin soldier
+  A tiny brass winding key
+  A porcelain doll arm
+  A tiny copper oil can
+
+> give red scarf to patchy fox
+Nutmeg stares at the red scarf in your hand. “For... for me?” She reaches out with a
+trembling paw and touches the wool. “It is warm. Nobody ever gave me anything warm
+before.” Her voice cracks on the last word. She wraps the scarf around her neck,
+beside the little ticking key. “Thank you,” she whispers.
+
+> take workshop key
+Nutmeg is quiet for a long moment. Then, slowly, she paws the key off her neck and
+places it before Pip. “Take it,” she says. Her voice cracks. “I am sorry I took it. I
+just... I did not want to be alone when the ticking stopped. But you came all this
+way. You really care, do you not?” She looks up at Pip with her mismatched button
+eyes. “Promise you will come back. Please.”
+
+> west
+This is the scrap-yard, where broken toys end up when nobody wants them any more.
+Snowy piles of tin, wood and ribbon rise on every side. Everything smells of rust and
+cold snow. Clock Square is back to the north. An iron gate to the east stands open
+now.
+The bright scraps lie over a dry run beneath the yard. You can climb down to where
+toys' loose joints get mended.
+The scrap cart rests beside the track.
+
+> north
+This is Clock Square, in the middle of the little town of Wrenfold. A giant clock
+tower stands over the cobbles, and its great face counts the hours until dawn. Tin toy
+lamps flicker weakly beside the winding paths, and a wooden baker stands frozen in the
+window of the old bakery. Paths lead west to the snowy alley, east to the mailbox
+corner and south to the scrap-yard. The lowest ladder to the streetlamps is within
+reach. You can climb up into the amber light.
+The brass winding mechanism at the clock tower's base turns with a slow, deliberate
+rhythm.
+
+> west
+This is a narrow alley beside the workshop, deep in fresh snow that sparkles under the
+moon. A flickering streetlamp, made from an old toy lantern, throws a small circle of
+warm light. Tiny footprints cross the snow and hurry away to the east, toward the
+clock square. The workshop and its pet door are back to the south.
+
+> south
+This is the floor of Grandfather Tolliver's workshop. Soft golden sawdust smells of
+cedar and comes halfway up Pip’s boots. The brass key hook is empty, and an old cuckoo
+clock ticks on the wall above the folding loft ladder. The great workbench rises over
+Pip's head like a house. A pet door leads north to the snowy alley, and the tool bench
+is to the east. The oiled ladder reaches up to the storage loft.
+
+> climb folding ladder
+Pip raises the folding ladder and climbs its broad wooden rungs into the loft.
+This is the storage loft, a low, dusty room tucked under the roof beams. Grey cobwebs
+hang from the rafters like curtains. On the wall, an old cuckoo clock ticks steadily
+above the open box of broken toy parts. Pip can climb the ladder back down to the
+workshop floor.
+
+> wind old clock
+Old Tick chimes again, its wooden bird peering at Pip. “You have wound me twice, small
+one. Few show such patience. The latch behind me opens my brother downstairs -- but it
+needs a small paw to reach it. Have you made a fox-friend?”
+Suddenly, Nutmeg pads forward from the shadows. “I can reach it,” she says quietly. “I
+know the way. I followed him once -- the old man -- when he went upstairs.” She slips
+behind Old Tick and reaches for a hidden latch. A soft click answers from below. “The
+other clock,” she whispers. “On the workshop floor. It has swung open. The study
+stairs are behind it. That is where he went.”
+
+> down
+This is the floor of Grandfather Tolliver's workshop. Soft golden sawdust smells of
+cedar and comes halfway up Pip’s boots. The brass key hook is empty, and the old
+cuckoo clock has swung away from the wall above the folding loft ladder. The great
+workbench rises over Pip's head like a house. A pet door leads north to the snowy
+alley, and the tool bench is to the east. The oiled ladder reaches up to the storage
+loft. Narrow stairs behind the open clock lead into the study.
+
+> enter old clock
+Pip slips behind the open clock and climbs the narrow staircase.
+This is Grandfather Tolliver's study, a small secret room above the workshop. It
+smells of lamp oil and peppermint. His wooden chair stands empty at his cluttered
+desk, as if he has only just stepped away. A faint ticking rises through the
+floorboards from somewhere down below, and the narrow stairs lead out to the workshop
+floor.
+
+> examine wooden desk
+A half-finished sketch of the workshop heart covers the desk. A cup of tea stands
+nearby. Tolliver's journal lies open. Beside the sketch lies a hand-drawn winding
+diagram.
+
+> examine winding diagram
+A hand-drawn diagram of the workshop's inner workings. Tolliver mapped the heart
+chamber carefully. The instructions read: “Insert key. Turn clockwise. For full
+rewinding, surround the heart with companions -- the more love present, the stronger
+the magic. Each toy carries memories of the children who loved them. Those memories
+are power.”
+
+> down
+This is the heart chamber, deep beneath the workshop, where all of Wrenfold's magic
+begins. Brass pipes run along the walls, and the air is cold and very still. Dozens of
+silent toys stand in a ring around a great brass machine, as if they came here hoping
+to be wound. The narrow passage leads back up to the study.
+At the centre of the brass heart, a keyhole waits.
+
+> finish rewind
+The heart is still. Wind it first.
+
+> wind giant mechanism
+Pip inserts the workshop key into the brass keyhole. It fits perfectly -- a click,
+then a deep shudder runs through the chamber. Gears begin to turn, slowly at first,
+then faster. The heart is beating.
+But something is still missing. The heart is turning, but it needs more than
+mechanical power to truly beat. It needs the love the toys carry -- the companions you
+have made along your journey. Each friend you have helped can lend their strength.
+Place each toy you are carrying beside the heart, for example PLACE TIN SOLDIER BESIDE
+HEART. In Pip's arms the tin soldier straightens, as if he has heard an order. The
+silver music box gives one soft, hopeful note. The porcelain doll arm feels warm in
+Pip's pocket.
+
+> finish rewind
+The heart still needs a companion. Place one of the toys Pip is carrying beside it.
+
+> look
+This is the heart chamber, deep beneath the workshop, where all of Wrenfold's magic
+begins. Brass pipes run along the walls, humming now, and the air is growing warm.
+Dozens of toys stand in a ring around the great brass machine, and here and there one
+of them twitches. The narrow passage leads back up to the study.
+The brass heart beats with the workshop key in its keyhole.
+
+> examine workshop key
+The little grooves in the brass key mesh with the heart’s teeth. Every tick turns the
+key one notch.
+
+> position music box
+Pip places the silver music box near the heart. Its crank turns by itself, and the
+lullaby fills the chamber. The gears respond -- their rhythm shifts to match the
+melody.
+Nutmeg pads forward from the shadows. “Let me help,” she says quietly. “I have been
+alone long enough. I would like to be part of something.” She curls up at the base of
+the heart mechanism, her patchy fur glowing faintly in its light.
+Pip can bring more companions or FINISH REWIND now and leave some toys asleep.
+
+> look
+This is the heart chamber, deep beneath the workshop, where all of Wrenfold's magic
+begins. Brass pipes run along the walls, humming now, and the air is growing warm.
+Dozens of toys stand in a ring around the great brass machine, and here and there one
+of them twitches. The narrow passage leads back up to the study.
+The brass heart beats with the workshop key in its keyhole while the silver music box
+plays along.
+
+> examine music box
+Pip watches the crank go round all by itself. Each time the heart ticks, a little
+brass tooth plucks the next note.
+
+> examine brass tooth
+A pin lifts the tooth and lets go. Pip can feel it trembling for a moment after the
+note has died away.
+
+> drop tin soldier
+Dropped.
+
+> position tin soldier
+Pip must carry that companion to the heart first.
+
+> take tin soldier
+Taken.
+
+> place tin soldier beside heart
+Pip places the tin soldier beside the heart mechanism. He snaps to attention -- and
+the heart ticks louder, stronger. His painted eyes seem to brighten. “Standing guard,”
+he seems to say, though his tin mouth never moves.
+
+The workshop heart beats -- a deep, steady rhythm that echoes through every corner of
+Wrenfold. The clock tower chimes. Toys stir in shop windows all across the square.
+Streetlamps flicker to full brightness. The magic is back.
+
+The music box carries its lullaby into the ticking. Across the chamber, a wooden bear
+lifts one paw as if keeping time.
+The tin soldier holds his post beside the heart; the newly waking toys return his
+silent salute.
+
+Far above, the shop door bangs open, and boots stamp off the snow. “Pip?” calls
+Grandfather Tolliver, out of breath from searching the whole town for another way to
+the heart. He hurries down the study stairs, sees the gears turning, and laughs. “You
+found the way yourself. Well done, apprentice. Well done.”
+
+Nutmeg curls at Pip's feet, her patchy fur warm and her new red scarf bright in the
+candlelight. “You kept your promise,” she says. “Nobody ever kept their promise
+before.”
+
+The sun rises over Wrenfold, and every toy in town is awake to see it.
+The last of the night's cold fades from Pip's bones. At last, Pip is home.
+
+*** Pip has restored the heart of Wrenfold ***
+Score: 56 of 100 points, in 61 moves.
+Rank: Master Toymaker.
+Companions lending strength: 3.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Workshop Floor
+~~~~~~~~~~~~~~
+> opening
+The Last Toymaker's Apprentice
+Studio Null, 2024
+Release 1
+
+You are Pip, a teacup-sized gnome and Grandfather Tolliver's apprentice. Every night
+Wrenfold's toys wake, but tonight they're growing still. Snow gathers on the roofs,
+Grandfather hasn't come home, and the magic key is gone from its hook. Find it and
+wind the workshop's heart before dawn.
+
+Dawn waits while you explore. Type EASY if you would like to race the morning.
+
+Workshop Floor
+This is the floor of Grandfather Tolliver's workshop. Soft golden sawdust smells of
+cedar and comes halfway up Pip’s boots. The brass key hook is empty, and an old cuckoo
+clock ticks on the wall above the folding loft ladder. The great workbench rises over
+Pip's head like a house. Something glints in the shadows underneath it. A pet door
+leads north to the snowy alley, and the tool bench is to the east.
+
+> examine enormous bench
+Tiny tools and half-finished toys crowd the workbench. Pip's broom leans against one
+leg in the sawdust. Underneath, in the shadows, sits a tiny copper oil can.
+
+Storage Loft
+~~~~~~~~~~~~
+> climb folding ladder
+Pip raises the folding ladder and climbs its broad wooden rungs into the loft.
+This is the storage loft, a low, dusty room tucked under the roof beams. Grey cobwebs
+hang from the rafters like curtains, and the air smells of old cardboard. A dusty
+cardboard box sits in the middle of the floor. Pip can climb the ladder back down to
+the workshop floor. A scrap of red curtain hangs overhead. Pip could climb up into the
+old toy theater.
+An old cuckoo clock hangs on the wall, silent and grey with dust.
+
+> examine dusty box
+A leather journal lies beside the box. A dusty cardboard box labelled “Broken -- For
+Repair”. The flaps are tucked shut.
+
+Tool Bench
+~~~~~~~~~~
+> east
+This is Grandfather's tool bench, a long, low ledge of scarred wood that smells
+sharply of varnish. A wooden tool rack covers the wall, full of tools small enough for
+Pip's hands, and an open varnish pot stands beneath it. Makeshift steps made from a
+crate, an old chair and a pile of books climb toward the countertop above. The
+workshop floor is back to the west.
+A painted nutcracker stands frozen on the chair seat, right in the middle of the
+steps, with a little key in his back.
+
+> examine makeshift steps
+A low packing crate makes the first step. From there Pip can reach the seat of an old
+chair, then climb three broad repair books stacked flat against its back. The final
+step reaches the countertop without wobbling or overhang. The frozen nutcracker stands
+squarely in the middle of the chair seat.
+
+Countertop
+~~~~~~~~~~
+> climb makeshift steps
+Pip climbs from crate to chair, steps carefully up the broad books, and pulls onto the
+countertop.
+This is the shop countertop, where Grandfather sets out his finest toys for children
+to admire. Moonlight falls through the frosted shop window and makes the dust sparkle
+on a glass toy display case. From up here the whole workshop looks small and far away.
+The makeshift steps lead back down to the tool bench.
+A rag doll with only one button eye sits against the window, humming softly to
+herself.
+
+> examine rag doll
+A rag doll with one button eye and a stitched smile. Her fabric is patched in places,
+but she is carefully mended -- Tolliver's handiwork. She hums a soft, meandering tune.
+A spare button lies by her foot.
+
+Snowy Alley
+~~~~~~~~~~~
+> north
+This is a narrow alley beside the workshop, deep in fresh snow that sparkles under the
+moon. A flickering streetlamp, made from an old toy lantern, throws a small circle of
+warm light. Tiny footprints cross the snow and hurry away to the east, toward the
+clock square. The workshop and its pet door are back to the south.
+
+Clock Square
+~~~~~~~~~~~~
+> east
+This is Clock Square, in the middle of the little town of Wrenfold. A giant clock
+tower stands over the cobbles, and its great face counts the hours until dawn. Tin toy
+lamps flicker weakly beside the winding paths, and a wooden baker stands frozen in the
+window of the old bakery. Paths lead west to the snowy alley, east to the mailbox
+corner and south to the scrap-yard. The lowest ladder to the streetlamps is within
+reach. You can climb up into the amber light.
+At the foot of the tower, a brass winding mechanism is just out of reach.
+
+Mailbox Corner
+~~~~~~~~~~~~~~
+> east
+This is a quiet corner at the east end of the square, where the wind has piled the
+snow into deep drifts. It is colder here, and the wind whistles softly between the
+houses. The little fox footprints stop here, turn around and go back the way they
+came. The old path is west, back to Clock Square. Meltwater goes down into a little
+sorting place the night post still uses. Pip can follow it.
+A red mailbox shivers in the snow.
+
+> examine red mailbox
+A red tin mailbox, painted with fading flowers. Its flap hangs open like a mouth, and
+every now and then it shivers as if trying to speak. A crumpled envelope pokes through
+the snow. A wool scarf lies at its foot.
+
+Scrap-Yard
+~~~~~~~~~~
+> south
+This is the scrap-yard, where broken toys end up when nobody wants them any more.
+Snowy piles of tin, wood and ribbon rise on every side, and something pale shows
+through the nearest one. Everything smells of rust and cold snow. Clock Square is back
+to the north. An iron gate leads east, but the way is blocked.
+The bright scraps lie over a dry run beneath the yard. You can climb down to where
+toys' loose joints get mended.
+A scrap-metal cart creaks along a rusted track.
+
+> examine broken piles
+A three-legged horse lies on its side. Pip brushes the snow from the nearest pile.
+Beneath a tangle of tin and ribbon lies a porcelain doll head with painted eyes.
+
+Fox Den
+~~~~~~~
+> east
+This is a snug little den hidden among old crates behind the scrap-yard. Rags and
+twigs have been pulled together into a cosy bed, and a toy candle gives the only
+light, small and steady. The den smells of cedar shavings, just like the workshop at
+home. The narrow entrance leads back west to the scrap-yard.
+A patchy toy fox lies curled in the bed, watching Pip with button eyes. The missing
+workshop key ticks faintly around her neck.
+The fox toy shifts in her nest, watching Pip warily.
+
+> examine cosy bed
+A ball of red yarn nestles in the rags. A cosy nest of rags and twigs. It smells
+faintly of cedar shavings -- the same scent as Tolliver's workshop. Someone has made
+this place into a home.
+
+Tolliver's Study
+~~~~~~~~~~~~~~~~
+> enter old clock
+Pip slips behind the open clock and climbs the narrow staircase.
+This is Grandfather Tolliver's study, a small secret room above the workshop. It
+smells of lamp oil and peppermint. His wooden chair stands empty at his cluttered
+desk, as if he has only just stepped away. A faint ticking rises through the
+floorboards from somewhere down below, and the narrow stairs lead out to the workshop
+floor.
+
+> examine wooden desk
+A half-finished sketch of the workshop heart covers the desk. A cup of tea stands
+nearby. Tolliver's journal lies open. Beside the sketch lies a hand-drawn winding
+diagram.
+
+Workshop Heart
+~~~~~~~~~~~~~~
+> down
+This is the heart chamber, deep beneath the workshop, where all of Wrenfold's magic
+begins. Brass pipes run along the walls, and the air is cold and very still. Dozens of
+silent toys stand in a ring around a great brass machine, as if they came here hoping
+to be wound. The narrow passage leads back up to the study.
+At the centre of the brass heart, a keyhole waits.
+
+> examine workshop key
+The little grooves in the brass key mesh with the heart’s teeth. Every tick turns the
+key one notch.
+
+Workbench Top
+~~~~~~~~~~~~~
+> climb workbench
+Pip scrambles up the carved workbench leg, using drawer handles and wooden joints as
+footholds. At last one hand catches the tabletop. Pip swings over the edge and lands
+among curls of cedar shavings.
+This is the top of Grandfather's workbench, a wide wooden plain scattered with curls
+of cedar shavings. Under the work lamp, half-finished toys cast long shadows. The
+unfinished duck’s shadow has both wheels. Tolliver's big green repair book rests
+closed beside the work lamp. The workshop floor is a long way down.
+A line of warm light leads up past the work lamp to the shelves of unfinished toys.
+
+> listen to train
+The little engine is silent. Pip makes a whistle small enough for its chimney.
+
+Lamp Platform
+~~~~~~~~~~~~~
+> up
+From up here the work lamp looks like a peach with the skin off. A scarred clamp marks
+the place Pip can get past without tangling in the wire. Paths lead north to Taper
+Alley, east to Duck Framing Board, south to Paint Drying Bay, west to Duck Release
+Bay, and down to Workbench Top.
+
+> examine scarred clamp
+Tolliver sawed one face of the clamp low enough for an apprentice to reach. It has not
+been shut that way for years.
+
+Taper Alley
+~~~~~~~~~~~
+> north
+A line of curled shavings stops at a crack in the board. A long paint stirrer keeps
+the first shaving from falling down. Paths lead south to Lamp Platform, north to Wax
+Impressions, and west to Sanding Pocket.
+
+> examine paint stirrer
+One end is colored exactly like the old shop's windows. The other is no color at all,
+to save the wood where hands go.
+
+Duck Framing Board
+~~~~~~~~~~~~~~~~~~
+> east
+The upright board is printed with a worn outline of a duck's belly. A bent caliper
+holds the outline by its throat. Paths lead north to Fingertip Rail, west to Lamp
+Platform, and east to Axle Slot.
+
+> examine bent caliper
+Calipers measure the wheel seat. The left depression is shallower than the right.
+
+Paint Drying Bay
+~~~~~~~~~~~~~~~~
+> south
+Tiny strips of reflected light move across the boards. A blue counterweight keeps the
+drying lines from touching. Paths lead east to Apron Turn, north to Lamp Platform, and
+south to Duck Test Track.
+
+> examine blue counterweight
+The counterweight is heavier than it looks. Lift it only far enough to make the
+smallest gap in the drying lines.
+
+Duck Release Bay
+~~~~~~~~~~~~~~~~
+> west
+Pip's own shadow flutters across the duck's painted outline. A spring catch holds the
+yellow test track closed at its top. Paths lead south to Pattern Cupboard, east to
+Lamp Platform, and north to Sanding Pocket.
+A little tin test duck waits above the track. It is a model of the unfinished wooden
+duck downstairs.
+
+> examine spring catch
+The pale tooth keeps the duck safe on the shelf between tests. A finished ramp and its
+wheel reading are the two checks.
+
+Wax Impressions
+~~~~~~~~~~~~~~~
+> north
+Each thumbprint in the wax has a deep side and a shallow side. A double mould lies
+half covered by grey dust. Paths lead south to Taper Alley and east to Fingertip Rail.
+
+> examine double mould
+The tin test duck copies the wooden duck on the workbench, but its left wheel needs
+the shallower bore. Pip can tell by the side marked with a single scratch.
+
+Sanding Pocket
+~~~~~~~~~~~~~~
+> west
+A pocket of dry cedar holds the smell of breakfast. A felt brush has a flat patch
+where the newest apprentice stopped short. Paths lead south to Duck Release Bay and
+east to Taper Alley.
+
+> examine felt brush
+In the middle the bristles go in two directions. Pip used to brush against the grain
+when nobody was watching.
+
+Fingertip Rail
+~~~~~~~~~~~~~~
+> east
+Small hammer strokes have made the railing feel like bark. A leather guard folds
+around one splintered end. Paths lead west to Wax Impressions and south to Duck
+Framing Board.
+
+> examine leather guard
+The guard has the same three stitches as Pip's apron. Tolliver made it finger-small on
+purpose.
+
+Axle Slot
+~~~~~~~~~
+> east
+A splinter makes the slot look shut until Pip leans low. A peg gauge sits in a second
+slot with clear edges. Paths lead west to Duck Framing Board and south to Apron Turn.
+
+> examine peg gauge
+The gauge stops at the new measurement. Getting the left wheel wrong again would pinch
+its rim against the frame.
+
+Apron Turn
+~~~~~~~~~~
+> south
+Dust lies on the sill except for one sharp heel print. A paper pattern has been folded
+across its toe. Paths lead north to Axle Slot and west to Paint Drying Bay.
+
+> examine paper pattern
+Tolliver made his apron from the same shape, only wide enough for the middle finger of
+his hand.
+
+Duck Test Track
+~~~~~~~~~~~~~~~
+> south
+A dry yellow track circles where a shaving has been rubbed to powder. An adjustable
+ramp gives the duck its first few inches. Paths lead north to Paint Drying Bay and
+west to Pattern Cupboard.
+
+> examine adjustable ramp
+The track needs the wheel depth from the axle slot. On an empty measure the duck
+drifts toward the edge.
+
+Pattern Cupboard
+~~~~~~~~~~~~~~~~
+> west
+A row of pattern cards clicks together when the boards shrink in the cold. A little
+dividers comb holds the uncut ones apart. Paths lead east to Duck Test Track and north
+to Duck Release Bay.
+
+> examine dividers comb
+The teeth are farther apart than they need to be. Someone left room for patterns that
+have not been drawn yet.
+
+Ladder of Amber
+~~~~~~~~~~~~~~~
+> up
+Pip can hear the wind before stepping high enough to feel it. A laced rung has bent in
+front of the unopened lamp. Paths lead north to Painted Lantern Step, east to Blue
+Wick Box, northwest to Lantern Blessing, and down to Clock Square.
+
+> examine laced rung
+An old wire stitches the cracked rung to the stiffest beam. It will hold if Pip keeps
+weight near its middle.
+
+Painted Lantern Step
+~~~~~~~~~~~~~~~~~~~~
+> north
+Warm glass smells faintly of dust. A yellow lens lies across one of the old windows
+like a closed eye. Paths lead south to Ladder of Amber and up to Sparrow Ledge.
+
+> examine yellow lens
+The frosted face softens light. Put that face toward the sleepers, not toward the cold
+mirror.
+
+Blue Wick Box
+~~~~~~~~~~~~~
+> east
+The inside of the beam smells of old candle ends. A wick drum has wound itself too
+tightly around its centre. Paths lead north to Signal Mirror, south to Cross-Draft
+Stop, and west to Ladder of Amber.
+
+> examine wick drum
+There is enough candlewick to run all night if none is fed into the wrong machine.
+
+Lantern Blessing
+~~~~~~~~~~~~~~~~
+> nw
+The sill is warm enough for the first time tonight. A double catch connects the low
+lamp's belt to the small lamps around the square. Paths lead east to Swallow Glass,
+south to Gable Cup, and southeast to Ladder of Amber.
+
+> examine double catch
+Once the low lamp lights its marker, this catch passes the glow from lamp to lamp
+without blasting the high windows.
+
+Sparrow Ledge
+~~~~~~~~~~~~~
+> up
+A dirty spoon has collected a thin sheet of clear ice. A seed tray is propped just
+above it, where feet stay dry. Paths lead down to Painted Lantern Step and east to
+Keeper's Rest.
+
+> examine seed tray
+The tray has a long back; it catches the seeds that would otherwise roll down and jam
+the lamp mechanism.
+
+Keeper's Rest
+~~~~~~~~~~~~~
+> east
+At the bend the draft passes just behind Pip's ears. A wadded keeper log is wedged
+against the lamp frame. Paths lead west to Sparrow Ledge and down to Stained Pane
+Gallery.
+
+> examine keeper log
+Tonight the lamps wink from lower to higher; the mirror only points straight after
+they stop. One pen mark is shaped like an arrow back toward the square.
+
+Stained Pane Gallery
+~~~~~~~~~~~~~~~~~~~~
+> down
+Old bubbles in the glass make the snow look as though it floats upward. A milky pane
+swings loosely from two short pins. Paths lead up to Keeper's Rest and east to Signal
+Mirror.
+
+> examine milky pane
+The pane's lip is dry. Its milky finish should face the bright side so the outside
+stays dim.
+
+Signal Mirror
+~~~~~~~~~~~~~
+> north
+The copper handrail warms where the lamp's reflection wanders. A tilted mirror sends
+it past the houses and into the sky. Paths lead west to Stained Pane Gallery and south
+to Blue Wick Box.
+
+> examine tilted mirror
+After you read the keeper log, set the mirror over the first low lamp. The square
+should not look like dawn until dawn.
+
+Cross-Draft Stop
+~~~~~~~~~~~~~~~~
+> south
+A cold draft presses Pip's jacket flat. A sprung shutter sits across the one gap where
+warm light could escape. Paths lead north to Blue Wick Box and west to Low Lamp
+Platform.
+
+> examine sprung shutter
+Closing it by hand would pinch the old paper lip. Lifting the catch first would not.
+
+Low Lamp Platform
+~~~~~~~~~~~~~~~~~
+> west
+One shallow beam hides the wind. A stranded chain keeps the low lamp from dropping
+into its socket. Paths lead east to Cross-Draft Stop and north to Swallow Glass.
+
+> examine stranded chain
+Lower this lamp only once the mirror lights the foot of the square. It keeps the first
+step visible without flooding the upstairs rooms.
+
+Swallow Glass
+~~~~~~~~~~~~~
+> north
+Wing-shaped gaps in the wood catch light on their bottom edges. A cedar plug covers
+the oldest one. Paths lead south to Low Lamp Platform and west to Lantern Blessing.
+
+> examine cedar plug
+The plug's ridges match the shape of a bent swallow's wing. The flock tried to get
+through here when the cold came on.
+
+Gable Cup
+~~~~~~~~~
+> south
+A drop clicks against a white rim. A china cup catches a second drop without
+disturbing the first one. Paths lead north to Lantern Blessing.
+
+> examine china cup
+The first drops make separate rings. The last one lands too slowly to start a new
+ring.
+
+Warm Post Step
+~~~~~~~~~~~~~~
+> down
+An old stove below the step makes a warm patch exactly Pip-shaped. A hinged slot opens
+beneath the longest blank on the wall. Paths lead west to Snow Stairs, north to Empty
+Nameboard, east to Forwarding Clock, and up to Mailbox Corner.
+
+> examine hinged slot
+Scrap wire has repaired the spring without covering the chipped paint that reads
+RETURN.
+
+Snow Stairs
+~~~~~~~~~~~
+> west
+Every step here looks freshly powdered. A chalk route is half scuffed away, leading
+toward a handrail. Paths lead east to Warm Post Step and west to Twine Counter.
+
+> examine chalk route
+A thick arrow means carry to the square. A thin arrow means carry back to the toy who
+wrote it, whether or not they live at the same address.
+
+Empty Nameboard
+~~~~~~~~~~~~~~~
+> north
+Little square patches of varnish show where brass names once hung. A blank slider is
+the only piece still in its groove. Paths lead west to Sorting Bench, east to Reply
+Stair, north to Paper Mill Sill, and south to Warm Post Step.
+
+> examine blank slider
+An innkeeper's name has been scraped out, but the shape of one letter is still visible
+beside the slot.
+
+Forwarding Clock
+~~~~~~~~~~~~~~~~
+> east
+The pendulum makes two small knocks for every large one. A red lever redirects letters
+to their new name before the large knock lands. Paths lead north to Parcel Bend, east
+to Glue Kitchen, and west to Warm Post Step.
+
+> examine red lever
+Pull it only once the dead letter register identifies the sender: Red Fox is a return
+that still needs somewhere to go.
+
+Twine Counter
+~~~~~~~~~~~~~
+> west
+Linen string smells of peppermint where it has passed through somebody's hand. A red
+spool has three new turns and a split rim. Paths lead east to Snow Stairs and north to
+Dead Letter Shelf.
+
+> examine red spool
+The thread goes the whole length of the counter before reaching an envelope. A split
+rim cannot be expected to choose a direction for it.
+
+Dead Letter Shelf
+~~~~~~~~~~~~~~~~~
+> north
+The shelf squares up each envelope except one curled scrap. A blue ledger is weighed
+open at the page with a torn corner. Paths lead south to Twine Counter and north to
+Sorting Bench.
+
+> examine blue ledger
+Read the return mark on the snow stairs before sorting this away. A toy that moved out
+did not necessarily ask for no more post.
+
+Sorting Bench
+~~~~~~~~~~~~~
+> north
+Snow melts to dots along the lip of the bench. One thin flap has been slid under the
+edge and kept flat by the wood. Paths lead south to Dead Letter Shelf and east to
+Empty Nameboard.
+
+> examine thin flap
+Under the flap is a joint repair in a different shade of red, the way someone mended
+it after the first address came off.
+
+Reply Stair
+~~~~~~~~~~~
+> east
+The lowest step has a trace of blue wax in a thumb-sized dent. A stamp pad leans
+against it at an angle. Paths lead west to Empty Nameboard and south to Parcel Bend.
+
+> examine stamp pad
+Only the far right corner takes ink. The stamps in the middle are too dry to recognize
+an address.
+
+Paper Mill Sill
+~~~~~~~~~~~~~~~
+> north
+The forms hang dry in long pale strips. A roller frame squeaks at the screw that keeps
+them from reaching the floor. Paths lead southeast to Night Dispatch and south to
+Empty Nameboard.
+
+> examine roller frame
+The frame has a spare notch on one side, so a paper too wide for the old form can
+still be dried.
+
+Parcel Bend
+~~~~~~~~~~~
+> south
+Frayed cardboard cushions the corner where each narrow parcel turns. A brass guide
+keeps the biggest packages out of the post box. Paths lead north to Reply Stair and
+south to Forwarding Clock.
+
+> examine brass guide
+It has three slots and one smooth space. Someday there may be a package that doesn't
+fit any slot.
+
+Glue Kitchen
+~~~~~~~~~~~~
+> east
+The air smells sweet and sticky enough to keep fleas. A cool gluepot rests on a ring
+of small burn marks. Paths lead west to Forwarding Clock and north to Night Dispatch.
+
+> examine cool gluepot
+Cooked flour glue is no good once it reeks of vinegar. This one still smells of wheat.
+
+Night Dispatch
+~~~~~~~~~~~~~~
+> north
+A muted chime reaches one small filing slot. A wooden mouth faces the dispatch stair,
+not the square. Paths lead south to Glue Kitchen and northwest to Paper Mill Sill.
+
+> examine wooden mouth
+The back of the slot opens toward the fox's route only if the forwarding clock has
+really changed it.
+
+Swarf Stoop
+~~~~~~~~~~~
+> down
+Ice tacks bright scraps of tin to the floor like little hand mirrors. A rung cradle
+divides the big pieces from the sharp ones. Paths lead east to Odd Parts Hook,
+northwest to Wool Crate, south to First Step Bend, southwest to Brush Rinse, and up to
+Scrap Yard.
+
+> examine rung cradle
+A dull step tucked behind the cradle keeps hooves off the metal curls. The lower run
+is marked for loose joints.
+
+Odd Parts Hook
+~~~~~~~~~~~~~~
+> east
+A dry wooden wheel clatters against a wet one. A whisker brush hooks loosely to a bent
+nail. Paths lead west to Swarf Stoop and north to Broken Trot Ledger.
+
+> examine whisker brush
+Someone used this brush to tease wool out of a leg joint instead of scraping the wool
+away.
+
+Wool Crate
+~~~~~~~~~~
+> nw
+The underside of a slat has stored the smell of dry mittens. A wool pad shows six
+stitched rectangles and one round patch. Paths lead up to Lamp Oil Drain, south to
+Mule Trial Pen, and southeast to Swarf Stoop.
+
+> examine wool pad
+The round patch is softer than the rest. It was cut to leave room for a joint, not to
+hide a stain.
+
+First Step Bend
+~~~~~~~~~~~~~~~
+> south
+A tiny scrap jackknife shines from all sides in the cold. A thin counter mat covers
+the one big gap that a hoof could snare. Paths lead east to Mule Trial Pen, up to
+Knee-High Gate, and north to Swarf Stoop.
+
+> examine counter mat
+The lip is worn by rolling, not running. Small wheels used this place before the new
+shoes were tried here.
+
+Brush Rinse
+~~~~~~~~~~~
+> sw
+Dirty brush water has gone clear at the surface. A paste jar is warm on its uphill
+side where one face still sees lamplight. Paths lead east to Knee-High Gate and
+northeast to Swarf Stoop.
+
+> examine paste jar
+Damp paste is sour at the rim and milder just beneath it. Today the work can wait
+until the paste sets.
+
+Broken Trot Ledger
+~~~~~~~~~~~~~~~~~~
+> north
+One corner of the paper feels polished rather than soft. A checked ledger records
+caster sizes in a different pencil for each repair. Paths lead south to Odd Parts Hook
+and east to Crooked Hoop Alley.
+
+> examine checked ledger
+A box around the tin mule's name means keep the other legs. The replacement only needs
+to carry weight, not match.
+
+Crooked Hoop Alley
+~~~~~~~~~~~~~~~~~~
+> east
+Bent hoops make several almost-doors in the dim. A narrow wobble frame has one shoe
+sunk into mud. Paths lead west to Broken Trot Ledger and up to Bent Axle Tent.
+
+> examine wobble frame
+The third leg's weight moves sideways. See how far the frame gives before the other
+side has to catch it.
+
+Bent Axle Tent
+~~~~~~~~~~~~~~
+> up
+Light makes the canvas look warmer than it is. A cast socket waits in the one place
+with no tracks through the dust. Paths lead down to Crooked Hoop Alley and west to
+Pivoting Rack.
+
+> examine cast socket
+Turn the slot sideways for the mule from the ledger. Its new leg will carry weight
+without crowding the old legs.
+
+Pivoting Rack
+~~~~~~~~~~~~~
+> west
+A small shelf swings inward at the slightest touch. A pivot pin balances in a groove
+with both ends chipped. Paths lead east to Bent Axle Tent and west to Lamp Oil Drain.
+
+> examine pivot pin
+One broken end is as smooth as bone. The chip looks new, but it has been there for
+more than a winter.
+
+Lamp Oil Drain
+~~~~~~~~~~~~~~
+> up
+The spill has gone opaque with cold. A felt filter blocks half the mouth where the
+lamp drains itself. Paths lead east to Pivoting Rack and down to Wool Crate.
+
+> examine felt filter
+Lifting the filter straight up will lift the metal dust with it. Left loose, it bobs
+and sends the dust further in.
+
+Mule Trial Pen
+~~~~~~~~~~~~~~
+> south
+The plank ends lift at different heights. A short jack holds the tin mule off its
+original legs. Paths lead north to Wool Crate and west to First Step Bend.
+A tin mule with a crooked hind leg waits beside the jack.
+
+> examine short jack
+Use the sideways socket before lowering the jack. This isn't a crash test.
+
+Knee-High Gate
+~~~~~~~~~~~~~~
+> up
+Someone has rubbed the paint off at a mule's shoulder instead of a person's hand. A
+side bolt has a padded knob on its loose end. Paths lead down to First Step Bend and
+west to Brush Rinse.
+
+> examine side bolt
+When the first step bears weight, open the lower side. A good mended mule can refuse
+the high gate.
+
+Rafter Nook
+~~~~~~~~~~~
+> up
+Pip can see the low lights through a slot in the boards. A woven hasp hangs against
+the shallow side of an old chest. Paths lead south to Costume Sill, north to Roll of
+Applause, east to Corner Prompt, west to Seat Cushion, and down to Storage Loft.
+
+> examine woven hasp
+The tongue is wool instead of iron. Whoever wanted the box shut expected a little give
+in the lid.
+
+Costume Sill
+~~~~~~~~~~~~
+> south
+Faded ribbons move when the roof breathes. A wooden slipper is wedged between one
+ribbon and the casement. Paths lead north to Rafter Nook and east to Names on the
+Beam.
+
+> examine wooden slipper
+Marks on the instep show this shoe was resoled from the inside. Somebody danced right
+through the first sole.
+
+Roll of Applause
+~~~~~~~~~~~~~~~~
+> north
+A roll of old paper has been weighted to stop it making a bang. A soft stopper rests
+on the cobble at one end. Paths lead east to Half-Light Stage, west to Curtain Return,
+and south to Rafter Nook.
+
+> examine soft stopper
+This stopper makes applause come back muffled. It is not a trick: backstage applause
+does not have to cross the room to count.
+
+Corner Prompt
+~~~~~~~~~~~~~
+> east
+A stool is heavy enough to keep a page flat when the wind rises. A cloth-backed cue is
+bent around one leg. Paths lead up to Foxtail Mat, north to Half-Light Stage, and west
+to Rafter Nook.
+
+> examine backed cue
+The next line should be spoken offstage, useful if the listener isn't ready to be
+seen.
+
+Seat Cushion
+~~~~~~~~~~~~
+> west
+A wrought frame creaks when the wind moves. A velvet scrap fits the one otherwise
+uncomfortable seat. Paths lead north to Curtain Return and east to Rafter Nook.
+
+> examine velvet scrap
+The velvet is still deep green underneath. The worn side has the shape of years of
+children leaning forward.
+
+Names on the Beam
+~~~~~~~~~~~~~~~~~
+> east
+The old curtain left a strip of vermilion on the wall. A notched cast list hangs at
+the bright end, written tiny enough for dolls. Paths lead west to Costume Sill and up
+to Sounding Sill.
+
+> examine notched cast list
+The missing role is The Fox. Last time the curtain rose from the side so no one had to
+enter in full light.
+
+Sounding Sill
+~~~~~~~~~~~~~
+> up
+A light knock returns under Pip's heel two ticks late. A paper cone rests pointing
+toward the thickest curtain. Paths lead down to Names on the Beam and west to Dancer's
+Hook.
+
+> examine paper cone
+Folded card stops the sound going upstairs. A good whisper should run along the
+curtains, not through the rafters.
+
+Dancer's Hook
+~~~~~~~~~~~~~
+> west
+Three thread loops are knotted in the beam. An iron costume hook is smooth in a square
+no wider than a claw. Paths lead east to Sounding Sill and north to Wing Pulley.
+
+> examine iron costume hook
+The fox costume was hanging here long enough to polish a patch on the hook. It didn't
+have to look new to be worth putting back.
+
+Wing Pulley
+~~~~~~~~~~~
+> north
+The faded red curtain holds back a little warm air. A hidden pulley shows through one
+tear, tied wrong way round. Paths lead south to Dancer's Hook and east to Foxtail Mat.
+
+> examine hidden pulley
+Turn the curtain out of full light. The cast list says why the fox always needed this
+cue.
+
+Foxtail Mat
+~~~~~~~~~~~
+> up
+A floor mat is silver where feet haven't rubbed the nap the wrong way. An embroidered
+tail disappears into its centre. Paths lead west to Wing Pulley and down to Corner
+Prompt.
+
+> examine embroidered tail
+One end of the embroidery has three repair knots. Where the thread broke, the fox left
+the stage a different way.
+
+Half-Light Stage
+~~~~~~~~~~~~~~~~
+> north
+A thumbnail of light falls where a careful foot could avoid it. A dimmer tongue holds
+the reflector half closed. Paths lead south to Corner Prompt and west to Roll of
+Applause.
+
+> examine dimmer tongue
+Set this only after the wings are where the cast list says. The fox needs enough light
+to see, not enough to be seen.
+
+Curtain Return
+~~~~~~~~~~~~~~
+> west
+Warm air from the floor bends around a knee-height step. A padded cleat supports the
+return cord with one easy turn. Paths lead east to Roll of Applause and south to Seat
+Cushion.
+
+> examine padded cleat
+Tie off after the stage can be seen without glare. If the rig is ready, make
+tomorrow's curtain easy for a smaller hand.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/wondertown/test/test_walkthrough_dawn_warning.lua
+  books/wondertown/test/test_walkthrough_field_routes.lua
+  books/wondertown/test/test_walkthrough_object_play.lua
+  books/wondertown/test/test_walkthrough_regressions.lua
+  books/wondertown/test/test_walkthrough_story.lua

@@ -49,7 +49,8 @@
 	 <TELL "You are in the Button Rookery, a loft lined with untidy nests. Bottle tops and thimbles are wedged into them, and warm puffs of lemony soap drift up from the laundry below.">
 	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " Aster the rook stands with one foot on the vane's counterweight, humming a weather joke he never quite finishes.">)
 	       (T <TELL " The nests are empty now, and the vane's counterweight swings free in the draught.">)>
-	 <TELL " The vane perch is east, and the laundry is below, to the south." CR>)>>
+	 <TELL " The vane perch is east, and the laundry is below, to the south." CR>
+        <TELL "Above the nests, the roof slates catch the light. You can climb up to Gutter Crown." CR>)>>
 <ROUTINE LAUNDRY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "You are in the Pocket Laundry, a steamy little room criss-crossed with drying lines. Clothes pegs click in the warm air, and a tub of lemon suds stands underneath. A laundry apron hangs from a hook beside it">
@@ -68,13 +69,15 @@
 	 <COND (,AGREED <TELL "is planning biscuits shaped like commas: a pause you can eat.">)
 	 (,REPORT-READ <TELL "has stopped humming and is quietly thinking.">)
 	 (T <TELL "hums beside it very badly, with excellent rhythm.">)>
-	 <TELL " The laundry is west, and the dispatch post is back to the east." CR>)>>
+	 <TELL " The laundry is west, and the dispatch post is back to the east." CR>
+        <TELL "Below the stove, warmth comes up on your shoes. There's a way down to Cinder Vestibule." CR>)>>
 <ROUTINE GARDEN-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "You are in the Thimble Rain Garden, a patch of soil no bigger than a tablecloth. In the sun the thirsty seedlings curl their leaves into spoons, with nothing to catch.">
 	 <COND (,GUTTER-READY <TELL " A freshly cleared gutter curls around their roots, waiting for rain.">)
 	 (T <TELL " A narrow gutter winds between them, but a dry crust of soil blocks it.">)>
-	 <TELL " The warm terrace is back to the west, and the seed shed stands to the east." CR>)>>
+	 <TELL " The warm terrace is back to the west, and the seed shed stands to the east." CR>
+        <TELL "The empty channels all run downhill. You can follow them down to the Sill of Twelve Saucers." CR>)>>
 <ROUTINE SHED-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are in the Seed Shed, a cramped wooden hut that smells of seed sacks and dry earth. A large rain chart is pinned to the back wall, its corners curling in the dry air. The only way out is back west to the garden." CR>)>>
 <ROUTINE ARCH-F (RARG)
@@ -88,13 +91,15 @@
 	 <TELL "You are in Cloud Hollow, a round dip in the hillside carpeted with soft moss. It is cool and damp here, like the inside of a watering can.">
 	 <COND (<IN? ,CLOUD ,HOLLOW> <TELL " Nimbus the cloud hangs just above your knees, so full of rain that it trembles.">)
 	 (T <TELL " The cloud has gone, but the hollow still smells of rain that has decided where to go.">)>
-	 <TELL " The only way out is back west through the whisper arch." CR>)>>
+	 <TELL " The original path runs back west through the whisper arch." CR>
+        <TELL "A track of pressed moss climbs out of the hollow toward the quiet shelters. You can follow it up." CR>)>>
 <ROUTINE ARCHIVE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "You are in the Folded Yesterday Archive, a cool cellar where the Bureau keeps its old weather. It smells of old string and damp stone, and somewhere in the dark a drip keeps time.">
 	 <COND (<FSET? ,WEATHERBOX ,OPENBIT> <TELL " The brass weatherbox stands open in the middle of the floor.">)
 	       (T <TELL " In the middle of the floor sits a brass weatherbox, its corners cold and beaded with damp.">)>
-	 <TELL " Steps lead back up north to the dispatch post." CR>)>>
+	 <TELL " Steps lead back up north to the dispatch post." CR>
+        <TELL "Light leaks from the public intake floor above. Go up if you want to see what the Bureau refused to file." CR>)>>
 <ROUTINE BROADCAST-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "You are on the Forecast Balcony, a narrow ledge above the town square. The parade bunting snaps below your knees, where the rows of little roofs begin.">
@@ -461,7 +466,9 @@
 	<COND (.BIG? <TELL "You and Nimbus choose a small shower. Round drops drum the clear gutter; the seedlings drink, and one excellent puddle grows. Halfway through, Nimbus says, “Pause.” The rain stops at once. You both listen. Ludo puts one boot in the puddle and holds out the other, waiting. When Nimbus says “Ready,” you choose one last splash together." CR>)
 	 (T <TELL "You and Nimbus choose a soft drizzle. Rain whispers down the clear gutter to every waiting root. Ludo's old flower would hardly bend under it. From the garden, Ludo calls “Pause.” Nimbus stops at once. This time, the small voice reaches everyone. A parade drummer catches her own stick in midair. In the quiet, you hear the last drop reach the bottom of the gutter." CR>)>
 	<MOVE ,MICA ,DISPATCH>
-	<TELL CR "Mica returns to the post and rings the dispatch bell once. Tomorrow's forecast has room for an apprentice's observations, a child's voice, and a cloud that can say no. Nimbus folds itself small enough to rest beside you, and leaves the pocket of air over your shoulder dry." CR CR "THE END -- A FORECAST YOU CAN KEEP" CR>
+	<TELL CR "Mica returns to the post and rings the dispatch bell once. Tomorrow's forecast has room for an apprentice's observations, a child's voice, and a cloud that can say no. Nimbus folds itself small enough to rest beside you, and leaves the pocket of air over your shoulder dry." CR CR>
+	<PW-ROUNDS-EPILOGUE>
+	<TELL "THE END -- A FORECAST YOU CAN KEEP" CR>
 	<FINISH> <RTRUE>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
 	<TELL "Bureau record: ">

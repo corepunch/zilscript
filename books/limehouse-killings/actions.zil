@@ -986,7 +986,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE GATE-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You stand at the open iron gates of Ashworth Manor. Cold river fog drifts between the bars. The cab wheels have fallen silent, and somewhere off the riverbank a ship knocks against its mooring. A raked gravel path leads north to the dark brick house. A single lit window downstairs looks no bigger than a stamp." CR>)>>
+           <TELL "You stand at the open iron gates of Ashworth Manor. Cold river fog drifts between the bars. The cab wheels have fallen silent, and somewhere off the riverbank a ship knocks against its mooring. A raked gravel path leads north to the dark brick house. A single lit window downstairs looks no bigger than a stamp. The low approach to the river landing lies south." CR>)>>
 
 <ROUTINE STUDY-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -1046,7 +1046,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                   <TELL " The tall study window stands open to the northeast, its sill low enough to step over.">)
                  (T
                   <TELL " To the northeast, the tall study window is shut.">)>
-           <TELL " A path leads north to a glass greenhouse and another south to the servants' quarters, and the kitchen is to the east." CR>)>>
+           <TELL " A path leads north to a glass greenhouse and another south to the servants' quarters, and the kitchen is to the east. Steps lead down to the lower wall." CR>)>>
 
 <ROUTINE DINING-ROOM-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -1091,7 +1091,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE PANTRY-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in the narrow pantry. Jars of summer preserves crowd the wooden shelves between packets of spice. Winter apples sweeten the air from their bed of straw. A smear of black charcoal dust is the one thing here no cook would have put away. The dining room is back to the south." CR>)>>
+           <TELL "You are in the narrow pantry. Jars of summer preserves crowd the wooden shelves between packets of spice. Winter apples sweeten the air from their bed of straw. A smear of black charcoal dust is the one thing here no cook would have put away. The dining room is back to the south. A service stair climbs to the women’s landing." CR>)>>
 
 <ROUTINE ENTRANCE-HALL-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -1776,6 +1776,14 @@ pantry charcoal restores a step, and the third taste ends the story."
                   <SETG GAME-WON T>
                   <SETG GAME-ENDED T>
                   <TELL CR "At dawn, the fog lifts enough to show ships moving on the Thames. Hudson brings tea for four without being asked. Lady Ashworth will testify; Lestrade offers you the next impossible file before the carriage has even taken Moriarty away." CR>
+                  <COND (,LH-FERRY-PROVED
+                         <TELL "Lestrade staples the altered ferry ticket to the counterfoil. The first public version of Moriarty's movements will include the time he thought he could buy." CR>)>
+                  <COND (,LH-DRUG-PROVED
+                         <TELL "The chemist's duplicate order goes into an envelope of its own. Lestrade will call the man who weighed it, not the one who merely cut the paper label." CR>)>
+                  <COND (,LH-DEBT-TRACED
+                         <TELL "The survey and the debt schedule go to the rate clerk together. Someone had been paying to keep the stair secret, not to brick it up." CR>)>
+                  <COND (,LH-WITNESS-LOGGED
+                         <TELL "Lestrade puts the witness statement inside the official jacket. For the first time tonight, the person who waited in the rain can be asked what she saw." CR>)>
                   <TELL CR "THE LIMEHOUSE KILLINGS -- SOLVED" CR>
                   <FINISH>)
                  (T

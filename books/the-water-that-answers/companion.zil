@@ -15,10 +15,14 @@
                       <COND (<AND <NOT ,CALLED-PARTNER> <L? <STAT ,HERO ,A-COMPOSURE> 50>>
                              <CHOICE "pump.listen-cost" "Stay and listen to the second track; lose 5 Composure" "listen to track" ,CHOICE-INVESTIGATE 80>)
                             (T <CHOICE "pump.listen" "Listen to the second track" "listen to track" ,CHOICE-INVESTIGATE 80>)>)>)>
+        <CHOICE "pump.switchbay" "Follow the fresh cable into the switch bay" "south" ,CHOICE-INVESTIGATE 75>
         <CHOICE "pump.landing" "Go to the telephone on the landing" "east" ,CHOICE-PROGRESS 95>)
        (<EQUAL? ,HERE ,PUMP-LANDING>
         <COND (,HAVE-MARKER
                <CHOICE "landing.report" "Report the work order and close the case" "use telephone" ,CHOICE-PROGRESS 100>
                <COND (<NOT ,CALLED-PARTNER>
                       <CHOICE "landing.support" "Call Noor for support before returning" "call telephone" ,CHOICE-INVESTIGATE 90>)>)>
-        <CHOICE "landing.return" "Return to the pump room" "west" ,CHOICE-RETURN 70>)>>
+        <CHOICE "landing.return" "Return to the pump room" "west" ,CHOICE-RETURN 70>
+        <CHOICE "landing.survey" "Follow the old survey stairs down" "down" ,CHOICE-INVESTIGATE 75>
+        <CHOICE "landing.signal" "Climb to the exterior signal shelter" "up" ,CHOICE-INVESTIGATE 73>)
+       (T <WT-DISTRICT-CHOICES>)>>

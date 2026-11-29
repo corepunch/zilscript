@@ -64,13 +64,13 @@
 
 <ROUTINE PUMP-ROOM-F (RARG)
  <COND (<==? .RARG ,M-LOOK>
-        <TELL "Silt has dried in crescents up the pump-room wall. A desk lamp still works. Beside it: a running tape machine and a relay cover bowed around one rusted screw. The passage east leads to the landing and the station telephone. You could call Noor from there, but the tape is still turning, and whatever is on it may be the only warning you get." CR>
+        <TELL "Silt has dried in crescents up the pump-room wall. A desk lamp still works. Beside it: a running tape machine and a relay cover bowed around one rusted screw. The passage east leads to the landing and the station telephone. You could call Noor from there, or follow the fresh cable south to the switch bay. The tape is still turning, and whatever is on it may be the only warning you get." CR>
         <COND (<AND ,HEARD-TRACK <NOT ,RESPONSE-LOGGED>>
                <TELL "The second track is still playing." CR>)> <RTRUE>)>>
 
 <ROUTINE LANDING-F (RARG)
  <COND (<==? .RARG ,M-LOOK>
-        <TELL "The landing smells of cold iron. A telephone with a waxed cord is bolted to the wall. Through the doorway to the west, the tape reels turn in their circle of yellow light." CR>
+        <TELL "The landing smells of cold iron. A telephone with a waxed cord is bolted to the wall. Through the doorway to the west, the tape reels turn in their circle of yellow light. A survey stair goes down. A service ladder climbs to the signal shelter." CR>
         <COND (,LOUD <TELL "From below the stairs comes a slow scrape, as if someone is locating each step with a pole." CR>)> <RTRUE>)>>
 
 <ROUTINE TAPE-F ()
@@ -162,6 +162,12 @@
                <COND (,RESPONSE-LOGGED <TELL "You give her the last warning without telling her where you are." CR>)>
                <COND (,LOUD <TELL "As the scraping reaches the landing, Noor cuts the circuit. The footsteps stop one stair short." CR>)
                      (T <TELL "In the pump room the reels slow to a stop. For the first time tonight, the telephone has a dial tone." CR>)>
+               <COND (<AND ,WT-ISOLATED ,WT-PROVEN ,WT-RELEASED ,WT-DIVERTED>
+                      <TELL "You give Noor the isolation, the local sampler test and the manual release in that order. She keeps the rescue line open toward the shelter, not the public exchange. A clear voice thanks you once. The warning is still on the tape; it does not have to keep calling." CR>)
+                     (,WT-MAP-COPY
+                      <TELL "You read her the missing connection on the survey. If the next caller needs to put a boat in, the crew will have an honest chart this time." CR>)>
+               <COND (,WT-SIGNED
+                      <TELL "Noor repeats Elin Reed's name and spells it back for the log. The report no longer says 'unidentified second worker.'" CR>)>
                <TELL "CASE CLOSED" CR> <FINISH>)>
         <RTRUE>)
        (<VERB? TAKE TOUCH> <TELL "The telephone is bolted to the landing wall." CR>)>>

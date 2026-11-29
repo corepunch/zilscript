@@ -1,0 +1,831 @@
+;"Native Zork actions for the additional districts. All world declarations live in dungeon.zil."
+<SYNTAX FIT OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
+<SYNTAX FIT OBJECT (HELD HAVE) ON OBJECT = V-PUT-ON PRE-PUT>
+<SYNTAX TURN OBJECT = V-SPIN>
+
+<SYNTAX SIT ON OBJECT = V-BT-SIT>
+
+<ROUTINE V-BT-SIT () <TELL "There is nowhere to sit there." CR>>
+
+<GLOBAL BT-CLOCK-DONE <>>
+
+<GLOBAL BT-CLOCK-RETURN <>>
+
+<GLOBAL BT-HEAT-DONE <>>
+
+<GLOBAL BT-MEND-CLOTH <>>
+
+<GLOBAL BT-MEND-DONE <>>
+
+<GLOBAL BT-ROOF-DONE <>>
+
+<GLOBAL BT-ROOF-GUARD <>>
+
+<GLOBAL BT-ROOF-HEARD <>>
+
+<GLOBAL BT-SEED-DONE <>>
+
+<GLOBAL BT-SEED-OPEN <>>
+
+<GLOBAL BT-WITNESS-DONE <>>
+
+<GLOBAL BT-WITNESS-LIFT <>>
+
+<ROUTINE BT-ANNEX-HINT ()
+ <COND (<EQUAL? ,HERE ,BT-WITNESS-DESK>
+        <TELL "Look at the stamp and follow its bail back to the Seal Passage." CR>)
+       (<EQUAL? ,HERE ,BT-COMMON-OVEN>
+        <TELL "Read the heat register; the square recess fits a tile from the locker." CR>)
+       (<EQUAL? ,HERE ,BT-RAIN-SHELF>
+        <TELL "The cord can release water, but first make sure it has somewhere to go in the Tailrace." CR>)
+       (<EQUAL? ,HERE ,BT-WIND-ROOM>
+        <TELL "Before winding the spring, turn the shadow crank on the Weight Stair." CR>)
+       (<EQUAL? ,HERE ,BT-LAST-SEAM>
+        <TELL "A ribbon from the rag table can bridge a fold on the mending comb." CR>)
+       (<EQUAL? ,HERE ,BT-WHOLE-SKY-COURT>
+        <TELL "Knock on the louver bell, then lower the bell guard before opening the shutter." CR>)
+       (T <TELL "The side rooms will wait. Examine what is in reach or follow the next passage; you can always return to the main library." CR>)>>
+
+<ROUTINE BT-DISTRICT-CODA ()
+ <COND (<OR ,BT-WITNESS-DONE ,BT-HEAT-DONE ,BT-SEED-DONE ,BT-CLOCK-DONE ,BT-MEND-DONE ,BT-ROOF-DONE>
+        <TELL "You raise the wide page. In the folds, the daylight reaches farther than you expected." CR>
+        <COND (,BT-WITNESS-DONE <TELL "A new circle without anyone’s name in it comes back on the page." CR>)>
+        <COND (,BT-HEAT-DONE <TELL "Warmth reaches the shoulders of both benches." CR>)>
+        <COND (,BT-SEED-DONE <TELL "Below the terrace you hear the two seed channels answering each other." CR>)>
+        <COND (,BT-CLOCK-DONE <TELL "The street clock leaves a big enough pause for the shyest voice." CR>)>
+        <COND (,BT-MEND-DONE <TELL "The menders’ wide seam catches the light without closing up." CR>)>
+        <COND (,BT-ROOF-DONE <TELL "From the narrowest alley a bright window sends back its own square of light." CR>)>)>>
+
+<ROUTINE BT-NAME-RACK-F ()
+ <COND (<VERB? EXAMINE> <TELL "Name tags fill the rack except at the bottom, where the rail is rubbed bare." CR>)
+       (<VERB? SEARCH> <TELL "Three slits along the bottom were never labelled. They fit tags the same size as anybody else's." CR>)
+       (<VERB? SPIN TURN> <TELL "The rack is pegged to the wall. You can turn your head to read the lowest tags without getting an adult to lift you." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-NAME-RACK>> <TELL "You leave the name rack in its place. Name tags fill the rack except at the bottom, where the rail is rubbed bare." CR>)>>
+
+<ROUTINE BT-CARBON-BOOK-F ()
+ <COND (<VERB? EXAMINE> <TELL "The spine reads LOAN COPIES, NOT BORROWER COPIES. Some of its pages are half their usual width." CR>)
+       (<VERB? READ> <TELL "Yesterday's entry has two impressions. The dark one records a day out on loan. On the pale copy, the space for the borrower is blank." CR>)
+       (<VERB? LOOK-UNDER> <TELL "Underneath is the corner of a rejected copy. A line from the bottom of the form curls up into the column for a name." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-CARBON-BOOK>> <TELL "You leave the carbon book in its place. The spine reads LOAN COPIES, NOT BORROWER COPIES. Some of its pages are half their usual width." CR>)>>
+
+<ROUTINE BT-SHORT-STOOL-F ()
+ <COND (<VERB? EXAMINE> <TELL "The feet have been cut down and made level by hand. No two legs are quite the same length." CR>)
+       (<VERB? RUB> <TELL "One rough edge still has bark on it. Someone cut a grown-up stool down rather than telling a child to come back taller." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SHORT-STOOL>> <TELL "You leave the short stool in its place. The feet have been cut down and made level by hand. No two legs are quite the same length." CR>)>>
+
+<ROUTINE BT-SPLIT-INDEX-F ()
+ <COND (<VERB? EXAMINE> <TELL "The left leaves list people by name. The right leaves list places by what happens in them, not by who owns them." CR>)
+       (<VERB? TURN SPIN> <TELL "Turned together, BAKER lands beside FIRST OVEN, but the right-hand leaf is wide enough for a second name. It never was a one-person index." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SPLIT-INDEX>> <TELL "You leave the split index in its place. The left leaves list people by name. The right leaves list places by what happens in them, not by who owns them." CR>)>>
+
+<ROUTINE BT-FOLDED-PETITION-F ()
+ <COND (<VERB? EXAMINE> <TELL "The paper has been folded and unfolded so often that one crease has a hairline split." CR>)
+       (<VERB? READ> <TELL "“I did not learn to write until this afternoon. Please leave me somewhere to sign tomorrow.” Below that is a print of a whole hand instead of a name." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-FOLDED-PETITION>> <TELL "You leave the folded petition in its place. The paper has been folded and unfolded so often that one crease has a hairline split." CR>)>>
+
+<ROUTINE BT-COUNTING-BEADS-F ()
+ <COND (<VERB? EXAMINE> <COND (,BT-WITNESS-DONE <TELL "The glass bead keeps moving with the clay ones. There is no final name etched into the rail." CR>) (T <TELL "One bead is glass, all the rest clay. It is a stopping point, not a special vote." CR>)>)
+       (<VERB? PUSH> <TELL "The beads push it along with them. There is always room to count one more if you move the stopping point." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-COUNTING-BEADS>> <TELL "You leave the counting beads in its place. One bead is glass, all the rest clay. It is a stopping point, not a special vote." CR>)>>
+
+<ROUTINE BT-HINGED-LEAFREST-F ()
+ <COND (<VERB? EXAMINE> <TELL "The narrow stop is polished. The wide stop has pencil marks where a group of hands would steady a page." CR>)
+       (<VERB? LOWER> <TELL "You lower the leafrest to the wide stop. It does not need a bolt there: the weight of many elbows will hold it." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-HINGED-LEAFREST>> <TELL "You leave the hinged leafrest in its place. The narrow stop is polished. The wide stop has pencil marks where a group of hands would steady a page." CR>)>>
+
+<ROUTINE BT-WAITING-CUSHION-F ()
+ <COND (<VERB? EXAMINE> <TELL "One piece has a knee patch. Another has a stitched letter which is no longer anybody's initial." CR>)
+       (<VERB? RUB> <TELL "You pat the cushion flat. Something that feels like a knucklebone is only a knot that somebody tied from the inside." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WAITING-CUSHION>> <TELL "You leave the waiting cushion in its place. One piece has a knee patch. Another has a stitched letter which is no longer anybody's initial." CR>)>>
+
+<ROUTINE BT-UNCUT-DIE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Someone prepared this die for a name, then carefully left its face blank. ">
+        <COND (,BT-WITNESS-LIFT <TELL "The bail is up, and the die hangs clear of the frame." CR>)
+              (T <TELL "The bail rests on a stop. You could lift it without disturbing the face." CR>)>)
+       (<VERB? RAISE>
+        <COND (,BT-WITNESS-LIFT <TELL "The bail is already up. The uncut die hangs clear." CR>)
+              (T <SETG BT-WITNESS-LIFT T> <TELL "You lift the bail. Above it the uncut die rises without having to be pulled out." CR>)>)
+       (<VERB? LISTEN> <TELL "A tiny rattle comes from under it. The bail can rise; the die itself does not need to come out." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-UNCUT-DIE>> <TELL "You leave the uncut die in its place. Someone prepared this die for a name, then carefully left its face blank." CR>)>>
+
+<ROUTINE BT-BLANK-STAMP-F ()
+ <COND (<VERB? EXAMINE> <TELL "No letters remain in its face. A slack bail beneath the die must be lifted before the stamp can travel. The uncut die is in the seal passage." CR>)
+       (<VERB? PUSH>
+        <COND (<NOT ,BT-WITNESS-LIFT> <TELL "The stamp stops short of the paper. Lift the bail on the uncut die in the Seal Passage first." CR>)
+              (,BT-WITNESS-DONE <TELL "The stamp makes a circle without a name; somebody could sign inside it or leave it as it is. The stamp does not demand either." CR>)
+              (T <SETG BT-WITNESS-DONE T> <TELL "The stamp makes a circle without a name; somebody could sign inside it or leave it as it is. The stamp does not demand either." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BLANK-STAMP>> <TELL "You leave the blank stamp in its place. No letters remain in its face. A slack bail beneath the die must be lifted before the stamp can travel. The uncut die is in the seal passage." CR>)>>
+
+<ROUTINE BT-RETURN-PLACARD-F ()
+ <COND (<VERB? EXAMINE> <TELL "Its painted arrow has been rubbed off and redrawn to point back toward the hall." CR>)
+       (<VERB? READ> <TELL "“You do not have to be first to be counted.” The ink looks newer than the arrow." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-RETURN-PLACARD>> <TELL "You leave the return placard in its place. Its painted arrow has been rubbed off and redrawn to point back toward the hall." CR>)>>
+
+<ROUTINE BT-FLOUR-RAIL-F ()
+ <COND (<VERB? EXAMINE> <TELL "The flour has collected on the warmer side of the rail rather than the side people hold." CR>)
+       (<VERB? RUB> <TELL "You rub a little flour between your fingers. It is dry enough to float; today's baking finished hours ago." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-FLOUR-RAIL>> <TELL "You leave the flour rail in its place. The flour has collected on the warmer side of the rail rather than the side people hold." CR>)>>
+
+<ROUTINE BT-RISING-BOWL-F ()
+ <COND (<VERB? EXAMINE> <TELL "The bowl has three rings in it, each left by a different day's rising dough." CR>)
+       (<VERB? LOOK-INSIDE> <TELL "The lowest ring is barely above the bottom. A whole market can start with an amount you could hold in one hand." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-RISING-BOWL>> <TELL "You leave the rising bowl in its place. The bowl has three rings in it, each left by a different day's rising dough." CR>)>>
+
+<ROUTINE BT-EMBER-RAKE-F ()
+ <COND (<VERB? EXAMINE> <TELL "A flat hook at its tip will pull things toward you without tipping them." CR>)
+       (<VERB? MOVE> <TELL "The tines scratch the floor not far from the shelf. Somebody once raked all the good heat into one little heap." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-EMBER-RAKE>> <TELL "You leave the ember rake in its place. A flat hook at its tip will pull things toward you without tipping them." CR>)>>
+
+<ROUTINE BT-TILE-LOCKER-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <COND (<IN? ,BT-PROOF-TILE ,HERE> <TELL "A proof tile, no bigger than a sandwich, rests on its short side.">)
+              (T <TELL "The tile recess is empty; a faint pale outline remains where it stood.">)>
+        <TELL " West leads to Dough Room. South leads to Proof Landing." CR>)>>
+
+<ROUTINE BT-PROOF-TILE-F ()
+ <COND (<VERB? EXAMINE> <TELL "Two scratched marks on the rim distinguish the shared shelf from the hottest spot." CR>)
+       (<VERB? KNOCK> <TELL "It answers with a high, clear note, like the last cup left on a table. You could carry it." CR>)
+       (<VERB? DROP>
+        <COND (<EQUAL? ,HERE ,BT-TILE-LOCKER> <FSET ,BT-PROOF-TILE ,NDESCBIT>)
+              (T <FCLEAR ,BT-PROOF-TILE ,NDESCBIT>)>
+        <RFALSE>)>>
+
+<ROUTINE BT-LOAF-PADDLE-F ()
+ <COND (<VERB? EXAMINE> <TELL "Its lower edge is scorched and has been pared back twice." CR>)
+       (<VERB? RAISE> <TELL "When you lift its handle the far end balances against the masonry. It served as someone's bridge long after it was too short for the oven." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-LOAF-PADDLE>> <TELL "You leave the loaf paddle in its place. Its lower edge is scorched and has been pared back twice." CR>)>>
+
+<ROUTINE BT-CHARRED-GRATE-F ()
+ <COND (<VERB? EXAMINE> <TELL "The middle is bowed, as if a single fire once worked hard enough to bring it down." CR>)
+       (<VERB? KNOCK> <TELL "It sounds flat at the centre and bright at the corners. Even the iron gives a better answer at the edges." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-CHARRED-GRATE>> <TELL "You leave the charred grate in its place. The middle is bowed, as if a single fire once worked hard enough to bring it down." CR>)>>
+
+<ROUTINE BT-HANGING-CLOTH-F ()
+ <COND (<VERB? EXAMINE> <TELL "There is a square darn in one corner and a whole second cloth in the other, spread over a bad tear." CR>)
+       (<VERB? SMELL> <TELL "It smells of yesterday's starter: sour first, then a little like apples. Somebody fed it on days they didn't bake." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-HANGING-CLOTH>> <TELL "You leave the hanging cloth in its place. There is a square darn in one corner and a whole second cloth in the other, spread over a bad tear." CR>)>>
+
+<ROUTINE BT-COMMUNAL-TRIVET-F ()
+ <COND (<VERB? EXAMINE> <TELL "The shallow square in it is shaped for the proof tile, and worn marks show the edge where neighbours set their loaves." CR>)
+       (<AND <VERB? PUT-ON> <EQUAL? ,PRSI ,BT-COMMUNAL-TRIVET>>
+        <COND (<NOT <EQUAL? ,PRSO ,BT-PROOF-TILE>> <TELL "The square recess is made for the proof tile." CR>)
+              (,BT-HEAT-DONE <TELL "You settle the proof tile into the communal trivet. Its pale rim spreads evenly around all four edges. When you lift it out again, the shelf stays warm on both sides." CR>)
+              (T <SETG BT-HEAT-DONE T> <TELL "You settle the proof tile into the communal trivet. Its pale rim spreads evenly around all four edges. When you lift it out again, the shelf stays warm on both sides." CR>)>)
+       (<VERB? RUB> <TELL "It is nearly as warm at either edge as in the middle. Heat was never meant to belong to whoever reached the oven first." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-COMMUNAL-TRIVET>> <TELL "You leave the communal trivet in its place. The shallow square in it is shaped for the proof tile, and worn marks show the edge where neighbours set their loaves." CR>)>>
+
+<ROUTINE BT-HEAT-REGISTER-F ()
+ <COND (<VERB? EXAMINE> <TELL "Its earliest column has one name per firing. Later rows record which sides of the oven stayed warm." CR>)
+       (<VERB? READ> <TELL "“Set the proof tile on the communal trivet. If the rim turns pale all the way around, call the next baker in.”" CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-HEAT-REGISTER>> <TELL "You leave the heat register in its place. Its earliest column has one name per firing. Later rows record which sides of the oven stayed warm." CR>)>>
+
+<ROUTINE BT-SIFT-SCREEN-F ()
+ <COND (<VERB? EXAMINE> <TELL "The mesh is finer where somebody repeatedly mended it with lengths of thread instead of buying another screen." CR>)
+       (<VERB? KNOCK> <TELL "A small dust cloud falls onto the sill instead of into your face. The screen is still better at being a screen than a curtain." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SIFT-SCREEN>> <TELL "You leave the sift screen in its place. The mesh is finer where somebody repeatedly mended it with lengths of thread instead of buying another screen." CR>)>>
+
+<ROUTINE BT-BREAD-TRAY-F ()
+ <COND (<VERB? EXAMINE> <COND (,BT-HEAT-DONE <TELL "Heat has reached both benches. The tray no longer feels warmer on just one end." CR>) (T <TELL "A knife mark stops at each sixth loaf. Nobody thought to cut one family out of the measurement." CR>)>)
+       (<VERB? SEARCH> <TELL "Below the tray is a shallow ledge for crumbs. Even the sparrows had somewhere to come and take their share." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BREAD-TRAY>> <TELL "You leave the bread tray in its place. A knife mark stops at each sixth loaf. Nobody thought to cut one family out of the measurement." CR>)>>
+
+<ROUTINE BT-WASH-GAUGE-F ()
+ <COND (<VERB? EXAMINE> <TELL "The bowl-shaped marks are lower here than they are on the sunny side of the library." CR>)
+       (<VERB? READ> <TELL "“After water leaves the seed house, check it at the roof outlet. Do not count a trickle twice.”" CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WASH-GAUGE>> <TELL "You leave the wash gauge in its place. The bowl-shaped marks are lower here than they are on the sunny side of the library." CR>)>>
+
+<ROUTINE BT-SEED-SIEVE-F ()
+ <COND (<VERB? EXAMINE> <TELL "One hole is plugged with a twist of waxed thread. The others let fine husks fall through." CR>)
+       (<VERB? SEARCH> <TELL "The plug was sewn in from the back. Whoever did it meant that seed to stay where it was." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SEED-SIEVE>> <TELL "You leave the seed sieve in its place. One hole is plugged with a twist of waxed thread. The others let fine husks fall through." CR>)>>
+
+<ROUTINE BT-FROST-BOARD-F ()
+ <COND (<VERB? EXAMINE> <TELL "A shallow line made by a nail marks the height water reaches just before frost." CR>)
+       (<VERB? RUB> <TELL "The old line feels raised under your thumb. At this height, taking a little water helps; taking all of it kills the roots." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-FROST-BOARD>> <TELL "You leave the frost board in its place. A shallow line made by a nail marks the height water reaches just before frost." CR>)>>
+
+<ROUTINE BT-SEED-DRAWER-F ()
+ <COND (<VERB? EXAMINE> <TELL "A quilt of little dividers separates beans so similar that names have been written on their slots." CR>)
+       (<VERB? LOOK-INSIDE> <TELL "The farthest slot is deliberately empty. There is no instruction to fill it." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SEED-DRAWER>> <TELL "You leave the seed drawer in its place. A quilt of little dividers separates beans so similar that names have been written on their slots." CR>)>>
+
+<ROUTINE BT-GRAIN-SCREW-F ()
+ <COND (<VERB? EXAMINE> <TELL "It has a stop marked RETURN and a rough spot where someone tried to turn it farther than that." CR>)
+       (<VERB? TURN SPIN> <TELL "Dry seeds roll down, hit the stop, and settle without falling into the water. The old stop still does its work." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-GRAIN-SCREW>> <TELL "You leave the grain screw in its place. It has a stop marked RETURN and a rough spot where someone tried to turn it farther than that." CR>)>>
+
+<ROUTINE BT-WAX-CORK-F ()
+ <COND (<VERB? EXAMINE> <TELL "A tuft of waxed string protrudes where small fingers can find it. This does not look like part of the masonry." CR>)
+       (<VERB? MOVE>
+        <COND (,BT-SEED-OPEN <TELL "The plug comes free on its string. Water remembers a path that nobody has let it take for a while." CR>)
+              (T <SETG BT-SEED-OPEN T> <TELL "The plug comes free on its string. Water remembers a path that nobody has let it take for a while." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WAX-CORK>> <TELL "You leave the wax cork in its place. A tuft of waxed string protrudes where small fingers can find it. This does not look like part of the masonry." CR>)>>
+
+<ROUTINE BT-STEEPING-JAR-F ()
+ <COND (<VERB? EXAMINE> <TELL "Beans have swollen halfway up the jar. The room is warm enough to grow them but cool enough not to spoil them." CR>)
+       (<VERB? SMELL> <TELL "You smell fresh soil, a smell the library usually has to borrow from outside." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-STEEPING-JAR>> <TELL "You leave the steeping jar in its place. Beans have swollen halfway up the jar. The room is warm enough to grow them but cool enough not to spoil them." CR>)>>
+
+<ROUTINE BT-STONE-SPLITTER-F ()
+ <COND (<VERB? EXAMINE> <TELL "Its lower corner is rounded so it can be moved slightly without stopping either channel completely." CR>)
+       (<VERB? PUSH> <TELL "A narrow stream peels away from the other. It reaches the smaller bed without stealing the large bed's water." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-STONE-SPLITTER>> <TELL "You leave the stone splitter in its place. Its lower corner is rounded so it can be moved slightly without stopping either channel completely." CR>)>>
+
+<ROUTINE BT-ROOT-COMB-F ()
+ <COND (<VERB? EXAMINE> <TELL "The tines are curved away from the new growth so they can free trapped roots without cutting them." CR>)
+       (<VERB? MOVE> <TELL "The comb catches a dead strand and lets a living one through. You can feel the difference in your wrist." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-ROOT-COMB>> <TELL "You leave the root comb in its place. The tines are curved away from the new growth so they can free trapped roots without cutting them." CR>)>>
+
+<ROUTINE BT-LOUVER-CORD-F ()
+ <COND (<VERB? EXAMINE> <TELL "Its pulley connects the roof louvers to the seed rill. With a blocked tailrace, pulling it could make a flood." CR>)
+       (<VERB? MOVE>
+        <COND (<NOT ,BT-SEED-OPEN> <TELL "You stop before pulling hard: a blocked tailrace would flood the smaller beds. Clear the wax cork in the Tailrace first." CR>)
+              (,BT-SEED-DONE <TELL "The louvers tip and water reaches both channels. A dry seam on the far wall darkens from below instead of dripping from above." CR>)
+              (T <SETG BT-SEED-DONE T> <TELL "The louvers tip and water reaches both channels. A dry seam on the far wall darkens from below instead of dripping from above." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-LOUVER-CORD>> <TELL "You leave the louver cord in its place. Its pulley connects the roof louvers to the seed rill. With a blocked tailrace, pulling it could make a flood." CR>)>>
+
+<ROUTINE BT-COPPER-SPOUT-F ()
+ <COND (<VERB? EXAMINE> <COND (,BT-SEED-DONE <TELL "The spout hums continuously now. The smaller bed has stopped borrowing drops from the larger one." CR>) (T <TELL "Water has worn a thin crescent into the lower lip. The crescent goes all the way across." CR>)>)
+       (<VERB? LISTEN> <TELL "A low answer comes from the wall. It is an even, persistent sound, not the steep splash of a flood." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-COPPER-SPOUT>> <TELL "You leave the copper spout in its place. Water has worn a thin crescent into the lower lip. The crescent goes all the way across." CR>)>>
+
+<ROUTINE BT-SECOND-PENDULUM-F ()
+ <COND (<VERB? EXAMINE> <TELL "The arc has been drawn as if someone expected every foot to match it." CR>)
+       (<VERB? PUSH> <TELL "You hold it still for an instant. The chalk line does not stop stretching across the wall because you missed a beat." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SECOND-PENDULUM>> <TELL "You leave the second pendulum in its place. The arc has been drawn as if someone expected every foot to match it." CR>)>>
+
+<ROUTINE BT-HALF-MINUTE-GLASS-F ()
+ <COND (<VERB? EXAMINE> <TELL "Somebody inked two different halfway marks, then left them both." CR>)
+       (<VERB? TURN SPIN> <TELL "The grains fall at the same speed even if you turn the glass too early. One can start over without taking a turn from someone else." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-HALF-MINUTE-GLASS>> <TELL "You leave the half-minute glass in its place. Somebody inked two different halfway marks, then left them both." CR>)>>
+
+<ROUTINE BT-SHADOW-CRANK-F ()
+ <COND (<VERB? EXAMINE> <TELL "The handle goes all the way around. The counting mechanism only engages if you turn it back past noon." CR>)
+       (<VERB? TURN SPIN>
+        <COND (,BT-CLOCK-RETURN <TELL "You carry it back past noon and hear a weight shift behind the wall. The return mark is a little brighter now." CR>)
+              (T <SETG BT-CLOCK-RETURN T> <TELL "You carry it back past noon and hear a weight shift behind the wall. The return mark is a little brighter now." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SHADOW-CRANK>> <TELL "You leave the shadow crank in its place. The handle goes all the way around. The counting mechanism only engages if you turn it back past noon." CR>)>>
+
+<ROUTINE BT-COUNTERWEIGHT-CHAIN-F ()
+ <COND (<VERB? EXAMINE> <TELL "Some links are dark and smooth, but the one that carries the weight is bright on both sides." CR>)
+       (<VERB? LISTEN> <TELL "One link settles after another. The keeper allowed the whole motion to finish before she counted this as a second." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-COUNTERWEIGHT-CHAIN>> <TELL "You leave the counterweight chain in its place. Some links are dark and smooth, but the one that carries the weight is bright on both sides." CR>)>>
+
+<ROUTINE BT-CLOCK-CHAIR-F ()
+ <COND (<VERB? EXAMINE> <TELL "A child has glued a strip under one short leg so the seat won't tip on the floor." CR>)
+       (<VERB? BT-SIT> <TELL "You sit, and for the first time the next tick is not asking you to do anything." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-CLOCK-CHAIR>> <TELL "You leave the clock chair in its place. A child has glued a strip under one short leg so the seat won't tip on the floor." CR>)>>
+
+<ROUTINE BT-INSTRUCTION-COG-F ()
+ <COND (<VERB? EXAMINE> <TELL "A mark on one spoke says WIND ONLY AFTER RETURN. The forward teeth do not have room for a child's slower count." CR>)
+       (<VERB? LOOK-UNDER> <TELL "The returned weight will carry the larger tooth if you wind the cog now." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-INSTRUCTION-COG>> <TELL "You leave the instruction cog in its place. A mark on one spoke says WIND ONLY AFTER RETURN. The forward teeth do not have room for a child's slower count." CR>)>>
+
+<ROUTINE BT-PRACTICE-HAND-F ()
+ <COND (<VERB? EXAMINE> <TELL "It moves independently from any clock. A low mark at the edge isn't a numeral, just a convenient place to rest it." CR>)
+       (<VERB? TURN SPIN> <TELL "Set there, the metal hand points at the way out instead of the next thing that has to be done." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-PRACTICE-HAND>> <TELL "You leave the practice hand in its place. It moves independently from any clock. A low mark at the edge isn't a numeral, just a convenient place to rest it." CR>)>>
+
+<ROUTINE BT-PAUSE-LEVER-F ()
+ <COND (<VERB? EXAMINE> <TELL "A little play in the lever keeps one missed beat from bringing everything to a stop." CR>)
+       (<VERB? MOVE> <TELL "When you pull, the small teeth disengage but the heavy weight holds. The mechanism can wait." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-PAUSE-LEVER>> <TELL "You leave the pause lever in its place. A little play in the lever keeps one missed beat from bringing everything to a stop." CR>)>>
+
+<ROUTINE BT-WOODEN-DRUM-F ()
+ <COND (<VERB? EXAMINE> <TELL "Its head is made of end grain. There is a narrow patch where a felt hammer always struck late." CR>)
+       (<VERB? KNOCK> <TELL "The sound is not faster or louder than the tick downstairs, but it stays long enough for you to share it." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WOODEN-DRUM>> <TELL "You leave the wooden drum in its place. Its head is made of end grain. There is a narrow patch where a felt hammer always struck late." CR>)>>
+
+<ROUTINE BT-RETURN-SPRING-F ()
+ <COND (<VERB? EXAMINE> <TELL "The spring winds the instruction cog, but only after the shadow crank has lifted the return weight." CR>)
+       (<VERB? WIND>
+        <COND (<NOT ,BT-CLOCK-RETURN> <TELL "The spring slips loose. At Weight Stair, turn the shadow crank back past noon before winding the return spring." CR>)
+              (,BT-CLOCK-DONE <TELL "You wind until the two clocks agree to leave a space after each stroke. A hand that is late now has time to catch up." CR>)
+              (T <SETG BT-CLOCK-DONE T> <TELL "You wind until the two clocks agree to leave a space after each stroke. A hand that is late now has time to catch up." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-RETURN-SPRING>> <TELL "You leave the return spring in its place. The spring winds the instruction cog, but only after the shadow crank has lifted the return weight." CR>)>>
+
+<ROUTINE BT-DOUBLE-DIAL-F ()
+ <COND (<VERB? EXAMINE> <COND (,BT-CLOCK-DONE <TELL "The lower hand waits long enough for the upper hand to finish its stroke." CR>) (T <TELL "One is marked FOR THE READER, one WAIT FOR THE SQUARE." CR>)>)
+       (<VERB? READ> <TELL "The lower hand waits at the far rim for the upper one. You can read both times without declaring one of them wrong." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-DOUBLE-DIAL>> <TELL "You leave the double dial in its place. One is marked FOR THE READER, one WAIT FOR THE SQUARE." CR>)>>
+
+<ROUTINE BT-SCRAP-BUCKET-F ()
+ <COND (<VERB? EXAMINE> <TELL "Pieces of sturdy cloth are sorted by width, not colour." CR>)
+       (<VERB? SEARCH> <TELL "At the bottom is the piece nobody wanted to cut, wrapped around several much smaller pieces to keep them from escaping." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SCRAP-BUCKET>> <TELL "You leave the scrap bucket in its place. Pieces of sturdy cloth are sorted by width, not colour." CR>)>>
+
+<ROUTINE BT-RAG-TABLE-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <COND (<IN? ,BT-LINEN-RIBBON ,HERE> <TELL "A linen ribbon lies flat; it would scarcely take up room in a pocket.">)
+              (T <TELL "A little dark line on the rag table shows where a strip of cloth once lay.">)>
+        <TELL " West leads to Scrap Steps. East leads to Thread Arch. South leads to Menders' Seat." CR>)>>
+
+<ROUTINE BT-LINEN-RIBBON-F ()
+ <COND (<VERB? EXAMINE> <TELL "Rather than hem the worn edges, someone worked a second strip of cloth underneath them." CR>)
+       (<VERB? RUB> <TELL "Its centre is tougher than its edge. It could cover a seam without making it too stiff to fold." CR>)
+       (<VERB? DROP>
+        <COND (<EQUAL? ,HERE ,BT-RAG-TABLE> <FSET ,BT-LINEN-RIBBON ,NDESCBIT>)
+              (T <FCLEAR ,BT-LINEN-RIBBON ,NDESCBIT>)>
+        <RFALSE>)>>
+
+<ROUTINE BT-THREAD-GUIDE-F ()
+ <COND (<VERB? EXAMINE> <TELL "Somebody pencilled arrows at the turns so one person could thread the whole path alone." CR>)
+       (<VERB? MOVE> <TELL "A short piece of old thread runs free through every notch. The guide does not have to be taken apart." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-THREAD-GUIDE>> <TELL "You leave the thread guide in its place. Somebody pencilled arrows at the turns so one person could thread the whole path alone." CR>)>>
+
+<ROUTINE BT-PASTE-STONE-F ()
+ <COND (<VERB? EXAMINE> <TELL "The paste around the print is nearly transparent. Whoever worked here scraped the excess off before it could stain the page." CR>)
+       (<VERB? SMELL> <TELL "You smell flour, just slightly sweet, and the wet wall after rain. The same things feed a town and hold it together." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-PASTE-STONE>> <TELL "You leave the paste stone in its place. The paste around the print is nearly transparent. Whoever worked here scraped the excess off before it could stain the page." CR>)>>
+
+<ROUTINE BT-REPAIR-PRESS-F ()
+ <COND (<VERB? EXAMINE> <TELL "The pressure plate has a hollow in the centre so it won't flatten an original fold." CR>)
+       (<VERB? RAISE> <TELL "You raise it by the end of the handle. At the other end somebody could have lifted with you without either needing to reach across." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-REPAIR-PRESS>> <TELL "You leave the repair press in its place. The pressure plate has a hollow in the centre so it won't flatten an original fold." CR>)>>
+
+<ROUTINE BT-MENDING-COMB-F ()
+ <COND (<VERB? EXAMINE> <TELL "Its teeth hold cloth without piercing the paper beneath. Lay a linen ribbon on it to bridge the wide fold." CR>)
+       (<AND <VERB? PUT-ON> <EQUAL? ,PRSI ,BT-MENDING-COMB>>
+        <COND (<NOT <EQUAL? ,PRSO ,BT-LINEN-RIBBON>> <TELL "The comb needs a strip of cloth that can bridge a fold. A linen ribbon would do." CR>)
+              (,BT-MEND-CLOTH <TELL "The mending comb grips the linen. It turns out the empty binding only needs this much cloth. You lift the ribbon back out, with the right fold marked." CR>)
+              (T <SETG BT-MEND-CLOTH T> <TELL "The mending comb grips the linen. It turns out the empty binding only needs this much cloth. You lift the ribbon back out, with the right fold marked." CR>)>)
+       (<VERB? RUB> <TELL "The teeth bend, then gently return. Enough grip to keep cloth from slipping, not enough to tear it." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-MENDING-COMB>> <TELL "You leave the mending comb in its place. Its teeth hold cloth without piercing the paper beneath. Lay a linen ribbon on it to bridge the wide fold." CR>)>>
+
+<ROUTINE BT-STREET-SAMPLER-F ()
+ <COND (<VERB? EXAMINE> <TELL "The stitches look like roads: one route was moved slightly aside so it could meet two others." CR>)
+       (<VERB? READ> <TELL "The short stitch marked “turn back” seems meant for a person, not for a needle." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-STREET-SAMPLER>> <TELL "You leave the street sampler in its place. The stitches look like roads: one route was moved slightly aside so it could meet two others." CR>)>>
+
+<ROUTINE BT-LOOSE-BOBBIN-F ()
+ <COND (<VERB? EXAMINE> <TELL "There is a little more thread left on it than you can see from the top." CR>)
+       (<VERB? KNOCK> <TELL "It rattles once, then rolls against the stop. Whoever put it away expected to need it again." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-LOOSE-BOBBIN>> <TELL "You leave the loose bobbin in its place. There is a little more thread left on it than you can see from the top." CR>)>>
+
+<ROUTINE BT-TWO-HAND-CUSHION-F ()
+ <COND (<VERB? EXAMINE> <TELL "A red thread crosses a blue one without either disappearing into the other." CR>)
+       (<VERB? RUB> <TELL "Patting it leaves two faint dimples. Neither can hold the cushion down by itself." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-TWO-HAND-CUSHION>> <TELL "You leave the two-hand cushion in its place. A red thread crosses a blue one without either disappearing into the other." CR>)>>
+
+<ROUTINE BT-EMPTY-BINDING-F ()
+ <COND (<VERB? EXAMINE> <COND (,BT-MEND-DONE <TELL "The loose stitch is braced with cloth and still makes room for a new sheet." CR>) (T <TELL "The bottom stitch is missing on purpose. A binding like this can still make room for one more sheet." CR>)>)
+       (<VERB? OPEN>
+        <COND (<NOT ,BT-MEND-CLOTH> <TELL "The unstitched edge opens and slips. Fit the linen ribbon on the mending comb before you try again." CR>)
+              (,BT-MEND-DONE <TELL "The loose stitch is braced with cloth and still makes room for a new sheet." CR>)
+              (T <SETG BT-MEND-DONE T> <TELL "The empty binding opens as wide as your arms without wrinkling at the seam. It still closes if you want it to." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-EMPTY-BINDING>> <TELL "You leave the empty binding in its place. The bottom stitch is missing on purpose. A binding like this can still make room for one more sheet." CR>)>>
+
+<ROUTINE BT-REPAIR-TALLY-F ()
+ <COND (<VERB? EXAMINE> <TELL "The last maker recorded a repair with a mark but left the name column empty." CR>)
+       (<VERB? READ> <TELL "“A page mended, not a page owned.” The blank under that line has room for another mark." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-REPAIR-TALLY>> <TELL "You leave the repair tally in its place. The last maker recorded a repair with a mark but left the name column empty." CR>)>>
+
+<ROUTINE BT-MOON-HOOK-F ()
+ <COND (<VERB? EXAMINE> <TELL "It once held a shade so people below could keep looking up without being blinded." CR>)
+       (<VERB? RUB> <TELL "The hook rattles gently when the wind shifts. It will take a pull from either side." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-MOON-HOOK>> <TELL "You leave the moon hook in its place. It once held a shade so people below could keep looking up without being blinded." CR>)>>
+
+<ROUTINE BT-LAMP-HOOD-F ()
+ <COND (<VERB? EXAMINE> <TELL "The hood has a lip at the bottom, to stop the last of the light from spilling onto a window." CR>)
+       (<VERB? OPEN> <TELL "You open it just far enough to see that the reflected sky, even without a lamp, is enough to read by." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-LAMP-HOOD>> <TELL "You leave the lamp hood in its place. The hood has a lip at the bottom, to stop the last of the light from spilling onto a window." CR>)>>
+
+<ROUTINE BT-SASH-WEIGHT-F ()
+ <COND (<VERB? EXAMINE> <TELL "A warning was written here and softened to a suggestion by erasing the word NEVER." CR>)
+       (<VERB? LISTEN> <TELL "It taps once coming down and twice going back up. The first tap is a warning that opening the sky shutter is possible." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SASH-WEIGHT>> <TELL "You leave the sash weight in its place. A warning was written here and softened to a suggestion by erasing the word NEVER." CR>)>>
+
+<ROUTINE BT-WATCHMANS-PAD-F ()
+ <COND (<VERB? EXAMINE> <TELL "Rather than counting visitors, the writer has recorded how long some stayed and where they paused." CR>)
+       (<VERB? READ> <TELL "“When the bell gives two knocks, lower the bell guard. Open the sky shutter from there; children on the street can see.”" CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WATCHMANS-PAD>> <TELL "You leave the watchman's pad in its place. Rather than counting visitors, the writer has recorded how long some stayed and where they paused." CR>)>>
+
+<ROUTINE BT-LOUVER-BELL-F ()
+ <COND (<VERB? EXAMINE> <TELL "The wood mount makes it knock twice, with space in between." CR>)
+       (<VERB? KNOCK>
+        <COND (,BT-ROOF-HEARD <TELL "Two distinct knocks pass down through town. There is time after the second for somebody to turn to listen." CR>)
+              (T <SETG BT-ROOF-HEARD T> <TELL "Two distinct knocks pass down through town. There is time after the second for somebody to turn to listen." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-LOUVER-BELL>> <TELL "You leave the louver bell in its place. The wood mount makes it knock twice, with space in between." CR>)>>
+
+<ROUTINE BT-BELL-GUARD-F ()
+ <COND (<VERB? EXAMINE> <TELL "It is high enough to let sound out but can be lowered without touching the bell." CR>)
+       (<VERB? LOWER>
+        <COND (<NOT ,BT-ROOF-HEARD> <TELL "You could lower it, but the people below would miss the two knocks. Sound the louver bell on Bell Walk first." CR>)
+              (,BT-ROOF-GUARD <TELL "You lower it until the ringing goes soft. It travels down the street without waking the houses that have already gone dark." CR>)
+              (T <SETG BT-ROOF-GUARD T> <TELL "You lower it until the ringing goes soft. It travels down the street without waking the houses that have already gone dark." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BELL-GUARD>> <TELL "You leave the bell guard in its place. It is high enough to let sound out but can be lowered without touching the bell." CR>)>>
+
+<ROUTINE BT-NIGHT-RAIL-F ()
+ <COND (<VERB? EXAMINE> <TELL "The bend is older than the straight bronze installed on top of it." CR>)
+       (<VERB? RUB> <TELL "You feel two repairs that do not meet. The older curve has never tried to be straight." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-NIGHT-RAIL>> <TELL "You leave the night rail in its place. The bend is older than the straight bronze installed on top of it." CR>)>>
+
+<ROUTINE BT-SKY-SHUTTER-F ()
+ <COND (<VERB? EXAMINE> <TELL "It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)
+       (<VERB? OPEN>
+        <COND (<NOT <AND ,BT-ROOF-HEARD ,BT-ROOF-GUARD>> <TELL "The shutter cannot swing out quietly until the louver bell has sounded and the felt bell guard has been lowered." CR>)
+              (,BT-ROOF-DONE <TELL "You open the shutter and a broad patch of light slides down the wall. People waiting in narrow alleys can follow it, too." CR>)
+              (T <SETG BT-ROOF-DONE T> <TELL "You open the shutter and a broad patch of light slides down the wall. People waiting in narrow alleys can follow it, too." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SKY-SHUTTER>> <TELL "You leave the sky shutter in its place. It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)>>
+
+<ROUTINE BT-CLEAR-SLATE-F ()
+ <COND (<VERB? EXAMINE> <TELL "The scratches mark one bright star and everything that is possible to see around it." CR>)
+       (<VERB? RUB> <TELL "You rub away the grease from a previous hand. No new line needs to be scratched for the slate to show a little more sky." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-CLEAR-SLATE>> <TELL "You leave the clear slate in its place. The scratches mark one bright star and everything that is possible to see around it." CR>)>>
+
+<ROUTINE BT-WALL-MIRROR-F ()
+ <COND (<VERB? EXAMINE> <COND (,BT-ROOF-DONE <TELL "The roof mirror carries the light almost horizontally now, toward the people in the deepest windows." CR>) (T <TELL "No name has been engraved on its trim. There is one deep thumbprint in the solder where somebody held it still." CR>)>)
+       (<VERB? TURN SPIN> <TELL "You set it at a shallower angle. The farthest windows are still small, but they are no longer behind you." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WALL-MIRROR>> <TELL "You leave the wall mirror in its place. No name has been engraved on its trim. There is one deep thumbprint in the solder where somebody held it still." CR>)>>
+
+<ROUTINE BT-NIGHT-LIST-F ()
+ <COND (<VERB? EXAMINE> <TELL "Two entirely different hands labelled the list WHAT A WINDOW CAN SEE." CR>)
+       (<VERB? READ> <TELL "“Don't keep new light for yourself if a window is still looking.” The handwriting changes after the word new." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-NIGHT-LIST>> <TELL "You leave the night list in its place. Two entirely different hands labelled the list WHAT A WINDOW CAN SEE." CR>)>>
+
+<ROUTINE BT-DISTRICT-CHOICES ()
+ <COND
+       (<EQUAL? ,HERE ,TERRACE>
+        <CHOICE "bt.annex.entry.6" "Explore Moon Turn" "east" ,CHOICE-RETURN 48> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,FOLDING>
+        <CHOICE "bt.annex.entry.4" "Explore Second Floor" "east" ,CHOICE-RETURN 48> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.entry.5" "Explore Scrap Steps" "south" ,CHOICE-RETURN 48> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BASIN>
+        <CHOICE "bt.annex.entry.3" "Explore Water Stair" "north" ,CHOICE-RETURN 48> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,LENDING>
+        <CHOICE "bt.annex.entry.1" "Explore Witness Porch" "west" ,CHOICE-RETURN 48> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.entry.2" "Explore Flour Stair" "down" ,CHOICE-RETURN 48> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-WITNESS-PORCH>
+        <CHOICE "bt.annex.1.1.inspect" "Examine the name rack" "examine name rack" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.1.try" "Search the name rack" "search name rack" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.1.south" "Go south to Copying Alcove" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.1.west" "Go west to Petition Niche" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.1.east" "Go east to Lending Hall" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-COPYING-ALCOVE>
+        <CHOICE "bt.annex.1.2.inspect" "Examine the carbon book" "examine carbon book" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.2.try" "Look under the carbon book" "look under carbon book" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.2.north" "Go north to Witness Porch" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.2.south" "Go south to Scribes' Step" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.2.west" "Go west to Witness Rail" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-SCRIBES-STEP>
+        <CHOICE "bt.annex.1.3.inspect" "Examine the short stool" "examine short stool" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.3.try" "Rub the short stool" "rub short stool" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.3.north" "Go north to Copying Alcove" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.3.south" "Go south to Index Bridge" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.3.west" "Go west to Page Turn" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-INDEX-BRIDGE>
+        <CHOICE "bt.annex.1.4.inspect" "Examine the split index" "examine split index" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.4.try" "Turn the split index" "turn split index" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.4.north" "Go north to Scribes' Step" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.4.west" "Go west to Appeals Seat" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-PETITION-NICHE>
+        <CHOICE "bt.annex.1.5.inspect" "Examine the folded petition" "examine folded petition" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.5.try" "Read the folded petition" "read folded petition" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.5.east" "Go east to Witness Porch" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.5.south" "Go south to Witness Rail" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.5.west" "Go west to Seal Passage" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-WITNESS-RAIL>
+        <CHOICE "bt.annex.1.6.inspect" "Examine the counting beads" "examine counting beads" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.6.try" "Push the counting beads" "push counting beads" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.6.east" "Go east to Copying Alcove" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.6.north" "Go north to Petition Niche" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.6.south" "Go south to Page Turn" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.6.west" "Go west to Witness Desk" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-PAGE-TURN>
+        <CHOICE "bt.annex.1.7.inspect" "Examine the hinged leafrest" "examine hinged leafrest" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.7.try" "Lower the hinged leafrest" "lower hinged leafrest" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.7.east" "Go east to Scribes' Step" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.7.north" "Go north to Witness Rail" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.7.south" "Go south to Appeals Seat" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.7.west" "Go west to Seal Landing" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-APPEALS-SEAT>
+        <CHOICE "bt.annex.1.8.inspect" "Examine the waiting cushion" "examine waiting cushion" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.8.try" "Pat the waiting cushion" "pat waiting cushion" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.8.east" "Go east to Index Bridge" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.8.north" "Go north to Page Turn" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-SEAL-PASSAGE>
+        <CHOICE "bt.annex.1.9.inspect" "Examine the uncut die" "examine uncut die" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.9.try" "Listen to the uncut die" "listen to uncut die" ,CHOICE-INTERACT 73>
+        <COND (<AND T <NOT ,BT-WITNESS-LIFT>> <CHOICE "bt.annex.1.9.witness-lift" "Raise uncut die" "raise uncut die" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.1.9.east" "Go east to Petition Niche" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.9.south" "Go south to Witness Desk" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-WITNESS-DESK>
+        <CHOICE "bt.annex.1.10.inspect" "Examine the blank stamp" "examine blank stamp" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND ,BT-WITNESS-LIFT <NOT ,BT-WITNESS-DONE>> <CHOICE "bt.annex.1.10.witness-done" "Push blank stamp" "push blank stamp" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.1.10.east" "Go east to Witness Rail" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.10.north" "Go north to Seal Passage" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.10.south" "Go south to Seal Landing" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-SEAL-LANDING>
+        <CHOICE "bt.annex.1.11.inspect" "Examine the return placard" "examine return placard" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.1.11.try" "Read the return placard" "read return placard" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.1.11.east" "Go east to Page Turn" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.1.11.north" "Go north to Witness Desk" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,BT-WITNESS-DONE <CHOICE "bt.annex.1.11.up" "Go up to Day Drum" "up" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+       (<EQUAL? ,HERE ,BT-FLOUR-STAIR>
+        <CHOICE "bt.annex.2.1.inspect" "Examine the flour rail" "examine flour rail" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.1.try" "Rub the flour rail" "rub flour rail" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.1.east" "Go east to Dough Room" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.1.south" "Go south to Ember Shelf" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.1.up" "Go up to Lending Hall" "up" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-DOUGH-ROOM>
+        <CHOICE "bt.annex.2.2.inspect" "Examine the rising bowl" "examine rising bowl" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.2.try" "Look in the rising bowl" "look in rising bowl" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.2.west" "Go west to Flour Stair" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.2.east" "Go east to Tile Locker" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.2.south" "Go south to Loaf Walk" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-EMBER-SHELF>
+        <CHOICE "bt.annex.2.3.inspect" "Examine the ember rake" "examine ember rake" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.3.try" "Pull the ember rake" "pull ember rake" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.3.north" "Go north to Flour Stair" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.3.east" "Go east to Loaf Walk" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.3.south" "Go south to Overburnt Oven" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-TILE-LOCKER>
+        <COND (<OR <HELD? ,BT-PROOF-TILE> <IN? ,BT-PROOF-TILE ,HERE>> <CHOICE "bt.annex.2.4.inspect" "Examine the proof tile" "examine proof tile" ,CHOICE-INVESTIGATE 76> <CHOICE "bt.annex.2.4.try" "Knock on the proof tile" "knock on proof tile" ,CHOICE-INTERACT 73> <COND (<IN? ,BT-PROOF-TILE ,HERE> <CHOICE "bt.annex.2.4.take" "Carry the proof tile" "take proof tile" ,CHOICE-PROGRESS 96>)>)>
+        <CHOICE "bt.annex.2.4.west" "Go west to Dough Room" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.4.south" "Go south to Proof Landing" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-LOAF-WALK>
+        <CHOICE "bt.annex.2.5.inspect" "Examine the loaf paddle" "examine loaf paddle" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.5.try" "Lift the loaf paddle" "lift loaf paddle" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.5.north" "Go north to Dough Room" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.5.west" "Go west to Ember Shelf" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.5.east" "Go east to Proof Landing" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.5.south" "Go south to Common Oven" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-OVERBURNT-OVEN>
+        <CHOICE "bt.annex.2.6.inspect" "Examine the charred grate" "examine charred grate" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.6.try" "Knock on the charred grate" "knock on charred grate" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.6.north" "Go north to Ember Shelf" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.6.east" "Go east to Common Oven" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-PROOF-LANDING>
+        <CHOICE "bt.annex.2.7.inspect" "Examine the hanging cloth" "examine hanging cloth" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.7.try" "Smell the hanging cloth" "smell hanging cloth" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.7.north" "Go north to Tile Locker" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.7.west" "Go west to Loaf Walk" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.7.south" "Go south to Oven Ledger" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.7.east" "Go east to Bread Court" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-COMMON-OVEN>
+        <CHOICE "bt.annex.2.8.inspect" "Examine the communal trivet" "examine communal trivet" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.8.try" "Touch the communal trivet" "touch communal trivet" ,CHOICE-INTERACT 73>
+        <COND (<AND <HELD? ,BT-PROOF-TILE> <NOT ,BT-HEAT-DONE>> <CHOICE "bt.annex.2.8.heat-done" "Put proof tile on communal trivet" "put proof tile on communal trivet" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.2.8.north" "Go north to Loaf Walk" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.8.west" "Go west to Overburnt Oven" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.8.east" "Go east to Oven Ledger" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-OVEN-LEDGER>
+        <CHOICE "bt.annex.2.9.inspect" "Examine the heat register" "examine heat register" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.9.try" "Read the heat register" "read heat register" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.9.north" "Go north to Proof Landing" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.9.west" "Go west to Common Oven" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.9.east" "Go east to Panning Window" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-PANNING-WINDOW>
+        <CHOICE "bt.annex.2.10.inspect" "Examine the sift screen" "examine sift screen" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.10.try" "Knock on the sift screen" "knock on sift screen" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.10.west" "Go west to Oven Ledger" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.10.north" "Go north to Bread Court" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-BREAD-COURT>
+        <CHOICE "bt.annex.2.11.inspect" "Examine the bread tray" "examine bread tray" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.2.11.try" "Search the bread tray" "search bread tray" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.2.11.south" "Go south to Panning Window" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.2.11.west" "Go west to Proof Landing" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,BT-HEAT-DONE <CHOICE "bt.annex.2.11.up" "Go up to Roof Outlet" "up" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+       (<EQUAL? ,HERE ,BT-WATER-STAIR>
+        <CHOICE "bt.annex.3.1.inspect" "Examine the wash gauge" "examine wash gauge" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.1.try" "Read the wash gauge" "read wash gauge" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.1.east" "Go east to Strainer Court" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.1.south" "Go south to Dry Basin" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-STRAINER-COURT>
+        <CHOICE "bt.annex.3.2.inspect" "Examine the seed sieve" "examine seed sieve" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.2.try" "Search the seed sieve" "search seed sieve" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.2.west" "Go west to Water Stair" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.2.east" "Go east to Greenhouse Fold" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.2.south" "Go south to Seed Kitchen" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-GREENHOUSE-FOLD>
+        <CHOICE "bt.annex.3.3.inspect" "Examine the frost board" "examine frost board" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.3.try" "Rub the frost board" "rub frost board" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.3.west" "Go west to Strainer Court" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.3.east" "Go east to First Plot" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-FIRST-PLOT>
+        <CHOICE "bt.annex.3.4.inspect" "Examine the seed drawer" "examine seed drawer" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.4.try" "Look in the seed drawer" "look in seed drawer" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.4.west" "Go west to Greenhouse Fold" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.4.south" "Go south to Valve Step" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-VALVE-STEP>
+        <CHOICE "bt.annex.3.5.inspect" "Examine the grain screw" "examine grain screw" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.5.try" "Turn the grain screw" "turn grain screw" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.5.north" "Go north to First Plot" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.5.west" "Go west to Tailrace" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-TAILRACE>
+        <CHOICE "bt.annex.3.6.inspect" "Examine the wax cork" "examine wax cork" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND T <NOT ,BT-SEED-OPEN>> <CHOICE "bt.annex.3.6.seed-open" "Pull wax cork" "pull wax cork" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.3.6.east" "Go east to Valve Step" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.6.west" "Go west to Seed Kitchen" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-SEED-KITCHEN>
+        <CHOICE "bt.annex.3.7.inspect" "Examine the steeping jar" "examine steeping jar" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.7.try" "Smell the steeping jar" "smell steeping jar" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.7.east" "Go east to Tailrace" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.7.north" "Go north to Strainer Court" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.7.south" "Go south to Parallel Rill" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-PARALLEL-RILL>
+        <CHOICE "bt.annex.3.8.inspect" "Examine the stone splitter" "examine stone splitter" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.8.try" "Push the stone splitter" "push stone splitter" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.8.north" "Go north to Seed Kitchen" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.8.west" "Go west to Nettle Walk" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.8.south" "Go south to Roof Outlet" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-NETTLE-WALK>
+        <CHOICE "bt.annex.3.9.inspect" "Examine the root comb" "examine root comb" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.9.try" "Pull the root comb" "pull root comb" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.9.east" "Go east to Parallel Rill" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.9.south" "Go south to Rain Shelf" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-RAIN-SHELF>
+        <CHOICE "bt.annex.3.10.inspect" "Examine the louver cord" "examine louver cord" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND ,BT-SEED-OPEN <NOT ,BT-SEED-DONE>> <CHOICE "bt.annex.3.10.seed-done" "Pull louver cord" "pull louver cord" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.3.10.north" "Go north to Nettle Walk" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.10.east" "Go east to Roof Outlet" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-ROOF-OUTLET>
+        <CHOICE "bt.annex.3.11.inspect" "Examine the copper spout" "examine copper spout" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.3.11.try" "Listen to the copper spout" "listen to copper spout" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.3.11.west" "Go west to Rain Shelf" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.3.11.north" "Go north to Parallel Rill" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,BT-HEAT-DONE <CHOICE "bt.annex.3.11.down" "Go down to Bread Court" "down" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+       (<EQUAL? ,HERE ,BT-SECOND-FLOOR>
+        <CHOICE "bt.annex.4.1.inspect" "Examine the second pendulum" "examine second pendulum" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.1.try" "Push the second pendulum" "push second pendulum" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.1.south" "Go south to Half Landing" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.1.east" "Go east to Weight Stair" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.1.west" "Go west to Folding Room" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-HALF-LANDING>
+        <CHOICE "bt.annex.4.2.inspect" "Examine the half-minute glass" "examine half-minute glass" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.2.try" "Turn the half-minute glass" "turn half-minute glass" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.2.north" "Go north to Second Floor" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.2.south" "Go south to Weigh Beam" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.2.east" "Go east to Slow Seat" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-WEIGHT-STAIR>
+        <CHOICE "bt.annex.4.3.inspect" "Examine the shadow crank" "examine shadow crank" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND T <NOT ,BT-CLOCK-RETURN>> <CHOICE "bt.annex.4.3.clock-return" "Turn shadow crank" "turn shadow crank" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.4.3.west" "Go west to Second Floor" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.3.south" "Go south to Slow Seat" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-WEIGH-BEAM>
+        <CHOICE "bt.annex.4.4.inspect" "Examine the counterweight chain" "examine counterweight chain" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.4.try" "Listen to the counterweight chain" "listen to counterweight chain" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.4.north" "Go north to Half Landing" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.4.east" "Go east to Key Shelf" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-SLOW-SEAT>
+        <CHOICE "bt.annex.4.5.inspect" "Examine the clock chair" "examine clock chair" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.5.try" "Sit on the clock chair" "sit on clock chair" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.5.west" "Go west to Half Landing" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.5.north" "Go north to Weight Stair" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.5.south" "Go south to Key Shelf" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.5.east" "Go east to Practice Face" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-KEY-SHELF>
+        <CHOICE "bt.annex.4.6.inspect" "Examine the instruction cog" "examine instruction cog" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.6.try" "Look under the instruction cog" "look under instruction cog" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.6.west" "Go west to Weigh Beam" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.6.north" "Go north to Slow Seat" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.6.south" "Go south to Minute Frame" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.6.east" "Go east to Day Drum" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-PRACTICE-FACE>
+        <CHOICE "bt.annex.4.7.inspect" "Examine the practice hand" "examine practice hand" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.7.try" "Turn the practice hand" "turn practice hand" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.7.west" "Go west to Slow Seat" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.7.south" "Go south to Day Drum" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-MINUTE-FRAME>
+        <CHOICE "bt.annex.4.8.inspect" "Examine the pause lever" "examine pause lever" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.8.try" "Pull the pause lever" "pull pause lever" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.8.north" "Go north to Key Shelf" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.8.east" "Go east to Wind Room" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-DAY-DRUM>
+        <CHOICE "bt.annex.4.9.inspect" "Examine the wooden drum" "examine wooden drum" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.9.try" "Knock on the wooden drum" "knock on wooden drum" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.9.west" "Go west to Key Shelf" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.9.north" "Go north to Practice Face" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.9.south" "Go south to Wind Room" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,BT-WITNESS-DONE <CHOICE "bt.annex.4.9.down" "Go down to Seal Landing" "down" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+       (<EQUAL? ,HERE ,BT-WIND-ROOM>
+        <CHOICE "bt.annex.4.10.inspect" "Examine the return spring" "examine return spring" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND ,BT-CLOCK-RETURN <NOT ,BT-CLOCK-DONE>> <CHOICE "bt.annex.4.10.clock-done" "Wind return spring" "wind return spring" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.4.10.west" "Go west to Minute Frame" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.10.north" "Go north to Day Drum" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.4.10.east" "Go east to Open Dials" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-OPEN-DIALS>
+        <CHOICE "bt.annex.4.11.inspect" "Examine the double dial" "examine double dial" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.4.11.try" "Read the double dial" "read double dial" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.4.11.west" "Go west to Wind Room" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-SCRAP-STEPS>
+        <CHOICE "bt.annex.5.1.inspect" "Examine the scrap bucket" "examine scrap bucket" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.1.try" "Search the scrap bucket" "search scrap bucket" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.5.1.east" "Go east to Rag Table" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.1.north" "Go north to Folding Room" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-RAG-TABLE>
+        <COND (<OR <HELD? ,BT-LINEN-RIBBON> <IN? ,BT-LINEN-RIBBON ,HERE>> <CHOICE "bt.annex.5.2.inspect" "Examine the linen ribbon" "examine linen ribbon" ,CHOICE-INVESTIGATE 76> <CHOICE "bt.annex.5.2.try" "Rub the linen ribbon" "rub linen ribbon" ,CHOICE-INTERACT 73> <COND (<IN? ,BT-LINEN-RIBBON ,HERE> <CHOICE "bt.annex.5.2.take" "Carry the linen ribbon" "take linen ribbon" ,CHOICE-PROGRESS 96>)>)>
+        <CHOICE "bt.annex.5.2.west" "Go west to Scrap Steps" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.2.east" "Go east to Thread Arch" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.2.south" "Go south to Menders' Seat" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-THREAD-ARCH>
+        <CHOICE "bt.annex.5.3.inspect" "Examine the thread guide" "examine thread guide" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.3.try" "Pull the thread guide" "pull thread guide" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.5.3.west" "Go west to Rag Table" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.3.south" "Go south to Paste Corner" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-PASTE-CORNER>
+        <CHOICE "bt.annex.5.4.inspect" "Examine the paste stone" "examine paste stone" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.4.try" "Smell the paste stone" "smell paste stone" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.5.4.north" "Go north to Thread Arch" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.4.east" "Go east to Narrow Press" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.4.south" "Go south to Map Darn" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-NARROW-PRESS>
+        <CHOICE "bt.annex.5.5.inspect" "Examine the repair press" "examine repair press" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.5.try" "Raise the repair press" "raise repair press" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.5.5.west" "Go west to Paste Corner" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.5.south" "Go south to Darning Bay" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-DARNING-BAY>
+        <CHOICE "bt.annex.5.6.inspect" "Examine the mending comb" "examine mending comb" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.6.try" "Touch the mending comb" "touch mending comb" ,CHOICE-INTERACT 73>
+        <COND (<AND <HELD? ,BT-LINEN-RIBBON> <NOT ,BT-MEND-CLOTH>> <CHOICE "bt.annex.5.6.mend-cloth" "Put linen ribbon on mending comb" "put linen ribbon on mending comb" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.5.6.north" "Go north to Narrow Press" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.6.west" "Go west to Map Darn" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-MAP-DARN>
+        <CHOICE "bt.annex.5.7.inspect" "Examine the street sampler" "examine street sampler" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.7.try" "Read the street sampler" "read street sampler" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.5.7.east" "Go east to Darning Bay" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.7.north" "Go north to Paste Corner" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.7.west" "Go west to Yarn Turn" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-YARN-TURN>
+        <CHOICE "bt.annex.5.8.inspect" "Examine the loose bobbin" "examine loose bobbin" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.8.try" "Knock on the loose bobbin" "knock on loose bobbin" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.5.8.east" "Go east to Map Darn" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.8.north" "Go north to Menders' Seat" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.8.west" "Go west to Cabinet Ledge" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-MENDERS-SEAT>
+        <CHOICE "bt.annex.5.9.inspect" "Examine the two-hand cushion" "examine two-hand cushion" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.9.try" "Pat the two-hand cushion" "pat two-hand cushion" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.5.9.south" "Go south to Yarn Turn" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.9.west" "Go west to Last Seam" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.9.north" "Go north to Rag Table" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-LAST-SEAM>
+        <CHOICE "bt.annex.5.10.inspect" "Examine the empty binding" "examine empty binding" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND ,BT-MEND-CLOTH <NOT ,BT-MEND-DONE>> <CHOICE "bt.annex.5.10.mend-done" "Open empty binding" "open empty binding" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.5.10.east" "Go east to Menders' Seat" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.10.south" "Go south to Cabinet Ledge" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-CABINET-LEDGE>
+        <CHOICE "bt.annex.5.11.inspect" "Examine the repair tally" "examine repair tally" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.5.11.try" "Read the repair tally" "read repair tally" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.5.11.north" "Go north to Last Seam" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.5.11.east" "Go east to Yarn Turn" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,BT-MEND-DONE <CHOICE "bt.annex.5.11.up" "Go up to Last Ledge" "up" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+       (<EQUAL? ,HERE ,BT-MOON-TURN>
+        <CHOICE "bt.annex.6.1.inspect" "Examine the moon hook" "examine moon hook" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.6.1.try" "Touch the moon hook" "touch moon hook" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.6.1.south" "Go south to Roof Shelter" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.1.west" "Go west to Reading Terrace" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-ROOF-SHELTER>
+        <CHOICE "bt.annex.6.2.inspect" "Examine the lamp hood" "examine lamp hood" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.6.2.try" "Open the lamp hood" "open lamp hood" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.6.2.north" "Go north to Moon Turn" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.2.east" "Go east to High Vent" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.2.south" "Go south to Parapet Corner" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-HIGH-VENT>
+        <CHOICE "bt.annex.6.3.inspect" "Examine the sash weight" "examine sash weight" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.6.3.try" "Listen to the sash weight" "listen to sash weight" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.6.3.west" "Go west to Roof Shelter" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.3.east" "Go east to Dusk Watch" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-DUSK-WATCH>
+        <CHOICE "bt.annex.6.4.inspect" "Examine the watchman's pad" "examine watchman's pad" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.6.4.try" "Read the watchman's pad" "read watchman's pad" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.6.4.west" "Go west to High Vent" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.4.south" "Go south to Bell Walk" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-BELL-WALK>
+        <CHOICE "bt.annex.6.5.inspect" "Examine the louver bell" "examine louver bell" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND T <NOT ,BT-ROOF-HEARD>> <CHOICE "bt.annex.6.5.roof-heard" "Knock on louver bell" "knock on louver bell" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.6.5.north" "Go north to Dusk Watch" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.5.west" "Go west to Guard Cot" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.5.south" "Go south to Story Wall" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-GUARD-COT>
+        <CHOICE "bt.annex.6.6.inspect" "Examine the bell guard" "examine bell guard" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND ,BT-ROOF-HEARD <NOT ,BT-ROOF-GUARD>> <CHOICE "bt.annex.6.6.roof-guard" "Lower bell guard" "lower bell guard" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.6.6.east" "Go east to Bell Walk" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.6.west" "Go west to Parapet Corner" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-PARAPET-CORNER>
+        <CHOICE "bt.annex.6.7.inspect" "Examine the night rail" "examine night rail" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.6.7.try" "Rub the night rail" "rub night rail" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.6.7.east" "Go east to Guard Cot" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.7.north" "Go north to Roof Shelter" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.7.south" "Go south to Whole-Sky Court" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-WHOLE-SKY-COURT>
+        <CHOICE "bt.annex.6.8.inspect" "Examine the sky shutter" "examine sky shutter" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND <AND ,BT-ROOF-HEARD ,BT-ROOF-GUARD> <NOT ,BT-ROOF-DONE>> <CHOICE "bt.annex.6.8.roof-done" "Open sky shutter" "open sky shutter" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "bt.annex.6.8.north" "Go north to Parapet Corner" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.8.east" "Go east to Star Shelf" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-STAR-SHELF>
+        <CHOICE "bt.annex.6.9.inspect" "Examine the clear slate" "examine clear slate" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.6.9.try" "Rub the clear slate" "rub clear slate" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.6.9.west" "Go west to Whole-Sky Court" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.9.east" "Go east to Story Wall" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-STORY-WALL>
+        <CHOICE "bt.annex.6.10.inspect" "Examine the wall mirror" "examine wall mirror" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.6.10.try" "Turn the wall mirror" "turn wall mirror" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.6.10.west" "Go west to Star Shelf" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.10.north" "Go north to Bell Walk" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "bt.annex.6.10.south" "Go south to Last Ledge" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,BT-LAST-LEDGE>
+        <CHOICE "bt.annex.6.11.inspect" "Examine the night list" "examine night list" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "bt.annex.6.11.try" "Read the night list" "read night list" ,CHOICE-INTERACT 73>
+        <CHOICE "bt.annex.6.11.north" "Go north to Story Wall" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,BT-MEND-DONE <CHOICE "bt.annex.6.11.down" "Go down to Cabinet Ledge" "down" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)>>

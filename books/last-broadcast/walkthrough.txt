@@ -1,0 +1,1489 @@
+The Last Broadcast
+==================
+
+70 playable rooms; 86 objects exercised through the parser (74 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.last-broadcast.last-broadcast
+
+A COMPLETE ROUTE (104 commands)
+--------------------------------
+
+The Last Broadcast
+Studio Null, 2026
+Release 1
+
+November 1936. You are an insurance investigator, sent out to Saint Bride, a wireless
+station on a rock off the coast, to value its transmitter before the owner sells it.
+Tonight a gale has cut the island off from the mainland, with five people in the
+station besides yourself.
+At 9:17, from the loudspeaker in the hall, you heard a gull cough twice, then Ada's
+appeal to save the station: “Even this old island can learn to speak.” Four minutes
+later Ruth called for help. By then the station's owner, Julian Vane, was dead in his
+office. You stepped out onto the landing to think, and wrote both times in your
+casebook.
+
+Saint Bride Landing
+You are on the landing stage below the station, where the mail boat ties up in better
+weather. Rain drives across the planks, and every few seconds a wave bursts over the
+breakwater and runs back hissing between them. A salt-crusted station clock is bolted
+to an iron post at the head of the landing. Ahead, through the station's open door, a
+hall light swings on its bracket. The station hall lies to the north. There is no boat
+tonight. East lies Ebb Steps.
+
+> examine casebook
+The casebook has two columns: heard and seen. At 9:17 the appeal began; at 9:21 Vane
+was found. Your auditory note reads: two coughs, then “Even this old island can learn
+to speak.”
+Notes record observations, not verdicts. Reconstructing the casebook organizes
+established facts. Its hint gives optional, explicit next-step guidance.
+
+> hint casebook
+The office clock may date a power fault. Bring the generator room's voltage chart to
+it and compare them.
+
+> north
+This is the hall of the station, a narrow room of varnished pine that smells of
+paraffin and wet oilskins. Water from the coats on their pegs has made a dark pool on
+the floor, and a freshly lettered appeal board hangs beside the door. Whoever killed
+Vane is still shut in here with the people who wanted to save his station. Vane's
+office is to the north, the studio to the east and the kitchen to the west. Wooden
+stairs climb up to the bunkroom, and the landing stage is back to the south.
+
+> examine appeal board
+The appeal board smells of fresh varnish. It lists tonight's order: 9:12 power test;
+9:16 Ruth leaves office; 9:17 Ada speaks; 9:21 Ruth discovers Vane. Ruth wrote the
+last entry in a hand no longer fit for broadcasting. The two public times agree with
+your casebook.
+
+> north
+This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing
+at the desk. The air is too warm. Under the stale cigar smoke is the smell of old
+pennies. Vane's body sits slumped in his chair beneath an electric office clock, his
+back to the door. A square service hatch is set flush in the floor, bolted shut over
+whatever lies below. The hall is back to the south.
+
+> examine julian body
+One blow behind the ear. No struggle, no long chase. The body has stiffened in the
+attitude of someone signing away another person's future. A crescent of brass dust
+marks the wound. The crescent is interrupted by one narrow gap. Whatever made it had a
+matching notch in its edge. The office clock has yet to account for its stopped hands.
+
+> examine office clock
+The office clock reads 9:12. Beneath it: SYNCHRONOUS MOVEMENT -- RESTART BY HAND AFTER
+UNDERVOLTAGE. The winding knob is innocent; this clock never had a spring. Its time
+needs an independent witness.
+
+> open service hatch
+Only the square service spanner fits; the hatch will not open without it.
+
+> down
+The hatch is bolted shut; its square spindle takes a spanner.
+
+> south
+This is the hall of the station, a narrow room of varnished pine that smells of
+paraffin and wet oilskins. Water from the coats on their pegs has made a dark pool on
+the floor, and a freshly lettered appeal board hangs beside the door. Whoever killed
+Vane is still shut in here with the people who wanted to save his station. Vane's
+office is to the north, the studio to the east and the kitchen to the west. Wooden
+stairs climb up to the bunkroom, and the landing stage is back to the south.
+
+> east
+This is the broadcast studio, a small square room hung all round with brown felt to
+deaden the sound. In here the storm is only a pressure against the walls, and your own
+breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
+glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
+voice of an announcer. The hall is back to the west, and a door with a glass panel
+leads east into the control room. North lies Dubbing Walk.
+
+> examine ruth bell
+Ruth Bell has the trained stillness of an announcer whose next line will ruin someone.
+Ask her about the microphone, the broadcast, or Vane.
+
+> tell ruth bell about red microphone
+“Ada asked me to leave the lamp on for her appeal. I did, then fetched Vane; he
+refused to come. At 9:16 I left him alive, and cut my hand on a glass in the kitchen.
+Edith dressed it at once. I thought the red meant live.” Ruth looks at the plate below
+the microphone. “How thoroughly one can read the wrong word.”
+
+> examine red microphone
+The felt around the microphone smells of old tobacco. The microphone wears a red
+supply lamp. Its tiny plate says HEATER, not ON AIR. It shows that the microphone is
+warm, not that its voice reaches the transmitter. Ruth has been treating the two as
+synonymous.
+
+> east
+You are in the control room, next to the studio. Valves glow orange in their racks,
+and the air smells of warm dust. A small green light burns above them. Nearby stands a
+spring-driven gramophone, beside the routing switch that chooses what goes out on the
+air. The studio is back to the west. Doors lead north to the cutting room and south to
+the workshop.
+
+> examine spring-driven gramophone
+A spring-driven broadcast gramophone. The transmitter feed is disconnected, so any
+experiment will stay in this room.
+The pickup is bare; it takes the playback stylus from the workshop.
+The platter is empty; it wants the archive disc.
+
+> examine routing switch
+The routing switch selects MIC or DISC independently of the microphone's red heater
+lamp. It was found at DISC. A wax dab under its guard records that position; turning
+it now would tell you nothing about then. The gramophone supplies the second feed.
+
+> push routing switch
+The transmitter is isolated. You test the routing lever without disturbing the wax
+witness mark: MIC and DISC are independent of the studio heater lamp.
+
+> move routing switch
+The transmitter is isolated. You test the routing lever without disturbing the wax
+witness mark: MIC and DISC are independent of the studio heater lamp.
+
+> north
+This is where Saint Bride cuts voices into lacquer. The air is warm enough to bring
+out its pear-drop smell; after the rain it is almost sickly. The cutter stands against
+the wall under its inspection cover, its heavy arm folded over the turntable. A fine
+curl of lacquer lies beside it, and the register sits on a sloping stand. The control
+room is to the south, and a door to the east opens into the archive.
+
+> examine disc cutter
+Inside its open cover, a loose brass counterweight rests in a cradle.
+The cutter engraves lacquer on an aluminium base. Its inspection cover lifts without a
+tool. The register records every cut by edge number and duration.
+
+> take brass counterweight
+Taken.
+
+> examine brass counterweight
+A loose brass counterweight, heavy enough to balance the cutting arm. One rim has a
+broken notch and a damp polished crescent. Something dark remains behind its retaining
+lug. Its edge has the shape of an incomplete crescent.
+
+> examine cutter register
+The register sits on a sloping stand beside the cutter. It has two entries: 8:10, R.
+Bell, B03, two-minute microphone test, destroyed; 8:40, A. Mercer, A17, six-minute
+appeal, completed. Both were cut before the gale reached the aerial. Compare the
+actual disc with this register after hearing it.
+
+> east
+This is the record archive, a cold, narrow room that smells of damp cardboard. Shelves
+of numbered discs run from floor to ceiling on three sides. A draught from under the
+door stirs a drift of loose papers on the reading table, where a single cardboard
+sleeve lies apart from the rest. The only way out is back west into the cutting room.
+
+> examine cardboard sleeve
+A stiff sleeve, marked REHEARSAL in pencil. Its flap is folded tight. Open it to
+inspect the contents. Beneath the sleeve, the corner of a wage ledger pokes out.
+
+> open cardboard sleeve
+Opening the cardboard sleeve reveals a lacquer disc.
+
+> take lacquer disc
+Taken.
+
+> examine wage ledger
+The wage ledger records eleven years of deductions for transmitter shares that were
+never issued. Mercer, H.: deceased; balance carried forward. Ada's father died still
+paying for a station he did not own. Vane has marked the accounts for destruction
+after tomorrow's sale. Ada is the surviving Mercer. These figures have left her
+something to answer for her father.
+
+> take wage ledger
+Taken.
+
+> west
+This is where Saint Bride cuts voices into lacquer. The air is warm enough to bring
+out its pear-drop smell; after the rain it is almost sickly. The cutter stands against
+the wall with its inspection cover lifted, its heavy arm folded over the turntable. A
+fine curl of lacquer lies beside it, and the register sits on a sloping stand. The
+control room is to the south, and a door to the east opens into the archive.
+
+> compare cutter register with lacquer disc
+Matching the number is not enough: hear what this disc actually contains before
+identifying it as the transmitted appeal.
+
+> south
+You are in the control room, next to the studio. Valves glow orange in their racks,
+and the air smells of warm dust. A small green light burns above them. Nearby stands a
+spring-driven gramophone, beside the routing switch that chooses what goes out on the
+air. The studio is back to the west. Doors lead north to the cutting room and south to
+the workshop.
+
+> south
+This is the service workshop, a low room that smells of solder and machine oil. Coils
+of wire and the gutted cases of old receivers crowd the shelves, and burn marks
+freckle the long workbench. The control room is up a step to the north. An iron ladder
+goes down to the generator room, and the floor trembles faintly with its engine. East
+lies Pay Desk.
+A service spanner lies here.
+
+> examine service workbench
+A scrap of black felt covers one corner, well away from the solder burns. A sapphire
+playback stylus glints against the felt.
+
+> take playback stylus
+Taken.
+
+> take service spanner
+Taken.
+
+> down
+You are in the generator room, under the workshop. A diesel generator fills most of
+the space, thumping steadily, and the smell of hot oil is thick enough to taste.
+Beside it a small recording instrument ticks over a drum of paper. An iron ladder
+leads up to the workshop, and the cable passage begins to the north. East lies Intake
+Sump.
+A voltage chart lies here.
+
+> examine voltage chart
+The voltage chart records a brief fall below clock-running voltage at 9:12 and normal
+supply at 9:13. Every later minute is steady. The mechanical recorder and the station
+clock agree on the minute. The office hands have a different story to tell.
+
+> take voltage chart
+Taken.
+
+> north
+This is the cable passage, a low brick tunnel that carries the station's wiring
+beneath the floors. It is damp and close, and your shoulders brush cold pipes sweating
+with condensation. A dark stain marks the wet stone underfoot. Overhead, a square
+hatch is shut against the office above. The tunnel runs back south to the generator
+room.
+
+> examine passage stain
+Up close the damp stone smells of hot rubber. The stain is a heel print in diluted
+blood, pointing away from the office hatch. One square repair has been fixed
+diagonally across its edge, making a distinctive diamond interruption. It is precise
+enough to test against a real heel, not merely imagine a similar shape.
+
+> use service hatch with service spanner
+The bolt turns. You lift the hatch on its counterbalanced hinges. Warm air rises,
+carrying oil and wet brick.
+
+> up
+The office and service passage connect directly. Someone could cross between them
+without setting foot in the studio.
+
+This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing
+at the desk. The air is too warm. Under the stale cigar smoke is the smell of old
+pennies. Vane's body sits slumped in his chair beneath an electric office clock, his
+back to the door. A square service hatch in the floor stands open, and warm air rises
+from the passage below. The hall is back to the south.
+
+> compare office clock with voltage chart
+9:12 aligns exactly: voltage fell, the synchronous office clock stalled, and nobody
+restarted it. The stopped hands date an electrical fault, not a killing. The murder
+belongs between Ruth leaving Vane alive at 9:16 and finding him at 9:21. You rule a
+new interval in the casebook.
+
+> examine office clock
+The office clock reads 9:12. Beneath it: SYNCHRONOUS MOVEMENT -- RESTART BY HAND AFTER
+UNDERVOLTAGE. The winding knob is innocent; this clock never had a spring. The voltage
+chart has explained it: the hands date the 9:12 power fault, not the death.
+
+> compare julian body with brass counterweight
+The crescent on the brass rim fits the wound. A tiny broken notch matches the missing
+interruption in the bruise; blood remains behind the weight's retaining lug. This is
+the weapon, carried from the cutting room and put back after the blow. You preserve it
+in the casebook as a measurement, not a flourish.
+
+> examine julian body
+One blow behind the ear. No struggle, no long chase. The body has stiffened in the
+attitude of someone signing away another person's future. A crescent of brass dust
+marks the wound. The crescent is interrupted by one narrow gap. The notched brass
+counterweight made it. The office clock records the electrical fault; the wound
+belongs to the later interval.
+
+> south
+This is the hall of the station, a narrow room of varnished pine that smells of
+paraffin and wet oilskins. Water from the coats on their pegs has made a dark pool on
+the floor, and a freshly lettered appeal board hangs beside the door. Whoever killed
+Vane is still shut in here with the people who wanted to save his station. Vane's
+office is to the north, the studio to the east and the kitchen to the west. Wooden
+stairs climb up to the bunkroom, and the landing stage is back to the south.
+
+> west
+You are in the station kitchen, the only warm room in the building. A kettle ticks on
+the range, and the window over the sink is black with rain. Edith Shaw, the island's
+doctor, sits at the scrubbed table, where two cups of tea have gone cold. Her medical
+bag rests at her elbow, its clasp shut. The hall is back to the east, and a door to
+the west leads to the telegraph room.
+
+> examine edith shaw
+Edith Shaw is washing her hands by rubbing them together, without water. Her medical
+bag is within reach. Ask about the bag, the broadcast, or Vane.
+
+> open medical bag
+Edith turns the clasp for you. Beneath a spare roll of gauze is a bloodied dressing.
+
+> examine bloodied dressing
+The bloodied dressing bears the time 9:17 and initials R.B. in Edith's tidy hand.
+Three tiny glass fragments adhere to it. A surface cut, not a head wound. Show it to
+Edith and ask whose blood required the discretion.
+
+> take bloodied dressing
+Taken.
+
+> show bloodied dressing to edith shaw
+“Ruth Bell. Three fragments of glass, here, here and here.” Edith points without
+touching. “She entered at 9:16; I dated the dressing 9:17 while the appeal began. She
+sat with me until 9:21. We can account for one another throughout the interval. I
+concealed a patient's name, not Vane's death.”
+The matching little cut on Ruth's hand explains the blood. It does not match the blunt
+head wound.
+
+> examine bloodied dressing
+The bloodied dressing bears the time 9:17 and initials R.B. in Edith's tidy hand.
+Three tiny glass fragments adhere to it. A surface cut, not a head wound. Edith has
+named the patient: Ruth Bell.
+
+> west
+This is the telegraph room, hardly bigger than a cupboard and crowded with glass
+batteries and coils of wire. The brass sounder of the telegraph clicks to itself, and
+Tomas Vale, the operator, sits hunched at the key without a word. The kitchen is back
+to the east. Iron stairs climb up through a trapdoor to the aerial platform, and cold
+air comes down them. North lies Reliance Shelter.
+A telegraph receipt lies here.
+
+> examine telegraph receipt
+The telegraph receipt carries mainland challenges and Tomas's correct returns at every
+minute from 9:16 through 9:22. The far-end stamps are intact. Between them, an
+outgoing message asks a bookmaker for another week. Show it to Tomas; the shame and
+the alibi are on the same strip.
+
+> take telegraph receipt
+Taken.
+
+> show telegraph receipt to tomas vale
+Tomas turns the receipt over. “A bookmaker. Forty-seven pounds. Vane was going to tell
+my mother; you may think that funny if you have not met her.”
+The mainland's unpredictable challenges required his hand at the key every minute,
+9:16 to 9:22. No interval remains for the office journey. He has hidden a debt, not a
+departure.
+
+> examine telegraph receipt
+The telegraph receipt carries mainland challenges and Tomas's correct returns at every
+minute from 9:16 through 9:22. The far-end stamps are intact. Between them, an
+outgoing message asks a bookmaker for another week. Tomas has owned to both sides of
+the strip.
+
+> accuse tomas vale
+The mainland challenged Tomas's telegraph hand throughout 9:16-9:22. Your theory
+requires him both at the key and in the office. The accusation fails without costing
+you evidence; continue the investigation.
+
+> up
+You are on the aerial platform, on the roof of the station and open to the full force
+of the gale. The aerial wires climb from here into the dark, humming in the wind, and
+a green signal lamp shines on the wet iron. Cold rain drives across the platform in
+sheets. Iron stairs lead down to the telegraph room. A covered walk runs across the
+roof to the bunkroom. North lies Covered Eave.
+
+> east
+This is the staff bunkroom, under the eaves at the top of the house. Four iron bunks
+stand against the walls, and the rain is loud just overhead. Ada Mercer, the station
+engineer, sits very straight on a hard chair beneath a maintenance roster pinned to
+the wall. The stairs lead down to the hall. A door opens onto the covered walk, which
+crosses the roof to the aerial platform. North lies Evidence Recess.
+A pair of leather boots stands here.
+
+> examine ada mercer
+Ada Mercer is looking at the space between her hands. Her speech is exact; her
+breathing less so. Ask about the boots, the broadcast, Vane, or the roster.
+
+> examine maintenance roster
+The maintenance roster assigns Ada the 9:15 inspection beneath the office. The service
+hatch has a square spindle; the workshop spanner operates it from either side. Ada
+signed the spanner back at 9:20. Ruth and Edith are assigned to the kitchen, Tomas to
+the landline. This is duty, not proof of obedience.
+
+> examine leather boots
+Ada's leather boots, offered without grace. The left heel has a square leather repair
+set diagonally across the edge. Rust-red moisture remains in its stitching. A
+deliberate repair, not the shape of an ordinary heel. Ada permits you to carry them;
+her permission sounds like a challenge.
+
+> take leather boots
+Taken.
+
+> show wage ledger to ada mercer
+Ada touches her father's name. “He promised shares instead of wages. Then sold the
+station as though none of us had paid for it. Tomorrow he meant to burn the accounts.
+He told me so at nine-fifteen.”
+Her anger is unmistakable; its existence proves no murder. But the ledger explains why
+a prepared recording might become more than insurance against a failed microphone. “Do
+not let them call him a generous man,” she says.
+
+> accuse ada mercer
+Ada waits. A theory needs a reconstructed sequence, not a collection of suspicions.
+Consult your casebook and reconstruct it before making this charge.
+
+> down
+This is the hall of the station, a narrow room of varnished pine that smells of
+paraffin and wet oilskins. Water from the coats on their pegs has made a dark pool on
+the floor, and a freshly lettered appeal board hangs beside the door. Whoever killed
+Vane is still shut in here with the people who wanted to save his station. Vane's
+office is to the north, the studio to the east and the kitchen to the west. Wooden
+stairs climb up to the bunkroom, and the landing stage is back to the south.
+
+> east
+This is the broadcast studio, a small square room hung all round with brown felt to
+deaden the sound. In here the storm is only a pressure against the walls, and your own
+breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
+glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
+voice of an announcer. The hall is back to the west, and a door with a glass panel
+leads east into the control room. North lies Dubbing Walk.
+
+> east
+You are in the control room, next to the studio. Valves glow orange in their racks,
+and the air smells of warm dust. A small green light burns above them. Nearby stands a
+spring-driven gramophone, beside the routing switch that chooses what goes out on the
+air. The studio is back to the west. Doors lead north to the cutting room and south to
+the workshop.
+
+> inventory
+You are carrying:
+  A pair of leather boots
+  A telegraph receipt
+  A bloodied dressing
+  A voltage chart
+  A service spanner
+  A playback stylus
+  A wage ledger
+  A lacquer disc
+  A brass counterweight
+  A casebook
+
+> put lacquer disc in spring-driven gramophone
+Done.
+
+> play spring-driven gramophone
+The pickup is bare. You are carrying the playback stylus; fit it to the gramophone
+first.
+
+> use playback stylus on spring-driven gramophone
+You fit the sapphire stylus to the pickup. It remains mounted on the gramophone until
+you take it again. The gramophone is ready to play.
+
+> west
+This is the broadcast studio, a small square room hung all round with brown felt to
+deaden the sound. In here the storm is only a pressure against the walls, and your own
+breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
+glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
+voice of an announcer. The hall is back to the west, and a door with a glass panel
+leads east into the control room. North lies Dubbing Walk.
+
+> east
+You are in the control room, next to the studio. Valves glow orange in their racks,
+and the air smells of warm dust. A small green light burns above them. Nearby, the
+gramophone is ready to play, beside the routing switch. The studio is back to the
+west. Doors lead north to the cutting room and south to the workshop.
+A playback stylus and a lacquer disc are in the gramophone.
+
+> look
+You are in the control room, next to the studio. Valves glow orange in their racks,
+and the air smells of warm dust. A small green light burns above them. Nearby, the
+gramophone is ready to play, beside the routing switch. The studio is back to the
+west. Doors lead north to the cutting room and south to the workshop.
+A playback stylus and a lacquer disc are in the gramophone.
+
+> examine spring-driven gramophone
+A spring-driven broadcast gramophone. The transmitter feed is disconnected, so any
+experiment will stay in this room.
+The sapphire stylus is fitted to the pickup.
+The lacquer disc rests on its platter.
+It is ready to play.
+
+> play spring-driven gramophone
+The disc turns. Ada's voice asks the mainland for help. A gull coughs twice; she says,
+“Even this old island can learn to speak.”
+Two coughs, then that sentence: the sequence in your opening note, now turning beneath
+a needle. A later stutter repeats the first syllable with mechanical patience. This
+appeal existed in a groove before it was supposedly spoken live.
+At the centre, a pencilled timing mark sets the start at 9:17. Six minutes would carry
+the voice past 9:22. Ruth in the studio may recognise the rehearsal; the cutting
+register can authenticate its origin.
+
+> use playback stylus on spring-driven gramophone
+The pickup is already fitted.
+
+> take lacquer disc
+Taken.
+
+> north
+This is where Saint Bride cuts voices into lacquer. The air is warm enough to bring
+out its pear-drop smell; after the rain it is almost sickly. The cutter stands against
+the wall with its inspection cover lifted, its heavy arm folded over the turntable. A
+fine curl of lacquer lies beside it, and the register sits on a sloping stand. The
+control room is to the south, and a door to the east opens into the archive.
+
+> compare cutter register with lacquer disc
+A17, six minutes, Ada Mercer, 8:40. Number, duration and the gull cough all agree.
+Ruth's two-minute test cannot be this disc. The entry attributes this complete appeal
+to Ada before the scheduled broadcast. The register proves advance preparation; it
+cannot establish who started playback or where anyone went.
+
+> examine cutter register
+The register sits on a sloping stand beside the cutter. It has two entries: 8:10, R.
+Bell, B03, two-minute microphone test, destroyed; 8:40, A. Mercer, A17, six-minute
+appeal, completed. Both were cut before the gale reached the aerial. The A17 entry has
+been matched to the disc you heard.
+
+> south
+You are in the control room, next to the studio. Valves glow orange in their racks,
+and the air smells of warm dust. A small green light burns above them. Nearby stands a
+spring-driven gramophone, beside the routing switch that chooses what goes out on the
+air. The studio is back to the west. Doors lead north to the cutting room and south to
+the workshop.
+A playback stylus is in the gramophone.
+
+> west
+This is the broadcast studio, a small square room hung all round with brown felt to
+deaden the sound. In here the storm is only a pressure against the walls, and your own
+breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
+glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
+voice of an announcer. The hall is back to the west, and a door with a glass panel
+leads east into the control room. North lies Dubbing Walk.
+
+> show lacquer disc to ruth bell
+Ruth repeats the gull cough from memory, then laughs once without pleasure. “The
+rehearsal. I was in the cutting room at 8:40. Ada recorded all six minutes. She told
+me to leave the microphone heater on tonight, and I thought that meant she was live.
+At 9:16 I reached the kitchen, cut my hand on a glass, and stayed with Edith until
+9:21. Ada did not need me to lie. She needed me to misunderstand.”
+The tiny glass cut is still visible. You have both a recording witness and a medical
+witness to test.
+
+> accuse ruth bell
+Ruth has explained the rehearsal she witnessed, and the dated dressing corroborates
+her kitchen interval with Edith. That is a tested account, not an unexplained
+departure. The accusation fails; the investigation remains open.
+
+> east
+You are in the control room, next to the studio. Valves glow orange in their racks,
+and the air smells of warm dust. A small green light burns above them. Nearby stands a
+spring-driven gramophone, beside the routing switch that chooses what goes out on the
+air. The studio is back to the west. Doors lead north to the cutting room and south to
+the workshop.
+A playback stylus is in the gramophone.
+
+> south
+This is the service workshop, a low room that smells of solder and machine oil. Coils
+of wire and the gutted cases of old receivers crowd the shelves, and burn marks
+freckle the long workbench. The control room is up a step to the north. An iron ladder
+goes down to the generator room, and the floor trembles faintly with its engine. East
+lies Pay Desk.
+
+> down
+You are in the generator room, under the workshop. A diesel generator fills most of
+the space, thumping steadily, and the smell of hot oil is thick enough to taste.
+Beside it a small recording instrument ticks over a drum of paper. An iron ladder
+leads up to the workshop, and the cable passage begins to the north. East lies Intake
+Sump.
+
+> north
+This is the cable passage, a low brick tunnel that carries the station's wiring
+beneath the floors. It is damp and close, and your shoulders brush cold pipes sweating
+with condensation. A dark stain marks the wet stone underfoot. Overhead, lamplight
+falls through the open hatch from Vane's office above. The tunnel runs back south to
+the generator room.
+
+> compare passage stain with leather boots
+The square heel repair fills the diamond interruption exactly. Blood is caught inside
+the repair stitching, not painted on the sole: these boots walked through wet blood
+away from Vane's office. The matching smear on the hatch is above them. The
+measurements describe a journey; they do not supply its explanation.
+
+> examine passage stain
+Up close the damp stone smells of hot rubber. The stain is a heel print in diluted
+blood, pointing away from the office hatch. One square repair has been fixed
+diagonally across its edge, making a distinctive diamond interruption. The repaired
+heel of Ada's boots fills it exactly.
+
+> inventory
+You are carrying:
+  A lacquer disc
+  A pair of leather boots
+  A telegraph receipt
+  A bloodied dressing
+  A voltage chart
+  A service spanner
+  A wage ledger
+  A brass counterweight
+  A casebook
+
+> hint casebook
+The evidence is sufficient. Reconstruct the casebook, then confront a suspect in
+person. A wrong accusation will not close the investigation.
+
+> reconstruct casebook
+You draw two lines in the casebook: SOUND and PERSON.
+Fixed points: the office hands stopped at 9:12 for an electrical reason. Vane was
+alive at 9:16 and found at 9:21. A six-minute appeal began at 9:17; the sound existed
+before that interval.
+Physical facts: the notched brass rim matches the wound. Blood crossed the service
+route, away from the office, inside the stitching of a distinctive repaired heel. The
+route never enters the studio.
+Witnesses: a dated dressing tests the kitchen pair's account; unpredictable mainland
+challenges test the operator's. The wage accounts explain what was at stake, but anger
+does not identify a hand.
+Leave the last line blank. Which claimed presence survives only as sound, while the
+physical evidence places its owner elsewhere? Decide whose name belongs there. Accuse
+that person in person; the casebook will not choose for you.
+
+> up
+This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing
+at the desk. The air is too warm. Under the stale cigar smoke is the smell of old
+pennies. Vane's body sits slumped in his chair beneath an electric office clock, his
+back to the door. A square service hatch in the floor stands open, and warm air rises
+from the passage below. The hall is back to the south.
+
+> south
+This is the hall of the station, a narrow room of varnished pine that smells of
+paraffin and wet oilskins. Water from the coats on their pegs has made a dark pool on
+the floor, and a freshly lettered appeal board hangs beside the door. Whoever killed
+Vane is still shut in here with the people who wanted to save his station. Vane's
+office is to the north, the studio to the east and the kitchen to the west. Wooden
+stairs climb up to the bunkroom, and the landing stage is back to the south.
+
+> up
+This is the staff bunkroom, under the eaves at the top of the house. Four iron bunks
+stand against the walls, and the rain is loud just overhead. Ada Mercer, the station
+engineer, sits very straight on a hard chair beneath a maintenance roster pinned to
+the wall. The stairs lead down to the hall. A door opens onto the covered walk, which
+crosses the roof to the aerial platform. North lies Evidence Recess.
+
+> accuse ada mercer
+“The voice stayed here,” you say. “You did not.”
+Ada looks once at the heel repair. “I recorded an appeal to save the place. Then he
+said he would burn my father's name with the accounts. I started the disc because I
+knew what I was going to do. Not because the machine failed. Because it worked.”
+She describes the counterweight, the hatch, and the spanner returned at nine-twenty.
+You write the admission beneath the facts which earned it. The ledger will go to the
+workers; the rest goes to the police. You tear the carbon copy carefully along its
+perforation, leaving Ada's confession attached to the evidence. Neither fact cancels
+the other.
+Ruth makes one last announcement. No music, no rehearsal: Julian Vane is dead; the
+station will remain silent until morning. Outside, the gulls have returned. They have
+nothing prepared.
+
+THE LAST BROADCAST -- CASE SOLVED.
+
+The case is solved; the evidence and the workers' accounts are preserved.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Saint Bride Landing
+~~~~~~~~~~~~~~~~~~~
+> opening
+The Last Broadcast
+Studio Null, 2026
+Release 1
+
+November 1936. You are an insurance investigator, sent out to Saint Bride, a wireless
+station on a rock off the coast, to value its transmitter before the owner sells it.
+Tonight a gale has cut the island off from the mainland, with five people in the
+station besides yourself.
+At 9:17, from the loudspeaker in the hall, you heard a gull cough twice, then Ada's
+appeal to save the station: “Even this old island can learn to speak.” Four minutes
+later Ruth called for help. By then the station's owner, Julian Vane, was dead in his
+office. You stepped out onto the landing to think, and wrote both times in your
+casebook.
+
+Saint Bride Landing
+You are on the landing stage below the station, where the mail boat ties up in better
+weather. Rain drives across the planks, and every few seconds a wave bursts over the
+breakwater and runs back hissing between them. A salt-crusted station clock is bolted
+to an iron post at the head of the landing. Ahead, through the station's open door, a
+hall light swings on its bracket. The station hall lies to the north. There is no boat
+tonight. East lies Ebb Steps.
+
+> examine casebook
+The casebook has two columns: heard and seen. At 9:17 the appeal began; at 9:21 Vane
+was found. Your auditory note reads: two coughs, then “Even this old island can learn
+to speak.”
+Notes record observations, not verdicts. Reconstructing the casebook organizes
+established facts. Its hint gives optional, explicit next-step guidance.
+
+Station Hall
+~~~~~~~~~~~~
+> north
+This is the hall of the station, a narrow room of varnished pine that smells of
+paraffin and wet oilskins. Water from the coats on their pegs has made a dark pool on
+the floor, and a freshly lettered appeal board hangs beside the door. Whoever killed
+Vane is still shut in here with the people who wanted to save his station. Vane's
+office is to the north, the studio to the east and the kitchen to the west. Wooden
+stairs climb up to the bunkroom, and the landing stage is back to the south.
+
+> examine appeal board
+The appeal board smells of fresh varnish. It lists tonight's order: 9:12 power test;
+9:16 Ruth leaves office; 9:17 Ada speaks; 9:21 Ruth discovers Vane. Ruth wrote the
+last entry in a hand no longer fit for broadcasting. The two public times agree with
+your casebook.
+
+Vane's Office
+~~~~~~~~~~~~~
+> north
+This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing
+at the desk. The air is too warm. Under the stale cigar smoke is the smell of old
+pennies. Vane's body sits slumped in his chair beneath an electric office clock, his
+back to the door. A square service hatch is set flush in the floor, bolted shut over
+whatever lies below. The hall is back to the south.
+
+> examine julian body
+One blow behind the ear. No struggle, no long chase. The body has stiffened in the
+attitude of someone signing away another person's future. A crescent of brass dust
+marks the wound. The crescent is interrupted by one narrow gap. Whatever made it had a
+matching notch in its edge. The office clock has yet to account for its stopped hands.
+
+Broadcast Studio
+~~~~~~~~~~~~~~~~
+> east
+This is the broadcast studio, a small square room hung all round with brown felt to
+deaden the sound. In here the storm is only a pressure against the walls, and your own
+breathing seems loud. A microphone stands in the middle of the floor, a small red lamp
+glowing at its collar. Ruth Bell waits beside it, murmuring to herself in the trained
+voice of an announcer. The hall is back to the west, and a door with a glass panel
+leads east into the control room. North lies Dubbing Walk.
+
+> examine ruth bell
+Ruth Bell has the trained stillness of an announcer whose next line will ruin someone.
+Ask her about the microphone, the broadcast, or Vane.
+
+Control Room
+~~~~~~~~~~~~
+> east
+You are in the control room, next to the studio. Valves glow orange in their racks,
+and the air smells of warm dust. A small green light burns above them. Nearby stands a
+spring-driven gramophone, beside the routing switch that chooses what goes out on the
+air. The studio is back to the west. Doors lead north to the cutting room and south to
+the workshop.
+
+> examine spring-driven gramophone
+A spring-driven broadcast gramophone. The transmitter feed is disconnected, so any
+experiment will stay in this room.
+The pickup is bare; it takes the playback stylus from the workshop.
+The platter is empty; it wants the archive disc.
+
+Disc Cutting Room
+~~~~~~~~~~~~~~~~~
+> north
+This is where Saint Bride cuts voices into lacquer. The air is warm enough to bring
+out its pear-drop smell; after the rain it is almost sickly. The cutter stands against
+the wall under its inspection cover, its heavy arm folded over the turntable. A fine
+curl of lacquer lies beside it, and the register sits on a sloping stand. The control
+room is to the south, and a door to the east opens into the archive.
+
+> examine disc cutter
+Inside its open cover, a loose brass counterweight rests in a cradle.
+The cutter engraves lacquer on an aluminium base. Its inspection cover lifts without a
+tool. The register records every cut by edge number and duration.
+
+Record Archive
+~~~~~~~~~~~~~~
+> east
+This is the record archive, a cold, narrow room that smells of damp cardboard. Shelves
+of numbered discs run from floor to ceiling on three sides. A draught from under the
+door stirs a drift of loose papers on the reading table, where a single cardboard
+sleeve lies apart from the rest. The only way out is back west into the cutting room.
+
+> examine cardboard sleeve
+A stiff sleeve, marked REHEARSAL in pencil. Its flap is folded tight. Open it to
+inspect the contents. Beneath the sleeve, the corner of a wage ledger pokes out.
+
+Service Workshop
+~~~~~~~~~~~~~~~~
+> south
+This is the service workshop, a low room that smells of solder and machine oil. Coils
+of wire and the gutted cases of old receivers crowd the shelves, and burn marks
+freckle the long workbench. The control room is up a step to the north. An iron ladder
+goes down to the generator room, and the floor trembles faintly with its engine. East
+lies Pay Desk.
+A service spanner lies here.
+
+> examine service workbench
+A scrap of black felt covers one corner, well away from the solder burns. A sapphire
+playback stylus glints against the felt.
+
+Generator Room
+~~~~~~~~~~~~~~
+> down
+You are in the generator room, under the workshop. A diesel generator fills most of
+the space, thumping steadily, and the smell of hot oil is thick enough to taste.
+Beside it a small recording instrument ticks over a drum of paper. An iron ladder
+leads up to the workshop, and the cable passage begins to the north. East lies Intake
+Sump.
+A voltage chart lies here.
+
+> examine voltage chart
+The voltage chart records a brief fall below clock-running voltage at 9:12 and normal
+supply at 9:13. Every later minute is steady. The mechanical recorder and the station
+clock agree on the minute. The office hands have a different story to tell.
+
+Cable Passage
+~~~~~~~~~~~~~
+> north
+This is the cable passage, a low brick tunnel that carries the station's wiring
+beneath the floors. It is damp and close, and your shoulders brush cold pipes sweating
+with condensation. A dark stain marks the wet stone underfoot. Overhead, a square
+hatch is shut against the office above. The tunnel runs back south to the generator
+room.
+
+> examine passage stain
+Up close the damp stone smells of hot rubber. The stain is a heel print in diluted
+blood, pointing away from the office hatch. One square repair has been fixed
+diagonally across its edge, making a distinctive diamond interruption. It is precise
+enough to test against a real heel, not merely imagine a similar shape.
+
+Station Kitchen
+~~~~~~~~~~~~~~~
+> west
+You are in the station kitchen, the only warm room in the building. A kettle ticks on
+the range, and the window over the sink is black with rain. Edith Shaw, the island's
+doctor, sits at the scrubbed table, where two cups of tea have gone cold. Her medical
+bag rests at her elbow, its clasp shut. The hall is back to the east, and a door to
+the west leads to the telegraph room.
+
+> examine edith shaw
+Edith Shaw is washing her hands by rubbing them together, without water. Her medical
+bag is within reach. Ask about the bag, the broadcast, or Vane.
+
+Telegraph Room
+~~~~~~~~~~~~~~
+> west
+This is the telegraph room, hardly bigger than a cupboard and crowded with glass
+batteries and coils of wire. The brass sounder of the telegraph clicks to itself, and
+Tomas Vale, the operator, sits hunched at the key without a word. The kitchen is back
+to the east. Iron stairs climb up through a trapdoor to the aerial platform, and cold
+air comes down them. North lies Reliance Shelter.
+A telegraph receipt lies here.
+
+> examine telegraph receipt
+The telegraph receipt carries mainland challenges and Tomas's correct returns at every
+minute from 9:16 through 9:22. The far-end stamps are intact. Between them, an
+outgoing message asks a bookmaker for another week. Show it to Tomas; the shame and
+the alibi are on the same strip.
+
+Aerial Platform
+~~~~~~~~~~~~~~~
+> up
+You are on the aerial platform, on the roof of the station and open to the full force
+of the gale. The aerial wires climb from here into the dark, humming in the wind, and
+a green signal lamp shines on the wet iron. Cold rain drives across the platform in
+sheets. Iron stairs lead down to the telegraph room. A covered walk runs across the
+roof to the bunkroom. North lies Covered Eave.
+
+Staff Bunkroom
+~~~~~~~~~~~~~~
+> east
+This is the staff bunkroom, under the eaves at the top of the house. Four iron bunks
+stand against the walls, and the rain is loud just overhead. Ada Mercer, the station
+engineer, sits very straight on a hard chair beneath a maintenance roster pinned to
+the wall. The stairs lead down to the hall. A door opens onto the covered walk, which
+crosses the roof to the aerial platform. North lies Evidence Recess.
+A pair of leather boots stands here.
+
+> examine ada mercer
+Ada Mercer is looking at the space between her hands. Her speech is exact; her
+breathing less so. Ask about the boots, the broadcast, Vane, or the roster.
+
+Ebb Steps
+~~~~~~~~~
+> east
+The steps run down to the flat black sheet of the tide. A calf-high tide marker stands
+right against the bottom rail. Ways lead west to Saint Bride Landing, east to
+Boat-hook Rack and south to East Breakwater.
+
+> examine tide marker
+A lead scale with hand-cut notches. Every cut has the wire brushed away except the
+9:20 mark.
+
+Boat-hook Rack
+~~~~~~~~~~~~~~
+> east
+A little shelf stays dry between waves. A tarred hook has been lashed to the upright
+with new rope. Ways lead west to Ebb Steps, north to Dry Slip and south to Lamp Cut.
+
+> examine tarred hook
+The shaft has been laid with the thin end towards the slip so it can be handed to
+someone below.
+
+Dry Slip
+~~~~~~~~
+> north
+Under the slipway you can smell water draining out of sandstone. A cradle block holds
+the empty ways apart. Ways lead south to Boat-hook Rack, east to East Breakwater and
+west to Reliance Shelter.
+
+> examine cradle block
+The block is chained to the ways on both sides; no launch can pass without bringing a
+second chain into play.
+
+East Breakwater
+~~~~~~~~~~~~~~~
+> east
+A thin spray lifts off the lee side of the wall like boiling milk. A weighted flap
+covers an old speaking port. Ways lead west to Dry Slip, south to Sea Recorder House,
+north to Ebb Steps and east to Dubbing Walk.
+
+> examine weighted flap
+An iron striking plate on the inside keeps the flap from slamming in the wind.
+
+Sea Recorder House
+~~~~~~~~~~~~~~~~~~
+> south
+The chart is rolled into a mechanism that clicks even when the wind drops. A punched
+tide chart trails off the side of the roller. Ways lead north to East Breakwater and
+south to Coil Steps.
+
+> examine punched chart
+The rollers mark a tide-height strip with an independent clock. This trace has the
+tide sorted from the sound mark.
+
+Coil Steps
+~~~~~~~~~~
+> south
+The rain looks almost horizontal from this stair. A wire drum is tied outside the rail
+where it can drain. Ways lead north to Sea Recorder House and west to Lamp Cut.
+
+> examine wire drum
+The drum holds plain copper used to link the tide recorder to the station.
+
+Lamp Cut
+~~~~~~~~
+> west
+Cold air moves sideways through a gap shaped like a rifle sight. A lamp niche halfway
+down is stained dark above its opening. Ways lead east to Coil Steps, west to
+Fisherman's Turn and north to Boat-hook Rack.
+
+> examine lamp niche
+The shelf has a narrow footing. Its lamp could only be handled by someone standing in
+the covered walk.
+
+Fisherman's Turn
+~~~~~~~~~~~~~~~~
+> west
+Ropes make deep grey loops in the stone where the fishermen have leaned over. A brass
+mooring eye still carries a fleck of green paint. Ways lead east to Lamp Cut and west
+to Plaster Run.
+
+> examine mooring eye
+It is heavy enough for a boat twice the size of the usual mail boat. The bolt is new,
+the paint worn.
+
+Plaster Run
+~~~~~~~~~~~
+> west
+You can set a palm in a long groove left by someone carrying a bucket in the dark. A
+lime flake is caught on the bottom edge. Ways lead west to Intake Sump, north to Cable
+Bend and east to Fisherman's Turn.
+
+> examine lime flake
+The flakes left by the groove are old and easy to crumble. One edge has a clean
+diagonal chip.
+
+Intake Sump
+~~~~~~~~~~~
+> west
+A yellow glimmer follows a patch of oil downstream. A shear pin is taped beside the
+rather dented sump lid. Ways lead west to Generator Room, east to Plaster Run, north
+to Dead Microphone Nook and northeast to Splice Well.
+
+> examine shear pin
+The pin was tied up rather than fitted. Its card gives a limit and then records two
+sheared predecessors.
+
+Dead Microphone Nook
+~~~~~~~~~~~~~~~~~~~~
+> north
+You can stand here without hearing your own footsteps. A felt hood sits loose around a
+recording control. Ways lead north to Line Selector Room, east to Test Whistle Room
+and south to Intake Sump.
+
+> examine felt hood
+The unpowered microphone in the hood couldn't put a signal into the line in this
+condition.
+
+Line Selector Room
+~~~~~~~~~~~~~~~~~~
+> north
+A tin panel high on the wall is the only surface that doesn't smell of damp. Its
+monitor selector has a blank between the microphone and disc contacts. Ways lead north
+to Blank-Groove Bench, south to Dead Microphone Nook and west to Dubbing Walk.
+
+> examine monitor selector
+The blank is a silent position. The engineer can compare playback noise with the room
+noise without sending anything out.
+
+Blank-Groove Bench
+~~~~~~~~~~~~~~~~~~
+> north
+You hear the bench ticking down from some remembered heat. A plain lacquer coupon sits
+captive under a small sprung finger. Ways lead west to Rush Basket Room and south to
+Line Selector Room.
+
+> examine lacquer coupon
+A lacquer blank with no centre label. The sprung finger is a spring-loaded pencil; a
+needle would mark it much more finely.
+
+Rush Basket Room
+~~~~~~~~~~~~~~~~
+> west
+One lamp makes upright shadows out of a dozen flat pieces of rush. A wicker muffler
+has lost all its stuffing at one edge. Ways lead south to Dubbing Walk and east to
+Blank-Groove Bench.
+
+> examine wicker muffler
+The frame holds old horsehair for quieting a valve or a badly placed clock.
+
+Dubbing Walk
+~~~~~~~~~~~~
+> south
+The stone under the house muffles the engine but passes its sharper knocks. An ebonite
+jack is fixed to the first recess. Ways lead south to Broadcast Studio, north to Rush
+Basket Room, west to East Breakwater and east to Line Selector Room.
+
+> examine ebonite jack
+One contact is engraved AUX. It is shiny while the studio contact above it is not.
+
+Test Whistle Room
+~~~~~~~~~~~~~~~~~
+> east
+Where the floor bends a whistle hangs exactly over the wall bracket. Its ivory slide
+has turned yellow. Ways lead west to Dead Microphone Nook and north to Jointing Desk.
+
+> examine test whistle
+Two tuning marks are printed on the barrel. This is not a ship's whistle; it tests the
+narrow speech band.
+
+Jointing Desk
+~~~~~~~~~~~~~
+> north
+A great ribbon of grease paper lies across a desk narrow enough to cross at a stride.
+A solder stump shines in one little cutout. Ways lead south to Test Whistle Room,
+north to Witness Playback and east to Evidence Recess.
+
+> examine solder stump
+The blob was left after making a loose wire permanent. It has the orange of last
+week's builders' paint across one side.
+
+Witness Playback
+~~~~~~~~~~~~~~~~
+> north
+Two listening cups swing freely on hooks where an editing chair has been pushed away.
+The left witness cup faces out. Ways lead south to Jointing Desk and east to Covered
+Eave.
+
+> examine witness cup
+The mounted earpiece can audition anything selected without putting it to air. Its
+return jack is marked MONITOR.
+
+Covered Eave
+~~~~~~~~~~~~
+> east
+The support rod beside the eave moves against the end of its wooden plate. A rain
+cleat has a twist of lead wrapped around it. Ways lead south to Aerial Platform, east
+to Spill Roof, west to Witness Playback and southwest to Callers' Booth.
+
+> examine rain cleat
+The cleat takes a guy rope at a shallow angle, where salt usually lifts the colour out
+of the metal.
+
+Spill Roof
+~~~~~~~~~~
+> east
+Wind drives the rain water across the gutter rather than into it. A rain cup has been
+tied under the end pipe. Ways lead west to Covered Eave, north to Wind Screen and
+northeast to Auxiliary Lamp Cabinet.
+
+> examine rain cup
+The cup is graduated on the outside. Its markings are tall enough to read from the
+signal platform.
+
+Wind Screen
+~~~~~~~~~~~
+> north
+The screen moves in a rigid plane under gusts. You can touch the old cotton wind strip
+on the inside without getting wet. Ways lead south to Spill Roof and east to Aerial
+Anchor.
+
+> examine wind strip
+Cotton pulled through three holes offers a direction check without looking at the
+loose wire of the vane.
+
+Aerial Anchor
+~~~~~~~~~~~~~
+> east
+The sky is a fraction lighter beyond the top cable. A split anchor sleeve vibrates at
+the end of the line. Ways lead west to Wind Screen and south to Auxiliary Lamp
+Cabinet.
+
+> examine anchor sleeve
+The ferrule has worked loose but the line stays fast. You can hear its movement from
+below deck.
+
+Auxiliary Lamp Cabinet
+~~~~~~~~~~~~~~~~~~~~~~
+> south
+A yellow cabinet holds a row of glass reflectors. A flash gate makes a smaller mark
+than the main signal arm. Ways lead north to Aerial Anchor, east to Slate Walk, west
+to Mail Capstan and southwest to Spill Roof.
+
+> examine flash gate
+A spring closes the gate over the lamp. It can also shelter an unlit space without
+signalling any vessel offshore.
+
+Slate Walk
+~~~~~~~~~~
+> east
+Water runs toward the lip. A slate tie above the handrail carries an old fracture sewn
+up with copper wire. Ways lead west to Auxiliary Lamp Cabinet and south to Roof
+Service Riser.
+
+> examine slate tie
+There is room for one boot in the shallow part of the repair. A person going too fast
+leaves a heel scrape.
+
+Roof Service Riser
+~~~~~~~~~~~~~~~~~~
+> south
+The paint smells sharp where it has chipped. A service catch swings at the bottom of
+the riser where only an adjoining walkway reaches it. Ways lead north to Slate Walk,
+west to Top of the Rack and east to Public Listener's Log.
+
+> examine service catch
+This catch controls the shutter of the narrow stair behind the public log, not the
+murder passage.
+
+Top of the Rack
+~~~~~~~~~~~~~~~
+> west
+Wet boards between tar sections have grown fuzzy at the ends. An insulation block
+hangs from a pair of hooks. Ways lead east to Roof Service Riser, north to Clean Rag
+Room and south to Witness Chair.
+
+> examine insulation block
+The block is light enough to act as a sounding piece for movements along the wires.
+
+Clean Rag Room
+~~~~~~~~~~~~~~
+> north
+Wet cloth lies flat over a narrow heater. A clean rag rack has the shape of a hospital
+towel rail. Ways lead north to Errand Stair, east to Unused Envelope Shelf and south
+to Top of the Rack.
+
+> examine rag rack
+The rags have been rinsed without soap. The lowest is folded to keep its edge from
+touching the floor.
+
+Errand Stair
+~~~~~~~~~~~~
+> north
+A long stair comes down to a one-person landing. An errand hook sticks out on the side
+a person going down can reach. Ways lead west to Seating Gallery, south to Clean Rag
+Room and southwest to Docket Alcove.
+
+> examine errand hook
+It was used for messages people got tired of taking all the way upstairs.
+
+Seating Gallery
+~~~~~~~~~~~~~~~
+> west
+Paint has pulled away from each of the deep-set screw heads. A stained seat pad is
+stitched into the widest chair. Ways lead south to Second Kettle Room and east to
+Errand Stair.
+
+> examine seat pad
+A straight slit beside the seam has been folded over to hide the stuffing.
+
+Second Kettle Room
+~~~~~~~~~~~~~~~~~~
+> south
+Here the roof sounds like loose paper. A tin tea counter has seven dents and no cash
+drawer. Ways lead west to Callers' Booth and north to Seating Gallery.
+
+> examine tea counter
+The row of dents aligns with the wet coats hanging in the shelter.
+
+Callers' Booth
+~~~~~~~~~~~~~~
+> west
+An ordinary black telephone hangs under an oversized board. A cream inquiry ticket
+sits tied to the board with braid. Ways lead south to Reliance Shelter, east to Second
+Kettle Room and northeast to Covered Eave.
+
+> examine inquiry ticket
+No call number was issued for the night's appeal. The braid is too clean to belong to
+an old service ticket.
+
+Reliance Shelter
+~~~~~~~~~~~~~~~~
+> south
+The canvas roof sags in three shallow basins. A storm shutter has been wedged half
+open by an ordinary dinner knife. Ways lead south to Telegraph Room, north to Callers'
+Booth, east to Dry Slip and southwest to Duplicating Room.
+
+> examine storm shutter
+The clear slit faces the landing and the waves. Its edges show where a person has held
+it open during a long watch.
+
+Duplicating Room
+~~~~~~~~~~~~~~~~
+> sw
+Carbon paper smells of metal and old smoke. A brass carbon clamp holds the duplicate
+flat against the nearest wall. Ways lead east to Counting House Porch, north to Pay
+Desk and northeast to Reliance Shelter.
+
+> examine carbon clamp
+The clamp can hold the two pay copies side by side without mixing the columns.
+
+Counting House Porch
+~~~~~~~~~~~~~~~~~~~~
+> east
+A baffle keeps rain off the nail hooks. A white enamel pay tray is set on the outside
+sill. Ways lead east to Sale Forms Office and west to Duplicating Room.
+
+> examine pay tray
+The tray has one dent near the inner rim. The outside sill is part of the waiting
+queue, not the office.
+
+Sale Forms Office
+~~~~~~~~~~~~~~~~~
+> east
+A fine draught opens and closes an inkwell lid. An unsigned deed is held flat by the
+bottle. Ways lead north to Parcel Room, west to Counting House Porch and east to
+Investigator's Shelf.
+
+> examine unsigned deed
+The deed includes a separate provision for equipment at scrap value. The equipment
+schedule has fewer names than the rooms.
+
+Parcel Room
+~~~~~~~~~~~
+> north
+Wax granules have rolled against the wall and stuck along a thin seam. An old parcel
+stamp leans over the counter. Ways lead west to Stores Office, south to Sale Forms
+Office and north to Storm Statement Room.
+
+> examine parcel stamp
+The face shows a gear under a roof, the seal the workers used for shared purchases.
+
+Stores Office
+~~~~~~~~~~~~~
+> west
+A canvas partition doesn't quite keep the weather out. A cooper's account sits under
+its bottom roll to keep it still. Ways lead north to Docket Alcove and east to Parcel
+Room.
+
+> examine repair account
+One account pays by the container, the other by the hours it took to repair it.
+
+Docket Alcove
+~~~~~~~~~~~~~
+> north
+A long cloth apron hangs under a row of square recesses. The docket press above it has
+been worn to bare brass on two corners. Ways lead west to Numbered Drawers, south to
+Stores Office and northeast to Errand Stair.
+
+> examine docket press
+The two linked plates let a worker make copies at the same time without swapping
+witnesses.
+
+Numbered Drawers
+~~~~~~~~~~~~~~~~
+> west
+The drawer faces have been painted so often only their lower edges will slide. A false
+drawer lip moves when the cabinet shivers. Ways lead south to Pay Desk and east to
+Docket Alcove.
+
+> examine drawer lip
+The front is attached to an old screw through the face. The single line along it
+corresponds to an inside pocket.
+
+Pay Desk
+~~~~~~~~
+> south
+There are three shadows of a lamp on the ceiling but only one bulb in its holder. A
+wages index stands on edge beside the ledger slot. Ways lead west to Service Workshop,
+north to Numbered Drawers, southwest to Cavity Stair and south to Duplicating Room.
+
+> examine wages index
+The index records money owed by room number and family, not by employee number.
+
+Cavity Stair
+~~~~~~~~~~~~
+> sw
+A flight curves just enough to hide the lower step. A nail witness is driven into the
+handrail to show how far the cable shaft may twist. Ways lead west to Dry Relay Cut,
+north to Tool Return Bay and northeast to Pay Desk.
+
+> examine nail witness
+The end of the nail aligns with a scored line left by the carpenter.
+
+Dry Relay Cut
+~~~~~~~~~~~~~
+> west
+You can hear a floorboard creak twice through the dry masonry. A cable tag at your eye
+level is curled at the corners. Ways lead south to Splice Well and east to Cavity
+Stair.
+
+> examine cable tag
+The two service wires have different coloured threads and meet the office clock on
+opposite sides.
+
+Splice Well
+~~~~~~~~~~~
+> south
+The air has a bitter smell and the steps sound solid even where the wall looks hollow.
+A fire tongue hangs from its holder beside the old service door. Ways lead east to
+Cable Bend, north to Dry Relay Cut and southwest to Intake Sump.
+
+> examine fire tongue
+This tongue drops an iron fire screen through the passage if a rubber cable ignites.
+
+Cable Bend
+~~~~~~~~~~
+> east
+Sweating sheaths turn overhead under a mechanical joint. A cable shoe has two bright
+polished edges and a single rusty one. Ways lead south to Plaster Run and west to
+Splice Well.
+
+> examine cable shoe
+The live cables are held just freely enough to shift under their own warmth.
+
+Tool Return Bay
+~~~~~~~~~~~~~~~
+> north
+Dry paper piles up against the former rack. A peg slip has been tucked underneath the
+row beside an empty rectangular socket. Ways lead south to Cavity Stair, west to Test
+Rack and northeast to Evidence Recess.
+
+> examine peg slip
+It is a yellow copy meant to be removed after handing back a tool.
+
+Test Rack
+~~~~~~~~~
+> west
+A brown lug sits loose in a rack for lost valves. The rack has a separate witness
+cutout that takes pressure off the office hatch line. Ways lead east to Tool Return
+Bay and west to Transfer Recess.
+
+> examine witness cutout
+It isolates the test gear without disabling the station. The floor plan implies a
+short turn through the transfer recess on this side.
+
+Transfer Recess
+~~~~~~~~~~~~~~~
+> west
+The passage narrows around a pillar of lime. A proof cord sits between two hooks on
+the inner side. Ways lead west to Witness Chair, south to Investigator's Shelf and
+east to Test Rack.
+
+> examine proof cord
+The cord makes two separate slips available to anyone filing proof while work is in
+progress.
+
+Witness Chair
+~~~~~~~~~~~~~
+> west
+One chair faces the wall rather than the table. A folded green handrail under its seat
+is padded with old rope. Ways lead south to Insurance Landing, east to Transfer Recess
+and north to Top of the Rack.
+
+> examine folded handrail
+The support can swing out towards the doorway. It was positioned for whoever had to
+leave in a hurry.
+
+Insurance Landing
+~~~~~~~~~~~~~~~~~
+> south
+A wooden scale projects out over the passage. Its steel report die hangs above a
+narrow platform where a packet could be raised. Ways lead west to Evidence Recess,
+north to Witness Chair and northeast to Investigator's Shelf.
+
+> examine report die
+The die marks a packet as sealed without anyone having to read its contents.
+
+Evidence Recess
+~~~~~~~~~~~~~~~
+> west
+A white diagonal drips along the wall where the roof is cracked. A file spine stays
+dry between two surviving ledges. Ways lead south to Staff Bunkroom, east to Insurance
+Landing, west to Jointing Desk, southwest to Tool Return Bay and northeast to Quiet
+Cut.
+
+> examine file spine
+The binder separates a voluntary statement from independent measurements.
+
+Quiet Cut
+~~~~~~~~~
+> ne
+Here you can hear the waves without hearing their first strike. A black acoustic
+shield projects from the doorframe. Ways lead south to Storm Statement Room, east to
+Mail Capstan and southwest to Evidence Recess.
+
+> examine acoustic shield
+The shield isolates air and lets vibrations through the floor. It is old enough to
+have been used before the station ran.
+
+Storm Statement Room
+~~~~~~~~~~~~~~~~~~~~
+> south
+The rain sounds different above three thin slats in place of a plank. A row of
+statement cards is flat beneath an old brass stay. Ways lead west to Investigator's
+Shelf, north to Quiet Cut and south to Parcel Room.
+
+> examine statement card
+The wording asks the witness separately what they did, heard, and saw. There is no
+place to fill in what someone else remembers.
+
+Investigator's Shelf
+~~~~~~~~~~~~~~~~~~~~
+> west
+You can turn in a little more space here, with boards either side to keep papers dry.
+A numbered seal box has two unoccupied slots. Ways lead north to Transfer Recess, east
+to Storm Statement Room, west to Sale Forms Office and southwest to Insurance Landing.
+
+> examine seal box
+One open slot reads WITNESS. The other is marked ACCOUNTS. There is enough room to
+record facts without tying them to the same accusation.
+
+Mail Capstan
+~~~~~~~~~~~~
+> east
+There is a narrow time when the wind falls enough to hear water dropping in the centre
+of the shaft. A hand capstan takes a heavy rope over a small dry pulley. Ways lead
+west to Quiet Cut and east to Auxiliary Lamp Cabinet.
+
+> examine hand capstan
+This capstan moves a packet to the next ledge only. The sea side cannot be reached
+until the morning watch.
+
+Unused Envelope Shelf
+~~~~~~~~~~~~~~~~~~~~~
+> east
+The shelf has nail heads where folders used to drop. A sealed envelope has been pushed
+past the last nail. Ways lead west to Clean Rag Room and south to Public Listener's
+Log.
+
+> examine sealed envelope
+It was addressed to the doctor's practice and then turned to face the wall.
+
+Public Listener's Log
+~~~~~~~~~~~~~~~~~~~~~
+> south
+There is a stool instead of a chair. A paper listener log lies open at a date people
+used often enough to wear fingerprints into it. Ways lead north to Unused Envelope
+Shelf and west to Roof Service Riser.
+
+> examine listener log
+Written in two columns: heard, and seen. The latter is very thin.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/last-broadcast/test/test_walkthrough_adversarial.lua
+  books/last-broadcast/test/test_walkthrough_districts.lua
+  books/last-broadcast/test/test_walkthrough_story.lua

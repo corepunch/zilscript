@@ -21,7 +21,8 @@
        (<EQUAL? ,HERE ,OFFICE> <TELL "The tally sheet's bottom corner ticks against its board. It sounds like someone waiting to be counted." CR>)
        (<EQUAL? ,HERE ,LANTERN-LANDING> <TELL "You listen for a drip. None of the water ever falls." CR>)
        (<EQUAL? ,HERE ,LANTERN> <PERFORM ,V?LISTEN ,ESHUT>)
-       (<EQUAL? ,HERE ,GALLERY> <PERFORM ,V?LISTEN ,EGALLERY>)>
+       (<EQUAL? ,HERE ,GALLERY> <PERFORM ,V?LISTEN ,EGALLERY>)
+       (T <EBB-ANNEX-SENSE ,V?LISTEN>)>
  <RTRUE>>
 
 <ROUTINE V-EBB-SMELL ()
@@ -31,11 +32,13 @@
        (<EQUAL? ,HERE ,OFFICE> <PERFORM ,V?SMELL ,ETALLY>)
        (<EQUAL? ,HERE ,LANTERN-LANDING> <PERFORM ,V?SMELL ,EWATER>)
        (<EQUAL? ,HERE ,LANTERN> <TELL "Salt has dried on the window frames, but the glass smells warm, like the inside of a lamp." CR>)
-       (<EQUAL? ,HERE ,GALLERY> <TELL "The wind smells of seaweed where it enters the gallery and of wet iron where it leaves." CR>)>
+       (<EQUAL? ,HERE ,GALLERY> <TELL "The wind smells of seaweed where it enters the gallery and of wet iron where it leaves." CR>)
+       (T <EBB-ANNEX-SENSE ,V?SMELL>)>
  <RTRUE>>
 <SYNTAX TURN OBJECT = V-SPIN>
 
 <ROUTINE V-BOOK-HINT ()
+ <COND (<EBB-ANNEX-HINT> <RTRUE>)>
  <COND (<NOT ,MUG-SEEN> <TELL "Look at the mug in the kitchen." CR>) (<NOT ,TALLY-READ> <TELL "Read the tally sheet in the office." CR>) (<NOT ,PLATE-READ> <TELL "Read the signal plate on the landing." CR>) (<NOT <FSET? ,ESHUT ,OPENBIT>> <TELL "Open the shutter in the lantern room." CR>) (<NOT ,LENS-READY> <TELL "Turn the lens in the lantern room." CR>) (T <TELL "On the gallery, ring the bell or pull the brake." CR>)>>
 
 <ROUTINE CAUSEWAY-F (RARG)
@@ -43,7 +46,7 @@
   (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the causeway, a raised stone road across the tidal flats that the sea covers twice a day. Seaweed has dried into the mortar between the stones in little commas, and the water sucks at them on either side.">
  <COND (,LENS-READY <TELL " Only your own boots answer the stones now.">)
        (T <TELL " Kit walks a pace behind you, close enough to touch.">)>
- <TELL " Ahead to the north stands the tide-house where you grew up, and someone has left a light burning in a house that has never had electricity." CR>)>>
+ <TELL " Ahead to the north stands the tide-house where you grew up, and someone has left a light burning in a house that has never had electricity." " To the west the old slipway steps are still out of the water, and east the ticket footbridge gives against the tide." CR>)>>
 
 <ROUTINE HALL-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY> <NOT <IN? ,EKIT ,HALL>>>
@@ -53,16 +56,16 @@
   (<EQUAL? .RARG ,M-LOOK> <TELL "This is the waiting hall, where ferry passengers once sat out the weather until the boat came. Rain has blown in through a broken pane and settles in the crease of a long wooden bench.">
  <COND (<IN? ,EKIT ,HALL> <TELL " Your brother Kit stands by the bench, watching rainwater creep toward his bag.">)
        (T <TELL " Kit's bag is gone, but the bench is dry where it sat.">)>
- <TELL " Stairs lead north and up into the house, and from them comes the sound of a boot being set down very carefully. The cold kitchen is to the west, and the tally office, which smells of vinegar, is to the east. The causeway is back to the south." CR>)>>
+ <TELL " Stairs lead north and up into the house, and from them comes the sound of a boot being set down very carefully. The cold kitchen is to the west, and the tally office, which smells of vinegar, is to the east. The causeway is back to the south." " The keeper’s half landing is off to the northwest." CR>)>>
 
 <ROUTINE KITCHEN-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In the kitchen, a strip of moonlight crosses the black iron range where there used to be a fire. One small white child's mug sits on the ledge, clean around the lip; the rest of the shelf is furred with dust. The hall, a little warmer, is back to the east." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In the kitchen, a strip of moonlight crosses the black iron range where there used to be a fire. One small white child's mug sits on the ledge, clean around the lip; the rest of the shelf is furred with dust. The hall, a little warmer, is back to the east." " The dry crock is around the pantry corner to the west." CR>)>>
 
 <ROUTINE OFFICE-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the tally office, where the keeper counted every passenger out on the ferry and every passenger back. It smells sharply of vinegar, and the damp has got into everything. An old tally sheet is pinned to a board on the wall, its corners curled with damp. The only way out is back west to the hall." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the tally office, where the keeper counted every passenger out on the ferry and every passenger back. It smells sharply of vinegar, and the damp has got into everything. An old tally sheet is pinned to a board on the wall, its corners curled with damp. The hall is back to the west." " The message arch in the wire wing is east." CR>)>>
 
 <ROUTINE STAIRS-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the landing at the top of the stairs. Drops of water are creeping UP the wall here, one bead at a time, against all sense. A brass signal plate of instructions is screwed to the wall. The stairs go back down to the hall to the south, and a short ladder climbs up to the lantern room." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the landing at the top of the stairs. Drops of water are creeping UP the wall here, one bead at a time, against all sense. A brass signal plate of instructions is screwed to the wall. The stairs go back down to the hall to the south, and a short ladder climbs up to the lantern room." " The old sump steps go into the underfloor works to the east." CR>)>>
 
 <ROUTINE LANTERN-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the lantern room at the top of the house, a small glass room built to signal the ferry. In the middle stands the great signal lens, and it turns the rain on the windows violet.">
@@ -74,7 +77,7 @@
 <ROUTINE GALLERY-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the outside gallery, a narrow walkway that runs around the top of the house under a little roof. The wind up here sounds almost homely, like someone humming to themselves in the next room. A brass witness bell hangs just within reach.">
  <COND (,LENS-READY <TELL " Beside it stands Kit, his thumb resting on the bell's clapper brake.">)>
- <TELL " The lantern room is back to the west." CR>)>>
+ <TELL " The lantern room is back to the west." " Farther east, the walk goes past the low witness rail." CR>)>>
 
 <ROUTINE EBENCH-F ()
  <COND
@@ -174,7 +177,7 @@
   (<VERB? EXAMINE> <TELL "A brass bell bolted to its bracket, with a long clapper worn bright where hands have reached for it. The keeper rang it to call people from the shore to come and witness a search." CR>)
   (<VERB? TAKE> <TELL "It is bolted to the house. You could ring it here." CR>)
   (<VERB? RING> <COND (<NOT ,LENS-READY> <TELL "Not into a dark sea. Light the missing berth with the lens first; the lantern room is back to the west." CR>)
-    (T <SETG EBB-ENDING T> <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
+    (T <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
   (<VERB? RUB> <TELL "The brass is wet and cold, and it hums under your hand with the wind." CR>)
   (<VERB? LISTEN> <TELL "Even unrung, the bell gives off a faint, high note as the wind crosses its mouth." CR>)
   (<VERB? KNOCK> <TELL "You tap it with a knuckle. It answers with a small sound, too small to carry, that dies away into the rain." CR>)>>
@@ -183,7 +186,7 @@
  <COND
   (<VERB? EXAMINE> <TELL "A brass brake that draws the clapper back from the bell and holds it there. With the bell silenced, no one ashore would hear anything, but no one here would have to wait for an answer either. It is a way to keep watch in private." CR>)
   (<VERB? MOVE PULL> <COND (,LENS-READY <SETG EBB-ENDING T>
-   <TELL "You draw the clapper back and hold it. In the silence where the bell would have rung, you say his name, once. The lens holds its light on the empty berth until morning. You will carry his name back over the causeway yourself, without asking the shore to witness it. To take his memory home is not to leave him here." CR CR "THE END: THE LIGHT STAYS" CR> <FINISH>) (T <TELL "The light must be ready first." CR>)>)
+   <EBB-RETURN-DETAIL> <TELL "You draw the clapper back and hold it. In the silence where the bell would have rung, you say his name, once. The lens holds its light on the empty berth until morning. You will carry his name back over the causeway yourself, without asking the shore to witness it. To take his memory home is not to leave him here." CR CR "THE END: THE LIGHT STAYS" CR> <FINISH>) (T <TELL "The light must be ready first." CR>)>)
   (<VERB? RUB> <TELL "Kit's thumb is already on it. His hand is as cold as the brass, and it does not move away." CR>)
   (<VERB? LISTEN> <TELL "The clapper just brushes the brake in the wind. There is a sound of teeth almost closing." CR>)>>
 

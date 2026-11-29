@@ -27,7 +27,7 @@
 		<TELL "You are in the Physical Archive, a cramped storeroom for the records Asterion keeps on paper and metal, where no signal can reach them. The air is dry and still, and your own footsteps sound very loud.">
 		<COND (<FSET? ,RECORDER ,OPENBIT> <TELL " The witness recorder stands open on its sprung feet beside the mass ledger, still ringing faintly with each step.">)
 			(T <TELL " Each footfall makes the sealed witness recorder ring softly on its sprung feet. Beside it, a heavy mass ledger lies open.">)>
-		<TELL " The galley is back to the west." CR> <RTRUE>)>>
+		<TELL " The galley is back to the west. A bore opens north into the old instrument ring." CR> <RTRUE>)>>
 
 <ROUTINE V-VERSION ()
 	<TELL "The Silent Vector|Studio Null, 2026|Release " N ,RELEASEID CR>>
@@ -84,14 +84,14 @@
 <ROUTINE HUB-F (RARG "AUX" (STAGE 0))
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<COND (,EVAC <SET STAGE 4>) (,ISOLATED <SET STAGE 3>) (,PROOF <SET STAGE 2>) (,COOLING <SET STAGE 1>)>
-		<TELL "You are in the Habitat Junction, where six ways meet at the centre of the station. A bare copper rail runs around the wall at hand height, polished by years of hands, and the air at the junction tastes faintly of it.">
+		<TELL "You are in the Habitat Junction, where the main decks meet at the centre of the station. A bare copper rail runs around the wall at hand height, polished by years of hands, and the air at the junction tastes faintly of it.">
 		<COND (<OR <EQUAL? .STAGE ,HUB-MILESTONE> <0? .STAGE>> T)
 		      (,EVAC <TELL " Looking up the ladder, you can see Mara is waiting in the cupola.">)
 		      (,ISOLATED <TELL " The compulsive half-heard syllable is gone from the air here.">)
 		      (,PROOF <TELL " You count four worn marks on the rail, just as the measured breath-load said.">)
 		      (T <TELL " Cool air from the spine below reaches your ankles.">)>
 		<SETG HUB-MILESTONE .STAGE>
-		<TELL " The torque shop is to the west and the galley to the east; the clinic lies north, and your sleeping cradle is back to the south. A ladder runs down into the service spine and up to the launch cupola." CR>
+		<TELL " The torque shop is to the west and the galley to the east; the clinic lies north, and your sleeping cradle is back to the south. A ladder runs down into the service spine and up to the launch cupola. The thermal lattice lies northeast." CR>
 		<RTRUE>)>>
 <ROUTINE CLINIC-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -100,7 +100,7 @@
 			<COND (,ISOLATED <TELL " Mara, the station physician, holds her own wrist, counting without looking at the time.">)
 				(T <TELL " Mara, the station physician, looks up and asks whether you have eaten.">)>)
 			(T <TELL " Mara has gone to the launch cupola.">)>
-		<TELL " The junction is back to the south, and the comparison laboratory lies north." CR>
+		<TELL " The junction is back to the south, and the comparison laboratory lies north. The rehearsal berths lie east." CR>
 		<RTRUE>)>>
 <ROUTINE LAB-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -121,7 +121,7 @@
 		<COND (,ISOLATED <TELL " It hangs severed now, and the bay is silent.">)
 			(,TERMINATED <TELL " It hums at a lower note against its fitted null spool.">)
 			(T <TELL " It sings with a thin, high note you feel through your teeth.">)>
-		<TELL " The service spine is to the west, and the receiver vault lies north." CR> <RTRUE>)>>
+		<TELL " The service spine is to the west, and the receiver vault lies north. The return test booth is east." CR> <RTRUE>)>>
 <ROUTINE RECEPTION-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "You duck into the Receiver Vault below the relay. The signal receiver almost fills it: one tall steel housing, with just enough space beside it to turn around.">
@@ -151,7 +151,7 @@
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "You are in the Launch Cupola, a glass dome at the very top of the station. Beyond it the stars hang hard and steady while the habitat turns slowly beneath them. Four empty evacuation seats are arranged around the mechanical beacon.">
 		<COND (,EVAC <TELL " The beacon is armed now, and Mara waits beside the seats, counting under her breath.">)>
-		<TELL " The ladder leads down to the junction." CR>
+		<TELL " The ladder leads down to the junction. The manual signal reach is up a small extra stair." CR>
 		<RTRUE>)>>
 
 <ROUTINE CORE-NORTH ()
@@ -482,13 +482,13 @@
 		<SETG RESOLVED T> <FCLEAR ,COLD-ARCHIVE ,OPENBIT>
 		<MOVE ,IVO ,LAUNCH> <MOVE ,SENN ,LAUNCH>
 		<TELL "You commit to preservation." CR CR "The archive closes without reading the wafer. Four measured bodies; one manufactured biography. You record both facts, and the fact that neither settled the question of suffering. The sealed capsule carries its warning as physical grooves, not an enticing voice." CR CR "At the rendezvous, Mara counts four pulses. Ivo asks whether anyone remembers what Lena liked to eat. All four of you answer differently. Senn begins to apologize. You ask him to help inventory the capsule instead." CR CR "The rescue ship will not accept the capsule until its medical officer has assessed it. She proposes a test playback. You refuse. For two days you trade sleep for custody while people with clean voices argue that understanding is worth a controlled exposure. Senn gives his first statement beside the unaltered foil. Ivo takes the next watch." CR CR "Eventually they accept sealed transfer under your warning. Someone else will hold the keys tomorrow. You have saved the possibility of an answer, and taken responsibility for keeping it unanswered until an answer can be sought safely." CR CR "ENDING: THE UNPLAYED WITNESS" CR>
-		<FINISH>)>>
+		<VX-GARDEN-CODA> <FINISH>)>>
 <ROUTINE V-ERASE ()
 	<COND (<READY-TO-END>
 		<SETG RESOLVED T> <REMOVE ,WAFER>
 		<MOVE ,IVO ,LAUNCH> <MOVE ,SENN ,LAUNCH>
 		<TELL "You commit to erasure." CR CR "The domains collapse in a calibrated field. Nothing screams; the archive has no decoder. You wait through the whole cycle anyway. The optical foil still counts four. The mass ledger still has four names. None of the evidence becomes a pardon." CR CR "There is no remaining specimen with which another team can reconstruct what it became. The warning you leave names the returned rescue experiment, the fabricated decompression, and Senn's daughter's training record. It contains no playable example. At rendezvous Mara counts four pulses. Ivo asks you to sit beside him because he remembers asking Lena." CR CR "Senn will face the inquiry alive. You will all give statements, including where the statements disagree. That night you dream of holding a hand, wake with both hands empty, and let Mara take one. It is not the hand you remember. It is warm." CR CR "ENDING: FOUR PULSES" CR>
-		<FINISH>)>>
+		<VX-GARDEN-CODA> <FINISH>)>>
 <ROUTINE DIRECT-HINT ()
 	<COND (<NOT ,POWER> <TELL "The habitat breaker is tripped. Examine it, then push it." CR>)
 		(<NOT ,COOLING> <TELL "The torque shop has a calibrated wrench. TURN PUMP WITH WRENCH seats the square fitting; the service spine is below the junction." CR>)
@@ -506,7 +506,7 @@
 		<TELL "You are in the Galley, where the crew eat at a single bolted table. It smells of reheated rice and coffee gone cold. Above the table, a portrait held in clear droplets of water turns slowly in its field.">
 		<COND (,CONSENT <TELL " Ivo, the communications officer, sits beneath it, tapping once for each name he will take to the cupola.">)
 			(T <TELL " Ivo, the communications officer, sits beneath it, counting to four under his breath and starting again.">)>
-		<TELL " The junction is back to the west, and the physical archive lies to the east." CR> <RTRUE>)>>
+		<TELL " The junction is back to the west, and the physical archive lies to the east. The old root tray is south." CR> <RTRUE>)>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
 	<COND (,RESOLVED <TELL "The crew has left the station. Your decision is part of the physical record." CR>)
 		(,EVAC <TELL "Departure prepared. The cold-core decision remains yours." CR>)
@@ -685,3 +685,6 @@
     <COND (<VERB? CLIMB-ON> <TELL "You sit at the far end of the bench from Senn. The shielding swallows the small sounds you both make, and neither of you hurries to fill the quiet." CR>)
           (<VERB? RUB> <TELL "The shielding is soft and heavy, like a lead apron. It deadens your voice to almost nothing." CR>)
           (<VERB? KNOCK> <TELL "Your knock makes no sound at all. The room was built to keep signals out, or in." CR>)>>
+
+
+<ROUTINE SUGGEST-ACTIONS () <VX-ANNEX-CHOICES>>

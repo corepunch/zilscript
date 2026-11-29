@@ -28,7 +28,9 @@
        (T <TELL "There's nothing clipped in there to take out." CR>)>>
 
 <ROUTINE V-BOOK-HINT ()
- <COND (<AND <IN? ,LEAF ,CASE> <NOT <FSET? ,CASE ,OPENBIT>>> <TELL "The lending cabinet in the hall has a little door. Try opening it." CR>)
+ <COND (<NOT <EQUAL? ,HERE ,LENDING ,FOLDING ,BASIN ,TERRACE>>
+        <BT-ANNEX-HINT>)
+       (<AND <IN? ,LEAF ,CASE> <NOT <FSET? ,CASE ,OPENBIT>>> <TELL "The lending cabinet in the hall has a little door. Try opening it." CR>)
        (<IN? ,LEAF ,CASE> <TELL "Take the tomorrow leaf out of the lending cabinet." CR>)
        (<IN? ,LEAF ,FRAME> <TELL "Read from the reading frame, out loud, for the whole market." CR>)
        (<AND <NOT ,WIDE-LOAN> <NOT ,RECEIPT-READ>> <TELL "Read the old loan receipt in the dry basin. It explains what went wrong." CR>)
@@ -51,23 +53,23 @@
         <TELL "You are in the Lending Hall of the library, a hushed room whose shelves climb out of sight into the rafters. Someone has pushed a wooden lending cabinet right up against the big window. ">
         <COND (,ON-LOAN <TELL "Only one stripe of sunlight falls across the floor now, today's, and beside it the boards have gone grey and still.">)
               (T <TELL "Two stripes of sunlight fall across the floor: today's, and beside it a narrow golden stripe that must be tomorrow's.">)>
-        <TELL " An arch to the east opens into the folding room, and a passage leads north to the dry basin." CR>)>>
+        <TELL " An arch to the east opens into the folding room, and a passage leads north to the dry basin. West leads to Witness Porch. Down leads to Flour Stair." CR>)>>
 <ROUTINE FOLDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "This is the Folding Room, a bright room barely wider than its long wooden folding board. Sunlight picks out the furrows in the grain. The edges shine from years of elbows; the middle looks almost untouched. The lending hall is back through the arch to the west, and a staircase climbs north to the reading terrace." CR>)>>
+        <TELL "This is the Folding Room, a bright room barely wider than its long wooden folding board. Sunlight picks out the furrows in the grain. The edges shine from years of elbows; the middle looks almost untouched. The lending hall is back through the arch to the west, and a staircase climbs north to the reading terrace. East leads to Second Floor. South leads to Scrap Steps." CR>)>>
 <ROUTINE BASIN-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "You are in the Dry Basin, a cool stone room where a long stone trough runs along one wall and out through a gap toward the market.">
         <COND (,ON-LOAN <TELL " The trough is empty now. Every drop has backed out of it, even the one that was falling, and the room is silent.">)
               (T <TELL " A thin stream of water edges along the trough toward the market with a soft, busy trickle.">)>
-        <TELL " An old loan receipt has been pressed flat against the stone wall. The lending hall is back to the south, and a doorway to the east opens onto the reading terrace." CR>)>>
+        <TELL " An old loan receipt has been pressed flat against the stone wall. The lending hall is back to the south, and a doorway to the east opens onto the reading terrace. North leads to Water Stair." CR>)>>
 <ROUTINE TERRACE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "You are on the Reading Terrace, a stone balcony high above the town. Far below, the striped awnings in the market look like squares cut from a quilt. A brass reading frame stands at the railing, facing out over the market.">
         <COND (<IN? ,LEAF ,FRAME> <TELL " The tomorrow leaf is clipped in the frame, lifting at both corners like a child getting ready to jump.">)
               (,ON-LOAN <TELL " Down below, the shadows have stopped getting longer under the stalls, and a fruit seller holds a basket halfway to her cart, waiting for an evening that isn't coming.">)
               (T <TELL " Down below, the afternoon shadows are slowly growing longer.">)>
-        <TELL " Stairs lead south down to the folding room, and a doorway to the west leads back to the dry basin." CR>)>>
+        <TELL " Stairs lead south down to the folding room, and a doorway to the west leads back to the dry basin. East leads to Moon Turn." CR>)>>
 
 <ROUTINE CASE-F ()
  <COND
@@ -287,6 +289,7 @@
               (T <TELL "The tight little square doesn't flutter at all. It's folded much too firmly for that." CR>)>)>>
 <ROUTINE PUBLISH-LOAN ()
  <SETG PUBLISHED-LOAN T>
+ <BT-DISTRICT-CODA>
  <TELL "Standing at the frame, you read the one word on the page out loud, as clearly as you can: TOMORROW. The wide page glows, and down in the market a hundred names call back, one after another, until all the empty space beside yours is full. A cart wheel finishes a turn. The shadows lengthen. The baker sets her chair down among the stalls. “See you tomorrow,” she calls again, and this time the answer comes from every side of the square." CR CR
        "THE END -- ROOM FOR EVERY NAME" CR>
  <FINISH> <RTRUE>>

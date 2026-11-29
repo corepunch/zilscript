@@ -1,5 +1,10 @@
 ; The experiment belongs to the parser; these cards only describe intentions.
 <ROUTINE SUGGEST-ACTIONS ()
+ <SN-ANNEX-CHOICES>
+ <COND (<EQUAL? ,HERE ,TICKET-HALL> <CHOICE "station.annex.notice.enter" "Enter Closed Entrance" "up" ,CHOICE-INVESTIGATE 83> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,STAFF-ROOM> <CHOICE "station.annex.window.enter" "Enter Second Shift Window" "north" ,CHOICE-INVESTIGATE 83> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,GAUGE-ROOM> <CHOICE "station.annex.grate.enter" "Enter Acoustic Walk" "east" ,CHOICE-INVESTIGATE 83> <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,LOWER-PLATFORM> <CHOICE "station.annex.coatwire.enter" "Enter Ice Bridge" "west" ,CHOICE-INVESTIGATE 83> <CHOICE-DETAILS "group" "move">)>
  <COND (<IN? ,TEST-PUCK ,HERE>
   <CHOICE "station.take-puck" "Take the ceramic puck" "take puck" ,CHOICE-PROGRESS 100>
   <CHOICE "station.inspect-puck" "Check the ceramic puck's markings" "examine puck" ,CHOICE-INVESTIGATE 65>)>

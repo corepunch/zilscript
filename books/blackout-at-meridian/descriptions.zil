@@ -27,7 +27,7 @@
  <TELL ")" CR>>
 
 <ROUTINE MSG-OPENING ()
- <TELL "At nine o'clock the storm took Meridian's power, and then someone took the relay station that should have brought it back. A guard drone now holds the station, and on Meridian Bridge a tram full of passengers hangs from a broken cable over the river. You are the city's newest hero, and tonight is your first call. Get to the bridge. (Type HELP at any time for how to play.)" CR CR>
+ <TELL "At nine o'clock the clocks in Meridian stopped. The only red light in the dispatch window swings over the river: a tram is hanging from one cable. Dispatch reads you two calls, one for the passengers and one for the guard drone at the relay. Start with the bridge. (Type HELP at any time for how to play.)" CR CR>
  <TELL D ,HERE CR>>
 
 <ROUTINE MSG-HELP-HOW ()
@@ -174,7 +174,10 @@
  <TELL "Tearing up the duty board will not get anyone off the bridge." CR>>
 
 <ROUTINE MSG-WINDOW-EXAMINE ()
- <TELL "Through the streaked glass the city is a black shape under the clouds. Out over the river, the red warning light of a stalled tram swings in the wind." CR>>
+ <TELL "Through the streaked glass the city is a black shape under the clouds. ">
+ <COND (,RESCUED
+        <TELL "The tram light still swings, but rescue lamps on the near bank pick out a row of foil blankets." CR>)
+       (T <TELL "Out over the river, the red warning light of a stalled tram swings in the wind." CR>)>>
 
 <ROUTINE MSG-WINDOW-OPEN ()
  <TELL "The window is painted shut, and the storm can stay outside." CR>>
@@ -243,10 +246,12 @@
  <TELL "Over the rain you hear a child crying and someone counting out loud to stay calm." CR>>
 
 <ROUTINE MSG-TRAM-PUSH ()
- <TELL "Push it, and it falls. The passengers need it held, not pushed." CR>>
+ <COND (,RESCUED <TELL "The carriage shifts just enough to pull the cable taut again. Leave it for the repair crew." CR>)
+       (T <TELL "Push it, and it falls. The passengers need it held, not pushed." CR>)>>
 
 <ROUTINE MSG-TRAM-ATTACK ()
- <TELL "There are people inside it." CR>>
+ <COND (,RESCUED <TELL "No one is aboard now, but there are still people under the bridge. Leave the carriage hanging." CR>)
+       (T <TELL "There are people inside it." CR>)>>
 
 <ROUTINE MSG-TRAM-TRY-RESCUE ()
  <TELL "The whole carriage would lurch. RESCUE THE PASSENGERS and hand them down to the crew one at a time." CR>>
@@ -258,7 +263,7 @@
  <TELL "Everyone is already safe." CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
- <TELL "You steady the carriage and pass the passengers down, one by one, to the crew's net. The last of them, a boy in a yellow raincoat, will not let go of your hand until his feet are on the ground. (Karma +10.) The way east to the relay station is open." CR>>
+ <TELL "You steady the carriage and pass the passengers down, one by one, to the crew's net. The last of them, a boy in a yellow raincoat, holds your hand until both his boots are on the ground. Then he taps your glove twice. (Karma +10.) The way east to the relay station is open." CR>>
 
 <ROUTINE MSG-TRAM-RESCUE-FAILED ()
  <TELL "The cable slips and the carriage lurches. A passenger cries out; you take a hit, but the crew braces its net below. You can try the rescue again.">>
@@ -279,7 +284,9 @@
  <TELL "They are on your side." CR>>
 
 <ROUTINE MSG-CREW-LISTEN ()
- <TELL "Radios crackle and somebody counts down the strands left on the cable." CR>>
+ <COND (,RESCUED
+        <TELL "The chief calls the roll from below. One voice is so small she waits for it twice before reading the next name." CR>)
+       (T <TELL "Radios crackle and somebody counts down the strands left on the cable." CR>)>>
 
 <ROUTINE MSG-RAILS-EXAMINE ()
  <TELL "The steel rails are bent outward where the carriage went through. Beyond the gap there is only rain and the river." CR>>
@@ -303,7 +310,8 @@
  <TELL "The overhead cable sags under the carriage. As you watch, another strand snaps." CR>>
 
 <ROUTINE MSG-CABLE-LISTEN ()
- <TELL "It creaks and sings in the wind." CR>>
+ <COND (,RESCUED <TELL "The cable has gone quiet. You hear the foil blankets rustling below." CR>)
+       (T <TELL "It creaks and sings in the wind." CR>)>>
 
 <ROUTINE MSG-CABLE-RUB ()
  <TELL "It is dead. No power runs through it tonight, which is the one piece of luck in this storm." CR>>
@@ -478,10 +486,12 @@
  <TELL "You are standing on it." CR>>
 
 <ROUTINE MSG-DISTANT-TRAM-EXAMINE ()
- <TELL "From here it is only a red warning light, swinging over the river. The bridge is to the north." CR>>
+ <COND (,RESCUED <TELL "The empty tram still sways, but the crew has everyone on the near bank. The bridge is north." CR>)
+       (T <TELL "From here it is only a red warning light, swinging over the river. The bridge is to the north." CR>)>>
 
 <ROUTINE MSG-DISTANT-TRAM-RESCUE ()
- <TELL "It is out on the bridge, to the north." CR>>
+ <COND (,RESCUED <MSG-TRAM-RESCUE-RESCUED>)
+       (T <TELL "It is out on the bridge, to the north." CR>)>>
 
 <ROUTINE MSG-STATION-INSIDE ()
  <TELL "You are inside it. All of the city's power runs through this hall." CR>>
@@ -528,7 +538,9 @@
        (<AND <EQUAL? ,PRSO ,WINDOW> <VERB? KNOCK>>
         <TELL "Your knuckle gives the glass a little tick. Across the street a signal lamp flashes once as a transformer gives out; for a second it looks like an answer." CR>)
        (<AND <EQUAL? ,PRSO ,WINDOW> <VERB? LISTEN>>
-        <TELL "Rain hits the glass in sheets. Between gusts you can hear the rescue crew's whistles from the bridge." CR>)
+        <TELL "Rain hits the glass in sheets. ">
+        <COND (,RESCUED <TELL "A long whistle from the bank announces the last passenger. Then you can hear the rain again." CR>)
+              (T <TELL "Between gusts you can hear the rescue crew's whistles from the bridge." CR>)>)
        (<AND <EQUAL? ,PRSO ,TRAM> <VERB? KNOCK>>
         <COND (,RESCUED <TELL "You knock once. The empty tram answers like an enormous tin drum." CR>)
               (T <TELL "A child in a yellow coat taps back twice. Then a grown-up puts a steadying hand on his shoulder." CR>)>)

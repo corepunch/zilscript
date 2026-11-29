@@ -1,6 +1,7 @@
 <ROUTINE C-MOVE (ID LABEL CMD)
  <CHOICE .ID .LABEL .CMD ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">>
 <ROUTINE SUGGEST-ACTIONS ()
+ <BL-ROUNDS-CHOICES>
  <COND (<EQUAL? ,HERE ,COURT>
         <CHOICE "court.inspect" "Look at the roots around the bell" "examine root bell" ,CHOICE-INVESTIGATE 76>
         <CHOICE "court.listen" "Put your ear to the bell" "listen to root bell" ,CHOICE-INTERACT 45>

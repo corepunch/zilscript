@@ -1,0 +1,1552 @@
+Sanitarium
+==========
+
+72 playable rooms; 106 objects exercised through the parser (62 with two or more verbs).
+
+SPOILERS: a solved route and separate room samples follow.
+
+
+Play: lua5.4 main.lua --text books.blackwood-horror.blackwood-horror
+
+A COMPLETE ROUTE (150 commands)
+--------------------------------
+
+For three weeks the same dream has woken you before dawn: a pair of iron gates, a dead
+oak full of silent crows, and a voice in a dark building asking you to remember.
+Tonight you found the place at the end of a forest road, a sanitarium that has stood
+empty for longer than anyone in the village can say. You told no one you were coming.
+The gates were already open.
+
+Sanitarium
+Studio Null, 2024
+Release 1
+
+Sanitarium Gate
+You are standing at the gates of Blackwood Sanitarium. The rusted iron gates hang
+open. A brass plaque has worked loose at one corner. Crows crowd the dead oak beside
+it without making a sound. The gravel path enters the building north, under rows of
+black windows. The old service road goes south to a ticket lodge.
+
+> north
+You are in the entrance hall of the sanitarium. Half of the grand staircase has fallen
+in, and the plaster dust on the floor shows no footprints but yours. Black mold has
+crept up the peeling wallpaper. Reception is to the west, and the patient ward lies to
+the east. A sagging door stands half-open to the north, narrow stairs go down to the
+basement, and the gates are back to the south.
+
+> west
+This is the old reception room, cramped and smelling of wet paper. A dusty oak desk
+stands in front of a row of filing cabinets whose drawers hang open like mouths. Damp
+papers cover the floor, and something glints among them. In the cold fireplace, a
+bird's nest sits on a bed of old ashes. The records annex is north, and the entrance
+hall is back to the east.
+
+> examine scattered papers
+You sift through admission forms and invoices pulped by damp. Beneath them lies a
+small brass key, cold to the touch.
+
+> take reception key
+Taken.
+
+> examine heavy desk
+A thick skin of dust coats the oak. The desk has three drawers. The top two are broken
+and empty. The bottom drawer is intact but locked; a number 3 is engraved beside its
+keyhole.
+
+> open bottom drawer
+You insert the brass key into the lock. It turns smoothly. The drawer slides open,
+revealing a leather-bound ledger and a patient file inside.
+
+> read patient file
+(Taken)
+A file folder labeled “Patient 189 - CONFIDENTIAL”. Inside are medical records and
+notes. “Subject shows extraordinary resistance to pain. Mental state deteriorating.
+Recommending transfer to isolation wing. Dr. Mordecai has expressed personal interest
+in this case. Update: Patient transferred to chapel for experimental treatment. Nov 1,
+1952.” Below it, a filing note sends the transfer slip to the records annex.
+
+> north
+This is the records annex. Damp has lifted one corner of a transfer slip. A routing
+board hangs low enough to read from a wheelchair. Intake is north, the reading room
+east, and reception south.
+
+> hint
+The transfer has a trail outside the patient file.
+
+> read routing board
+The board gives the order in which staff filed things: admission reference in the
+ledger, ward receipt in the index. Any paper the director disputed went to the reading
+room. Someone has underlined 'retain a copy'.
+
+> north
+This is the intake office. The admission ledger has swollen until its covers barely
+meet. The index room is east and the records annex is south.
+
+> read admission ledger
+The ledger lists hundreds of dates. Some entries have triangles beside them instead of
+names. You need a transfer reference to know which one to follow.
+
+> east
+You are in the index room. The card index smells of cedar and damp wool. Its dividers
+are filed under words, instead of numbers or names. Intake is west and the reading
+room south.
+
+> search card index
+You try the patient numbers and dates. Neither is a heading. A ward receipt would have
+been filed under the alias in the admission ledger.
+
+> west
+This is the intake office. The admission ledger has swollen until its covers barely
+meet. The index room is east and the records annex is south.
+
+> south
+This is the records annex. Damp has lifted one corner of a transfer slip. A routing
+board hangs low enough to read from a wheelchair. Intake is north, the reading room
+east, and reception south.
+
+> read transfer slip
+Transfer slip, 1 November 1952. Patient 189 requested discharge. The request went to
+intake for a second signature. Under 'Admission reference' someone inked a black
+triangle, then blotted out the number beside it.
+
+> north
+This is the intake office. The admission ledger has swollen until its covers barely
+meet. The index room is east and the records annex is south.
+
+> read admission ledger
+The black triangle on the transfer slip matches the margin entry for 1 November.
+Patient 189 was filed as ASH after the discharge request. In smaller writing: 'Ward
+receipt under alias. Keep the receipt out of his file.'
+
+> east
+You are in the index room. The card index smells of cedar and damp wool. Its dividers
+are filed under words, instead of numbers or names. Intake is west and the reading
+room south.
+
+> search card index
+Under ASH, the divider is empty except for a ward receipt folded into its base. You
+loosen the paper so you can reach it.
+
+> take ward receipt
+Taken.
+
+> search card index
+The ASH divider is empty now. There was only one receipt.
+
+> south
+This is the staff reading room. The reading blotter lies flat except for a raised seam
+along one edge. The index room is north, the records annex west, and the operating
+theater south.
+
+> search reading blotter
+The seam lifts. A sheet of carbon paper has been tucked under the blotter. It is a
+copy of an order.
+
+> take carbon order
+Taken.
+
+> north
+You are in the index room. The card index smells of cedar and damp wool. Its dividers
+are filed under words, instead of numbers or names. Intake is west and the reading
+room south.
+
+> south
+This is the staff reading room. The reading blotter lies flat except for a raised seam
+along one edge. The index room is north, the records annex west, and the operating
+theater south.
+
+> west
+This is the records annex. Damp has lifted one corner of a transfer slip. A routing
+board hangs low enough to read from a wheelchair. Intake is north, the reading room
+east, and reception south.
+
+> east
+This is the staff reading room. The reading blotter lies flat except for a raised seam
+along one edge. The index room is north, the records annex west, and the operating
+theater south.
+
+> south
+You are in the old operating theater. Empty tiers of wooden benches rise in a ring
+around a stained operating table, which waits under a dead lamp with its instrument
+trays beside it. The air still smells faintly of carbolic. A metal cabinet stands
+beside the tiers, its door slightly ajar. The reading room is north. The sagging door
+to the south leads back to the entrance hall.
+
+> north
+This is the staff reading room. The reading blotter lies flat except for a raised seam
+along one edge. The index room is north, the records annex west, and the operating
+theater south.
+
+> south
+You are in the old operating theater. Empty tiers of wooden benches rise in a ring
+around a stained operating table, which waits under a dead lamp with its instrument
+trays beside it. The air still smells faintly of carbolic. A metal cabinet stands
+beside the tiers, its door slightly ajar. The reading room is north. The sagging door
+to the south leads back to the entrance hall.
+
+> examine metal cabinet
+You ease the cabinet door wide on its stiff hinges. The shelves hold rusted medical
+instruments, and among them a scalpel and a bottle.
+
+> take surgical scalpel
+Taken.
+
+> south
+You are in the entrance hall of the sanitarium. Half of the grand staircase has fallen
+in, and the plaster dust on the floor shows no footprints but yours. Black mold has
+crept up the peeling wallpaper. Reception is to the west, and the patient ward lies to
+the east. A sagging door stands half-open to the north, narrow stairs go down to the
+basement, and the gates are back to the south.
+Distant footsteps echo from somewhere above you.
+
+> east
+This is the patient ward, a long room lined with rusted bed frames. Tattered curtains
+hang between them, and broken glass crunches under your feet. A child's crayon drawing
+is pinned to the nearest frame. At the far end, a heavy door is bound shut with chains
+and a leather strap. The entrance hall is back to the west.
+
+> examine thick chains
+The iron chain hangs slack: the padlock has rusted through. What holds the handles
+together is a leather restraint strap, stiff with age and pulled tight around them. A
+narrow blade could slip beneath it.
+
+> cut thick chains with surgical scalpel
+You slip the rusty scalpel beneath the leather strap and slice through it. The strap
+parts; the slack chains fall away with a crash. The heavy door creaks open, revealing
+a passage north into darkness.
+
+> north
+This is the morgue, colder than any room above it, a cold that bites at your fingers.
+A steel dissection table stands in the middle of the floor, and banks of refrigerated
+drawers line the room on both sides. A faint glow leaks from the edge of one drawer.
+The only way out is back south to the ward.
+The shadows seem to flicker and move of their own accord.
+A voice, barely audible, rasps: “help... me...”
+
+> examine refrigerated drawers
+The refrigeration units line both walls. Most drawers are empty or hold only bones.
+You pull out the one left ajar: inside, a vial of glowing serum gives off an eerie
+luminescence.
+
+> take strange serum
+Taken.
+
+> examine dissection table
+The dissection table is made of stainless steel with drainage channels carved into its
+surface. Dark stains pool in the grooves. A human-shaped bundle lies under stained
+canvas. A small desk at the foot of the table holds a journal.
+
+> read doctor journal
+(Taken)
+Dr. Mordecai's personal journal. The final entry is dated October 31, 1952. The
+handwriting becomes increasingly erratic: “The subject showed remarkable resilience.
+But the serum... it changed something fundamental. Patient 237 died on the table, yet
+I swear I saw movement hours later. The eyes... the eyes opened. I have made a
+terrible mistake. God forgive me, I must seal this place.”
+
+> south
+This is the patient ward, a long room lined with rusted bed frames. Tattered curtains
+hang between them, and broken glass crunches under your feet. A child's crayon drawing
+is pinned to the nearest frame. At the far end, the heavy door stands open on darkness
+to the north. The entrance hall is back to the west.
+The building settles with a deep structural groan, as if exhaling.
+A cold draft makes you shiver, though there are no open windows.
+
+> west
+You are in the entrance hall of the sanitarium. Half of the grand staircase has fallen
+in, and the plaster dust on the floor shows no footprints but yours. Black mold has
+crept up the peeling wallpaper. Reception is to the west, and the patient ward lies to
+the east. A sagging door stands half-open to the north, narrow stairs go down to the
+basement, and the gates are back to the south.
+
+> down
+You are on a narrow stone staircase that runs from the hall down into the basement.
+Every step is wet, and each one is colder than the last. From somewhere below comes a
+slow, steady dripping. The stairs climb up to the entrance hall and go on down to the
+basement corridor.
+
+> down
+This is the basement corridor, low and dim, with rusty pipes running the length of the
+ceiling. One pipe ends in a big wheel valve, and cold water drips from the rust. Stone
+stairs climb up toward the hall. The smell of coal smoke comes from the boiler room to
+the east, and the stores lie to the west. To the north the floor slopes down out of
+the light, toward the sound of water dripping into something deep.
+
+> turn pipe valve
+You grip the wheel and turn with all your strength. It resists, then gives way with a
+shriek of metal. There is no steam behind it yet; the pipes are cold.
+
+> west
+This is a storage room, small and sour-smelling. Sagging wooden shelves stand on every
+side, heaped with grey, damp linen. Water has crept up the lowest shelves and left a
+dark tide line on the wood. The basement corridor is back to the east.
+
+> examine sagging shelves
+You search through the shelves. Beneath the sour linen, rust has eaten through most of
+the equipment. Among the debris, you find a lantern and a medical bag and some old
+medical records.
+
+> take oil lantern
+Taken.
+
+> turn on oil lantern
+You turn the lantern's built-in striker. The wick catches; a warm glow pushes back the
+darkness.
+
+> east
+This is the basement corridor, low and dim, with rusty pipes running the length of the
+ceiling. One pipe ends in a big wheel valve, and cold water drips from the rust. Stone
+stairs climb up toward the hall. The smell of coal smoke comes from the boiler room to
+the east, and the stores lie to the west. To the north the floor slopes down out of
+the light, toward the sound of water dripping into something deep.
+
+> east
+This is the boiler room, thick with the old smells of tar and sulphur. Coal dust and
+soot lie black over everything. A huge iron boiler squats at the back of the room,
+stone cold. A coal bin stands beside it, and a workbench stands across from it. The
+only way out is back west to the corridor.
+
+> examine iron boiler
+The boiler is a hulking iron beast. Its open firebox is black with soot and empty of
+usable fuel. A coal shovel leans inside its mouth.
+
+> take coal shovel
+Taken.
+
+> examine coal bin
+Most of the coal has collapsed into wet black dust, but one solid lump of coal could
+still burn. A shovel would keep the filthy slack off your hands.
+
+> take black coal
+Using the shovel, you pry a solid lump from the compacted coal and take it.
+
+> put black coal in iron boiler
+You place the coal in the boiler's firebox.
+The shadows seem to flicker and move of their own accord.
+
+> burn iron boiler with oil lantern
+You hold the lantern flame to the coal. Smoke rolls from the firebox; then orange
+light catches underneath. The boiler answers with a deep metallic thud as water begins
+moving through long-dead pipes.
+The boiler gives a rolling cough. One by one, the pipes begin to tick.
+
+> drop coal shovel
+Dropped.
+
+> west
+This is the basement corridor, low and dim, with rusty pipes running the length of the
+ceiling. Steam hisses from the pipes around a big wheel valve, and the air is warm and
+wet. Stone stairs climb up toward the hall. The smell of coal smoke comes from the
+boiler room to the east, and the stores lie to the west. To the north the floor slopes
+down out of the light, toward the sound of water dripping into something deep.
+Farther along the pipework, ice breaks loose with a brittle crash.
+
+> north
+You are in a vast, flooded chamber. Black water covers the floor to your ankles, so
+cold it aches, and every sound you make comes back from the dark. In the east wall, a
+metal door is corroded shut in its frame. The way north narrows into the dark, and the
+basement corridor is back to the south.
+
+> open sealed door
+Steam from the valve in the basement corridor has loosened the corrosion. With effort,
+you wrench the sealed door open. Beyond it, to the east, lies a hydrotherapy room.
+
+> east
+This is the hydrotherapy room. A row of stained porcelain tubs runs down the middle,
+each with a cracked rubber hose hanging above it, and the white tiles are streaked
+with rust. Across the room, water runs down a medicine cabinet where its frost has
+melted. The linen landing is east, and the flooded chamber is west.
+
+> open medicine cabinet
+You pull the thawed cabinet open. Meltwater patters onto the tile. A glass syringe
+rests on the shelf.
+
+> take medical syringe
+Taken.
+
+> east
+This is the linen landing. The old smell of hot cotton still hangs in the air. A
+service tag swings in the draft from the switchroom to the north. Hydrotherapy is back
+west.
+
+> read service tag
+The tag tells laundry staff to keep clear of the north switchroom. The service hatch
+there is tied to the return selector. Only the wing's ward receipt tells staff which
+setting will release it.
+
+> north
+This is the service switchroom. The return selector clicks slightly whenever the pipes
+shudder. A service hatch is shut in the east wall. The linen landing is back south.
+
+> east
+The service hatch in the east wall is shut.
+
+> open service hatch
+The hatch will not move. Set the return selector first.
+
+> turn return selector
+It could go either way from HOLD. You stop before moving it. There should be a record
+of the setting on the ward receipt.
+
+> read ward receipt
+ASH was sent to the chapel with the witness return set to HOLD. Vale has scratched an
+instruction on the back: 'Switchroom beyond hydrotherapy. Turn the return selector one
+click back from HOLD, then open the service hatch. Follow the return line.' The seal
+on the receipt names Mordecai as the person who received the patient.
+
+> turn return selector
+You turn it one click back from HOLD, as Vale wrote. The pointer settles above the
+ghost of the word RETURN. The latch in the service hatch lifts.
+
+> open service hatch
+You fold the hatch into its recess. The cable gallery is open to the east.
+
+> east
+This is the cable gallery. An enamel junction label hangs above a monitor lever. You
+can hear the hospital pipes clearly here and almost nothing else. The listening room
+is north, and the service switchroom is through the hatch to the west.
+
+> read enamel junction label
+A warning on the junction label reads: 'Return feeds the chapel by default. For
+witness playback, pull the monitor lever and turn the reel in the listening room.'
+Someone has worn the word 'chapel' almost away with a thumbnail.
+
+> north
+You are in a narrow listening room. When you shift your weight, the floor makes no
+sound. A witness reel sits ready to turn. The cable gallery is back south.
+
+> turn witness reel
+You hear the chapel return, a low and steady hum. The monitor lever in the cable
+gallery must be set for playback.
+
+> south
+This is the cable gallery. An enamel junction label hangs above a monitor lever. You
+can hear the hospital pipes clearly here and almost nothing else. The listening room
+is north, and the service switchroom is through the hatch to the west.
+
+> pull monitor lever
+The lever settles into its catch. A faint click comes from the listening room to the
+north.
+
+> north
+You are in a narrow listening room. When you shift your weight, the floor makes no
+sound. A witness reel sits ready to turn. The cable gallery is back south.
+
+> turn witness reel
+A woman's voice: 'A. Vale, night duty. I asked you to listen for two sets of
+footsteps. One set meant it was just him. You heard two that night. I was the second.'
+There is a pause. 'If he takes this reel, look for my witness statement under TWO SETS
+in the night staff's register.'
+
+> south
+This is the cable gallery. An enamel junction label hangs above a monitor lever. You
+can hear the hospital pipes clearly here and almost nothing else. The listening room
+is north, and the service switchroom is through the hatch to the west.
+
+> west
+This is the service switchroom. The return selector clicks slightly whenever the pipes
+shudder. The open service hatch leads east to the cable gallery. The linen landing is
+back south.
+
+> south
+This is the linen landing. The old smell of hot cotton still hangs in the air. A
+service tag swings in the draft from the switchroom to the north. Hydrotherapy is back
+west.
+
+> west
+This is the hydrotherapy room. A row of stained porcelain tubs runs down the middle,
+each with a cracked rubber hose hanging above it, and the white tiles are streaked
+with rust. Across the room, the thawed medicine cabinet stands open. The linen landing
+is east, and the flooded chamber is west.
+
+> west
+You are in a vast, flooded chamber. Black water covers the floor to your ankles, so
+cold it aches, and every sound you make comes back from the dark. In the east wall, a
+metal door stands open, steam curling from its edges, and a tiled room lies beyond it
+to the east. The way north narrows into the dark, and the basement corridor is back to
+the south.
+
+> north
+This is the isolation ward, a narrow hall lined with heavy cell doors, each with a
+small barred window. Between the doors, thousands of scratches have been cut by
+fingernails, row upon row. Your lantern light shakes on them. One set of scratches
+stops at shoulder height; the next begins lower, as if the hand that made it had slid
+down the wall. To the north lies a room of scorched concrete, and the flooded chamber
+is back to the south.
+
+> read wall scratches
+Among the chaos of scratches, you can make out words: “HELP ME” “NO MORE” “PLEASE”.
+The largest message reads: “PATIENT 189 STILL ALIVE IN THE CHAPEL”. And then, in a
+corner, smaller and more recent: the date “1947” and a single word—“remember”—carved
+with unusual precision.
+
+> north
+You are in the electroshock theater, a bare room of scorched concrete that still
+smells faintly of burning. In the middle, a metal chair is bolted to the floor, facing
+a machine of dials and electrodes. Stone stairs climb east toward an observation deck,
+and a heavy door stands ajar to the west, on a padded cell. The isolation ward is back
+to the south.
+
+> west
+This is a padded cell, hardly wider than your outstretched arms. The padding on the
+walls is torn and rotting, and in places dark writing shows through the splits. The
+air is damp and sour. The heavy door to the east is the only way out, back to the
+electroshock theater.
+A straitjacket lies unbuckled on the floor, as if someone had only just slipped out of
+it.
+
+> examine strait straitjacket
+A heavy canvas straitjacket with multiple leather buckles and straps. Dark stains
+cover the fabric. On the collar—a name tag, the ink nearly faded. You can make out a
+few letters, a date. The handwriting seems... familiar.
+
+> take strait straitjacket
+Taken.
+
+> east
+You are in the electroshock theater, a bare room of scorched concrete that still
+smells faintly of burning. In the middle, a metal chair is bolted to the floor, facing
+a machine of dials and electrodes. Stone stairs climb east toward an observation deck,
+and a heavy door stands ajar to the west, on a padded cell. The isolation ward is back
+to the south.
+
+> east
+You are on the observation deck, a long, narrow room where the doctors once watched
+their treatments. A one-way mirror fills one side of it, and a narrow desk runs
+beneath it, worn smooth along its edge. Stone stairs lead down to the west, a door
+north opens into the administrative wing, and a maintenance ladder goes up to an
+examination annex.
+A clinical logbook lies open on the desk, as if the last observer had only stepped
+out.
+
+> north
+This is the administrative wing, and it smells of damp paper and old ink. Filing
+cabinets lie overturned on their sides, and loose papers have spilled from them across
+the floor like dirty snow. The director’s office is to the east and the staff quarters
+to the north. The observation deck is back to the south.
+
+> east
+This is the director's office, the only room in the building that still looks cared
+for. A massive dark desk stands on a worn rug, its wood polished to a shine, and the
+damp has not been allowed to touch it. Above it hangs a portrait of Dr. Mordecai,
+whose painted eyes seem to follow you. The felt-lined door to the west leads back to
+the administrative wing.
+
+> examine massive desk
+The dark wood is polished to a shine. Empty folders and pens fill the drawers. A row
+of medical texts lines the back of the desk. One red tome has no title.
+
+> open red book
+You flip the brass latch and open the book. The pages are glued solid—it's not a book
+at all, but a hollow hiding place. Inside you find a small key.
+
+> examine red book
+Someone glued the pages together, then cut a hollow through them. The small safe key
+fits the hollow exactly.
+
+> examine glued pages
+The cut edges hug the teeth of the key. A little crescent by the round end leaves room
+for a fingertip.
+
+> take safe key
+Taken.
+
+> examine safe key
+A small brass key with a numbered tag reading “S-001”. It looks like a safe key.
+
+> examine numbered tag
+The number is stamped straight through the thin tin. On the back you can feel the
+little raised curves of the two zeroes.
+
+> examine red book
+Someone glued the pages together, then cut a hollow through them. A rusty outline
+shows where the key lay.
+
+> examine glued pages
+The stain has three little steps along one edge. You could draw the teeth of the
+missing key from that mark.
+
+> examine mordecai portrait
+The portrait shows Dr. Mordecai, a gaunt man with piercing eyes and a cruel mouth. The
+nameplate reads: “Dr. Heinrich Mordecai - Director 1935-1952”. His eyes seem to follow
+you around the room. The frame sits proud of the paneling. You tug its edge, and the
+portrait swings aside on a hinge, revealing a wall safe.
+
+> open wall safe
+You unlock the wall safe with the safe key. Inside are Dr. Mordecai's private notes
+and a chapel key.
+
+> take chapel key
+Taken.
+
+> west
+This is the administrative wing, and it smells of damp paper and old ink. Filing
+cabinets lie overturned on their sides, and loose papers have spilled from them across
+the floor like dirty snow. The director’s office is to the east and the staff quarters
+to the north. The observation deck is back to the south.
+
+> north
+These are the staff quarters, where the night nurses slept between their rounds.
+Narrow iron beds stand in two rows, stripped down to their springs, and a bank of
+dented lockers leans crookedly at the far end. The cafeteria is west, the night office
+east, and the administrative wing south. A set of worn stairs goes up to the laundry
+porch.
+
+> west
+This is the staff cafeteria. A long serving counter runs down one side under a grey
+skin of dust, and the chairs are stacked upside down on the tables, as if someone
+meant to come back and mop. A wooden door with a cracked pane leads north into the
+garden, and the staff quarters are back to the east.
+A small brass service bell sits on the counter.
+
+> north
+You are in an overgrown garden behind the sanitarium. Dead roses and waist-high weeds
+have swallowed the paths, and broken stone benches lie tipped among them. Over it all,
+a dead oak holds up its bare branches. At the end of a barely visible path to the
+north stands a small stone chapel. Its oak door is held shut by a heavy iron lock. A
+closed shutter stands in the east wall. The cafeteria is back to the south. Stone
+steps go down to the lower garden, beside a painted sundial.
+
+> east
+The shutter on the east side of the garden opens only from inside.
+
+> open garden shutter
+The shutter opens only from inside.
+
+> south
+This is the staff cafeteria. A long serving counter runs down one side under a grey
+skin of dust, and the chairs are stacked upside down on the tables, as if someone
+meant to come back and mop. A wooden door with a cracked pane leads north into the
+garden, and the staff quarters are back to the east.
+A small brass service bell sits on the counter.
+
+> east
+These are the staff quarters, where the night nurses slept between their rounds.
+Narrow iron beds stand in two rows, stripped down to their springs, and a bank of
+dented lockers leans crookedly at the far end. The cafeteria is west, the night office
+east, and the administrative wing south. A set of worn stairs goes up to the laundry
+porch.
+
+> east
+This is the night office. A shift roster curls back on itself, and the edges of a duty
+notebook are dark from use. The testimony room is north, and the staff quarters are
+west.
+
+> read duty notebook
+Vale wrote: 'If I disappear from the roster, I still signed the statement. Match my
+correction on the carbon order against the voice on the reel. The register in the next
+room has a row for each phrase. I never wrote the phrases here.'
+
+> north
+You are in the testimony room. The witness register lies open, its outer pages curled
+from the damp. A latched shutter closes off the garden to the west. The night office
+is south.
+
+> search witness register
+There are two TWO SETS entries. The shift roster in the night office would identify
+which Vale was on duty.
+
+> south
+This is the night office. A shift roster curls back on itself, and the edges of a duty
+notebook are dark from use. The testimony room is north, and the staff quarters are
+west.
+
+> read shift roster
+Ada Vale had night duty on 1 November. On the following night's roster her name is
+struck out. No other member of the staff is listed as a witness to a chapel transfer.
+
+> north
+You are in the testimony room. The witness register lies open, its outer pages curled
+from the damp. A latched shutter closes off the garden to the west. The night office
+is south.
+
+> search witness register
+You find Vale's name, but the register lists several chapel visits. The carbon order
+kept in the reading room would give you the date of the one she disputed.
+
+> read carbon order
+Mordecai's order calls the transfer voluntary. A second hand has corrected the carbon:
+'I heard the refusal. The patient asked to leave twice. I kept a separate statement.'
+It is signed A. Vale, night duty. The date matches the transfer.
+
+> search witness register
+You find TWO SETS, Ada Vale, 1 November. The slot looks empty until you reach all the
+way to the back. You draw out a folded witness statement.
+
+> take witness statement
+Taken.
+
+> read witness statement
+Vale wrote down the patient's words: 'I said I wanted to go home. I heard you come
+back for me.' Below, in Vale's hand: 'If the patient ever makes it out, let them sign
+their own name. Let them see this first.' Her signature is still legible.
+
+> search witness register
+The slot for Vale's statement is empty now.
+
+> open garden shutter
+You lift the latch and prop the shutter open. You can step west into the garden.
+
+> west
+You are in an overgrown garden behind the sanitarium. Dead roses and waist-high weeds
+have swallowed the paths, and broken stone benches lie tipped among them. Over it all,
+a dead oak holds up its bare branches. At the end of a barely visible path to the
+north stands a small stone chapel. Its oak door is held shut by a heavy iron lock. An
+open shutter leads east into the testimony room. The cafeteria is back to the south.
+Stone steps go down to the lower garden, beside a painted sundial.
+
+> east
+You are in the testimony room. The witness register lies open, its outer pages curled
+from the damp. An open shutter leads west to the garden. The night office is south.
+
+> west
+You are in an overgrown garden behind the sanitarium. Dead roses and waist-high weeds
+have swallowed the paths, and broken stone benches lie tipped among them. Over it all,
+a dead oak holds up its bare branches. At the end of a barely visible path to the
+north stands a small stone chapel. Its oak door is held shut by a heavy iron lock. An
+open shutter leads east into the testimony room. The cafeteria is back to the south.
+Stone steps go down to the lower garden, beside a painted sundial.
+
+> open chapel door
+You insert the chapel key into the lock. It turns with a heavy clunk. The door swings
+open slowly, revealing darkness beyond. A foul wind rushes out, carrying the scent of
+decay.
+
+> north
+You are inside the chapel. Rows of rotting pews face a stone altar, and green candles
+burn all around it with flames that give no warmth. The light makes your own hands
+look dead.
+Something is standing at the altar, perfectly still. The garden is back outside to the
+south.
+
+> examine wooden pews
+The pews are ancient and rotting. Strange symbols are carved into the wood—symbols
+that hurt to look at. From the front pew you can just see a wooden box tucked under
+the altar.
+Patient 189's gaze sharpens. Something you uncovered elsewhere has reached it;
+recognition flickers behind the green light.
+
+> open wooden box
+You use the scalpel to pry open the rusted clasp. The box opens with a creak,
+revealing an ancient relic.
+
+> examine wooden box
+The clasp has left a rusty print on the lid. Inside is an ancient relic, a silver
+cross fitted into the lining.
+
+> examine box lining
+A fringe of green velvet curls up over the tips of the cross. It has lain in exactly
+that position for a long time.
+
+> take ancient relic
+Taken.
+A child's voice whispers something in a language you don't recognize.
+
+> examine wooden box
+The clasp has left a rusty print on the lid. A cross-shaped hollow remains in the
+lining.
+
+> examine box lining
+Deep in the hollow the velvet is still green. All around it, the exposed cloth has
+faded to grey.
+
+> tell patient about doctor journal
+You speak Mordecai's name. Patient 189's eyes flare, the green intensifying. Its jaw
+works soundlessly, as if trying to form words long forgotten.
+
+> tell patient about strait straitjacket
+You ask what name it had before the number. Patient 189 stills completely. Its lips
+part. A sound emerges—not a word, but a tone, a single note held impossibly long like
+a tuning fork. It fades. Then, almost inaudibly: “...remember...”
+
+> show witness statement to patient
+You show Patient 189 the witness statement. Its finger hovers over the line 'I heard
+you come back for me.' For the first time, it looks straight at you. 'Two sets,' it
+says. Then it folds the paper back into your hand.
+
+> inject patient with medical syringe
+You hold out the relic. Patient 189 stills completely. You draw the serum into the
+syringe and step forward—every instinct screaming—and inject it.
+The green light in its eyes gutters. Patient 189 shudders, mouth opening in a
+soundless cry. The green flames around the chapel gutter and die.
+Then it speaks, in a voice like someone remembering how: “I remember... who I was.”
+It puts a finger on the line in Vale's statement where you asked to go home. The two
+of you remember it together: waiting in this room for a witness who was locked out.
+You take its hand. It folds into your shadow, and for the first time since 1947 you
+are whole.
+The candles go out. In the silence, you hear your own breathing where the voice used
+to be. The air suddenly smells like rain and grass—ordinary, living air. You're free.
+At the gates, you unfold Vale's statement. Below her signature you write the name you
+remember, and beneath it, what they did after you said no. This time there will be a
+copy outside Blackwood.
+Score: 68 of 68 points, in 147 moves.
+Rank: Sanitarium Survivor.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Sanitarium Gate
+~~~~~~~~~~~~~~~
+> opening
+For three weeks the same dream has woken you before dawn: a pair of iron gates, a dead
+oak full of silent crows, and a voice in a dark building asking you to remember.
+Tonight you found the place at the end of a forest road, a sanitarium that has stood
+empty for longer than anyone in the village can say. You told no one you were coming.
+The gates were already open.
+
+Sanitarium
+Studio Null, 2024
+Release 1
+
+Sanitarium Gate
+You are standing at the gates of Blackwood Sanitarium. The rusted iron gates hang
+open. A brass plaque has worked loose at one corner. Crows crowd the dead oak beside
+it without making a sound. The gravel path enters the building north, under rows of
+black windows. The old service road goes south to a ticket lodge.
+
+Sanitarium Entrance Hall
+~~~~~~~~~~~~~~~~~~~~~~~~
+> north
+You are in the entrance hall of the sanitarium. Half of the grand staircase has fallen
+in, and the plaster dust on the floor shows no footprints but yours. Black mold has
+crept up the peeling wallpaper. Reception is to the west, and the patient ward lies to
+the east. A sagging door stands half-open to the north, narrow stairs go down to the
+basement, and the gates are back to the south.
+
+Reception Room
+~~~~~~~~~~~~~~
+> west
+This is the old reception room, cramped and smelling of wet paper. A dusty oak desk
+stands in front of a row of filing cabinets whose drawers hang open like mouths. Damp
+papers cover the floor, and something glints among them. In the cold fireplace, a
+bird's nest sits on a bed of old ashes. The records annex is north, and the entrance
+hall is back to the east.
+
+> examine scattered papers
+You sift through admission forms and invoices pulped by damp. Beneath them lies a
+small brass key, cold to the touch.
+
+Records Annex
+~~~~~~~~~~~~~
+> north
+This is the records annex. Damp has lifted one corner of a transfer slip. A routing
+board hangs low enough to read from a wheelchair. Intake is north, the reading room
+east, and reception south.
+
+> read routing board
+The board gives the order in which staff filed things: admission reference in the
+ledger, ward receipt in the index. Any paper the director disputed went to the reading
+room. Someone has underlined 'retain a copy'.
+
+Intake Office
+~~~~~~~~~~~~~
+> north
+This is the intake office. The admission ledger has swollen until its covers barely
+meet. The index room is east and the records annex is south.
+
+> read admission ledger
+The ledger lists hundreds of dates. Some entries have triangles beside them instead of
+names. You need a transfer reference to know which one to follow.
+
+Index Room
+~~~~~~~~~~
+> east
+You are in the index room. The card index smells of cedar and damp wool. Its dividers
+are filed under words, instead of numbers or names. Intake is west and the reading
+room south.
+
+> search card index
+You try the patient numbers and dates. Neither is a heading. A ward receipt would have
+been filed under the alias in the admission ledger.
+
+Reading Room
+~~~~~~~~~~~~
+> south
+This is the staff reading room. The reading blotter lies flat except for a raised seam
+along one edge. The index room is north, the records annex west, and the operating
+theater south.
+
+> search reading blotter
+The seam lifts. A sheet of carbon paper has been tucked under the blotter. It is a
+copy of an order.
+
+Operating Theater
+~~~~~~~~~~~~~~~~~
+> south
+You are in the old operating theater. Empty tiers of wooden benches rise in a ring
+around a stained operating table, which waits under a dead lamp with its instrument
+trays beside it. The air still smells faintly of carbolic. A metal cabinet stands
+beside the tiers, its door slightly ajar. The reading room is north. The sagging door
+to the south leads back to the entrance hall.
+
+> examine metal cabinet
+You ease the cabinet door wide on its stiff hinges. The shelves hold rusted medical
+instruments, and among them a scalpel and a bottle.
+
+Patient Ward
+~~~~~~~~~~~~
+> east
+This is the patient ward, a long room lined with rusted bed frames. Tattered curtains
+hang between them, and broken glass crunches under your feet. A child's crayon drawing
+is pinned to the nearest frame. At the far end, a heavy door is bound shut with chains
+and a leather strap. The entrance hall is back to the west.
+
+> examine thick chains
+The iron chain hangs slack: the padlock has rusted through. What holds the handles
+together is a leather restraint strap, stiff with age and pulled tight around them. A
+narrow blade could slip beneath it.
+
+Morgue
+~~~~~~
+> north
+This is the morgue, colder than any room above it, a cold that bites at your fingers.
+A steel dissection table stands in the middle of the floor, and banks of refrigerated
+drawers line the room on both sides. A faint glow leaks from the edge of one drawer.
+The only way out is back south to the ward.
+The shadows seem to flicker and move of their own accord.
+A voice, barely audible, rasps: “help... me...”
+
+> examine refrigerated drawers
+The refrigeration units line both walls. Most drawers are empty or hold only bones.
+You pull out the one left ajar: inside, a vial of glowing serum gives off an eerie
+luminescence.
+
+Basement Stairs
+~~~~~~~~~~~~~~~
+> down
+You are on a narrow stone staircase that runs from the hall down into the basement.
+Every step is wet, and each one is colder than the last. From somewhere below comes a
+slow, steady dripping. The stairs climb up to the entrance hall and go on down to the
+basement corridor.
+
+Basement Corridor
+~~~~~~~~~~~~~~~~~
+> down
+This is the basement corridor, low and dim, with rusty pipes running the length of the
+ceiling. One pipe ends in a big wheel valve, and cold water drips from the rust. Stone
+stairs climb up toward the hall. The smell of coal smoke comes from the boiler room to
+the east, and the stores lie to the west. To the north the floor slopes down out of
+the light, toward the sound of water dripping into something deep.
+
+Storage Room
+~~~~~~~~~~~~
+> west
+This is a storage room, small and sour-smelling. Sagging wooden shelves stand on every
+side, heaped with grey, damp linen. Water has crept up the lowest shelves and left a
+dark tide line on the wood. The basement corridor is back to the east.
+
+> examine sagging shelves
+You search through the shelves. Beneath the sour linen, rust has eaten through most of
+the equipment. Among the debris, you find a lantern and a medical bag and some old
+medical records.
+
+Boiler Room
+~~~~~~~~~~~
+> east
+This is the boiler room, thick with the old smells of tar and sulphur. Coal dust and
+soot lie black over everything. A huge iron boiler squats at the back of the room,
+stone cold. A coal bin stands beside it, and a workbench stands across from it. The
+only way out is back west to the corridor.
+
+> examine iron boiler
+The boiler is a hulking iron beast. Its open firebox is black with soot and empty of
+usable fuel. A coal shovel leans inside its mouth.
+
+Flooded Chamber
+~~~~~~~~~~~~~~~
+> north
+You are in a vast, flooded chamber. Black water covers the floor to your ankles, so
+cold it aches, and every sound you make comes back from the dark. In the east wall, a
+metal door is corroded shut in its frame. The way north narrows into the dark, and the
+basement corridor is back to the south.
+
+Hydrotherapy Room
+~~~~~~~~~~~~~~~~~
+> east
+This is the hydrotherapy room. A row of stained porcelain tubs runs down the middle,
+each with a cracked rubber hose hanging above it, and the white tiles are streaked
+with rust. Across the room, water runs down a medicine cabinet where its frost has
+melted. The linen landing is east, and the flooded chamber is west.
+
+Linen Landing
+~~~~~~~~~~~~~
+> east
+This is the linen landing. The old smell of hot cotton still hangs in the air. A
+service tag swings in the draft from the switchroom to the north. Hydrotherapy is back
+west.
+
+> read service tag
+The tag tells laundry staff to keep clear of the north switchroom. The service hatch
+there is tied to the return selector. Only the wing's ward receipt tells staff which
+setting will release it.
+
+Service Switchroom
+~~~~~~~~~~~~~~~~~~
+> north
+This is the service switchroom. The return selector clicks slightly whenever the pipes
+shudder. A service hatch is shut in the east wall. The linen landing is back south.
+
+> read ward receipt
+ASH was sent to the chapel with the witness return set to HOLD. Vale has scratched an
+instruction on the back: 'Switchroom beyond hydrotherapy. Turn the return selector one
+click back from HOLD, then open the service hatch. Follow the return line.' The seal
+on the receipt names Mordecai as the person who received the patient.
+
+Cable Gallery
+~~~~~~~~~~~~~
+> east
+This is the cable gallery. An enamel junction label hangs above a monitor lever. You
+can hear the hospital pipes clearly here and almost nothing else. The listening room
+is north, and the service switchroom is through the hatch to the west.
+
+> read enamel junction label
+A warning on the junction label reads: 'Return feeds the chapel by default. For
+witness playback, pull the monitor lever and turn the reel in the listening room.'
+Someone has worn the word 'chapel' almost away with a thumbnail.
+
+Listening Room
+~~~~~~~~~~~~~~
+> north
+You are in a narrow listening room. When you shift your weight, the floor makes no
+sound. A witness reel sits ready to turn. The cable gallery is back south.
+
+Isolation Ward
+~~~~~~~~~~~~~~
+> north
+This is the isolation ward, a narrow hall lined with heavy cell doors, each with a
+small barred window. Between the doors, thousands of scratches have been cut by
+fingernails, row upon row. Your lantern light shakes on them. One set of scratches
+stops at shoulder height; the next begins lower, as if the hand that made it had slid
+down the wall. To the north lies a room of scorched concrete, and the flooded chamber
+is back to the south.
+
+> read wall scratches
+Among the chaos of scratches, you can make out words: “HELP ME” “NO MORE” “PLEASE”.
+The largest message reads: “PATIENT 189 STILL ALIVE IN THE CHAPEL”. And then, in a
+corner, smaller and more recent: the date “1947” and a single word—“remember”—carved
+with unusual precision.
+
+Electroshock Theater
+~~~~~~~~~~~~~~~~~~~~
+> north
+You are in the electroshock theater, a bare room of scorched concrete that still
+smells faintly of burning. In the middle, a metal chair is bolted to the floor, facing
+a machine of dials and electrodes. Stone stairs climb east toward an observation deck,
+and a heavy door stands ajar to the west, on a padded cell. The isolation ward is back
+to the south.
+
+Padded Cell
+~~~~~~~~~~~
+> west
+This is a padded cell, hardly wider than your outstretched arms. The padding on the
+walls is torn and rotting, and in places dark writing shows through the splits. The
+air is damp and sour. The heavy door to the east is the only way out, back to the
+electroshock theater.
+A straitjacket lies unbuckled on the floor, as if someone had only just slipped out of
+it.
+
+> examine strait straitjacket
+A heavy canvas straitjacket with multiple leather buckles and straps. Dark stains
+cover the fabric. On the collar—a name tag, the ink nearly faded. You can make out a
+few letters, a date. The handwriting seems... familiar.
+
+Observation Deck
+~~~~~~~~~~~~~~~~
+> east
+You are on the observation deck, a long, narrow room where the doctors once watched
+their treatments. A one-way mirror fills one side of it, and a narrow desk runs
+beneath it, worn smooth along its edge. Stone stairs lead down to the west, a door
+north opens into the administrative wing, and a maintenance ladder goes up to an
+examination annex.
+A clinical logbook lies open on the desk, as if the last observer had only stepped
+out.
+
+Administrative Wing
+~~~~~~~~~~~~~~~~~~~
+> north
+This is the administrative wing, and it smells of damp paper and old ink. Filing
+cabinets lie overturned on their sides, and loose papers have spilled from them across
+the floor like dirty snow. The director’s office is to the east and the staff quarters
+to the north. The observation deck is back to the south.
+
+> read scattered papers
+You sort through the papers. Most are mundane: supply orders, staff schedules,
+building maintenance. One memo catches your eye: “All staff reminded - Subject 189 is
+NOT to be released under any circumstances. Chapel is OFF LIMITS.”
+
+Director's Office
+~~~~~~~~~~~~~~~~~
+> east
+This is the director's office, the only room in the building that still looks cared
+for. A massive dark desk stands on a worn rug, its wood polished to a shine, and the
+damp has not been allowed to touch it. Above it hangs a portrait of Dr. Mordecai,
+whose painted eyes seem to follow you. The felt-lined door to the west leads back to
+the administrative wing.
+
+> examine massive desk
+The dark wood is polished to a shine. Empty folders and pens fill the drawers. A row
+of medical texts lines the back of the desk. One red tome has no title.
+
+Staff Quarters
+~~~~~~~~~~~~~~
+> north
+These are the staff quarters, where the night nurses slept between their rounds.
+Narrow iron beds stand in two rows, stripped down to their springs, and a bank of
+dented lockers leans crookedly at the far end. The cafeteria is west, the night office
+east, and the administrative wing south. A set of worn stairs goes up to the laundry
+porch.
+
+Cafeteria
+~~~~~~~~~
+> west
+This is the staff cafeteria. A long serving counter runs down one side under a grey
+skin of dust, and the chairs are stacked upside down on the tables, as if someone
+meant to come back and mop. A wooden door with a cracked pane leads north into the
+garden, and the staff quarters are back to the east.
+A small brass service bell sits on the counter.
+
+Overgrown Garden
+~~~~~~~~~~~~~~~~
+> north
+You are in an overgrown garden behind the sanitarium. Dead roses and waist-high weeds
+have swallowed the paths, and broken stone benches lie tipped among them. Over it all,
+a dead oak holds up its bare branches. At the end of a barely visible path to the
+north stands a small stone chapel. Its oak door is held shut by a heavy iron lock. A
+closed shutter stands in the east wall. The cafeteria is back to the south. Stone
+steps go down to the lower garden, beside a painted sundial.
+
+Night Office
+~~~~~~~~~~~~
+> east
+This is the night office. A shift roster curls back on itself, and the edges of a duty
+notebook are dark from use. The testimony room is north, and the staff quarters are
+west.
+
+> read duty notebook
+Vale wrote: 'If I disappear from the roster, I still signed the statement. Match my
+correction on the carbon order against the voice on the reel. The register in the next
+room has a row for each phrase. I never wrote the phrases here.'
+
+Testimony Room
+~~~~~~~~~~~~~~
+> north
+You are in the testimony room. The witness register lies open, its outer pages curled
+from the damp. A latched shutter closes off the garden to the west. The night office
+is south.
+
+> search witness register
+There are two TWO SETS entries. The shift roster in the night office would identify
+which Vale was on duty.
+
+Chapel
+~~~~~~
+> north
+You are inside the chapel. Rows of rotting pews face a stone altar, and green candles
+burn all around it with flames that give no warmth. The light makes your own hands
+look dead.
+Something is standing at the altar, perfectly still. The garden is back outside to the
+south.
+
+> examine wooden pews
+The pews are ancient and rotting. Strange symbols are carved into the wood—symbols
+that hurt to look at. From the front pew you can just see a wooden box tucked under
+the altar.
+Patient 189's gaze sharpens. Something you uncovered elsewhere has reached it;
+recognition flickers behind the green light.
+
+Ticket Lodge
+~~~~~~~~~~~~
+> south
+The old road widens under a pitched ticket roof. A stamped brass rail runs through the
+little hatch. Paths: east to Vehicle Wash; south to Waiting Shelter; north to
+Sanitarium Gate.
+
+> examine brass rail
+The rail has been polished where hundreds of coins would pass over it. One letter
+remains dark.
+
+Vehicle Wash
+~~~~~~~~~~~~
+> east
+The wash drain has gathered leaves in the exact shape of a wheel. A metal trough is
+welded to the side. Paths: west to Ticket Lodge; east to Covered Walk; south to Lamp
+Niche.
+
+> examine metal trough
+The sloping base of the trough ends in a seam that will lift.
+
+Waiting Shelter
+~~~~~~~~~~~~~~~
+> south
+There is room to turn a wheelchair between the seats. The nearer oak bench has a
+handspan of bare wood at one end. Paths: east to Lamp Niche; north to Ticket Lodge;
+south to Porter's Booth.
+
+> examine oak bench
+One end of the front bench has been carved with a shallow cup just large enough for a
+walking stick.
+
+Covered Walk
+~~~~~~~~~~~~
+> east
+A canvas hood has caught on a rusty hook high enough for a conductor's hand. Paths:
+west to Vehicle Wash; south to Stile Yard.
+
+> examine canvas hood
+The hood swung forward to keep rain off the ticket checker. It can be drawn clear.
+
+Lamp Niche
+~~~~~~~~~~
+> south
+Soot marks a long rectangle above a square glass lantern. Paths: west to Waiting
+Shelter; east to Stile Yard; north to Vehicle Wash.
+
+> examine glass lantern
+The lantern has a thumb catch where fresh wick could be fed through.
+
+Stile Yard
+~~~~~~~~~~
+> south
+The upright of the boundary stile is smooth except for an iron counter set into the
+wood. Paths: west to Lamp Niche; north to Covered Walk; south to Boundary Bell.
+
+> examine iron counter
+The counter records transfers, not admissions. Three figures have been punched in by
+hand.
+
+Porter's Booth
+~~~~~~~~~~~~~~
+> south
+A small book sits open under a stone to keep its pages down. Paths: east to Stable
+Store; north to Waiting Shelter; south to Wood Pile.
+
+> examine small book
+The left columns are times. Next to them someone has sketched where the vans waited.
+
+Boundary Bell
+~~~~~~~~~~~~~
+> south
+Buddleia has grown into the mouth of the boundary bell, and long fingers of it brush
+the clapper in the wind. Paths: west to Stable Store; north to Stile Yard; northeast
+to Wood Pile.
+
+> examine boundary bell
+The bell hangs over the last stretch of wall. The tongue is barely clear of the
+budding branch.
+
+Stable Store
+~~~~~~~~~~~~
+> east
+Someone left a coil of string on the peg that has a dent beneath it. Paths: west to
+Porter's Booth; east to Boundary Bell; down to Sewing Room.
+You can reach an iron tag here.
+
+> examine iron tag
+This tag says HOLD FOR SISTER. One corner bears a triangle impressed by a tracing
+press.
+
+Wood Pile
+~~~~~~~~~
+> south
+Lengths of rain-dark timber lie under the narrow overhang, held clear of the ground by
+a wooden block. Paths: north to Porter's Booth; southwest to Boundary Bell; down to
+Back Wall.
+
+> examine wooden block
+The bottom block was cut from the old gatepost; a different stain appears at one edge.
+
+Sewing Room
+~~~~~~~~~~~
+> down
+Three pedal grooves mark the floor. At the nearest table, a wooden frame holds a
+single blank tab. Paths: west to Dye Room; south to Repair Alcove; up to Stable Store.
+
+> examine wooden frame
+The wooden frame holds a strip of patient labels, each one long enough for a name.
+
+Back Wall
+~~~~~~~~~
+> down
+Near the ivied boundary the middle of a wooden brace has gone white from handling.
+Paths: north to Night Shelter; southwest to Tin Shed; up to Wood Pile.
+
+> examine wooden brace
+Fingerprints on the brace cover only the middle strip, not the nails.
+
+Dye Room
+~~~~~~~~
+> west
+Water has dried white around the mouth of a green vat. Paths: west to Laundry Porch;
+east to Sewing Room.
+
+> examine green vat
+The green deposit has formed around a dry bloom of leaves, not the ring the dye would
+have made.
+
+Laundry Porch
+~~~~~~~~~~~~~
+> west
+A scrap of dry shirting lies stiff across a bent peg. Paths: east to Dye Room; south
+to Press Room; down to Staff Quarters.
+
+> examine bent peg
+The peg is bent toward the passage to the sewing room.
+
+Press Room
+~~~~~~~~~~
+> south
+The treadle of a narrow press has been pinned halfway to the floor, leaving its jaws
+open. Paths: east to Ironing Bay; north to Laundry Porch; south to Soap Vault.
+
+> examine narrow press
+The press accepts a removable departure token against one nicked corner. You could
+mark a copy without using the original ledger.
+
+Repair Alcove
+~~~~~~~~~~~~~
+> south
+Two straight pins and a sampler lie beside a needlework stool. The stool has a red
+cushion. Paths: west to Ironing Bay; north to Sewing Room; south to Drying Rig.
+
+> examine red cushion
+A little bag was stitched onto the back of the cushion so it could be unpicked without
+ruining the seat.
+
+Ironing Bay
+~~~~~~~~~~~
+> east
+A crease in the white cloth follows a dead-straight line of salt. Paths: west to Press
+Room; east to Repair Alcove; south to Button Shop.
+
+> examine white cloth
+The wool side was turned out, though nothing about it would help a press.
+
+Soap Vault
+~~~~~~~~~~
+> south
+An empty soap rack casts a pale ladder down the bricks. A twisted iron mould blocks
+the drain. Paths: east to Button Shop; north to Press Room; south to Lockers Landing.
+
+> examine iron mould
+The mould is made of heavy iron. Its lozenge stamp is missing one point.
+
+Button Shop
+~~~~~~~~~~~
+> south
+A little frame for taking impressions sits among rings sorted by size. Paths: west to
+Soap Vault; east to Drying Rig; north to Ironing Bay.
+You can reach a brass button here.
+
+> examine brass button
+The button has been flattened to fit beneath a tight sleeve. It has two incised lines,
+like a split V.
+
+Drying Rig
+~~~~~~~~~~
+> south
+Iron arms open from the wall like ribs. A canvas proof hangs on their outermost hook.
+Paths: west to Button Shop; north to Repair Alcove; northeast to Lockers Landing.
+
+> examine canvas proof
+It is a copy of the release tally, made before the original was filed.
+
+Lockers Landing
+~~~~~~~~~~~~~~~
+> south
+Warm air from the lower doors has warped a thin bent panel outward. Paths: north to
+Soap Vault; southwest to Drying Rig; up to Hearing Corridor.
+
+> examine bent panel
+One corner is bent for prying. A thread from the groove runs into the crease.
+
+Hearing Corridor
+~~~~~~~~~~~~~~~~
+> up
+The wall in this part of the corridor is covered in white plaster buttons and fitted
+with a speaking tube. Paths: west to Examination Annex; east to Lens Room; down to
+Lockers Landing.
+
+> examine speaking tube
+The tube branches just before a sound trap built into the stair wall.
+
+Examination Annex
+~~~~~~~~~~~~~~~~~
+> west
+The long examination bench has a generous window. Even so, someone fitted it with a
+metal hood to concentrate light. Paths: east to Hearing Corridor; south to Proof
+Chamber; down to Observation Deck.
+
+> examine metal hood
+The lamp hood has a scale, but no bulb. The numbers mark distance from a face.
+
+Proof Chamber
+~~~~~~~~~~~~~
+> south
+A head clamp stands at arm's reach beside a round soft leather rest. Paths: east to
+Negative Store; north to Examination Annex; south to Trace Alcove.
+
+> examine leather rest
+The head rest has been patched with a gentle layer of felt to meet someone smaller
+than the clamp.
+
+Lens Room
+~~~~~~~~~
+> east
+A broad ruled frame holds a single glass lens that does not fit any other holder.
+Paths: west to Hearing Corridor; south to Film Bath.
+
+> examine glass lens
+The lens has two small stops. A pull on the fitted hood uncovers a line of primer.
+
+Film Bath
+~~~~~~~~~
+> south
+Dry yellow rings circle a narrow tray on a warped granite ledge. Paths: west to
+Negative Store; north to Lens Room; south to Tang Landing.
+
+> examine narrow tray
+The little stirrer only reaches one side of the tray. Several scratches stop short of
+the end.
+
+Negative Store
+~~~~~~~~~~~~~~
+> east
+The black drawer is warped where its tongue meets the light-tight case. Paths: west to
+Proof Chamber; east to Film Bath.
+
+> examine black drawer
+A wide interlock is meant to let one drawer open while keeping the others shut.
+
+Trace Alcove
+~~~~~~~~~~~~
+> south
+The floor gives slightly in front of a hinged green board painted spring green. Paths:
+east to Still Room; north to Proof Chamber; south to Sealed Records.
+
+> examine green board
+The board is hinged between the poured floor and the older wall. The small curve in
+pencil survives where the paper was tucked.
+
+Tang Landing
+~~~~~~~~~~~~
+> south
+There is a silence here unfamiliar after the pipework. A little clip suspends an iron
+wire. Paths: west to Still Room; north to Film Bath; northeast to Sealed Records.
+
+> examine iron wire
+The coil is stretched just tight enough to respond to a light knock.
+
+Still Room
+~~~~~~~~~~
+> east
+Dry air slips from the close-fitting cabinet where instruments once cooled. Someone
+has clipped a warm card to its handle. Paths: west to Trace Alcove; east to Tang
+Landing.
+
+> examine warm card
+The scale is marked twice, once in degrees and again in elapsed breaths.
+
+Sealed Records
+~~~~~~~~~~~~~~
+> south
+Two shelves remain. The high one carries a fat torn sleeve, crushed once across the
+middle. Paths: north to Trace Alcove; southwest to Tang Landing; up to Evening Room.
+
+> examine torn sleeve
+A proof is filed loose without its carrier. The slanted tear would match an old
+photograph.
+
+Evening Room
+~~~~~~~~~~~~
+> up
+A grate stands out from the adjacent bare walls. A white holder rests on the warm side
+of it. Paths: west to Letter Bench; north to Seed House; south to Tin Shed; down to
+Sealed Records.
+
+> examine white holder
+The little ceramic holder has two handles to let it be passed without touching hot
+metal.
+
+Letter Bench
+~~~~~~~~~~~~
+> west
+Under cover of a slat, a black line of old letters crosses the back of the bench.
+Paths: west to Rain Court; east to Evening Room.
+You can reach a yellow envelope here.
+
+> examine yellow envelope
+A room number appears where the return address should be. Only a patient's initials
+were allowed on the outer face.
+
+Rain Court
+~~~~~~~~~~
+> west
+An iron chain hangs from the short rain pipe, its old lead collar splashed over the
+masonry. Paths: east to Letter Bench; north to Sundial Walk; south to Night Shelter.
+
+> examine iron chain
+The chain is knotted at a height that can be reached with a short arm.
+
+Sundial Walk
+~~~~~~~~~~~~
+> north
+An ivy leaf lies dry on one wide stone. A carved sundial stands crooked beside it.
+Paths: east to Cloister Seat; south to Rain Court; up to Overgrown Garden.
+
+> examine carved sundial
+The dial plate rotates on a small brass pin. There are no graduated hours.
+
+Cloister Seat
+~~~~~~~~~~~~~
+> east
+Dark chalk shows beneath the wooden seat. The writing faces the underside, sheltered
+from the rain. Paths: west to Sundial Walk; east to Seed House.
+
+> examine wooden seat
+Most chalk would wipe straight off. This line is protected below the rounded edge.
+
+Seed House
+~~~~~~~~~~
+> east
+Seed cups stand in a green tray under the last intact pane of the roof. Paths: west to
+Cloister Seat; south to Evening Room.
+
+> examine green tray
+The half lid covers the dry end of the tray. A folded sleeve catches in its closing
+lip.
+
+Night Shelter
+~~~~~~~~~~~~~
+> south
+A pencil is fixed to a wooden board with string long enough for a child to reach it.
+Paths: east to Chapel Path; north to Rain Court; south to Back Wall.
+
+> examine wooden board
+Most entries are only first names. The holes in the lower margin are meant for a
+release copy.
+
+Tin Shed
+~~~~~~~~
+> south
+Wind draws a rake handle across the rusty latch of a low door. Paths: west to Chapel
+Path; north to Evening Room; northeast to Back Wall.
+
+> examine rusty latch
+A heavy little pin has held the latch crooked. It would lift if pulled toward the
+outer rim.
+
+Chapel Path
+~~~~~~~~~~~
+> east
+A pool of dry bright patches interrupts a line of dark ivy. The garden hitch is easy
+to miss behind its post. Paths: west to Night Shelter; east to Tin Shed.
+
+> examine garden hitch
+The knot is split so that one side can be opened without disturbing the other.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  books/blackwood-horror/test/test_walkthrough_expansion.lua
+  books/blackwood-horror/test/test_walkthrough_regressions.lua
+  books/blackwood-horror/test/test_walkthrough_story.lua

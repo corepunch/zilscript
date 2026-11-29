@@ -55,6 +55,7 @@
 ; === ROOMS ===
 
 <ROOM ASHWORTH-MANOR-GATE
+ (SOUTH TO LH-FOG-LANDING)
       (IN ROOMS)
       (DESC "Ashworth Manor Gate")
       (ACTION GATE-FCN)
@@ -116,6 +117,7 @@
       (GLOBAL POTS HEARTH SERVANT-BELL DRAWER KETTLE FOG)>
 
 <ROOM GARDEN
+ (DOWN TO LH-LOWER-WALL)
       (IN ROOMS)
       (DESC "Garden")
       (ACTION GARDEN-FCN)
@@ -153,6 +155,7 @@
       (GLOBAL STONE-WALLS COBWEBS DUST FOG)>
 
 <ROOM PANTRY
+ (UP TO LH-WOMEN-S-LANDING)
       (IN ROOMS)
       (DESC "Pantry")
       (ACTION PANTRY-FCN)
@@ -988,3 +991,690 @@
     (FLAGS NDESCBIT) (INTERACTIONS "")
     (TEXT "A small greenhouse stands at the north end of the garden. Its panes are misted from the warmth inside.")
     (ACTION GARDEN-GREENHOUSE-F)>
+
+; === Playable expansion districts ===
+
+; === RIVER LANDING ===
+
+<ROOM LH-FOG-LANDING
+ (IN ROOMS) (DESC "Fog Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A lantern broken by frosted ribs throws black stripes across the landing rail. Paths: east to Bonded Steps; south to Mooring Quay; north to Ashworth Manor Gate.")
+ (EAST TO LH-BONDED-STEPS)
+ (SOUTH TO LH-MOORING-QUAY)
+ (NORTH TO ASHWORTH-MANOR-GATE)>
+
+<OBJECT LH-FOG-LANDING-PROP
+ (IN LH-FOG-LANDING) (DESC "striped lantern") (SYNONYM LANTERN) (ADJECTIVE STRIPED)
+ (FLAGS NDESCBIT TURNBIT) (ACTION LH-FOG-LANDING-PROP-F)>
+
+<ROOM LH-BONDED-STEPS
+ (IN ROOMS) (DESC "Bonded Steps") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The landing steps widen under a dry little box marked in six places along its edge. Paths: west to Fog Landing; east to Bough Ferry; south to Coal Ramp.")
+ (WEST TO LH-FOG-LANDING)
+ (EAST TO LH-BOUGH-FERRY)
+ (SOUTH TO LH-COAL-RAMP)>
+
+<OBJECT LH-BONDED-STEPS-PROP
+ (IN LH-BONDED-STEPS) (DESC "toll box") (SYNONYM BOX) (ADJECTIVE TOLL)
+ (FLAGS NDESCBIT) (ACTION LH-BONDED-STEPS-PROP-F)>
+
+<ROOM LH-BOUGH-FERRY
+ (IN ROOMS) (DESC "Bough Ferry") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Lamps shine through tarred oar blades pulled up in a loose rack. Paths: west to Bonded Steps; south to Candle Dock; up to Delivery Stair.")
+ (WEST TO LH-BONDED-STEPS)
+ (SOUTH TO LH-CANDLE-DOCK)
+ (UP TO LH-DELIVERY-STAIR)>
+
+<OBJECT LH-BOUGH-FERRY-PROP
+ (IN LH-BOUGH-FERRY) (DESC "oar rack") (SYNONYM RACK) (ADJECTIVE OAR)
+ (FLAGS NDESCBIT) (ACTION LH-BOUGH-FERRY-PROP-F)>
+
+<ROOM LH-MOORING-QUAY
+ (IN ROOMS) (DESC "Mooring Quay") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A leather binding holds the first page of a narrow quartz-faced timetable. Paths: east to Coal Ramp; north to Fog Landing; south to Winch Bank.")
+ (EAST TO LH-COAL-RAMP)
+ (NORTH TO LH-FOG-LANDING)
+ (SOUTH TO LH-WINCH-BANK)>
+
+<OBJECT LH-MOORING-QUAY-PROP
+ (IN LH-MOORING-QUAY) (DESC "ferry sheet") (SYNONYM SHEET) (ADJECTIVE FERRY)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-MOORING-QUAY-PROP-F)>
+
+<ROOM LH-COAL-RAMP
+ (IN ROOMS) (DESC "Coal Ramp") (FLAGS RLANDBIT ONBIT)
+ (LDESC "At the head of a dark ramp a low lug projects just far enough to catch cloth. Paths: west to Mooring Quay; east to Candle Dock; north to Bonded Steps.")
+ (WEST TO LH-MOORING-QUAY)
+ (EAST TO LH-CANDLE-DOCK)
+ (NORTH TO LH-BONDED-STEPS)>
+
+<OBJECT LH-COAL-RAMP-PROP
+ (IN LH-COAL-RAMP) (DESC "iron lug") (SYNONYM LUG) (ADJECTIVE IRON)
+ (FLAGS NDESCBIT) (ACTION LH-COAL-RAMP-PROP-F)>
+
+<ROOM LH-CANDLE-DOCK
+ (IN ROOMS) (DESC "Candle Dock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A little candle is fixed behind a perforated notice case. The brightest hole falls just off its hour mark. Paths: west to Coal Ramp; north to Bough Ferry; south to Strand Office.")
+ (WEST TO LH-COAL-RAMP)
+ (NORTH TO LH-BOUGH-FERRY)
+ (SOUTH TO LH-STRAND-OFFICE)>
+
+<OBJECT LH-CANDLE-DOCK-PROP
+ (IN LH-CANDLE-DOCK) (DESC "time case") (SYNONYM CASE) (ADJECTIVE TIME)
+ (FLAGS NDESCBIT) (ACTION LH-CANDLE-DOCK-PROP-F)>
+
+<ROOM LH-WINCH-BANK
+ (IN ROOMS) (DESC "Winch Bank") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A ring of hemp lint has collected underneath the wooden drum. Paths: east to Ticket Bench; north to Mooring Quay.")
+ (EAST TO LH-TICKET-BENCH)
+ (NORTH TO LH-MOORING-QUAY)>
+
+<OBJECT LH-WINCH-BANK-PROP
+ (IN LH-WINCH-BANK) (DESC "tow drum") (SYNONYM DRUM) (ADJECTIVE TOW)
+ (FLAGS NDESCBIT TURNBIT) (ACTION LH-WINCH-BANK-PROP-F)>
+
+<ROOM LH-TICKET-BENCH
+ (IN ROOMS) (DESC "Ticket Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A paving plate tilts against an upright wedge; the sheltered side is dry. Paths: west to Winch Bank; east to Strand Office.")
+ (WEST TO LH-WINCH-BANK)
+ (EAST TO LH-STRAND-OFFICE)>
+
+<OBJECT LH-TICKET-BENCH-PROP
+ (IN LH-TICKET-BENCH) (DESC "ferry ticket") (SYNONYM TICKET) (ADJECTIVE FERRY)
+ (FDESC "You can reach a ferry ticket here.") (FLAGS TAKEBIT) (ACTION LH-TICKET-BENCH-PROP-F)>
+
+<ROOM LH-STRAND-OFFICE
+ (IN ROOMS) (DESC "Strand Office") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A receipt binder lies weighted under a bent quill that was tied to its ring. Paths: west to Ticket Bench; north to Candle Dock; down to Coach Mouth.")
+ (WEST TO LH-TICKET-BENCH)
+ (NORTH TO LH-CANDLE-DOCK)
+ (DOWN TO LH-COACH-MOUTH)>
+
+<OBJECT LH-STRAND-OFFICE-PROP
+ (IN LH-STRAND-OFFICE) (DESC "receipt binder") (SYNONYM BINDER) (ADJECTIVE RECEIPT)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-STRAND-OFFICE-PROP-F)>
+
+; === THE FAR COACH ROAD ===
+
+<ROOM LH-COACH-MOUTH
+ (IN ROOMS) (DESC "Coach Mouth") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The cobbles at the bend are rubbed bright around two square turning marks. Paths: east to Night Coach Yard; south to Mews Blind; up to Strand Office.")
+ (EAST TO LH-NIGHT-COACH-YARD)
+ (SOUTH TO LH-MEWS-BLIND)
+ (UP TO LH-STRAND-OFFICE)>
+
+<OBJECT LH-COACH-MOUTH-PROP
+ (IN LH-COACH-MOUTH) (DESC "turning stone") (SYNONYM STONE) (ADJECTIVE TURNING)
+ (FLAGS NDESCBIT) (ACTION LH-COACH-MOUTH-PROP-F)>
+
+<ROOM LH-NIGHT-COACH-YARD
+ (IN ROOMS) (DESC "Night Coach Yard") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The only coach still under cover has an open frame where its plate should be. Paths: west to Coach Mouth; east to Wheel Loft; up to Marrow Stall.")
+ (WEST TO LH-COACH-MOUTH)
+ (EAST TO LH-WHEEL-LOFT)
+ (UP TO LH-MARROW-STALL)>
+
+<OBJECT LH-NIGHT-COACH-YARD-PROP
+ (IN LH-NIGHT-COACH-YARD) (DESC "tarred footboard") (SYNONYM FOOTBOARD) (ADJECTIVE TARRED)
+ (FLAGS NDESCBIT) (ACTION LH-NIGHT-COACH-YARD-PROP-F)>
+
+<ROOM LH-WHEEL-LOFT
+ (IN ROOMS) (DESC "Wheel Loft") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A wooden shoe has been pinned in the wall beside a marksman's stick. Paths: west to Night Coach Yard; south to Livery Counter.")
+ (WEST TO LH-NIGHT-COACH-YARD)
+ (SOUTH TO LH-LIVERY-COUNTER)>
+
+<OBJECT LH-WHEEL-LOFT-PROP
+ (IN LH-WHEEL-LOFT) (DESC "wheel shoe") (SYNONYM SHOE) (ADJECTIVE WHEEL)
+ (FLAGS NDESCBIT) (ACTION LH-WHEEL-LOFT-PROP-F)>
+
+<ROOM LH-MEWS-BLIND
+ (IN ROOMS) (DESC "Mews Blind") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A shutter has been shaped to expose one corner of the courtyard without showing who looks out. Paths: east to Tack Slip; north to Coach Mouth; south to Adjoining Forge.")
+ (EAST TO LH-TACK-SLIP)
+ (NORTH TO LH-COACH-MOUTH)
+ (SOUTH TO LH-ADJOINING-FORGE)>
+
+<OBJECT LH-MEWS-BLIND-PROP
+ (IN LH-MEWS-BLIND) (DESC "slatted blind") (SYNONYM BLIND) (ADJECTIVE SLATTED)
+ (FLAGS NDESCBIT) (ACTION LH-MEWS-BLIND-PROP-F)>
+
+<ROOM LH-TACK-SLIP
+ (IN ROOMS) (DESC "Tack Slip") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Fresh straw in the narrow side passage smells of leather dressing. A cropped lead strap rests on its hook. Paths: west to Mews Blind; east to Livery Counter; south to Horse Trough.")
+ (WEST TO LH-MEWS-BLIND)
+ (EAST TO LH-LIVERY-COUNTER)
+ (SOUTH TO LH-HORSE-TROUGH)>
+
+<OBJECT LH-TACK-SLIP-PROP
+ (IN LH-TACK-SLIP) (DESC "cropped bridle") (SYNONYM BRIDLE) (ADJECTIVE CROPPED)
+ (FLAGS NDESCBIT) (ACTION LH-TACK-SLIP-PROP-F)>
+
+<ROOM LH-LIVERY-COUNTER
+ (IN ROOMS) (DESC "Livery Counter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A broad half-height counter has only a pencil line where the delivery ledger used to lie. Paths: west to Tack Slip; north to Wheel Loft; south to Stable Passage.")
+ (WEST TO LH-TACK-SLIP)
+ (NORTH TO LH-WHEEL-LOFT)
+ (SOUTH TO LH-STABLE-PASSAGE)>
+
+<OBJECT LH-LIVERY-COUNTER-PROP
+ (IN LH-LIVERY-COUNTER) (DESC "night docket") (SYNONYM DOCKET) (ADJECTIVE NIGHT)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-LIVERY-COUNTER-PROP-F)>
+
+<ROOM LH-ADJOINING-FORGE
+ (IN ROOMS) (DESC "Adjoining Forge") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A hearth under the old forge vent holds a curled thin piece of iron where the fire would have been. Paths: east to Horse Trough; north to Mews Blind.")
+ (EAST TO LH-HORSE-TROUGH)
+ (NORTH TO LH-MEWS-BLIND)>
+
+<OBJECT LH-ADJOINING-FORGE-PROP
+ (IN LH-ADJOINING-FORGE) (DESC "hinge jig") (SYNONYM JIG) (ADJECTIVE HINGE)
+ (FLAGS NDESCBIT) (ACTION LH-ADJOINING-FORGE-PROP-F)>
+
+<ROOM LH-HORSE-TROUGH
+ (IN ROOMS) (DESC "Horse Trough") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The trough is treacherous with frost except for two pale strips of stone. Paths: west to Adjoining Forge; east to Stable Passage; north to Tack Slip.")
+ (WEST TO LH-ADJOINING-FORGE)
+ (EAST TO LH-STABLE-PASSAGE)
+ (NORTH TO LH-TACK-SLIP)>
+
+<OBJECT LH-HORSE-TROUGH-PROP
+ (IN LH-HORSE-TROUGH) (DESC "trough handle") (SYNONYM HANDLE) (ADJECTIVE TROUGH)
+ (FLAGS NDESCBIT) (ACTION LH-HORSE-TROUGH-PROP-F)>
+
+<ROOM LH-STABLE-PASSAGE
+ (IN ROOMS) (DESC "Stable Passage") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A little luggage chest is wedged above the floor, in the bow of an old cough of wind. Paths: west to Horse Trough; north to Livery Counter; south to Apothecary Front.")
+ (WEST TO LH-HORSE-TROUGH)
+ (NORTH TO LH-LIVERY-COUNTER)
+ (SOUTH TO LH-APOTHECARY-FRONT)>
+
+<OBJECT LH-STABLE-PASSAGE-PROP
+ (IN LH-STABLE-PASSAGE) (DESC "strap chest") (SYNONYM CHEST) (ADJECTIVE STRAP)
+ (FLAGS NDESCBIT) (ACTION LH-STABLE-PASSAGE-PROP-F)>
+
+; === THE MEDICINE BACKSHOPS ===
+
+<ROOM LH-APOTHECARY-FRONT
+ (IN ROOMS) (DESC "Apothecary Front") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A plain glass front gives just enough light to see a weighing frame on its shelf. Paths: east to Glazer's Bench; south to Bottle Rinse; north to Stable Passage.")
+ (EAST TO LH-GLAZER-S-BENCH)
+ (SOUTH TO LH-BOTTLE-RINSE)
+ (NORTH TO LH-STABLE-PASSAGE)>
+
+<OBJECT LH-APOTHECARY-FRONT-PROP
+ (IN LH-APOTHECARY-FRONT) (DESC "ounce weights") (SYNONYM WEIGHTS) (ADJECTIVE OUNCE)
+ (FLAGS NDESCBIT) (ACTION LH-APOTHECARY-FRONT-PROP-F)>
+
+<ROOM LH-GLAZER-S-BENCH
+ (IN ROOMS) (DESC "Glazer's Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A bowl of sugar sand stands under strips of cork ready to be cut. Paths: west to Apothecary Front; east to Glass Counter.")
+ (WEST TO LH-APOTHECARY-FRONT)
+ (EAST TO LH-GLASS-COUNTER)>
+
+<OBJECT LH-GLAZER-S-BENCH-PROP
+ (IN LH-GLAZER-S-BENCH) (DESC "cork gauge") (SYNONYM GAUGE GAGE) (ADJECTIVE CORK)
+ (FLAGS NDESCBIT TURNBIT) (ACTION LH-GLAZER-S-BENCH-PROP-F)>
+
+<ROOM LH-GLASS-COUNTER
+ (IN ROOMS) (DESC "Glass Counter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A high counter holds a strip of the label stock face down beside a low bell. Paths: west to Glazer's Bench; south to Cole's Office.")
+ (WEST TO LH-GLAZER-S-BENCH)
+ (SOUTH TO LH-COLE-S-OFFICE)>
+
+<OBJECT LH-GLASS-COUNTER-PROP
+ (IN LH-GLASS-COUNTER) (DESC "label stock") (SYNONYM STOCK) (ADJECTIVE LABEL)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-GLASS-COUNTER-PROP-F)>
+
+<ROOM LH-BOTTLE-RINSE
+ (IN ROOMS) (DESC "Bottle Rinse") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A copper trough under the drain is cut by three deep channels with nothing behind it. Paths: east to Dosage Room; north to Apothecary Front; south to Cork Cellar.")
+ (EAST TO LH-DOSAGE-ROOM)
+ (NORTH TO LH-APOTHECARY-FRONT)
+ (SOUTH TO LH-CORK-CELLAR)>
+
+<OBJECT LH-BOTTLE-RINSE-PROP
+ (IN LH-BOTTLE-RINSE) (DESC "copper trough") (SYNONYM TROUGH) (ADJECTIVE COPPER)
+ (FLAGS NDESCBIT) (ACTION LH-BOTTLE-RINSE-PROP-F)>
+
+<ROOM LH-DOSAGE-ROOM
+ (IN ROOMS) (DESC "Dosage Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A frame laid between two linseed boards keeps instructions in front of the balance. Paths: west to Bottle Rinse; east to Cole's Office.")
+ (WEST TO LH-BOTTLE-RINSE)
+ (EAST TO LH-COLE-S-OFFICE)>
+
+<OBJECT LH-DOSAGE-ROOM-PROP
+ (IN LH-DOSAGE-ROOM) (DESC "fact sheet") (SYNONYM SHEET) (ADJECTIVE FACT)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-DOSAGE-ROOM-PROP-F)>
+
+<ROOM LH-COLE-S-OFFICE
+ (IN ROOMS) (DESC "Cole's Office") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The little room smells of sawdust. A correspondence slot has a shallow keyed shape at its base. Paths: west to Dosage Room; north to Glass Counter; south to Bond Cell.")
+ (WEST TO LH-DOSAGE-ROOM)
+ (NORTH TO LH-GLASS-COUNTER)
+ (SOUTH TO LH-BOND-CELL)>
+
+<OBJECT LH-COLE-S-OFFICE-PROP
+ (IN LH-COLE-S-OFFICE) (DESC "order stub") (SYNONYM STUB) (ADJECTIVE ORDER)
+ (FDESC "You can reach an order stub here.") (FLAGS TAKEBIT) (ACTION LH-COLE-S-OFFICE-PROP-F)>
+
+<ROOM LH-CORK-CELLAR
+ (IN ROOMS) (DESC "Cork Cellar") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Flakes of red sealing wax have washed below a cork sorter that is still square to the wall. Paths: east to Sealer Annex; north to Bottle Rinse.")
+ (EAST TO LH-SEALER-ANNEX)
+ (NORTH TO LH-BOTTLE-RINSE)>
+
+<OBJECT LH-CORK-CELLAR-PROP
+ (IN LH-CORK-CELLAR) (DESC "sorter drum") (SYNONYM DRUM) (ADJECTIVE SORTER)
+ (FLAGS NDESCBIT TURNBIT) (ACTION LH-CORK-CELLAR-PROP-F)>
+
+<ROOM LH-SEALER-ANNEX
+ (IN ROOMS) (DESC "Sealer Annex") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A working taper sits cold in a little cup, set under a flat striking seal. Paths: west to Cork Cellar; east to Bond Cell.")
+ (WEST TO LH-CORK-CELLAR)
+ (EAST TO LH-BOND-CELL)>
+
+<OBJECT LH-SEALER-ANNEX-PROP
+ (IN LH-SEALER-ANNEX) (DESC "seal mould") (SYNONYM MOULD) (ADJECTIVE SEAL)
+ (FLAGS NDESCBIT) (ACTION LH-SEALER-ANNEX-PROP-F)>
+
+<ROOM LH-BOND-CELL
+ (IN ROOMS) (DESC "Bond Cell") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Iron bars stop well above the floor where a narrow tray could be passed into the keeping cage. Paths: west to Sealer Annex; north to Cole's Office; up to Rates Vestibule.")
+ (WEST TO LH-SEALER-ANNEX)
+ (NORTH TO LH-COLE-S-OFFICE)
+ (UP TO LH-RATES-VESTIBULE)>
+
+<OBJECT LH-BOND-CELL-PROP
+ (IN LH-BOND-CELL) (DESC "chemist ledger") (SYNONYM LEDGER) (ADJECTIVE CHEMIST)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-BOND-CELL-PROP-F)>
+
+; === THE CIVIL FILES ===
+
+<ROOM LH-RATES-VESTIBULE
+ (IN ROOMS) (DESC "Rates Vestibule") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The office entrance smells of wet blotting paper. A wide plate is let into the plaster beside an old hatch. Paths: east to Counter Office; south to Seal Press; down to Bond Cell.")
+ (EAST TO LH-COUNTER-OFFICE)
+ (SOUTH TO LH-SEAL-PRESS)
+ (DOWN TO LH-BOND-CELL)>
+
+<OBJECT LH-RATES-VESTIBULE-PROP
+ (IN LH-RATES-VESTIBULE) (DESC "district plate") (SYNONYM PLATE) (ADJECTIVE DISTRICT)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-RATES-VESTIBULE-PROP-F)>
+
+<ROOM LH-COUNTER-OFFICE
+ (IN ROOMS) (DESC "Counter Office") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A service counter divides the short end of the office. Dark wax has splashed across a wooden alphabet. Paths: west to Rates Vestibule; east to Copy Room.")
+ (WEST TO LH-RATES-VESTIBULE)
+ (EAST TO LH-COPY-ROOM)>
+
+<OBJECT LH-COUNTER-OFFICE-PROP
+ (IN LH-COUNTER-OFFICE) (DESC "file index") (SYNONYM INDEX) (ADJECTIVE FILE)
+ (FLAGS NDESCBIT) (ACTION LH-COUNTER-OFFICE-PROP-F)>
+
+<ROOM LH-COPY-ROOM
+ (IN ROOMS) (DESC "Copy Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Blotting sand has fallen in a gold bar across the open copy frame. Paths: west to Counter Office; south to Inquest Desk.")
+ (WEST TO LH-COUNTER-OFFICE)
+ (SOUTH TO LH-INQUEST-DESK)>
+
+<OBJECT LH-COPY-ROOM-PROP
+ (IN LH-COPY-ROOM) (DESC "copy frame") (SYNONYM FRAME) (ADJECTIVE COPY)
+ (FLAGS NDESCBIT) (ACTION LH-COPY-ROOM-PROP-F)>
+
+<ROOM LH-SEAL-PRESS
+ (IN ROOMS) (DESC "Seal Press") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two brass leaves grip a counter-matrix by a tiny post. Paths: east to Sublease Cages; north to Rates Vestibule; south to Copy Ledger Room.")
+ (EAST TO LH-SUBLEASE-CAGES)
+ (NORTH TO LH-RATES-VESTIBULE)
+ (SOUTH TO LH-COPY-LEDGER-ROOM)>
+
+<OBJECT LH-SEAL-PRESS-PROP
+ (IN LH-SEAL-PRESS) (DESC "tile matrix") (SYNONYM MATRIX) (ADJECTIVE TILE)
+ (FLAGS NDESCBIT TURNBIT) (ACTION LH-SEAL-PRESS-PROP-F)>
+
+<ROOM LH-SUBLEASE-CAGES
+ (IN ROOMS) (DESC "Sublease Cages") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Each old steel cage has a window with a space just wide enough for an official's key. Paths: west to Seal Press; east to Inquest Desk.")
+ (WEST TO LH-SEAL-PRESS)
+ (EAST TO LH-INQUEST-DESK)>
+
+<OBJECT LH-SUBLEASE-CAGES-PROP
+ (IN LH-SUBLEASE-CAGES) (DESC "register window") (SYNONYM WINDOW) (ADJECTIVE REGISTER)
+ (FLAGS NDESCBIT) (ACTION LH-SUBLEASE-CAGES-PROP-F)>
+
+<ROOM LH-INQUEST-DESK
+ (IN ROOMS) (DESC "Inquest Desk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two pens are chained separately to a wood strip with a ragged blotted end. Paths: west to Sublease Cages; north to Copy Room; south to Debt Clerk.")
+ (WEST TO LH-SUBLEASE-CAGES)
+ (NORTH TO LH-COPY-ROOM)
+ (SOUTH TO LH-DEBT-CLERK)>
+
+<OBJECT LH-INQUEST-DESK-PROP
+ (IN LH-INQUEST-DESK) (DESC "witness blotter") (SYNONYM BLOTTER) (ADJECTIVE WITNESS)
+ (FLAGS NDESCBIT) (ACTION LH-INQUEST-DESK-PROP-F)>
+
+<ROOM LH-COPY-LEDGER-ROOM
+ (IN ROOMS) (DESC "Copy Ledger Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A loose cord lies on a shallow sorting table. Paths: east to Plans Well; north to Seal Press.")
+ (EAST TO LH-PLANS-WELL)
+ (NORTH TO LH-SEAL-PRESS)>
+
+<OBJECT LH-COPY-LEDGER-ROOM-PROP
+ (IN LH-COPY-LEDGER-ROOM) (DESC "survey copy") (SYNONYM COPY) (ADJECTIVE SURVEY)
+ (FDESC "You can reach a survey copy here.") (FLAGS TAKEBIT) (ACTION LH-COPY-LEDGER-ROOM-PROP-F)>
+
+<ROOM LH-PLANS-WELL
+ (IN ROOMS) (DESC "Plans Well") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A wide brass cylinder on the sorting table was often rolled ink side up. Paths: west to Copy Ledger Room; east to Debt Clerk.")
+ (WEST TO LH-COPY-LEDGER-ROOM)
+ (EAST TO LH-DEBT-CLERK)>
+
+<OBJECT LH-PLANS-WELL-PROP
+ (IN LH-PLANS-WELL) (DESC "plan cylinder") (SYNONYM CYLINDER) (ADJECTIVE PLAN)
+ (FLAGS NDESCBIT TURNBIT) (ACTION LH-PLANS-WELL-PROP-F)>
+
+<ROOM LH-DEBT-CLERK
+ (IN ROOMS) (DESC "Debt Clerk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The small end of the office has a thin tin edge on the counter, to protect the date stamp. Paths: west to Plans Well; north to Inquest Desk; south to Market Mouth.")
+ (WEST TO LH-PLANS-WELL)
+ (NORTH TO LH-INQUEST-DESK)
+ (SOUTH TO LH-MARKET-MOUTH)>
+
+<OBJECT LH-DEBT-CLERK-PROP
+ (IN LH-DEBT-CLERK) (DESC "debt schedule") (SYNONYM SCHEDULE) (ADJECTIVE DEBT)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-DEBT-CLERK-PROP-F)>
+
+; === WICK MARKET ===
+
+<ROOM LH-MARKET-MOUTH
+ (IN ROOMS) (DESC "Market Mouth") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Thin lamps have been spiked through fish boxes to keep them steady in the wind. Paths: east to Marrow Stall; south to Chandlery; north to Debt Clerk.")
+ (EAST TO LH-MARROW-STALL)
+ (SOUTH TO LH-CHANDLERY)
+ (NORTH TO LH-DEBT-CLERK)>
+
+<OBJECT LH-MARKET-MOUTH-PROP
+ (IN LH-MARKET-MOUTH) (DESC "fish token") (SYNONYM TOKEN) (ADJECTIVE FISH)
+ (FLAGS NDESCBIT) (ACTION LH-MARKET-MOUTH-PROP-F)>
+
+<ROOM LH-MARROW-STALL
+ (IN ROOMS) (DESC "Marrow Stall") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The canvas has rubbed itself pale against a suspended wood rib. Paths: west to Market Mouth; east to Bakers' Corner; south to Flower Shed; down to Night Coach Yard.")
+ (WEST TO LH-MARKET-MOUTH)
+ (EAST TO LH-BAKERS-CORNER)
+ (SOUTH TO LH-FLOWER-SHED)
+ (DOWN TO LH-NIGHT-COACH-YARD)>
+
+<OBJECT LH-MARROW-STALL-PROP
+ (IN LH-MARROW-STALL) (DESC "awning rib") (SYNONYM RIB) (ADJECTIVE AWNING)
+ (FLAGS NDESCBIT) (ACTION LH-MARROW-STALL-PROP-F)>
+
+<ROOM LH-BAKERS-CORNER
+ (IN ROOMS) (DESC "Bakers' Corner") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Heat from a shut bakery takes the chill off one slab near the narrow frontage. Paths: west to Marrow Stall; south to Scale Shed.")
+ (WEST TO LH-MARROW-STALL)
+ (SOUTH TO LH-SCALE-SHED)>
+
+<OBJECT LH-BAKERS-CORNER-PROP
+ (IN LH-BAKERS-CORNER) (DESC "slate order") (SYNONYM ORDER) (ADJECTIVE SLATE)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-BAKERS-CORNER-PROP-F)>
+
+<ROOM LH-CHANDLERY
+ (IN ROOMS) (DESC "Chandlery") (FLAGS RLANDBIT ONBIT)
+ (LDESC "One tray under the shop eaves holds bundles of wickets for short candles. Paths: east to Flower Shed; north to Market Mouth; south to Lane Cross.")
+ (EAST TO LH-FLOWER-SHED)
+ (NORTH TO LH-MARKET-MOUTH)
+ (SOUTH TO LH-LANE-CROSS)>
+
+<OBJECT LH-CHANDLERY-PROP
+ (IN LH-CHANDLERY) (DESC "wick frame") (SYNONYM FRAME) (ADJECTIVE WICK)
+ (FLAGS NDESCBIT) (ACTION LH-CHANDLERY-PROP-F)>
+
+<ROOM LH-FLOWER-SHED
+ (IN ROOMS) (DESC "Flower Shed") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Cold field-cut flowers lean away from the draught above a dry saucer of old stems. Paths: west to Chandlery; east to Scale Shed; north to Marrow Stall.")
+ (WEST TO LH-CHANDLERY)
+ (EAST TO LH-SCALE-SHED)
+ (NORTH TO LH-MARROW-STALL)>
+
+<OBJECT LH-FLOWER-SHED-PROP
+ (IN LH-FLOWER-SHED) (DESC "dry posy") (SYNONYM POSY) (ADJECTIVE DRY)
+ (FLAGS NDESCBIT) (ACTION LH-FLOWER-SHED-PROP-F)>
+
+<ROOM LH-SCALE-SHED
+ (IN ROOMS) (DESC "Scale Shed") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The right pan of the old market scales has a thin wedge of foreign wood below it. Paths: west to Flower Shed; north to Bakers' Corner; south to Fire Basket.")
+ (WEST TO LH-FLOWER-SHED)
+ (NORTH TO LH-BAKERS-CORNER)
+ (SOUTH TO LH-FIRE-BASKET)>
+
+<OBJECT LH-SCALE-SHED-PROP
+ (IN LH-SCALE-SHED) (DESC "birch shim") (SYNONYM SHIM) (ADJECTIVE BIRCH)
+ (FLAGS NDESCBIT) (ACTION LH-SCALE-SHED-PROP-F)>
+
+<ROOM LH-LANE-CROSS
+ (IN ROOMS) (DESC "Lane Cross") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A messenger's wooden marker sits where two shop lamps no longer overlap. Paths: east to Crate Walk; north to Chandlery.")
+ (EAST TO LH-CRATE-WALK)
+ (NORTH TO LH-CHANDLERY)>
+
+<OBJECT LH-LANE-CROSS-PROP
+ (IN LH-LANE-CROSS) (DESC "messenger board") (SYNONYM BOARD) (ADJECTIVE MESSENGER)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-LANE-CROSS-PROP-F)>
+
+<ROOM LH-CRATE-WALK
+ (IN ROOMS) (DESC "Crate Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "There is a little red sealing ring stuck to a crate side at finger height. Paths: west to Lane Cross; east to Fire Basket.")
+ (WEST TO LH-LANE-CROSS)
+ (EAST TO LH-FIRE-BASKET)>
+
+<OBJECT LH-CRATE-WALK-PROP
+ (IN LH-CRATE-WALK) (DESC "crate ring") (SYNONYM RING) (ADJECTIVE CRATE)
+ (FLAGS NDESCBIT) (ACTION LH-CRATE-WALK-PROP-F)>
+
+<ROOM LH-FIRE-BASKET
+ (IN ROOMS) (DESC "Fire Basket") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The rim of the coal basket is cooler than the glowing middle. Paths: west to Crate Walk; north to Scale Shed; down to Boundary Alcove.")
+ (WEST TO LH-CRATE-WALK)
+ (NORTH TO LH-SCALE-SHED)
+ (DOWN TO LH-BOUNDARY-ALCOVE)>
+
+<OBJECT LH-FIRE-BASKET-PROP
+ (IN LH-FIRE-BASKET) (DESC "delivery label") (SYNONYM LABEL) (ADJECTIVE DELIVERY)
+ (FDESC "You can reach a delivery label here.") (FLAGS TAKEBIT) (ACTION LH-FIRE-BASKET-PROP-F)>
+
+; === THE GARDEN OCCUPATIONS ===
+
+<ROOM LH-LOWER-WALL
+ (IN ROOMS) (DESC "Lower Wall") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The underside of a high garden wall gives a little shelter from the fine rain. Paths: east to Walled Beds; south to Fruit Wall; up to Garden.")
+ (EAST TO LH-WALLED-BEDS)
+ (SOUTH TO LH-FRUIT-WALL)
+ (UP TO GARDEN)>
+
+<OBJECT LH-LOWER-WALL-PROP
+ (IN LH-LOWER-WALL) (DESC "wall socket") (SYNONYM SOCKET) (ADJECTIVE WALL)
+ (FLAGS NDESCBIT) (ACTION LH-LOWER-WALL-PROP-F)>
+
+<ROOM LH-WALLED-BEDS
+ (IN ROOMS) (DESC "Walled Beds") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wire circles gather brown holly leaves in three spots on the dark soil. Paths: west to Lower Wall; east to Seed Loft.")
+ (WEST TO LH-LOWER-WALL)
+ (EAST TO LH-SEED-LOFT)>
+
+<OBJECT LH-WALLED-BEDS-PROP
+ (IN LH-WALLED-BEDS) (DESC "holly screen") (SYNONYM SCREEN) (ADJECTIVE HOLLY)
+ (FLAGS NDESCBIT) (ACTION LH-WALLED-BEDS-PROP-F)>
+
+<ROOM LH-SEED-LOFT
+ (IN ROOMS) (DESC "Seed Loft") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A little shelves room retains dry straw under an old seed sorter. Paths: west to Walled Beds; south to Drain Walk.")
+ (WEST TO LH-WALLED-BEDS)
+ (SOUTH TO LH-DRAIN-WALK)>
+
+<OBJECT LH-SEED-LOFT-PROP
+ (IN LH-SEED-LOFT) (DESC "seed tin") (SYNONYM TIN) (ADJECTIVE SEED)
+ (FLAGS NDESCBIT) (ACTION LH-SEED-LOFT-PROP-F)>
+
+<ROOM LH-FRUIT-WALL
+ (IN ROOMS) (DESC "Fruit Wall") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Sun would reach this flat slope before the rest of the garden. Dark strips of iron still support its frame. Paths: east to West Tool Cell; north to Lower Wall; south to Cold Peach House.")
+ (EAST TO LH-WEST-TOOL-CELL)
+ (NORTH TO LH-LOWER-WALL)
+ (SOUTH TO LH-COLD-PEACH-HOUSE)>
+
+<OBJECT LH-FRUIT-WALL-PROP
+ (IN LH-FRUIT-WALL) (DESC "fruit bracket") (SYNONYM BRACKET) (ADJECTIVE FRUIT)
+ (FLAGS NDESCBIT) (ACTION LH-FRUIT-WALL-PROP-F)>
+
+<ROOM LH-WEST-TOOL-CELL
+ (IN ROOMS) (DESC "West Tool Cell") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A wooden tool stand remains under the narrow brick arch, its old feet sunk level with the floor. Paths: west to Fruit Wall; east to Drain Walk; south to Keeper Steps.")
+ (WEST TO LH-FRUIT-WALL)
+ (EAST TO LH-DRAIN-WALK)
+ (SOUTH TO LH-KEEPER-STEPS)>
+
+<OBJECT LH-WEST-TOOL-CELL-PROP
+ (IN LH-WEST-TOOL-CELL) (DESC "tool stand") (SYNONYM STAND) (ADJECTIVE TOOL)
+ (FLAGS NDESCBIT) (ACTION LH-WEST-TOOL-CELL-PROP-F)>
+
+<ROOM LH-DRAIN-WALK
+ (IN ROOMS) (DESC "Drain Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A band of clay about a hand wide shows where the ground slopes into an old lined drain. Paths: west to West Tool Cell; north to Seed Loft; south to Boundary Alcove.")
+ (WEST TO LH-WEST-TOOL-CELL)
+ (NORTH TO LH-SEED-LOFT)
+ (SOUTH TO LH-BOUNDARY-ALCOVE)>
+
+<OBJECT LH-DRAIN-WALK-PROP
+ (IN LH-DRAIN-WALK) (DESC "grille bolt") (SYNONYM BOLT) (ADJECTIVE GRILLE)
+ (FLAGS NDESCBIT TURNBIT) (ACTION LH-DRAIN-WALK-PROP-F)>
+
+<ROOM LH-COLD-PEACH-HOUSE
+ (IN ROOMS) (DESC "Cold Peach House") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A damp cord runs from a dying branch to the outside window guide. Paths: east to Keeper Steps; north to Fruit Wall.")
+ (EAST TO LH-KEEPER-STEPS)
+ (NORTH TO LH-FRUIT-WALL)>
+
+<OBJECT LH-COLD-PEACH-HOUSE-PROP
+ (IN LH-COLD-PEACH-HOUSE) (DESC "peach net") (SYNONYM NET) (ADJECTIVE PEACH)
+ (FLAGS NDESCBIT) (ACTION LH-COLD-PEACH-HOUSE-PROP-F)>
+
+<ROOM LH-KEEPER-STEPS
+ (IN ROOMS) (DESC "Keeper Steps") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two garments could hang below the rail without either touching the wet wall. Paths: west to Cold Peach House; east to Boundary Alcove; north to West Tool Cell; southeast to Witness Court.")
+ (WEST TO LH-COLD-PEACH-HOUSE)
+ (EAST TO LH-BOUNDARY-ALCOVE)
+ (NORTH TO LH-WEST-TOOL-CELL)
+ (SE TO LH-WITNESS-COURT)>
+
+<OBJECT LH-KEEPER-STEPS-PROP
+ (IN LH-KEEPER-STEPS) (DESC "dry smock") (SYNONYM SMOCK) (ADJECTIVE DRY)
+ (FLAGS NDESCBIT) (ACTION LH-KEEPER-STEPS-PROP-F)>
+
+<ROOM LH-BOUNDARY-ALCOVE
+ (IN ROOMS) (DESC "Boundary Alcove") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A bent iron fence part forms a braid over a shallow black sill. Paths: west to Keeper Steps; north to Drain Walk; up to Fire Basket.")
+ (WEST TO LH-KEEPER-STEPS)
+ (NORTH TO LH-DRAIN-WALK)
+ (UP TO LH-FIRE-BASKET)>
+
+<OBJECT LH-BOUNDARY-ALCOVE-PROP
+ (IN LH-BOUNDARY-ALCOVE) (DESC "iron braid") (SYNONYM BRAID) (ADJECTIVE IRON)
+ (FLAGS NDESCBIT) (ACTION LH-BOUNDARY-ALCOVE-PROP-F)>
+
+; === STATEMENTS OUTSIDE THE HOUSE ===
+
+<ROOM LH-WATCH-NICHE
+ (IN ROOMS) (DESC "Watch Niche") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Now and then a stationary tick comes from deep under a brass dial. Paths: east to Watch Kitchen; south to Witness Court.")
+ (EAST TO LH-WATCH-KITCHEN)
+ (SOUTH TO LH-WITNESS-COURT)>
+
+<OBJECT LH-WATCH-NICHE-PROP
+ (IN LH-WATCH-NICHE) (DESC "watch clock") (SYNONYM CLOCK) (ADJECTIVE WATCH)
+ (FLAGS NDESCBIT) (ACTION LH-WATCH-NICHE-PROP-F)>
+
+<ROOM LH-WATCH-KITCHEN
+ (IN ROOMS) (DESC "Watch Kitchen") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A small low kettle sits where a person could warm both hands and still hear the door. Paths: west to Watch Niche; east to Women's Landing.")
+ (WEST TO LH-WATCH-NICHE)
+ (EAST TO LH-WOMEN-S-LANDING)>
+
+<OBJECT LH-WATCH-KITCHEN-PROP
+ (IN LH-WATCH-KITCHEN) (DESC "warm stove") (SYNONYM STOVE) (ADJECTIVE WARM)
+ (FLAGS NDESCBIT) (ACTION LH-WATCH-KITCHEN-PROP-F)>
+
+<ROOM LH-WOMEN-S-LANDING
+ (IN ROOMS) (DESC "Women's Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A log cover stands between an upright water barrel and the line where dripping clothes were hung. Paths: west to Watch Kitchen; south to Portico Flat; down to Pantry.")
+ (WEST TO LH-WATCH-KITCHEN)
+ (SOUTH TO LH-PORTICO-FLAT)
+ (DOWN TO PANTRY)>
+
+<OBJECT LH-WOMEN-S-LANDING-PROP
+ (IN LH-WOMEN-S-LANDING) (DESC "landing log") (SYNONYM LOG) (ADJECTIVE LANDING)
+ (FLAGS NDESCBIT READBIT) (ACTION LH-WOMEN-S-LANDING-PROP-F)>
+
+<ROOM LH-WITNESS-COURT
+ (IN ROOMS) (DESC "Witness Court") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A framed glass pane under an arch shows more of the pavement than the window at head height. Paths: east to Tape Room; north to Watch Niche; south to Work Bench; northwest to Keeper Steps.")
+ (EAST TO LH-TAPE-ROOM)
+ (NORTH TO LH-WATCH-NICHE)
+ (SOUTH TO LH-WORK-BENCH)
+ (NW TO LH-KEEPER-STEPS)>
+
+<OBJECT LH-WITNESS-COURT-PROP
+ (IN LH-WITNESS-COURT) (DESC "street reflector") (SYNONYM REFLECTOR) (ADJECTIVE STREET)
+ (FLAGS NDESCBIT TURNBIT) (ACTION LH-WITNESS-COURT-PROP-F)>
+
+<ROOM LH-TAPE-ROOM
+ (IN ROOMS) (DESC "Tape Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "In the small rented room a brass guide spoon sits next to a packet of fraying red cotton tape. Paths: west to Witness Court; east to Portico Flat.")
+ (WEST TO LH-WITNESS-COURT)
+ (EAST TO LH-PORTICO-FLAT)>
+
+<OBJECT LH-TAPE-ROOM-PROP
+ (IN LH-TAPE-ROOM) (DESC "pin tray") (SYNONYM TRAY) (ADJECTIVE PIN)
+ (FLAGS NDESCBIT) (ACTION LH-TAPE-ROOM-PROP-F)>
+
+<ROOM LH-PORTICO-FLAT
+ (IN ROOMS) (DESC "Portico Flat") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Half of the upper window rises above a cheap curtain that has been let down hard against its ring. Paths: west to Tape Room; north to Women's Landing; south to Delivery Stair.")
+ (WEST TO LH-TAPE-ROOM)
+ (NORTH TO LH-WOMEN-S-LANDING)
+ (SOUTH TO LH-DELIVERY-STAIR)>
+
+<OBJECT LH-PORTICO-FLAT-PROP
+ (IN LH-PORTICO-FLAT) (DESC "curtain ring") (SYNONYM RING) (ADJECTIVE CURTAIN)
+ (FLAGS NDESCBIT) (ACTION LH-PORTICO-FLAT-PROP-F)>
+
+<ROOM LH-WORK-BENCH
+ (IN ROOMS) (DESC "Work Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Fine thread catches the light from a short window beside a horseshoe-shaped ruled template. Paths: east to Common Table; north to Witness Court.")
+ (EAST TO LH-COMMON-TABLE)
+ (NORTH TO LH-WITNESS-COURT)>
+
+<OBJECT LH-WORK-BENCH-PROP
+ (IN LH-WORK-BENCH) (DESC "rubbing template") (SYNONYM TEMPLATE) (ADJECTIVE RUBBING)
+ (FLAGS NDESCBIT) (ACTION LH-WORK-BENCH-PROP-F)>
+
+<ROOM LH-COMMON-TABLE
+ (IN ROOMS) (DESC "Common Table") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A cold patch of the trestle stands in the cone of the lamp. Paths: west to Work Bench; east to Delivery Stair.")
+ (WEST TO LH-WORK-BENCH)
+ (EAST TO LH-DELIVERY-STAIR)>
+
+<OBJECT LH-COMMON-TABLE-PROP
+ (IN LH-COMMON-TABLE) (DESC "sealed statement") (SYNONYM STATEMENT) (ADJECTIVE SEALED)
+ (FDESC "You can reach a sealed statement here.") (FLAGS TAKEBIT) (ACTION LH-COMMON-TABLE-PROP-F)>
+
+<ROOM LH-DELIVERY-STAIR
+ (IN ROOMS) (DESC "Delivery Stair") (FLAGS RLANDBIT ONBIT)
+ (LDESC "On the stair landing a brass mailbox has been fixed between two deep holes in the wall. Paths: west to Common Table; north to Portico Flat; down to Bough Ferry.")
+ (WEST TO LH-COMMON-TABLE)
+ (NORTH TO LH-PORTICO-FLAT)
+ (DOWN TO LH-BOUGH-FERRY)>
+
+<OBJECT LH-DELIVERY-STAIR-PROP
+ (IN LH-DELIVERY-STAIR) (DESC "witness box") (SYNONYM BOX) (ADJECTIVE WITNESS)
+ (FLAGS NDESCBIT) (ACTION LH-DELIVERY-STAIR-PROP-F)>

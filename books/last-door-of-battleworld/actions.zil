@@ -124,4 +124,5 @@
                (T <SETG BW-WON 3> <GAIN ,HERO ,A-KARMA 20>
                   <COND (,BW-BELL-RUNG <MSG-VILLAGE-FAREWELL>)>
                   <MSG-BW-EVACUATION-END>
+                  <BWD-AFTERMATH>
                   <MSG-BW-REVERSE-END> <FINISH>)> <RTRUE>)>)>>

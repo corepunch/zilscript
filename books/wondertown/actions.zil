@@ -150,7 +150,8 @@
                   <TELL " Tolliver's repair book lies open, and a paper workshop rises from its pages.">)
                  (T
                   <TELL " Tolliver's big green repair book rests closed beside the work lamp.">)>
-           <TELL " The workshop floor is a long way down." CR>)>>
+           <TELL " The workshop floor is a long way down." CR>
+        <TELL "A line of warm light leads up past the work lamp to the shelves of unfinished toys." CR>)>>
 
 <ROUTINE WORKBENCH-DOWN-EXIT ()
     <COND (,REPAIR-BOOK-OPEN
@@ -168,7 +169,8 @@
                  (T <TELL "This is the scrap-yard, where broken toys end up when nobody wants them any more. Snowy piles of tin, wood and ribbon rise on every side.">)>
            <TELL " Everything smells of rust and cold snow. Clock Square is back to the north.">
            <COND (,CART-MOVED <TELL " An iron gate to the east stands open now." CR>)
-                 (T <TELL " An iron gate leads east, but the way is blocked." CR>)>)>>
+                 (T <TELL " An iron gate leads east, but the way is blocked." CR>)>
+        <TELL "The bright scraps lie over a dry run beneath the yard. You can climb down to where toys' loose joints get mended." CR>)>>
 
 "The doll head lies INVISIBLE in the scrap piles until Pip searches them."
 
@@ -1743,6 +1745,7 @@ coat, and the pages in his handwriting."
                   <TELL "Far away in her den behind the scrap-yard, Nutmeg lifts her head at the sound of the chimes. Tomorrow, Pip decides, he will visit her first thing and say sorry properly." CR CR>)>
            <TELL "The sun rises over Wrenfold, and every toy in town is awake to see it." CR>
            <TELL "The last of the night's cold fades from Pip's bones. At last, Pip is home." CR CR>
+           <WT-ROUNDS-EPILOGUE>
            <TELL "*** Pip has restored the heart of Wrenfold ***" CR>)
           (T
            <SETG ENDING-TIER 1>
@@ -1751,6 +1754,7 @@ coat, and the pages in his handwriting."
            <TELL "Far above, the shop door bangs open, and Grandfather Tolliver hurries down the study stairs, out of breath from searching the town. He listens to the heart and smiles. “Well done, apprentice. We will wake the others together.”" CR CR>
            <TELL "The heart beats, but softly -- too softly to wake every toy. Some are still asleep this morning. But the magic is not gone. It lingers, waiting for someone to bring more love into this world." CR CR>
            <TELL "The sun rises, pale and cold. Pip has done what he could. There is still work ahead." CR CR>
+           <WT-ROUNDS-EPILOGUE>
            <TELL "*** Pip has saved what he could of Wrenfold ***" CR>)>
     <FINISH>>
 

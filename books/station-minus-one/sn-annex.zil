@@ -1,0 +1,791 @@
+;"The old station runs beside today's four-room route. None of its aids
+  chooses a berth: that decision remains on the lower platform."
+<GLOBAL SN-ISOLATED <>>
+<GLOBAL SN-DRAINED <>>
+<GLOBAL SN-BYPASS-OPEN <>>
+<GLOBAL SN-HEATED <>>
+<GLOBAL SN-NAMED <>>
+<GLOBAL SN-NELLA-READ <>>
+<GLOBAL SN-CALLED <>>
+<GLOBAL SN-ANSWERED <>>
+
+<ROUTINE SN-DO-CONTACT ()
+ <COND (,SN-ISOLATED <TELL "The contact is still sitting on its notch. The old wire is isolated." CR>)
+       (T <SETG SN-ISOLATED T>
+        <TELL "You turn until the point drops into the notch. The outer pickup goes quiet. The old call box can now send a pulse without opening the berth." CR>)>>
+
+<ROUTINE SN-DO-DRAIN ()
+ <COND (,SN-DRAINED <TELL "The sump is empty enough to keep the low cut clear." CR>)
+       (T <SETG SN-DRAINED T>
+        <TELL "You pull the plug. The pan empties into a broad pipe under the walk; on the other side the low cut stops sloshing." CR>)>>
+
+<ROUTINE SN-DO-BYPASS ()
+ <COND (<NOT ,SN-DRAINED>
+        <TELL "Water pins it against the frame. The sump on the suspended rail walk must be drained first." CR>)
+       (,SN-BYPASS-OPEN <TELL "The bypass hatch is already open; the dry cut is safe on either side." CR>)
+       (T <SETG SN-BYPASS-OPEN T>
+        <TELL "You lift the hatch until its tongue catches. That opens a short path northwest to the Freight Ramp without crossing the ice bridge." CR>)>>
+
+<ROUTINE SN-DO-WARM ()
+ <COND (,SN-HEATED <TELL "Warm air still moves under the louver, safely below the glass." CR>)
+       (T <SETG SN-HEATED T>
+        <TELL "You slip the tie and lift the louver. The waiting room begins to warm without a cloud over the track. If anyone comes through tonight, the first thing they feel need not be more cold." CR>)>>
+
+<ROUTINE SN-DO-NAMES ()
+ <COND (<NOT ,SN-NELLA-READ> <TELL "A named report needs a witness who can name the driver. The exhibit tag in the archive identifies her." CR>)
+       (,SN-NAMED <TELL "The name already shows in both copies. Turning it farther would call her a mechanical copy." CR>)
+       (T <SETG SN-NAMED T>
+        <TELL "You turn the wheel to NAMED PASSENGER REPORT. The two current entries are clipped together instead of the first being laid across the second. Whatever happens at the berth, the station will carry Nella Vale's name." CR>)>>
+
+<ROUTINE SN-DO-CALL ()
+ <COND (<NOT ,LOOP-OBSERVED>
+        <TELL "The handle is weighted to stay still until the gauge verifies a real train. Otherwise the old circuit could let an echo call itself." CR>)
+       (<NOT ,SN-ISOLATED>
+        <TELL "The outer pickup would bounce the call straight back. Turn the contact screw at Signal Valve first." CR>)
+       (,SN-CALLED <TELL "The old call is out. If someone is there, you can answer independently at the far end of the signal walk." CR>)
+       (T <SETG SN-CALLED T>
+        <TELL "The handle swings all the way to the tunnel. A low note goes away. It comes back at a different strength, followed by the sound a child makes into cupped hands." CR>)>>
+
+<ROUTINE SN-DO-ANSWER ()
+ <COND (<NOT ,SN-CALLED> <TELL "Nothing but the bell on the modern line. The Old Call Box must send its call before this key can answer anyone." CR>)
+       (,SN-ANSWERED <TELL "The amber light holds. The other caller is waiting for your verdict, not another acknowledgement." CR>)
+       (T <SETG SN-ANSWERED T>
+        <TELL "A tap comes back before you even lift your glove. You send two taps, neither a stop signal. For the first time tonight the platform bell is quiet enough to hear yourself breathe." CR>)>>
+
+<ROUTINE SN-END-CODA ()
+ <COND (,SN-ANSWERED <TELL "In the register you make a separate mark for the little answering signal, so the next operator won't mistake it for an echo." CR>)>
+ <COND (<AND ,SN-HEATED <EQUAL? ,STATION-END 1>>
+        <TELL "The warmed waiting room fills first. Someone puts both cups onto the same saucer so there is room on the table for a third." CR>)>
+ <COND (,SN-NAMED <TELL "You leave the two copies of the register together with Nella's name facing up." CR>)>>
+
+<ROUTINE SN-NOTICE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The reel carries the reader from the outer entrance to the first platform. Someone has spliced one turn of copper into the usual grey wire." CR>)
+       (<VERB? SPIN> <TELL "The copper turn winds past the shutter. On the old movement counter it registers one extra opening without the shutter moving." CR>)>>
+
+<ROUTINE SN-SIGNAL-SLIP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "One end of the slip is torn along a row of perforations. The printed end is still legible." CR>)
+       (<VERB? READ> <TELL "Tuesday late working: delayed at gauge unless given a call-back. The packet for Station Minus One is signed N. Vale." CR>)>>
+
+<ROUTINE SN-COAT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The left sleeve has a grease patch at exactly the height of a winding drum." CR>)
+       (<VERB? SEARCH> <TELL "The pocket contains a paper lining, not a loose note. Someone has embroidered N.V. through both layers, using red signal thread." CR>)>>
+
+<ROUTINE SN-LAUNDER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Everything in the basket is carefully sorted by length, except for a new wick bent round the edge." CR>)
+       (<VERB? LOOK-UNDER> <TELL "Under it is a flat burn mark in the shape of a rail key. The wick was being kept as a replacement for the old station's siding lamp." CR>)>>
+
+<ROUTINE SN-TILE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The line dividing upper and lower platforms is painted in permanent blue." CR>)
+       (<VERB? RUB> <TELL "White dust comes off on your thumb. The blue line continues behind the erased stop and joins the old arrival route." CR>)>>
+
+<ROUTINE SN-HINGE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The hinge is well greased but sprung slightly open; the tension comes from the far end of the corridor." CR>)
+       (<VERB? LISTEN> <TELL "The knocks are spaced like the main bell's call, not like a part rattled by the wind." CR>)>>
+
+<ROUTINE SN-GLOVE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A small glove, child's size, with a holdfast loop sewn at the wrist." CR>)
+       (<VERB? RUB> <TELL "It is warmer inside. Only the fingertips are frozen, as if the glove was pulled off by someone handling an outdoor latch." CR>)>>
+
+<ROUTINE SN-TEACARD-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A painted cup and the initials N.V. show on opposite faces of the token." CR>)
+       (<VERB? RUB> <TELL "You can make out two chips along its rim. This is the sort of cafe tally staff turned over at the start and end of a shift." CR>)>>
+
+<ROUTINE SN-GRATE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The grate is hung on two steel straps, leaving room underneath for the old signalling conduit." CR>)
+       (<VERB? KNOCK> <TELL "Three sharp taps go down the straps. Two come back from the right and one, much later, from below." CR>)>>
+
+<ROUTINE SN-LENGTH-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The clamp can pivot to grip either one conductor or both. Setting it across both would short the return path." CR>)
+       (<VERB? SPIN> <TELL "You lift the jaw and swing it onto the bare conductor. The buzz at the desk stops; something unmistakably metallic keeps ringing down the rail." CR>)>>
+
+<ROUTINE SN-PROOFTAP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The bell has one hammer and two different stop blocks, giving it an alarm and an answer." CR>)
+       (<VERB? RING> <TELL "One strike. From the metal underfoot comes the two-part answer, separated by time enough to close a switch. No echo could have waited to do that." CR>)>>
+
+<ROUTINE SN-REED-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The reed's own frequency is marked by a pencil line and it keeps crossing the mark without touching." CR>)
+       (<VERB? LISTEN> <TELL "Through the mica you hear it beating against a signal almost as strong as its own. One was started on a much warmer rail." CR>)>>
+
+<ROUTINE SN-CONTACT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The screw bears against the outer pickup. Its faint notch identifies the position that isolates the next block." CR>)
+       (<VERB? SPIN>  <SN-DO-CONTACT>)>>
+
+<ROUTINE SN-BAFFLE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The upper hinge is warmer than the lower; the companion ladder runs right under this wall." CR>)
+       (<VERB? CLOSE> <TELL "Against the felt the noise falls away. What remains is pitched too low to travel in air. The passenger signals are being carried by the structure." CR>)>>
+
+<ROUTINE SN-DRIP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "There is ice on the drain, but none over its calibrated graduation. A hand has warmed the metal there recently." CR>)
+       (<VERB? RUB> <TELL "The old calibration number appears in brass: one low pulse and then two. The same sequence has been scratched beside the proof bell." CR>)>>
+
+<ROUTINE SN-OUTLET-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The isolator leaves the old fallback wire connected even when the station amplifier is cold." CR>)
+       (<VERB? MOVE> <TELL "With the modern amplifier cut off, the thin line along the rail remains live. This is the circuit for a warning when no valid platform can take the train." CR>)>>
+
+<ROUTINE SN-GRIT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Dry sand gives a wheel something to grip. The hopper has been filled from bags marked for a line south of the colony." CR>)
+       (<VERB? SEARCH> <TELL "Near the neck the surface has tunnelled in. Someone tested the train brakes recently without leaving any wheel marks this side of the platform." CR>)>>
+
+<ROUTINE SN-LAMP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The shutter restricts the beam to drivers on the old cross-tunnel. It only needs enough light to show an open siding." CR>)
+       (<VERB? OPEN> <TELL "The beam leaks through three square holes in the shutter and lays out a little ladder on the opposite wall." CR>)>>
+
+<ROUTINE SN-JOINT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Both ends have marks made by a tracking pencil. At rest they should be exactly an inch apart." CR>)
+       (<VERB? RUB> <TELL "The plate moves a fraction to follow the warmer rail. The return is carrying actual heat, not just the shape of the original transmission." CR>)>>
+
+<ROUTINE SN-BRAKE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "This lever operated a test bogie. Someone has marked the amount of travel needed to stop it on ice." CR>)
+       (<VERB? MOVE> <TELL "The ratchet holds on the fourth tooth, not the third. You would never put passengers on a train that hadn't been tested from this slope." CR>)>>
+
+<ROUTINE SN-SLEET-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A vent for the switch heaters, not the warm-air main. It has only one visible vane." CR>)
+       (<VERB? LOOK-BEHIND> <TELL "A second vane hangs behind it. Its wire runs up to the station's old independent power, not the modern switch heater." CR>)>>
+
+<ROUTINE SN-SLEEPER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The split widens across one knot but the solid half stays fast against the mounting." CR>)
+       (<VERB? KNOCK> <TELL "The good half sings. The split half is dead. A rail signal has to cross a connection sound enough to ring, not just a strip of metal in the right place." CR>)>>
+
+<ROUTINE SN-COATWIRE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Its working scale is visible through a strip of glass sweating on the inside." CR>)
+       (<VERB? READ> <TELL "Three different staff hands have written readings for the same hour. Each shows a warm train arrived here without an open station." CR>)>>
+
+<ROUTINE SN-DRAINPLUG-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The handle also throws the drainage bypass, keeping the walking path from icing over." CR>)
+       (<VERB? MOVE>  <SN-DO-DRAIN>)>>
+
+<ROUTINE SN-RAMP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Heavy enough for a full cage, but small enough to fit between the old gauge rails." CR>)
+       (<VERB? MOVE> <TELL "One pull seats it into a fine groove. Someone arranged this ramp to keep a car still while someone below opens its door." CR>)>>
+
+<ROUTINE SN-CAGE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A hinged clasp whose stamping is clearer than the rest of the locker." CR>)
+       (<VERB? OPEN> <TELL "The plate inside says MEDICAL, not FREIGHT. It was made for a container with a port at bed height." CR>)>>
+
+<ROUTINE SN-BUNK-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Wide enough to support a person's knees. Someone added short wide ties so a porter could move it alone." CR>)
+       (<VERB? RUB> <TELL "Your hand fits the same hollows as earlier hands. There are four sets, not the two a formal crew would have been given." CR>)>>
+
+<ROUTINE SN-DOCKET-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The paper underneath the glass carries a purple goods stamp and a blank destination field." CR>)
+       (<VERB? READ> <TELL "Two patient transfers marked cancelled after departure. The last pencilled instruction says keep the second seat warm." CR>)>>
+
+<ROUTINE SN-PULLEY-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The pulley has two channels of very different widths; the newer one is for a single lift cable." CR>)
+       (<VERB? SPIN> <TELL "One easy turn moves the small carrier below. A human load doesn't need the big gear the freight list calls for." CR>)>>
+
+<ROUTINE SN-BOGIE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The axle label is made for a removable vehicle, stamped in block lettering." CR>)
+       (<VERB? READ> <TELL "Tuesday acceptance run: this unit never left the works. Whatever was sent down the line yesterday was another vehicle entirely." CR>)>>
+
+<ROUTINE SN-RUNNER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Black wax fills the old lettering, obscuring where the return lane was meant to meet the main walk." CR>)
+       (<VERB? RUB> <TELL "The direction comes clear: emergency traffic to the annexe must share a warm siding, not wait for a formal arrival." CR>)>>
+
+<ROUTINE SN-TRAY-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The upper face has no destination marks. The only writing is a line of notches beneath its lip." CR>)
+       (<VERB? LOOK-UNDER> <TELL "A notch for each return trip. The last notch is doubled, like a porter expecting to make the trip in both directions tonight." CR>)>>
+
+<ROUTINE SN-LEDGER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "One spine covers a grey register and a yellow register. There is room for both only because the width of the counter was doubled." CR>)
+       (<VERB? READ> <TELL "The left entry says no departure. The right shows two minor injuries checked by N. Vale after arrival. Both pages are countersigned." CR>)>>
+
+<ROUTINE SN-STAMP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "It has two hands like a clock, one for the day of departure, one for receipt. They disagree by one day." CR>)
+       (<VERB? PUSH> <TELL "The press gives a single sound but its arms come down twice. The test receipt would have identical serial letters on two different dates." CR>)>>
+
+<ROUTINE SN-DRAWER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The card was written on soft blue paper, with one signature printed from a different nib than the other." CR>)
+       (<VERB? READ> <TELL "Requested stop cancelled by authority. At the bottom, in fountain pen: 'Please leave the tea things out this time.'" CR>)>>
+
+<ROUTINE SN-RAILMAP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Raised brass lines track current signalling into the old emergency bypass. Two pins mark a place that isn't a station anymore." CR>)
+       (<VERB? RUB> <TELL "One pin is movable. It slides across the gap when you touch it, showing how a warning can get through without a stop coming into existence." CR>)>>
+
+<ROUTINE SN-CHAIRS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The shorter side has been packed with card to stop it rocking when somebody stands up." CR>)
+       (<VERB? LOOK-UNDER> <TELL "The shims are carbon copies of appeals. Half concern remembering a stop that never existed on the current timetable." CR>)>>
+
+<ROUTINE SN-MIC-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The tube ends in wax rather than a microphone. It was designed to leave a local record when all the electric cables failed." CR>)
+       (<VERB? LISTEN> <TELL "The hiss is air drawn along the tube. A touch of lingering vibration repeats two clipped syllables: 'still Tuesday?'" CR>)>>
+
+<ROUTINE SN-TAGS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The string holds it backwards so yesterday's blue stamp cannot show through the black stamp over it." CR>)
+       (<VERB? READ> <SETG SN-NELLA-READ T> <TELL "The writing names the driver as Nella Vale. The staff member who received her is listed with today's date but no name." CR>)>>
+
+<ROUTINE SN-REGISTER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The wheel offers three settings: unknown, mechanical copy, or named passenger report." CR>)
+       (<VERB? SPIN>  <SN-DO-NAMES>)>>
+
+<ROUTINE SN-RADIANT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "One side has been blanked off before the modern gauge was fitted. The casing around the blind end is warm." CR>)
+       (<VERB? RUB> <TELL "The flow goes into the old manifold and comes out somewhere else. Somebody made it possible to heat the old waiting room without bringing a whole platform back." CR>)>>
+
+<ROUTINE SN-SALT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Blue grit marks a walking path intended to refreeze under someone else's feet; it isn't for the track." CR>)
+       (<VERB? SPIN> <TELL "A handful rattles into the gap. The underside of the wall is wet where water has been escaping from the sump." CR>)>>
+
+<ROUTINE SN-LOUVER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The louver admits warm air without letting steam cloud a driver's sight line. The tie holds it during transport." CR>)
+       (<VERB? OPEN>  <SN-DO-WARM>)>>
+
+<ROUTINE SN-HEAT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The lining throws heat from one side only. A technician used it to check for leaks without clouding plain glass." CR>)
+       (<VERB? SPIN> <TELL "The long wall appears cold. The warm outline under the opposite floor fits a train at rest, not a hallucination waiting for you to look at it." CR>)>>
+
+<ROUTINE SN-ROLL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The nearest blanket is packed for strangers: a broad red seam makes the fastener easy to find in poor light." CR>)
+       (<VERB? OPEN> <TELL "It unrolls far enough to show the work tag. Somebody prepared a double order for a train officially carrying only its driver." CR>)>>
+
+<ROUTINE SN-SOCKS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "It is an indoor sock; the heel is rubbed white but won't bear ice underfoot." CR>)
+       (<VERB? RUB> <TELL "It is dry along the sole and damp around the cuff. Whoever owns it can stand right beside a drip without being able to leave." CR>)>>
+
+<ROUTINE SN-BASIN-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "One rim is worn away: it was set up for a person to lean on with one hand while another dresses an injury." CR>)
+       (<VERB? RUB> <TELL "Your thumb finds a groove for a shallow hose. This room could receive a person off a stretcher without asking them to stand first." CR>)>>
+
+<ROUTINE SN-BYPASS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "It is too short to climb through, but long enough to swing out once the sump is draining freely." CR>)
+       (<VERB? OPEN>  <SN-DO-BYPASS>)>>
+
+<ROUTINE SN-RING-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A single lead runs to the gauge circuit. Pulling the handle sends a low signal without changing the berth interlock." CR>)
+       (<VERB? MOVE>  <SN-DO-CALL>)>>
+
+<ROUTINE SN-PANEL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A cross-connection from the new route to the old. It has been braced with a card to prevent contact on both sides." CR>)
+       (<VERB? MOVE> <TELL "Removing it proves whoever installed the circuit feared a false arrival notice more than an unanswered call." CR>)>>
+
+<ROUTINE SN-CRYSTAL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Two scored marks show notes to check for before reporting that the second stop is real." CR>)
+       (<VERB? LISTEN> <TELL "You hear a low, rough pulse and then a thin one. The uneven pair is not the emergency call. It sounds like a keyed response from the transfer desk." CR>)>>
+
+<ROUTINE SN-REWIND-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "There is no recording stock on the spindle. A small contact uses the travel of the roller to measure how long the machine would have been running." CR>)
+       (<VERB? SPIN> <TELL "The elapsed counter stops at an hour the line's reconstruction calls impossible. At least one clock kept running responsibly." CR>)>>
+
+<ROUTINE SN-DUCK-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The red cloth kept wet breath out of the pickup. A wire carries its vibrations down to an older part of the station." CR>)
+       (<VERB? LISTEN> <TELL "One word comes through, clipped off after the first half: 'school'. Whatever the line is holding, it has conversations, not just mechanical signals." CR>)>>
+
+<ROUTINE SN-CODING-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Each groove programs a note. Straight cuts are short and a diagonal cut would sound the signal for a confirmed hold." CR>)
+       (<VERB? READ> <TELL "Someone erased the diagonal cut. The safer wording uses two short calls and waits for a reply, without promising a berth." CR>)>>
+
+<ROUTINE SN-BOXED-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The loop holds a coin stamped with this station's founding year. It is not part of the fare system." CR>)
+       (<VERB? RUB> <TELL "You polish it bright enough to read a name punched through the edge. Nella has travelled this route a long time." CR>)>>
+
+<ROUTINE SN-CURRENT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "This key replies without granting access to the platforms. It was put there for emergency calls from inside an unstable section." CR>)
+       (<VERB? PUSH>  <SN-DO-ANSWER>)>>
+
+<ROUTINE SN-WINDOW-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The catch is an old screen control, not a window lock. Someone has set it so a person can speak without lifting anything up." CR>)
+       (<VERB? MOVE> <TELL "Behind it there is a low gap for talking to someone sitting down. It preserves privacy better than the main ticket wickets." CR>)>>
+
+<ROUTINE SN-STOOL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The stool was designed to face the door or the desk. In one direction its spindle locks where somebody made a hand stop." CR>)
+       (<VERB? SPIN> <TELL "It stops where the second worker could look directly at the lower platform. This was a watch post for company, not security." CR>)>>
+
+<ROUTINE SN-BADGE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The letters are small enough that you have to lift the badge a little to read the type." CR>)
+       (<VERB? READ> <TELL "N. Vale, relief driver. It has two sets of holes; the user moved it from a heavy coat to a light uniform." CR>)>>
+
+<ROUTINE SN-BED-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A strap for restraining the bed itself. Its hook can be lowered to make a hand rest for an injured passenger." CR>)
+       (<VERB? MOVE> <TELL "Lowered, the hook leaves a place to hold the bed up from underneath. Someone expected to unfold it while the other hand held a person." CR>)>>
+
+<ROUTINE SN-DRAWER2-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The tally has two columns, duty and relief, and one page folded into its spine." CR>)
+       (<VERB? READ> <TELL "Vale relieved the driver once on her own request; a note asks not to erase the name if yesterday's journey has to be cancelled." CR>)>>
+
+<ROUTINE SN-TRAY2-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Ordinary kitchen enamel, chipped only on the side nearest the handle." CR>)
+       (<VERB? RUB> <TELL "It was turned upside-down while still warm. Somebody didn't expect a second person to arrive with a message so soon." CR>)>>
+
+<ROUTINE SN-WATERCASE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The seal is sound. It is just warm enough inside to have come from the relief quarters." CR>)
+       (<VERB? SPIN> <TELL "Something heavier slides in the bottle: a stopper in a narrow tube, made so passengers can drink without taking their eyes off the rail." CR>)>>
+
+<ROUTINE SN-STEPSLIP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The raised end is on the downhill side. An exhausted person would not have their weight sent down the stair." CR>)
+       (<VERB? LOOK-UNDER> <TELL "A child has scratched an arrow for safe feet into the underside. The arrow points toward the heater manifold, not out into the cold." CR>)>>
+
+<ROUTINE SN-CHECKCOAT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The light is wired to keep a waiter's place rather than call a train for the platform." CR>)
+       (<VERB? PUSH> <TELL "You press it and a faint amber reflection settles in the steam. The station at least remembers that somebody is waiting." CR>)>>
+
+<ROUTINE SN-BOOTMARKS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The rubber holds impressions from two differently sized pairs of boots. Neither is your own." CR>)
+       (<VERB? READ> <TELL "One print ends before the edge while its smaller partner presses on across it. The train was an ordinary job for at least two people." CR>)>>
+
+<ROUTINE SN-MAIL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Blank on the outside except for a smudge where a stamp was peeled off." CR>)
+       (<VERB? OPEN> <TELL "It is addressed to 'me, the first time I come back late.' The writer did not know whether the post would run in the right order." CR>)>>
+
+<ROUTINE SN-SLOT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Through the slot you can see an old square of daylight that no longer reaches the new parts of the station." CR>)
+       (<VERB? LOOK-BEHIND> <TELL "The channel opens onto the old call box. A formal order to stop eventually travels along the very same wire as a quiet answer." CR>)>>
+
+<ROUTINE SN-FILM-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "On the near face the line ends here. Through the loose corner, the paper underneath is warmer in exactly the shape of a missing branch." CR>)
+       (<VERB? LOOK-BEHIND> <TELL "The discarded route carries a small double check beside Tuesday. It was never just a shipping spur." CR>)>>
+
+<ROUTINE SN-RIM-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The curve is for a hand about to steady someone onto a platform without a step. It was a service approach, not a public entry." CR>)
+       (<VERB? RUB> <TELL "The metal is warm on both faces. A train waiting in the fault must be keeping its doors lit long after an ordinary service would close them." CR>)>>
+
+<ROUTINE SN-CHAINRISE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The two branches let one person signal to the upper deck while keeping the platform gate's separate control untouched." CR>)
+       (<VERB? MOVE> <TELL "The upper branch shivers; the gate stays still. You do not need to compromise the platform interlock just to say someone is here." CR>)>>
+
+<ROUTINE SN-RISERVIEW-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The lens only magnifies outside light falling over the platform track. It could not invent a bright object of its own." CR>)
+       (<VERB? RUB> <TELL "You clear a paper-thin frost line. A warm reflection flashes inside the ice, as if two winch lights just passed each other." CR>)>>
+
+<ROUTINE SN-SLIPKEEPER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Two receipts can travel together. They must not be separated until a waiting driver confirms a signature." CR>)
+       (<VERB? PUSH> <TELL "The carbon carries an older shift's words: 'count both, whether or not they get off here.'" CR>)>>
+
+<ROUTINE SN-VIEW-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The plate is worn exactly where fingers linger. It is at the height of an arriving passenger's hand." CR>)
+       (<VERB? READ> <TELL "The engraved instruction is not a rule about time: 'Hold until the person behind you has their footing.'" CR>)>>
+
+<ROUTINE SN-ANNEX-CHOICES ()
+ <COND
+ (<EQUAL? ,HERE ,SN-NOTICE>
+  <CHOICE "station.annex.notice.examine" "Examine the inspection drum" "examine inspection drum" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.notice.shutter" "Try the outer shutter" "open outer shutter" ,CHOICE-INTERACT 57>
+  <CHOICE "station.annex.notice.act" "Turn the inspection drum" "turn inspection drum" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.notice.down" "Go to Ticket Hall" "down" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.notice.east" "Go to Dispatch Booth" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.notice.south" "Go to Drying Cupboard" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-SIGNAL-SLIP>
+  <CHOICE "station.annex.signal-slip.examine" "Examine the dispatch slip" "examine dispatch slip" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.signal-slip.act" "Read the dispatch slip" "read dispatch slip" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.signal-slip.west" "Go to Closed Entrance" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.signal-slip.south" "Go to Cloak Gallery" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-COAT>
+  <CHOICE "station.annex.coat.examine" "Examine the platform coat" "examine platform coat" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.coat.act" "Search the platform coat" "search platform coat" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.coat.north" "Go to Dispatch Booth" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.coat.west" "Go to Drying Cupboard" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.coat.ne" "Go to Bell Wire Desk" "ne" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-LAUNDER>
+  <CHOICE "station.annex.launder.examine" "Examine the wick basket" "examine wick basket" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.launder.act" "Look under the wick basket" "look under wick basket" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.launder.east" "Go to Cloak Gallery" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.launder.south" "Go to Old Tile Landing" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.launder.north" "Go to Closed Entrance" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-TILE>
+  <CHOICE "station.annex.tile.examine" "Examine the diagram tile" "examine diagram tile" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.tile.act" "Rub the diagram tile" "rub diagram tile" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.tile.north" "Go to Drying Cupboard" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.tile.east" "Go to Shutter Foot" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.tile.south" "Go to Porter's Nook" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-HINGE>
+  <CHOICE "station.annex.hinge.examine" "Examine the iron hinge" "examine iron hinge" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.hinge.act" "Listen to the iron hinge" "listen to iron hinge" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.hinge.west" "Go to Old Tile Landing" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.hinge.south" "Go to Lost Property Locker" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-GLOVE>
+  <CHOICE "station.annex.glove.examine" "Examine the fabric glove" "examine fabric glove" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.glove.act" "Touch the fabric glove" "touch fabric glove" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.glove.north" "Go to Shutter Foot" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.glove.west" "Go to Porter's Nook" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-TEACARD>
+  <CHOICE "station.annex.teacard.examine" "Examine the porcelain token" "examine porcelain token" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.teacard.act" "Rub the porcelain token" "rub porcelain token" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.teacard.east" "Go to Lost Property Locker" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.teacard.north" "Go to Old Tile Landing" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.teacard.west" "Go to Grit Store" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-GRATE>
+  <CHOICE "station.annex.grate.examine" "Examine the floor grate" "examine floor grate" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.grate.act" "Knock on the floor grate" "knock on floor grate" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.grate.west" "Go to Gauge Room" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.grate.east" "Go to Bell Wire Desk" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-LENGTH>
+  <CHOICE "station.annex.length.examine" "Examine the wire clamp" "examine wire clamp" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.length.act" "Turn the wire clamp" "turn wire clamp" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.length.west" "Go to Acoustic Walk" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.length.north" "Go to Anechoic Stair" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.length.sw" "Go to Cloak Gallery" "sw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.length.east" "Go to Signal Valve" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-PROOFTAP>
+  <CHOICE "station.annex.prooftap.examine" "Examine the proof bell" "examine proof bell" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.prooftap.act" "Ring the proof bell" "ring proof bell" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.prooftap.south" "Go to Bell Wire Desk" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.prooftap.east" "Go to Reed Cabinet" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-REED>
+  <CHOICE "station.annex.reed.examine" "Examine the bent reed" "examine bent reed" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.reed.act" "Listen to the bent reed" "listen to bent reed" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.reed.west" "Go to Anechoic Stair" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.reed.south" "Go to Signal Valve" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-CONTACT>
+  <CHOICE "station.annex.contact.examine" "Examine the contact screw" "examine contact screw" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.contact.act" "Turn the contact screw" "turn contact screw" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.contact.north" "Go to Reed Cabinet" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.contact.east" "Go to Noise Baffle" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.contact.west" "Go to Bell Wire Desk" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BAFFLE>
+  <CHOICE "station.annex.baffle.examine" "Examine the hinged baffle" "examine hinged baffle" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.baffle.act" "Close the hinged baffle" "close hinged baffle" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.baffle.west" "Go to Signal Valve" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.baffle.south" "Go to Calibration Drain" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.baffle.north" "Go to Transfer Archive" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-DRIP>
+  <CHOICE "station.annex.drip.examine" "Examine the drip pipe" "examine drip pipe" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.drip.act" "Rub the drip pipe" "rub drip pipe" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.drip.north" "Go to Noise Baffle" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.drip.west" "Go to Return Bus" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.drip.east" "Go to Freight Return" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-OUTLET>
+  <CHOICE "station.annex.outlet.examine" "Examine the bus isolator" "examine bus isolator" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.outlet.act" "Pull the bus isolator" "pull bus isolator" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.outlet.east" "Go to Calibration Drain" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.outlet.west" "Go to Freight Ramp" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-GRIT>
+  <CHOICE "station.annex.grit.examine" "Examine the grit hopper" "examine grit hopper" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.grit.act" "Search the grit hopper" "search grit hopper" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.grit.north" "Go to Siding Lamp Room" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.grit.east" "Go to Porter's Nook" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.grit.ne" "Go to Freight Ramp" "ne" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-LAMP>
+  <CHOICE "station.annex.lamp.examine" "Examine the lamp shutter" "examine lamp shutter" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.lamp.act" "Open the lamp shutter" "open lamp shutter" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.lamp.south" "Go to Grit Store" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.lamp.west" "Go to Expansion Joint" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-JOINT>
+  <CHOICE "station.annex.joint.examine" "Examine the expansion plate" "examine expansion plate" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.joint.act" "Touch the expansion plate" "touch expansion plate" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.joint.east" "Go to Siding Lamp Room" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.joint.south" "Go to Test Slope" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.joint.ne" "Go to Sleet Vent" "ne" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BRAKE>
+  <CHOICE "station.annex.brake.examine" "Examine the hand brake" "examine hand brake" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.brake.act" "Pull the hand brake" "pull hand brake" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.brake.north" "Go to Expansion Joint" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.brake.west" "Go to Sleet Vent" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.brake.south" "Go to Ice Bridge" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-SLEET>
+  <CHOICE "station.annex.sleet.examine" "Examine the vent frame" "examine vent frame" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.sleet.act" "Look behind the vent frame" "look behind vent frame" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.sleet.east" "Go to Test Slope" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.sleet.south" "Go to Sleeper Bench" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.sleet.sw" "Go to Expansion Joint" "sw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-SLEEPER>
+  <CHOICE "station.annex.sleeper.examine" "Examine the test sleeper" "examine test sleeper" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.sleeper.act" "Knock on the test sleeper" "knock on test sleeper" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.sleeper.north" "Go to Sleet Vent" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.sleeper.east" "Go to Ice Bridge" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-COATWIRE>
+  <CHOICE "station.annex.coatwire.examine" "Examine the ice gauge" "examine ice gauge" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.coatwire.act" "Read the ice gauge" "read ice gauge" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.coatwire.east" "Go to Lower Platform" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.coatwire.west" "Go to Sleeper Bench" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.coatwire.south" "Go to Heater Sump" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.coatwire.north" "Go to Test Slope" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-DRAINPLUG>
+  <CHOICE "station.annex.drainplug.examine" "Examine the sump plug" "examine sump plug" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.drainplug.act" "Pull the sump plug" "pull sump plug" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.drainplug.north" "Go to Ice Bridge" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.drainplug.south" "Go to Heater Manifold" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-RAMP>
+  <CHOICE "station.annex.ramp.examine" "Examine the iron chock" "examine iron chock" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.ramp.act" "Pull the iron chock" "pull iron chock" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.ramp.north" "Go to Crate Cage" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.ramp.east" "Go to Return Bus" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.ramp.sw" "Go to Grit Store" "sw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <COND (,SN-BYPASS-OPEN <CHOICE "station.annex.ramp.se" "Go to Low Water Cut" "se" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>)
+ (<EQUAL? ,HERE ,SN-CAGE>
+  <CHOICE "station.annex.cage.examine" "Examine the cargo clasp" "examine cargo clasp" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.cage.act" "Open the cargo clasp" "open cargo clasp" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.cage.south" "Go to Freight Ramp" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.cage.east" "Go to Stretcher Bay" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BUNK>
+  <CHOICE "station.annex.bunk.examine" "Examine the leather sling" "examine leather sling" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.bunk.act" "Touch the leather sling" "touch leather sling" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.bunk.west" "Go to Crate Cage" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bunk.north" "Go to Freight Office" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bunk.east" "Go to Porter's Hatch" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-DOCKET>
+  <CHOICE "station.annex.docket.examine" "Examine the late docket" "examine late docket" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.docket.act" "Read the late docket" "read late docket" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.docket.south" "Go to Stretcher Bay" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.docket.west" "Go to Cable Loft" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.docket.east" "Go to Date Press" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-PULLEY>
+  <CHOICE "station.annex.pulley.examine" "Examine the rope pulley" "examine rope pulley" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.pulley.act" "Turn the rope pulley" "turn rope pulley" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.pulley.east" "Go to Freight Office" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.pulley.north" "Go to Bogies on Blocks" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BOGIE>
+  <CHOICE "station.annex.bogie.examine" "Examine the axle label" "examine axle label" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.bogie.act" "Read the axle label" "read axle label" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.bogie.south" "Go to Cable Loft" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bogie.west" "Go to Freight Return" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bogie.ne" "Go to Transfer Archive" "ne" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-RUNNER>
+  <CHOICE "station.annex.runner.examine" "Examine the brass marker" "examine brass marker" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.runner.act" "Rub the brass marker" "rub brass marker" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.runner.east" "Go to Bogies on Blocks" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.runner.south" "Go to Porter's Hatch" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.runner.west" "Go to Calibration Drain" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-TRAY>
+  <CHOICE "station.annex.tray.examine" "Examine the hand-off tray" "examine hand-off tray" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.tray.act" "Look under the hand-off tray" "look under hand-off tray" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.tray.north" "Go to Freight Return" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.tray.west" "Go to Stretcher Bay" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.tray.east" "Go to Appeals Desk" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-LEDGER>
+  <CHOICE "station.annex.ledger.examine" "Examine the double ledger" "examine double ledger" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.ledger.act" "Read the double ledger" "read double ledger" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.ledger.west" "Go to Date Press" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.ledger.south" "Go to Noise Baffle" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.ledger.sw" "Go to Bogies on Blocks" "sw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.ledger.east" "Go to Recorder's Alcove" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-STAMP>
+  <CHOICE "station.annex.stamp.examine" "Examine the date stamp" "examine date stamp" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.stamp.act" "Push the date stamp" "push date stamp" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.stamp.east" "Go to Transfer Archive" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.stamp.north" "Go to Shelf of Cancelled Calls" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.stamp.west" "Go to Freight Office" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-DRAWER>
+  <CHOICE "station.annex.drawer.examine" "Examine the call ticket" "examine call ticket" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.drawer.act" "Read the call ticket" "read call ticket" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.drawer.south" "Go to Date Press" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.drawer.east" "Go to Model Cabinet" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-RAILMAP>
+  <CHOICE "station.annex.railmap.examine" "Examine the rail map" "examine rail map" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.railmap.act" "Touch the rail map" "touch rail map" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.railmap.west" "Go to Shelf of Cancelled Calls" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.railmap.east" "Go to Appeals Table" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.railmap.north" "Go to Heater Manifold" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-CHAIRS>
+  <CHOICE "station.annex.chairs.examine" "Examine the appeal bench" "examine appeal bench" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.chairs.act" "Look under the appeal bench" "look under appeal bench" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.chairs.west" "Go to Model Cabinet" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.chairs.south" "Go to Recorder's Alcove" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-MIC>
+  <CHOICE "station.annex.mic.examine" "Examine the voice tube" "examine voice tube" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.mic.act" "Listen to the voice tube" "listen to voice tube" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.mic.north" "Go to Appeals Table" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.mic.east" "Go to Exhibit Shelf" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.mic.west" "Go to Transfer Archive" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-TAGS>
+  <CHOICE "station.annex.tags.examine" "Examine the exhibit tag" "examine exhibit tag" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.tags.act" "Read the exhibit tag" "read exhibit tag" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.tags.west" "Go to Recorder's Alcove" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.tags.south" "Go to Appeals Desk" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-REGISTER>
+  <CHOICE "station.annex.register.examine" "Examine the identity wheel" "examine identity wheel" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.register.act" "Turn the identity wheel" "turn identity wheel" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.register.north" "Go to Exhibit Shelf" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.register.west" "Go to Porter's Hatch" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.register.east" "Go to Old Call Box" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-RADIANT>
+  <CHOICE "station.annex.radiant.examine" "Examine the heater manifold" "examine heater manifold" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.radiant.act" "Touch the heater manifold" "touch heater manifold" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.radiant.east" "Go to Runoff Walk" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.radiant.north" "Go to Heater Sump" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.radiant.south" "Go to Model Cabinet" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-SALT>
+  <CHOICE "station.annex.salt.examine" "Examine the blue scoop" "examine blue scoop" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.salt.act" "Turn the blue scoop" "turn blue scoop" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.salt.west" "Go to Heater Manifold" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.salt.south" "Go to Warming Screen" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-LOUVER>
+  <CHOICE "station.annex.louver.examine" "Examine the room louver" "examine room louver" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.louver.act" "Open the room louver" "open room louver" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.louver.north" "Go to Runoff Walk" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.louver.west" "Go to Thermal Inspection Bay" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-HEAT>
+  <CHOICE "station.annex.heat.examine" "Examine the thermal mirror" "examine thermal mirror" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.heat.act" "Turn the thermal mirror" "turn thermal mirror" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.heat.east" "Go to Warming Screen" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.heat.south" "Go to Emergency Linen Store" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.heat.west" "Go to Low Water Cut" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-ROLL>
+  <CHOICE "station.annex.roll.examine" "Examine the blanket roll" "examine blanket roll" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.roll.act" "Open the blanket roll" "open blanket roll" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.roll.north" "Go to Thermal Inspection Bay" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.roll.east" "Go to Wash Closet" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-SOCKS>
+  <CHOICE "station.annex.socks.examine" "Examine the drying sock" "examine drying sock" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.socks.act" "Touch the drying sock" "touch drying sock" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.socks.west" "Go to Emergency Linen Store" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.socks.east" "Go to First Aid Wash" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BASIN>
+  <CHOICE "station.annex.basin.examine" "Examine the wash basin" "examine wash basin" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.basin.act" "Rub the wash basin" "rub wash basin" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.basin.west" "Go to Wash Closet" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.basin.south" "Go to Low Water Cut" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.basin.north" "Go to Old Call Box" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BYPASS>
+  <CHOICE "station.annex.bypass.examine" "Examine the bypass hatch" "examine bypass hatch" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.bypass.act" "Open the bypass hatch" "open bypass hatch" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.bypass.north" "Go to First Aid Wash" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bypass.east" "Go to Thermal Inspection Bay" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <COND (,SN-BYPASS-OPEN <CHOICE "station.annex.bypass.nw" "Go to Freight Ramp" "nw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>)
+ (<EQUAL? ,HERE ,SN-RING>
+  <CHOICE "station.annex.ring.examine" "Examine the signal handle" "examine signal handle" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.ring.act" "Pull the signal handle" "pull signal handle" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.ring.north" "Go to Double-Route Box" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.ring.west" "Go to Appeals Desk" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.ring.south" "Go to First Aid Wash" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-PANEL>
+  <CHOICE "station.annex.panel.examine" "Examine the blue plug" "examine blue plug" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.panel.act" "Pull the blue plug" "pull blue plug" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.panel.south" "Go to Old Call Box" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.panel.east" "Go to Pitched Glass" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.panel.west" "Go to Second Shift Window" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-CRYSTAL>
+  <CHOICE "station.annex.crystal.examine" "Examine the glass resonator" "examine glass resonator" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.crystal.act" "Listen to the glass resonator" "listen to glass resonator" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.crystal.west" "Go to Double-Route Box" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.crystal.south" "Go to Recorder Walk" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.crystal.east" "Go to Marker Rail" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-REWIND>
+  <CHOICE "station.annex.rewind.examine" "Examine the loop roller" "examine loop roller" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.rewind.act" "Turn the loop roller" "turn loop roller" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.rewind.north" "Go to Pitched Glass" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.rewind.east" "Go to Voice Duct" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-DUCK>
+  <CHOICE "station.annex.duck.examine" "Examine the red mouthpiece" "examine red mouthpiece" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.duck.act" "Listen to the red mouthpiece" "listen to red mouthpiece" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.duck.west" "Go to Recorder Walk" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.duck.north" "Go to Marker Rail" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-CODING>
+  <CHOICE "station.annex.coding.examine" "Examine the coded marker" "examine coded marker" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.coding.act" "Read the coded marker" "read coded marker" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.coding.south" "Go to Voice Duct" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.coding.east" "Go to Change Pocket" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.coding.west" "Go to Pitched Glass" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BOXED>
+  <CHOICE "station.annex.boxed.examine" "Examine the station coin" "examine station coin" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.boxed.act" "Rub the station coin" "rub station coin" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.boxed.west" "Go to Marker Rail" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.boxed.south" "Go to Old Signal Room" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-CURRENT>
+  <CHOICE "station.annex.current.examine" "Examine the answer key" "examine answer key" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.current.act" "Push the answer key" "push answer key" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.current.north" "Go to Change Pocket" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.current.south" "Go to Upper Return" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.current.east" "Go to Above the Old Berth" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-WINDOW>
+  <CHOICE "station.annex.window.examine" "Examine the window catch" "examine window catch" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.window.act" "Pull the window catch" "pull window catch" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.window.south" "Go to Staff Room" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.window.north" "Go to Relief Nook" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.window.east" "Go to Double-Route Box" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.window.west" "Go to Relief Desk" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-STOOL>
+  <CHOICE "station.annex.stool.examine" "Examine the rotating stool" "examine rotating stool" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.stool.act" "Turn the rotating stool" "turn rotating stool" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.stool.south" "Go to Second Shift Window" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.stool.west" "Go to Uniform Cupboard" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.stool.ne" "Go to Footbridge Seat" "ne" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BADGE>
+  <CHOICE "station.annex.badge.examine" "Examine the relief badge" "examine relief badge" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.badge.act" "Read the relief badge" "read relief badge" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.badge.east" "Go to Relief Nook" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.badge.north" "Go to Rest Alcove" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BED>
+  <CHOICE "station.annex.bed.examine" "Examine the linen strap" "examine linen strap" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.bed.act" "Pull the linen strap" "pull linen strap" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.bed.south" "Go to Uniform Cupboard" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bed.east" "Go to Relief Desk" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bed.north" "Go to Upper Return" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-DRAWER2>
+  <CHOICE "station.annex.drawer2.examine" "Examine the shift tally" "examine shift tally" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.drawer2.act" "Read the shift tally" "read shift tally" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.drawer2.west" "Go to Rest Alcove" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.drawer2.north" "Go to Back Office Kitchen" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.drawer2.east" "Go to Second Shift Window" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-TRAY2>
+  <CHOICE "station.annex.tray2.examine" "Examine the milk jug" "examine milk jug" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.tray2.act" "Touch the milk jug" "touch milk jug" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.tray2.south" "Go to Relief Desk" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.tray2.west" "Go to Upper Wash" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-WATERCASE>
+  <CHOICE "station.annex.watercase.examine" "Examine the insulated bottle" "examine insulated bottle" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.watercase.act" "Turn the insulated bottle" "turn insulated bottle" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.watercase.east" "Go to Back Office Kitchen" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.watercase.north" "Go to Footbridge Seat" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-STEPSLIP>
+  <CHOICE "station.annex.stepslip.examine" "Examine the brass footboard" "examine brass footboard" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.stepslip.act" "Look under the brass footboard" "look under brass footboard" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.stepslip.south" "Go to Upper Wash" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.stepslip.west" "Go to Watch Platform" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.stepslip.sw" "Go to Relief Nook" "sw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-CHECKCOAT>
+  <CHOICE "station.annex.checkcoat.examine" "Examine the watch plate" "examine watch plate" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.checkcoat.act" "Push the watch plate" "push watch plate" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.checkcoat.east" "Go to Footbridge Seat" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.checkcoat.south" "Go to Above the Old Berth" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.checkcoat.west" "Go to Transfer Desk" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-BOOTMARKS>
+  <CHOICE "station.annex.bootmarks.examine" "Examine the tread sheet" "examine tread sheet" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.bootmarks.act" "Read the tread sheet" "read tread sheet" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.bootmarks.east" "Go to Unsent Post" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bootmarks.north" "Go to Old Signal Room" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.bootmarks.south" "Go to Rest Alcove" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-MAIL>
+  <CHOICE "station.annex.mail.examine" "Examine the return envelope" "examine return envelope" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.mail.act" "Open the return envelope" "open return envelope" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.mail.west" "Go to Upper Return" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.mail.east" "Go to Warrant Branch" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.mail.north" "Go to Ice Window" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-SLOT>
+  <CHOICE "station.annex.slot.examine" "Examine the warrant slot" "examine warrant slot" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.slot.act" "Look behind the warrant slot" "look behind warrant slot" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.slot.west" "Go to Unsent Post" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.slot.north" "Go to Glass Timetable" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-FILM>
+  <CHOICE "station.annex.film.examine" "Examine the timetable glass" "examine timetable glass" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.film.act" "Look behind the timetable glass" "look behind timetable glass" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.film.south" "Go to Warrant Branch" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.film.west" "Go to Old Platform Notch" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-RIM>
+  <CHOICE "station.annex.rim.examine" "Examine the edge rim" "examine edge rim" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.rim.act" "Touch the edge rim" "touch edge rim" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.rim.east" "Go to Glass Timetable" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.rim.north" "Go to Counterweight Check" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.rim.ne" "Go to Above the Old Berth" "ne" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-CHAINRISE>
+  <CHOICE "station.annex.chainrise.examine" "Examine the chain fork" "examine chain fork" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.chainrise.act" "Pull the chain fork" "pull chain fork" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.chainrise.south" "Go to Old Platform Notch" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.chainrise.east" "Go to Ice Window" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-RISERVIEW>
+  <CHOICE "station.annex.riserview.examine" "Examine the condensation lens" "examine condensation lens" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.riserview.act" "Rub the condensation lens" "rub condensation lens" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.riserview.west" "Go to Counterweight Check" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.riserview.north" "Go to Transfer Desk" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.riserview.south" "Go to Unsent Post" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-SLIPKEEPER>
+  <CHOICE "station.annex.slipkeeper.examine" "Examine the carbon presser" "examine carbon presser" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.slipkeeper.act" "Push the carbon presser" "push carbon presser" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.slipkeeper.south" "Go to Ice Window" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.slipkeeper.west" "Go to Above the Old Berth" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.slipkeeper.east" "Go to Watch Platform" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,SN-VIEW>
+  <CHOICE "station.annex.view.examine" "Examine the handrail tablet" "examine handrail tablet" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "station.annex.view.act" "Read the handrail tablet" "read handrail tablet" ,CHOICE-INTERACT 60>
+  <CHOICE "station.annex.view.east" "Go to Transfer Desk" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.view.west" "Go to Old Signal Room" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.view.north" "Go to Watch Platform" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "station.annex.view.sw" "Go to Old Platform Notch" "sw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>
+ <RFALSE>>
+
+
+<ROUTINE SN-OUTER-SHUTTER-F ()
+ <COND (<VERB? EXAMINE LOOK-BEHIND>
+        <TELL "A plate of frost on the outside. The inspection drum counts its movement, but the spring that pulls it clear is under the ice." CR>)
+       (<VERB? OPEN PUSH MOVE>
+        <TELL "You lift it the thickness of a fingernail and the wind presses it down again. The rail station is open from inside, not from the apron tonight." CR>)
+       (<VERB? LISTEN KNOCK>
+        <TELL "It answers with one thin tap, not the measured double note from the lower platform." CR>)>>

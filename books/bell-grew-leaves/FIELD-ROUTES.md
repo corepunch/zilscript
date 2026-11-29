@@ -1,0 +1,87 @@
+# Villages of the Hollow
+
+66 new playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+
+The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
+
+<details><summary>Technical walkthrough (spoilers)</summary>
+
+### Lamps of the Near Village
+
+Enter from `COURT` by `down`.
+
+- 1. Notches in the Stair: `read white boundary tablet`.
+
+- 3. Shaded Jeweler: `turn tin lantern hood`.
+
+- 2. Bridge Alcove: `lift square mask`.
+
+- 4. Hand Lamp Bridge: `pull three-window cover`.
+
+### Roof Gardens
+
+Enter from `COURT` by `up`.
+
+- 1. Green Tile Shelf: `read green tile`.
+
+- 2. Practice Leaf Rail: `turn folded test leaf`.
+
+- 3. Leaf Catcher: `raise knit landing net`.
+
+- 4. Roof Bed Signal: `turn woven marker`.
+
+### Canal Reeds
+
+Enter from `STORE` by `down`.
+
+- 1. Reed Ledger: `read plank ledger`.
+
+- 2. Sleeve Rack: `pull brown binding`.
+
+- 3. Bend Pedal: `push beech treadle`.
+
+- 4. Reedkeeper's Pole: `lift heel latch`.
+
+### Upper Reed Walk
+
+Enter from `STORE` by `up`.
+
+- 1. Lot Marks: `read dove-grey tag`.
+
+- 2. Rib Bed: `turn grooved rib bed`.
+
+- 3. Shelter Table: `pull notched reed comb`.
+
+- 4. Waiting Arch: `push soft armature`.
+
+### Spring Houses
+
+Enter from `SPRING` by `up`.
+
+- 1. Spring Secret: `listen to fluted pipe`.
+
+- 2. Roundhouse Gauge: `turn two-way screw`.
+
+- 3. Cottage Thread: `pull grooved lever`.
+
+- 4. Far-Cottage Valve: `turn final balance valve`.
+
+### Ridge of Listening
+
+Enter from `LANDING` by `up`.
+
+- 1. Double Echo Case: `listen to copper sounding plate`.
+
+- 2. Second-Sound Frame: `turn horn pivot`.
+
+- 3. Watcher Seat: `turn willow baffle`.
+
+- 4. Ridge Listening Rail: `listen to grooved listening reed`.
+
+</details>
+
+## Craft and playtest
+
+- The added areas ask why a village answers, not just how loudly. The bridge lamps protect people near their feet; the roof leaf's white side and the late echo distinguish a reply from weather and noise. The two reed routes teach different crafts: strengthening a bending boat signal and sheltering people who wait.
+- The reader can preserve the old short exchange by using the spring, wick and shutter immediately. A premature repair keeps the player at the fixture with a clue, and no action consumes the original wick or changes the original answer.
+- Author playtest: completed the short typed and numbered routes, then lit the safe bridge lamps and rang the bell through the old route again. The near and far lamps answered before the original ending marker. The expanded map has not had an external blind reading.

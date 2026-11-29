@@ -11,6 +11,8 @@
 ;" === Gate === "
 
 <ROUTINE SUGGEST-GATE ()
+  <CHOICE "gate.river" "Follow the foggy road to the river landing" "south" ,CHOICE-INVESTIGATE 65>
+  <CHOICE-DETAILS "group" "move">
   <COND
     (<IN? ,TELEGRAM ,ASHWORTH-MANOR-GATE>
      <CHOICE "gate.read-telegram"
@@ -774,6 +776,8 @@
 ;" === Garden === "
 
 <ROUTINE SUGGEST-GARDEN ()
+  <CHOICE "garden.wall" "Go down to the lower wall" "down" ,CHOICE-INVESTIGATE 65>
+  <CHOICE-DETAILS "group" "move">
   <COND
     ;"The knife hangs unseen in the hedge until the hedge is examined."
     (<AND <FSET? ,BLOOD-STAINED-KNIFE ,INVISIBLE> <IN? ,BLOOD-STAINED-KNIFE ,GARDEN>>
@@ -1013,6 +1017,8 @@
 ;" === Pantry === "
 
 <ROUTINE SUGGEST-PANTRY ()
+  <CHOICE "pantry.stair" "Climb to the women’s landing" "up" ,CHOICE-INVESTIGATE 65>
+  <CHOICE-DETAILS "group" "move">
   <COND
     (<NOT <IN? ,FOXGLOVE ,WINNER>>
      <CHOICE "pantry.take-foxglove"
@@ -1095,7 +1101,7 @@
     (<EQUAL? ,HERE ,PANTRY>
      <SUGGEST-PANTRY>)
     (T
-     <SUGGEST-GENERIC>)>>
+     <COND (<NOT <LH-DISTRICT-CHOICES>> <SUGGEST-GENERIC>)>)>>
 
 <ROUTINE SUGGEST-SCENE ()
   <COND

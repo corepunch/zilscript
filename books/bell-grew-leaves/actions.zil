@@ -51,24 +51,28 @@
         <COND (<IN? ,WICK ,BELL> <TELL " A reed wick hangs from a hole in one of the roots.">)>
         <COND (,LEAF-GROWN <TELL " One pale leaf still clings to the rim.">)>
         <COND (<FSET? ,SHUTTER ,OPENBIT> <TELL " A cool draft drifts down from the north and stirs the roots.">)>
-        <TELL " The reed store is through a low doorway to the east, and the spring walk lies uphill to the north." CR>)>>
+        <TELL " The reed store is through a low doorway to the east, and the spring walk lies uphill to the north." CR>
+        <TELL "A hint of warm ash drifts up from the lower gate. Go down for the lamps along the safe side of the bridge. Pale leaf backs catch the light up on the roof gardens. You can climb up to them." CR>)>>
 <ROUTINE STORE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "This is the Reed Store, a narrow wooden shed that smells like a field in August. Tied bundles of reeds lean in the corners, and a painted signal tile hangs on the wall above a plain shelf.">
-        <TELL " The only way out is back west to the bell court." CR>)>>
+        <TELL " The original path runs back west to the bell court." CR>
+        <TELL "The boards underfoot smell of river water. You can go down to the damp store foot. The fresh reeds click together overhead in the draft. You can climb up to the shelf hatch." CR>)>>
 <ROUTINE SPRING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "You are on the Spring Walk, a mossy ledge where a cold spring bubbles out of the hillside. A brass turning spout pokes out of the rock beside a shallow stone soaking bowl.">
         <COND (,FLOWING <TELL " Water pours into the bowl, and the bowl holds a shaking picture of the sky.">)
               (T <TELL " The bowl is dry, though you can hear water running away somewhere nearby.">)>
-        <TELL " The bell court is back down the hill to the south, and stone steps lead east to the shutter landing." CR>)>>
+        <TELL " The bell court is back down the hill to the south, and stone steps lead east to the shutter landing." CR>
+        <TELL "Some of the spring water comes from higher up. You can follow its sound up toward the warming hut." CR>)>>
 <ROUTINE LANDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "This is the Shutter Landing, a little stone platform at the edge of the village. Here the wall ends and the white sky seems to start below your feet.">
         <COND (<FSET? ,SHUTTER ,OPENBIT>
                <TELL " The square frost shutter in the wall stands open, and strands of fog drift in and come apart around you. Somewhere out there, across the hollow, is the other village.">)
               (T <TELL " A closed frost shutter, square and wooden, covers the wall that faces the hollow. Frost glitters at its corners, and everything is very quiet.">)>
-        <TELL " The stone steps lead back west to the spring walk." CR>)>>
+        <TELL " The stone steps lead back west to the spring walk." CR>
+        <TELL "The fog goes thinner above you. You can climb up to the ridge to find out what carries all the way across." CR>)>>
 
 <ROUTINE BELL-F ()
  <COND (<VERB? EXAMINE>
@@ -94,8 +98,9 @@
               (T <TELL "The bell makes no sound at all. ">
                  <COND (,LEAF-GROWN <TELL "The drooping leaf lifts into the draft. Two more uncurl beside it.">)
                        (T <TELL "Water climbs the wet wick and three small leaves uncurl from the rim.">)>
-                 <TELL " All three let go and sail through the shutter. The first turns its white side up, then the second, then the third. You wait until your fingers go cold. Then, in the far fog, three white leaves turn over in answer. Someone has been standing out in the cold with you this whole time." CR CR
-                       "THE END -- THREE LEAVES FOR YES" CR>
+                 <TELL " All three let go and sail through the shutter. The first turns its white side up, then the second, then the third. You wait until your fingers go cold. Then, in the far fog, three white leaves turn over in answer. Someone has been standing out in the cold with you this whole time." CR CR>
+                 <BL-ROUNDS-EPILOGUE>
+                 <TELL "THE END -- THREE LEAVES FOR YES" CR>
                  <FINISH> <RTRUE>)>)
        (<VERB? RUB>
         <TELL "The wood is smooth and cool, and the roots feel as dry as old bread crusts. One root curls gently toward your fingers, as if it is thirsty." CR>)
