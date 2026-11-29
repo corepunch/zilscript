@@ -33,7 +33,8 @@ Implement game logic in ZIL with clean split between world data and routines.
 ## Critical Implementation Rules
 
 ### 0. Never redefine V-LOOK or standard SYNTAX
-The substrate (`infocom/zork1/`) provides V-LOOK and the standard SYNTAX definitions.
+Books load `rulesets.classic.init`. Check `world/syntax.zil` and
+`rulesets/classic/syntax.zil` for standard SYNTAX before adding a form.
 
 ### 0a. Make parser vocabulary explicit
 Object IDs and `DESC` strings are not automatically usable nouns. Every player-reachable object needs explicit SYNONYM and ADJECTIVE entries. Include the
@@ -42,6 +43,17 @@ plus ordinary alternate names and singular/plural nouns, at original Zork's
 vocabulary density. `RING SMALL BELL` must work when the bell is called small.
 Follow "Object vocabulary is a prose contract" in `docs/WRITING_ADVENTURES.md`
 and run `make test-book-vocabulary`.
+
+**Probe words with more than one job.** When a noun or modifier overlaps a
+verb or a verb synonym (including a shared six-character prefix), play a
+literal command for each meaning in the full book. Assert the intended object
+and effect, not just nonempty output. For example, `TURN HAND PUMP` must raise
+the ramp, while `HAND COPPER COIL TO MAGNETO` must reach the same GIVE action
+as `GIVE COPPER COIL TO MAGNETO`. Keep both meanings in a regression; don't
+rename an object or remove useful vocabulary to hide a dictionary collision.
+If a verb needs a separate input alias, prefer a position-scoped alias
+(`VOC-EXACT-FIRST` for the first word of the input) over rewriting the word in
+every position. See the [authoring guide](../../../docs/WRITING_ADVENTURES.md#object-vocabulary-is-a-prose-contract).
 
 ### 0b. Make containers reveal reachable contents
 A printed "open" response is not enough. The world model must change — set `OPENBIT`, move contents inside.
