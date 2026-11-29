@@ -1,0 +1,169 @@
+Murderworld! — Behind the Sky
+=============================
+
+6 playable rooms. No dice or character statistics.
+
+SPOILERS: a solved route and separate room samples follow.
+
+Play: lua5.4 main.lua --text prototypes.marvel.mh3.mh3
+
+A COMPLETE ROUTE (13 commands)
+--------------------------------
+
+Murderworld!
+The Unconvincing Battlefield
+Standalone opening prototype
+
+You wake with one hand stretched a yard away from the rest of you. You draw it back,
+finger by finger. Then comes the same noise you heard while you were out: a long,
+tinny cheer that ends in a cough.
+
+Battlefield
+You stand on a plain in the middle of a battle. A goblin stamps forward; behind him,
+above a black castle gate, clouds tear themselves loose and slide past at exactly the
+same height. Sword Ridge is east; the ground runs north to the horizon.
+
+> north
+The hills end at a wall that has been painted the exact color of the sky. At shin
+height a round stage outlet breaks the wall. An amber light keeps time along its rim.
+A scenery frame in the west wall has a loose flap, but the catch keeps it shut. The
+battlefield is south.
+
+> listen to outlet
+There are two short buzzes and a long quiet beat. You can time your stretch for that
+beat.
+
+> squeeze through outlet
+You flatten yourself into a ribbon and slip past the rim in the quiet.
+
+The roar of the battlefield is a little rattle on this side of the wood. A paper cue
+dial buzzes against its stop. The scenery frame opens east to the false horizon from
+this side; the projector well is down.
+
+> turn cue dial
+You turn the arrow to BLANK. The cheer breaks off before the cough. The cutout lever
+below is ready.
+
+> down
+A clear reel turns without throwing a picture. A white mark has appeared on the red
+cutout lever. Up leads to the service walk.
+
+> pull cutout lever
+The projector gives one pop and goes dark. Beyond the frame, the painted sky vanishes.
+The goblins fold. No cheer follows them down. A gray hatch shows on the west wall of
+the former battlefield.
+
+> up
+The wood stays quiet. A paper cue dial rests on BLANK. The scenery frame opens east to
+the false horizon from this side; the projector well is down.
+
+> east
+You thumb the scenery catch into its raised notch on the way out.
+
+Now that the hills have disappeared, there is no pretending this wall goes on forever.
+At shin height a round stage outlet breaks the wall. The lifted scenery flap gives you
+a way west onto the service walk. The battlefield is south.
+
+> south
+This is a low room with seams in the floor. A goblin lies face down, its hands open.
+Where the western sky used to be, a gray duct hatch interrupts the wall. Sword Ridge
+is east; the ground runs north to the horizon.
+
+> open duct hatch
+It opens inward on quiet hinges. The landing beyond is to the west.
+
+> west
+The metal is cool underfoot. There is room to stand here without clapping your elbows
+together. An unlit signal grille faces the branching ducts, with a small brass ring
+below it. The old stage is back to the east.
+
+> listen to grille
+Three taps come from a long way off. They don't begin again. Whoever made them is
+waiting.
+
+> pull ring
+You answer three times. From far along the metal comes a single uncertain tap, and
+then another, closer. Now you know where to start looking for the others.
+
+END OF THE OPENING: BEHIND THE SKY
+You have answered the call in the ducts.
+
+ROOM SAMPLER
+------------
+These are separate visits recorded by the playtests, not one command sequence.
+Each excerpt shows arrival and, where captured, one object interaction.
+
+Battlefield
+~~~~~~~~~~~
+> opening
+Murderworld!
+The Unconvincing Battlefield
+Standalone opening prototype
+
+You wake with one hand stretched a yard away from the rest of you. You draw it back,
+finger by finger. Then comes the same noise you heard while you were out: a long,
+tinny cheer that ends in a cough.
+
+Battlefield
+You stand on a plain in the middle of a battle. A goblin stamps forward; behind him,
+above a black castle gate, clouds tear themselves loose and slide past at exactly the
+same height. Sword Ridge is east; the ground runs north to the horizon.
+
+> examine dented helmet
+Its helmet has a dent over the left eye. So does the next helmet in the line. Between
+their feet runs a bright line that none of them crosses.
+
+False Horizon
+~~~~~~~~~~~~~
+> north
+The hills end at a wall that has been painted the exact color of the sky. At shin
+height a round stage outlet breaks the wall. An amber light keeps time along its rim.
+A scenery frame in the west wall has a loose flap, but the catch keeps it shut. The
+battlefield is south.
+
+> listen to outlet
+There are two short buzzes and a long quiet beat. You can time your stretch for that
+beat.
+
+Service Walk
+~~~~~~~~~~~~
+> squeeze through outlet
+You flatten yourself into a ribbon and slip past the rim in the quiet.
+
+The roar of the battlefield is a little rattle on this side of the wood. A paper cue
+dial buzzes against its stop. The scenery frame opens east to the false horizon from
+this side; the projector well is down.
+
+Projector Well
+~~~~~~~~~~~~~~
+> down
+A clear reel turns without throwing a picture. A white mark has appeared on the red
+cutout lever. Up leads to the service walk.
+
+> examine clear reel
+On the motionless reel, a goblin, a hill and a scrap of sky all fit in a handprint.
+
+Duct Landing
+~~~~~~~~~~~~
+> west
+The metal is cool underfoot. There is room to stand here without clapping your elbows
+together. An unlit signal grille faces the branching ducts, with a small brass ring
+below it. The old stage is back to the east.
+
+> listen to grille
+Three taps come from a long way off. They don't begin again. Whoever made them is
+waiting.
+
+Sword Ridge
+~~~~~~~~~~~
+> east
+The cheering is loudest here. An anvil stands on the ridge with a jeweled sword stuck
+in it. Between bursts of noise, a booming voice tells you to take the sword. It
+repeats itself before you can answer. The battlefield is back to the west.
+
+> examine painted anvil
+The black paint is worn to brown wood. A little spring clip shows beneath the lip;
+there's something blue in it.
+
+Source: real deterministic parser runs. Test commands not shown here are in:
+  prototypes/marvel/mh3/test_walkthrough.lua
