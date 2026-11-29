@@ -51,7 +51,8 @@ Keep the notices shipped with the sources.
 
 
 The reader's command-based checkpoints still use the same book and preset
-IDs. Raw VM saves are different: they contain parser and object addresses.
-Meridian, Battleworld and The Water That Answers reject raw saves from
-before the switch to the shared Zork base instead of loading invalid
-addresses. Those three books declare an explicit snapshot layout ID.
+IDs, including across the map consolidation. Raw VM saves contain addresses
+that depend on the world declarations. Meridian, Battleworld and Blackwood
+use a new snapshot layout ID after consolidating their maps. They reject
+older raw saves before changing the running game. The Water That Answers
+retains its existing layout ID.

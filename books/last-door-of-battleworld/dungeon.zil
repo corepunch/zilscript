@@ -1,234 +1,400 @@
-;"Opening, room and object descriptions, and companion choices."
+;"Rooms and objects for The Last Door of Battleworld."
 
-<SYNTAX USE OBJECT = V-USE>
-<SYNTAX STOP OBJECT = V-BW-STOP>
-<ROUTINE V-BW-STOP () <MSG-THEME>>
-<SYNTAX USE OBJECT ON OBJECT = V-BW-FIT>
-<SYNTAX FIT OBJECT IN OBJECT = V-BW-FIT>
-<SYNONYM FIT INSERT>
-<ROUTINE V-BW-FIT () <TELL "Those pieces don't fit together. Try examining them for a mark or a matching shape." CR>>
-<SYNTAX ALIGN OBJECT = V-BW-TURN>
-<SYNTAX TURN OBJECT = V-MOVE>
+;"Setup desk, camp, span, market, workshop and tower."
 
-<ROOM SETUP-DESK (DESC "Signal Desk")>
-<ROOM CAMP (DESC "The Makeshift Camp")>
-<ROOM SPAN (DESC "The Hanging Span")>
-<ROOM MARKET (DESC "The Tilted Market")>
-<ROOM WORKSHOP (DESC "The Repair Shop")>
-<ROOM TOWER (DESC "The Loom Tower")>
+<ROOM SETUP-DESK (IN ROOMS) (FLAGS RLANDBIT ONBIT) (ACTION BW-SETUP-F)
+ (DESC "Signal Desk")>
 
-<OBJECT CARD-SPIDER (DESC "Spider-Man profile")
- (SYNONYM SPIDER-MAN SPIDER SPIDERMAN MAN) (ADJECTIVE SPIDER)>
-<OBJECT CARD-STORM (DESC "Storm profile") (SYNONYM STORM)>
-<OBJECT CARD-IRON (DESC "Iron Man profile") (SYNONYM IRON MAN IRONMAN) (ADJECTIVE IRON)>
-<OBJECT HELPER (DESC "Ms. Marvel") (SYNONYM MARVEL HELPER HERO) (ADJECTIVE MS)>
-<OBJECT BEACON (DESC "brass beacon")
- (SYNONYM BEACON RADIO RECEIVER) (ADJECTIVE BRASS)>
-<OBJECT SKIFF (DESC "rescue skiff")
- (SYNONYM SKIFF BOAT PASSENGERS CIVILIANS) (ADJECTIVE RESCUE STRANDED)>
-<OBJECT WINCH (DESC "hand winch")
- (SYNONYM WINCH CRANK REEL HANDLE) (ADJECTIVE HAND MANUAL)>
-<OBJECT MARKET-TAGS (DESC "market tags") (SYNONYM TAG TAGS LABEL LABELS STALL) (ADJECTIVE MARKET)>
-<OBJECT MIRROR (DESC "signal mirror")
- (SYNONYM MIRROR GLASS REFLECTOR) (ADJECTIVE SIGNAL TILTED)>
-<OBJECT CACHE (DESC "supply chest")
- (SYNONYM CACHE CHEST BOX CRATE) (ADJECTIVE SUPPLY)>
-<OBJECT CELL (DESC "power cell")
- (SYNONYM CELL BATTERY) (ADJECTIVE POWER)>
-<OBJECT SOCKET (DESC "emergency socket")
- (SYNONYM SOCKET PORT) (ADJECTIVE EMERGENCY POWER)>
-<OBJECT LOOM (DESC "Loom") (SYNONYM LOOM MACHINE) (ADJECTIVE STITCHING REALITY)>
-<OBJECT BW-HOME-DOOR (DESC "last door") (SYNONYM DOOR DOORWAY) (ADJECTIVE LAST HOME)>
-<OBJECT DOOM (DESC "Doctor Doom")
- (SYNONYM DOOM PROJECTION) (ADJECTIVE DOCTOR DR)>
+<ROOM CAMP (IN ROOMS) (FLAGS RLANDBIT ONBIT) (NORTH TO SPAN) (SOUTH TO RIDGE)
+ (UP TO BWX-GATEHOUSE IF BW-SIGNAL-ROUTE ELSE "The gatehouse steps open after a route signal is sent.") (ACTION BW-CAMP-F)
+ (DESC "The Makeshift Camp")>
 
-<ROUTINE RPG-PRESET-TITLE (INDEX)
- <COND (<==? .INDEX 1> <TELL "Spider-Man">)
-       (<==? .INDEX 2> <TELL "Storm">)
-       (T <TELL "Iron Man">)>>
+<ROOM SPAN (IN ROOMS) (FLAGS RLANDBIT ONBIT) (SOUTH TO CAMP)
+ (NORTH PER BW-MARKET-EXIT) (ACTION BW-SPAN-F)
+ (DESC "The Hanging Span")>
 
-<ROUTINE RPG-PRESET-SUMMARY (INDEX)
- <COND (<==? .INDEX 1> <TELL "Catch a falling skiff with web lines. Quick hands and quicker replies.">)
-       (<==? .INDEX 2> <TELL "Carry people to safety on a current of air. Calm enough to hear the wind change.">)
-       (T <TELL "Put armored flight and precision thrusters to work. There's a tool for almost everything.">)>>
+<ROOM MARKET (IN ROOMS) (FLAGS RLANDBIT ONBIT) (SOUTH TO SPAN) (WEST TO VILLAGE) (EAST TO WORKSHOP)
+ (NORTH TO TOWER) (UP TO BWX-RECEIVING-HOUSE) (ACTION BW-MARKET-F)
+ (DESC "The Tilted Market")>
 
-<ROUTINE MSG-SETUP ()
- <TELL "Pick your hero: Spider-Man, Storm or Iron Man. Type 'choose spider-man' or pick a name from the menu." CR>>
+<ROOM WORKSHOP (IN ROOMS) (FLAGS RLANDBIT ONBIT) (WEST TO MARKET) (NORTH TO BWX-DISPATCH-YARD) (ACTION BW-WORKSHOP-F)
+ (DESC "The Repair Shop")>
 
-<ROUTINE MSG-CAMP ()
- <TELL "Ms. Marvel runs camp in half a schoolyard. A brass beacon crackles beside her. The bridge is north and the sheltered ridge is south." CR>
- <COND (,BW-SIGNAL-ROUTE <TELL "The steps up to the gatehouse are open." CR>)>>
+<ROOM TOWER (IN ROOMS) (FLAGS RLANDBIT ONBIT) (SOUTH TO MARKET) (NORTH TO BW-WORLDSHIP) (ACTION BW-TOWER-F)
+ (DESC "The Loom Tower")>
 
-<ROUTINE MSG-SPAN ()
- <TELL "A small boat hangs below the broken bridge. Its passengers sit very still. A hand winch grips the rope. The boat blocks the way north to market. Camp is south." CR>>
+<OBJECT CARD-SPIDER (IN SETUP-DESK) (FLAGS NDESCBIT) (ACTION BW-CARD-F)
+ (DESC "Spider-Man profile")
+ (SYNONYM SPIDER-MAN SPIDER SPIDERMAN MAN)
+ (ADJECTIVE SPIDER)>
 
-<ROUTINE MSG-SPAN-BLOCK ()
- <TELL "The boat blocks the bridge. Try ">
- <COND (<NOT ,BW-RESCUE-TRIED> <TELL "'rescue boat' or ">)>
- <TELL "'pull winch'." CR>>
+<OBJECT CARD-STORM (IN SETUP-DESK) (FLAGS NDESCBIT) (ACTION BW-CARD-F)
+ (DESC "Storm profile")
+ (SYNONYM STORM)>
 
-<ROUTINE MSG-SPAN-CLEAR ()
- <TELL "The empty boat taps against the bridge. A red mitten hangs from the rail. The market is now open to the north. Camp is south." CR>>
+<OBJECT CARD-IRON (IN SETUP-DESK) (FLAGS NDESCBIT) (ACTION BW-CARD-F)
+ (DESC "Iron Man profile")
+ (SYNONYM IRON MAN IRONMAN)
+ (ADJECTIVE IRON)>
 
-<ROUTINE MSG-MARKET ()
- <TELL "The market tilts downhill. Tags flap above a mirror and supply chest. The repair shop is east, Doom's tower north, and the bridge south. A stair leads up to the receiving house." CR>
- <MSG-MARKET-SCALES>>
+<OBJECT HELPER (IN CAMP) (FLAGS NDESCBIT ACTORBIT) (ACTION BW-HELPER-F)
+ (DESC "Ms. Marvel")
+ (SYNONYM MARVEL HELPER HERO)
+ (ADJECTIVE MS)>
 
-<ROUTINE MSG-MARKET-TAGS ()
- <TELL "One tag says LEFT SOCK. Another says ECHO, BARELY USED. The apples have all rolled into the same corner." CR>>
+<OBJECT BEACON (IN CAMP) (FLAGS NDESCBIT TRYTAKEBIT) (ACTION BW-BEACON-F)
+ (DESC "brass beacon")
+ (SYNONYM BEACON RADIO RECEIVER)
+ (ADJECTIVE BRASS)>
 
-<ROUTINE MSG-WORKSHOP ()
- <TELL "Chalk outlines show where the tools hang. By the bench, a cable runs from the power socket up to the tower. The market is west and the dispatch yard north." CR>>
+<OBJECT SKIFF (IN SPAN) (FLAGS NDESCBIT TRYTAKEBIT) (ACTION BW-SKIFF-F)
+ (DESC "rescue skiff")
+ (SYNONYM SKIFF BOAT PASSENGERS CIVILIANS)
+ (ADJECTIVE RESCUE STRANDED)>
 
-<ROUTINE MSG-TOWER ()
- <TELL "The Loom tugs a bright thread from a half-open door. Doctor Doom flickers beside it. The stairs south lead to market. A bridge north leads to Galactus's ship." CR>>
+<OBJECT WINCH (IN SPAN) (FLAGS NDESCBIT TURNBIT TRYTAKEBIT) (ACTION BW-WINCH-F)
+ (DESC "hand winch")
+ (SYNONYM WINCH CRANK REEL HANDLE)
+ (ADJECTIVE HAND MANUAL)>
 
-<ROUTINE MSG-HOME-DOOR ()
- <TELL "Through the crack, you see a kitchen table back on Earth. The Loom's thread holds the door fast." CR>>
+<OBJECT MARKET-TAGS (IN MARKET) (FLAGS NDESCBIT READBIT TRYTAKEBIT) (ACTION BW-TAGS-F)
+ (DESC "market tags")
+ (SYNONYM TAG TAGS LABEL LABELS STALL)
+ (ADJECTIVE MARKET)>
 
-<ROUTINE MSG-HELPER ()
- <COND (,EVACUATED
-        <TELL "Ms. Marvel pours soup for the passengers. 'Doom ran a cable from the repair shop to the tower. Before you open the door, read the passenger board north of the shop and let the village know who's coming.'" CR>)
-       (T <TELL "'The rope is holding for now,' says Ms. Marvel. 'Use your power to rescue the boat, or pull the winch. I'll get the soup ready.'" CR>
-          <TELL "At the bridge, try 'rescue boat' or 'pull winch'." CR>)>>
+<OBJECT MIRROR (IN MARKET) (FLAGS NDESCBIT TURNBIT READBIT TRYTAKEBIT) (ACTION BW-MIRROR-F)
+ (DESC "signal mirror")
+ (SYNONYM MIRROR GLASS REFLECTOR)
+ (ADJECTIVE SIGNAL TILTED)>
 
-<ROUTINE MSG-BEACON ()
- <TELL "Someone has penciled RESCUE ONLY on the brass. The speaker hisses. 'This is Doom. I offer one simple choice: agree now or agree later.' You turn the volume down to a much more useful crackle." CR>>
+<OBJECT CACHE (IN MARKET) (FLAGS NDESCBIT CONTBIT TRYTAKEBIT) (CAPACITY 12) (ACTION BW-CACHE-F)
+ (DESC "supply chest")
+ (SYNONYM CACHE CHEST BOX CRATE)
+ (ADJECTIVE SUPPLY)>
 
-<ROUTINE MSG-SKIFF ()
- <COND (,EVACUATED
-        <TELL "The passengers are safe. Someone tied a red mitten to the empty boat's rail." CR>)
-       (T <TELL "The boat tips when anyone moves. 'Boats can't be afraid of heights,' says a girl. 'They don't have knees.' Try 'rescue boat' or 'pull winch'." CR>)>>
+<OBJECT CELL (IN CACHE) (FLAGS TAKEBIT) (SIZE 2) (ACTION BW-CELL-F)
+ (DESC "power cell")
+ (SYNONYM CELL BATTERY)
+ (ADJECTIVE POWER)>
 
-<ROUTINE MSG-RESCUE-SUCCESS ()
- <COND (<==? ,RPG-PRESET-INDEX 1>
-        <TELL "Two web lines catch the bow. You stretch a third into a handrail, and the passengers cross one by one. 'Please keep your arms inside the ride until it has come to a complete stop.' The girl steps off and asks if she can go again." CR>)
-       (<==? ,RPG-PRESET-INDEX 2>
-        <TELL "You lift a pocket of air under the hull. The skiff rises on it, steady as a leaf cupped in a hand, until the passengers step onto the stone. Only then do you let the wind out, one soft breath at a time." CR>)
-       (T <TELL "You match the skiff's swing and take its weight on both gauntlets. A little sideways thrust sets it down at the edge of the road. 'Arrival at Platform One,' you tell the passengers. One of them claps the way people do when a plane lands." CR>)>>
+<OBJECT SOCKET (IN WORKSHOP) (FLAGS NDESCBIT TRYTAKEBIT CONTBIT OPENBIT) (CAPACITY 12) (ACTION BW-SOCKET-F)
+ (DESC "emergency socket")
+ (SYNONYM SOCKET PORT)
+ (ADJECTIVE EMERGENCY POWER)>
 
-<ROUTINE MSG-RESCUE-FAIL ()
- <TELL "The boat tips. The rope hits your shoulder. You lose 5 Health, but everyone stays aboard. Try 'pull winch'." CR>>
+<OBJECT LOOM (IN TOWER) (FLAGS NDESCBIT TURNBIT TRYTAKEBIT) (ACTION BW-LOOM-F)
+ (DESC "Loom")
+ (SYNONYM LOOM MACHINE)
+ (ADJECTIVE STITCHING REALITY)>
 
-<ROUTINE MSG-RESCUE-WINCH ()
- <TELL "You lean into the handle. It gives an indignant squeak, then winds the skiff up to the road. The girl puts both boots on the stone. 'It didn't even scream.' Behind her the winch squeaks louder, as if it objects to the record." CR>>
+<OBJECT BW-HOME-DOOR (IN TOWER) (FLAGS NDESCBIT TRYTAKEBIT) (ACTION BW-HOME-DOOR-F)
+ (DESC "last door")
+ (SYNONYM DOOR DOORWAY)
+ (ADJECTIVE LAST HOME)>
 
-<ROUTINE MSG-RESCUE-ALREADY ()
- <TELL "Everyone is already walking toward the soup pot. Let the boat rock." CR>>
+<OBJECT DOOM (IN TOWER) (FLAGS NDESCBIT ACTORBIT) (ACTION BW-DOOM-F)
+ (DESC "Doctor Doom")
+ (SYNONYM DOOM PROJECTION)
+ (ADJECTIVE DOCTOR DR)>
 
-<ROUTINE MSG-WINCH ()
- <COND (,EVACUATED
-        <TELL "The winch holds the empty boat in place." CR>)
-       (T <TELL "The winch reels in the boat's rope. Try 'pull winch' or 'pull handle'." CR>)>>
+;"Landing and ridge."
 
-<ROUTINE MSG-MIRROR ()
- <TELL "A sun and a tower are painted on the frame. Turn the mirror to line them up and send daylight into the tower." CR>>
+<ROOM LANDING (IN ROOMS) (FLAGS RLANDBIT ONBIT) (NORTH TO RIDGE) (ACTION BW-LANDING-F)
+ (DESC "The Heroes' Plain")>
 
-<ROUTINE MSG-MIRROR-CLUE ()
- <TELL "The swivel turns, but you have no idea where to aim it. Two painted marks are almost hidden under its lip. Examine the mirror first." CR>>
+<ROOM RIDGE (IN ROOMS) (FLAGS RLANDBIT ONBIT) (SOUTH TO LANDING)
+ (NORTH PER BW-CAMP-EXIT) (ACTION BW-RIDGE-F)
+ (DESC "The Ridge")>
 
-<ROUTINE MSG-MIRROR-SET ()
- <TELL "Sun meets tower with a little click. A bar of yellow light springs across the square and holds steady on the teeth at the top of the tower. Way up above, something gives a bright and very definite chime." CR>>
+<OBJECT MAGNETO (IN LANDING) (FLAGS NDESCBIT ACTORBIT) (ACTION BW-MAGNETO-F)
+ (DESC "Magneto")
+ (SYNONYM MAGNETO)>
 
-<ROUTINE MSG-CACHE ()
- <TELL "One corner of the chest is stenciled EMERGENCY POWER. ">
- <COND (<NOT <FSET? ,CACHE ,OPENBIT>>
-        <TELL "Open its lid for a better look." CR>)
-       (<IN? ,CELL ,CACHE>
-        <TELL "A power cell about the size of a lunchbox fits snugly in its padding." CR>)
-       (T <TELL "The padding inside still has a lunchbox-sized dent." CR>)>>
+<OBJECT BW-WRECK (IN LANDING) (FLAGS NDESCBIT TRYTAKEBIT) (ACTION BW-WRECK-F)
+ (DESC "wreck")
+ (SYNONYM WRECK MACHINE MACHINERY SHIP RING CIRCLE)>
 
-<ROUTINE MSG-CELL ()
- <TELL "The power cell warms the palms. Three brass ribs fit only one way. A strip of tape says REPAIR SHOP, and underneath, in smaller and more emphatic letters: NOT FOR THE KETTLE." CR>>
+<OBJECT COIL (IN LANDING) (FLAGS TAKEBIT) (SIZE 2) (ACTION BW-COIL-F)
+ (DESC "copper coil")
+ (SYNONYM COIL WIRE)
+ (ADJECTIVE COPPER)>
 
-<ROUTINE MSG-SOCKET ()
- <TELL "Three grooves run into the emergency socket under a crossed-out picture of a kettle. It needs a charged power cell; the matching connector will slot straight in." CR>>
+<OBJECT RELAY (IN RIDGE) (FLAGS NDESCBIT TRYTAKEBIT CONTBIT OPENBIT) (CAPACITY 12) (ACTION BW-RELAY-F)
+ (DESC "shield relay")
+ (SYNONYM RELAY PANEL SOCKET)
+ (ADJECTIVE SHIELD)>
 
-<ROUTINE MSG-SOCKET-SET ()
- <TELL "All three ribs slide home. The cable jumps overhead and the bench's little service light glows green. Someone long ago painted a cheerful OK beside it. For once, it is right." CR>>
+<OBJECT RIDGE-ATTACK (IN RIDGE) (FLAGS NDESCBIT TRYTAKEBIT) (ACTION BW-ATTACK-F)
+ (DESC "villains")
+ (SYNONYM VILLAINS KANG ATTACK)>
 
-<ROUTINE MSG-SOCKET-ALREADY ()
- <TELL "The service light is still green. Unplugging the backup would only make you walk this alley twice." CR>>
+;"Village."
 
-<ROUTINE MSG-DOOM ()
- <TELL "'When every doorway leads to the same place, nobody gets lost,' says Doom. Behind him the last door offers you a glimpse of a kitchen table, somewhere with ordinary weather. Doom doesn't turn around. 'I fail to see why you object.'" CR>>
+<ROOM VILLAGE (IN ROOMS) (FLAGS RLANDBIT ONBIT) (EAST TO MARKET) (NORTH TO BWX-COMMONS) (ACTION BW-VILLAGE-F)
+ (DESC "Zsaji's Village")>
 
-<ROUTINE MSG-DOOM-STRIKE ()
- <TELL "Your blow cuts across Doom's cape and hits nothing. Green light knits back together, button by button. 'If I intended to be punched, I would have attended in person.' The real work is still happening at the Loom." CR>>
+<OBJECT SCALES (IN MARKET) (FLAGS NDESCBIT TRYTAKEBIT) (ACTION BW-SCALES-F)
+ (DESC "market scales")
+ (ADJECTIVE MARKET)
+ (SYNONYM SCALES SCALE PAN WEIGHTS)>
 
-<ROUTINE MSG-LOOM ()
- <TELL "Two drawings show how to free the door:" CR "• Turn the market mirror to send sunlight into the tower." CR "• Put a battery in the repair shop socket." CR>
- <COND (<NOT ,BW-EVAC-ROUTE> <MSG-BW-EVACUATION-BLOCK>)>>
+<OBJECT CLAPPER (FLAGS TAKEBIT) (SIZE 1) (ACTION BW-CLAPPER-F)
+ (DESC "brass clapper")
+ (SYNONYM CLAPPER WEIGHT TONGUE)
+ (ADJECTIVE BRASS)>
 
-<ROUTINE MSG-LOOM-BLOCK ()
- <TELL "The thread is too tight. Try the mirror at the market or the power socket in the repair shop. The stairs south are clear." CR>>
+<OBJECT BELL (IN VILLAGE) (FLAGS NDESCBIT TRYTAKEBIT CONTBIT OPENBIT)
+ (CAPACITY 1) (ACTION BW-BELL-F)
+ (DESC "village bell")
+ (SYNONYM BELL ROPE)
+ (ADJECTIVE VILLAGE)>
 
-<ROUTINE MSG-WIN-MIRROR ()
- <TELL "You feed the bar of daylight into the Loom's eye. Its needles start walking backward. The last stitch slips loose, then the next, and the doorway swings wide without tearing a single edge. On the far side, a kettle begins to whistle. Doom reaches to mute it, but his green fingers go straight through." CR CR
-       "The Loom goes quiet with its thread still on the spool. Whoever eventually repairs these seams will have something to work with." CR>>
+<OBJECT ZSAJI (IN VILLAGE) (FLAGS ACTORBIT NDESCBIT) (ACTION BW-HEALER-F)
+ (DESC "Zsaji")
+ (SYNONYM ZSAJI HEALER)>
 
-<ROUTINE MSG-WIN-CELL ()
- <TELL "You give the backup line one firm pulse. The Loom cuts its own stitch, and the trapped doorway flies open. A shower of loose thread drifts down like gold party streamers. Doom's image tries to finish a sentence and gets as far as 'I alw—' before a tiny spark puts it out." CR CR
-       "The old thread burns out as the doorway settles. This time nobody will be able to close it by simply flipping a switch." CR>>
+;"Taa II."
 
-<ROUTINE MSG-END-DIRECT ()
- <TELL "At the doorway Ms. Marvel hands you the red mitten. 'A thank-you gift. Apparently she wants you to keep it in case you have to rescue a cold hand.' Beyond her the skiff passengers are already finding their way home." CR CR
-       "THE END: THE LAST DOOR STAYS OPEN" CR>>
+<ROOM BW-WORLDSHIP (IN ROOMS) (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO TOWER) (NORTH TO BW-CONVERTER) (EAST TO BWX-DOCK-LANDING) (ACTION BW-WORLDSHIP-F)
+ (DESC "Taa II: Sound Gallery")>
 
-<ROUTINE MSG-END-ASSISTED ()
- <TELL "At the doorway Ms. Marvel shows you the chalkboard. Under HEROES, a child's hand has written your name and, underneath it, WINCH. 'I gave it a cup of soup,' says Ms. Marvel. 'It made no promises.'" CR CR
-       "THE END: THE LAST DOOR STAYS OPEN" CR>>
+<ROOM BW-CONVERTER (IN ROOMS) (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO BW-WORLDSHIP) (EAST TO BWX-RETURN-STATION) (ACTION BW-CONVERTER-F)
+ (DESC "Taa II: Converter Chamber")>
 
-<ROUTINE MSG-THEME ()
- <TELL "At a seam between worlds, a loose blue thread trembles as if someone on the other side has just drawn a breath." CR>>
+<OBJECT BW-OFFER (IN TOWER) (FLAGS NDESCBIT TRYTAKEBIT) (ACTION BW-OFFER-F)
+ (DESC "offer")
+ (SYNONYM OFFER BARGAIN DEAL SIGN INSCRIPTION)>
 
-<ROUTINE SUGGEST-ACTIONS ()
- <BW-EARLY-CHOICES>
- <BW-VILLAGE-CHOICES>
- <BW-LATE-CHOICES>
- <BWX-CHOICES>
- <COND (<AND <NOT ,BW-CHARGED> <IN? ,CELL ,HERE>>
-        <CHOICE "bw.cell.retake" "Pick the power cell back up" "take cell" ,CHOICE-PROGRESS 98>)>
- <COND (<==? ,HERE ,SETUP-DESK>
-        <CHOICE "bw.profile.spider" "Start as Spider-Man" "choose spider-man" ,CHOICE-PROGRESS 100>
-        <CHOICE "bw.profile.storm" "Start as Storm" "choose storm" ,CHOICE-PROGRESS 99>
-        <CHOICE "bw.profile.iron" "Start as Iron Man" "choose iron man" ,CHOICE-PROGRESS 98>)
-       (<==? ,HERE ,CAMP>
-        <CHOICE "bw.camp.ridge" "Return to the sheltered ridge" "south" ,CHOICE-RETURN 60>
-        <CHOICE "bw.camp.span" "Go to the bridge" "north" ,CHOICE-PROGRESS 100>
-        <CHOICE "bw.camp.helper" "Check in with Ms. Marvel" "examine marvel" ,CHOICE-INVESTIGATE 90>
-        <CHOICE "bw.camp.beacon" "Listen to the brass beacon" "examine beacon" ,CHOICE-INVESTIGATE 80>)
-       (<==? ,HERE ,SPAN>
-        <COND (,EVACUATED
-               <CHOICE "bw.span.market" "Cross to the tilted market" "north" ,CHOICE-PROGRESS 100>)
-              (T <COND (<NOT ,BW-RESCUE-TRIED>
-                          <CHOICE "bw.span.power" "Rescue the boat with your power" "rescue boat" ,CHOICE-PROGRESS 100>)>
-                 <CHOICE "bw.span.skiff" "Check the passengers and the rescue line" "examine skiff" ,CHOICE-INVESTIGATE 95>
-                 <CHOICE "bw.span.winch" "Haul the skiff in with the winch" "pull winch" ,CHOICE-PROGRESS 90>)>
-        <CHOICE "bw.span.camp" "Head back to the rescue camp" "south" ,CHOICE-RETURN 60>)
-       (<==? ,HERE ,MARKET>
-        <COND (<NOT ,BW-ALIGNED>
-               <COND (,BW-MIRROR-SEEN
-                      <CHOICE "bw.market.align" "Align the mirror with the tower mark" "turn mirror" ,CHOICE-PROGRESS 100>)
-                     (T <CHOICE "bw.market.mirror" "Study the marks on the swiveling mirror" "examine mirror" ,CHOICE-INVESTIGATE 97>)>)>
-        <COND (<NOT ,BW-CHARGED>
-               <COND (<NOT <FSET? ,CACHE ,OPENBIT>>
-                      <CHOICE "bw.market.cache" "Open the emergency supply chest" "open cache" ,CHOICE-INVESTIGATE 96>)
-                     (<IN? ,CELL ,CACHE>
-                      <CHOICE "bw.market.cell" "Take the power cell" "take cell" ,CHOICE-PROGRESS 98>)>)>
-        <CHOICE "bw.market.shop" "Duck into the repair shop" "east" ,CHOICE-INVESTIGATE 90>
-        <CHOICE "bw.market.tower" "Climb the stairs to Doom's Loom" "north" ,CHOICE-PROGRESS 92>
-        <CHOICE "bw.market.span" "Return to the span" "south" ,CHOICE-RETURN 60>)
-       (<==? ,HERE ,WORKSHOP>
-        <COND (<AND <NOT ,BW-CHARGED> <IN? ,CELL ,WINNER>>
-               <CHOICE "bw.shop.charge" "Power the cable to the tower" "use socket" ,CHOICE-PROGRESS 100>)
-              (T <CHOICE "bw.shop.socket" "Check where the emergency cable goes" "examine socket" ,CHOICE-INVESTIGATE 90>)>
-        <CHOICE "bw.shop.market" "Go back to the market square" "west" ,CHOICE-RETURN 95>)
-       (<==? ,HERE ,TOWER>
-        <COND (<AND ,BW-EVAC-ROUTE ,BW-ALIGNED>
-               <CHOICE "bw.tower.light" "Use the daylight to unwind the last stitch" "use loom" ,CHOICE-PROGRESS 100>)>
-        <COND (<AND ,BW-EVAC-ROUTE ,BW-CHARGED>
-               <CHOICE "bw.tower.charge" "Send emergency power through the Loom" "focus loom" ,CHOICE-PROGRESS 99>)>
-        <CHOICE "bw.tower.loom" "Read the diagrams on the Loom" "examine loom" ,CHOICE-INVESTIGATE 95>
-        <CHOICE "bw.tower.doom" "Hear Doom's argument for closing the exits" "examine doom" ,CHOICE-INVESTIGATE 80>
-        <CHOICE "bw.tower.market" "Take the stairs back to the market" "south" ,CHOICE-RETURN 90>)>>
+<OBJECT BW-KLAW (IN BW-WORLDSHIP) (FLAGS NDESCBIT ACTORBIT) (ACTION BW-KLAW-F)
+ (DESC "Klaw")
+ (SYNONYM KLAW)>
+
+<OBJECT BW-PRISM (IN BW-WORLDSHIP) (FLAGS NDESCBIT TRYTAKEBIT) (ACTION BW-PRISM-F)
+ (DESC "sound prism")
+ (SYNONYM PRISM CAGE CATCH)
+ (ADJECTIVE SOUND)>
+
+<OBJECT BW-PLANS (IN BW-CONVERTER) (FLAGS NDESCBIT READBIT TRYTAKEBIT) (ACTION BW-PLANS-F)
+ (DESC "Doom's plans")
+ (SYNONYM PLANS PLAN DIAGRAMS DIAGRAM)
+ (ADJECTIVE DOOM REVERSE)>
+
+<OBJECT BW-REVERSE (IN BW-CONVERTER) (FLAGS NDESCBIT TURNBIT TRYTAKEBIT) (ACTION BW-REVERSE-F)
+ (DESC "reverse control")
+ (SYNONYM CONTROL LEVER CONVERTER SIPHON)
+ (ADJECTIVE REVERSE)>
+
+;"Evacuation districts and the Worldship return route."
+
+<ROOM BWX-DISPATCH-YARD
+ (IN ROOMS) (DESC "Dispatch Yard") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An old bus stop stands in a yard of broken paving. The passenger board has a column for anyone who needs a hand. The cistern is north and the repair shop south.")
+ (NORTH TO BWX-RAIN-CISTERN) (SOUTH TO WORKSHOP)>
+
+<ROOM BWX-RAIN-CISTERN
+ (IN ROOMS) (DESC "Rain Cistern") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A waterwheel stands half in a stone cistern. Every few seconds the wind blows a skein of rain back up over the rim. The crossing is north and the dispatch yard south.")
+ (NORTH TO BWX-DRY-CROSSING) (SOUTH TO BWX-DISPATCH-YARD)>
+
+<ROOM BWX-DRY-CROSSING
+ (IN ROOMS) (DESC "Dry Crossing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A gangplank stands upright. Someone has drawn a procession of boots across its underside. The survey station is north across the gap and the cistern south.")
+ (NORTH TO BWX-SURVEY-STATION IF BW-PLANK-DOWN ELSE "Lower the gangplank before crossing.") (SOUTH TO BWX-RAIN-CISTERN)>
+
+<ROOM BWX-SURVEY-STATION
+ (IN ROOMS) (DESC "Survey Station") (FLAGS RLANDBIT ONBIT)
+ (LDESC "This was a streetcar stop on some other world. A survey chart has been pinned where the timetable used to hang. Beacon Bluff is north and the crossing south.")
+ (NORTH TO BWX-BEACON-BLUFF) (SOUTH TO BWX-DRY-CROSSING)>
+
+<ROOM BWX-BEACON-BLUFF
+ (IN ROOMS) (DESC "Beacon Bluff") (FLAGS RLANDBIT ONBIT)
+ (LDESC "On the bluff a weather vane points straight down. There is a clean handprint on its shaft where someone tested it. Flare Court is north and the survey station south.")
+ (NORTH TO BWX-FLARE-COURT) (SOUTH TO BWX-SURVEY-STATION)>
+
+<ROOM BWX-FLARE-COURT
+ (IN ROOMS) (DESC "Flare Court") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A sandstone court holds a flare locker, stenciled with a flag that can be seen from far below. The signal loft is north and the bluff south.")
+ (NORTH TO BWX-SIGNAL-LOFT) (SOUTH TO BWX-BEACON-BLUFF)>
+
+<ROOM BWX-SIGNAL-LOFT
+ (IN ROOMS) (DESC "Signal Loft") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A signal mast rises through the roof. At this height a shout dies before it reaches the next room. The gatehouse is north and the flare court south.")
+ (NORTH TO BWX-GATEHOUSE) (SOUTH TO BWX-FLARE-COURT)>
+
+<ROOM BWX-GATEHOUSE
+ (IN ROOMS) (DESC "Gatehouse") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Two painted levers stand in this gatehouse, one marked RIDGE and one CANAL. Through the open wall you can see how the two paths diverge below. The signal loft is south. Steps down to camp open once a route is sent.")
+ (SOUTH TO BWX-SIGNAL-LOFT) (DOWN TO CAMP IF BW-SIGNAL-ROUTE ELSE "Send a route signal before taking the camp steps.")>
+
+<ROOM BWX-COMMONS
+ (IN ROOMS) (DESC "The Village Commons") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A family board stands where four pieces of roadway meet. Someone has rubbed out the word STRANGERS. The village is south, the ridge path north, and the canal path east. The signal determines which path the dispatch crew can reach.")
+ (SOUTH TO VILLAGE) (NORTH PER BW-RIDGE-PATH) (EAST PER BW-CANAL-PATH)>
+
+<ROOM BWX-MILL-WALK
+ (IN ROOMS) (DESC "Mill Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A wind screen leans over a narrow walk on the ridge. You can hear the people below over the noise of the wind. The commons is south and the granary east.")
+ (SOUTH TO BWX-COMMONS) (EAST TO BWX-GRANARY)>
+
+<ROOM BWX-REED-PATH
+ (IN ROOMS) (DESC "Reed Path") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Water laps softly against the ferry chain. The reeds keep the canal out of the wind. The commons is west and the granary north.")
+ (WEST TO BWX-COMMONS) (NORTH TO BWX-GRANARY)>
+
+<ROOM BWX-GRANARY
+ (IN ROOMS) (DESC "The Granary") (FLAGS RLANDBIT ONBIT)
+ (LDESC "It smells of warm grain. A grain scoop hangs low, where a child can reach it. The assembly room is north. The walk to the ridge is west and the reed path south.")
+ (NORTH TO BWX-ASSEMBLY-ROOM) (WEST PER BW-RIDGE-PATH) (SOUTH PER BW-CANAL-PATH)>
+
+<ROOM BWX-ASSEMBLY-ROOM
+ (IN ROOMS) (DESC "Assembly Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "There is a ration chest in the middle of this room and room for a circle of people around it. Muster Court is north and the granary south.")
+ (NORTH TO BWX-MUSTER-COURT) (SOUTH TO BWX-GRANARY)>
+
+<ROOM BWX-MUSTER-COURT
+ (IN ROOMS) (DESC "Muster Court") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A muster roll lies on a bench. At the bottom someone left a blank line for a person who had not decided whether to stay. The receiving house is east and the assembly room south.")
+ (EAST TO BWX-RECEIVING-HOUSE) (SOUTH TO BWX-ASSEMBLY-ROOM)>
+
+<ROOM BWX-RECEIVING-HOUSE
+ (IN ROOMS) (DESC "Receiving House") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Through the receiving gate you can see a covered place to sit. The muster court is west and a stair goes down to the market.")
+ (WEST TO BWX-MUSTER-COURT) (DOWN TO MARKET)>
+
+<ROOM BWX-DOCK-LANDING
+ (IN ROOMS) (DESC "Dock Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A dock slate is strapped to the landing rail. Beyond it the Worldship holds unnaturally still against the moving sky. The counterweight walk is north and the sound gallery west.")
+ (NORTH TO BWX-COUNTERWEIGHT-WALK) (WEST TO BW-WORLDSHIP)>
+
+<ROOM BWX-COUNTERWEIGHT-WALK
+ (IN ROOMS) (DESC "Counterweight Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A bridge brake is built into the deck. Beyond, the floor rocks in time with a far-off pulse. The cargo hold is north and the dock landing south.")
+ (NORTH TO BWX-CARGO-HOLD IF BW-BRAKE-SET ELSE "The deck is moving. Set the bridge brake first.") (SOUTH TO BWX-DOCK-LANDING)>
+
+<ROOM BWX-CARGO-HOLD
+ (IN ROOMS) (DESC "The Cargo Hold") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A cargo drawer has been left halfway out. A chalk diagram on its face shows a small piece that can join two separated lines. The map vault is north and the counterweight walk south.")
+ (NORTH TO BWX-MAP-VAULT) (SOUTH TO BWX-COUNTERWEIGHT-WALK)>
+
+<ROOM BWX-MAP-VAULT
+ (IN ROOMS) (DESC "Map Vault") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A return chart hangs against a wall that seems too thin to keep out the sky. The echo hall is north and the cargo hold south.")
+ (NORTH TO BWX-ECHO-HALL) (SOUTH TO BWX-CARGO-HOLD)>
+
+<ROOM BWX-ECHO-HALL
+ (IN ROOMS) (DESC "Echo Hall") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An echo grille repeats the sound of your shoes a beat late. The ballast walk is north and the map vault south.")
+ (NORTH TO BWX-BALLAST-WALK) (SOUTH TO BWX-MAP-VAULT)>
+
+<ROOM BWX-BALLAST-WALK
+ (IN ROOMS) (DESC "Ballast Walk") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A ballast socket stops just short of a bright line. Someone has drawn two little arrows toward the gap. The return station is north and the echo hall south.")
+ (NORTH TO BWX-RETURN-STATION) (SOUTH TO BWX-ECHO-HALL)>
+
+<ROOM BWX-RETURN-STATION
+ (IN ROOMS) (DESC "Return Station") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A return dial has two empty positions at the edge of a tiny map. Through a west passage comes the low hum of the converter. The ballast walk is south.")
+ (WEST TO BW-CONVERTER)
+ (SOUTH TO BWX-BALLAST-WALK IF BW-BRAKE-SET ELSE "The walkway is moving. Set the bridge brake from the dock side first.")>
+
+<OBJECT BWX-PASSENGER-BOARD
+ (IN BWX-DISPATCH-YARD) (DESC "passenger board") (SYNONYM BOARD) (ADJECTIVE PASSENGER)
+ (FLAGS NDESCBIT READBIT) (ACTION BWX-PASSENGERS-F)>
+
+<OBJECT BWX-WATERWHEEL
+ (IN BWX-RAIN-CISTERN) (DESC "waterwheel") (SYNONYM WATERWHEEL WHEEL) (ADJECTIVE WATER)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-WATER-F)>
+
+<OBJECT BWX-GANGPLANK
+ (IN BWX-DRY-CROSSING) (DESC "gangplank") (SYNONYM GANGPLANK PLANK)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-PLANK-F)>
+
+<OBJECT BWX-SURVEY-CHART
+ (IN BWX-SURVEY-STATION) (DESC "survey chart") (SYNONYM CHART MAP) (ADJECTIVE SURVEY)
+ (FLAGS NDESCBIT READBIT) (ACTION BWX-SURVEY-F)>
+
+<OBJECT BWX-WEATHER-VANE
+ (IN BWX-BEACON-BLUFF) (DESC "weather vane") (SYNONYM VANE) (ADJECTIVE WEATHER)
+ (FLAGS NDESCBIT READBIT) (ACTION BWX-VANE-F)>
+
+<OBJECT BWX-FLARE-LOCKER
+ (IN BWX-FLARE-COURT) (DESC "flare locker") (SYNONYM LOCKER) (ADJECTIVE FLARE)
+ (FLAGS NDESCBIT CONTBIT) (CAPACITY 4) (ACTION BWX-FLARE-F)>
+
+<OBJECT BWX-SIGNAL-FLAG
+ (IN BWX-FLARE-LOCKER) (DESC "signal flag") (SYNONYM FLAG PENNANT) (ADJECTIVE SIGNAL)
+ (FLAGS TAKEBIT) (ACTION BWX-FLAG-F)>
+
+<OBJECT BWX-SIGNAL-MAST
+ (IN BWX-SIGNAL-LOFT) (DESC "signal mast") (SYNONYM MAST) (ADJECTIVE SIGNAL)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 4) (ACTION BWX-MAST-F)>
+
+<OBJECT BWX-RIDGE-LEVER
+ (IN BWX-GATEHOUSE) (DESC "ridge lever") (SYNONYM LEVER) (ADJECTIVE RIDGE)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-ROUTE-LEVER-F)>
+
+<OBJECT BWX-CANAL-LEVER
+ (IN BWX-GATEHOUSE) (DESC "canal lever") (SYNONYM LEVER) (ADJECTIVE CANAL)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-ROUTE-LEVER-F)>
+
+<OBJECT BWX-FAMILY-BOARD
+ (IN BWX-COMMONS) (DESC "family board") (SYNONYM BOARD) (ADJECTIVE FAMILY)
+ (FLAGS NDESCBIT READBIT) (ACTION BWX-FAMILY-F)>
+
+<OBJECT BWX-WIND-SCREEN
+ (IN BWX-MILL-WALK) (DESC "wind screen") (SYNONYM SCREEN) (ADJECTIVE WIND)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-SCREEN-F)>
+
+<OBJECT BWX-FERRY-CHAIN
+ (IN BWX-REED-PATH) (DESC "ferry chain") (SYNONYM CHAIN) (ADJECTIVE FERRY)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-FERRY-F)>
+
+<OBJECT BWX-GRAIN-SCOOP
+ (IN BWX-GRANARY) (DESC "grain scoop") (SYNONYM SCOOP) (ADJECTIVE GRAIN)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-GRAIN-F)>
+
+<OBJECT BWX-RATION-CHEST
+ (IN BWX-ASSEMBLY-ROOM) (DESC "ration chest") (SYNONYM CHEST) (ADJECTIVE RATION)
+ (FLAGS NDESCBIT CONTBIT) (CAPACITY 4) (ACTION BWX-RATIONS-F)>
+
+<OBJECT BWX-MUSTER-ROLL
+ (IN BWX-MUSTER-COURT) (DESC "muster roll") (SYNONYM ROLL REGISTER) (ADJECTIVE MUSTER)
+ (FLAGS NDESCBIT READBIT) (ACTION BWX-MUSTER-F)>
+
+<OBJECT BWX-RECEIVING-GATE
+ (IN BWX-RECEIVING-HOUSE) (DESC "receiving gate") (SYNONYM GATE) (ADJECTIVE RECEIVING)
+ (FLAGS NDESCBIT DOORBIT) (ACTION BWX-RECEIVE-F)>
+
+<OBJECT BWX-DOCK-SLATE
+ (IN BWX-DOCK-LANDING) (DESC "dock slate") (SYNONYM SLATE) (ADJECTIVE DOCK)
+ (FLAGS NDESCBIT READBIT) (ACTION BWX-DOCK-F)>
+
+<OBJECT BWX-BRIDGE-BRAKE
+ (IN BWX-COUNTERWEIGHT-WALK) (DESC "bridge brake") (SYNONYM BRAKE) (ADJECTIVE BRIDGE)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-BRAKE-F)>
+
+<OBJECT BWX-CARGO-DRAWER
+ (IN BWX-CARGO-HOLD) (DESC "cargo drawer") (SYNONYM DRAWER) (ADJECTIVE CARGO)
+ (FLAGS NDESCBIT CONTBIT) (CAPACITY 4) (ACTION BWX-DRAWER-F)>
+
+<OBJECT BWX-BRASS-SHUNT
+ (IN BWX-CARGO-DRAWER) (DESC "brass shunt") (SYNONYM SHUNT) (ADJECTIVE BRASS)
+ (FLAGS TAKEBIT) (ACTION BWX-SHUNT-F)>
+
+<OBJECT BWX-RETURN-CHART
+ (IN BWX-MAP-VAULT) (DESC "return chart") (SYNONYM CHART MAP) (ADJECTIVE RETURN)
+ (FLAGS NDESCBIT READBIT) (ACTION BWX-CHART-F)>
+
+<OBJECT BWX-ECHO-GRILLE
+ (IN BWX-ECHO-HALL) (DESC "echo grille") (SYNONYM GRILLE GRILL) (ADJECTIVE ECHO)
+ (FLAGS NDESCBIT) (ACTION BWX-GRILLE-F)>
+
+<OBJECT BWX-BALLAST-SOCKET
+ (IN BWX-BALLAST-WALK) (DESC "ballast socket") (SYNONYM SOCKET) (ADJECTIVE BALLAST)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 4) (ACTION BWX-BALLAST-F)>
+
+<OBJECT BWX-RETURN-DIAL
+ (IN BWX-RETURN-STATION) (DESC "return dial") (SYNONYM DIAL) (ADJECTIVE RETURN)
+ (FLAGS NDESCBIT TURNBIT) (ACTION BWX-DIAL-F)>

@@ -33,6 +33,8 @@ Implement game logic in ZIL with clean split between world data and routines.
 ## Critical Implementation Rules
 
 ### 0. Never redefine V-LOOK or standard SYNTAX
+Keep one `dungeon.zil` for rooms and objects, with comment headings for regions. Keep action and character routines in code files.
+
 Books load the Zork files directly. Check `zork/syntax.zil` and
 `zork/extra-syntax.zil` for standard SYNTAX before adding a form.
 

@@ -1,3 +1,4 @@
+local Parser = require("zilscript.parser")
 -- Verify the reusable import graph does not refer to an Infocom game directory.
 local function read(path)
  local f = assert(io.open(path, "rb")); local s = f:read("*a"); f:close(); return s
@@ -49,6 +50,21 @@ for path in paths:lines() do
  local entry = "books/" .. book .. "/" .. start .. ".zil"
  check_zork_imports(entry)
  check(entry, graph)
+ local dungeon = "books/" .. book .. "/dungeon.zil"
+ assert(graph[dungeon], entry .. " does not load its dungeon.zil")
+ for _, source in ipairs(graph.order) do
+  if source:match("^books/") and source ~= dungeon then
+   for _, form in ipairs(Parser.parse(read(source), source)) do
+    local name = form[1] and form[1].value
+    -- Limehouse uses these invisible global parser tokens for quoted input;
+    -- they are not part of the map and moving them changes saved VM addresses.
+    local quote_token = source == "books/limehouse-killings/actions.zil" and
+        (name == "INTQUOTE" or name == "QUOTE")
+    assert(quote_token or (form.name ~= "ROOM" and form.name ~= "OBJECT"),
+           source .. ": move " .. tostring(name) .. " to dungeon.zil")
+   end
+  end
+ end
  books[#books + 1] = "books." .. book .. "." .. start
 end
 assert(paths:close())
