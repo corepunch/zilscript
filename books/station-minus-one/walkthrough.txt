@@ -613,23 +613,25 @@ mark a place that isn't a station anymore.
 Shelf of Cancelled Calls
 ~~~~~~~~~~~~~~~~~~~~~~~~
 > west
-Rows of curled card crowd a slot marked CLOSED. One unfinished call ticket is still
-clamped by its flap. Ways lead south to Date Press and east to Model Cabinet.
+Rows of curled card crowd a slot marked CLOSED. The brass catch has a thumbprint worn
+into it. Ways lead south to Date Press and east to Model Cabinet.
+An unfinished blue call ticket is caught by its flap.
 
 > examine call ticket
 The card was written on soft blue paper, with one signature printed from a different
-nib than the other.
+nib than the other. The dates have been left blank.
 
 Date Press
 ~~~~~~~~~~
 > south
-The yellow floor is streaked with faded ink. A date stamp on a pivot overhangs the
-press bed. Ways lead east to Transfer Archive, north to Shelf of Cancelled Calls and
-west to Freight Office.
+The yellow floor is streaked with faded ink. A date stamp overhangs a card-sized
+recess in the press bed. Ways lead east to Transfer Archive, north to Shelf of
+Cancelled Calls and west to Freight Office.
 
 > examine date stamp
 It has two hands like a clock, one for the day of departure, one for receipt. They
-disagree by one day.
+disagree by one day. It would take a call ticket the width of that recess. The shelf
+of cancelled calls is just north.
 
 Transfer Archive
 ~~~~~~~~~~~~~~~~
@@ -640,7 +642,8 @@ Noise Baffle, southwest to Bogies on Blocks and east to Recorder's Alcove.
 
 > examine double ledger
 One spine covers a grey register and a yellow register. There is room for both only
-because the width of the counter was doubled.
+because the width of the counter was doubled. A spring clip on each page waits for the
+opposite end of a dated call ticket.
 
 Noise Baffle
 ~~~~~~~~~~~~
@@ -1015,3 +1018,4 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_grate.lua
   books/station-minus-one/test/test_walkthrough_overheard.lua
   books/station-minus-one/test/test_walkthrough_reader.lua
+  books/station-minus-one/test/test_walkthrough_ticket_record.lua

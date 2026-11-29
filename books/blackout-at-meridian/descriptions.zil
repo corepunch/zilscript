@@ -123,7 +123,9 @@
  <TELL "The guard drone lies dark on the floor in front of it. ">>
 
 <ROUTINE MSG-RELAY-LOOK-DRONE-UP ()
- <TELL "A guard drone hovers in front of it, its red eye following you. ">>
+ <COND (<MD-DRONE-WATCHING-WALL?>
+        <TELL "At the far wall, the guard drone sweeps its red eye across an oval of light. ">)
+       (T <TELL "A guard drone hovers in front of it, its red eye following you. ">)>>
 
 <ROUTINE MSG-RELAY-LOOK-KIT-EMPTY ()
  <TELL "The emergency kit hangs open and empty beside the door, which leads back west to the bridge." CR>>
@@ -316,7 +318,9 @@
  <TELL "With the carriage empty, the overhead cable has stopped singing in the wind." CR>>
 
 <ROUTINE MSG-CABLE-EXAMINE ()
- <TELL "The overhead cable sags under the carriage. As you watch, another strand snaps." CR>>
+ <COND (<MD-STRAP-TAUT?>
+        <TELL "The overhead cable still bears the weight. The orange strap keeps the carriage from wrenching it sideways" ,PERIOD>)
+       (T <TELL "The overhead cable sags under the carriage. As you watch, another strand snaps." CR>)>>
 
 <ROUTINE MSG-CABLE-LISTEN ()
  <COND (,RESCUED <TELL "The cable has gone quiet. You hear the foil blankets rustling below." CR>)
@@ -336,10 +340,14 @@
  <TELL "The cable can hang there until the city has power to repair it." CR>>
 
 <ROUTINE MSG-DRONE-EXAMINE-DISABLED ()
- <TELL "The drone lies on its back, rotors still. Its red eye has gone dark." CR>>
+ <TELL "The drone rests motionless on the floor, rotors still. Its red eye has gone dark" ,PERIOD>>
 
 <ROUTINE MSG-DRONE-EXAMINE (INTEGRITY MAX)
- <TELL "A black guard drone the size of a car door, hovering on four rotors. Its red eye tracks every move you make. Integrity " N .INTEGRITY " of " N .MAX "." CR>>
+ <TELL "A black guard drone the size of a car door, hovering on four rotors. ">
+ <COND (<MD-DRONE-WATCHING-WALL?>
+        <TELL "Its red eye tracks the oval on the wall, even when you move. ">)
+       (T <TELL "Its red eye tracks every move you make. ">)>
+ <TELL "Integrity " N .INTEGRITY " of " N .MAX "." CR>>
 
 <ROUTINE MSG-DRONE-LISTEN-DISABLED ()
  <TELL "Silence." CR>>
@@ -577,11 +585,20 @@
             <CHOICE "bridge.strap.tie" "Steady the tram with the rescue strap" "tie rescue strap to rails" ,CHOICE-PROGRESS 105>)
            (<IN? ,MD-RESCUE-STRAP ,BRIDGE>
             <CHOICE "bridge.strap.take" "Pick up the orange rescue strap" "take rescue strap" ,CHOICE-INVESTIGATE 105>)>)>
+  <COND (<AND <MD-BRIDGE-CALL-AVAILABLE?> <EQUAL? ,MD-BRIDGE-CALL 1>>
+         <CHOICE "bridge.answer" "Knock back on the rail" "knock on rails" ,CHOICE-INTERACT 85>)>
   <CHOICE "bridge.back" "Return to dispatch" "south" ,CHOICE-INVESTIGATE 80>)
  (<EQUAL? ,HERE ,RELAY>
-  <COND (<NOT ,DISABLED> <CHOICE "relay.strike" "Strike the drone" "strike drone" ,CHOICE-INVESTIGATE 99>)>
+  <COND (<NOT ,DISABLED>
+         <CHOICE "relay.strike" "Strike the drone" "strike drone" ,CHOICE-INVESTIGATE 99>
+         <COND (<MD-DRONE-WATCHING-WALL?>
+                <CHOICE "relay.lamp.reset" "Swing the lamp back" "turn inspection lamp" ,CHOICE-INTERACT 70>)
+               (T <CHOICE "relay.lamp.inspect" "Examine the inspection lamp" "examine inspection lamp" ,CHOICE-INVESTIGATE 105>
+                  <CHOICE "relay.lamp.aim" "Swing the lamp on its hinge" "turn inspection lamp" ,CHOICE-INTERACT 80>)>)>
   <COND (,MD-CLEAR <CHOICE "relay.restore" "Restore power to Meridian" "disable console" ,CHOICE-PROGRESS 120>
                    <CHOICE "relay.feeder" "Go up to the feeder landing" "up" ,CHOICE-RETURN 88>)
+        (<MD-DRONE-WATCHING-WALL?>
+         <CHOICE "relay.bypass" "Pull the lever while the drone looks away" "disable console" ,CHOICE-PROGRESS 110>)
         (<NOT ,MD-RELAY> <CHOICE "relay.bypass" "Take control of the relay" "disable console" ,CHOICE-PROGRESS 98>)
         (T <CHOICE "relay.districts" "Return to the bridge and head for the river stairs" "west" ,CHOICE-PROGRESS 110>)>
   <COND (<AND <NOT ,BOOSTED> <L? <STAT ,HERO ,A-HEALTH> <MAX-STAT ,HERO ,A-HEALTH>>> <CHOICE "relay.kit" "Use the recovery kit" "use kit" ,CHOICE-INVESTIGATE 95>)>

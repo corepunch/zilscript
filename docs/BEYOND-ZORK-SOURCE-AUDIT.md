@@ -1,5 +1,7 @@
 # Beyond Zork: second source pass
 
+For a reproducible four-book comparison of authored scale, see the [depth baseline](BEYOND-ZORK-DEPTH-BASELINE.md).
+
 The first [feature atlas](BEYOND-ZORK-FEATURES.md) explained the parser, the interface, RPG state and the Rusty Lantern in depth. It documented that the world ticks, but initially did not turn the range of things the clock does into authoring guidance. Even after adding a local gossip example, that example alone leaves the wrong impression: a running process is not necessarily local, visible, or merely decorative.
 
 This is a file-by-file pass over the twelve includes in the vendored development snapshot's [build entry](../infocom/beyondzork/beyond.zil#L24). It traces representative callers and outcomes, not every player input, shipped interpreter or possible game state. No historical code is required by our books.

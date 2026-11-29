@@ -62,8 +62,9 @@ your casebook.
 This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing
 at the desk. The air is too warm. Under the stale cigar smoke is the smell of old
 pennies. Vane's body sits slumped in his chair beneath an electric office clock, his
-back to the door. A square service hatch is set flush in the floor, bolted shut over
-whatever lies below. The hall is back to the south.
+back to the door. A chained fountain pen rests on the desk. A square service hatch is
+set flush in the floor, bolted shut over whatever lies below. The hall is back to the
+south.
 
 > examine julian body
 One blow behind the ear. No struggle, no long chase. The body has stiffened in the
@@ -268,14 +269,18 @@ without setting foot in the studio.
 This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing
 at the desk. The air is too warm. Under the stale cigar smoke is the smell of old
 pennies. Vane's body sits slumped in his chair beneath an electric office clock, his
-back to the door. A square service hatch in the floor stands open, and warm air rises
-from the passage below. The hall is back to the south.
+back to the door. A chained fountain pen rests on the desk. A square service hatch in
+the floor stands open, and warm air rises from the passage below. The hall is back to
+the south.
 
 > compare office clock with voltage chart
 9:12 aligns exactly: voltage fell, the synchronous office clock stalled, and nobody
 restarted it. The stopped hands date an electrical fault, not a killing. The murder
 belongs between Ruth leaving Vane alive at 9:16 and finding him at 9:21. You rule a
 new interval in the casebook.
+
+The diesel misses half a beat as its load changes. For that instant the pen on the
+desk stops ticking. Then both sounds come back together.
 
 > examine office clock
 The office clock reads 9:12. Beneath it: SYNCHRONOUS MOVEMENT -- RESTART BY HAND AFTER
@@ -636,8 +641,9 @@ that person in person; the casebook will not choose for you.
 This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing
 at the desk. The air is too warm. Under the stale cigar smoke is the smell of old
 pennies. Vane's body sits slumped in his chair beneath an electric office clock, his
-back to the door. A square service hatch in the floor stands open, and warm air rises
-from the passage below. The hall is back to the south.
+back to the door. A chained fountain pen rests on the desk. A square service hatch in
+the floor stands open, and warm air rises from the passage below. The hall is back to
+the south.
 
 > south
 This is the hall of the station, a narrow room of varnished pine that smells of
@@ -731,8 +737,9 @@ Vane's Office
 This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing
 at the desk. The air is too warm. Under the stale cigar smoke is the smell of old
 pennies. Vane's body sits slumped in his chair beneath an electric office clock, his
-back to the door. A square service hatch is set flush in the floor, bolted shut over
-whatever lies below. The hall is back to the south.
+back to the door. A chained fountain pen rests on the desk. A square service hatch is
+set flush in the floor, bolted shut over whatever lies below. The hall is back to the
+south.
 
 > examine julian body
 One blow behind the ear. No struggle, no long chase. The body has stiffened in the
@@ -1484,6 +1491,7 @@ Shelf and west to Roof Service Riser.
 Written in two columns: heard, and seen. The latter is very thin.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
+  books/last-broadcast/test/test_walkthrough_acoustics.lua
   books/last-broadcast/test/test_walkthrough_adversarial.lua
   books/last-broadcast/test/test_walkthrough_districts.lua
   books/last-broadcast/test/test_walkthrough_story.lua

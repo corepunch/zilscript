@@ -7,7 +7,7 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<GLOBAL SNAPSHOT-LAYOUT "blackout-at-meridian:single-dungeon-2">
+<GLOBAL SNAPSHOT-LAYOUT "blackout-at-meridian:single-dungeon-3">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">

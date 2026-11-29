@@ -657,13 +657,14 @@ desks below.
 Sill of Twelve Saucers
 ~~~~~~~~~~~~~~~~~~~~~~
 > down
-Twelve wet rings stain the stepped brick. A cracked saucer rocks on the lowest one.
-Paths lead north to Downpour Stair, east to Burrow Lookout, northwest to Bend Notice,
-and up to Thimble Rain Garden.
+Twelve wet rings stain the stepped brick. A cracked saucer rocks under the mouth of
+the lower channel. Paths lead north to Downpour Stair, east to Burrow Lookout,
+northwest to Bend Notice, and up to Thimble Rain Garden.
 
 > examine cracked saucer
 Children used the rings to compare how much landed at different levels. Water cannot
-tell whether a mark is official.
+tell whether a mark is official. The lower channel ends directly above the saucer. The
+crack faces downhill; even a single drop would run out.
 
 Downpour Stair
 ~~~~~~~~~~~~~~
@@ -1185,3 +1186,4 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/pocket-weather/test/test_walkthrough_regressions.lua
   books/pocket-weather/test/test_walkthrough_roof_signal.lua
   books/pocket-weather/test/test_walkthrough_story.lua
+  books/pocket-weather/test/test_walkthrough_water_save.lua

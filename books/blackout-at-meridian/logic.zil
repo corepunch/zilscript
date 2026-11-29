@@ -3,6 +3,8 @@
 <GLOBAL RESCUED <>>
 <GLOBAL DISABLED <>>
 <GLOBAL BOOSTED <>>
+<GLOBAL MD-LAMP-AIMED <>>
+<GLOBAL MD-BRIDGE-CALL 0>
 <CONSTANT TRAM-INTENSITY 20>
 <CONSTANT CONSOLE-INTENSITY 20>
 <GLOBAL DRONE-STATS <ITABLE 32 0>>
@@ -22,9 +24,13 @@
 
 <ROUTINE V-BOOK-LISTEN ()
  <COND (<EQUAL? ,HERE ,DISPATCH> <MSG-LISTEN-DISPATCH>)
-       (<EQUAL? ,HERE ,BRIDGE> <MSG-LISTEN-BRIDGE>)
+       (<EQUAL? ,HERE ,BRIDGE>
+        <COND (<MD-BRIDGE-CALL-AVAILABLE?> <MD-NOTICE-BRIDGE-CALL>)
+              (T <MSG-LISTEN-BRIDGE>)>)
        (<NOT <EQUAL? ,HERE ,RELAY>> <TELL "Listen to anything nearby that seems worth checking. Across the city, rain is still falling." CR>)
        (,DISABLED <MSG-LISTEN-RELAY-DRONE-DOWN>)
+       (<MD-DRONE-WATCHING-WALL?>
+        <TELL "The rotors whine against the far wall, not over the lever. The console's hum is close enough to feel" ,PERIOD>)
        (T <MSG-LISTEN-RELAY>)>>
 
 <ROUTINE HERO-PRINT-NAME ()
@@ -69,6 +75,10 @@
 
 <ROUTINE BRIDGE-F (RARG)
  <COND (<EQUAL? .RARG ,M-BEG> <ROOM-BEG>)
+       (<EQUAL? .RARG ,M-ENTER>
+        <COND (<AND <MD-BRIDGE-CALL-AVAILABLE?> <0? ,MD-BRIDGE-CALL>>
+               <ENABLE <QUEUE I-MD-BRIDGE-CALL 3>>)>
+        <RFALSE>)
        (<EQUAL? .RARG ,M-LOOK>
         <MSG-BRIDGE-LOOK-START>
         <COND (,RESCUED <MSG-BRIDGE-LOOK-RESCUED>)
@@ -82,6 +92,7 @@
         <MSG-RELAY-LOOK-START>
         <COND (,DISABLED <MSG-RELAY-LOOK-DRONE-DOWN>)
               (T <MSG-RELAY-LOOK-DRONE-UP>)>
+        <TELL "A hinged inspection lamp juts out beside the door. ">
         <COND (,BOOSTED <MSG-RELAY-LOOK-KIT-EMPTY>)
               (T <MSG-RELAY-LOOK-KIT-FULL>)>)>>
 
@@ -198,15 +209,36 @@
               (T <MSG-CREW-TELL>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
        (<VERB? RPG-ATTACK> <MSG-CREW-ATTACK>)
-       (<VERB? LISTEN> <MSG-CREW-LISTEN>)>>
+       (<VERB? LISTEN>
+        <COND (<MD-BRIDGE-CALL-AVAILABLE?> <MD-NOTICE-BRIDGE-CALL>)
+              (T <MSG-CREW-LISTEN>)>)>>
 
 <ROUTINE RAILS-F ()
  <COND (<VERB? EXAMINE> <MSG-RAILS-EXAMINE>)
+       (<AND <EQUAL? ,PRSO ,RAILS> <VERB? KNOCK>>
+        <COND (<MD-BRIDGE-CALL-AVAILABLE?>
+               <SETG MD-BRIDGE-CALL 2>
+               <TELL "You knock twice on the rail. The boy below knocks twice on the rail post, then lets go of his foil blanket long enough to wave. This time you can see him smile" ,PERIOD>)
+              (T <TELL "The steel rings once and the wind takes it" ,PERIOD>)>)
        (<VERB? LEAP> <PERFORM ,V?SWIM ,RIVER> <RTRUE>)
        (<VERB? CLIMB-ON CLIMB-FOO CLIMB-UP> <MSG-RAILS-CLIMB-ON>)
        (<VERB? TAKE PULL MOVE PUSH RAISE> <MSG-RAILS-TAKE>)
        (<VERB? RUB> <MSG-RAILS-RUB>)
        (<VERB? RPG-ATTACK> <MSG-RAILS-ATTACK>)>>
+
+<ROUTINE MD-BRIDGE-CALL-AVAILABLE? ()
+ <AND ,RESCUED ,MD-RELAY <EQUAL? ,HERE ,BRIDGE> <L? ,MD-BRIDGE-CALL 2>>>
+
+<ROUTINE MD-NOTICE-BRIDGE-CALL ()
+ <COND (<0? ,MD-BRIDGE-CALL>
+        <SETG MD-BRIDGE-CALL 1>
+        <TELL "Two knocks climb the rail from below. The boy in the yellow raincoat has his knuckles on a rail post. He waits, looking up at you" ,PERIOD>)
+       (T <TELL "The boy keeps a hand on the rail post, waiting for an answer" ,PERIOD>)>>
+
+<ROUTINE I-MD-BRIDGE-CALL ()
+ <COND (<AND <MD-BRIDGE-CALL-AVAILABLE?> <0? ,MD-BRIDGE-CALL>>
+        <MD-NOTICE-BRIDGE-CALL>)
+       (T <RFALSE>)>>
 
 <ROUTINE CABLE-F ()
  <COND (<NOT <EQUAL? ,PRSO ,CABLE>> <RFALSE>)
@@ -223,6 +255,29 @@
         <COND (,RESCUED <MSG-CABLE-TAKE-RESCUED>)
               (T <PERFORM ,V?RPG-RESCUE ,TRAM>)>
         <RTRUE>)>>
+
+<ROUTINE MD-DRONE-WATCHING-WALL? ()
+ <AND <EQUAL? ,HERE ,RELAY> ,MD-LAMP-AIMED <NOT ,DISABLED>>>
+
+<ROUTINE MD-INSPECTION-LAMP-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,MD-INSPECTION-LAMP>> <RFALSE>)
+       (<VERB? EXAMINE LOOK-BEHIND>
+        <COND (,MD-LAMP-AIMED
+               <TELL "Its bright oval is on the far wall. The hinge can swing back toward the doorway" ,PERIOD>)
+              (T <TELL "It throws a sharp oval across the threshold. The drone's red eye flicks to the beam each time rain crosses it. The lamp swivels on a hinge" ,PERIOD>)>)
+       (<AND <VERB? MOVE PUSH TURN> <NOT ,PRSI>>
+        <COND (,MD-LAMP-AIMED
+               <SETG MD-LAMP-AIMED <>>
+               <TELL "You swing the lamp back to the doorway.">
+               <COND (<NOT ,DISABLED> <TELL " The drone leaves the wall and hangs in front of the lever again.">)>
+               <CRLF>)
+              (T <SETG MD-LAMP-AIMED T>
+                 <TELL "You swing the lamp toward the far wall. The patch of light skates across the concrete.">
+                 <COND (<NOT ,DISABLED>
+                        <TELL " The red eye follows it, then stays there, searching the wall. The lever is clear.">)>
+                 <CRLF>)>
+        <RTRUE>)
+       (<VERB? TAKE> <TELL "It's fixed to the wall, but the hinge moves" ,PERIOD>)>>
 
 ;"The parser dispatches an indirect object's handler first. A drone
   mentioned as an instrument is not an attack target."
@@ -257,11 +312,13 @@
         <COND (<NOT ,DISABLED> <MSG-DRONE-COUNTER> <HERO-HURT 10>)>
         <RTRUE>)>>
 
-<ROUTINE CONSOLE-F ()
+<ROUTINE CONSOLE-F ("AUX" DISTRACTED)
  <COND (<NOT <EQUAL? ,PRSO ,CONSOLE>> <RFALSE>)
        (<VERB? EXAMINE OPEN LOOK-INSIDE SEARCH>
         <MSG-CONSOLE-EXAMINE>
-        <COND (<NOT ,DISABLED>
+        <COND (<MD-DRONE-WATCHING-WALL?>
+               <TELL " The drone is watching the light on the far wall. You can reach the lever while it looks away" ,PERIOD>)
+              (<NOT ,DISABLED>
                <MSG-CONSOLE-EXAMINE-NOT-DISABLED> <CRLF>
                <FASERIP-CHALLENGE ,CONSOLE-INTENSITY
                 <COND (,MERIDIAN-LEGACY-CONSOLE 2)
@@ -279,7 +336,9 @@
               (,MD-RELAY
                <TELL "The relay is waiting for the city's clearance. The river stairs are west from the bridge." CR>
                <MD-CITY-HELP>)
-              (<OR ,DISABLED <HERO-CHECK-REASON>>
+              (<OR ,DISABLED <SET DISTRACTED <MD-DRONE-WATCHING-WALL?>> <HERO-CHECK-REASON>>
+               <COND (.DISTRACTED
+                      <TELL "You reach the lever while the drone searches the wall. As the bypass takes over, it folds its rotors and settles to the floor without a shot" ,PERIOD>)>
                <SETG DISABLED T> <SET-STAT ,DRONE-STATS ,A-HEALTH 0> <GAIN ,HERO ,A-KARMA 20>
                <SETG MD-RELAY T>
                <TELL "The console wakes. The guard's last order was to hold the relay until the streets were clear. The crews need to clear both district feeds before the city can take power. The rescue crew opens the river stairs west from the bridge. (Karma +20.)" CR>)

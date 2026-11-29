@@ -1,4 +1,21 @@
 <SYNTAX TURN OBJECT = V-SPIN>
+<SYNTAX LISTEN = V-LB-LISTEN>
+<GLOBAL LB-PEN-STILL <>>
+
+<ROUTINE V-LB-LISTEN ()
+	<COND (<HERE? LB-LANDING>
+		<TELL "A wave runs out between the planks. In the few seconds before the next one, you hear " THE ,LB-STATION-CLOCK " ticking." CR>)
+		(<HERE? LB-HALL>
+		<TELL "Drops fall from the oilskins. The hall loudspeaker that carried Ada's voice is silent now." CR>)
+		(<HERE? LB-STUDIO>
+		<TELL "Ruth mouths the station call. The felt swallows her voice a step from her lips. You can hear your own breathing better than the sea." CR>)
+		(<HERE? LB-CONTROL>
+		<TELL "The racks give off a thin electrical hum. Nothing is coming from the gramophone speaker." CR>)
+		(<HERE? LB-OFFICE LB-PASSAGE> <LB-HATCH-AUDIO>)
+		(<HERE? LB-GENERATOR>
+		<TELL "The diesel thumps steadily. A loose collar on the cable conduit rattles as the governor takes up the load. The sound runs north along the passage." CR>)
+		(T <TELL "You hold still for a moment. Nothing rises above the ordinary sounds of the station." CR>)>
+	<RTRUE>>
 
 <ROUTINE LB-KITCHEN-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -386,14 +403,72 @@
 			<COND (<FSET? ,LB-HATCH ,OPENBIT> <FCLEAR ,LB-HATCH ,OPENBIT> <TELL "You lower the hatch. The square bolt falls home." CR>)
 				(T <TELL "The hatch is already bolted shut." CR>)>
 			<RTRUE>)
-		(<VERB? KNOCK> <COND (<EQUAL? ,HERE ,LB-PASSAGE> <TELL "Your knuckles ring on the iron underside. Nothing stirs in the office above." CR>) (T <TELL "The hatch gives back a hollow boom, and somewhere below the sound runs away along a tunnel." CR>)> <RTRUE>)
-		(<VERB? LISTEN> <COND (<EQUAL? ,HERE ,LB-PASSAGE> <TELL "From the office above comes nothing at all. It is as still as the man in it." CR>) (T <TELL "Through the boards comes the slow thump of the generator and the drip of water somewhere underground." CR>)> <RTRUE>)
+		(<VERB? KNOCK>
+			<COND (<FSET? ,LB-HATCH ,OPENBIT>
+				<TELL "The rim gives a sharp tap. Through the opening you can hear it fall away on the other side." CR>)
+				(<HERE? LB-PASSAGE>
+				<TELL "Your knuckles ring on the iron underside. Nothing stirs in the office above." CR>)
+				(T <TELL "The hatch gives back a hollow boom, and somewhere below the sound runs away along a tunnel." CR>)>
+			<RTRUE>)
+		(<VERB? LISTEN> <LB-HATCH-AUDIO>)
 		(<VERB? RUB> <TELL "The iron is cold. The square spindle stands proud of the plate, its corners worn bright." CR> <RTRUE>)>>
+<ROUTINE LB-PEN-F ()
+	<COND (<VERB? EXAMINE>
+		<TELL "A black fountain pen on a short desk chain. The blotter has a felt groove the right size for it. ">
+		<COND (,LB-PEN-STILL <TELL "The pen is resting in the felt." CR>)
+			(T <TELL "The floor trembles, nudging its barrel against the inkwell. The stopped clock has nothing to do with that tick." CR>)>)
+		(<VERB? LISTEN>
+			<COND (,LB-PEN-STILL <TELL "The felt swallows the sound." CR>)
+				(T <TELL "The ticking is the barrel touching brass, not a clock moving." CR>)>)
+		(<VERB? TOUCH RUB>
+			<COND (,LB-PEN-STILL <TELL "Soft felt grips the barrel. It cannot roll back to the brass on its own." CR>)
+				(T <TELL "The barrel goes quiet under your finger. As soon as you let go, it ticks against the rim again." CR>)>)
+		(<VERB? PUSH>
+			<COND (,LB-PEN-STILL <TELL "The pen is already quiet in its felt groove." CR>)
+				(T <SETG LB-PEN-STILL T>
+				   <TELL "You roll the pen into the felt groove. The ticking stops; the floorboards go right on trembling." CR>)>)
+		(<VERB? MOVE RAISE>
+			<COND (,LB-PEN-STILL <SETG LB-PEN-STILL <>>
+				<TELL "You lift the pen out of the felt. Against the brass rim it starts ticking again." CR>)
+				(T <TELL "The desk chain gives you just enough room to move the pen between the felt and the brass rim." CR>)>)
+		(<VERB? TAKE>
+			<TELL "The desk chain is too short to take it, but there is room to move it from the inkwell into the felt." CR>)
+		(T <RFALSE>)>
+	<RTRUE>>
+
+<ROUTINE LB-HATCH-AUDIO ()
+	<COND (<HERE? LB-OFFICE>
+		<COND (<FSET? ,LB-HATCH ,OPENBIT>
+			<TELL "The diesel's pulse comes up through the open square as plainly as if it stood beside the desk. In the hall you would never know there was a passage under this floor." CR>)
+			(T <COND (<NOT ,LB-PEN-STILL>
+				<TELL "A pen ticks against the brass inkwell as the floorboards tremble. ">)>
+			<TELL "Through the shut hatch you feel the engine more than you hear it." CR>)>)
+		(<FSET? ,LB-HATCH ,OPENBIT>
+			<TELL "The diesel beats behind you. ">
+			<COND (,LB-PEN-STILL <TELL "The tapping upstairs has stopped, but the diesel runs on." CR>)
+				(T <TELL "Above it, a faint ticking comes through the opening: something small on the desk is being shaken by something two rooms away." CR>)>)
+		(T <TELL "Water drips off the conduit. To the south is the slow diesel beat; the shut plate cuts out the office altogether." CR>)>
+	<RTRUE>>
+
+;"A single governor change is audible only where the open route carries it.
+  It changes no evidence, and closing the iron restores the original test."
+<ROUTINE I-LB-GOVERNOR ()
+	<COND (<AND <HERE? LB-OFFICE LB-PASSAGE> <FSET? ,LB-HATCH ,OPENBIT>>
+		<TELL CR "The diesel misses half a beat as its load changes. ">
+		<COND (,LB-PEN-STILL
+			<TELL "You hear just the engine this time. The other sound was never a second machine." CR>)
+			(<HERE? LB-OFFICE>
+			<TELL "For that instant the pen on the desk stops ticking. Then both sounds come back together." CR>)
+			(T <TELL "The little ticking overhead stops with it. Then the big sound below and the small one above resume together." CR>)>
+		<RTRUE>)>
+	<RFALSE>>
+
 <ROUTINE LB-OPEN-HATCH ()
 	<COND (<NOT <AND <HELD? ,LB-SPANNER> <ACCESSIBLE? ,LB-SPANNER> <ACCESSIBLE? ,LB-HATCH>>>
 		<TELL "Hold the service spanner within reach of the hatch." CR>)
 		(<FSET? ,LB-HATCH ,OPENBIT> <TELL "The hatch is already open." CR>)
-		(T <FSET ,LB-HATCH ,OPENBIT> <TELL "The bolt turns. You lift the hatch on its counterbalanced hinges. Warm air rises, carrying oil and wet brick." CR>)>
+		(T <FSET ,LB-HATCH ,OPENBIT> <TELL "The bolt turns. You lift the hatch on its counterbalanced hinges. Warm air rises, carrying oil and wet brick." CR>
+		   <ENABLE <QUEUE I-LB-GOVERNOR 3>>)>
 	<RTRUE>>
 
 ;"Both direct and indirect evidence objects expose the verb for reader menus."
@@ -577,7 +652,7 @@
 	<COND (<AND <EQUAL? .RARG ,M-ENTER> <VERB? WALK> <EQUAL? ,PRSO ,P?UP>>
 		<LB-RECORD-CROSSING>)
 		(<EQUAL? .RARG ,M-LOOK>
-		<TELL "This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing at the desk. The air is too warm. Under the stale cigar smoke is the smell of old pennies. Vane's body sits slumped in his chair beneath an electric office clock, his back to the door. ">
+		<TELL "This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing at the desk. The air is too warm. Under the stale cigar smoke is the smell of old pennies. Vane's body sits slumped in his chair beneath an electric office clock, his back to the door. A chained fountain pen rests on the desk. ">
 		<COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "A square service hatch in the floor stands open, and warm air rises from the passage below.">)
 			(T <TELL "A square service hatch is set flush in the floor, bolted shut over whatever lies below.">)>
 		<TELL " The hall is back to the south." CR> <RTRUE>)>>

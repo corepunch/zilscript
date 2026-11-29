@@ -25,7 +25,10 @@ bridge and relay station. A fresh reader session in Elsewhere starts as Arc.
 Existing saves keep their own heroes. In the standalone parser you can still
 choose Bulwark, Arc or Lens on the duty board.
 For a short co-play session, go NORTH, TAKE RESCUE STRAP, TIE STRAP TO RAILS,
-then RESCUE PASSENGERS. This secures the tram first and skips the risky check. NAME SHEET asks for a hero name: READ stores it
+then RESCUE PASSENGERS. This secures the tram first and skips the risky check.
+At the relay, EXAMINE INSPECTION LAMP, TURN INSPECTION LAMP and PULL LEVER
+also offer a no-roll route. With both preparations, the first two encounters
+can be solved by observing instead of fighting. NAME SHEET asks for a hero name: READ stores it
 lowercase, so each word is capitalised; spaces are collapsed, a name longer
 than 32 characters is cut at the last whole word, a blank line keeps the
 current name and a line with non-ASCII characters is refused. The unnamed

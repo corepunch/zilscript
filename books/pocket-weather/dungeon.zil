@@ -385,7 +385,7 @@
 ; === DOWNSTREAM GARDENS ===
 
 <ROOM PW-SILL-OF-TWELVE-SAUCERS (IN ROOMS) (DESC "Sill of Twelve Saucers") (FLAGS RLANDBIT ONBIT)
- (LDESC "Twelve wet rings stain the stepped brick. A cracked saucer rocks on the lowest one. Paths lead north to Downpour Stair, east to Burrow Lookout, northwest to Bend Notice, and up to Thimble Rain Garden.")
+ (LDESC "Twelve wet rings stain the stepped brick. A cracked saucer rocks under the mouth of the lower channel. Paths lead north to Downpour Stair, east to Burrow Lookout, northwest to Bend Notice, and up to Thimble Rain Garden.")
  (NORTH TO PW-DOWNPOUR-STAIR) (EAST TO PW-BURROW-LOOKOUT) (NW TO PW-BEND-NOTICE) (UP TO GARDEN)>
 
 <ROOM PW-DOWNPOUR-STAIR (IN ROOMS) (DESC "Downpour Stair") (FLAGS RLANDBIT ONBIT)
@@ -638,8 +638,8 @@
 ; === DOWNSTREAM GARDENS FIXTURES ===
 
 <OBJECT PW-CRACKED-SAUCER (IN PW-SILL-OF-TWELVE-SAUCERS) (DESC "cracked saucer")
- (SYNONYM DISH PLATE SAUCER) (ADJECTIVE CRACKED)
- (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION PW-CRACKED-SAUCER-F)>
+ (SYNONYM BOWL DISH PLATE SAUCER) (ADJECTIVE CRACKED WHITE)
+ (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn,search,push") (ACTION PW-CRACKED-SAUCER-F)>
 
 <OBJECT PW-KNOTTED-GRIP (IN PW-DOWNPOUR-STAIR) (DESC "knotted grip")
  (SYNONYM CORD GRIP ROPE) (ADJECTIVE KNOTTED)
@@ -659,7 +659,7 @@
 
 <OBJECT PW-SHARD-FOOTBRIDGE (IN PW-SLUG-VERGE) (DESC "shard footbridge")
  (SYNONYM BRIDGE FOOTBRIDGE TILE) (ADJECTIVE SHARD)
- (FLAGS NDESCBIT) (INTERACTIONS "touch") (ACTION PW-SHARD-FOOTBRIDGE-F)>
+ (FLAGS NDESCBIT) (INTERACTIONS "touch,cross") (ACTION PW-SHARD-FOOTBRIDGE-F)>
 
 <OBJECT PW-REED-SNORKEL (IN PW-BURROW-LOOKOUT) (DESC "reed snorkel")
  (SYNONYM PIPE SNORKEL TUBE) (ADJECTIVE REED)

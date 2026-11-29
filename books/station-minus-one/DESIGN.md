@@ -55,3 +55,22 @@ chance roll or endless mutters. The room queues the event on `M-ENTER`.
 Zork's clock drops pending lines silently if the listener has left. Since
 the room gains an action routine and queued callback, this revision has
 its own raw snapshot layout; command-based reader saves can still replay.
+
+## The cancelled call in the Transfer Archive
+
+The blue call ticket, date press and double ledger preserve two truths:
+the stop was cancelled yesterday, and the station did receive a request
+today. The player demonstrates this by carrying the actual ticket, giving
+it two impressions with one serial, then clipping it across the two ledger
+pages. Reading the filed card leaves it clipped in place. Taking it back
+removes the entry and suppresses its endnote; keeping it filed changes the
+operator's handover whichever platform control they choose. No rail signal,
+gauge proof or berth decision is needed to do the paperwork.
+
+From Transfer Archive: `west`, `north`, `read call ticket`, `take call ticket`,
+`south`, `put call ticket in press bed`, `push date stamp`, `take call ticket`,
+`east`, `put call ticket on double ledger`, `read ledger`. Try the ledger
+before stamping and compare its reply. The label on the mechanism and the
+unmarked ticket explain the error, not an invented parser verb. The reply
+demonstrates the ledger accepts the finished record; it doesn't testify that
+the passengers got out.
