@@ -1,7 +1,7 @@
 The Pocket Weather Bureau
 =========================
 
-72 playable rooms; 86 objects exercised through the parser (75 with two or more verbs).
+72 playable rooms; 87 objects exercised through the parser (76 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -156,10 +156,11 @@ is west.
 
 > down
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
-from the morning, the tiles tick and click underfoot. High overhead, the vane rocks
-free for the first time today. Up on the perch you could test where the wind will
-carry the rain. The dispatch post is back to the south, and the rain garden lies east.
-The whisper arch is north, and a short ladder climbs up to the vane perch.
+from the morning, a row of red tiles ticks underfoot, each one answering the last.
+High overhead, the vane rocks free for the first time today. Up on the perch you could
+test where the wind will carry the rain. The dispatch post is back to the south, and
+the rain garden lies east. The whisper arch is north, and a short ladder climbs up to
+the vane perch.
 
 > up
 You are on the Weathercock Perch, a little railed ledge at the very top of the post.
@@ -174,10 +175,10 @@ hollow toward the rain garden, away from the parade. You have measured a safe ro
 
 > down
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
-from the morning, the tiles tick and click underfoot. A steady breeze blows from the
-hollow toward the garden, and the vane overhead swings with it. The dispatch post is
-back to the south, and the rain garden lies east. The whisper arch is north, and a
-short ladder climbs up to the vane perch.
+from the morning, a row of red tiles ticks underfoot, each one answering the last. A
+steady breeze blows from the hollow toward the garden, and the vane overhead swings
+with it. The dispatch post is back to the south, and the rain garden lies east. The
+whisper arch is north, and a short ladder climbs up to the vane perch.
 
 > east
 You are in the Thimble Rain Garden, a patch of soil no bigger than a tablecloth. In
@@ -193,10 +194,10 @@ No roots break. A very small amount of rain will now reach them all.
 
 > west
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
-from the morning, the tiles tick and click underfoot. A steady breeze blows from the
-hollow toward the garden, and the vane overhead swings with it. The dispatch post is
-back to the south, and the rain garden lies east. The whisper arch is north, and a
-short ladder climbs up to the vane perch.
+from the morning, a row of red tiles ticks underfoot, each one answering the last. A
+steady breeze blows from the hollow toward the garden, and the vane overhead swings
+with it. The dispatch post is back to the south, and the rain garden lies east. The
+whisper arch is north, and a short ladder climbs up to the vane perch.
 
 > north
 You are beneath the Whisper Arch, a curved stone gateway draped in ivy. A wind chime
@@ -252,10 +253,10 @@ you can hear the warm tiles ticking back to the south.
 
 > south
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
-from the morning, the tiles tick and click underfoot. Nimbus the cloud hovers just
-above them, ready to choose the rain together. The dispatch post is back to the south,
-and the rain garden lies east. The whisper arch is north, and a short ladder climbs up
-to the vane perch.
+from the morning, a row of red tiles ticks underfoot, each one answering the last.
+Nimbus the cloud hovers just above them, ready to choose the rain together. The
+dispatch post is back to the south, and the rain garden lies east. The whisper arch is
+north, and a short ladder climbs up to the vane perch.
 
 > tell nimbus cloud
 “We have agreed,” Nimbus says. “Write our forecast on your weather card so the town
@@ -298,10 +299,10 @@ forecast balcony is east.
 
 > north
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
-from the morning, the tiles tick and click underfoot. Nimbus the cloud hovers just
-above them as the revised forecast hums overhead. The dispatch post is back to the
-south, and the rain garden lies east. The whisper arch is north, and a short ladder
-climbs up to the vane perch.
+from the morning, a row of red tiles ticks underfoot, each one answering the last.
+Nimbus the cloud hovers just above them as the revised forecast hums overhead. The
+dispatch post is back to the south, and the rain garden lies east. The whisper arch is
+north, and a short ladder climbs up to the vane perch.
 
 > examine nimbus cloud
 Nimbus is light around the edges. “Shall we drizzle or make a puddle-sized shower?
@@ -436,10 +437,11 @@ Warm Tile Terrace
 ~~~~~~~~~~~~~~~~~
 > down
 You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm
-from the morning, the tiles tick and click underfoot. High overhead, the vane rocks
-free for the first time today. Up on the perch you could test where the wind will
-carry the rain. The dispatch post is back to the south, and the rain garden lies east.
-The whisper arch is north, and a short ladder climbs up to the vane perch.
+from the morning, a row of red tiles ticks underfoot, each one answering the last.
+High overhead, the vane rocks free for the first time today. Up on the perch you could
+test where the wind will carry the rain. The dispatch post is back to the south, and
+the rain garden lies east. The whisper arch is north, and a short ladder climbs up to
+the vane perch.
 
 > examine nimbus cloud
 Nimbus is light around the edges. “Shall we drizzle or make a puddle-sized shower?
@@ -1144,4 +1146,5 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/pocket-weather/test/test_walkthrough_field_routes.lua
   books/pocket-weather/test/test_walkthrough_object_play.lua
   books/pocket-weather/test/test_walkthrough_regressions.lua
+  books/pocket-weather/test/test_walkthrough_roof_signal.lua
   books/pocket-weather/test/test_walkthrough_story.lua

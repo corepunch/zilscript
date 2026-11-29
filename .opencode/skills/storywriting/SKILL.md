@@ -1,0 +1,37 @@
+---
+name: storywriting
+description: Design, expand, or critique playable ZIL parser adventures. Use for original books, deeper room and object interactions, living scenes, or an independent craft pass informed by Beyond Zork.
+---
+
+# Write an adventure you can play
+
+A good first test isn't “how many verbs work?” It's “what did the reader notice, try without being told, and subsequently do differently?” Work in the player's words. A correct solution typed by someone who read the source proves reachability, not discovery.
+
+## Choose the job
+
+| Request | First move | Done for this scope |
+| --- | --- | --- |
+| **New adventure** | Name the playable promise, who wants what *right now*, and what decision will eventually settle it. Build a small end-to-end episode before filling out the map. | The slice teaches a rule; later encounters develop or invert it. The finished route, branches, ending and stated scale have play evidence. |
+| **Expand or polish** | Play the existing opening/affected district first. Capture one promising command the current story wastes, and a good moment the change must preserve. | A before/after transcript demonstrates a new inference, changed possibility or earned reaction. Old routes, choices and nearby defaults still work. Don't generate a new design dossier. |
+| **Independent review** | Give an unspoiled player only the build, invocation and intended audience. Freeze their commands, interpretation and stalls **before** showing intent or solutions. | Distinguish what worked unaided, what required a hint, and what wasn't reached. A source-informed replay is useful but isn't blind. Use [quality-assurance](../quality-assurance/SKILL.md) for a release. |
+
+## Build one connected moment
+
+1. **Make a promise in the room.** An oddly worn latch suggests a hand; a person keeping a hand on it suggests a motive. Name the places a player can go and the objects they can actually address. Leave the discovery for the action that earns it. Listen to the verbs the scene suggests, including to someone who hasn't learned your vocabulary.
+2. **Let a player form and test a theory.** Write a short *hypothetical* transcript: observation → reasonable attempt → useful resistance or surprise → revised experiment → observable consequence. A refusal should reveal a physical fact, an attitude or a different possibility, not praise the player for guessing the wrong password.
+3. **Let the world remember when the encounter warrants it.** For a signature encounter, connect state across things: a property acquired here is noticed by another object, a person, or a route elsewhere. Give the player a way to predict it and a way to see whether their idea worked. Reward curiosity with more than a point: a witness lets go of the latch; a shortcut brings a familiar view back from the other side. Quiet scenery can remain quiet; don't turn every cup into a quest.
+4. **Give the scene a life outside the solution.** When it fits, let a bystander's agenda or an ordinary process continue between commands. Keep beats local, paced and subordinate to command feedback. Missing a random line must not strand the player. A scene without NPCs or clocks can be just as good. For a worked source dissection and an original transfer, read [Living scenes](references/living-scenes.md).
+5. **Replace your imagined transcript with play.** Use the [player entry point](../../../PLAYING.md), not direct routine calls: e.g. `lua5.4 llm.lua --game station-minus-one --new-game --save /tmp/reader-1.sav`, then replace `--new-game` with `--action "look"` on the same save. This CLI takes a **slug**; `main.lua --text` takes the dotted module. Try plausible alternate wording, a wrong target/order and a repeat. If a change introduces or depends on persistent state, leave, return and restore across the pending consequence. A prose-only repair need not acquire state to meet a rubric. Check what the player can infer **from output alone**. If the interaction still reduces to pressing the fixture of the room, revise before multiplying it.
+
+## Grow the book, not the checklist
+
+Give each district a dramatic job. Sketch **what the player thinks at entry → which experiment or encounter changes that belief → what they can now do elsewhere**. Vary rhythm: a noisy encounter can be followed by a room in which nothing interrupts a discovery. Test routes in a different order. At the ending, let a consequence of *this player's actions* land; a correct sequence of errands is not an emotional payoff. A brief fixed ending can be stronger than an unearned choice.
+
+Honor explicit room/object targets as scope floors, never as an artistic score. Walk the required map; sample its side streets as a curious non-completionist. Repeated layouts, interchangeable clue pedestals or renamed four-step switches are reasons to revise, not to add more. Identify what would be lost if a district were cut. Borrow **relationships**, not Infocom prose, puzzles, or compulsory systems. No automatic stats, combat, random maps, NPC timers or new rulesets. Use the book's existing Zork base, its single world-data file and book-local routines.
+
+## Get the right specialist only when needed
+
+- Designing connected areas, causal bottlenecks or vocabulary scope: [world-model](../world-model/SKILL.md). Use [working-materials](../working-materials/SKILL.md) when a graph no longer fits in your head.
+- Writing room/object text or revising a voice: [content-writing](../content-writing/SKILL.md). For historical alternatives, consult the source-linked [Beyond Zork feature atlas](../../../docs/BEYOND-ZORK-FEATURES.md) **by problem**, not as a backlog.
+- Turning the scene into ZIL or chasing parser/persistence defects: [implementation](../zil-implementation/SKILL.md) and [testing](../testing/SKILL.md). Use only checks relevant to a focused polish request; a specialist’s full-release checklist does not expand that scope. Keep working saves outside the book. The book's automated command route and its readable `walkthrough.txt` answer different questions; keep both current.
+- For an editorial decision, use [artistic-review](../artistic-review/SKILL.md). Include a short actual command/output example, why the player had reason to try it, and what they now know or can change. Don't claim human, child or blind evidence you didn't collect.

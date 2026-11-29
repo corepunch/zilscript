@@ -7,21 +7,21 @@ Prove completion path, catch regressions, and close parser/content gaps.
 
 ## Inputs
 - Implemented ZIL files
-- `TRANSCRIPT_TESTS.md`
+- The changed scene or book and its executable command routes; planned transcripts if maintained
 - `companion.zil` and `companion/COVERAGE.json` when companion choices are in
   scope
 
 ## Required Actions
-0. Begin this loop during Stage 5 after the first playable room; Stage 6 expands and hardens it rather than starting it.
+0. Begin as soon as a scene is playable; grow the route alongside the book. For an explicitly scoped fix, select relevant checks below and preserve adjacent behavior. Full-book coverage applies at release and when the shared base changes, not to every copy edit. This is an informed pass, not an independent first reading.
 
-0a. **Pre-flight static audit:** Before any room-by-room testing, run the mandatory static gates from `@tester` (Pass 1: Technical): prose-to-noun audit, vocabulary and parser audit (synonyms, disambiguation, special characters, NPC name variations, direction handler coverage), and exit matrix. These structural checks catch the most common defect categories without requiring a play session.
+0a. **Full-release static audit:** Cross-check prose-to-noun audit, vocabulary and parser audit (synonyms, disambiguation, special characters, NPC name variations, direction handler coverage), and exit matrix. These structural checks catch the most common defect categories without requiring a play session.
 1. Execute golden-path transcript.
 2. Execute wrong-attempt transcripts and confirm quality responses.
 3. Run room checklist commands and object checklist commands.
 4. Categorize failures (parser/disambiguation/synonym/state/softlock/etc.).
 5. Fix and retest until transcript suite is stable.
 6. Validate interactions between timed systems and global mechanics.
-7. For each major puzzle, test at least ten likely player commands and verify top attempts have useful responses.
+7. For each major puzzle, test commands the text actually suggests: a reasonable wrong hypothesis, alternate phrasing, success and repeat. Add adversarial cases for stateful branches.
 8. Run unwinnable-state probes (missed objects, irreversible actions, timer pressure) and document mitigation behavior.
 9. Verify danger telegraphing appears before lethal or high-cost consequences.
 10. Add transcript cases for playful/silly inputs to validate tone-preserving parser feedback.
@@ -42,14 +42,14 @@ Prove completion path, catch regressions, and close parser/content gaps.
 23. **Audit `FDESC`/`NDESCBIT` combinations:** Treat an object with both as suspicious. Prove its `FDESC` is printed deliberately by code; otherwise the prose is dead and must move to the room/room action or the suppression flag must be removed.
 24. **Test scenery affordances:** For every concrete noun in room or object prose, issue at least `EXAMINE <noun>` in the described scope. Use real, GLOBAL, grouped, or PSEUDO scenery rather than forcing every noun into an automatic `LOOK` line.
 
-24a. **Perform a programmatic prose-to-noun audit:** Before room-by-room testing, extract every concrete noun from all `LDESC`, `FDESC`, `TEXT`, and room action `TELL` strings in the source. Cross-reference each against the full `SYNONYM`, `PSEUDO`, `LOCAL-GLOBALS`, and `VOC-EXACT` vocabulary. Report every unmatched noun as a High-severity phantom-object issue. This catch-all step prevents atmospheric prose from creating dead nouns.
+24a. **Perform a programmatic prose-to-noun audit:** Before room-by-room testing, extract every concrete noun from all `LDESC`, `FDESC`, `TEXT`, and room action `TELL` strings in the source. Cross-reference each against the full `SYNONYM`, `PSEUDO`, `LOCAL-GLOBALS`, and `VOC-EXACT` vocabulary. Investigate unmatched player-addressable things in context; prioritize by what the prose promises and whether the missing affordance blocks or misleads a reader. A noun count does not measure prose quality. This catch-all step prevents atmospheric prose from creating dead nouns.
 
 24b. **Check FDESC nouns for independent backing:** Every concrete noun in an `FDESC` string must have its own parser-accessible object or PSEUDO entry. An `FDESC` mentioning "lamp", "carts", and "benches" requires all three to resolve — not just the object whose `FDESC` it is.
 25. **Test untouched dynamic objects:** On this substrate, an untouched object's `FDESC` bypasses `DESCFCN`. For every object with `DESCFCN`, test a changed state before any command touches that object and ensure no static `FDESC` shadows the dynamic text.
 26. **Audit golden-path directions after exit changes:** When any room's exit properties change (directions added, removed, or swapped), trace every test action that navigates through the affected rooms and verify the direction strings still match the room definitions. The failing action may be several steps away from the changed room.
 27. **Build and test the complete exit matrix:** Enumerate every declared room edge, not only golden-path or conditional exits. For `A --NORTH--> B`, require `B --SOUTH--> A`; likewise pair `NORTHEAST/SOUTHWEST`, `EAST/WEST`, `SOUTHEAST/NORTHWEST`, `UP/DOWN`, and `IN/OUT`. Treat `A --NORTH--> B` plus `B --NORTH--> A` as a failing same-direction loop. Permit a missing or non-opposite return only when the asymmetry is explicitly documented as intentional.
 28. **Exercise exits through the parser in both directions:** Static room properties are insufficient because custom `V-GO-*` handlers can diverge from them. Traverse every edge from A to B, then issue the expected opposite direction from B and assert return to A. Apply this to ordinary, conditional, door-backed, and custom movement. For conditional exits, test blocked and unblocked states in both directions and verify compatible conditions.
-29. **Audit for duplicate objects:** For each portable item type (knife, key, rope, etc.), verify that exactly one interactive instance exists in the world. If the same item type appears in multiple locations, test that only one is TAKE-able and the others are either non-interactive scenery or distinct objects with different descriptions and states.
+29. **Audit for duplicate objects:** For similar portable items, verify scope/disambiguation and whether substituting an equivalent works. If it must not, check that the player can tell why.
 30. **Run the complete companion coverage gate when a companion is in scope:**
     - compare all source room declarations with the manifest classifications;
     - fail if the counts differ or a reachable room lacks authored candidates;
@@ -96,8 +96,7 @@ For direct ZIL tests, keep each assertion atomic. A successful coroutine resume 
 
 ## Executable Walkthrough Contract
 - A module run by `run-zil-test.lua` must load its prerequisites and expose `RUN_TEST`.
-- Prefer a parser-driven `tests/test_<adventure>_walkthrough.lua` for the release golden path.
-- Add a `make test-<adventure>-walkthrough` target.
+- Prefer the established `books/<slug>/test/test_walkthrough*.lua` discovery path for book routes; use the existing Make target or run the focused script directly. Refresh readable `walkthrough.txt` with the repository transcript generator when its output changes.
 
 ## Required adjective and synonym gate
 
@@ -148,7 +147,7 @@ vocabulary is a prose contract" in `docs/WRITING_ADVENTURES.md`.
 - The technical report contains a complete exit matrix; every ordinary edge has its opposite return or an explicit intentional-asymmetry record.
 - No room pair returns via the same compass direction unless a non-Euclidean exception is explicitly designed, documented, and tested.
 - Every conditional exit is tested in both the blocked and unblocked states.
-- No portable item type has more than one interactive instance; duplicates are either consolidated or explicitly differentiated.
+- Similar items can be distinguished when necessary; accepted alternatives work without corrupting progress.
 - For companion work, declared and classified room counts match, every reachable
   room and state family is validated, every emitted card has isolated
   matching-state evidence, and a companion numeric-only route reaches an ending.

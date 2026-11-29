@@ -35,3 +35,19 @@ The remaining two mechanical findings are now fixed:
 
 
 The round 1 and round 2 parser suites were subsequently migrated to `test-round-1.zil` and `test-round-2.zil`; the counts above describe the original Lua runs.
+
+## Optional roof signal
+
+The terrace serves as the source and the weather vane as the receiver. Examine
+the warm tiles for the movement clue, then `WALK ACROSS WARM TILES`, go
+`UP`, and `TOUCH WEATHER VANE` (or `TOUCH SPRING CATCH`). Crossing and
+touching are explicit actions; entering the perch plays Aster's one ambient
+line once per setup. Before trading, Aster calls from west of the perch;
+afterwards he can react beside the vane. This has no effect on the brass-button
+trade or the forecast. There is no timer and the spring can be set again.
+
+`test_walkthrough_roof_signal.lua` exercises the actual parser, compass moves,
+nearby wrong objects, no activation on inspect, leaving and coming back,
+both character locations, idempotence while waiting, and saving/restoring a
+primed spring. The book-local grammar/vocabulary additions change the packed
+dictionary, so this revision has a different raw snapshot layout ID.

@@ -8,6 +8,14 @@
 <SYNTAX CHOOSE OBJECT = V-CHOOSE-RAIN>
 <SYNTAX DRIZZLE OBJECT = V-DRIZZLE>
 <SYNTAX SHOWER OBJECT = V-SHOWER>
+<SYNTAX WALK ACROSS OBJECT (IN-ROOM ON-GROUND) = V-CROSS>
+
+;"The terrace's spring carries a knock to the perch. Hearing the approach
+  is separate from releasing the catch; neither state runs on a clock."
+<CONSTANT ROOF-QUIET 0>
+<CONSTANT ROOF-SET 1>
+<CONSTANT ROOF-HEARD 2>
+<GLOBAL ROOF-SIGNAL ROOF-QUIET>
 
 <ROUTINE V-VERSION ()
 	<TELL "The Pocket Weather Bureau|Studio Null, 2026|Release " N ,RELEASEID CR>>
@@ -29,7 +37,7 @@
 	 <TELL " The warm terrace is north, and the kitchen, smelling of baking, is west. The archive is down to the south, and the forecast balcony is east." CR>)>>
 <ROUTINE TERRACE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm from the morning, the tiles tick and click underfoot.">
+	 <TELL "You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm from the morning, a row of red tiles ticks underfoot, each one answering the last.">
 	 <COND (,PUBLISHED
 	        <COND (<IN? ,CLOUD ,TERRACE> <TELL " Nimbus the cloud hovers just above them as the revised forecast hums overhead.">)
 	              (T <TELL " The revised forecast hums overhead.">)>)
@@ -39,7 +47,14 @@
        (T <TELL " High overhead, the vane rocks free for the first time today. Up on the perch you could test where the wind will carry the rain.">)>
 	 <TELL " The dispatch post is back to the south, and the rain garden lies east. The whisper arch is north, and a short ladder climbs up to the vane perch." CR>)>>
 <ROUTINE VANE-DECK-F (RARG)
-	<COND (<EQUAL? .RARG ,M-LOOK>
+	<COND (<AND <EQUAL? .RARG ,M-ENTER> <EQUAL? ,ROOF-SIGNAL ,ROOF-SET>>
+	       <SETG ROOF-SIGNAL ,ROOF-HEARD>
+	       <COND (<IN? ,ROOK ,VANE-DECK>
+	              <TELL "Aster leans over the railing. “If that's the roof calling, I'm not in.”" CR>)
+	             (<IN? ,ROOK ,ROOKERY>
+	              <TELL "From the rookery comes Aster's voice. “If that's the roof calling, I'm not in.”" CR>)>
+	       <RFALSE>)
+	      (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "You are on the Weathercock Perch, a little railed ledge at the very top of the post. The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm tiles of the terrace look like fish scales.">
 	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " The arrow does not move at all; something in the rookery seems to be holding its counterweight.">)
 	       (T <TELL " Aster the rook sits on the rail beside you, admiring his new treasure.">)>
@@ -169,8 +184,18 @@
 	 (<VERB? SPIN>
 	 <COND (<IN? ,ROOK ,ROOKERY> <TELL "It will not turn while Aster grips the counterweight in the rookery west." CR>)
 	 (T <SETG WIND-KNOWN T> <TELL "You turn the vane gently, then let it find its own answer. The breeze runs from the hollow toward the rain garden, away from the parade. You have measured a safe route." CR>)>)
-	 (<VERB? LISTEN> <COND (<IN? ,ROOK ,ROOKERY> <TELL "Not a creak. The vane is held so still that even its pole is silent." CR>) (T <TELL "The pole gives a soft, thinking squeak, like a door that might open." CR>)>)
-	 (<VERB? RUB> <TELL "The brass rooster is warm from the sun on one side and cool on the other. Its tail feathers are worn smooth by years of wind." CR>)
+	 (<VERB? LISTEN> <COND (<NOT <EQUAL? ,ROOF-SIGNAL ,ROOF-QUIET>>
+	        <TELL "A thin buzz stops when you lean close, then starts again. The spring catch at the foot of the vane is caught on a tooth; a light touch would let it go." CR>)
+	       (<IN? ,ROOK ,ROOKERY> <TELL "Not a creak. The vane is held so still that even its pole is silent." CR>) (T <TELL "The pole gives a soft, thinking squeak, like a door that might open." CR>)>)
+	 (<VERB? RUB>
+	 <COND (<NOT <EQUAL? ,ROOF-SIGNAL ,ROOF-QUIET>>
+	        <SETG ROOF-SIGNAL ,ROOF-QUIET>
+	        <TELL "At your touch, the spring catch lets go. The little brass rooster gives two dry clucks without turning its head." CR>
+	        <COND (<IN? ,ROOK ,VANE-DECK>
+	               <TELL "Aster puts one wing over his button. “That bird can ask for its own breakfast.”" CR>)
+	              (<IN? ,ROOK ,ROOKERY>
+	               <TELL "From the west, Aster calls, “Two knocks means come in. It does not mean help yourself to my buttons.”" CR>)>)
+	       (T <TELL "The brass rooster is warm from the sun on one side and cool on the other. Its tail feathers are worn smooth by years of wind." CR>)>)
 	 (<VERB? PUSH MOVE KICK> <COND (<IN? ,ROOK ,ROOKERY> <TELL "You push. The vane does not budge; something at the other end of its counterweight is holding on tight." CR>) (T <TELL "A shove would only tell you which way you pushed. Better to turn it gently and let the wind answer." CR>)>)>>
 <ROUTINE SPOON-F () <COND (<VERB? EXAMINE> <TELL "A narrow baking spoon. It could scoop a tiny channel without tugging any roots." CR>)
 	 (<VERB? SMELL> <TELL "Vanilla and cinnamon. Somebody licked this spoon very recently." CR>)
@@ -559,7 +584,15 @@
     <COND (<VERB? SMELL> <TELL "A clean lemon smell rises from the perch with each warm puff of air." CR>)>>
 
 <ROUTINE TERRACE-TILES-F ()
-    <COND (<VERB? LISTEN> <TELL "You shift your heel. Click. A softer click answers from the next tile." CR>)
+    <COND (<VERB? EXAMINE>
+           <TELL "The warm tiles are set like overlapping scales. A narrow strip of brass runs beneath their high edges all the way up to the weather vane. Walk across the tiles and each one rocks onto the next." CR>)
+          (<VERB? CROSS>
+           <THIS-IS-IT ,TERRACE-TILES>
+           <COND (<EQUAL? ,ROOF-SIGNAL ,ROOF-QUIET>
+                  <SETG ROOF-SIGNAL ,ROOF-SET>
+                  <TELL "You walk across the warm tiles. They go click, click, clack under your shoes. Overhead, a spring at the foot of the vane catches with a little ting." CR>)
+                 (T <TELL "The warm tiles answer with the same two clicks. The spring is already set; it will make no more noise down here." CR>)>)
+          (<VERB? LISTEN> <TELL "You shift your heel. Click. A softer click answers from the next tile." CR>)
           (<VERB? RUB> <TELL "The tiles are warm as fresh toast and slightly gritty with roof dust." CR>)
           (<VERB? KNOCK> <TELL "Tock, tock. Each tile has a slightly different note, like a very flat xylophone." CR>)>>
 

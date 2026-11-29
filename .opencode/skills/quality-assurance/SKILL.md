@@ -1,65 +1,17 @@
 ---
 name: quality-assurance
-description: Coordinate independent technical, blind functional, artistic, and audience-accessibility release passes for a packaged ZIL adventure
+description: Coordinate release decisions for parser adventures using isolated blind, editorial, audience and technical evidence.
 ---
 
-Run four independent release perspectives and synthesize them without collapsing different kinds of evidence into one generic bug list.
+Use the [QA coordinator](../../agents/qa.md) for a book release. A scene edit can use a focused review; no release dossier is required. Four questions have different answers:
 
-## Inputs
+| Question | Evidence | How to verify the fix |
+| --- | --- | --- |
+| Is the world mechanically consistent? | Parsed input, visible postcondition, state assertion or failed walkthrough; white-box investigation is welcome. | A regression that fails before and passes after; verify unaffected commands too. |
+| Will a stranger find a way through? | An unspoiled player's own command, hypothesis, stall or surprise. No walkthrough or old findings before notes are frozen. | A new reader for discoverability; informed replay can verify the repair but not first discovery. |
+| Is it worth playing? | A transcript beat, the reader's interpretation, and the intended effect read *afterwards*. | Targeted editorial replay; don't assert “fun” via exact-output tests. |
+| Can the intended reader use it? | A real user or explicitly simulated persona, setup and a visible barrier. | Repeat the access scenario; mechanize a stable input/state failure, not a preference. |
 
-- Completed Stages 1-8 of the adventure workflow
-- Packaged playable build and current tests
-- Declared genre, artistic intent, and target audience
+Give each blind perspective a fresh context as well as a new save. If only one reader is available, collect the unspoiled experience first, then inspect source. Label any reused context and mark independent perspectives not tested. If a crash prevents play, report it and restart after repair; don't feed solution knowledge to the next reader.
 
-## Invoking the Unified Tester
-
-Invoke `@tester` via the `task` tool:
-
-```
-@tester Run full QA for <adventure-name>.
-```
-
-The unified tester runs all four passes sequentially in a single session:
-
-1. **Technical release gate** — white-box source and design inspection, prose-to-noun audit, vocabulary audit, exit matrix, automated test suite
-2. **Blind functional playtest** — organic play without source or design knowledge, bug documentation, regression authoring
-3. **Artistic review** — first-experience pass frozen before design inspection, craft rubric with transcript evidence
-4. **Accessibility testing** — persona-based sessions from independent fresh saves
-
-Expected output: `<game-name>-qa-report.md` with separate sections for technical, functional, artistic, accessibility, cross-cutting findings, and remediation plan.
-
-## Synthesis
-
-The report already contains cross-cutting findings and remediation plan. No separate synthesis step is needed — the unified report serves as the consolidated quality ledger.
-
-Use these classes:
-
-| Class | Typical evidence | Verification |
-|-------|------------------|--------------|
-| Technical defect | Failed invariant, state, test, or walkthrough | Automated regression |
-| Functional play defect | Exact organic command/output and expected behavior | Parser-level regression |
-| Artistic finding | Transcript evidence compared with stated intent | Targeted replay and editorial review |
-| Accessibility barrier | Persona-specific stall or loss of operability/perceivability | Repeat persona scenario; regression only for stable mechanics |
-
-Deduplicate shared root causes but retain each perspective's evidence. For example, a missing synonym may be one source fix with both a functional regression and an accessibility impact note.
-
-## Release Decision
-
-The QA gate is not complete until:
-
-- critical/high technical and functional defects are fixed and GREEN;
-- the golden path passes from a fresh save;
-- every artistic `REVISE` finding has a documented revision or an explicit design decision;
-- every material accessibility barrier has a mitigation, accepted limitation, or revised audience claim;
-- affected specialist scenarios have been rerun after remediation.
-
-After review, invoke `skill bug-fixing` for code defects and the relevant authoring skill for artistic or accessibility revisions. Then run a short confirmation pass via `@tester`.
-
-## Anti-Patterns
-
-- One context plays organically after already reading the walkthrough or design solution.
-- A single severity table mixes crashes, pacing opinions, and access barriers without type or evidence.
-- Trope counting substitutes for artistic judgment.
-- "The walkthrough passes" substitutes for novice usability.
-- Subjective preferences become brittle text regressions.
-- Accessibility is reduced to easier puzzles or more hints.
+Keep **one** unified report in the book's established QA location (or `test/QUALITY.md` for a new release). Standalone editorial/audience reports are useful when independently requested, not extra duplicates. Record exact evidence, what wasn't tested, and release decision. Do not sign off with a broken critical path, unaddressed high-impact state/parser defect, or undisclosed material audience barrier. Rerun the affected scenarios after changes.

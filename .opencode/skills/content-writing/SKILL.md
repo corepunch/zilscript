@@ -1,137 +1,22 @@
 ---
 name: content-writing
-description: Write player-facing prose, NPC dialogue trees, layered hints, and ensure every noun in text resolves through the parser
+description: Write and revise ZIL room, object, character and hint prose whose concrete promises work through the parser.
 ---
 
-Write player-facing text and interactions that teach play and maintain tone.
+## Put something at stake in the sentence
 
-## Inputs
-- Prior stage artifacts
+Start where the reader stands. Give them a spatial anchor, something specific enough to act on and honest information about where the exits lead. Withhold what's hidden until they look under, search, read, listen or otherwise earn it. A detail needn't be a clue; it can distinguish a place, register a consequence or make an NPC worth visiting again.
 
-## Required Actions
-1. Write first-visit and revisit room text with actionable nouns.
-2. **Ensure every conspicuous noun is handled** — every object, person, or feature a player might reasonably type must resolve through the parser. Use real `OBJECT`s with `(FLAGS NDESCBIT ...)` for scenic nouns (wallpaper, stairs, dust, fixtures, bars, desks, bookshelves) so they parse natively without VOC-EXACT wiring. Give each scenery OBJECT generous `SYNONYM` and `ADJECTIVE` coverage and an `ACTION` routine for at least `EXAMINE`. Use `PSEUDO` only for trivial single-word scenery that needs no synonyms or compound-phrase matching. Use `GLOBAL`/`LOCAL-GLOBALS` for shared scenery visible from multiple rooms. `NDESCBIT` only suppresses automatic listing; it does not make an unimplemented noun interactive.
-3. Author object text to support puzzle affordances.
-4. Author NPC behavior scope and conversation patterns (ASK/TELL/GIVE/SHOW).
-5. Author layered hints (attention, direction, action, command).
-6. Author clear success feedback and useful failure feedback.
-7. Keep prose brief and concrete: room descriptions should usually be 1-4 sentences with one strong anchor.
-8. Balance tone intentionally: clear spatial prose, dry humor, and credible danger.
-9. Add custom responses for obvious silly commands so humor is systemic, not just decorative.
-10. Ensure major objects act as more than props (tool, clue, world detail, joke, risk, trophy, or memory marker).
-11. Give key NPCs behavior loops (move, block, steal, help, react, change state), not only static dialogue.
-12. **Player identity belongs in SYNOPSIS.md/DESIGN.md, not in PLAYER object LDESC** — Infocom never explicitly states who the player is in game text.
-13. For every actionable compound noun used in prose, choose and record a canonical command plus natural variants.
-14. Write NPC topic rows as executable commands (`ASK HUDSON ABOUT KEY`), with listener, topic noun, response, state change, repeat response, and where the listener is accessible.
-15. **Avoid introducing duplicate objects through prose.** Before describing a new item in room text, check whether an identical item already exists elsewhere in the world. If a player finds a knife in one room, do not describe another knife in a different drawer without explicitly differentiating it (e.g. "a rusty dagger" vs. "a chef's knife"). Each portable item should be unique; if the same object type appears in multiple rooms, only one should be interactive.
-16. **When writing companion cards, separate intention from parser syntax.**
-    Labels must be concise, natural, age-appropriate intentions; hidden commands
-    must use parser vocabulary proven in the matching state. Use tentative
-    wording such as “Try the door” until success or the obstacle is known.
-17. **Write companion labels for complete state coverage.** Review every
-    reachable room and material inventory, knowledge, puzzle, NPC, and hazard
-    family. Include progress, investigation, interaction/experiment, useful
-    movement, and urgent safety or recovery where the state supports them.
-    Optional areas and alternate endings receive the same editorial standard as
-    the golden path.
+Write the verbs the detail invites. A refusal from a reluctant witness should sound unlike a jammed machine. Let a costly mistake be legible in advance; language mustn't imply harm when a harmless experiment was meant. A quiet NPC need not have three topics. What is the character doing here when we don't question them, what might change their mind, and what would *they* notice about our actions? Pick a behavior that expresses this life; don't build a conversation tree or daemon just to satisfy a count.
 
-18. **Withhold what must be examined.** Before writing any room text,
-    `FDESC`, `LDESC` or `DESCFCN`, ask of each object it names whether a
-    glance really takes it in. Things hidden among, under, behind or inside
-    something are not listed: hint at the hiding place ("Something glints
-    among the papers") and reveal the thing when the hiding place is
-    examined or searched. Never quote a note, label, diagram or inscription,
-    and never state a deduction, outside `READ`/`EXAMINE`. Follow
-    "Withholding What Must Be Examined" in `docs/WRITING_ADVENTURES.md`.
-19. **Keep `LDESC` to presence.** An `LDESC` shows in every `LOOK` once the
-    object has moved, so it is one short line of where and what; details
-    live in the `EXAMINE` branch.
-## Required vocabulary pass
+For an ending, pay off a verb, place, person or question the player remembers. Offer choice if the alternatives express a real tension. For hints, direct attention before naming the action. For [companion choices](../../../docs/GENERATING-COMPANION-ZIL.md), label the intention in natural language and test its actual hidden command in the matching state. Never promise success before the player can know the outcome.
 
-For **every object**, audit the modifiers and alternate nouns in `DESC`,
-`FDESC`, `LDESC`, `TEXT`, room prose, `DESCFCN`, and EXAMINE/action `TELL`
-responses, including changed states. Put physical and distinguishing modifiers
-in `ADJECTIVE`; put familiar alternative names, singular/plural forms and NPC
-names/roles in `SYNONYM`. A bell called "small" must accept `RING SMALL BELL`;
-a "small brass bell" must accept the whole phrase. Include titles in NPC
-phrases, such as `INSPECTOR LESTRADE`.
+## Give each visible fact one owner
 
-Use original Zork's semantic vocabulary density as the baseline, without padding
-abstract objects with invented adjectives. Record literal phrases and expected
-objects for the testing pass. Follow "Object vocabulary is a prose contract"
-in `docs/WRITING_ADVENTURES.md`, and run `make test-book-vocabulary`.
+- Introduce fixed geometry and relationships in room text; let a portable or newly discovered focal item own its first appearance. Do not describe one arrival twice. Use an object's `LDESC` for presence after movement, not its whole EXAMINE paragraph.
+- Keep changing states in dynamic room `M-LOOK` or a single object `DESCFCN`. Untouched `FDESC` can shadow `DESCFCN`; `NDESCBIT` suppresses ordinary listings. Test before and after change, TAKE/DROP and the return visit. Hidden items do not appear on LOOK just because the author knows they're there.
+- Words teach input. Give conspicuous objects, people and clues `SYNONYM` head nouns and `ADJECTIVE` modifiers taken from their actual descriptions, including changed states. Use real scoped scenery when it needs verbs or aliases; use `PSEUDO` for genuinely trivial, single-word scenery. Distinguish lookalikes by perceivable features, not internal IDs.
+- Repeat a full phrase lifted from the output through the real parser: if the bell is described as small and brass, try `RING SMALL BRASS BELL`. Test a reasonable second phrasing, a repeat and a failed approach. Verify the intended object reacted, not merely that something printed. Run `make test-book-vocabulary` and applicable interaction checks.
+- Object identity is not a fixed English string. Refer to the right recipient and set the salient pronoun when appropriate; don't assume article/case/link behavior the substrate hasn't implemented. A reader link must do what the visible phrase leads a player to expect. Typed commands remain first-class.
 
-## Outputs
-- Draft room and object prose set
-- NPC topic/reaction matrix
-- Hint tiers per puzzle
-
-## Artistic Quality Patterns
-
-### Prose: Show, Don't Tell the Mood
-Every room description must contain at least one concrete sensory detail (sight, sound, smell, texture, temperature). Never use emotion-label adjectives as a substitute for description.
-
-### Atmosphere: Systems, Not Backdrops
-Atmosphere must be interactive. Before writing flavor text, ask: can the player do something about this?
-
-### NPCs: Characters, Not Props
-Every NPC must have at least three behavioral states that the player can discover and affect.
-
-### Emotional Range: Contrast Makes Horror Hit Harder
-A horror game must have moments of beauty, humor, or warmth. Without contrast, the player desensitizes.
-
-### Environmental Storytelling: Clues in the World, Not Files in a Drawer
-Cut text-dump objects by half. Move their information into room descriptions, object examines, environmental details, and NPC dialogue.
-
-### Twist Delivery: Earn It, Don't Telegraph It
-A twist should be discoverable, not stated. The reveal should be the first moment the player truly understands.
-
-### Endings: Interactive Resolution, Not Held-Item Check
-An ending must: (1) reference at least two specific discoveries, (2) give the player a choice, (3) imply what comes next.
-
-### Discovery Text: FDESC on Things Worth Discovering
-Give portable, surprising, or focal objects `FDESC` discovery text when the room does not already introduce them. Never combine an intended automatic `FDESC` with `NDESCBIT`; suppressed scenery must be introduced by room text or a room action.
-
-For stateful automatic objects on this substrate, prefer `DESCFCN` without `FDESC`: untouched `FDESC` text is emitted before `DESCFCN` and can shadow the current state.
-
-### Assign One Visible Description Owner
-Use the Infocom hybrid rather than an absolute room/object split:
-- Let portable, newly discovered, or independently changing focal objects describe themselves through `FDESC`, `LDESC`, or `DESCFCN`.
-- Describe permanent architectural scenery and multi-object spatial relationships in room `LDESC`/`M-LOOK`, backed by real or pseudo objects with `NDESCBIT`.
-- Keep stateful prose in one dynamic owner. A room action may own the state of a rug/trap door or boiler; an object `DESCFCN` may own its own state. Do not leave a static `FDESC` contradicting either.
-- Naming an object briefly for spatial orientation is allowed, but do not repeat the same discovery facts in the room paragraph and automatic object line.
-
-Every concrete noun promised by either path must still parse. Rich interaction coverage does not require every scenery noun to produce a separate line during `LOOK`.
-
-### Parser Depth: Pronoun Resolution, GWIM, OOPS
-At minimum, implement pronoun resolution (`THIS-IS-IT`) and GWIM defaults for your game.
-
-### NPC Dialogue Trees: Back-and-Forth Conversation
-Each NPC must have at least 3 topics that change based on game state.
-
-### Unique Death Text: Every Death a Discovery Moment
-Every distinct death type must have unique text. Generic "You have died" is never acceptable.
-
-### Tonal Range
-Divide your game into thirds. In the first third, the player should encounter at least ONE thing that is beautiful, ONE thing that is funny, and ONE thing that is warm.
-
-## Acceptance Checks
-- Tone remains consistent.
-- Room prose implies meaningful actions.
-- Wrong-but-reasonable attempts are informative.
-- Revisited text is concise and state-aware.
-- NPC interactions produce observable world or puzzle consequences.
-- Every emphasized clue noun and every noun used in a hint resolves through the parser exactly as written.
-- Every visible feature has exactly one coherent description owner on room entry; automatic object lines neither duplicate room prose nor contradict current state.
-- Every `FDESC` intended to appear automatically is on an object without `NDESCBIT`.
-- No description names a thing hidden among, under, behind or inside something before it is found; no description quotes writing or states a conclusion; no container whose contents are not in plain view starts with `OPENBIT`.
-- Every `LDESC` is a one-line presence statement.
-- Test actionable nouns and named exits through the parser, and run `make lint-zil`.
-- No room prose introduces a portable item that duplicates an identical item already placed elsewhere in the world; each portable object type is unique or explicitly differentiated.
-- Companion labels never reveal source-only knowledge, never overpromise the
-  parser outcome, and provide understandable progress or recovery across every
-  reachable state family.
-
-## Reference Sources
-- `skills/source_zil_text_adventure_agents.md`: sections 6, 7, 11, 14
-- `skills/source_writing_adventures.md`: Crafting Great Adventures section
+Use [Writing Adventures](../../../docs/WRITING_ADVENTURES.md) for description ownership, vocabulary and discovery details, or the [living scene dissection](../storywriting/references/living-scenes.md) for a source-backed example of ambient hints alongside object interaction.
