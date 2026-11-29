@@ -911,9 +911,11 @@ The number is how many turns between firings. After it fires, it requeues automa
 Declare the title, short genre subtitle, credited studio or author, year, and
 release in the book's entry file. Load `zork.book-banner` after
 `zork.scenery`. It defines `V-VERSION`, which prints the title, genre
-subtitle, credit with year, and release on separate lines. Keep the title,
-credit, and year aligned with `game.json`. The synopsis belongs on the
-game’s info page.
+subtitle, copyright notice, and release on separate lines. Keep the title,
+credited studio or author, and year aligned with `game.json`. For an
+unofficial fan adventure with no credited rights holder, set `BOOK-CREDIT`
+to `<>` to print the fan-adventure credit and year. The synopsis belongs
+on the game’s info page.
 
 ```zil
 <CONSTANT BOOK-TITLE "The Bell That Grew Leaves">

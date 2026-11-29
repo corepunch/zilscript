@@ -86,11 +86,13 @@ for path in paths:lines() do
    end
   end
  end
+ local author = assert(manifest:match('"author"%s*:%s*"([^"]+)"'), path)
+ local year = assert(manifest:match('"year"%s*:%s*(%d+)'), path)
  table.insert(books, {
   module = "books." .. book .. "." .. start,
   title = assert(manifest:match('"title"%s*:%s*"([^"]+)"'), path),
-  credit = assert(manifest:match('"author"%s*:%s*"([^"]+)"'), path)
-   .. ", " .. assert(manifest:match('"year"%s*:%s*(%d+)'), path),
+  credit = author == "Unofficial fan adventure" and (author .. ", " .. year)
+   or ("Copyright © " .. year .. " " .. author),
   release = assert(read(entry):match("<CONSTANT RELEASEID (%d+)>"), entry),
  })
 end

@@ -1,7 +1,7 @@
 "The Last Door of Battleworld"
 <CONSTANT BOOK-TITLE "The Last Door of Battleworld">
 <CONSTANT BOOK-SUBTITLE "A superhero adventure">
-<CONSTANT BOOK-CREDIT "Unofficial fan adventure">
+<CONSTANT BOOK-CREDIT <>>
 <CONSTANT BOOK-YEAR 2026>
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
