@@ -66,3 +66,42 @@ busy refusal instead of advancing to the next scripted speech.
 It is a reference for a moving process, not a dialogue tree. Movement
 changes which opening or platform is reachable. An announcement can show
 when that happens, but it shouldn't be the only way to tell.
+
+## The cook notices the same object you do
+
+On a fresh run at seed 23, I went west from the pub twice: the first attempt
+triggered the dagger, and the second reached the kitchen. `EXAMINE ONION`
+described the object and prompted the cook to talk about it in the same
+update. His response to `ASK COOK ABOUT CELLAR` explained why he didn't go
+down himself; `ASK COOK FOR ONION` did not grant it, and `ASK COOK ABOUT
+COOK` gave his name. Trying to leave east brought a one-time interruption
+about retrieving a bottle. After that, asking about the bottle, trying to
+take the onion, and opening the cellar door gave separate responses. I
+verified this opening and the departure interruption, not the entire trade.
+
+The scene does not require a list of conversation options. The important
+object can be discovered by looking at the room, and either handling it or
+talking about it gives the character something specific to notice. Topics
+can clarify motives without transferring anything. In our books, SHOW and
+GIVE should stay distinguishable: a person may recognize an item without
+taking it. Each missed announcement needs a person you can ask, a clue you
+can find, or a route that remains open; don't copy the interruption as a
+mandatory dialogue gate.
+
+## The wharf: seeing an object before getting it
+
+From Hilltop, **E, E** reaches the wharf. I looked at the sailor and
+stayed long enough to see a piece of driftwood. In one run I took the
+wood as it was beginning to float away; the sailor identified it
+afterwards, and inventory used that new name. In a fresh run, I waited
+through the visible warning and departure. It was no longer in scope,
+even when I left west and came back. Source `I-SHILL` confirms that the
+timer moves the actual object out of reach even without an audience.
+
+For our games: make the limit perceptible *before* it bites. If it
+moves, the room, the item's own action, and the next room should agree
+about where it went. When a story isn't designed around irreversible
+choices, let the missed thing come ashore somewhere reachable. Test
+taking it early and recovering it later; both routes should get the
+same object, not a copy. Let an actor react to what it is or what it can
+do, not to a hidden flag unrelated to how the player obtained it.

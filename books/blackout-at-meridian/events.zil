@@ -24,6 +24,9 @@
         <TELL "At the shelter, a girl takes the blue coat your ticket identified. She fits the single red button through its hole and brings it out to the boy waiting just inside, rather than out in the rain." CR>)>
  <COND (<IN? ,MD-CHALK-TUBE ,MD-INSPECTION-BENCH>
         <TELL "Up at the hoist, Salma draws the mark she couldn't reach in the dark. Below it she puts the date, so nobody will spend the next storm wondering whether the beam moved tonight." CR>)>
+ <COND (<AND <IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
+             <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
+        <TELL "In the clinic, Mina gives her little bell one low note. Two people put down what they are doing and walk to the landing. Nobody runs. She waits until they see her." CR>)>
  <TELL "From the Heights, the two roofs answer each other one last time. The whole skyline comes back a window at a time." CR CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
@@ -107,3 +110,17 @@
                      (T <TELL " The lower sill is level now.">)>
                <CRLF> <RTRUE>)>)>
  <RFALSE>>
+
+<ROUTINE MD-NOTICE-PRACTICE-BELL ()
+ <COND (<AND <NOT ,MD-BELL-NOTICED> <EQUAL? ,HERE ,MD-BELL-BENCH>>
+        <SETG MD-BELL-NOTICED T>
+        <ENABLE <QUEUE I-MD-EDDA-ROUND 4>>)>>
+
+<ROUTINE I-MD-EDDA-ROUND ()
+ <DISABLE <INT I-MD-EDDA-ROUND>>
+ <COND (<NOT <IN? ,MD-EDDA ,MD-BELL-BENCH>> <RFALSE>)>
+ <MOVE ,MD-EDDA ,MD-REHEARSAL-TURN>
+ <COND (<EQUAL? ,HERE ,MD-BELL-BENCH ,MD-RAMP-GALLERY>
+        <TELL CR "Edda tests the ramp with the flat of her boot. “I'll wait by the curtain. If you find a note we can bear, try it there.” She takes the turn slowly, leaving the bench empty." CR>
+        <RTRUE>)
+       (T <RFALSE>)>>

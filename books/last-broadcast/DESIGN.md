@@ -96,3 +96,24 @@ is a record, not a sensor: it still says what was observed if the pool
 fills again. Mabel's gloves and pencil have other things to do than
 announce the player. Neither her notes nor the roof lamps contribute to
 the murder reconstruction.
+
+### The shore crew's spare
+
+Turn east from Boat-hook Rack or northeast from the Sea Recorder House.
+An old oilskin is still good for the messenger if the split cuff can be
+closed without cutting out its embroidered initials. Ellen Gill wants
+to keep the bit her brother stitched; Hugh Noll wants a sleeve he can
+turn his wrist inside. Neither request needs the other person to be wrong.
+
+Examine Ellen with the coat in hand. Showing it lets her inspect it
+without taking it. A salt-stiff cuff will not hold her thread, but the
+soft brush in the Salt Store frees it. Give her the brushed garment and
+she takes actual custody. After a brief finite repair she walks east and
+leaves it on the issue rack. The arrival and departure are different
+witnessable beats; if missed, both Ellen and the coat still arrive.
+
+The rack merely holds it. Showing the mended coat to Noll checks the
+seam while keeping it in hand; only handing it over lets him test the
+cuff himself. A change in his speech and wearing the real garment
+acknowledge the work. The existing rooms, culprit
+and public accounting ending do not change.

@@ -1,7 +1,7 @@
 The Pocket Weather Bureau
 =========================
 
-82 playable rooms; 105 objects exercised through the parser (89 with two or more verbs).
+87 playable rooms; 112 objects exercised through the parser (95 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -1048,7 +1048,7 @@ Hush Walk
 The air at your feet is warmer than the air above your hat. A wool line separates the
 shallow shelter from the path. Paths lead south to Sleeping Rail, north to Shelter
 Kitchenette, east to Caesura Arch, west to West Blanket Stop, and down to Cloud
-Hollow.
+Hollow. One thumb-worn ladder climbs above the wool line.
 
 > examine wool line
 The wool is strung loosely so birds will not get caught and children need not be
@@ -1172,6 +1172,61 @@ Stop.
 Fitted after the shelter agrees, this means wait for a question and leave room for a
 no. It does not mean that quiet visitors want no visitors.
 
+Thumb Ladder
+~~~~~~~~~~~~
+> up
+This ladder has thumbprints worn into the sides of its rungs. Below, the wool line
+lies still above Hush Walk. The boards lead east to the Glove Bench; a carpet of old
+socks runs north to the Darning Shelf.
+
+> examine worn rail
+The marks are on the inside of the rail, where a climbing child can hold with both
+hands without scraping either thumb.
+
+Glove Bench
+~~~~~~~~~~~
+> east
+Neri mends mitten thumbs at a short bench. A shallow thumb cup sits beside her elbow.
+West is the ladder. A crooked speaking tube pokes through the wool curtain to the
+east.
+
+> examine thumb cup
+Neri puts tools here if a child might need to borrow them. The bowl is shallow enough
+to fish in without looking.
+
+Listen Pocket
+~~~~~~~~~~~~~
+> east
+You are close enough to the curtain to see each loose stitch. A crooked speaking tube
+opens at ear height; the other end curls out toward the chimney. West takes you back
+to Neri; north takes you to the far end of the tube.
+
+> listen to speaking tube
+A sharp wire buzz overwhelms the rest. You can hear the shelter, but nothing it is
+trying to say.
+
+Chimney Ear
+~~~~~~~~~~~
+> north
+Behind the chimney the speaking tube ends in a split chimney wire, where a tiny cup
+could stand without covering the mouth. Listen Pocket is south; the shelves return
+west under the eaves.
+
+> examine wire
+The two prongs are worn smooth at the end. They should touch something just big enough
+to keep them from rattling together.
+
+Darning Shelf
+~~~~~~~~~~~~~
+> west
+Old socks here have been turned into shelf covers. In front of the dark handrail, a
+felt seam curls up where a thumb once pulled at it. The chimney is east, and the
+ladder is south.
+
+> examine felt seam
+A small round lump draws the seam out of shape. It would have been invisible if the
+seam were properly pulled down.
+
 Seed Shed
 ~~~~~~~~~
 > east
@@ -1291,6 +1346,7 @@ Beyond the felt stop, the roof runs in narrow stripes beneath you.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/pocket-weather/test/test_walkthrough_field_routes.lua
+  books/pocket-weather/test/test_walkthrough_neri_ear.lua
   books/pocket-weather/test/test_walkthrough_object_play.lua
   books/pocket-weather/test/test_walkthrough_regressions.lua
   books/pocket-weather/test/test_walkthrough_roof_signal.lua

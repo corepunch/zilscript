@@ -316,10 +316,11 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-EBB-PROP-F)>
 
 <ROOM LX-BOATHOOK (IN ROOMS) (DESC "Boat-hook Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "A little shelf stays dry between waves. A tarred hook has been lashed to the upright with new rope. Ways lead west to Ebb Steps, north to Dry Slip and south to Lamp Cut.")
+ (LDESC "A little shelf stays dry between waves. A tarred hook has been lashed to the upright with new rope. Ways lead west to Ebb Steps, north to Dry Slip, south to Lamp Cut and east to the Oil Steps.")
  (WEST TO LX-EBB)
  (NORTH TO LX-DRYSLIP)
- (SOUTH TO LX-MORTAR)>
+ (SOUTH TO LX-MORTAR)
+ (EAST TO LB-OIL-STEPS)>
 
 <OBJECT LX-BOATHOOK-PROP (IN LX-BOATHOOK) (DESC "tarred hook")
  (SYNONYM HOOK BOAT GAFF) (ADJECTIVE TARRED)
@@ -347,9 +348,10 @@
  (FLAGS NDESCBIT) (ACTION LX-CREEK-PROP-F)>
 
 <ROOM LX-TIDEHOUSE (IN ROOMS) (DESC "Sea Recorder House") (FLAGS RLANDBIT ONBIT)
- (LDESC "The chart is rolled into a mechanism that clicks even when the wind drops. A punched tide chart trails off the side of the roller. Ways lead north to East Breakwater and south to Coil Steps.")
+ (LDESC "The chart is rolled into a mechanism that clicks even when the wind drops. A punched tide chart trails off the side of the roller. Ways lead north to East Breakwater, south to Coil Steps and northeast to the Storm Bench.")
  (NORTH TO LX-CREEK)
- (SOUTH TO LX-STEPS)>
+ (SOUTH TO LX-STEPS)
+ (NE TO LB-STORM-BENCH)>
 
 <OBJECT LX-TIDEHOUSE-PROP (IN LX-TIDEHOUSE) (DESC "punched chart")
  (SYNONYM CHART ROLL PRINT) (ADJECTIVE PUNCHED)
@@ -962,3 +964,73 @@
 <OBJECT LB-BEAM-GAUGE (IN LB-GAUGE-WALK) (DESC "beam gauge")
  (SYNONYM GAUGE BOARD GRID CHALK SQUARE) (ADJECTIVE BEAM CHALKED)
  (FLAGS NDESCBIT READBIT) (ACTION LB-BEAM-GAUGE-F)>
+
+;"The shore crew's spare oilskin is a working garment, not an exhibit."
+
+<ROOM LB-OIL-STEPS (IN ROOMS) (DESC "Oil Steps") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A boot has printed a white half-moon of salt on every second tread. A gear roster is clipped under a fold of tin. Boat-hook Rack is west, the Peg Porch south, and the Seam Room east.")
+ (WEST TO LX-BOATHOOK) (SOUTH TO LB-PEG-PORCH) (EAST TO LB-SEAM-ROOM)>
+<OBJECT LB-GEAR-ROSTER (IN LB-OIL-STEPS) (DESC "gear roster")
+ (SYNONYM ROSTER LIST ROLL GEAR) (ADJECTIVE WORK GEAR)
+ (FLAGS NDESCBIT READBIT) (ACTION LB-GEAR-ROSTER-F)>
+
+<ROOM LB-PEG-PORCH (IN ROOMS) (DESC "Peg Porch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The pegs have all been driven in at shoulder height, except the last, which sits where somebody shorter could take their own coat. The Oil Steps are north and the Salt Store east.")
+ (NORTH TO LB-OIL-STEPS) (EAST TO LB-SALT-STORE)>
+<OBJECT LB-COAT-PEG (IN LB-PEG-PORCH) (DESC "short brass peg")
+ (SYNONYM PEG HOOK BRACKET) (ADJECTIVE BRASS SHORT LOW)
+ (FLAGS NDESCBIT) (ACTION LB-COAT-PEG-F)>
+<OBJECT LB-OILSKIN (IN LB-PEG-PORCH) (DESC "yellow oilskin")
+ (SYNONYM OILSKIN COAT JACKET CUFF PATCH) (ADJECTIVE YELLOW SALTED SPLIT RAIN)
+ (FLAGS TAKEBIT) (SIZE 1)
+ (FDESC "A yellow oilskin hangs by its collar on the low peg.")
+ (LDESC "A yellow oilskin is here.")
+ (INTERACTIONS "SHOW:LB-ELLEN,LB-NOLL;GIVE:LB-ELLEN,LB-NOLL;USE-WITH:LB-SALT-BRUSH")
+ (ACTION LB-OILSKIN-F)>
+
+<ROOM LB-SALT-STORE (IN ROOMS) (DESC "Salt Store") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A shallow tray catches the salt knocked out of work clothes. The ridge in it is as sharp as sand at the foot of a door. Peg Porch is west, the Seam Room north, and the Storm Bench east.")
+ (WEST TO LB-PEG-PORCH) (NORTH TO LB-SEAM-ROOM) (EAST TO LB-STORM-BENCH)>
+<OBJECT LB-SALT-BRUSH (IN LB-SALT-STORE) (DESC "horsehair brush")
+ (SYNONYM BRUSH BRISTLES HORSEHAIR) (ADJECTIVE SALT HORSEHAIR SOFT)
+ (FLAGS TAKEBIT TOOLBIT) (SIZE 0)
+ (LDESC "A horsehair brush lies beside the salt tray.")
+ (INTERACTIONS "USE-ON:LB-OILSKIN")
+ (ACTION LB-SALT-BRUSH-F)>
+
+<ROOM LB-SEAM-ROOM (IN ROOMS) (DESC "Seam Room") (FLAGS RLANDBIT ONBIT)
+ (ACTION LB-SEAM-ROOM-F)
+ (WEST TO LB-OIL-STEPS) (SOUTH TO LB-SALT-STORE) (EAST TO LB-ISSUE-LANDING)
+ (GLOBAL LB-COAT-TOPIC)>
+<OBJECT LB-ELLEN (IN LB-SEAM-ROOM) (DESC "Ellen Gill")
+ (SYNONYM ELLEN GILL MENDER WOMAN) (ADJECTIVE ELLEN SHORE)
+ (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
+ (INTERACTIONS "TELL:LB-COAT-TOPIC;SHOW:LB-OILSKIN;GIVE:LB-OILSKIN")
+ (ACTION LB-ELLEN-F)>
+<OBJECT LB-SEAM-BLOCK (IN LB-SEAM-ROOM) (DESC "seam block")
+ (SYNONYM BLOCK WOOD REST ANVIL) (ADJECTIVE SEAM OAK)
+ (FLAGS NDESCBIT) (ACTION LB-SEAM-BLOCK-F)>
+<OBJECT LB-COAT-TOPIC (IN LOCAL-GLOBALS) (DESC "shore gear")
+ (SYNONYM GEAR MENDING REPAIR) (ADJECTIVE SHORE SPARE)
+ (FLAGS NDESCBIT)>
+
+<ROOM LB-ISSUE-LANDING (IN ROOMS) (DESC "Issue Landing") (FLAGS RLANDBIT ONBIT)
+ (ACTION LB-ISSUE-LANDING-F)
+ (WEST TO LB-SEAM-ROOM) (SOUTH TO LB-STORM-BENCH)
+ (GLOBAL LB-COAT-TOPIC)>
+<OBJECT LB-NOLL (IN LB-ISSUE-LANDING) (DESC "Hugh Noll")
+ (SYNONYM NOLL HUGH MESSENGER RUNNER MAN) (ADJECTIVE HUGH SHORE)
+ (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
+ (INTERACTIONS "TELL:LB-COAT-TOPIC;SHOW:LB-OILSKIN;GIVE:LB-OILSKIN")
+ (ACTION LB-NOLL-F)>
+<OBJECT LB-ISSUE-RACK (IN LB-ISSUE-LANDING) (DESC "issue rack")
+ (SYNONYM RACK STAND ISSUE) (ADJECTIVE ISSUE WOODEN)
+ (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
+ (ACTION LB-ISSUE-RACK-F)>
+
+<ROOM LB-STORM-BENCH (IN ROOMS) (DESC "Storm Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "From the bench you can see the path the messenger will take without having to stand in it. Water slants into a chalked recess where an oiled strap has been stretched as a test. The Salt Store is west, the Issue Landing north, and the Sea Recorder House southwest.")
+ (WEST TO LB-SALT-STORE) (NORTH TO LB-ISSUE-LANDING) (SW TO LX-TIDEHOUSE)>
+<OBJECT LB-WEATHER-STRAP (IN LB-STORM-BENCH) (DESC "oiled test strap")
+ (SYNONYM STRAP SAMPLE LEATHER) (ADJECTIVE OILED TEST WEATHER)
+ (FLAGS NDESCBIT) (ACTION LB-WEATHER-STRAP-F)>

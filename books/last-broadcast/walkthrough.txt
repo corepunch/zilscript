@@ -1,7 +1,7 @@
 The Last Broadcast
 ==================
 
-80 playable rooms; 100 objects exercised through the parser (87 with two or more verbs).
+86 playable rooms; 109 objects exercised through the parser (96 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -914,7 +914,8 @@ Boat-hook Rack
 ~~~~~~~~~~~~~~
 > east
 A little shelf stays dry between waves. A tarred hook has been lashed to the upright
-with new rope. Ways lead west to Ebb Steps, north to Dry Slip and south to Lamp Cut.
+with new rope. Ways lead west to Ebb Steps, north to Dry Slip, south to Lamp Cut and
+east to the Oil Steps.
 
 > examine tarred hook
 The shaft has been laid with the thin end towards the slip so it can be handed to
@@ -945,8 +946,8 @@ Sea Recorder House
 ~~~~~~~~~~~~~~~~~~
 > south
 The chart is rolled into a mechanism that clicks even when the wind drops. A punched
-tide chart trails off the side of the roller. Ways lead north to East Breakwater and
-south to Coil Steps.
+tide chart trails off the side of the roller. Ways lead north to East Breakwater,
+south to Coil Steps and northeast to the Storm Bench.
 
 > examine punched chart
 The rollers mark a tide-height strip with an independent clock. This trace has the
@@ -1492,6 +1493,76 @@ Shelf and west to Roof Service Riser.
 > examine listener log
 Written in two columns: heard, and seen. The latter is very thin.
 
+Oil Steps
+~~~~~~~~~
+> east
+A boot has printed a white half-moon of salt on every second tread. A gear roster is
+clipped under a fold of tin. Boat-hook Rack is west, the Peg Porch south, and the Seam
+Room east.
+
+> examine gear roster
+NOLL, SHORE ROUND. The line for his spare coat is blank. Someone wrote under it in
+small letters: NOT THE RACK, THE MAN. Lending a coat to the rack has never kept him
+dry.
+
+Peg Porch
+~~~~~~~~~
+> south
+The pegs have all been driven in at shoulder height, except the last, which sits where
+somebody shorter could take their own coat. The Oil Steps are north and the Salt Store
+east.
+A yellow oilskin hangs by its collar on the low peg.
+
+> examine brass peg
+The peg has a deep groove where a loop has rested for years. This is where you found
+the spare.
+
+Salt Store
+~~~~~~~~~~
+> east
+A shallow tray catches the salt knocked out of work clothes. The ridge in it is as
+sharp as sand at the foot of a door. Peg Porch is west, the Seam Room north, and the
+Storm Bench east.
+A horsehair brush lies beside the salt tray.
+
+> examine brush
+The ties around the brush are full of fine white grit. The bristles are much softer
+than the salt they pull out.
+
+Storm Bench
+~~~~~~~~~~~
+> east
+From the bench you can see the path the messenger will take without having to stand in
+it. Water slants into a chalked recess where an oiled strap has been stretched as a
+test. The Salt Store is west, the Issue Landing north, and the Sea Recorder House
+southwest.
+
+> examine strap
+Rain beads on the unbroken part of the strap. At the slashed end the oil has lifted,
+and water soaks straight in.
+
+Issue Landing
+~~~~~~~~~~~~~
+> north
+The last step has worn hollow where men waited for coats before going out. Noll is
+shortening his shoulder strap beside a wooden issue rack. The Seam Room is west; the
+Storm Bench is south.
+
+> examine noll
+Noll pulls the strap tight with one bare hand. He keeps looking at the rain on the
+steps.
+
+Seam Room
+~~~~~~~~~
+> west
+Ellen Gill straightens a bent needle between her teeth, then sights along it. The oak
+seam block rests across both knees. The Oil Steps lie west, the Salt Store south, and
+the Issue Landing east.
+
+> examine seam block
+One end of the oak is rounded to the shape of a wrist. There are no knife marks close
+to that end.
+
 Drip Stair
 ~~~~~~~~~~
 > north
@@ -1604,6 +1675,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/last-broadcast/test/test_walkthrough_acoustics.lua
   books/last-broadcast/test/test_walkthrough_adversarial.lua
   books/last-broadcast/test/test_walkthrough_districts.lua
+  books/last-broadcast/test/test_walkthrough_oilskin.lua
   books/last-broadcast/test/test_walkthrough_return_bench.lua
   books/last-broadcast/test/test_walkthrough_roof_sight.lua
   books/last-broadcast/test/test_walkthrough_story.lua

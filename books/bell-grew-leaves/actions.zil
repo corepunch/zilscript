@@ -1,4 +1,5 @@
 <SYNTAX TURN OBJECT = V-SPIN>
+<SYNTAX WALK ACROSS OBJECT = V-CROSS>
 <SYNTAX PULL OBJECT FROM OBJECT = V-TAKE PRE-TAKE>
 ;"Words a child reaches for: the tile shows the wick fitted and dipped."
 <SYNTAX FIT OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
@@ -426,6 +427,14 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-UNGLAZED-TROUGH> <TELL "The soil cracks at its edges, though the centre is wet. A roof garden takes its time drinking." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,BL-UNGLAZED-TROUGH>
         <TELL "You feel a cool bead move to the drier edge." CR> <RTRUE>)>>
+
+<ROUTINE BL-PRACTICE-RAIL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Three clips move sideways on a low wooden rail. The thinnest one just clears a leaf's stalk; the other two would keep it from turning." CR> <RTRUE>)
+       (<VERB? CROSS>
+        <TELL "You step over the rail. Each clip makes a little shadow on the tiles. Nothing here is high enough to climb." CR> <RTRUE>)
+       (<VERB? TAKE MOVE>
+        <TELL "The rail is pegged into the tiles. Only the clips can move along it." CR> <RTRUE>)>>
 
 <ROUTINE BL-FOLDED-TEST-LEAF-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-FOLDED-TEST-LEAF> <TELL "Turn it pale-side-up as the green tile showed. The leaf must travel on the wind toward the hollow, not slap its face into the court." CR> <RTRUE>)
@@ -1200,6 +1209,8 @@
 <ROUTINE BL-THUMB-CATCH-F ()
  <COND (<VERB? EXAMINE>
         <TELL "The broad end is polished by thumbs much smaller than yours. Pressing it lifts a narrow tooth at the other end." CR> <RTRUE>)
+       (<VERB? MOVE>
+        <TELL "Pulling seats the tooth deeper. Press the broad end with your thumb to lift it." CR> <RTRUE>)
        (<VERB? PUSH>
         <COND (,BL-TEST-LEAF-IN-FLIGHT <TELL "It clicks against the empty board. The leaf is still in the air." CR>)
               (<NOT <IN? ,BL-RUSSET-LEAF ,BL-LAUNCH-BOARD>>
@@ -1222,6 +1233,18 @@
               (T <TELL "The white cord droops through the ring. If the net misses, the dun cord on the shelf will hold what drops." CR>)>
         <RTRUE>)
        (<VERB? RUB> <TELL "Someone has covered each broken end with wool, so the ring can wear out before a cord does." CR> <RTRUE>)>>
+
+<ROUTINE BL-KNITTER-LINE-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,BL-WHITE-LINE ,BL-DUN-LINE>> <RFALSE>)
+       (<VERB? EXAMINE LISTEN MOVE RUB>
+        <COND (<EQUAL? ,PRSO ,BL-WHITE-LINE>
+               <COND (,BL-KNIT-LANDING-NET-DONE
+                      <TELL "The white cord is taut. It carries a tremor down from the net without loosening it." CR>)
+                     (T <TELL "The slack runs up through the ring. You would have to go up and raise the net itself to take it in." CR>)>)
+              (<IN? ,BL-RUSSET-LEAF ,BL-SNAG-CORD>
+               <TELL "The dun cord holds a little weight at its far end. The shelf below is close enough to climb down and see what caught." CR>)
+              (T <TELL "A tug barely stirs the loops on the shelf below. The line is tied off there to catch anything the net misses." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE BL-SNAG-CORD-F ()
  <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>

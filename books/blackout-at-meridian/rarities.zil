@@ -83,3 +83,45 @@
         <TELL "The tube keeps a narrow stick of surveyor's chalk dry. A flat spot on one side would keep it from rolling on the upper survey bench." CR>)
        (<VERB? RUB SHAKE>
         <TELL "You hear one dry click. The chalk is intact." CR>)>>
+
+<OBJECT MD-PRACTICE-BELL (IN MD-BELL-BENCH) (DESC "practice bell")
+ (SYNONYM BELL CHIME) (ADJECTIVE PRACTICE LITTLE BRASS)
+ (FLAGS TAKEBIT CONTBIT OPENBIT) (SIZE 4) (CAPACITY 3)
+ (ACTION MD-PRACTICE-BELL-F)>
+
+<OBJECT MD-FELT-PAD (IN MD-FELT-CUPBOARD) (DESC "felt pad")
+ (SYNONYM PAD FELT CRESCENT) (ADJECTIVE FELT GREY GRAY)
+ (FLAGS TAKEBIT) (SIZE 1) (ACTION MD-FELT-PAD-F)>
+
+<ROUTINE MD-FELT-PAD-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-FELT-PAD> <VERB? EXAMINE TOUCH RUB>>
+        <TELL "It's a crescent of felt with just enough spring to hold under the rim of a little bell." CR>)>>
+
+<ROUTINE MD-PRACTICE-BELL-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-PRACTICE-BELL> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,MD-FELT-PAD>>
+               <TELL "There is room only for a felt crescent against the rim, not for " THE ,PRSO ,PERIOD>)
+              (T <MOVE ,PRSO ,PRSI>
+                 <TELL "The felt pad flexes around the rim. The tongue can still swing, but it won't strike bare brass." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-PRACTICE-BELL> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
+        <COND (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
+               <TELL "The grey felt lies snug under the rim, clear of the tongue." CR>)
+              (T <TELL "The bare rim is worn in a crescent where the tongue strikes. It has just enough room under its lip for a pad." CR>)>
+        <MD-NOTICE-PRACTICE-BELL> <RTRUE>)
+       (<AND <EQUAL? ,PRSO ,MD-PRACTICE-BELL> <VERB? RING KNOCK SHAKE>>
+        <COND (<NOT <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
+               <TELL "A thin, sharp note stays in your ears longer than it stays in " THE ,HERE ,PERIOD>
+               <COND (<EQUAL? ,HERE ,MD-REHEARSAL-TURN ,MD-COMMON-LANDING>
+                      <TELL "Mina stops walking, without looking round." CR>)>)
+              (<EQUAL? ,HERE ,MD-REHEARSAL-TURN>
+               <COND (<NOT ,MD-PRACTICE-HEARD>
+                      <SETG MD-PRACTICE-HEARD T>
+                      <TELL "There is one low note. After it you hear a left foot, a right foot and Mina saying “I'm still here” from the landing." CR>)
+                     (T <TELL "One soft note comes through the curtain, then the sounds of the clinic return." CR>)>)
+              (<AND <EQUAL? ,HERE ,MD-COMMON-LANDING>
+                    <IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>>
+               <TELL "Mina waits through the soft note. “Now we can go,” she says, and you hear every word." CR>)
+              (T
+               <TELL "One low note, without the sharp aftersound. Try the bell by the curtain if you want Mina to hear it." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-PRACTICE-BELL> <VERB? LISTEN>>
+        <TELL "Held still, the bell makes no sound. Ringing it will tell you what the rim does to the note." CR>)>>

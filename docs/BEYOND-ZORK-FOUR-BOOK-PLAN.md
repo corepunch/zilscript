@@ -52,3 +52,25 @@ for vocabulary and routine totals.
   band where the new chapters earn that space. From there compare with
   Beyond Zork again, including breadth of verbs and the density of purposeful
   interactions instead of just walking toward the largest file.
+
+## Playable follow-through: motion and conversations
+
+Counts in this table are reachable rooms / declared objects / objects
+with observed custom responses or state changes. The detailed census
+and command samples are in [catalog QA](ADVENTURE-CATALOG-QA.md).
+These are working chapters, still smaller than Beyond Zork.
+
+| Book | Rooms / declared / exercised | What the player can actually do |
+| --- | ---: | --- |
+| Meridian | 89 / 163 / 163 | Lift the drip rug, file a coat ticket, ride or call the inspection cradle and recover its chalk, then compare a hard and soft practice bell. Showing it and handing it to someone are different; the hung bell can be tried without unhooking it. |
+| Pocket Weather | 87 / 140 / 112 | Look above and below the laundry tile, follow a bead to the drain, ride the wind carriage or reach its docks on foot, and give or borrow a real thimble before fitting it to the speaking tube. |
+| Station Minus One | 95 / 130 / 116 | Move heat with the relief sled, see when Calder holds a gate, brace the quiet route, and choose whether a tag's information stays private after Venn has seen it. |
+| Last Broadcast | 86 / 148 / 109 | Separate return-line sound from local noise, check the roof sightline from both sides, and help a shore crew repair and issue its last coat without confusing that story with evidence of guilt. |
+
+The next four books also gained playable districts. A second player
+tested them without advance solutions and reported concrete friction:
+an authored action sometimes fell through to a contradictory default
+reply, a named object was not actually in parser scope, and a character
+described handling something still installed elsewhere. The fixes
+assert the player's real input and the resulting state, not merely
+that a routine can be called directly.

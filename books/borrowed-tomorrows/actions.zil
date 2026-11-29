@@ -703,23 +703,25 @@
 
 <ROUTINE BT-WATCHMANS-PAD-F ()
  <COND (<VERB? EXAMINE> <TELL "Rather than counting visitors, the writer has recorded how long some stayed and where they paused." CR>)
-       (<VERB? READ> <TELL "“When the bell gives two knocks, lower the bell guard. Open the sky shutter from there; children on the street can see.”" CR>)
+       (<VERB? READ> <TELL "“Knock on the bell on Bell Walk. Let both knocks carry before you lower the felt guard. Then open the shutter at Whole-Sky Court so the children in the street can see.”" CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WATCHMANS-PAD>> <TELL "You leave the watchman's pad in its place. Rather than counting visitors, the writer has recorded how long some stayed and where they paused." CR>)>>
 
 <ROUTINE BT-LOUVER-BELL-F ()
- <COND (<VERB? EXAMINE> <TELL "The wood mount makes it knock twice, with space in between." CR>)
-       (<VERB? KNOCK>
+ <COND (<VERB? EXAMINE> <TELL "Knock on the bell and the wood mount will sound twice, with space in between." CR>)
+       (<VERB? KNOCK RING>
         <COND (,BT-ROOF-HEARD <TELL "Two distinct knocks pass down through town. There is time after the second for somebody to turn to listen." CR>)
               (T <SETG BT-ROOF-HEARD T> <TELL "Two distinct knocks pass down through town. There is time after the second for somebody to turn to listen." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-LOUVER-BELL>> <TELL "You leave the louver bell in its place. The wood mount makes it knock twice, with space in between." CR>)>>
 
 <ROUTINE BT-BELL-GUARD-F ()
- <COND (<VERB? EXAMINE> <TELL "It is high enough to let sound out but can be lowered without touching the bell." CR>)
+ <COND (<VERB? EXAMINE>
+        <COND (,BT-ROOF-GUARD <TELL "The felt rests against the rim now. It takes the edge off the ringing." CR>)
+              (T <TELL "It is high enough to let sound out but can be lowered without touching the bell." CR>)>)
        (<VERB? LOWER>
-        <COND (<NOT ,BT-ROOF-HEARD> <TELL "You could lower it, but the people below would miss the two knocks. Sound the louver bell on Bell Walk first." CR>)
-              (,BT-ROOF-GUARD <TELL "You lower it until the ringing goes soft. It travels down the street without waking the houses that have already gone dark." CR>)
+        <COND (<NOT ,BT-ROOF-HEARD> <TELL "You could lower it, but the people below would miss the two knocks. Knock on the louver bell on Bell Walk first." CR>)
+              (,BT-ROOF-GUARD <TELL "The felt is already resting against the rim." CR>)
               (T <SETG BT-ROOF-GUARD T> <TELL "You lower it until the ringing goes soft. It travels down the street without waking the houses that have already gone dark." CR>)>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BELL-GUARD>> <TELL "You leave the bell guard in its place. It is high enough to let sound out but can be lowered without touching the bell." CR>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BELL-GUARD>> <TELL "The guard is hinged beside the bell; you could lower it, but you cannot take it." CR>)>>
 
 <ROUTINE BT-NIGHT-RAIL-F ()
  <COND (<VERB? EXAMINE> <TELL "The bend is older than the straight bronze installed on top of it." CR>)
@@ -727,23 +729,27 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-NIGHT-RAIL>> <TELL "You leave the night rail in its place. The bend is older than the straight bronze installed on top of it." CR>)>>
 
 <ROUTINE BT-SKY-SHUTTER-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)
+ <COND (<VERB? EXAMINE LOOK-INSIDE>
+        <COND (<FSET? ,BT-SKY-SHUTTER ,OPENBIT>
+               <TELL "Beyond the open shutter, a broad strip of light runs down the wall toward the market." CR>)
+              (<AND ,BT-ROOF-HEARD ,BT-ROOF-GUARD>
+               <TELL "The shutter swings toward the market. The bell has sounded and the guard is down; you can open it now." CR>)
+              (T <TELL "It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)>)
        (<VERB? OPEN>
         <COND (<NOT <AND ,BT-ROOF-HEARD ,BT-ROOF-GUARD>> <TELL "The shutter cannot swing out quietly until the louver bell has sounded and the felt bell guard has been lowered." CR>)
               (<FSET? ,BT-SKY-SHUTTER ,OPENBIT>
                <TELL "The broad patch of light is still sliding down to the narrow alleys." CR>)
               (T <SETG BT-ROOF-DONE T> <FSET ,BT-SKY-SHUTTER ,OPENBIT>
                  <TELL "You open the shutter and a broad patch of light slides down the wall. People waiting in narrow alleys can follow it, too." CR>
-                 <BT-UPDATE-WINDOW>)>)
+                 <BT-UPDATE-WINDOW> <RTRUE>)>)
        (<VERB? CLOSE>
         <COND (<FSET? ,BT-SKY-SHUTTER ,OPENBIT>
                <FCLEAR ,BT-SKY-SHUTTER ,OPENBIT>
                <TELL "The shutter folds in. Its shadow covers the last bit of light." CR>
-               <BT-UPDATE-WINDOW>)
+               <BT-UPDATE-WINDOW> <RTRUE>)
               (T <TELL "The shutter is already shut." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SKY-SHUTTER>>
-        <TELL "You leave the sky shutter in its place. It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)>>
+        <TELL "The shutter is hinged to the wall above the market. You can swing it, not carry it." CR>)>>
 
 <ROUTINE BT-CLEAR-SLATE-F ()
  <COND (<VERB? EXAMINE> <TELL "The scratches mark one bright star and everything that is possible to see around it." CR>)
@@ -763,7 +769,8 @@
               (T <SETG BT-MIRROR-DOWN T>
                  <TELL "You set it at a shallower angle. The farthest windows are still small, but they are no longer behind you." CR>
                  <TELL "A pale line leads down the little steps." CR>)>
-        <BT-UPDATE-WINDOW>)
+        <BT-UPDATE-WINDOW>
+        <RTRUE>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WALL-MIRROR>> <TELL "You leave the wall mirror in its place. No name has been engraved on its trim. There is one deep thumbprint in the solder where somebody held it still." CR>)>>
 
 <ROUTINE BT-NIGHT-LIST-F ()
@@ -1261,6 +1268,17 @@
         <TELL " West is Paper-Cut Landing; south is the Little Book Bridge." CR>
         <RTRUE>)>>
 
+<ROUTINE BT-LOW-PANE-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE>
+        <COND (<NOT <FSET? ,BT-LOW-BLIND ,OPENBIT>>
+               <TELL "The green blind hides the room across the alley." CR>)
+              (<BT-SHARED-SIGNAL?>
+               <TELL "Two white crescents lie on the opposite pane. Between them you can see the edge of a page." CR>)
+              (<BT-DOWN-LIGHT?>
+               <TELL "A plain rectangle of light reaches the far sill. The slot could give it a shape." CR>)
+              (T <TELL "The opposite sill is too dark to see clearly. The roof above it is still pale." CR>)>
+        <RTRUE>)>>
+
 <ROUTINE BT-DRYING-PEGS-F ()
  <COND (<VERB? EXAMINE LOOK-UNDER>
         <TELL "Little shapes chipped from card have gathered underneath: a horse with no nose and somebody's first attempt at a moon." CR>)
@@ -1291,12 +1309,12 @@
                  <COND (<BT-SHARED-SIGNAL?> <TELL " Two small moons slide up the opposite pane.">)
                        (<BT-DOWN-LIGHT?> <TELL " Every line of the far sill shows in the light.">)
                        (T <TELL " Nobody has sent light down from the roof yet.">)>
-                 <CRLF> <BT-UPDATE-WINDOW>)>)
+                 <CRLF> <BT-UPDATE-WINDOW> <RTRUE>)>)
        (<VERB? CLOSE LOWER>
         <COND (<FSET? ,BT-LOW-BLIND ,OPENBIT>
                <FCLEAR ,BT-LOW-BLIND ,OPENBIT>
                <TELL "You drop the blind gently. Its seam cuts the light before it reaches the alley." CR>
-               <BT-UPDATE-WINDOW>)
+               <BT-UPDATE-WINDOW> <RTRUE>)
               (T <TELL "The blind is already down." CR>)>)>>
 
 <ROUTINE BT-MASK-SLOT-F ()
@@ -1308,7 +1326,7 @@
                  <TELL "You slip the stencil between the grooves.">
                  <COND (<BT-SHARED-SIGNAL?> <TELL " Two shapes like the ends of white fingernails appear on the far pane.">)
                        (T <TELL " Without light it is just an ordinary piece of card.">)>
-                 <CRLF> <BT-UPDATE-WINDOW>)>)
+                 <CRLF> <BT-UPDATE-WINDOW> <RTRUE>)>)
        (<EQUAL? ,PRSI ,BT-MASK-SLOT> <RFALSE>)
        (<VERB? EXAMINE SEARCH LOOK-INSIDE>
         <COND (<IN? ,BT-WAIT-MASK ,BT-MASK-SLOT>

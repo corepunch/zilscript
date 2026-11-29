@@ -519,7 +519,7 @@
 
 <ROOM BT-WHOLE-SKY-COURT (IN ROOMS) (DESC "Whole-Sky Court") (FLAGS RLANDBIT ONBIT)
  (NORTH TO BT-PARAPET-CORNER)  (EAST TO BT-STAR-SHELF)
- (LDESC "The sky shutter covers a clean opening above the book-shaped recess in the coping. North leads to Parapet Corner. East leads to Star Shelf.")>
+ (LDESC "The sky shutter is hinged above an opening in the coping. North leads to Parapet Corner. East leads to Star Shelf.")>
 
 <OBJECT BT-SKY-SHUTTER (IN BT-WHOLE-SKY-COURT) (DESC "sky shutter") (SYNONYM SHUTTER) (ADJECTIVE SKY)
  (FLAGS NDESCBIT DOORBIT) (ACTION BT-SKY-SHUTTER-F)>
@@ -564,6 +564,9 @@
 <ROOM BT-LOAN-WINDOW (IN ROOMS) (DESC "Low Loan Window") (FLAGS RLANDBIT ONBIT)
  (WEST TO BT-PAPER-CUT) (SOUTH TO BT-BOOK-BRIDGE)
  (ACTION BT-LOAN-WINDOW-F)>
+
+<OBJECT BT-LOW-PANE (IN BT-LOAN-WINDOW) (DESC "low pane")
+ (SYNONYM PANE WINDOW) (ADJECTIVE LOW) (FLAGS NDESCBIT) (ACTION BT-LOW-PANE-F)>
 
 <OBJECT BT-LOW-BLIND (IN BT-LOAN-WINDOW) (DESC "green blind")
  (SYNONYM BLIND SHADE) (ADJECTIVE GREEN) (FLAGS NDESCBIT DOORBIT) (ACTION BT-LOW-BLIND-F)>

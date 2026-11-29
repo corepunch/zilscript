@@ -262,10 +262,10 @@
 
 <ROOM MD-X-TOY-REPAIR-ROOM (IN ROOMS)
  (DESC "Toy Repair Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Broken playthings come here instead of the bin. A wooden tram and a spring tin stand side by side on a clean patch of bench. Paths lead south to Night Pharmacy; west to Children's Hall; north to Recovery Nook.")
+ (LDESC "Broken playthings come here instead of the bin. A wooden tram and a spring tin stand side by side on a clean patch of bench. Night Pharmacy is south, Children's Hall west, Recovery Nook north, and the peg landing east.")
  (SOUTH TO MD-X-NIGHT-PHARMACY)
  (WEST TO MD-X-CHILDRENS-HALL)
- (NORTH TO MD-X-RECOVERY-NOOK)>
+ (NORTH TO MD-X-RECOVERY-NOOK) (EAST TO MD-PEG-LANDING)>
 
 <ROOM MD-X-QUIET-STAIR (IN ROOMS)
  (DESC "Quiet Stair") (FLAGS RLANDBIT ONBIT)
@@ -276,10 +276,10 @@
 
 <ROOM MD-X-RECOVERY-NOOK (IN ROOMS)
  (DESC "Recovery Nook") (FLAGS RLANDBIT ONBIT)
- (LDESC "The bedroll stand is almost empty. A humming mug sits beside it with the pleasant smell of something that is not disinfectant. Paths lead south to Toy Repair Room; west to Quiet Stair; north to Roof Annex.")
+ (LDESC "The bedroll stand is almost empty. A humming mug sits beside it with the pleasant smell of something that is not disinfectant. Toy Repair Room is south, Quiet Stair west, and the roof annex north. A short stair goes down to the rehearsal landing.")
  (SOUTH TO MD-X-TOY-REPAIR-ROOM)
  (WEST TO MD-X-QUIET-STAIR)
- (NORTH TO MD-X-ROOF-ANNEX)>
+ (NORTH TO MD-X-ROOF-ANNEX) (DOWN TO MD-COMMON-LANDING)>
 
 <ROOM MD-X-BOILER-WALK (IN ROOMS)
  (DESC "Boiler Walk") (FLAGS RLANDBIT ONBIT)
@@ -690,3 +690,33 @@
  <COND (,MD-CAGE-LOW ,MD-CRADLE-FOOT)
        (,MD-CAGE-HIGH ,MD-CRADLE-HEAD)
        (T <TELL "Not until one of the sills is level with your feet." CR> <RFALSE>)>>
+
+;"The rehearsal has a quiet way through on either side of the bell bench."
+<ROOM MD-PEG-LANDING (IN ROOMS) (DESC "Peg Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The row of peg hooks slopes down to child height. Only the lowest one has been worn smooth. The toy workshop is west and the bell bench east.")
+ (EAST TO MD-BELL-BENCH) (WEST TO MD-X-TOY-REPAIR-ROOM)>
+
+<ROOM MD-BELL-BENCH (IN ROOMS) (DESC "Bell Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A vise holds an empty bell mould. Someone has stuffed the jaws with felt so the screw won't shriek. The peg landing is west, the felt cupboard north, the washing alcove east, and the ramp gallery south.")
+ (WEST TO MD-PEG-LANDING) (NORTH TO MD-FELT-CUPBOARD)
+ (EAST TO MD-ECHO-WASH) (SOUTH TO MD-RAMP-GALLERY)>
+
+<ROOM MD-FELT-CUPBOARD (IN ROOMS) (DESC "Felt Cupboard") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Long rolls of grey felt lean in the corner like umbrellas in a school. A cutting board with a crescent notch stands under the smallest roll. The bell bench is south.")
+ (SOUTH TO MD-BELL-BENCH)>
+
+<ROOM MD-ECHO-WASH (IN ROOMS) (DESC "Washing Alcove") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The lip of a cracked enamel sink goes right through a painted fish. When water hits it the fish seems to be trying to say something. The bell bench is west and the rehearsal turn south.")
+ (WEST TO MD-BELL-BENCH) (SOUTH TO MD-REHEARSAL-TURN)>
+
+<ROOM MD-RAMP-GALLERY (IN ROOMS) (DESC "Ramp Gallery") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A ramp with no stairs and no handrail would normally be an odd place to practise leaving. Here, a broad green stripe already points your feet at the turn. The bell bench is north and the turn east.")
+ (NORTH TO MD-BELL-BENCH) (EAST TO MD-REHEARSAL-TURN)>
+
+<ROOM MD-REHEARSAL-TURN (IN ROOMS) (DESC "Rehearsal Turn") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The green stripe turns behind a heavy curtain. The curtain brushes your sleeve, but a chalk line keeps the route wide enough for two people side by side. The ramp gallery is west, the washing alcove north, and the rehearsal landing south.")
+ (WEST TO MD-RAMP-GALLERY) (NORTH TO MD-ECHO-WASH) (SOUTH TO MD-COMMON-LANDING)>
+
+<ROOM MD-COMMON-LANDING (IN ROOMS) (DESC "Rehearsal Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The handrail ends in a tin bird, just where a small hand would need to let go. A bell hook hangs low beside it. The rehearsal turn is north and the recovery nook is up.")
+ (NORTH TO MD-REHEARSAL-TURN) (UP TO MD-X-RECOVERY-NOOK)>

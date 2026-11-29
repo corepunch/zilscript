@@ -519,8 +519,8 @@
 ; === QUIET AIR GROUNDS ===
 
 <ROOM PW-HUSH-WALK (IN ROOMS) (DESC "Hush Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The air at your feet is warmer than the air above your hat. A wool line separates the shallow shelter from the path. Paths lead south to Sleeping Rail, north to Shelter Kitchenette, east to Caesura Arch, west to West Blanket Stop, and down to Cloud Hollow.")
- (SOUTH TO PW-SLEEPING-RAIL) (NORTH TO PW-SHELTER-KITCHENETTE) (EAST TO PW-CAESURA-ARCH) (WEST TO PW-WEST-BLANKET-STOP) (DOWN TO HOLLOW)>
+ (LDESC "The air at your feet is warmer than the air above your hat. A wool line separates the shallow shelter from the path. Paths lead south to Sleeping Rail, north to Shelter Kitchenette, east to Caesura Arch, west to West Blanket Stop, and down to Cloud Hollow. One thumb-worn ladder climbs above the wool line.")
+ (SOUTH TO PW-SLEEPING-RAIL) (NORTH TO PW-SHELTER-KITCHENETTE) (EAST TO PW-CAESURA-ARCH) (WEST TO PW-WEST-BLANKET-STOP) (DOWN TO HOLLOW) (UP TO PW-THUMB-LADDER)>
 
 <ROOM PW-SLEEPING-RAIL (IN ROOMS) (DESC "Sleeping Rail") (FLAGS RLANDBIT ONBIT)
  (LDESC "The underside of the railing is dark with old steam, but the top is dry. A shallow hush cup hanging from it has a false bottom. Paths lead north to Hush Walk and east to Cot Alcove.")
@@ -918,3 +918,53 @@
 
 <OBJECT PW-SEAT-SLIT (IN PW-SHADE-CABIN) (DESC "seat slit")
  (SYNONYM SLIT WINDOW) (ADJECTIVE NARROW SEAT) (FLAGS NDESCBIT) (ACTION PW-SEAT-SLIT-F)>
+
+;"An outdoor listening corner, above the Quiet Air Grounds."
+
+<ROOM PW-THUMB-LADDER (IN ROOMS) (DESC "Thumb Ladder") (FLAGS RLANDBIT ONBIT)
+ (LDESC "This ladder has thumbprints worn into the sides of its rungs. Below, the wool line lies still above Hush Walk. The boards lead east to the Glove Bench; a carpet of old socks runs north to the Darning Shelf.")
+ (DOWN TO PW-HUSH-WALK) (EAST TO PW-GLOVE-BENCH) (NORTH TO PW-DARNING-SHELF)>
+
+<ROOM PW-GLOVE-BENCH (IN ROOMS) (DESC "Glove Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Neri mends mitten thumbs at a short bench. A shallow thumb cup sits beside her elbow. West is the ladder. A crooked speaking tube pokes through the wool curtain to the east.")
+ (WEST TO PW-THUMB-LADDER) (EAST TO PW-LISTEN-POCKET) (GLOBAL PAUSE)>
+
+<ROOM PW-LISTEN-POCKET (IN ROOMS) (DESC "Listen Pocket") (FLAGS RLANDBIT ONBIT)
+ (LDESC "You are close enough to the curtain to see each loose stitch. A crooked speaking tube opens at ear height; the other end curls out toward the chimney. West takes you back to Neri; north takes you to the far end of the tube.")
+ (WEST TO PW-GLOVE-BENCH) (NORTH TO PW-CHIMNEY-EAR)>
+
+<ROOM PW-CHIMNEY-EAR (IN ROOMS) (DESC "Chimney Ear") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Behind the chimney the speaking tube ends in a split chimney wire, where a tiny cup could stand without covering the mouth. Listen Pocket is south; the shelves return west under the eaves.")
+ (SOUTH TO PW-LISTEN-POCKET) (WEST TO PW-DARNING-SHELF)>
+
+<ROOM PW-DARNING-SHELF (IN ROOMS) (DESC "Darning Shelf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Old socks here have been turned into shelf covers. In front of the dark handrail, a felt seam curls up where a thumb once pulled at it. The chimney is east, and the ladder is south.")
+ (EAST TO PW-CHIMNEY-EAR) (SOUTH TO PW-THUMB-LADDER)>
+
+<OBJECT PW-THUMB-RAIL (IN PW-THUMB-LADDER) (DESC "thumb-worn rail")
+ (SYNONYM RAIL HANDRAIL) (ADJECTIVE THUMB WORN)
+ (FLAGS NDESCBIT) (ACTION PW-THUMB-RAIL-F)>
+
+<OBJECT PW-NERI (IN PW-GLOVE-BENCH) (DESC "Neri")
+ (SYNONYM NERI MENDER) (FLAGS ACTORBIT NDESCBIT)
+ (INTERACTIONS "SHOW:PW-WORK-THIMBLE;GIVE:PW-WORK-THIMBLE") (ACTION PW-NERI-F)>
+
+<OBJECT PW-THUMB-CUP (IN PW-GLOVE-BENCH) (DESC "thumb cup")
+ (SYNONYM CUP DISH) (ADJECTIVE THUMB SHALLOW)
+ (FLAGS CONTBIT OPENBIT SURFACEBIT NDESCBIT) (CAPACITY 10) (ACTION PW-THUMB-CUP-F)>
+
+<OBJECT PW-CROOKED-TUBE (IN PW-LISTEN-POCKET) (DESC "crooked speaking tube")
+ (SYNONYM TUBE HORN) (ADJECTIVE SPEAKING CROOKED)
+ (FLAGS NDESCBIT) (ACTION PW-CROOKED-TUBE-F)>
+
+<OBJECT PW-CHIMNEY-WIRE (IN PW-CHIMNEY-EAR) (DESC "split chimney wire")
+ (SYNONYM WIRE SPLIT) (ADJECTIVE CHIMNEY SPLIT)
+ (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 10) (ACTION PW-CHIMNEY-WIRE-F)>
+
+<OBJECT PW-FELT-SEAM (IN PW-DARNING-SHELF) (DESC "curled felt seam")
+ (SYNONYM SEAM FELT COVER) (ADJECTIVE FELT CURLED)
+ (FLAGS NDESCBIT) (ACTION PW-FELT-SEAM-F)>
+
+<OBJECT PW-WORK-THIMBLE (IN PW-DARNING-SHELF) (DESC "blue working thimble")
+ (SYNONYM THIMBLE CAP) (ADJECTIVE BLUE WORK WORKING OLD)
+ (FLAGS TAKEBIT INVISIBLE) (INTERACTIONS "PUT-ON:PW-CHIMNEY-WIRE;SHOW:PW-NERI;GIVE:PW-NERI") (ACTION PW-WORK-THIMBLE-F)>

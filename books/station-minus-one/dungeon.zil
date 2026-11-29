@@ -373,10 +373,11 @@
  (FLAGS NDESCBIT) (ACTION SN-BUNK-PROP-F)>
 
 <ROOM SN-DOCKET (IN ROOMS) (DESC "Freight Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is no chair behind the office counter. A late docket is held flat under its square glass weight. Ways lead south to Stretcher Bay, west to Cable Loft and east to Date Press.")
+ (LDESC "There is no chair behind the office counter. A late docket is held flat under its square glass weight. Ways lead south to Stretcher Bay, west to Cable Loft and east to Date Press. Above the counter, a freight stair leads up to the claim rooms.")
  (SOUTH TO SN-BUNK)
  (WEST TO SN-PULLEY)
- (EAST TO SN-STAMP)>
+ (EAST TO SN-STAMP)
+ (UP TO SN-CLAIM-SCALE)>
 
 <OBJECT SN-DOCKET-PROP (IN SN-DOCKET) (DESC "late docket")
  (SYNONYM DOCKET MANIFEST ORDER) (ADJECTIVE LATE)
@@ -554,14 +555,74 @@
  (FLAGS NDESCBIT READBIT) (ACTION SN-TAGS-PROP-F)>
 
 <ROOM SN-REGISTER (IN ROOMS) (DESC "Appeals Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The work lamp has been taken away but left its outline on the bench. A brass identity wheel is still fitted to the record slot. Ways lead north to Exhibit Shelf, west to Porter's Hatch and east to Old Call Box.")
+ (LDESC "The work lamp has been taken away but left its outline on the bench. A brass identity wheel is still fitted to the record slot. Ways lead north to Exhibit Shelf, west to Porter's Hatch and east to Old Call Box. An old return stair goes down to Footstep Passage.")
  (NORTH TO SN-TAGS)
  (WEST TO SN-TRAY)
- (EAST TO SN-RING)>
+ (EAST TO SN-RING)
+ (DOWN TO SN-CLAIM-FOOT)>
 
 <OBJECT SN-REGISTER-PROP (IN SN-REGISTER) (DESC "identity wheel")
  (SYNONYM WHEEL IDENTITY REGISTER) (ADJECTIVE IDENTITY)
  (FLAGS NDESCBIT) (ACTION SN-REGISTER-PROP-F)>
+
+
+;"The claim rooms: keep the ticket and keep the names."
+
+<ROOM SN-CLAIM-SCALE (IN ROOMS) (DESC "Two-Pan Vestibule") (FLAGS RLANDBIT ONBIT)
+ (DOWN TO SN-DOCKET) (NORTH TO SN-CLAIM-GALLERY) (EAST TO SN-CLAIM-BENCH)
+ (LDESC "Two shallow pans hang over circles the frost has not quite filled in. The left pan is big enough for a person's knees. A stair goes down to Freight Office. The Receipt Gallery is north and an oil bench is east.")>
+
+<OBJECT SN-CLAIM-PAN (IN SN-CLAIM-SCALE) (DESC "low scale pan")
+ (SYNONYM PAN SCALE CIRCLE) (ADJECTIVE LOW SCALE LEFT)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-CLAIM-PAN-F)>
+
+<ROOM SN-CLAIM-BENCH (IN ROOMS) (DESC "Oil Bench") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CLAIM-SCALE) (EAST TO SN-CLAIM-HOOK) (NORTH TO SN-CLAIM-OFFICE)
+ (LDESC "A felt blotter sits on a bench that smells like the inside of a tool bag. The white side of the felt is nearly black except at one small rectangle. The vestibule is west, Brass Hook Bay is east and the Claim Window is north.")>
+
+<OBJECT SN-CLAIM-BLOTTER (IN SN-CLAIM-BENCH) (DESC "felt blotter")
+ (SYNONYM BLOTTER PAD FELT RECTANGLE) (ADJECTIVE FELT WHITE OIL)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-CLAIM-BLOTTER-F)>
+
+<ROOM SN-CLAIM-HOOK (IN ROOMS) (DESC "Brass Hook Bay") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CLAIM-BENCH) (NORTH TO SN-CLAIM-FOOT)
+ (LDESC "A rail hangs empty except for one brass hook. The wall behind it has been rubbed nearly clean in the shape of a pocket. The oil bench is west; Footstep Passage is north.")>
+
+<OBJECT SN-CLAIM-HOOK-PROP (IN SN-CLAIM-HOOK) (DESC "brass hook")
+ (SYNONYM HOOK RAIL) (ADJECTIVE BRASS)
+ (FLAGS NDESCBIT) (ACTION SN-CLAIM-HOOK-PROP-F)>
+
+<OBJECT SN-CLAIM-TAG (IN SN-CLAIM-HOOK) (DESC "heel tag")
+ (SYNONYM TAG TOKEN) (ADJECTIVE HEEL BRASS)
+ (FLAGS TAKEBIT READBIT INVISIBLE) (ACTION SN-CLAIM-TAG-F)>
+
+<ROOM SN-CLAIM-GALLERY (IN ROOMS) (DESC "Receipt Gallery") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO SN-CLAIM-SCALE) (EAST TO SN-CLAIM-OFFICE)
+ (LDESC "Only the backs of the receipt frames face you. It looks like somebody turned them round to read the writing through the paper. The vestibule is south and the Claim Window is east.")>
+
+<OBJECT SN-CLAIM-RECEIPT (IN SN-CLAIM-GALLERY) (DESC "split receipt")
+ (SYNONYM RECEIPT FRAME PAPER) (ADJECTIVE SPLIT)
+ (FLAGS NDESCBIT READBIT) (ACTION SN-CLAIM-RECEIPT-F)>
+
+<ROOM SN-CLAIM-OFFICE (IN ROOMS) (DESC "Claim Window") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CLAIM-GALLERY) (SOUTH TO SN-CLAIM-BENCH) (EAST TO SN-CLAIM-FOOT)
+ (ACTION SN-CLAIM-OFFICE-F)>
+
+<OBJECT SN-CLAIM-PORTER (IN SN-CLAIM-OFFICE) (DESC "Venn")
+ (SYNONYM VENN PORTER KEEPER CLERK) (ADJECTIVE NIGHT CLAIM)
+ (FLAGS NDESCBIT ACTORBIT INVISIBLE) (ACTION SN-CLAIM-PORTER-F)>
+
+<OBJECT SN-CLAIM-CUBBY (IN SN-CLAIM-OFFICE) (DESC "claim cubby")
+ (SYNONYM CUBBY FILE POCKET) (ADJECTIVE CLAIM LOW)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-CLAIM-CUBBY-F)>
+
+<ROOM SN-CLAIM-FOOT (IN ROOMS) (DESC "Footstep Passage") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CLAIM-OFFICE) (SOUTH TO SN-CLAIM-HOOK) (UP TO SN-REGISTER)
+ (LDESC "The floor peels back into a shallow step where the feet were meant to slow down before someone took a weight from them. A footplate lies across the worn patch. The Claim Window is west, Brass Hook Bay is south, and a narrow stair runs up to Appeals Desk.")>
+
+<OBJECT SN-CLAIM-STEP (IN SN-CLAIM-FOOT) (DESC "wooden footplate")
+ (SYNONYM FOOTPLATE STEP BOARD) (ADJECTIVE WOODEN)
+ (FLAGS NDESCBIT) (ACTION SN-CLAIM-STEP-F)>
 
 
 ;"Water, heat, and the practical cost of a stop"

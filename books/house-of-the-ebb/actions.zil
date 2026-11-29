@@ -94,8 +94,8 @@
  <COND
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-SIGHT-CARD>>
    <COND (,EBB-SIGHT-SHARED
-          <TELL "Kit puts a finger against the crease on the old card. “One light. You can be sure about that without being sure about everything else.”" CR>)
-         (T <TELL "“There was a second light,” Kit says. He turns the card halfway round and stops. “I couldn't tell if it was mine. Try it in the sight hood, the way we used to.”" CR>)>
+          <TELL "Kit presses his thumb against his forefinger, leaving a seam no wider than the crease on the old card. “One light. You can be sure about that without being sure about everything else.”" CR>)
+         (T <TELL "“There was a second light,” Kit says. He turns one hand halfway over, as if he were still holding the card. “I couldn't tell if it was mine. Try it in the sight hood, the way we used to.”" CR>)>
    <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<VERB? EXAMINE TELL> <COND (,LENS-READY <TELL "Kit's coat is soaked through, though the gallery has a roof. “You don't have to make it pretty,” he says. “You only have to say what happened.” You cannot remember him coming up the stairs." CR>)
     (,TALLY-READ <TELL "Kit still looks nineteen, in his old oilskin coat. “They don't erase everyone's name,” he says. “Just the ones they think nobody will ask for.”" CR>)
@@ -1720,8 +1720,8 @@
 <ROUTINE EBB-SIGHT-SCREEN-F ()
  <COND (<VERB? EXAMINE LOOK-BEHIND>
         <COND (,EBB-SIGHT-COVERED
-               <TELL "The screen lies flat against the window. It can be drawn back to let light into the sight box." CR>)
-              (T <TELL "The screen hangs in folds beside the window. Pull it across to check what the sight hood sees without light." CR>)>)
+               <TELL "The screen lies flat against the window. Open the screen to let light into the sight box." CR>)
+              (T <TELL "The screen hangs in folds beside the window. Close the screen to check what the sight hood sees without light." CR>)>)
        (<VERB? MOVE PULL PUSH OPEN CLOSE>
         <SETG EBB-SIGHT-COVERED
               <COND (<VERB? OPEN> <>) (<VERB? CLOSE> T) (T <NOT ,EBB-SIGHT-COVERED>)>>

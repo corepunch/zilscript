@@ -1,7 +1,7 @@
 The Bell That Grew Leaves
 =========================
 
-73 playable rooms; 81 objects exercised through the parser (77 with two or more verbs).
+73 playable rooms; 84 objects exercised through the parser (78 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -949,7 +949,7 @@ shelf of muddy bottoms. Knitting cord is loosely wound beside the lower step, wh
 windblown leaves snag. The knitter’s step is up.
 A russet practice leaf is in the dun snag cord.
 
-> search snag cord
+> search twigs
 A triangular corner sticks out between two loops. It is the russet practice leaf. Its
 stitches have held again.
 

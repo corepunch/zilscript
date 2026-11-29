@@ -10,6 +10,10 @@ for _, endgame in ipairs({{"ring bell", "THE SHORE HEARS"}, {"pull brake", "THE 
     {"rub sight window", expect = "fogged oval"}, {"examine screen", expect = "hangs in folds"},
     "pull screen", "north"})
   assert(e.EBB_SIGHT_INWARD and e.EBB_SIGHT_COVERED and e.LOC(e.EBB_SIGHT_CARD) == e.EBB_SIGHT_HOOD)
+  -- Talk about the object while it is physically installed elsewhere.
+  w:play({"west", "southwest", {"ask kit about card", expect = "as if he were still holding the card"},
+    {"show card to kit", expect = "don't have that"}, "northeast", "east"})
+  assert(e.LOC(e.EBB_SIGHT_CARD) == e.EBB_SIGHT_HOOD)
   local save = os.tmpname()
   local ok, failure = pcall(function()
     assert(e.SAVE(save))

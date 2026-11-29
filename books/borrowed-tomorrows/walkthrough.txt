@@ -1,7 +1,7 @@
 The Library of Borrowed Tomorrows
 =================================
 
-73 playable rooms; 80 objects exercised through the parser (75 with two or more verbs).
+73 playable rooms; 81 objects exercised through the parser (77 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -787,7 +787,7 @@ too loud. North leads to Dusk Watch. West leads to Guard Cot. South leads to Sto
 Wall.
 
 > examine louver bell
-The wood mount makes it knock twice, with space in between.
+Knock on the bell and the wood mount will sound twice, with space in between.
 
 Guard Cot
 ~~~~~~~~~
@@ -813,8 +813,8 @@ There is a shallower notch below the one it rests in.
 Whole-Sky Court
 ~~~~~~~~~~~~~~~
 > south
-The sky shutter covers a clean opening above the book-shaped recess in the coping.
-North leads to Parapet Corner. East leads to Star Shelf.
+The sky shutter is hinged above an opening in the coping. North leads to Parapet
+Corner. East leads to Star Shelf.
 
 > examine sky shutter
 It swings toward the market. Wait for the louver bell's two knocks before opening it,

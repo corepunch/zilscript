@@ -2,15 +2,14 @@
 
 The hero's first night becomes a rescue across a city that already knows
 how to look after itself. The hero brings people and routes back into contact.
-The city has 70 playable rooms: 32 on the main route and 38 in optional
-loops. The new loops contain 76 playable physical objects in addition to
-the main-route tools, switches, and clues. NPCs and hidden flags are not
-items in that count.
+The city has 89 reachable rooms. The major rescue route uses 32; the
+rest belong to optional loops. The catalog QA records exercised objects
+separately from declarations and explores every optional district.
 
 ## Acts
 
-1. **Answer the call.** Choose a hero, rescue the tram, then stop the drone
-   or bypass it at the relay. The console can send a signal but the city
+1. **Answer the call.** Start immediately as the unnamed responder. Rescue
+   the tram, then stop or distract the drone at the relay. The console can send a signal but the city
    cannot take full power until both district feeds are accounted for.
 2. **Share the crew.** Open the river approach, secure the ferry and bring
    Inez ashore. Signal one district to send her crew there. Their help
@@ -119,3 +118,19 @@ in; put pin in keeper; pull travel handle; out` (blocked in motion),
 From the balcony `west; down; east; up` makes the return on foot.
 The unpinned tube is recoverable at Beam Walk before the balcony.
 The cradle scene and the whole prepared rescue route need no roll.
+
+## The bell rehearsal
+
+A seven-room walk joins Toy Repair to the space below Recovery Nook. Edda
+notices a player's examination of the practice bell, leaves the bench after
+three more ordinary turns and waits beside the curtain. The sound of her
+departure belongs to the ramp and the bench, not to the cupboard. She can
+still tell you what needs changing if you miss her announcement.
+
+The bell's sound follows an actual insert. Fit the felt pad to blunt its
+sharp note. SHOW lets Edda inspect the rim without taking the bell. A
+practice note from the turn lets Mina decide for herself whether she can
+still speak after it. GIVE then puts the bell on its low hook, where it can
+be rung without being picked up; the pad can be removed and put back. The
+city ending only adds Mina's moment if the bell remains fitted and hung.
+Both ordinary clinic routes and the city ending remain open without a visit.

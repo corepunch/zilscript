@@ -1694,3 +1694,174 @@
               (T <TELL "Mabel Fen is pinching water from the ends of a wet glove. She has drawn a pencil line across a watch sheet but stopped just before the box headed LAMPS.">)>
         <TELL " Low Sight is west, Beam Gauge Walk east and High Sight north." CR>
         <RTRUE>)>>
+
+;"Gear for the shore crew. Showing an object and handing it over are different acts."
+
+<GLOBAL LB-COAT-BRUSHED <>>
+<GLOBAL LB-COAT-MENDED <>>
+<GLOBAL LB-COAT-PENDING <>>
+<GLOBAL LB-COAT-ISSUED <>>
+
+<ROUTINE LB-GEAR-ROSTER-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "NOLL, SHORE ROUND. The line for his spare coat is blank. Someone wrote under it in small letters: NOT THE RACK, THE MAN. Lending a coat to the rack has never kept him dry." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-COAT-PEG-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<IN? ,LB-OILSKIN ,LB-PEG-PORCH>
+               <TELL "The peg has a deep groove where a loop has rested for years. This is where you found the spare." CR>)
+              (T <TELL "The small peg is bare. Its groove keeps one dark crescent of oil from the coat's hanging loop." CR>)>)
+       (<VERB? RUB TOUCH>
+        <TELL "The groove is worn smooth. A child who could reach this peg once must have been very proud of it." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-OILSKIN-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,LB-COAT-MENDED
+               <TELL "A close row of fresh stitches runs behind the split; the old white initials still sit on the patch outside it." CR>)
+              (,LB-COAT-BRUSHED
+               <TELL "Without the salt you can see the split follows a worn fold in the cuff. The white initials S.G. are on older cloth, not in the torn part." CR>)
+              (T <TELL "Salt has stiffened a split in the yellow cuff. A scrap stitched to it carries the initials S.G.; whatever ripped is under the white crust." CR>)>)
+       (<AND <VERB? USE-WITH> <EQUAL? ,PRSI ,LB-SALT-BRUSH>>
+        <LB-BRUSH-COAT>)
+       (<VERB? RUB TOUCH>
+        <COND (,LB-COAT-MENDED <TELL "The underside of the repair lies flat. The old patch is still rough outside." CR>)
+              (,LB-COAT-BRUSHED <TELL "The small torn edges are soft again." CR>)
+              (T <TELL "The salt scratches like glass. A soft brush would loosen it without enlarging the tear." CR>)>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-SALT-BRUSH-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The ties around the brush are full of fine white grit. The bristles are much softer than the salt they pull out." CR>)
+       (<AND <VERB? USE-ON> <EQUAL? ,PRSI ,LB-OILSKIN>>
+        <LB-BRUSH-COAT>)
+       (<VERB? RUB TOUCH>
+        <TELL "The ends of the horsehair bend over your thumb and spring straight again." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-BRUSH-COAT ()
+ <COND (<NOT <AND <HELD? ,LB-SALT-BRUSH> <ACCESSIBLE? ,LB-OILSKIN>>>
+        <TELL "Hold the brush with the coat within reach first." CR>)
+       (,LB-COAT-MENDED <TELL "The cuff is clean, and rubbing at the new stitches won't improve them." CR>)
+       (,LB-COAT-BRUSHED <TELL "No more salt comes off." CR>)
+       (T <SETG LB-COAT-BRUSHED T>
+          <TELL "Salt comes out in little white falls. You stop just short of the old patch. The torn cloth underneath can bend again." CR>)>
+ <RTRUE>>
+
+<ROUTINE LB-SEAM-ROOM-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <COND (<IN? ,LB-ELLEN ,LB-SEAM-ROOM>
+               <TELL "Ellen Gill straightens a bent needle between her teeth, then sights along it. The oak seam block rests across both knees.">)
+              (T <TELL "Ellen's stool is empty. A clean thread hangs from the edge of her block.">)>
+        <TELL " The Oil Steps lie west, the Salt Store south, and the Issue Landing east." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-SEAM-BLOCK-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "One end of the oak is rounded to the shape of a wrist. There are no knife marks close to that end." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "You could pull a wet cuff across this wood without snagging even a loose thread." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-ELLEN-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,LB-COAT-MENDED
+               <TELL "Ellen holds the loose end of her thread where she can find it without looking. The spare cuff is finished." CR>)
+              (,LB-COAT-PENDING
+               <TELL "Ellen has the cuff flat on her wrist block. She is following the inside fold, leaving the old patch clear." CR>)
+              (<HELD? ,LB-OILSKIN>
+               <TELL "Ellen stops with the point of the needle in her sleeve. She has seen the yellow cuff in your hand. “Show me which side went.”" CR>)
+              (T <TELL "Ellen winds the end of her thread twice around one finger before threading it. She will talk about the shore gear if asked." CR>)>
+        <RTRUE>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,LB-OILSKIN ,LB-COAT-TOPIC>>
+        <COND (,LB-COAT-MENDED <TELL "“My brother put those initials there because he kept leaving his coat in the wrong house. Never guessed they'd outlast the oil.”" CR>)
+              (T <TELL "“Don't tear out the old patch. The fold under it split, not the patch itself. Brush out the salt; then I can take it.”" CR>)>
+        <RTRUE>)
+       (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,LB-ELLEN> <EQUAL? ,PRSO ,LB-OILSKIN>>
+        <COND (<NOT <HELD? ,LB-OILSKIN>>
+               <TELL "Ellen waits; she needs you to hold the coat first." CR>)
+              (<VERB? SHOW>
+               <TELL "Ellen steadies the cuff with one fingertip but leaves it in your hand. “That is the old cloth. Keep it outside the new seam.”" CR>)
+              (,LB-COAT-MENDED
+               <TELL "“That one doesn't need me again.” Ellen folds her needle into a cloth. “Let Noll try it on.”" CR>)
+              (<NOT ,LB-COAT-BRUSHED>
+               <TELL "Ellen keeps both hands under the block. “Salt first, thread second. There's a brush in the store.” You still have the coat." CR>)
+              (T <MOVE ,LB-OILSKIN ,LB-ELLEN>
+                 <SETG LB-COAT-PENDING T>
+                 <TELL "Ellen takes the coat right out of your hand. “Hold your breath a moment, that's all. I'll bring it through when the seam lies down.”" CR>
+                 <ENABLE <QUEUE I-LB-COAT-HANDOFF 4>>)>
+        <RTRUE>)
+       (T <LB-MANNERS ,LB-ELLEN>)>>
+
+<ROUTINE I-LB-COAT-HANDOFF ()
+ <COND (,LB-COAT-PENDING
+        <SETG LB-COAT-PENDING <>>
+        <COND (<IN? ,LB-OILSKIN ,LB-ELLEN>
+               <SETG LB-COAT-MENDED T>
+               <MOVE ,LB-ELLEN ,LB-ISSUE-LANDING>
+               <MOVE ,LB-OILSKIN ,LB-ISSUE-RACK>
+               <COND (<HERE? LB-SEAM-ROOM>
+                      <TELL CR "Ellen bites through the thread, gathers the coat, and goes east. “I'll leave it where he can try both arms.”" CR>
+                      <RTRUE>)
+                     (<HERE? LB-ISSUE-LANDING>
+                      <TELL CR "Ellen comes through from the west, a yellow sleeve projecting from her bundle. “There's a difference between fixed and fitted,” she tells Noll, laying the coat on the rack." CR>
+                      <RTRUE>)>)>)>
+ <RFALSE>>
+
+<ROUTINE LB-ISSUE-LANDING-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "The last step has worn hollow where men waited for coats before going out. ">
+        <COND (,LB-COAT-ISSUED
+               <TELL "Noll fastens his shoulder strap over a yellow sleeve.">)
+              (T <TELL "Noll is shortening his shoulder strap beside a wooden issue rack.">)>
+        <COND (<IN? ,LB-ELLEN ,LB-ISSUE-LANDING>
+               <TELL " Ellen Gill stands under the drip edge, winding her thread away from the rain.">)>
+        <TELL " The Seam Room is west; the Storm Bench is south." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-ISSUE-RACK-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,LB-OILSKIN ,LB-ISSUE-RACK>
+               <TELL "The spare coat is on the issue rack. One cuff is still folded back where Ellen finished the seam." CR>)
+              (T <TELL "Rain streaks the two slats. An issue rack doesn't prove somebody was ever fitted." CR>)>)
+       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-ISSUE-RACK> <EQUAL? ,PRSO ,LB-OILSKIN>>
+        <COND (<NOT <HELD? ,LB-OILSKIN>> <TELL "Take the coat first." CR>)
+              (<NOT ,LB-COAT-MENDED> <TELL "Put it on the rack when the split is repaired, not while the damp wood can get into it." CR>)
+              (T <MOVE ,LB-OILSKIN ,LB-ISSUE-RACK> <TELL "You lay the coat down. Noll doesn't take it while you still have business with it." CR>)>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-NOLL-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,LB-COAT-ISSUED <TELL "Noll has one hand halfway out of a yellow cuff. He moves his wrist once, all the way around, and sets his shoulder strap against the cloth." CR>)
+              (T <TELL "Noll pulls the strap tight with one bare hand. He keeps looking at the rain on the steps." CR>)>
+        <RTRUE>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,LB-OILSKIN ,LB-COAT-TOPIC>>
+        <COND (,LB-COAT-ISSUED <TELL "“The cuff turns,” Noll says. “The last one didn't. You only find that out halfway down the rail.”" CR>)
+              (T <TELL "“I don't mind an old coat. I mind finding out halfway down the rail that I can't turn my wrist.”" CR>)>
+        <RTRUE>)
+       (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,LB-NOLL> <EQUAL? ,PRSO ,LB-OILSKIN>>
+        <COND (<NOT <HELD? ,LB-OILSKIN>>
+               <TELL "Noll waits for you to put it in his reach." CR>)
+              (<NOT ,LB-COAT-MENDED>
+               <TELL "Noll touches the split without putting a finger through it. “It'll catch on the rail. I need the hand inside that cuff.” He leaves it with you." CR>)
+              (<VERB? SHOW>
+               <TELL "Noll slides a finger along the fresh inside seam without taking the coat. “No snag. I could use that.”" CR>)
+              (T <SETG LB-COAT-ISSUED T>
+                 <MOVE ,LB-OILSKIN ,LB-NOLL>
+                 <TELL "Noll takes the coat and tries the cuff before he fastens a single button. “Good enough for the rail,” he says. He does not look at the initials. His hand fits." CR>)>
+        <RTRUE>)
+       (T <LB-MANNERS ,LB-NOLL>)>>
+
+<ROUTINE LB-WEATHER-STRAP-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Rain beads on the unbroken part of the strap. At the slashed end the oil has lifted, and water soaks straight in." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "One side slips away under your fingers; at the cut the wet fibres catch. Now you know why a torn cuff matters." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>

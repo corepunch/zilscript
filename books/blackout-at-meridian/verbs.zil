@@ -79,3 +79,6 @@
  <V-RPG-STATUS>>
 
 <ROUTINE V-USE () <MSG-USE>>
+
+<ROUTINE V-MD-SHOW ()
+ <TELL CTHE ,PRSI " doesn't know what you want to show about " THE ,PRSO ,PERIOD>>
