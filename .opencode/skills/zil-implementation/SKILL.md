@@ -6,7 +6,7 @@ description: Implement game logic in ZIL with clean dungeon.zil / actions.zil sp
 Implement game logic in ZIL with clean split between world data and routines.
 
 ## Inputs
-- All prior stage outputs
+- The book entry and the scene to implement; consult existing design/state notes as needed.
 
 ## Required Actions
 1. Implement `dungeon.zil` for rooms, objects, and declarative world data.
@@ -16,6 +16,8 @@ Implement game logic in ZIL with clean split between world data and routines.
 5. Apply advanced ZIL patterns where needed (GLOBAL objects, PSEUDO, FDESC/LDESC, PER exits, dynamic descriptions, transformations, daemons).
 6. Implement one playable vertical slice at a time. After each room, object, puzzle, or NPC interaction, play its exact transcript through `llm.lua` before adding the next slice.
 7. Grow a parser-driven walkthrough test alongside implementation.
+
+For a narrow edit, use the applicable checks below. This reference does not require rebuilding the entire book.
 
 ## Outputs
 - `dungeon.zil`
@@ -105,7 +107,7 @@ An object `ACTION` routine is a selective override, not a blanket handler. Retur
 ### 0k. Parser reachability is a four-part contract
 An authored handler is reachable only when vocabulary, syntax, scope, and flags all agree. Before relying on an object-specific branch, verify:
 - every concrete noun used in prose is in the object's `SYNONYM` list;
-- the standard syntax accepts the intended wording and dispatches the action name tested by the object handler. Trace the exact mapping in `infocom/zork1/syntax.zil`: bare `CLIMB OBJECT` dispatches `V-CLIMB-FOO`, while `CLIMB UP OBJECT` dispatches `V-CLIMB-UP`, so a handler supporting both must test `CLIMB-FOO` and `CLIMB-UP`. Adding `CLIMBBIT` alone does not make `CLIMB-FOO` match a branch that only tests `CLIMB` or `CLIMB-UP`; `FIND` flags guide implicit-object resolution, not action matching for an explicit noun;
+- the standard syntax accepts the intended wording and dispatches the action name tested by the object handler. Trace the exact mapping in `zork/syntax.zil`: bare `CLIMB OBJECT` dispatches `V-CLIMB-FOO`, while `CLIMB UP OBJECT` dispatches `V-CLIMB-UP`, so a handler supporting both must test `CLIMB-FOO` and `CLIMB-UP`. Adding `CLIMBBIT` alone does not make `CLIMB-FOO` match a branch that only tests `CLIMB` or `CLIMB-UP`; `FIND` flags guide implicit-object resolution, not action matching for an explicit noun;
 - the object is actually in the room, inventory, containment tree, or room `GLOBAL` list where the command is issued;
 - conversation topic objects used as `PRSI` are in scope in every room where the NPC can be asked or told about them.
 
@@ -136,7 +138,7 @@ RESTART/RESTORE/QUIT). Never advertise a death that no command can reach; test
 each one and expect the FINISH prompt.
 
 ### 4. Custom SYNTAX uses `= V-ROUTINE`
-Only add syntax for verbs absent from the substrate. Search `infocom/zork1/syntax.zil` first.
+Only add the narrow missing grammatical form needed by this book. Search `zork/syntax.zil` and `zork/extra-syntax.zil`; exercise overlapping forms and wrong targets so existing inputs still work.
 
 ### 5. Bracket balance: every `<` needs a matching `>`
 
@@ -156,7 +158,7 @@ This includes geography and scope: a described eastward route needs an east exit
 ### 12. NPC-given items must not be freely TAKE-able before the NPC offers them
 
 ### 13. Pronoun resolution with THIS-IS-IT
-After any TELL that names an object, call THIS-IS-IT so the player can refer to it by pronoun.
+When a response introduces a new salient referent, preserve or set the appropriate pronoun and test the very next command. Mentioning background scenery should not steal the referent.
 
 ### 14. Autonomous NPC movement with clock daemons
 

@@ -32,7 +32,7 @@ coverage measurement, not an assertion that every command is interesting.
 | `last-door-of-battleworld` | 70/70 | 90 | 54 | [walkthrough.txt](../books/last-door-of-battleworld/walkthrough.txt) | [Notes](../books/last-door-of-battleworld/ARTISTIC-REVIEW.md) |
 | `limehouse-killings` | 74/74 | 104 | 79 | [walkthrough.txt](../books/limehouse-killings/walkthrough.txt) | [Notes](../books/limehouse-killings/EXPANSION.md) |
 | `museum-unsent-signals` | 70/70 | 76 | 69 | [walkthrough.txt](../books/museum-unsent-signals/walkthrough.txt) | [Notes](../books/museum-unsent-signals/DESIGN.md) |
-| `pocket-weather` | 72/72 | 86 | 75 | [walkthrough.txt](../books/pocket-weather/walkthrough.txt) | [Notes](../books/pocket-weather/FIELD-ROUTES.md) |
+| `pocket-weather` | 72/72 | 87 | 76 | [walkthrough.txt](../books/pocket-weather/walkthrough.txt) | [Notes](../books/pocket-weather/FIELD-ROUTES.md) |
 | `silent-vector` | 70/70 | 75 | 69 | [walkthrough.txt](../books/silent-vector/walkthrough.txt) | [Notes](../books/silent-vector/DESIGN.md) |
 | `station-minus-one` | 78/78 | 86 | 77 | [walkthrough.txt](../books/station-minus-one/walkthrough.txt) | [Notes](../books/station-minus-one/DESIGN.md) |
 | `the-midnight-ledger` | 70/70 | 89 | 76 | [walkthrough.txt](../books/the-midnight-ledger/walkthrough.txt) | [Notes](../books/the-midnight-ledger/ARTISTIC-REVIEW.md) |

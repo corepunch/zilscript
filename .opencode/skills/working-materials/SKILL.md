@@ -1,69 +1,16 @@
 ---
 name: working-materials
-description: Create the design artifacts (MAP, OBJECTS, PUZZLES, STORY_STATE, TRANSCRIPT_TESTS) that externalize world structure and puzzle logic
+description: Externalize geography, object scope, dependencies and player-command examples when a ZIL adventure becomes too large to reason about locally.
 ---
 
-Create the design artifacts that externalize world structure and puzzle logic.
+Work in the book's existing design notes, tests and source; don't demand a new file for information they already make clear. For a full book needing separate ledgers, use the established names below. For a scene or prototype one sketch and its real transcript may be enough.
 
-## Inputs
-- `DESIGN.md`
+| If you're losing track of… | Keep | Useful question |
+| --- | --- | --- |
+| Geography | `MAP.md`: playable locations, exits, conditional/one-way edges, landmarks, backward routes | What changes the player's reason to come back here? |
+| Physical things | `OBJECTS.md`: actual object, location/container, prose names, distinguishing adjectives, obvious action and outcome | Can a player address the thing exactly as the prose describes it, even when another similar thing is carried? |
+| Dependencies | `PUZZLES.md`: goal, clue available *before* the solution, believable failed experiment, fallback, later payoff | Can another path supply the fact? What happens if the player misses, loses or spends the resource? |
+| State | `STORY_STATE.md`: state owner, who changes it, who observes it, what repeats, how the player notices | Is this flag just duplicating a door's actual open state? Does progress double on a repeat? |
+| Evidence | `TRANSCRIPT_TESTS.md` for hypotheses; automated command tests and `walkthrough.txt` for observed play | What changes when you use the same verb on a different target or return in the changed state? |
 
-## Required Actions
-1. Build `MAP.md` with room graph, blocked exits, and rationale.
-2. Build `OBJECTS.md` with IDs, synonyms, flags, locations, puzzle role.
-3. Build `PUZZLES.md` with goal, clue chain, wrong attempts, hint tiers, softlock prevention.
-4. Build `STORY_STATE.md` with globals, counters, milestones.
-5. Build `TRANSCRIPT_TESTS.md` with golden path and failure-path plans.
-6. Keep a dungeon report/changelog for iterative memory.
-7. Add an opening-scene spec to `DESIGN.md`/`MAP.md` (landmark, object, blocker, first reward).
-8. Annotate `MAP.md` with hubs, loops, landmarks, and any one-way/non-Euclidean transitions.
-9. Tag each important object with at least two roles: practical use, clue, worldbuilding, joke, risk, score marker.
-10. Record at least one alternate or fallback approach for major puzzles when feasible.
-11. Add explicit unwinnable-state prevention notes to puzzle and state docs.
-12. Define progress structure (score/chapter/rank/objective milestones) in `STORY_STATE.md`.
-13. Add co-play and discussion surfaces (shared vocabulary, parent hints, printable notes/log prompts).
-14. Treat `TRANSCRIPT_TESTS.md` as an exact command contract, not pseudocode. For every critical step record:
-    - exact typed command, including spaces or hyphens;
-    - expected room/object output;
-    - required noun synonyms and adjectives;
-    - state change and inventory/location change;
-    - a likely alternate wording and wrong-order attempt.
-15. Keep `OBJECTS.md` parser-facing: list the canonical head noun, exact compound spelling, adjectives, ambiguity risks, containment flags, and discovery command for every object.
-16. Populate `OBJECTS.md` from every concrete noun promised by room prose, blocked exits, and puzzle responses. Do not list a door, window, drawer, switch, rope, vehicle, gate, or container only in `STORY_STATE.md` as a Boolean; give the physical entity its own object row and reserve globals for supplementary or abstract state.
-17. Add a prose-to-mechanics audit column to `MAP.md`: for each directional phrase in a room description, record the matching exit and destination. Record intentional one-way routes explicitly.
-18. Add scope and parser-gating columns to `OBJECTS.md`: initial/possible locations, rooms where globally in scope, relevant topic/NPC scope, required parser flags (such as `TAKEBIT`, `CONTBIT`, `SEARCHBIT`, or `CLIMBBIT`), and the default verbs that must remain available.
-19. Extract every player-facing noun from `DESC`, `FDESC`, `LDESC`, room prose, and hints into the vocabulary plan; include singular, plural, and collective head nouns players are likely to repeat verbatim.
-20. **Prevent duplicate objects across the world.** Each distinct physical item (knife, key, rope, etc.) must exist as exactly one object instance. Do not place functionally identical items in multiple locations (e.g. a knife in the kitchen drawer AND a knife in the workshop). If a player needs a knife for a puzzle, place it in one location and ensure that location is reachable from the puzzle's solution path. If the same object type appears in multiple rooms for worldbuilding, either (a) make them distinct objects with different descriptions and properties, or (b) use scenery/NDESCBIT for non-interactive duplicates and clearly document why only one is interactive.
-
-## Outputs
-- `MAP.md`
-- `OBJECTS.md`
-- `PUZZLES.md`
-- `STORY_STATE.md`
-- `TRANSCRIPT_TESTS.md`
-
-## Acceptance Checks
-- Before implementation, check `MAP.md` and `OBJECTS.md` against
-  [the full-length scope](../foundation-and-premise/SKILL.md#full-length-adventure-scope)
-  or the explicit short-form scope in `DESIGN.md`. For each counted room,
-  record its reachable route and the discovery, decision, obstacle, or
-  consequence it contributes. For each counted object, record a player
-  command and its meaningful result. Count each location and object once.
-  Exclude setup screens, unreachable rooms, duplicate item states, and
-  examination-only scenery without a usable clue.
-- Trace the cross-area links in `PUZZLES.md` and `STORY_STATE.md`. The typed
-  walkthrough must demonstrate the required discoveries and where they pay
-  off. Add branch transcripts for counted rooms and objects outside that route.
-- Every puzzle has clue chain and reasonable-failure responses.
-- Every critical state transition is represented in `STORY_STATE.md`.
-- Geography is mostly mappable and room naming is consistent enough for player notes.
-- Opening setup is concrete and testable in under one minute of play.
-- Object and puzzle docs support both mastery play and hint-assisted completion.
-- Every golden-path command is valid player input rather than an internal object ID or direct `PERFORM` shorthand.
-- Every noun in the opening slice has an explicit parser-vocabulary plan before ZIL implementation begins.
-- Every prose-promised route has a matching map edge, and every described fixture has a matching object location/scope entry.
-- No two distinct object instances share the same functional purpose or are both portable versions of the same item type; duplicate items are either consolidated into one object or explicitly differentiated with distinct descriptions, properties, and puzzle roles.
-
-## Reference Sources
-- `skills/source_zil_text_adventure_agents.md`: section 1, sections 2.3-2.4, section 5.3
-- `skills/source_writing_adventures.md`: Working Materials section
+For explicit map/item targets, reconcile unique reachable locations and genuinely exercised objects against real parser routes. Do not count setup, alternate copies of one state or merely hearing that the object exists. When companion choices are in scope, use the separate [coverage contract](../../../docs/GENERATING-COMPANION-ZIL.md). Update the portion changed during the slice; never manufacture a retrospective design diary.

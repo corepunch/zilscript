@@ -1,51 +1,8 @@
 ---
 name: packaging
-description: Prepare final adventure package with COVER, TAGLINE, SYNOPSIS, REVIEWS, METADATA artifacts and verify definition-of-done criteria
+description: Package and verify a tested ZIL adventure for delivery; use for a release, not as a prerequisite for editing a scene.
 ---
 
-Prepare final adventure package and verify definition-of-done criteria.
+Follow [Adventure packages](../../../docs/ADVENTURE-PACKAGES.md). Verify the actual entry, book-local files, shared Zork dependencies and metadata consumed by the host. Build the ZIP with `make zip <book-slug>`, inspect its contents, extract it into a clean directory and start it independently. Keep working saves, build debris and private notes out. Confirm the ordinary walkthrough and representative optional route on the intended build; run applicable regression and persistence tests. For the expanded catalog preserve its explicit [coverage floors](../../../docs/ADVENTURE-CATALOG-QA.md); report counts and play evidence separately from artistic judgments.
 
-## Inputs
-- Tested adventure files
-- Design/test documentation
-
-## Required Actions
-1. Verify full structural/object/puzzle/verb/polish/testing checklist completion.
-2. Prepare package artifacts:
-   - `COVER.md`
-   - `TAGLINE.md`
-   - `SYNOPSIS.md`
-   - `REVIEWS.md`
-   - `METADATA.md`
-3. Confirm walkthrough test location and command remain valid.
-4. Ensure final copy/style consistency with target tone and audience.
-5. Include modern "feelies" equivalents where appropriate (printable map, in-world letters, logs, clue cards).
-6. Verify progress communication is legible (score/rank/chapter/objective summaries).
-7. If producing episodic content, design ending/start transition for narrative continuity even without save import.
-8. Confirm optional accessibility supports for modern play (transcript visibility, note surfaces, hint controls).
-9. Run the dedicated parser-driven walkthrough target from a fresh save and confirm final progress counters and win output.
-10. Run unit, LLM persistence, and broad pure-ZIL regressions after the final content change.
-
-## Outputs
-- Release-ready adventure folder
-- Completed checklist state
-
-## Acceptance Checks
-- **Size is a release gate.** Reconcile the built room and object IDs with
-  `MAP.md`, `OBJECTS.md`, and parser transcripts. Record the eligible counts
-  and cross-area walkthrough evidence in `test/TESTING.md`. When working in
-  lua-objc, run `lua apps/adventure-arena/tools/adventure-sizes.lua` from the
-  repo root to inventory the packaged source. Use play evidence to determine
-  which IDs qualify. Send a game that misses its
-  [scope](../foundation-and-premise/SKILL.md#full-length-adventure-scope) back
-  to design before release. Full-length games also need demonstrated
-  cross-area progression.
-- Definition of done satisfied for room/object/puzzle/game levels.
-- Packaging files present and coherent with game content.
-- Supplemental artifacts support immersion and optional hinting, not just decoration.
-- Episode hooks and transition text preserve emotional continuity.
-- The release walkthrough uses the exact commands published in testing/hint materials and passes across separate saved invocations.
-
-## Reference Sources
-- `skills/source_zil_text_adventure_agents.md`: section 12
-- `skills/source_writing_adventures.md`: Adventure Folder Files, Checklist
+Check the reader-facing title, synopsis, language, cover and any companion or illustration assets **actually part of the deliverable**. Preserve useful existing materials. No invented endorsements, review blurbs, promo documents or speculative assets to satisfy a checklist. A consequential external release is separate from preparing/verifying a package. Send release review to [quality-assurance](../quality-assurance/SKILL.md).

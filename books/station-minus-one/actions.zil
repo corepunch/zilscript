@@ -244,6 +244,8 @@
 <ROUTINE PLATFORM-TUNNEL-F ()
  <COND (<VERB? EXAMINE>
   <TELL "Two round black tunnel mouths, one at each end of the platform. You can see a few metres of rail into each, and then nothing." CR>)
+       (<VERB? LOOK-INSIDE>
+  <TELL "You lean out. A few metres in, the rails vanish into black. Nothing moves that you can see. From the tunnel on your left comes a low note." CR>)
        (<VERB? LISTEN>
   <TELL "From the left-hand tunnel comes a long, low note, like a train a very long way off, or the memory of one." CR>)
        (<VERB? SMELL>

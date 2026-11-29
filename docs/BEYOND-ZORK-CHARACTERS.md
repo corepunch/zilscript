@@ -1,5 +1,8 @@
 # Choosing and tracking a character: lessons from Beyond Zork
 
+For the broader parser, living-world and interface analysis, see the
+[Beyond Zork feature atlas](BEYOND-ZORK-FEATURES.md).
+
 ## What the original game did
 
 The [1987 Infocom instruction manual](https://www.mocagh.org/infocom/beyondzork-manual.pdf)

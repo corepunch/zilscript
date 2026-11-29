@@ -30,11 +30,7 @@ To play a game programmatically (e.g. to test playability or run a walkthrough),
 
 ## Writing Adventures
 
-To create a new ZIL adventure from premise through release, invoke the **@game-writer** subagent:
-```
-@game-writer Design, implement, test, and release a ZIL adventure about <your-premise-here>.
-```
-It orchestrates construction through packaging, then staged quality assurance and remediation. The release gate keeps technical validation, blind functional play, artistic review, and audience/accessibility testing as independent perspectives. Each stage loads a corresponding skill (e.g. `skill foundation-and-premise`) for detailed guidance.
+Start with [**storywriting**](.opencode/skills/storywriting/SKILL.md) for a new book, expansion, scene polish or independent craft review. In OpenCode use `skill storywriting`, or ask `@game-writer` to do the work. Design and play one connected moment before scaling. For release, `@qa` separates first-reader observations from technical inspection. A fresh save alone cannot make a spoiled reader blind.
 
 ## Generating Companion Choices
 
@@ -65,32 +61,11 @@ See [Adventure packages](docs/ADVENTURE-PACKAGES.md).
 
 ## Illustrating Adventures
 
-To turn a playable adventure into a beat-illustrated interactive storybook,
-follow [Illustrating Adventures as Interactive Storybooks](docs/ILLUSTRATING_ADVENTURES.md).
-It defines the beat inventory, selection, generation, runtime mapping, and QA
-workflow. Keep each adventure's visual identity separate in `ARTSTYLE.zil` and
-`CHARACTER_DESIGN_BIBLE.md`; those files define how the book looks, while the
-guide defines which dramatic moments receive art.
+When illustrations are in scope, use [the storybook art guide](ARTSTYLE.md). For a book-local example, see Wondertown's [art direction](books/wondertown/ARTSTYLE.zil), [character bible](books/wondertown/CHARACTER_DESIGN_BIBLE.md) and [action-based illustrations](books/wondertown/illustrations). Choose dramatic beats rather than automatically assigning an image to every room.
 
 ## Available Skills
 
-The `.opencode/skills/` directory provides stage-specific skills loadable with the `skill` tool:
-
-| Skill | Use When |
-|-------|----------|
-| `skill foundation-and-premise` | Defining premise, tone, and design doc |
-| `skill working-materials` | Building MAP, OBJECTS, PUZZLES, STORY_STATE, TRANSCRIPT_TESTS |
-| `skill world-model` | Validating puzzle fairness, parser vocabulary, softlock prevention |
-| `skill content-writing` | Writing prose, NPC dialogue, layered hints |
-| `skill zil-implementation` | Writing dungeon.zil, actions.zil, critical implementation rules |
-| `skill testing` | Running transcripts, persistence tests, walkthrough hardening |
-| `skill workflow-hints` | Review passes, hint UX, iteration planning |
-| `skill packaging` | Release artifacts, definition of done |
-| `skill playtesting` | Running tester play sessions and collecting bug reports |
-| `skill artistic-review` | Reviewing narrative arc, genre craft, pacing, contrast, and ending quality |
-| `skill accessibility-testing` | Testing target-audience usability and accessibility through explicit personas |
-| `skill quality-assurance` | Coordinating independent technical, functional, artistic, and accessibility release passes |
-| `skill bug-fixing` | Fixing ZIL bugs from QA reports (missing synonyms, broken containers, door/exit issues, etc.) |
+The [adventure skill index](skills/README.md) links the authoring entry point and all specialist skills. Consult the [Beyond Zork feature atlas](docs/BEYOND-ZORK-FEATURES.md) when a scene or system needs a historical example, not a checklist to port into every game.
 
 ## Current Repo Notes
 

@@ -664,6 +664,7 @@
 ;"The staff half of the station"
 
 <ROOM SN-WINDOW (IN ROOMS) (DESC "Second Shift Window") (FLAGS RLANDBIT ONBIT)
+ (ACTION SN-WINDOW-F)
  (LDESC "A blind leaves a narrow slot where lamplight ought to show. The window catch looks as if it has been greased with tea. Ways lead south to Staff Room, north to Relief Nook, east to Double-Route Box and west to Relief Desk.")
  (SOUTH TO STAFF-ROOM)
  (NORTH TO SN-STOOL)

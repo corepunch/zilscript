@@ -8,6 +8,9 @@
 <GLOBAL SN-NELLA-READ <>>
 <GLOBAL SN-CALLED <>>
 <GLOBAL SN-ANSWERED <>>
+<GLOBAL SN-VOICES-HEARD 0>
+<GLOBAL SN-COIN-CADENCE <>>
+<GLOBAL SN-SECOND-ANSWER <>>
 
 <ROUTINE SN-DO-CONTACT ()
  <COND (,SN-ISOLATED <TELL "The contact is still sitting on its notch. The old wire is isolated." CR>)
@@ -52,11 +55,52 @@
        (T <SETG SN-ANSWERED T>
         <TELL "A tap comes back before you even lift your glove. You send two taps, neither a stop signal. For the first time tonight the platform bell is quiet enough to hear yourself breathe." CR>)>>
 
+;"Only the occupied room advances the audible conversation. Zork's GOTO
+  does not send M-EXIT; a pending interrupt expires silently offstage.
+  Entry arms a fresh lead-in without replaying already heard fragments."
+<ROUTINE SN-WINDOW-F (RARG)
+ <COND (<AND <EQUAL? .RARG ,M-ENTER> ,LOOP-OBSERVED
+             <L? ,SN-VOICES-HEARD 2>>
+        <ENABLE <QUEUE I-SN-WINDOW 2>>)>
+ <RFALSE>>
+
+<ROUTINE I-SN-WINDOW ()
+ <COND (<OR <NOT <EQUAL? ,HERE ,SN-WINDOW>> <NOT ,LOOP-OBSERVED>
+            <G=? ,SN-VOICES-HEARD 2>>
+        <DISABLE <INT I-SN-WINDOW>> <RFALSE>)>
+ <SETG SN-VOICES-HEARD <+ ,SN-VOICES-HEARD 1>>
+ <COND (<EQUAL? ,SN-VOICES-HEARD 1>
+        <TELL CR "From the slit in the blind a child asks, “Will I need my penny again?”" CR>
+        <QUEUE I-SN-WINDOW 3>)
+       (T <TELL CR "A woman answers the child: “Leave it in the change pocket. The brass will sing for both of us.” Two notes sound against the sill. A pause keeps them apart." CR>
+          <DISABLE <INT I-SN-WINDOW>>)>
+ <RTRUE>>
+
+<ROUTINE SN-HEAR-COIN ()
+ <COND (<NOT ,LOOP-OBSERVED>
+        <TELL "The loop gives a dull click. If anything else is riding the rail, the gauge in the main station could tell you." CR>)
+       (,SN-COIN-CADENCE
+        <TELL "Again, a low note and a higher one. Leave a breath between them." CR>)
+       (T <SETG SN-COIN-CADENCE T>
+          <TELL "You put an ear close to the brass. A low note holds for a breath; a higher one follows. The sound travels toward the answer key in the old signal room." CR>)>>
+
+<ROUTINE SN-TAP-REPLY ()
+ <COND (<NOT ,SN-ANSWERED>
+        <TELL "You tap the casing. There is no return signal to listen for yet." CR>)
+       (<NOT ,SN-COIN-CADENCE>
+        <TELL "The brass gives one click and goes quiet. The answering notes pass too close together to tell apart. There was a coin wedged against the line in the change pocket." CR>)
+       (,SN-SECOND-ANSWER
+        <TELL "You leave the key quiet now. You have heard them both." CR>)
+       (T <SETG SN-SECOND-ANSWER T>
+          <TELL "You tap once, leave the breath you heard at the coin, and tap again. The driver answers on the low note. Then, on the high one, another hand answers. Neither tap asks you to move the berth." CR>)>>
+
 <ROUTINE SN-END-CODA ()
  <COND (,SN-ANSWERED <TELL "In the register you make a separate mark for the little answering signal, so the next operator won't mistake it for an echo." CR>)>
  <COND (<AND ,SN-HEATED <EQUAL? ,STATION-END 1>>
         <TELL "The warmed waiting room fills first. Someone puts both cups onto the same saucer so there is room on the table for a third." CR>)>
- <COND (,SN-NAMED <TELL "You leave the two copies of the register together with Nella's name facing up." CR>)>>
+ <COND (,SN-NAMED <TELL "You leave the two copies of the register together with Nella's name facing up." CR>)>
+ <COND (,SN-SECOND-ANSWER
+        <TELL "In the return log you leave room for the breath between the two notes. They belong to two people, not to one echo." CR>)>>
 
 <ROUTINE SN-NOTICE-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The reel carries the reader from the outer entrance to the first platform. Someone has spliced one turn of copper into the usual grey wire." CR>)
@@ -276,15 +320,23 @@
 
 <ROUTINE SN-BOXED-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The loop holds a coin stamped with this station's founding year. It is not part of the fare system." CR>)
-       (<VERB? RUB> <TELL "You polish it bright enough to read a name punched through the edge. Nella has travelled this route a long time." CR>)>>
+       (<VERB? RUB> <TELL "You polish it bright enough to read a name punched through the edge. Nella has travelled this route a long time." CR>)
+       (<VERB? LISTEN KNOCK> <SN-HEAR-COIN>)>>
 
 <ROUTINE SN-CURRENT-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "This key replies without granting access to the platforms. It was put there for emergency calls from inside an unstable section." CR>)
-       (<VERB? PUSH>  <SN-DO-ANSWER>)>>
+       (<VERB? PUSH>  <SN-DO-ANSWER>)
+       (<VERB? KNOCK> <SN-TAP-REPLY>)>>
 
 <ROUTINE SN-WINDOW-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The catch is an old screen control, not a window lock. Someone has set it so a person can speak without lifting anything up." CR>)
-       (<VERB? MOVE> <TELL "Behind it there is a low gap for talking to someone sitting down. It preserves privacy better than the main ticket wickets." CR>)>>
+       (<VERB? MOVE> <TELL "Behind it there is a low gap for talking to someone sitting down. It preserves privacy better than the main ticket wickets." CR>)
+       (<VERB? LISTEN>
+        <COND (<NOT ,LOOP-OBSERVED>
+               <TELL "The blind rustles. If someone were speaking on the other side, you'd hear them through the slit." CR>)
+              (<L? ,SN-VOICES-HEARD 2>
+               <TELL "The frame carries a low hum, like a low voice before you can make out the words." CR>)
+              (T <TELL "The voices have passed down the line. The wood still hums against your ear." CR>)>)>>
 
 <ROUTINE SN-STOOL-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The stool was designed to face the door or the desk. In one direction its spindle locks where somebody made a hand stop." CR>)
@@ -667,11 +719,15 @@
  (<EQUAL? ,HERE ,SN-BOXED>
   <CHOICE "station.annex.boxed.examine" "Examine the station coin" "examine station coin" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.boxed.act" "Rub the station coin" "rub station coin" ,CHOICE-INTERACT 60>
+  <COND (<AND ,LOOP-OBSERVED <NOT ,SN-COIN-CADENCE>>
+         <CHOICE "station.annex.boxed.listen" "Listen to the coin's return signal" "listen to station coin" ,CHOICE-INTERACT 65>)>
   <CHOICE "station.annex.boxed.west" "Go to Marker Rail" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.boxed.south" "Go to Old Signal Room" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,SN-CURRENT>
   <CHOICE "station.annex.current.examine" "Examine the answer key" "examine answer key" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.current.act" "Push the answer key" "push answer key" ,CHOICE-INTERACT 60>
+  <COND (<AND ,SN-ANSWERED ,SN-COIN-CADENCE <NOT ,SN-SECOND-ANSWER>>
+         <CHOICE "station.annex.current.tap" "Answer in the coin's rhythm" "knock on answer key" ,CHOICE-INTERACT 65>)>
   <CHOICE "station.annex.current.north" "Go to Change Pocket" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.current.south" "Go to Upper Return" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.current.east" "Go to Above the Old Berth" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)

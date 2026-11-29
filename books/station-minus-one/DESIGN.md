@@ -35,3 +35,23 @@ Infocom reference: the kitchen/window and cellar/slide exchanges in Zork I
 teach place through a failed act and give asymmetric clues without requiring
 a modal puzzle UI. The older station adapts that use of small physical
 changes; it does not copy any room or solution.
+
+## At the Second Shift Window
+
+After a verified train reading, entering the window room arms a two-fragment
+conversation. One ordinary turn in the room catches a child's voice; a few
+turns later a reply points to a mundane object in the old signal walk.
+Leaving doesn't consume unheard dialogue. On re-entry only the next fragment
+is armed; both stop after being heard. Companion menu queries are read-only.
+
+The coin's reply and the answer-key experiment can be discovered without
+hearing either fragment. The latter only refines an already successful
+acknowledgement; it changes a line in the operator's report, not the berth
+or the available endings. There is no countdown or penalty for missing it.
+
+This borrows the room-scoped interruption of Beyond Zork's
+[`I-BANDITS`](../../infocom/beyondzork/events.zil#L802), not its dialogue,
+chance roll or endless mutters. The room queues the event on `M-ENTER`.
+Zork's clock drops pending lines silently if the listener has left. Since
+the room gains an action routine and queued callback, this revision has
+its own raw snapshot layout; command-based reader saves can still replay.

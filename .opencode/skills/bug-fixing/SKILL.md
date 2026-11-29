@@ -40,7 +40,7 @@ Before trusting a green ZIL regression, audit its oracle: run the player command
 | Hyphenated compound not registered | Add exact hyphenated spelling to `SYNONYM`: `(SYNONYM WINE-CABINET CABINET)` |
 | Object ID used as noun but no SYNONYM | `(SYNONYM CANDLESTICK)` — the ID alone is not parser vocabulary |
 | Two objects in scope share DESC or SYNONYM | Give one a different `DESC` or add distinguishing `ADJECTIVE` |
-| Verb not registered in SYNTAX | Search `infocom/zork1/syntax.zil`; if absent, add `(SYNTAX SEARCH ... = V-SEARCH)` in actions.zil |
+| Verb not registered in SYNTAX | Check `zork/syntax.zil` and `zork/extra-syntax.zil`; add only genuinely missing forms in the book and test neighboring syntax |
 | ACTION routine mentions a noun with no corresponding object | Create the object or rephrase the TELL text |
 
 ### Object / Container
@@ -64,7 +64,7 @@ Before trusting a green ZIL regression, audit its oracle: run the player command
 
 **Bug symptoms:** A room or object description names a thing that should be found by examining ("A small brass key lies among the scattered papers"). A closed or cluttered container lists its contents at a glance. A description quotes a label or states a conclusion. A moved object's `LDESC` repeats its examine text. Companion choices offer `TAKE` for something not yet found.
 
-**Fix:** Apply "Withholding What Must Be Examined" in `docs/WRITING_ADVENTURES.md`: `INVISIBLE` plus a reveal in the hiding place's `ACTION`, or no `OPENBIT` until the container is examined; move quoted text and deductions into `EXAMINE`/`READ`; shorten the `LDESC` to presence. Then **audit every other object in every book** for the same pattern (search the `.zil` for *among*, *under*, *beneath*, *behind*, *inside*, *tucked*, *glints*, *reads*, *label*) — one found case means the pattern was not checked. Regression: `LOOK` does not name it, `TAKE` fails before discovery, the reveal names it, `LOOK` then does.
+**Fix:** Apply "Withholding What Must Be Examined" in `docs/WRITING_ADVENTURES.md`: `INVISIBLE` plus a reveal in the hiding place's `ACTION`, or no `OPENBIT` until the container is examined; move quoted text and deductions into `EXAMINE`/`READ`; shorten the `LDESC` to presence. Then check other uses of the same pattern within the affected scope (search the `.zil` for *among*, *under*, *beneath*, *behind*, *inside*, *tucked*, *glints*, *reads*, *label*); expand to other books when the root cause is shared. Regression: `LOOK` does not name it, `TAKE` fails before discovery, the reveal names it, `LOOK` then does.
 
 ### Action Dispatch / Silent Commands
 
@@ -117,7 +117,7 @@ Before trusting a green ZIL regression, audit its oracle: run the player command
 | Topic object doesn't exist or not in scope | Create topic as GLOBAL-OBJECT or ensure it's accessible |
 | Topic exists in `LOCAL-GLOBALS` but room omits it from `GLOBAL` | Add it to every room where the conversation can occur, then test through `ASK/TELL ... ABOUT ...` |
 | Missing ACTORBIT | Add `ACTORBIT` to NPC flags |
-| NPC has only one response — no state awareness | Add at least 3 states: first encounter, after progress, after key event |
+| NPC has only one response — no state awareness | Compare before and after the story event the character would actually notice; revise a line or behavior only where their response should change |
 | NPC-given item can be TAKEn before gift | Guard TAKE handler with a flag check |
 | NPC movement daemon doesn't stop after win | Guard with `<NOT ,GAME-WON>` |
 

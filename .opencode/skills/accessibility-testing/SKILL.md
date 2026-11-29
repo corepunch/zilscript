@@ -15,7 +15,7 @@ If the target audience is absent or vague, record that as a product-definition f
 
 ## Required Personas
 
-Run each persona from a fresh save and keep their knowledge separate:
+For a full review, run each persona from a fresh save. Use separate unspoiled readers to claim independent discovery; when a reader is reused, disclose shared knowledge and treat later runs as targeted stress tests:
 
 1. **Target novice:** Fits the declared audience but has little parser-fiction experience.
 2. **Target regular:** Fits the audience and understands common text-adventure conventions.
@@ -69,7 +69,7 @@ Stable functional failures should be documented for inclusion in the unified QA 
 
 ## Output
 
-Create `<game-name>-accessibility-review.md` with:
+Return the following as the access section of the unified report, or a standalone review when requested:
 
 - declared audience and assumptions;
 - persona session summaries and stall points;
@@ -80,7 +80,7 @@ Create `<game-name>-accessibility-review.md` with:
 
 ## Acceptance Checks
 
-- At least the three required personas used independent fresh saves.
+- Full reviews exercised the three lenses from separate saves and disclosed shared reader knowledge.
 - The target novice was not granted walkthrough knowledge.
 - “Accessible” was not used as a synonym for trivial difficulty.
 - Essential-information, timing, transcript, keyboard, memory, recovery, and hint behavior were all considered.
