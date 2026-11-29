@@ -1,6 +1,7 @@
 # Architecture Overview
 
 For the shared Zork base and book-local mechanics, see [Adventure packages](docs/ADVENTURE-PACKAGES.md).
+For story structure, scene dependencies, and where to edit each title, start with the [Book Navigator](docs/BOOK-NAVIGATOR.md).
 
 This repository is a Lua implementation of a ZIL toolchain and runtime for Infocom-style text adventures. It has two main responsibilities:
 
