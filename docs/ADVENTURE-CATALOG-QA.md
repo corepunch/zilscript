@@ -1,8 +1,9 @@
 # Expanded catalog: playtest evidence
 
-All 15 original stories retain one `dungeon.zil` and the existing Zork
-parser. These are separate story maps and puzzle routines, not a new
-system shared across books. Imported Infocom titles are unchanged.
+All 15 stories use the existing Zork parser. Meridian splits world sources
+by Beyond Zork role; the other books use `dungeon.zil` and `actions.zil`.
+See the [book architecture navigator](BOOK-NAVIGATOR.md) for where those
+story maps and routines live. Imported Infocom titles are not edited here.
 
 We used Zork I's geographically linked rooms, named physical obstructions
 and tool reuse; Beyond Zork's environmental alternatives; Planetfall's

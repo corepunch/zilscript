@@ -4,6 +4,8 @@ Start with [ARCHITECTURE.md](ARCHITECTURE.md). It is the canonical high-level su
 
 ## Fast Orientation
 
+For a book edit, start with the [book architecture navigator](docs/BOOK-NAVIGATOR.md) and the title’s `BOOK-MAP.md`. The walkthrough is the separate record of player commands.
+
 - Entry point for interactive play: [main.lua](main.lua)
 - Loader and require integration: [zilscript/base.lua](zilscript/base.lua) and [zilscript/init.lua](zilscript/init.lua)
 - Runtime environment and module execution: [zilscript/runtime.lua](zilscript/runtime.lua)
