@@ -438,6 +438,12 @@ topics. Do not restrict this to puzzle objects or the walkthrough's nouns.
   carried objects. Test every alias on its own, every adjective with a noun,
   and literal multiword phrases copied from the prose. Assert the resolved
   object, not merely that the word exists or some output was printed.
+- The Zork dictionary normally uses the first six characters of a word, and
+  its entries have only two value slots. Adding a verb synonym can clobber an
+  existing modifier even if its spelling is identical, as with `HAND` in
+  `TURN HAND PUMP`. Test the literal object phrase and the synonym in verb
+  position. The classic library's `VOC-EXACT-FIRST "hand" "give"` keeps the
+  modifier intact and resolves the alias only at the start of the input.
 - Exercise discovery, inventory, changed states and NPC topics in real scope.
   An isolated vocabulary probe does not prove discovery or puzzle behavior.
   Retain an EXAMINE → described phrase → actual action regression, and test

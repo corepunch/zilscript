@@ -1,7 +1,10 @@
 -- Story and companion regressions.
 local Walk = require("tests.story_walk")
-local paths = {"choose spider spider-man", "take copper coil", "north", "use shield relay", "north", "north",
-       "pull hand winch", "north", "examine market scales", "take brass clapper", "west", "inventory",
+local paths = {"choose spider spider-man", "take copper coil",
+       {"hand copper coil to magneto", expect = "refuses it politely"},
+       {"give copper coil to magneto", expect = "refuses it politely"},
+       "north", "use shield relay", "north", "north",
+       {"pull hand winch", expect = "winds the skiff up"}, "north", "examine market scales", "take brass clapper", "west", "inventory",
        "put brass clapper in village bell", "pull village bell", "east", "north", "north"}
 local route = paths
 do
