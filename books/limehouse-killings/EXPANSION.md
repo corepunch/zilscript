@@ -35,3 +35,28 @@ the existing accusation through to the enriched arrest. The authored world
 has 74 rooms and 157 adventure object declarations, excluding the two
 internal quotation tokens. A newer VM layout guards the old raw snapshot
 addresses. The original case still accepts its established command sequence.
+
+## The covered crescent
+
+Eight additional rooms between the Lower Wall and Women's Landing let the
+player approach Nell Baines either around the newspaper artist's window or
+down the Lamp Steps and behind the wall. The far window sees the witness,
+but cannot reach the blind. The pole in Cloth Recess lowers the actual
+canvas far enough to leave boots visible and faces hidden. Walking the loop
+doesn't depend on its state.
+
+Nell already signed the sealed statement at Common Table. She can refuse
+to repeat it in view of the window, or explain why a gloved hand did not
+identify a gentleman once the blind is lowered. Kit can describe the
+approach with or without a face in the sketch; he refuses to copy the
+signed statement. Giving it to Nell leaves it in the player's hands.
+Raising the blind again restores exposure, not ignorance of the private
+conversation. The published proof still comes from the old witness box on
+Delivery Stair, without obliging the player or the witness to have this
+conversation.
+
+The covered crescent tests both ways round, the actual state of the blind,
+misplaced attempts at access and disclosure, two raw restores, and the
+original statement filing after the new episode. See
+[test_walkthrough_crescent.lua](test/test_walkthrough_crescent.lua)
+and [test-object-crescent-blind.zil](test/test-object-crescent-blind.zil).

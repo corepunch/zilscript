@@ -191,8 +191,8 @@
 
 <ROOM BWX-DISPATCH-YARD
  (IN ROOMS) (DESC "Dispatch Yard") (FLAGS RLANDBIT ONBIT)
- (LDESC "An old bus stop stands in a yard of broken paving. The passenger board has a column for anyone who needs a hand. The cistern is north and the repair shop south.")
- (NORTH TO BWX-RAIN-CISTERN) (SOUTH TO WORKSHOP)>
+ (LDESC "An old bus stop stands in a yard of broken paving. The passenger board has a column for anyone who needs a hand. The cistern is north and the repair shop south. An arch made of two different sorts of brick leads east.")
+ (NORTH TO BWX-RAIN-CISTERN) (SOUTH TO WORKSHOP) (EAST TO BW-PARCEL-ARCH)>
 
 <ROOM BWX-RAIN-CISTERN
  (IN ROOMS) (DESC "Rain Cistern") (FLAGS RLANDBIT ONBIT)
@@ -231,8 +231,8 @@
 
 <ROOM BWX-COMMONS
  (IN ROOMS) (DESC "The Village Commons") (FLAGS RLANDBIT ONBIT)
- (LDESC "A family board stands where four pieces of roadway meet. Someone has rubbed out the word STRANGERS. The village is south, the ridge path north, and the canal path east. The signal determines which path the dispatch crew can reach.")
- (SOUTH TO VILLAGE) (NORTH PER BW-RIDGE-PATH) (EAST PER BW-CANAL-PATH)>
+ (LDESC "A family board stands where four pieces of roadway meet. Someone has rubbed out the word STRANGERS. The village is south, the ridge path north, and the canal path east. A gap behind a short bench leads west. The signal determines which path the dispatch crew can reach.")
+ (SOUTH TO VILLAGE) (NORTH PER BW-RIDGE-PATH) (EAST PER BW-CANAL-PATH) (WEST TO BW-SHORT-BENCH)>
 
 <ROOM BWX-MILL-WALK
  (IN ROOMS) (DESC "Mill Walk") (FLAGS RLANDBIT ONBIT)
@@ -832,3 +832,77 @@
 <OBJECT BWD-SAMPLE
  (IN BWD-CHEST-PROP) (DESC "blank strip") (SYNONYM STRIP SAMPLE) (ADJECTIVE BLANK PRINTED)
  (SIZE 1) (FLAGS TAKEBIT READBIT) (DESCFCN BWD-SAMPLE-DESC) (ACTION BWD-SAMPLE-F)>
+
+;"A borrowed horse on the old parcel shelf."
+
+<ROOM BW-PARCEL-ARCH (IN ROOMS) (DESC "Parcel Arch") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BWX-DISPATCH-YARD) (EAST TO BW-COUNTER-SHELF) (DOWN TO BW-LOAN-STAIRS)
+ (LDESC "The two halves of the old station don't agree about where a passage ought to end. Someone has set a small parcel scale over the join. The dispatch yard is west. The old parcel shelf is east, and loan stairs go down beneath it.")>
+
+<ROOM BW-COUNTER-SHELF (IN ROOMS) (DESC "Counter Shelf") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BW-PARCEL-ARCH) (EAST TO BW-TAG-PASSAGE) (DOWN TO BW-RETURN-TRAY)
+ (ACTION BW-COUNTER-SHELF-F)>
+
+<ROOM BW-LOAN-STAIRS (IN ROOMS) (DESC "Loan Stairs") (FLAGS RLANDBIT ONBIT)
+ (UP TO BW-PARCEL-ARCH) (EAST TO BW-RETURN-TRAY)
+ (LDESC "The station wall is from a seaside town. One stair still smells of wet salt, though there isn't so much as a puddle in the room. A painted arrow points east along the steps to the return tray. The parcel arch is up.")>
+
+<ROOM BW-RETURN-TRAY (IN ROOMS) (DESC "Return Tray") (FLAGS RLANDBIT ONBIT)
+ (UP TO BW-COUNTER-SHELF) (WEST TO BW-LOAN-STAIRS) (EAST TO BW-SHORT-BENCH)
+ (LDESC "The underside of the shelf is faced with felt to quiet dropped parcels. A return tray sticks out below it. On the wall beside the tray is a thick wooden slider. The counter shelf is up, the loan stairs west and the short bench east.")>
+
+<ROOM BW-TAG-PASSAGE (IN ROOMS) (DESC "Tag Passage") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BW-COUNTER-SHELF) (SOUTH TO BW-SHORT-BENCH)
+ (LDESC "People once fitted their claim tags into a row of brass clips. Now somebody has left a row of names here for families to read from the bench. The counter shelf is west and the short bench south.")>
+
+<ROOM BW-SHORT-BENCH (IN ROOMS) (DESC "Short Bench") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BW-TAG-PASSAGE) (WEST TO BW-RETURN-TRAY) (EAST TO BWX-COMMONS)
+ (ACTION BW-SHORT-BENCH-F)>
+
+<OBJECT BW-PARCEL-SCALE (IN BW-PARCEL-ARCH) (DESC "parcel scale")
+ (SYNONYM SCALE SCALES PAN) (ADJECTIVE PARCEL STATION)
+ (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 20) (ACTION BW-PARCEL-SCALE-F)>
+
+<OBJECT BW-PARCEL-WEIGHT (IN BW-PARCEL-SCALE) (DESC "iron parcel weight")
+ (SYNONYM WEIGHT BLOCK) (ADJECTIVE IRON PARCEL)
+ (SIZE 2) (FLAGS TAKEBIT)
+ (INTERACTIONS "PUT:BW-HATCH-DISH;PUT-ON:BW-HATCH-DISH;PUT-ON:BW-PARCEL-SCALE")
+ (ACTION BW-PARCEL-WEIGHT-F)>
+
+<OBJECT BW-PARCEL-HATCH (IN BW-COUNTER-SHELF) (DESC "parcel hatch")
+ (SYNONYM HATCH GRILLE GRATE) (ADJECTIVE PARCEL BARRED)
+ (FLAGS NDESCBIT CONTBIT SEARCHBIT TRANSBIT DOORBIT) (CAPACITY 8)
+ (ACTION BW-PARCEL-HATCH-F)>
+
+<OBJECT BW-HATCH-DISH (IN BW-COUNTER-SHELF) (DESC "shallow dish")
+ (SYNONYM DISH SAUCER) (ADJECTIVE SHALLOW BRASS)
+ (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 10) (ACTION BW-HATCH-DISH-F)>
+
+<OBJECT BW-TIN-HORSE (IN BW-PARCEL-HATCH) (DESC "tin horse")
+ (SYNONYM HORSE TOY PONY) (ADJECTIVE TIN WHEELED BORROWED)
+ (FLAGS TAKEBIT) (SIZE 2) (INTERACTIONS "GIVE:BW-TAVI") (ACTION BW-TIN-HORSE-F)>
+
+<OBJECT BW-PARCEL-TRAY (IN BW-RETURN-TRAY) (DESC "return tray")
+ (SYNONYM TRAY) (ADJECTIVE RETURN FELT)
+ (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 12)
+ (ACTION BW-PARCEL-TRAY-F)>
+
+<OBJECT BW-PARCEL-SLIDER (IN BW-RETURN-TRAY) (DESC "wooden slider")
+ (SYNONYM SLIDER BOARD) (ADJECTIVE WOODEN RETURN)
+ (FLAGS NDESCBIT) (ACTION BW-PARCEL-SLIDER-F)>
+
+<OBJECT BW-LOAN-ARROW (IN BW-LOAN-STAIRS) (DESC "painted arrow")
+ (SYNONYM ARROW) (ADJECTIVE PAINTED BLUE)
+ (FLAGS NDESCBIT READBIT) (ACTION BW-LOAN-ARROW-F)>
+
+<OBJECT BW-CLAIM-CLIPS (IN BW-TAG-PASSAGE) (DESC "claim clips")
+ (SYNONYM CLIPS NAMES TAGS) (ADJECTIVE CLAIM BRASS)
+ (FLAGS NDESCBIT PLURALBIT READBIT) (ACTION BW-CLAIM-CLIPS-F)>
+
+<OBJECT BW-TAVI (IN BW-SHORT-BENCH) (DESC "Tavi")
+ (SYNONYM TAVI CHILD BOY) (ADJECTIVE WAITING)
+ (FLAGS NDESCBIT ACTORBIT) (INTERACTIONS "GIVE:BW-TIN-HORSE") (ACTION BW-TAVI-F)>
+
+<OBJECT BW-TAVI-BENCH (IN BW-SHORT-BENCH) (DESC "waiting bench")
+ (SYNONYM BENCH SEAT) (ADJECTIVE WAITING SHORT)
+ (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 10) (ACTION BW-TAVI-BENCH-F)>

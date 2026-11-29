@@ -1,7 +1,7 @@
 The Last Door of Battleworld
 ============================
 
-70 playable rooms; 90 objects exercised through the parser (54 with two or more verbs).
+76 playable rooms; 101 objects exercised through the parser (63 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 The transcript uses test dice where the story has checks; live rolls can differ.
@@ -101,7 +101,8 @@ socket up to the tower. The market is west and the dispatch yard north.
 
 > north
 An old bus stop stands in a yard of broken paving. The passenger board has a column
-for anyone who needs a hand. The cistern is north and the repair shop south.
+for anyone who needs a hand. The cistern is north and the repair shop south. An arch
+made of two different sorts of brick leads east.
 
 > read passenger board
 The skiff passengers are all on the board. One of them, Ren, has asked to stay beside
@@ -188,8 +189,9 @@ A blue flag is up. People are gathering for Mill Walk.
 
 > north
 A family board stands where four pieces of roadway meet. Someone has rubbed out the
-word STRANGERS. The village is south, the ridge path north, and the canal path east.
-The signal determines which path the dispatch crew can reach.
+word STRANGERS. The village is south, the ridge path north, and the canal path east. A
+gap behind a short bench leads west. The signal determines which path the dispatch
+crew can reach.
 
 > read family board
 You match the families to the names from the passenger board. Ren has drawn a loop
@@ -265,6 +267,27 @@ passengers are already finding their way home.
 
 THE END: THE LAST DOOR STAYS OPEN
 Health 120 of 120, Karma 100.
+
+PLAYTEST EXCERPT: The parcel shelf from above
+---------------------------------------------
+This excerpt starts in Counter Shelf, not at the start of a new game.
+
+> open hatch
+You lift a corner, but the full weight of the shutter comes back at you. Fit the iron
+parcel weight into the dish to counter it.
+
+> examine dish
+The dish has a square recess, polished in exactly the shape of the old parcel weight.
+
+> put weight on dish
+The raised square fits the dish. It lowers a little, taking up the slack in the hatch
+arm.
+
+> open hatch
+The dish sinks and the hatch lifts clear. The opening is wide enough for both hands.
+
+> take weight
+Close the hatch first. It will drop hard if you lift the weight now.
 
 ROOM SAMPLER
 ------------
@@ -350,7 +373,8 @@ Dispatch Yard
 ~~~~~~~~~~~~~
 > north
 An old bus stop stands in a yard of broken paving. The passenger board has a column
-for anyone who needs a hand. The cistern is north and the repair shop south.
+for anyone who needs a hand. The cistern is north and the repair shop south. An arch
+made of two different sorts of brick leads east.
 
 > read passenger board
 The skiff passengers are all on the board. One of them, Ren, has asked to stay beside
@@ -426,8 +450,9 @@ The Village Commons
 ~~~~~~~~~~~~~~~~~~~
 > north
 A family board stands where four pieces of roadway meet. Someone has rubbed out the
-word STRANGERS. The village is south, the ridge path north, and the canal path east.
-The signal determines which path the dispatch crew can reach.
+word STRANGERS. The village is south, the ridge path north, and the canal path east. A
+gap behind a short bench leads west. The signal determines which path the dispatch
+crew can reach.
 
 > read family board
 You match the families to the names from the passenger board. Ren has drawn a loop
@@ -966,11 +991,79 @@ gallery is south and the return station east.
 Doom planned to steal the power that Galactus drained from Battleworld. The drawing
 shows a way to send it back: turn the lever to RETURN.
 
+Parcel Arch
+~~~~~~~~~~~
+> east
+The two halves of the old station don't agree about where a passage ought to end.
+Someone has set a small parcel scale over the join. The dispatch yard is west. The old
+parcel shelf is east, and loan stairs go down beneath it.
+Sitting on the parcel scale is:
+  An iron parcel weight
+
+Counter Shelf
+~~~~~~~~~~~~~
+> east
+A barred parcel hatch is built into the height of the old counter. Its hinge is linked
+to a shallow dish on a sliding arm. A tin horse has rolled in far enough that one
+wheel still catches the light. The parcel arch is west. A passage lined with claim
+tags is east. A short stair goes down to the return tray.
+The parcel hatch contains:
+  A tin horse
+
+> examine horse
+One wheel was mended with a loop of wire. Two different hands painted the mane: one
+neat streak and three little dabs over the edge.
+
+Tag Passage
+~~~~~~~~~~~
+> east
+People once fitted their claim tags into a row of brass clips. Now somebody has left a
+row of names here for families to read from the bench. The counter shelf is west and
+the short bench south.
+
+> read claim clips
+Below one place in the list, someone has added a little horse with four uneven legs.
+The name beside it is TAVI. An arrow points down the passage toward the bench.
+
+Short Bench
+~~~~~~~~~~~
+> south
+The short bench was meant for two people and a parcel. Tavi sits at one end with his
+coat folded on his lap. He won't put it on yet. The village commons is east, the old
+tags north, and the return tray west.
+
+> examine horse
+One wheel was mended with a loop of wire. Two different hands painted the mane: one
+neat streak and three little dabs over the edge.
+
+Return Tray
+~~~~~~~~~~~
+> down
+The underside of the shelf is faced with felt to quiet dropped parcels. A return tray
+sticks out below it. On the wall beside the tray is a thick wooden slider. The counter
+shelf is up, the loan stairs west and the short bench east.
+
+> examine slider
+The slider runs the length of the shelf. Pulling it toward you tips the high parcel
+bed into the return tray.
+
+Loan Stairs
+~~~~~~~~~~~
+> west
+The station wall is from a seaside town. One stair still smells of wet salt, though
+there isn't so much as a puddle in the room. A painted arrow points east along the
+steps to the return tray. The parcel arch is up.
+
+> read arrow
+The arrow is painted on the underside of each tread so a person coming down with a
+parcel can read it. Under the point: RETURNS.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/last-door-of-battleworld/test/test_walkthrough_battleworld.lua
   books/last-door-of-battleworld/test/test_walkthrough_districts.lua
   books/last-door-of-battleworld/test/test_walkthrough_early.lua
   books/last-door-of-battleworld/test/test_walkthrough_evacuation.lua
+  books/last-door-of-battleworld/test/test_walkthrough_parcel_shelf.lua
   books/last-door-of-battleworld/test/test_walkthrough_reading_pace.lua
   books/last-door-of-battleworld/test/test_walkthrough_rescue_feedback.lua
   books/last-door-of-battleworld/test/test_walkthrough_story.lua

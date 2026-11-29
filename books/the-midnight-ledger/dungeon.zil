@@ -227,8 +227,8 @@
  (ACTION LDG-CREW-3-FIX-F)>
 
 <ROOM LDG-CREW-4 (IN ROOMS) (DESC "Break Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "One accordion shelf spreads the width of the break room so nobody can lean over an opened page unseen. Ways lead west to Laundry Steps and north to Window by the Bell.")
- (WEST TO LDG-CREW-3) (NORTH TO LDG-CREW-5)>
+ (LDESC "One accordion shelf spreads the width of the break room so nobody can lean over an opened page unseen. Ways lead west to Laundry Steps and north to Window by the Bell. A narrow door leads east to the witness passage.")
+ (WEST TO LDG-CREW-3) (NORTH TO LDG-CREW-5) (EAST TO LDG-WITNESS-DOOR)>
 <OBJECT LDG-CREW-4-FIX (IN LDG-CREW-4) (DESC "accordion shelf")
  (SYNONYM SHELF ACCORDION) (ADJECTIVE ACCORDION PAPER) (FLAGS NDESCBIT CONTBIT)
  (ACTION LDG-CREW-4-FIX-F)>
@@ -384,8 +384,8 @@
  (ACTION LDG-FILE-6-FIX-F)>
 
 <ROOM LDG-FILE-7 (IN ROOMS) (DESC "Window Seat Archive") (FLAGS RLANDBIT ONBIT)
- (LDESC "Four private ticks on the cabinet tally end against a grin of missing veneer. Ways lead up to Binder's Shelf and north to Faded Bench.")
- (UP TO LDG-FILE-6) (NORTH TO LDG-FILE-8)>
+ (LDESC "Four private ticks on the cabinet tally end against a grin of missing veneer. Ways lead up to Binder's Shelf and north to Faded Bench. A low passage leads east to the copy hatch.")
+ (UP TO LDG-FILE-6) (NORTH TO LDG-FILE-8) (EAST TO LDG-COPY-HATCH)>
 <OBJECT LDG-FILE-7-FIX (IN LDG-FILE-7) (DESC "cabinet tally")
  (SYNONYM TALLY TICKS) (ADJECTIVE CABINET PRIVATE) (FLAGS NDESCBIT)
  (ACTION LDG-FILE-7-FIX-F)>
@@ -601,3 +601,55 @@
 <OBJECT LDG-DAWN-9-FIX (IN LDG-DAWN-9) (DESC "dawn shutter")
  (SYNONYM SHUTTER GATE) (ADJECTIVE DAWN THIN) (FLAGS NDESCBIT CONTBIT)
  (ACTION LDG-DAWN-9-FIX-F)>
+
+;"Witness passage. The same wall can be walked around from either old district."
+<ROOM LDG-WITNESS-DOOR (IN ROOMS) (DESC "Witness Door") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Handprints have worn a dark band into the wall at the height of a small person's shoulder. A pin by the door holds a notice nobody took down when the shift changed. The break room is west. You can follow the handprints north to the lookout.")
+ (WEST TO LDG-CREW-4) (NORTH TO LDG-WITNESS-LOOKOUT)>
+<OBJECT LDG-WITNESS-NOTICE (IN LDG-WITNESS-DOOR) (DESC "door notice")
+ (SYNONYM NOTICE PIN) (ADJECTIVE DOOR PINNED) (FLAGS NDESCBIT READBIT)
+ (ACTION LDG-WITNESS-NOTICE-F)>
+
+<ROOM LDG-WITNESS-LOOKOUT (IN ROOMS) (DESC "Witness Lookout") (FLAGS RLANDBIT ONBIT) (GLOBAL LDG-WITNESS-SLOT)
+ (ACTION LDG-WITNESS-LOOKOUT-F)
+ (SOUTH TO LDG-WITNESS-DOOR) (EAST TO LDG-DAMP-TURN)>
+<OBJECT LDG-WITNESS-SLOT (IN LOCAL-GLOBALS) (DESC "sight slot")
+ (SYNONYM SLOT APERTURE SLIT) (ADJECTIVE SIGHT NARROW) (FLAGS NDESCBIT)
+ (ACTION LDG-WITNESS-SLOT-F)>
+<OBJECT LDG-NELL (IN LDG-WITNESS-LOOKOUT) (DESC "Nell")
+ (SYNONYM NELL RUNNER GIRL) (ADJECTIVE JUNIOR) (FLAGS NDESCBIT ACTORBIT)
+ (ACTION LDG-NELL-F)>
+<OBJECT LDG-INITIAL-SLIP (IN LDG-WITNESS-LOOKOUT) (DESC "draft statement")
+ (SYNONYM DRAFT STATEMENT) (ADJECTIVE UNSIGNED DRAFT) (FLAGS NDESCBIT READBIT)
+ (ACTION LDG-INITIAL-SLIP-F)>
+
+<ROOM LDG-DAMP-TURN (IN ROOMS) (DESC "Damp Turn") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The wall turns here; the varnish stops where two wet doorframes meet. The lookout is west, and a set of shoe-scraped treads leads down behind the wall.")
+ (WEST TO LDG-WITNESS-LOOKOUT) (DOWN TO LDG-SHIFT-STAIR)>
+<OBJECT LDG-VARNISH (IN LDG-DAMP-TURN) (DESC "rust streak")
+ (SYNONYM STREAK STAIN VARNISH) (ADJECTIVE RUST ORANGE) (FLAGS NDESCBIT)
+ (ACTION LDG-VARNISH-F)>
+
+<ROOM LDG-SHIFT-STAIR (IN ROOMS) (DESC "Shift Stair") (FLAGS RLANDBIT ONBIT) (GLOBAL LDG-WITNESS-SLOT)
+ (LDESC "Two steps have a polished stripe along the outside edge. Over the stripe someone has fitted a short handrail, much lower than an adult needs. The turn is up; the airing bay is east.")
+ (UP TO LDG-DAMP-TURN) (EAST TO LDG-AIRING-BAY)>
+<OBJECT LDG-WITNESS-RAIL (IN LDG-SHIFT-STAIR) (DESC "low handrail")
+ (SYNONYM HANDRAIL RAIL STRIPE) (ADJECTIVE LOW SHORT) (FLAGS NDESCBIT)
+ (ACTION LDG-WITNESS-RAIL-F)>
+
+<ROOM LDG-AIRING-BAY (IN ROOMS) (DESC "Airing Bay") (FLAGS RLANDBIT ONBIT)
+ (ACTION LDG-AIRING-BAY-F)
+ (WEST TO LDG-SHIFT-STAIR) (NORTH TO LDG-COPY-HATCH)>
+<OBJECT LDG-AIRING-ARM (IN LDG-AIRING-BAY) (DESC "swinging rack")
+ (SYNONYM RACK ARM PEG SLEEVE COVER) (ADJECTIVE SWINGING DRYING GREY) (FLAGS NDESCBIT)
+ (ACTION LDG-AIRING-ARM-F)>
+
+<ROOM LDG-COPY-HATCH (IN ROOMS) (DESC "Copy Hatch") (FLAGS RLANDBIT ONBIT)
+ (ACTION LDG-COPY-HATCH-F)
+ (SOUTH TO LDG-AIRING-BAY) (WEST TO LDG-FILE-7)>
+<OBJECT LDG-COPY-LEDGE (IN LDG-COPY-HATCH) (DESC "copy ledge")
+ (SYNONYM LEDGE HATCH SILL) (ADJECTIVE COPY STONE) (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT)
+ (ACTION LDG-COPY-LEDGE-F)>
+<OBJECT LDG-NELL-COPY (IN LDG-COPY-HATCH) (DESC "corrected witness copy")
+ (SYNONYM COPY ACCOUNT) (ADJECTIVE CORRECTED WITNESS FOLDED) (FLAGS TAKEBIT READBIT INVISIBLE)
+ (ACTION LDG-NELL-COPY-F)>

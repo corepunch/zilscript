@@ -1479,6 +1479,8 @@
                       <TELL "You read her the missing connection on the survey. If the next caller needs to put a boat in, the crew will have an honest chart this time." CR>)>
                <COND (,WT-SIGNED
                       <TELL "Noor repeats Elin Reed's name and spells it back for the log. The report no longer says 'unidentified second worker.'" CR>)>
+               <COND (<AND ,WT-BOARD-ASHORE <WT-BOARD-VISIBLE?>>
+                      <TELL "You tell Noor about the plain tally at the quay. She writes 'ashore' on a separate line, then leaves a space beside it for a name." CR>)>
                <TELL "CASE CLOSED" CR> <FINISH>)>
         <RTRUE>)
        (<VERB? TAKE TOUCH> <TELL "The telephone is bolted to the landing wall." CR>)>>
@@ -1526,3 +1528,109 @@
         <CHOICE "landing.survey" "Follow the old survey stairs down" "down" ,CHOICE-INVESTIGATE 75>
         <CHOICE "landing.signal" "Climb to the exterior signal shelter" "up" ,CHOICE-INVESTIGATE 73>)
        (T <WT-DISTRICT-CHOICES>)>>
+
+;"The two sides of the landing. A public status is reversible and never
+  supplies evidence. Physical mounting and orientation are separate."
+<GLOBAL WT-BOARD-ASHORE <>>
+
+<SYNTAX HANG OBJECT (HELD HAVE) ON OBJECT = V-PUT-ON>
+
+<ROUTINE WT-BOARD-VISIBLE? ()
+ <IN? ,WT-TALLY-BOARD ,WT-TALLY-HOOKS>>
+
+<ROUTINE WT-BOARD-READING ()
+ <COND (,WT-BOARD-ASHORE <TELL "ASHORE">)
+       (T <TELL "WAITING">)>
+ <RTRUE>>
+
+<ROUTINE WT-UPDATE-QUAY ()
+ <COND (<AND ,WT-BOARD-ASHORE <WT-BOARD-VISIBLE?>>
+        <MOVE ,WT-RISA ,WT-CUP-STEP>)
+       (T <MOVE ,WT-RISA ,WT-QUAY-TURN>)>
+ <RTRUE>>
+
+<ROUTINE WT-QUAY-ROPE-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The rope was dried in loose coils so it will still bend when someone takes hold of it with cold hands." CR>)
+       (<VERB? MOVE PULL TAKE>
+        <TELL "The working length still ties off the platform. Leave that loose end for the next person." CR>)>>
+
+<ROUTINE WT-BOARD-SHELF-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <COND (<IN? ,WT-TALLY-BOARD ,WT-PEG-SHELF>
+               <TELL "The tally board rests in its own pale mark. Its two faces can be turned without moving that shelf." CR>)
+              (T <TELL "The place where the board dried is lighter than the rest of the shelf." CR>)>)
+       (<VERB? RUB>
+        <TELL "The corner is smoothed just enough to save a fingernail." CR>)>>
+
+<ROUTINE WT-CHALK-STRIP-F ()
+ <COND (<VERB? READ EXAMINE>
+        <TELL "The careful hand says: TAKE THE BOARD TO THE TWO HOOKS. PUT IT ON THE HOOKS. TURN THE BOARD TO SAY ASHORE. CHECK FROM THE QUAY SIDE." CR>)
+       (<VERB? RUB>
+        <TELL "Part of the chalk comes up on your finger. The same words are scratched deeper into the stone underneath." CR>)>>
+
+<ROUTINE WT-TALLY-BOARD-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "The painted face reads ">
+        <WT-BOARD-READING>
+        <TELL ". Peg holes let you mount either face on the tally hooks; you can turn the board where it hangs." CR>
+        <RTRUE>)
+       (<VERB? TURN-BARE TURN>
+        <COND (<OR <HELD? ,WT-TALLY-BOARD> <WT-BOARD-VISIBLE?>>
+               <SETG WT-BOARD-ASHORE <NOT ,WT-BOARD-ASHORE>>
+               <TELL "You turn the tally board over. The face now reads ">
+               <WT-BOARD-READING> <TELL ,PERIOD>
+               <WT-UPDATE-QUAY>)
+              (T <TELL "Take the board or hang it on the hooks before turning it." CR>)>
+        <RTRUE>)
+       (<AND <VERB? TAKE> <WT-BOARD-VISIBLE?>>
+        <MOVE ,WT-TALLY-BOARD ,WINNER>
+        <TELL "The board lifts out of both hooks. From the quay there is no longer a word in the opening." CR>
+        <WT-UPDATE-QUAY>
+        <RTRUE>)>>
+
+<ROUTINE WT-TALLY-HOOKS-F ()
+ <COND (<AND <EQUAL? ,PRSI ,WT-TALLY-HOOKS> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,WT-TALLY-BOARD>>
+               <TELL "Only the tally board has the two peg holes. You keep " THE ,PRSO ,PERIOD>)
+              (T <MOVE ,PRSO ,PRSI>
+                 <TELL "Both pegs catch. From the quay, the word showing is ">
+                 <WT-BOARD-READING> <TELL ,PERIOD>
+                 <WT-UPDATE-QUAY>)>
+        <RTRUE>)
+       (<VERB? EXAMINE SEARCH>
+        <COND (<WT-BOARD-VISIBLE?>
+               <TELL "The board hangs far enough out to turn it without dropping it. The letters face the slit." CR>)
+              (T <TELL "The two empty hooks take the board at the same height. There are no wires to check." CR>)>)
+       (<VERB? CLOSE OPEN>
+        <TELL "The hooks have no door. You can lift something out without opening anything." CR>)>>
+
+<ROUTINE WT-QUAY-SLIT-F ()
+ <COND (<VERB? EXAMINE READ LOOK-INSIDE LOOK-THROUGH>
+        <COND (<WT-BOARD-VISIBLE?>
+               <TELL "From this side of the slit, where a person in a boat could read it, the word is ">
+               <WT-BOARD-READING> <TELL ,PERIOD>)
+              (T <TELL "Light reaches you through the slit, but no word. There is nothing on the hooks on the far side." CR>)>)
+       (<VERB? TAKE MOVE RUB>
+        <TELL "You reach stone before you reach the board. The mounting side is west." CR>)>>
+
+<ROUTINE WT-WAITING-CUP-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE>
+        <COND (<IN? ,WT-RISA ,WT-CUP-STEP> <TELL "Risa has put the cup where another hand can reach it without asking which one is hers." CR>)
+              (T <TELL "The bottom is dry. Someone left the handle facing away from the wall." CR>)>)
+       (<VERB? TAKE>
+        <TELL "One day a person will be glad nobody took this cup away." CR>)>>
+
+<ROUTINE WT-RISA-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<EQUAL? ,HERE ,WT-CUP-STEP>
+               <TELL "Risa waits at the step with one hand near the empty cup." CR>)
+              (T <TELL "Risa watches the part of the quay where boots would come up out of the water." CR>)>
+        <RTRUE>)
+       (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,PRSO ,WT-RISA> <VERB? TELL HELLO EXAMINE>>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <COND (<EQUAL? ,HERE ,WT-CUP-STEP>
+               <TELL "“Ashore doesn't tell me who's come back,” Risa says. “It tells me where to wait for them.”" CR>)
+              (T <TELL "“I don't cross a name out because I haven't seen the person yet. If the tally board is up, I can go put the cup out the minute it reads ASHORE.”" CR>)>
+        <RTRUE>)>>

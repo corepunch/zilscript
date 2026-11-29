@@ -103,7 +103,7 @@ searched, as Zork I hides the grating under the leaves."
                   <TELL " At the far end, the heavy door stands open on darkness to the north.">)
                  (T
                   <TELL " At the far end, a heavy door is bound shut with chains and a leather strap.">)>
-           <TELL " The entrance hall is back to the west." CR>)>>
+           <TELL " The entrance hall is back to the west. A narrow visiting passage opens east." CR>)>>
 
 <ROUTINE BASEMENT-CORRIDOR-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -181,7 +181,7 @@ player never stands in the dark."
            <COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT>
                   <TELL " An open shutter leads east into the testimony room.">)
                  (T <TELL " A closed shutter stands in the east wall.">)>
-           <TELL " The cafeteria is back to the south. Stone steps go down to the lower garden, beside a painted sundial." CR>)>>
+           <TELL " The cafeteria is back to the south. Stone steps go down to the lower garden, beside a painted sundial. A rain porch is west." CR>)>>
 
 <ROUTINE OAK-DESK-DESC-F (RARG)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
@@ -232,6 +232,8 @@ player never stands in the dark."
 <ROUTINE CHILD-DRAWING-F ()
          <COND (<VERB? EXAMINE READ>
                 <TELL "A child's crayon drawing is pinned to the bedframe: a yellow sun above a stick figure with outstretched arms, and the word “HOME” pressed so hard into the paper that the crayon tore through in places." CR>
+                <COND (,BH-VISIT-HEARD
+                       <TELL "The stick figure's palms are flat. You recognize the way they would rest on the pine sill while someone waited on the other side." CR>)>
                 <RTRUE>)
                (<VERB? TAKE MOVE>
                 <TELL "The brittle paper would crumble if you tried to remove it from the rusted pin." CR>
@@ -1185,6 +1187,8 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
                   <TELL "At the gates, you unfold Vale's statement. Below her signature you write the name you remember, and beneath it, what they did after you said no. This time there will be a copy outside Blackwood." CR>)>
            <COND (,BH-PUBLIC
                   <TELL "You leave the copy in the night shelter, beside the other names, where the first person down the road will see it. The departure record and the film disagree with Mordecai in ways he cannot explain away. Someone has to answer for the people besides you." CR>)>
+           <COND (,BH-VISIT-HEARD
+                  <TELL "On your way out you put a palm on the sill, flat the way the child drew it. There is no answer. You keep it there for the length of a held door." CR>)>
            <SETG GAME-WON T>
            <SETG PATIENT-STATE 3>
            <SCORE-UPD 5> ;"rooms 43 + things 20 + this = SCORE-MAX"
@@ -1343,6 +1347,12 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
            <TELL "For the first time, the building is quiet: no whispers, no footsteps, only wind moving through broken glass." CR>)
           (<EQUAL? ,HERE ,BH-BOUNDARY-BELL>
            <PERFORM ,V?LISTEN ,BH-BOUNDARY-BELL-PROP>)
+          (<EQUAL? ,HERE ,BH-VISIT-SILL>
+           <PERFORM ,V?LISTEN ,BH-VISIT-PINE>)
+          (<EQUAL? ,HERE ,BH-VISIT-BENCH>
+           <PERFORM ,V?LISTEN ,BH-VISIT-SEAT>)
+          (<EQUAL? ,HERE ,BH-VISIT-HINGE>
+           <PERFORM ,V?LISTEN ,BH-VISIT-LEAF>)
           (<EQUAL? ,HERE ,BOILER-ROOM>
            <TELL "Water ticks in the pipes and coal shifts softly in the bin." CR>)
           (<EQUAL? ,HERE ,OVERGROWN-GARDEN ,SANITARIUM-GATE>
@@ -1526,7 +1536,9 @@ lost name."
                 <V-INJECT>
                 <RTRUE>)
                (<VERB? GREET-OBJECT>
-                <TELL "You raise a hand. Patient 189 inclines its head, waiting for words you do not yet have." CR>
+                <COND (,BH-VISIT-HEARD
+                       <TELL "You show your open hand. Patient 189 holds up its palm at the same height. Neither of you closes the distance." CR>)
+                      (T <TELL "You raise a hand. Patient 189 inclines its head, waiting for words you do not yet have." CR>)>
                 <RTRUE>)
                (<VERB? EXAMINE>
                 <TELL "PATIENT 189 stands impossibly still. Its skin is pale as death, its eyes glowing faintly green.">
@@ -2668,6 +2680,8 @@ test of whether the points were given; the VALUE, zeroed, is."
                      (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
                       <COND (<ITAKE>
                              <TELL "You pull the hood free. The branch taps the clapper again, faint as a spoon against a cup." CR>)>)
+                     (<IN? ,BH-COVERED-WALK-PROP ,BH-VISIT-LEAF>
+                      <COND (<ITAKE> <TELL "You draw the hood clear. The wooden heel goes straight back onto the iron." CR>)>)
                      (<ITAKE>
                       <TELL "The fabric comes away in one piece. It is lined in bright red and bears a sewn name: Nell. Somebody made a cheerful thing for a place no one liked." CR>)>
                <RTRUE>)>)>>
@@ -3292,3 +3306,93 @@ test of whether the points were given; the VALUE, zeroed, is."
         <COND (<NOT ,CHAPEL-UNLOCKED>
                <CHOICE "garden.latch" "Test the lock on the chapel door" "open chapel door" ,CHOICE-PROGRESS 98>)>)
        (T <BH-DISTRICT-CHOICES>)>>
+
+;"The weighted leaf always leaves a way around it. A material isolator changes
+  what travels through the building, not where the player may go."
+<GLOBAL BH-VISIT-HEARD <>>
+
+<ROUTINE BH-VISIT-QUIET? ()
+ <OR <IN? ,BH-VISIT-CLOG ,BH-VISIT-LEAF>
+     <IN? ,BH-COVERED-WALK-PROP ,BH-VISIT-LEAF>>>
+
+<ROUTINE BH-VISIT-NAILS-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The heads are flat on the ward side. On the visiting side each one has been turned under, so a hand trailing here would never snag." CR>)
+       (<VERB? LISTEN>
+        <TELL "There is a fine, short answer each time the loose leaf settles, too regular to be a footfall." CR>)>>
+
+<ROUTINE BH-VISIT-OAK-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The oak is worn beside the cobbles, not above them. Somebody sitting could hold on while someone unsteady took the next step." CR>)
+       (<VERB? TOUCH RUB TAKE>
+        <TELL "You close a hand over it. From this height you can hear a sound under the usual rattle: two unhurried strokes." CR>)>>
+
+<ROUTINE BH-VISIT-SHELF-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-UNDER>
+        <TELL "The maker left a child's reach between them. Beneath the lowest are two small unpainted footprints, close enough for one person waiting." CR>)
+       (<VERB? RUB>
+        <TELL "The two worn edges are rounded in opposite directions, as if someone removed a shoe and someone else lifted it away." CR>)>>
+
+<ROUTINE BH-VISIT-CLOG-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The sole is hard at the toe, but the back is only felt. You could put the padded end between things that knock without needing to jam them together." CR>)
+       (<AND <VERB? TAKE MOVE> <IN? ,BH-VISIT-CLOG ,BH-VISIT-LEAF>>
+        <COND (<ITAKE> <TELL "The felt draws out a little at a time. The wooden heel falls sharply onto the stop." CR>)>
+        <RTRUE>)
+       (<VERB? RUB SMELL LOOK-INSIDE>
+        <TELL "The inside smells of paste and of skin dried after rain. One small seam has been repaired with a thinner thread than the others." CR>)>>
+
+<ROUTINE BH-VISIT-SEAT-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "Under the bench, someone cut away the old kickboard. Two skirts or two pairs of trousers could hang here without brushing." CR>)
+       (<VERB? SIT SIT-ON CLIMB-ON>
+        <TELL "You sit at the join. The bench holds your weight on both sides of the wall, even though the wall can never let you see both seats at once." CR>)
+       (<VERB? LISTEN>
+        <COND (<BH-VISIT-QUIET?> <TELL "The wall no longer shakes the bench. The smaller sound is east, where the pine sill meets the hinge." CR>)
+              (T <TELL "Every time the leaf goes back against its heel, the bench answers with a harder noise. Listen closer to the sill, or pad the heel." CR>)>)>>
+
+<ROUTINE BH-VISIT-LEAF-DESC (CTX)
+ <COND (<NOT <EQUAL? .CTX ,M-OBJDESC>> <RFALSE>)
+       (<BH-VISIT-QUIET?>
+        <TELL "The heel of the wooden partition now drops onto "
+              THE <FIRST? ,BH-VISIT-LEAF> " instead of the iron stop." CR>)
+       (T <TELL "The heel of the wooden partition rests directly on a bare iron stop." CR>)>
+ <RTRUE>>
+
+<ROUTINE BH-VISIT-LEAF-F ()
+ <COND (<EQUAL? ,PRSI ,BH-VISIT-LEAF>
+        <COND (<VERB? PUT PUT-ON PUT-UNDER>
+               <COND (<BH-VISIT-QUIET?>
+                      <TELL "Something is already taking the heel's weight. Pull it out before trying another pad." CR>)
+                     (<NOT <EQUAL? ,PRSO ,BH-VISIT-CLOG ,BH-COVERED-WALK-PROP>>
+                      <TELL "Something hard would make the same noise. You need felt or thick fabric between the heel and the stop." CR>)
+                     (<NOT <HELD? ,PRSO>>
+                      <TELL "Bring the material to the stop in your hand." CR>)
+                     (T <MOVE ,PRSO ,BH-VISIT-LEAF>
+                        <TELL "You guide the heel down onto " THE ,PRSO ". The iron stops speaking for the whole passage." CR>)>)>)
+       (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "A turned iron foot pulls this leaf back whenever you let go. The heel and its stop are both exposed; you could slip something soft between them." CR>)
+       (<VERB? OPEN CLOSE PUSH MOVE>
+        <TELL "The weight brings it back as soon as you let go. The sill is reachable around it, not through it." CR>)
+       (<VERB? LISTEN KNOCK>
+        <COND (<BH-VISIT-QUIET?> <TELL "The heel meets cloth with no more sound than a hand inside a pocket." CR>)
+              (T <TELL "The spring-bright crack fills the room. For a second there is no smaller sound at all." CR>)>)>>
+
+<ROUTINE BH-VISIT-PINE-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "Two pairs of hollows face each other where the varnish has been rubbed through. One pair is small enough that an adult would have to put both hands in the same hollow." CR>)
+       (<VERB? LISTEN TOUCH RUB>
+        <COND (<NOT <BH-VISIT-QUIET?>>
+               <TELL "The iron stop takes the movement first and carries it into the sill. Something much smaller follows, but the wood shakes too hard to separate it." CR>)
+              (,BH-VISIT-HEARD
+               <TELL "Two unhurried strokes. A pause long enough to let someone choose whether to answer. That is all." CR>)
+              (T <SETG BH-VISIT-HEARD T>
+                 <TELL "With the iron quiet, the two strokes come clearly through the pine. The second is a little softer. You knew how to wait for it before you knew why. Someone could lay a hand here without knocking to be let out. You cannot remember which side of the sill your hand was on." CR>)>)
+       (<VERB? KNOCK>
+        <TELL "Your knock stays on your side. The deep sound you want is carried by the grain, not by striking it harder." CR>)>>
+
+<ROUTINE BH-VISIT-MAT-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-UNDER>
+        <TELL "One corner of the rectangle is rounded off. Each of the little marks there would let a person without much reach find the stone beyond the mat." CR>)
+       (<VERB? RUB>
+        <TELL "One grain rolls under your thumb until it comes to rest in the dip made by many feet." CR>)>>

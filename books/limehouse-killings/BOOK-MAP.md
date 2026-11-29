@@ -56,6 +56,8 @@ the surrounding 74-room world appears in the same atlas.
   the Common Table to the filing point. Gossip does not become testimony
   simply because the detective heard it.
 
+**Covered Crescent (optional).** Lower Wall ↔ Women’s Landing, outside through Print Window and Brick Arcade or behind Cloth Recess via the Lamp Steps. Lowering the real canvas changes who can see Nell, not what a signed statement proves.
+
 ## State and boundaries
 
 An interview, a discovery and a formal presentation are different acts.
@@ -65,6 +67,8 @@ the bottle is accepted. Ferry, drug-order, debt and witness corroboration
 can add lines to the arrest without replacing proof. Wrong charges are
 recoverable; repeatedly tasting poison is a terminal hazard, not a deadline.
 Early design notes are not gate authority.
+
+- `LH-COURT-BLIND`, `LH-COURT-BLIND-F` and `LH-NELL-STATEMENT` own the sightline and response. The real signed object stays in player custody and is still filed only at Delivery Stair. See the [blind](test/test-object-crescent-blind.zil) and [crescent route](test/test_walkthrough_crescent.lua).
 
 ## Where to edit
 

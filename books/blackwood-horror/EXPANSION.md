@@ -38,3 +38,37 @@ The world has 72 playable rooms and 183 object declarations. A new raw VM
 snapshot layout is required: room declarations are placed early to keep
 packed exit targets byte-sized, and the book keeps most new adjectives
 within the existing dictionary vocabulary.
+
+## The Visiting Passage
+
+This seven-room optional passage joins Patient Ward to Overgrown Garden.
+A level apron and two loops through the shoe room, cobbled recess and
+listening bench make sense as places for someone who could not easily
+stand or walk. The weighted leaf blocks the quieter signal, not travel:
+the garden is available from the ward even before anyone solves the
+encounter. The hidden fact is not that the building can make a second
+noise; it is whose hands the signal might have reached.
+
+At Hush Sill, one tentative attempt can fail with useful information:
+
+> **listen**
+>
+> The iron stop takes the movement first and carries it into the sill.
+> Something much smaller follows, but the wood shakes too hard to
+> separate it.
+
+The visitor can pad the partition's heel with the actual felt clog or
+bring the canvas hood from the outside bell. These are both physical and
+reversible; iron only transmits the noise again. Look at the partition to
+see what is fitted, or take it back out. Listen to or feel the sill when
+it is quiet enough. No turn clock or score is attached. The pressed hand
+positions reinterpret the original drawing; Patient 189 can greet the
+visitor differently without giving a lore point. The inherited ending
+does not require any of this, but carries a short gesture if you knew why
+to stop at the sill.
+
+[Object tests](test/test-object-visiting-sill.zil) demonstrate listening
+before and after fitting the clog. The [parser replay](test/test_walkthrough_visiting_passage.lua)
+visits all seven rooms, takes the hood off the older bell to use here,
+fails with hard iron, restores a damped partition, and completes the
+original testimony route both with and without the visiting-passage coda.

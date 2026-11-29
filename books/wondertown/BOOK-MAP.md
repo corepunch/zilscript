@@ -40,6 +40,8 @@ toy should matter when the mechanism starts again.
 | Wrenfold Lamps | A lamp can guide the next traveler before the whole town wakes. Bring light up from the low platform; this is not the heart’s power source. | `WT-DOUBLE-CATCH-DONE`, `WT-ROUNDS-EPILOGUE` |
 | Study and the heart | The question changes from “where is the key?” to “who stays by the heart?” The full ending notices which toys actually lent their company. | `OLD-TICK-F`, `V-PLACE-HEART`, `CHECK-ENDING`, `V-FINISH-REWIND`, `REWIND-ENDING` |
 
+**Porter’s Bench (optional).** Scrap-Yard ↔ Mailbox Corner. A real brass reel raises the slatted bench to the delivery window. Without it the platform reaches a carpet where Purl can choose to rest; a static detour remains.
+
 ## State and boundaries
 
 - The dawn countdown is off by default. `TIMER-ACTIVE`, `TICK-COUNT`,
@@ -55,6 +57,8 @@ toy should matter when the mechanism starts again.
 - `KEY-WOUND`, `COMPANION-COUNT`, `GAME-WON`, and `ENDING-TIER`
   separate the machine, the toys beside it, and the ending. Optional
   district flags can add ending lines, not manufacture companions.
+
+- `WT-BENCH-RAISED?`, `WT-COUNTER-CUP-F`, `WT-PURL-F` and `WT-PURL-DESC` separate platform height, carrier location and his preference. Test [the bench](test/test-object-porter-bench.zil) and [both heights](test/test_walkthrough_porter_bench.lua) without changing the finale.
 
 ## Where to edit
 

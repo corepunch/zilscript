@@ -33,3 +33,30 @@ Infocom reference: the route vocabulary around Planetfall's laboratories and
 elevator booths makes architecture legible while instruments remain credible
 operations, not riddles. The clinical voice and the argument about the fifth
 person belong to Asterion.
+
+### Ward pressure cut
+
+Eight optional rooms, eleven exercised fixtures, about 15–20 actions for the
+first crossing or about 35 with both side chambers and a reset. The original
+route and ending gates still work without the cut. The lit, habitable passage
+does not enter the evacuated glazing or open an exterior hatch.
+
+From Air Plenum Lobby, the grille's dry note leads down to Manometer Walk.
+The gauge separates two readings the player can change and recheck. Inspection
+Blister and Double Glazing separate physical contact, reflection and sound;
+Catch Pit lets the player hear the exhaust stop at its actual outlet. Closing
+the return is not equalizing the cell: the needle still reads LOW and the
+pawl won't move. Draw the bypass, then release the treadway. The route goes
+north from its landing through to Ward Vestibule and east into the Clinic;
+the Clinic's west exit offers the reverse approach before any of that.
+Either end can raise the treadway. The return cannot open until it is raised,
+and even then each side remains connected to the original station.
+
+Read the contact strip below the Clinic: the small marks resemble a remembered
+hand, but the identical screw-head endpoints and fixture stamp account for
+what is actually on the strip. They say nothing about whether Lena existed
+as a person. This route grants no evidence, receiver, consent or evacuation
+flag. The raw-save layout is bumped, with a test restoring the open treadway
+after closing it. Existing reader command histories use all their original
+successful exits; earlier failed movement now made valid into these new rooms
+is not guaranteed to re-run as a refusal.

@@ -24,7 +24,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<GLOBAL SNAPSHOT-LAYOUT "blackwood-horror:dungeon-actions-1">
+<GLOBAL SNAPSHOT-LAYOUT "blackwood-horror:visiting-passage-1">
 
 ;"Book-specific overrides"
 <INSERT-FILE "dungeon">

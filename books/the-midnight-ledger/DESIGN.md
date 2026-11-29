@@ -31,3 +31,27 @@ can change what Venn certifies or what happens to the evidence afterward.
 Porter Ives remains a person with wages and a coat, not a suspect to clear
 by collecting another stamp. Earlier command checkpoints replay, while raw
 VM dumps from the smaller layout are rejected cleanly.
+
+## The sleeve at the witness slot
+
+Six optional rooms form a walk between the staff Break Room and Window
+Seat Archive. A junior runner, Nell, has written down a man where she saw
+only a grey cuff. The narrow slot and broad bay are two faces of the same
+wall. Looking through from her side and swinging the rack behind it let
+the player test what that view can actually support. Pull the rack back
+to repeat the look; the test has no deadline or missable event.
+
+Nell keeps the incorrect draft legible so the correction doesn't pretend
+there was no mistake. She carries her pencil to the copy hatch and leaves
+a copy specifically for Ives. Give it to Venn instead and she refuses to
+treat it as proof; read it with Ives and he hears what was and wasn't
+said about him. His later response acknowledges that choice without
+changing the evidence panel or the result of either tab.
+
+Allow about 5–10 optional minutes, excluding the return to the hearing.
+The playable map has 76 rooms, of which the original seven are enough
+for the finding. The traced routes parsed 99 of 105 authored objects;
+98 received a custom response or changed state, and 81 were used with
+multiple verbs. The new episode schedules no interrupts. Native tests
+exercise both approaches, a wrong order and reversal, reopening a save,
+Nell's location, the actual copy, and the unchanged accusation.

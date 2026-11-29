@@ -1,7 +1,7 @@
 The Water That Answers
 ======================
 
-74 playable rooms; 76 objects exercised through the parser (74 with two or more verbs).
+81 playable rooms; 84 objects exercised through the parser (77 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 The transcript uses test dice where the story has checks; live rolls can differ.
@@ -54,6 +54,27 @@ In the pump room the reels slow to a stop. For the first time tonight, the telep
 has a dial tone.
 CASE CLOSED
 Composure 63 of 65.
+
+PLAYTEST EXCERPT: Read the word from the quay
+---------------------------------------------
+This excerpt starts in Tally Landing, not at the start of a new game.
+
+> close hooks
+The hooks have no door. You can lift something out without opening anything.
+
+> turn tally board
+You turn the tally board over. The face now reads WAITING.
+
+> turn tally board
+You turn the tally board over. The face now reads ASHORE.
+
+> east
+A thin slit in the stone opens at the height of a person standing in a moored boat.
+The tally landing is west, Cup Step south and Quay Turn north.
+
+> read sight slit
+From this side of the slit, where a person in a boat could read it, the word is
+ASHORE.
 
 ROOM SAMPLER
 ------------
@@ -117,6 +138,15 @@ Switch Bay; east to Clock Gallery; south to Fuse Room.
 Both earpieces are wired into the exchange, but only the left one has a microphone
 return.
 
+Clock Gallery
+~~~~~~~~~~~~~
+> east
+Three clocks share a chain, with the middle clock turned to face the wall. Paths: west
+to Operator Booth; south to Cable Well.
+
+> examine brass clock
+The middle clock is hinged, not stalled. Turning it would expose the stamping plate.
+
 Fuse Room
 ~~~~~~~~~
 > south
@@ -126,15 +156,6 @@ to Meter Bank; east to Cable Well; north to Operator Booth.
 > examine bypass fuse
 The fuse mount has been reseated around a deliberate copper jumper. There is no sign
 of a short.
-
-Clock Gallery
-~~~~~~~~~~~~~
-> east
-Three clocks share a chain, with the middle clock turned to face the wall. Paths: west
-to Operator Booth; south to Cable Well.
-
-> examine brass clock
-The middle clock is hinged, not stalled. Turning it would expose the stamping plate.
 
 Cable Well
 ~~~~~~~~~~
@@ -167,7 +188,7 @@ The small plate is sprung for a quick look at the conductor behind it.
 
 Counter Relay
 ~~~~~~~~~~~~~
-> west
+> east
 The floor hums without vibrating. A Bakelite divider keeps an air gap between the
 rails. Paths: west to Patch Balcony; east to Telephone Walk.
 You can reach a numbered shunt here.
@@ -259,6 +280,15 @@ Outflow Bend; east to Map Cabinet; north to Survey Bed.
 > examine height strip
 The maintenance tick marks end where boots can stand without wet ankles.
 
+Island Approach
+~~~~~~~~~~~~~~~
+> up
+The station shrinks behind you through a round hatch. A wind-split marker hangs over
+the short crossing. Paths: east to Rubble Slip; south to Reed Bed; down to Crack Room.
+
+> examine split marker
+The marker is rotten through except for an iron number plate.
+
 Map Cabinet
 ~~~~~~~~~~~
 > south
@@ -268,15 +298,6 @@ to Roost; north to Crack Room; south to Instruction Hall.
 > examine steel cabinet
 The cabinet contains the blank registration board that should hold a whole second
 survey.
-
-Island Approach
-~~~~~~~~~~~~~~~
-> up
-The station shrinks behind you through a round hatch. A wind-split marker hangs over
-the short crossing. Paths: east to Rubble Slip; south to Reed Bed; down to Crack Room.
-
-> examine split marker
-The marker is rotten through except for an iron number plate.
 
 Instruction Hall
 ~~~~~~~~~~~~~~~~
@@ -355,7 +376,7 @@ The register classifies failed runs in red and successful rescues in pencil.
 
 Washdown Rack
 ~~~~~~~~~~~~~
-> west
+> east
 A narrow shelf under bent spray heads has a clean square between old water marks.
 Paths: west to Launch Gantry; east to Assessment Desk.
 You can reach a name patch here.
@@ -434,7 +455,7 @@ above.
 
 Rope Loft
 ~~~~~~~~~
-> west
+> east
 Up here is the first dry rope in the station. A rolled jacket sits where the slates
 meet. Paths: west to Rescue Slip; east to Shingle Perch; up to Fog Lookout.
 
@@ -480,6 +501,15 @@ Call Register.
 The carriage can stamp either a message received or a message merely punched for
 delivery.
 
+Capstan Crown
+~~~~~~~~~~~~~
+> east
+A flat roof opens just enough for a squat spindle that has rubbed against the tiles.
+Paths: west to Message Landing; south to Drain Loom.
+
+> examine roof capstan
+A small capstan may have swung the antenna before overhead power arrived.
+
 Call Register
 ~~~~~~~~~~~~~
 > south
@@ -489,15 +519,6 @@ doubled. Paths: west to Interlock Cage; east to Drain Loom; north to Message Lan
 > examine call counter
 The face shows a count instead of a volume. The last digit cannot be zeroed by its own
 switch.
-
-Capstan Crown
-~~~~~~~~~~~~~
-> east
-A flat roof opens just enough for a squat spindle that has rubbed against the tiles.
-Paths: west to Message Landing; south to Drain Loom.
-
-> examine roof capstan
-A small capstan may have swung the antenna before overhead power arrived.
 
 Drain Loom
 ~~~~~~~~~~
@@ -528,7 +549,7 @@ The float arm bends almost at a right angle above the top of the basin.
 
 Recorder Niche
 ~~~~~~~~~~~~~~
-> west
+> east
 One guide roller sits out of line with the others. Paths: west to Lamp Test; east to
 Copper Cistern.
 You can reach a blue leader here.
@@ -658,15 +679,62 @@ Dispatch Alcove
 ~~~~~~~~~~~~~~~
 > down
 The corner where a fire used to burn holds an enamel microphone housing. Paths: west
-to Boathouse; north to Fog Lookout; up to Public Repeater.
+to Boathouse; north to Fog Lookout; up to Public Repeater; east to Quay Turn.
 
 > examine emergency horn
 The horn has two routes to the outside world. The cord is not the one running back to
 Noor.
 
+Boathouse
+~~~~~~~~~
+> west
+A bench carries a tea tin with an everyday lid. Water knocks against the wall from
+somewhere underneath. Paths: west to Staithe Store; east to Dispatch Alcove; north to
+Cup Step.
+
+> examine tea tin
+Only the screw on its lid has been polished by use.
+
+Staithe Store
+~~~~~~~~~~~~~
+> west
+The roof is too low to stand straight, but the service handrail carries on at shoulder
+height. Paths: east to Boathouse; north to Ferryman's Steps.
+
+> examine service handrail
+The support tube is much wider than it needs to be.
+
+Ferryman's Steps
+~~~~~~~~~~~~~~~~
+> north
+The bottom step is dry. A blue beam has been dragged across the upper step to keep out
+a vehicle. Paths: east to Boat Office; north to Signal Shelter; south to Staithe
+Store.
+
+> examine launch beam
+The beam is light enough to drag but lies roughly where it was placed.
+
+Signal Shelter
+~~~~~~~~~~~~~~
+> north
+A frosted shelter light makes the painted numbers seem to float above the bench.
+Paths: east to Watch Walk; south to Ferryman's Steps; down to Landing.
+
+> examine splintered bench
+Under the board are scratches made from the side that faces the river.
+
+Watch Walk
+~~~~~~~~~~
+> east
+Fresh wire passes above an old mechanical alarm. The two do not touch. Paths: west to
+Signal Shelter; east to Night Hut.
+
+> examine alarm wire
+A little pair is stretched tightly between a modern insulator and the original bell.
+
 Night Hut
 ~~~~~~~~~
-> north
+> east
 A railway peg hangs crookedly underneath a round dial. Paths: west to Watch Walk;
 south to Fog Lookout.
 You can reach a railway cap here.
@@ -675,61 +743,15 @@ You can reach a railway cap here.
 The label inside the cap has been rubbed through, except for one legible line:
 INFORMATION POINT.
 
-Watch Walk
-~~~~~~~~~~
-> west
-Fresh wire passes above an old mechanical alarm. The two do not touch. Paths: west to
-Signal Shelter; east to Night Hut.
-
-> examine alarm wire
-A little pair is stretched tightly between a modern insulator and the original bell.
-
-Signal Shelter
-~~~~~~~~~~~~~~
-> west
-A frosted shelter light makes the painted numbers seem to float above the bench.
-Paths: east to Watch Walk; south to Ferryman's Steps; down to Landing.
-
-> examine splintered bench
-Under the board are scratches made from the side that faces the river.
-
-Ferryman's Steps
-~~~~~~~~~~~~~~~~
-> south
-The bottom step is dry. A blue beam has been dragged across the upper step to keep out
-a vehicle. Paths: east to Boat Office; north to Signal Shelter; south to Staithe
-Store.
-
-> examine launch beam
-The beam is light enough to drag but lies roughly where it was placed.
-
-Staithe Store
-~~~~~~~~~~~~~
-> south
-The roof is too low to stand straight, but the service handrail carries on at shoulder
-height. Paths: east to Boathouse; north to Ferryman's Steps.
-
-> examine service handrail
-The support tube is much wider than it needs to be.
-
 Boat Office
 ~~~~~~~~~~~
 > east
 A clay cup dries beside a narrow hatch, the only one of the job windows left open.
-Paths: west to Ferryman's Steps; east to Fog Lookout.
+Paths: west to Ferryman's Steps; east to Fog Lookout; north to the tally porch.
 
 > examine job docket
 The docket is filed as a boat with no passengers, but a mark by the weight has been
 changed.
-
-Boathouse
-~~~~~~~~~
-> west
-A bench carries a tea tin with an everyday lid. Water knocks against the wall from
-somewhere underneath. Paths: west to Staithe Store; east to Dispatch Alcove.
-
-> examine tea tin
-Only the screw on its lid has been polished by use.
 
 Mail Cache
 ~~~~~~~~~~
@@ -750,15 +772,6 @@ Paths: east to Line Shop; north to Billing Room; south to Return Vane.
 The insulated band is a receiving antenna, open under a transformer rather than
 through the earth.
 
-Line Shop
-~~~~~~~~~
-> west
-A bench with an old planer's gouges now has a tall frame for cutting cable. Paths:
-west to Band Chamber; east to Proving Room.
-
-> examine service cutter
-The cutter has one sharp jaw and a blunt wooden stop.
-
 Return Vane
 ~~~~~~~~~~~
 > south
@@ -769,9 +782,18 @@ Paths: east to Answer Bench; north to Band Chamber.
 The vane changes the direction in which the return line radiates. Read the emergency
 instruction before turning a blind transmitter.
 
+Line Shop
+~~~~~~~~~
+> east
+A bench with an old planer's gouges now has a tall frame for cutting cable. Paths:
+west to Band Chamber; east to Proving Room.
+
+> examine service cutter
+The cutter has one sharp jaw and a blunt wooden stop.
+
 Answer Bench
 ~~~~~~~~~~~~
-> west
+> east
 A spring seat dips beside a clay writing tablet covered in negatives. Paths: west to
 Return Vane; east to Bypass Stair.
 
@@ -779,6 +801,77 @@ Return Vane; east to Bypass Stair.
 A dark cloth will take an impression from the underside of the writing where it was
 pressed too hard.
 
+Tally Porch
+~~~~~~~~~~~
+> north
+A dry rope has been hung up leaving one loose end at the height of your wrist. Here
+it's easier to picture the hand that tied it than the boat it tied. Boat Office is
+south, the peg shelf north and the chalk corridor east.
+
+> examine dry rope
+The rope was dried in loose coils so it will still bend when someone takes hold of it
+with cold hands.
+
+Peg Shelf
+~~~~~~~~~
+> north
+A pale square on the shelf matches a board that has been set on its edge. Someone left
+a space to get a finger under it without scraping the paint. Tally Porch is south and
+the tally landing east.
+There is a tally board here.
+
+> examine peg shelf
+The tally board rests in its own pale mark. Its two faces can be turned without moving
+that shelf.
+
+Tally Landing
+~~~~~~~~~~~~~
+> east
+Two short hooks face away from you, set back where they will not catch a wet coat. The
+board would face the quay here, on the other side of the stone. The peg shelf is west,
+the chalk corridor south and the viewing slit east.
+
+> examine tally hooks
+The two empty hooks take the board at the same height. There are no wires to check.
+
+Viewing Slit
+~~~~~~~~~~~~
+> east
+A thin slit in the stone opens at the height of a person standing in a moored boat.
+The tally landing is west, Cup Step south and Quay Turn north.
+
+> read sight slit
+From this side of the slit, where a person in a boat could read it, the word is
+ASHORE.
+
+Quay Turn
+~~~~~~~~~
+> north
+From the turn you can see where a boat would stop but not who is in it. The old wall
+turns here to take the weather instead of the people. Dispatch Alcove is west and the
+viewing slit south.
+Risa watches the part of the quay where boots would come up out of the water.
+
+Cup Step
+~~~~~~~~
+> north
+A little step is wide enough for one cup and narrow enough to make you put it down
+carefully. The chalk corridor is west, the slit north and Boathouse south.
+
+> examine waiting cup
+The bottom is dry. Someone left the handle facing away from the wall.
+
+Chalk Corridor
+~~~~~~~~~~~~~~
+> west
+The wall is dark with water, except for a chalk strip above the rising line. The tally
+porch is west, the tally landing north and Cup Step east.
+
+> read chalk strip
+The careful hand says: TAKE THE BOARD TO THE TWO HOOKS. PUT IT ON THE HOOKS. TURN THE
+BOARD TO SAY ASHORE. CHECK FROM THE QUAY SIDE.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/the-water-that-answers/test/test_walkthrough_expansion.lua
   books/the-water-that-answers/test/test_walkthrough_investigation.lua
+  books/the-water-that-answers/test/test_walkthrough_quay_tally.lua

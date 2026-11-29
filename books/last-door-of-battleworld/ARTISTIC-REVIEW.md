@@ -30,3 +30,15 @@ playthrough and a focused independent opening check, not a new audience trial.
 Beyond Zork (infocom/beyondzork/events.zil, I-SALT). They informed
 state-dependent geography and a response a character can repeat with
 different meaning. No prose or room sequences were transcribed.
+
+## The parcel shelf
+
+The new passage ties the dispatch yard to the village commons, where Tavi
+is trying to keep a small promise in the middle of the evacuation. The toy
+is visible through the hatch but out of reach; opening it requires the
+parcel scale's weight. The return tray below is an equally useful route,
+not a consolation for a failed power check. Wrong actions distinguish
+visibility, reach and custody: the grate blocks a real hand, pushing the
+slider leaves a handle to pull, and returned property stays visible on the
+bench without becoming loot. The shield, dispatch, muster and ending
+requirements are unchanged. This scene is original to the adaptation.

@@ -171,6 +171,102 @@
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL SHELVES FOG)>
 
+;"Keep the late witness room destinations packed before the long fixture list."
+
+<ROOM LH-WATCH-NICHE
+ (IN ROOMS) (DESC "Watch Niche") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Now and then a stationary tick comes from deep under a brass dial. Paths: east to Watch Kitchen; south to Witness Court.")
+ (EAST TO LH-WATCH-KITCHEN)
+ (SOUTH TO LH-WITNESS-COURT)>
+<ROOM LH-WATCH-KITCHEN
+ (IN ROOMS) (DESC "Watch Kitchen") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A small low kettle sits where a person could warm both hands and still hear the door. Paths: west to Watch Niche; east to Women's Landing.")
+ (WEST TO LH-WATCH-NICHE)
+ (EAST TO LH-WOMEN-S-LANDING)>
+<ROOM LH-WOMEN-S-LANDING
+ (IN ROOMS) (DESC "Women's Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A log cover stands between an upright water barrel and the line where dripping clothes were hung. Paths: west to Watch Kitchen; south to Portico Flat; east to Brick Arcade; down to Pantry.")
+ (WEST TO LH-WATCH-KITCHEN) (EAST TO LH-BRICK-ARCADE)
+ (SOUTH TO LH-PORTICO-FLAT)
+ (DOWN TO PANTRY)>
+<ROOM LH-WITNESS-COURT
+ (IN ROOMS) (DESC "Witness Court") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A framed glass pane under an arch shows more of the pavement than the window at head height. Paths: east to Tape Room; north to Watch Niche; south to Work Bench; northwest to Keeper Steps.")
+ (EAST TO LH-TAPE-ROOM)
+ (NORTH TO LH-WATCH-NICHE)
+ (SOUTH TO LH-WORK-BENCH)
+ (NW TO LH-KEEPER-STEPS)>
+<ROOM LH-TAPE-ROOM
+ (IN ROOMS) (DESC "Tape Room") (FLAGS RLANDBIT ONBIT)
+ (LDESC "In the small rented room a brass guide spoon sits next to a packet of fraying red cotton tape. Paths: west to Witness Court; east to Portico Flat.")
+ (WEST TO LH-WITNESS-COURT)
+ (EAST TO LH-PORTICO-FLAT)>
+<ROOM LH-PORTICO-FLAT
+ (IN ROOMS) (DESC "Portico Flat") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Half of the upper window rises above a cheap curtain that has been let down hard against its ring. Paths: west to Tape Room; north to Women's Landing; south to Delivery Stair.")
+ (WEST TO LH-TAPE-ROOM)
+ (NORTH TO LH-WOMEN-S-LANDING)
+ (SOUTH TO LH-DELIVERY-STAIR)>
+<ROOM LH-WORK-BENCH
+ (IN ROOMS) (DESC "Work Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Fine thread catches the light from a short window beside a horseshoe-shaped ruled template. Paths: east to Common Table; north to Witness Court.")
+ (EAST TO LH-COMMON-TABLE)
+ (NORTH TO LH-WITNESS-COURT)>
+<ROOM LH-COMMON-TABLE
+ (IN ROOMS) (DESC "Common Table") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A cold patch of the trestle stands in the cone of the lamp. Paths: west to Work Bench; east to Delivery Stair.")
+ (WEST TO LH-WORK-BENCH)
+ (EAST TO LH-DELIVERY-STAIR)>
+<ROOM LH-DELIVERY-STAIR
+ (IN ROOMS) (DESC "Delivery Stair") (FLAGS RLANDBIT ONBIT)
+ (LDESC "On the stair landing a brass mailbox has been fixed between two deep holes in the wall. Paths: west to Common Table; north to Portico Flat; down to Bough Ferry.")
+ (WEST TO LH-COMMON-TABLE)
+ (NORTH TO LH-PORTICO-FLAT)
+ (DOWN TO LH-BOUGH-FERRY)>
+
+;"The witness's covered crescent. Connects old routes without imposing a gate."
+
+<OBJECT LH-CRESCENT-WITNESS-TOPIC (IN LOCAL-GLOBALS)
+ (DESC "statement") (SYNONYM STATEMENT TESTIMONY)
+ (FLAGS NDESCBIT)>
+
+<OBJECT LH-COURT-BLIND
+ (IN LOCAL-GLOBALS) (DESC "canvas blind") (SYNONYM BLIND SCREEN)
+ (ADJECTIVE CANVAS) (FLAGS NDESCBIT OPENBIT)
+ (ACTION LH-COURT-BLIND-F)>
+
+<ROOM LH-LAMP-SLOPE (IN ROOMS) (DESC "Lamp Slope") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Lamplight stops about halfway down the bricks, where a cast drain crosses the way. The Lower Wall is east. An awning over the Lithographer's Porch shows to the west; the Lamp Steps drop south.")
+ (EAST TO LH-LOWER-WALL) (WEST TO LH-LITHO-PORCH) (SOUTH TO LH-LAMP-STEPS)>
+
+<ROOM LH-LITHO-PORCH (IN ROOMS) (DESC "Lithographer's Porch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Behind the awning, Kit Bell prods a clean corner of his drawing board with a square of bread. The Lamp Slope is east and the place where he has been working is west, at the Print Window.")
+ (EAST TO LH-LAMP-SLOPE) (WEST TO LH-PRINT-WINDOW) (GLOBAL LH-CRESCENT-WITNESS-TOPIC)>
+
+<ROOM LH-PRINT-WINDOW (IN ROOMS) (DESC "Print Window") (FLAGS RLANDBIT ONBIT)
+ (ACTION LH-PRINT-WINDOW-F) (GLOBAL LH-COURT-BLIND)
+ (EAST TO LH-LITHO-PORCH) (SOUTH TO LH-BRICK-ARCADE)>
+
+<ROOM LH-BRICK-ARCADE (IN ROOMS) (DESC "Brick Arcade") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The brick arches leave enough room for two people to pass without brushing sleeves. Rain runs down a gutter set into the bottom arch. Women's Landing is west, the Print Window north and the covered waiting room east.")
+ (WEST TO LH-WOMEN-S-LANDING) (NORTH TO LH-PRINT-WINDOW) (EAST TO LH-WAITING-ROOM)>
+
+<ROOM LH-WAITING-ROOM (IN ROOMS) (DESC "Covered Waiting Room") (FLAGS RLANDBIT ONBIT)
+ (ACTION LH-WAITING-ROOM-F) (GLOBAL LH-COURT-BLIND LH-CRESCENT-WITNESS-TOPIC)
+ (WEST TO LH-BRICK-ARCADE) (SOUTH TO LH-CLOTH-RECESS)>
+
+<ROOM LH-CLOTH-RECESS (IN ROOMS) (DESC "Cloth Recess") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The inside edge of the canvas blind runs against a recessed guide. The pole is fixed to a catch at the level of your shoulder. The waiting room is north and the Inner Turn east.")
+ (NORTH TO LH-WAITING-ROOM) (EAST TO LH-INNER-TURN) (GLOBAL LH-COURT-BLIND)>
+
+<ROOM LH-INNER-TURN (IN ROOMS) (DESC "Inner Turn") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The gas mantle gives a little hiss in the corner. From here the wall hides the window across the court, no matter where the blind stands. Cloth Recess is west; Lamp Steps are north.")
+ (WEST TO LH-CLOTH-RECESS) (NORTH TO LH-LAMP-STEPS)>
+
+<ROOM LH-LAMP-STEPS (IN ROOMS) (DESC "Lamp Steps") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A groove twists down the old steps, made by carts long before anyone built the porch. The Lamp Slope is north and the Inner Turn is south. This way skirts the print window entirely.")
+ (NORTH TO LH-LAMP-SLOPE) (SOUTH TO LH-INNER-TURN)>
+
 ; === OBJECTS ===
 
 <OBJECT TELEGRAM
@@ -987,7 +1083,6 @@
     (TEXT "The other fans have five neat ridges apiece. Here loose gravel has been pushed up against the doorstep.")
     (ACTION RAKE-MARKS-F)>
 
-
 <OBJECT KITCHEN-RANGE (IN KITCHEN) (DESC "kitchen range")
     (SYNONYM RANGE STOVE OVEN) (ADJECTIVE KITCHEN IRON BLACK)
     (FLAGS NDESCBIT) (INTERACTIONS "")
@@ -1495,9 +1590,9 @@
 
 <ROOM LH-LOWER-WALL
  (IN ROOMS) (DESC "Lower Wall") (FLAGS RLANDBIT ONBIT)
- (LDESC "The underside of a high garden wall gives a little shelter from the fine rain. Paths: east to Walled Beds; south to Fruit Wall; up to Garden.")
+ (LDESC "The underside of a high garden wall gives a little shelter from the fine rain. Paths: east to Walled Beds; south to Fruit Wall; west to Lamp Slope; up to Garden.")
  (EAST TO LH-WALLED-BEDS)
- (SOUTH TO LH-FRUIT-WALL)
+ (SOUTH TO LH-FRUIT-WALL) (WEST TO LH-LAMP-SLOPE)
  (UP TO GARDEN)>
 
 <OBJECT LH-LOWER-WALL-PROP
@@ -1592,97 +1687,68 @@
 
 ; === STATEMENTS OUTSIDE THE HOUSE ===
 
-<ROOM LH-WATCH-NICHE
- (IN ROOMS) (DESC "Watch Niche") (FLAGS RLANDBIT ONBIT)
- (LDESC "Now and then a stationary tick comes from deep under a brass dial. Paths: east to Watch Kitchen; south to Witness Court.")
- (EAST TO LH-WATCH-KITCHEN)
- (SOUTH TO LH-WITNESS-COURT)>
-
 <OBJECT LH-WATCH-NICHE-PROP
  (IN LH-WATCH-NICHE) (DESC "watch clock") (SYNONYM CLOCK) (ADJECTIVE WATCH)
  (FLAGS NDESCBIT) (ACTION LH-WATCH-NICHE-PROP-F)>
-
-<ROOM LH-WATCH-KITCHEN
- (IN ROOMS) (DESC "Watch Kitchen") (FLAGS RLANDBIT ONBIT)
- (LDESC "A small low kettle sits where a person could warm both hands and still hear the door. Paths: west to Watch Niche; east to Women's Landing.")
- (WEST TO LH-WATCH-NICHE)
- (EAST TO LH-WOMEN-S-LANDING)>
 
 <OBJECT LH-WATCH-KITCHEN-PROP
  (IN LH-WATCH-KITCHEN) (DESC "warm stove") (SYNONYM STOVE) (ADJECTIVE WARM)
  (FLAGS NDESCBIT) (ACTION LH-WATCH-KITCHEN-PROP-F)>
 
-<ROOM LH-WOMEN-S-LANDING
- (IN ROOMS) (DESC "Women's Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A log cover stands between an upright water barrel and the line where dripping clothes were hung. Paths: west to Watch Kitchen; south to Portico Flat; down to Pantry.")
- (WEST TO LH-WATCH-KITCHEN)
- (SOUTH TO LH-PORTICO-FLAT)
- (DOWN TO PANTRY)>
-
 <OBJECT LH-WOMEN-S-LANDING-PROP
  (IN LH-WOMEN-S-LANDING) (DESC "landing log") (SYNONYM LOG) (ADJECTIVE LANDING)
  (FLAGS NDESCBIT READBIT) (ACTION LH-WOMEN-S-LANDING-PROP-F)>
-
-<ROOM LH-WITNESS-COURT
- (IN ROOMS) (DESC "Witness Court") (FLAGS RLANDBIT ONBIT)
- (LDESC "A framed glass pane under an arch shows more of the pavement than the window at head height. Paths: east to Tape Room; north to Watch Niche; south to Work Bench; northwest to Keeper Steps.")
- (EAST TO LH-TAPE-ROOM)
- (NORTH TO LH-WATCH-NICHE)
- (SOUTH TO LH-WORK-BENCH)
- (NW TO LH-KEEPER-STEPS)>
 
 <OBJECT LH-WITNESS-COURT-PROP
  (IN LH-WITNESS-COURT) (DESC "street reflector") (SYNONYM REFLECTOR) (ADJECTIVE STREET)
  (FLAGS NDESCBIT TURNBIT) (ACTION LH-WITNESS-COURT-PROP-F)>
 
-<ROOM LH-TAPE-ROOM
- (IN ROOMS) (DESC "Tape Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "In the small rented room a brass guide spoon sits next to a packet of fraying red cotton tape. Paths: west to Witness Court; east to Portico Flat.")
- (WEST TO LH-WITNESS-COURT)
- (EAST TO LH-PORTICO-FLAT)>
-
 <OBJECT LH-TAPE-ROOM-PROP
  (IN LH-TAPE-ROOM) (DESC "pin tray") (SYNONYM TRAY) (ADJECTIVE PIN)
  (FLAGS NDESCBIT) (ACTION LH-TAPE-ROOM-PROP-F)>
-
-<ROOM LH-PORTICO-FLAT
- (IN ROOMS) (DESC "Portico Flat") (FLAGS RLANDBIT ONBIT)
- (LDESC "Half of the upper window rises above a cheap curtain that has been let down hard against its ring. Paths: west to Tape Room; north to Women's Landing; south to Delivery Stair.")
- (WEST TO LH-TAPE-ROOM)
- (NORTH TO LH-WOMEN-S-LANDING)
- (SOUTH TO LH-DELIVERY-STAIR)>
 
 <OBJECT LH-PORTICO-FLAT-PROP
  (IN LH-PORTICO-FLAT) (DESC "curtain ring") (SYNONYM RING) (ADJECTIVE CURTAIN)
  (FLAGS NDESCBIT) (ACTION LH-PORTICO-FLAT-PROP-F)>
 
-<ROOM LH-WORK-BENCH
- (IN ROOMS) (DESC "Work Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Fine thread catches the light from a short window beside a horseshoe-shaped ruled template. Paths: east to Common Table; north to Witness Court.")
- (EAST TO LH-COMMON-TABLE)
- (NORTH TO LH-WITNESS-COURT)>
-
 <OBJECT LH-WORK-BENCH-PROP
  (IN LH-WORK-BENCH) (DESC "rubbing template") (SYNONYM TEMPLATE) (ADJECTIVE RUBBING)
  (FLAGS NDESCBIT) (ACTION LH-WORK-BENCH-PROP-F)>
-
-<ROOM LH-COMMON-TABLE
- (IN ROOMS) (DESC "Common Table") (FLAGS RLANDBIT ONBIT)
- (LDESC "A cold patch of the trestle stands in the cone of the lamp. Paths: west to Work Bench; east to Delivery Stair.")
- (WEST TO LH-WORK-BENCH)
- (EAST TO LH-DELIVERY-STAIR)>
 
 <OBJECT LH-COMMON-TABLE-PROP
  (IN LH-COMMON-TABLE) (DESC "sealed statement") (SYNONYM STATEMENT) (ADJECTIVE SEALED)
  (FDESC "You can reach a sealed statement here.") (FLAGS TAKEBIT) (ACTION LH-COMMON-TABLE-PROP-F)>
 
-<ROOM LH-DELIVERY-STAIR
- (IN ROOMS) (DESC "Delivery Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "On the stair landing a brass mailbox has been fixed between two deep holes in the wall. Paths: west to Common Table; north to Portico Flat; down to Bough Ferry.")
- (WEST TO LH-COMMON-TABLE)
- (NORTH TO LH-PORTICO-FLAT)
- (DOWN TO LH-BOUGH-FERRY)>
-
 <OBJECT LH-DELIVERY-STAIR-PROP
  (IN LH-DELIVERY-STAIR) (DESC "witness box") (SYNONYM BOX) (ADJECTIVE WITNESS)
  (FLAGS NDESCBIT) (ACTION LH-DELIVERY-STAIR-PROP-F)>
+
+;"People and fixtures of the covered crescent."
+<OBJECT LH-KIT-BELL (IN LH-LITHO-PORCH) (DESC "Kit Bell")
+ (SYNONYM KIT BELL ARTIST PRINTER) (ADJECTIVE KIT)
+ (FLAGS NDESCBIT ACTORBIT ARTICLEBIT) (ACTION LH-KIT-BELL-F)>
+
+<OBJECT LH-NELL-BAINES (IN LH-WAITING-ROOM) (DESC "Nell Baines")
+ (SYNONYM NELL BAINES WITNESS WOMAN) (ADJECTIVE NELL)
+ (FLAGS NDESCBIT ACTORBIT ARTICLEBIT) (ACTION LH-NELL-BAINES-F)>
+
+<OBJECT LH-PRINT-BOARD (IN LH-LITHO-PORCH) (DESC "drawing board")
+ (SYNONYM BOARD DRAWING SKETCH) (ADJECTIVE DRAWING)
+ (FLAGS NDESCBIT) (ACTION LH-PRINT-BOARD-F)>
+
+<OBJECT LH-GAS-MANTLE (IN LH-INNER-TURN) (DESC "gas mantle")
+ (SYNONYM MANTLE LAMP LIGHT) (ADJECTIVE GAS)
+ (FLAGS NDESCBIT) (ACTION LH-GAS-MANTLE-F)>
+
+<OBJECT LH-FLOOR-GUIDE (IN LH-LAMP-STEPS) (DESC "groove")
+ (SYNONYM GROOVE TRACK MARK) (FLAGS NDESCBIT) (ACTION LH-FLOOR-GUIDE-F)>
+
+<OBJECT LH-PEWTER-GUTTER (IN LH-BRICK-ARCADE) (DESC "gutter")
+ (SYNONYM GUTTER CHANNEL) (FLAGS NDESCBIT) (ACTION LH-PEWTER-GUTTER-F)>
+
+<OBJECT LH-SLOPE-DRAIN (IN LH-LAMP-SLOPE) (DESC "drain")
+ (SYNONYM DRAIN GRATE) (FLAGS NDESCBIT) (ACTION LH-SLOPE-DRAIN-F)>
+
+<OBJECT LH-PRINT-OPENING (IN LH-PRINT-WINDOW) (DESC "print window")
+ (SYNONYM WINDOW OPENING PANE) (ADJECTIVE PRINT)
+ (FLAGS NDESCBIT) (ACTION LH-PRINT-OPENING-F)>

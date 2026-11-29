@@ -1,7 +1,7 @@
 The Last Toymaker's Apprentice
 ==============================
 
-72 playable rooms; 105 objects exercised through the parser (87 with two or more verbs).
+79 playable rooms; 114 objects exercised through the parser (96 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -169,7 +169,8 @@ This is a quiet corner at the east end of the square, where the wind has piled t
 snow into deep drifts. It is colder here, and the wind whistles softly between the
 houses. The little fox footprints stop here, turn around and go back the way they
 came. The old path is west, back to Clock Square. Meltwater goes down into a little
-sorting place the night post still uses. Pip can follow it.
+sorting place the night post still uses. Pip can follow it. A narrow shop door to the
+north bears a paw at the height of its latch.
 A red mailbox shivers in the snow.
 
 > examine red mailbox
@@ -196,7 +197,7 @@ Snowy piles of tin, wood and ribbon rise on every side, and something pale shows
 through the nearest one. Everything smells of rust and cold snow. Clock Square is back
 to the north. An iron gate leads east, but the way is blocked.
 The bright scraps lie over a dry run beneath the yard. You can climb down to where
-toys' loose joints get mended.
+toys' loose joints get mended. A broad stair with one small step goes west.
 A scrap-metal cart creaks along a rusted track.
 
 > examine broken piles
@@ -264,7 +265,7 @@ Snowy piles of tin, wood and ribbon rise on every side. Everything smells of rus
 cold snow. Clock Square is back to the north. An iron gate to the east stands open
 now.
 The bright scraps lie over a dry run beneath the yard. You can climb down to where
-toys' loose joints get mended.
+toys' loose joints get mended. A broad stair with one small step goes west.
 The scrap cart rests beside the track.
 
 > north
@@ -436,6 +437,61 @@ Score: 56 of 100 points, in 61 moves.
 Rank: Master Toymaker.
 Companions lending strength: 3.
 
+PLAYTEST EXCERPT: A porter and two bench heights
+------------------------------------------------
+This excerpt starts in Porter's Bench, not at the start of a new game.
+
+> show reel to purl
+Purl taps the round base with a paper forefinger. “That's a fine weight. Only one part
+of this bench needs to get lower when you put it down.”
+
+> put brass reel on cup
+The brass reel seats in the cup. The near edge rises gently until the slats meet the
+high sill.
+Purl spreads both paws flat. “I can deliver things up here. That doesn't mean I want
+to stay up here.”
+
+> examine cup
+The reel sits right against the inside wall. The cup holds the far end down.
+
+> talk to porter
+Purl speaks without letting go of the slats. “The sill is fine for the letters. What
+I'd like is some ground with nothing underneath it.”
+
+> east
+Pip can see the carpet, but it is too far below the raised bench to step down. The paw
+passage goes around.
+
+> northeast
+A small delivery window looks onto the snow at Mailbox Corner, south. The high sill
+leads southwest to the tilting bench only when its near end rises. A short stair east
+leads to a spare apron.
+
+> south
+This is a quiet corner at the east end of the square, where the wind has piled the
+snow into deep drifts. It is colder here, and the wind whistles softly between the
+houses. The little fox footprints stop here, turn around and go back the way they
+came. The old path is west, back to Clock Square. Meltwater goes down into a little
+sorting place the night post still uses. Pip can follow it. A narrow shop door to the
+north bears a paw at the height of its latch.
+A red mailbox shivers in the snow.
+
+> north
+A small delivery window looks onto the snow at Mailbox Corner, south. The high sill
+leads southwest to the tilting bench only when its near end rises. A short stair east
+leads to a spare apron.
+
+> southwest
+A slatted bench tray pivots over a central pin. A counterweight cup hangs off the far
+end. South is the stair and west is the paw passage. The bench reaches the high
+delivery sill to the northeast. The carpet to the east is too far down.
+A brass reel is on the counterweight cup.
+Purl holds the high edge with one flat paw and looks at the carpet without leaning
+over.
+
+> take reel
+Pip lifts the reel out. The bench sinks until the near edge meets the carpet again.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -541,7 +597,8 @@ This is a quiet corner at the east end of the square, where the wind has piled t
 snow into deep drifts. It is colder here, and the wind whistles softly between the
 houses. The little fox footprints stop here, turn around and go back the way they
 came. The old path is west, back to Clock Square. Meltwater goes down into a little
-sorting place the night post still uses. Pip can follow it.
+sorting place the night post still uses. Pip can follow it. A narrow shop door to the
+north bears a paw at the height of its latch.
 A red mailbox shivers in the snow.
 
 > examine red mailbox
@@ -557,7 +614,7 @@ Snowy piles of tin, wood and ribbon rise on every side, and something pale shows
 through the nearest one. Everything smells of rust and cold snow. Clock Square is back
 to the north. An iron gate leads east, but the way is blocked.
 The bright scraps lie over a dry run beneath the yard. You can climb down to where
-toys' loose joints get mended.
+toys' loose joints get mended. A broad stair with one small step goes west.
 A scrap-metal cart creaks along a rusted track.
 
 > examine broken piles
@@ -1264,9 +1321,92 @@ Cushion.
 Tie off after the stage can be seen without glare. If the rig is ready, make
 tomorrow's curtain easy for a smaller hand.
 
+Porter Window
+~~~~~~~~~~~~~
+> north
+A small delivery window looks onto the snow at Mailbox Corner, south. The high sill
+leads southwest to the tilting bench only when its near end rises. A short stair east
+leads to a spare apron.
+
+> examine paw sill
+The sill has a wide place for a parcel and a narrow place for the toes of someone
+passing it through.
+
+Spare Apron
+~~~~~~~~~~~
+> east
+A clean apron stretches across an empty chair. It is high enough to hide somebody
+sitting underneath. The window is west. The side door south goes down around the bench
+to the tilting stair.
+
+> look under spare apron
+Under the apron the light goes honey-colored. There is room for a child or a paper
+hare, but nothing hidden on the floor.
+
+Tilting Stair
+~~~~~~~~~~~~~
+> south
+One step is cut the right size for Pip; the others are broad enough for someone with
+boots instead of paws. The scrap-yard is east. The tilting bench is north, and a
+square opening goes west to the spool shelf. The wide steps go up around the bench to
+the spare apron.
+
+> examine step
+Somebody cut a smaller step into the big one without taking away the place a big foot
+needs.
+
+Reel Shelf
+~~~~~~~~~~
+> west
+Three empty spools stand where smaller things won't roll off the shelf. One brass reel
+still has its old cord around it. East is the tilting stair; north is a low passage
+beside the bench.
+There is a brass reel here.
+
+> examine brass spool
+It is heavier than an empty spool. The shallow rim would sit flat in a round cup
+instead of rolling off.
+
+Paw Passage
+~~~~~~~~~~~
+> north
+A trail of paw prints has worn two smooth ridges along the floor. The reel shelf is
+south; a narrow door leads east to the bench. The ground-level rest lies north.
+
+> examine worn prints
+The marks follow the ground around the pivot. Somebody wore them in by leaving room
+for the bigger feet.
+
+Porter's Bench
+~~~~~~~~~~~~~~
+> east
+A slatted bench tray pivots over a central pin. A counterweight cup hangs off the far
+end. South is the stair and west is the paw passage. The bench lies level with the
+ground rest to the east. The delivery sill is high to the northeast.
+Purl stands at the end of the slats, rocking once from heel to toe as he tries the
+ground.
+
+> examine paper hare
+Purl is folded from an old delivery list. Half a dozen names run across his white
+back, and there is one fold right through his own.
+
+Ground Rest
+~~~~~~~~~~~
+> east
+An old carpet off the street lies right on the ground. A coat peg is short enough for
+a paper hare to reach. The paw passage is south. The floor joins the bench west only
+when the bench is low.
+Purl has tucked one paper paw under the carpet. The other is still out, as though he
+has not quite decided to stop working.
+
+> examine short peg
+The hook is strong enough for a paper coat, and the end is soft where someone folded
+it over to keep it from tearing.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/wondertown/test/test_walkthrough_dawn_warning.lua
   books/wondertown/test/test_walkthrough_field_routes.lua
   books/wondertown/test/test_walkthrough_object_play.lua
+  books/wondertown/test/test_walkthrough_porter_bench.lua
   books/wondertown/test/test_walkthrough_regressions.lua
   books/wondertown/test/test_walkthrough_story.lua

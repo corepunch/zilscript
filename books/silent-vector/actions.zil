@@ -100,7 +100,7 @@
 			<COND (,ISOLATED <TELL " Mara, the station physician, holds her own wrist, counting without looking at the time.">)
 				(T <TELL " Mara, the station physician, looks up and asks whether you have eaten.">)>)
 			(T <TELL " Mara has gone to the launch cupola.">)>
-		<TELL " The junction is back to the south, and the comparison laboratory lies north. The rehearsal berths lie east." CR>
+		<TELL " The junction is back to the south, and the comparison laboratory lies north. The rehearsal berths lie east. A narrow pressure-lock vestibule lies west." CR>
 		<RTRUE>)>>
 <ROUTINE LAB-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -1315,3 +1315,104 @@
   <CHOICE "silent-vector.annex.transfer.west" "Go to Transfer Vestibule" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "silent-vector.annex.transfer.east" "Go to Record Cut" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>
  <RFALSE>>
+
+;"A disused, isolated test cell lies below the ward, not on a live receive line."
+
+<GLOBAL SV-SHUTTER-CLOSED <>>
+<GLOBAL SV-EQUALIZED <>>
+<GLOBAL SV-TREADWAY-OPEN <>>
+
+<ROUTINE SV-LOBBY-GRILLE-F ()
+ <COND (<VERB? LISTEN> <TELL "Dry air goes on through the main grille. A thinner note comes from the branch that drops into the Manometer Walk." CR>)
+       (<VERB? EXAMINE SEARCH> <TELL "Dust feathers point both ways at the junction of the two ducts. The lower branch is marked WARD PRESSURE CUT." CR>)
+       (<VERB? RUB> <TELL "At its lower edge the metal is cold enough to nip." CR>)>>
+
+<ROUTINE SV-GAUGE-F ()
+ <COND (<VERB? EXAMINE READ SEARCH>
+        <COND (,SV-EQUALIZED <TELL "Both needles point to CABIN. Their twins tremble together, as if they were drawn on the same piece of glass." CR>)
+              (,SV-SHUTTER-CLOSED <TELL "WARD is steady at CABIN. TEST CELL still points to LOW. The shut return holds it there until you draw the bypass." CR>)
+              (T <TELL "WARD rests at CABIN. TEST CELL holds at LOW. The legend reads: CLOSE RETURN. DRAW BYPASS. RELEASE WALK." CR>)>)
+       (<VERB? RUB> <TELL "A fingernail leaves a clear line through the dust; the needles do not move." CR>)>>
+
+<ROUTINE SV-HANDRAIL-F ()
+ <COND (<VERB? EXAMINE SEARCH> <TELL "The paint wore away under the rail, not on top of it. Somebody waited here with their fingers curled underneath." CR>)
+       (<VERB? RUB> <TELL "You curl your hand beneath the rail. The bare patch is exactly where your nails reach." CR>)
+       (<VERB? MOVE PUSH> <TELL "The fasteners hold. This isn't one of the controls." CR>)>>
+
+<ROUTINE SV-GLAZING-F ()
+ <COND (<VERB? EXAMINE SEARCH> <TELL "A fleck of lint has caught between the panes. Its shadow shifts when you shift; the fleck does not." CR>)
+       (<VERB? LISTEN> <TELL "You can hear the pipes at your back. Nothing carries a sound across the evacuated gap." CR>)
+       (<VERB? OPEN PUSH> <TELL "There is no handle on either pane. This is a window onto the insulation gap, not a route through it." CR>)
+       (<VERB? RUB> <TELL "Your sleeve wipes off its own breath print, leaving the fleck in the sealed gap exactly where it was." CR>)>>
+
+<ROUTINE SV-SHUTTER-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <COND (,SV-SHUTTER-CLOSED <TELL "The shutter's bright edge is seated flush. The separate bypass handle can admit cabin air into the closed test cell." CR>)
+              (T <TELL "The shutter is open to the dry return. Its lip is marked CLOSE BEFORE DRAWING BYPASS." CR>)>)
+       (<VERB? LISTEN>
+        <COND (,SV-SHUTTER-CLOSED <TELL "No air passes the closed shutter." CR>)
+              (T <TELL "A thin continuous note. It goes down the exhaust, never through the ward." CR>)>)
+       (<VERB? CLOSE PUSH>
+        <COND (,SV-SHUTTER-CLOSED <TELL "It is already seated." CR>)
+              (T <SETG SV-SHUTTER-CLOSED T> <TELL "The edge seats and the thin note stops. No air is entering the test cell yet." CR>)>)
+       (<VERB? OPEN MOVE>
+        <COND (<NOT ,SV-SHUTTER-CLOSED> <TELL "The return is already open." CR>)
+              (,SV-TREADWAY-OPEN <TELL "The shutter is mechanically locked while the treadway is down. Raise it at either end first." CR>)
+              (T <SETG SV-SHUTTER-CLOSED <>> <SETG SV-EQUALIZED <>>
+                 <TELL "The dry return draws the test cell down again. The thin note starts well before you let go of the shutter." CR>)>)>>
+
+<ROUTINE SV-BYPASS-F ()
+ <COND (<VERB? EXAMINE SEARCH> <TELL "The ribbed handle draws ONE CABIN CHARGE into the little test cell. It springs home by itself." CR>)
+       (<VERB? MOVE TURN SPIN>
+        <COND (<NOT ,SV-SHUTTER-CLOSED> <TELL "It travels half an inch and stops; cabin air can't enter while the return shutter is open." CR>)
+              (,SV-EQUALIZED <TELL "No hiss this time. The force on both sides is already equal." CR>)
+              (T <SETG SV-EQUALIZED T>
+                 <TELL "The handle kicks back into your palm. A hiss runs along the pipe and fades. Somewhere past the north wall, metal lifts without striking anything." CR>)>)
+       (<VERB? PUSH> <TELL "The handle is already spring-loaded inward. Put a finger behind the rib and draw it toward you." CR>)>>
+
+<ROUTINE SV-TONGUE-F ()
+ <COND (<VERB? EXAMINE SEARCH LISTEN>
+        <COND (,SV-SHUTTER-CLOSED <TELL "The brass tongue lies still. You could draw a line along its edge." CR>)
+              (T <TELL "The brass tongue makes the note you heard in the grille above. You can see it flutter at the return outlet." CR>)>)
+       (<VERB? RUB PUSH> <TELL "The grille over the mouth is too fine for a finger. The shutter in the recess is the way to stop the flutter." CR>)>>
+
+<ROUTINE SV-LANDING-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "A treadway can fold into the gap here. The red pawl is on your side of the frame. ">
+        <COND (,SV-TREADWAY-OPEN <TELL "The plate lies flat, and the ward is north across it.">)
+              (T <TELL "The plate is upright and blocks the way north.">)>
+        <TELL " South is the relief recess." CR> <RTRUE>)>>
+
+<ROUTINE SV-WARD-LOCK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "Below the clinic a contact strip runs past the manual ward release. There is a hand's breadth of good wall below it, scrubbed without taking out the scratches. East is the clinic. ">
+        <COND (,SV-TREADWAY-OPEN <TELL "The treadway lies flat to the south.">)
+              (T <TELL "The way south stands folded across its frame.">)>
+        <CRLF> <RTRUE>)>>
+
+<ROUTINE SV-PAWL-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <COND (,SV-TREADWAY-OPEN <TELL "The pawl has caught the plate flat. PUSH the control to raise the plate again." CR>)
+              (,SV-EQUALIZED <TELL "The pressure pin has risen out of the catch. You can pull the control and let the plate down." CR>)
+              (T <TELL "A pressure pin passes through the catch. You can't draw it until the gauges agree." CR>)>)
+       (<VERB? OPEN MOVE>
+        <COND (,SV-TREADWAY-OPEN <TELL "The plate is already down." CR>)
+              (<NOT ,SV-EQUALIZED> <TELL "The pressure pin holds. The bypass and return shutter in the relief recess control the load on it." CR>)
+              (T <SETG SV-TREADWAY-OPEN T>
+                 <TELL "The plate folds under its own weight. It comes to rest on stops on both walls, with no spring left in it." CR>)>)
+       (<VERB? CLOSE PUSH>
+        <COND (<NOT ,SV-TREADWAY-OPEN> <TELL "The plate is already upright." CR>)
+              (T <SETG SV-TREADWAY-OPEN <>>
+                 <TELL "The counterweight lifts the plate until it catches upright. The pressure hasn't changed." CR>)>)>>
+
+<ROUTINE SV-DIAPHRAGM-F ()
+ <COND (<VERB? EXAMINE SEARCH> <TELL "Two faint chalk rings show how far the rubber swells at a pressure difference. It lies slack between both marks now." CR>)
+       (<VERB? LISTEN> <TELL "A heel strike rings from the plate. The slack rubber right below it stays quiet." CR>)
+       (<VERB? RUB PUSH> <TELL "The rail keeps your fingers out of the fold when the skin moves." CR>)>>
+
+<ROUTINE SV-CONTACT-F ()
+ <COND (<VERB? EXAMINE READ SEARCH>
+        <TELL "At first the yellow mark has the size of the hand you remember holding. Then you see the fixture width stamped beside it: TEST CONTACT, FOUR FINGERS. All four dark lines end at the same shallow screw heads." CR>)
+       (<VERB? RUB>
+        <TELL "Your fingers are warmer than the strip. The four marks are shallow because the screws, not skin, pressed into it." CR>)
+       (<VERB? TAKE> <TELL "The strip is pinned flush through the four screw holes. You can inspect it without peeling it off." CR>)>>
