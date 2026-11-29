@@ -25,6 +25,13 @@ A good first test isn't “how many verbs work?” It's “what did the reader n
 
 ## Grow the book, not the checklist
 
+Use the [book navigator](../../../docs/BOOK-NAVIGATOR.md) and the local
+`BOOK-MAP.md` before scanning individual replies. For a new title or a
+structural change, maintain the high-level spine, optional districts,
+shared state boundaries, edit anchors and regressions in that map. Don't
+copy the walkthrough into it. Use the map to transfer a pattern, not a
+named character or an existing solution.
+
 Give each district a dramatic job. Sketch **what the player thinks at entry → which experiment or encounter changes that belief → what they can now do elsewhere**. Vary rhythm: a noisy encounter can be followed by a room in which nothing interrupts a discovery. Test routes in a different order. At the ending, let a consequence of *this player's actions* land; a correct sequence of errands is not an emotional payoff. A brief fixed ending can be stronger than an unearned choice.
 
 **For a full book or major expansion, write a short scope line in the existing design notes:** intended play time and route lengths, playable rooms (critical route vs. optional), meaningfully exercised objects, and any independent event threads with their pacing and consequences. Reconcile planned versus observed scale from the shipped routes. Keep the expanded catalog's explicit floors of 70 playable rooms and 70 exercised objects per book. A short scene needs no separate ledger. Counts of source lines or routines can describe implementation, not design targets; a book can work without a single interrupt.
