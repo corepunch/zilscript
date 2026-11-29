@@ -3,7 +3,6 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "look" T>
- <CO-RESUME ,CO "choose arc">
  <CO-RESUME ,CO "north">
  <ASSERT-TEXT "bright orange rescue strap" <CO-RESUME ,CO "look">>
  <ASSERT-TEXT "Pick up" <CO-RESUME ,CO "tie strap to rails">>

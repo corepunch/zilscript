@@ -1,3 +1,320 @@
+;"District mechanisms."
+<ROUTINE LH-FOG-LANDING-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The fog lens was turned by hand to expose a mark on its mounting." CR> <RTRUE>)
+       (<VERB? TURN-BARE TURN SPIN>
+        <TELL "A flap on the mounting reveals a chalked instruction: signal from the shore on the short stroke, never the long." CR> <RTRUE>)>>
+
+<ROUTINE LH-BONDED-STEPS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The toll box has a hinged top and a slit wide enough for a penny." CR> <RTRUE>)
+       (<VERB? OPEN>
+        <TELL "Inside are late-boat slips punched in both corners. Nobody used the fare window after eight; they paid on the water instead." CR> <RTRUE>)>>
+
+<ROUTINE LH-BOUGH-FERRY-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The rack goes by house number, not by surname. A small copper guide hangs underneath." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "The late boat belongs to number nine in the doctor's lane. Someone wiped wet boot prints from its assigned blade." CR> <RTRUE>)>>
+
+<ROUTINE LH-MOORING-QUAY-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A pencilled row is partly covered by a strip of river ice stuck to the edge of the board." CR> <RTRUE>)
+       (<VERB? READ>
+        <COND (T <SETG LH-HOUR T> <TELL "The slip records a lone paid return after nine. The boat only went as far as the west gate of Ashworth Manor." CR>)> <RTRUE>)>>
+
+<ROUTINE LH-COAL-RAMP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The iron lug has a flat edge over which a canvas cover would be drawn tight." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "A fresh dark wool thread pulls out. The boat was covered even though the weather was clearing." CR> <RTRUE>)>>
+
+<ROUTINE LH-CANDLE-DOCK-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The dial was meant for counting short strokes between mooring knocks." CR> <RTRUE>)
+       (<VERB? OPEN>
+        <TELL "The last tally is late enough to contradict a recital made at the manor. Whoever kept the time kept it to the minute." CR> <RTRUE>)>>
+
+<ROUTINE LH-WINCH-BANK-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The drum teeth are fresher on one side. It wound inward after standing idle all night." CR> <RTRUE>)
+       (<VERB? TURN-BARE TURN SPIN>
+        <TELL "As the pulley catches, its worn hitch slides inside a strip of cloth. A small card identifies the landing for the strand receipt." CR> <RTRUE>)>>
+
+<ROUTINE LH-TICKET-BENCH-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "This is half of a return ticket. The torn edge could fit an issued receipt exactly." CR> <RTRUE>)
+       (<AND <VERB? TAKE> <NOT <IN? ,LH-TICKET-BENCH-PROP ,WINNER>>>
+        <TELL "The bit at the edge shows how a short notch was cut into a long notch, after the ticket was issued." CR> <RFALSE>)>>
+
+<ROUTINE LH-STRAND-OFFICE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The binder holds the counterfoil halves of the late tickets. Reading the river sheet would give the time to compare." CR> <RTRUE>)
+       (<VERB? READ>
+        <COND (,LH-FERRY-PROVED <TELL "You have the correct ferry hour and altered destination in your notes." CR>) (<NOT <AND ,LH-HOUR <IN? ,LH-TICKET-BENCH-PROP ,WINNER>>> <TELL "The register has too many entries. Read the landing’s ferry sheet and bring the return half from the ticket bench." CR>) (T <SETG LH-FERRY-PROVED T> <TELL "The ferry ticket fits the counterfoil exactly. The altered number is after nine, to Ashworth's gate. The returned passenger signed only M." CR>)> <RTRUE>)>>
+
+<ROUTINE LH-COACH-MOUTH-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A tool-width streak rises at the edge as if a wheel was dragged sideways." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "The streak is damp. Someone turned by pulling the front of the vehicle around, not driving it through the gate." CR> <RTRUE>)>>
+
+<ROUTINE LH-NIGHT-COACH-YARD-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Mud has dried under the footboard, where a driver stepping to the ground cannot see it." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "The clay is the bright riverbank stuff, not manor gravel. A passenger could have boarded this coach away from the house." CR> <RTRUE>)>>
+
+<ROUTINE LH-WHEEL-LOFT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The shoe can be lifted to slide a thin plate over a wheel in the raised position." CR> <RTRUE>)
+       (<VERB? MOVE>
+        <TELL "A crescent-shaped scratch inside the shoe would be made by a broken hub nail. A wheel here could have left that mark twice on the coach road." CR> <RTRUE>)>>
+
+<ROUTINE LH-MEWS-BLIND-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The lower laths are angled to show the alley and hide the street lamps." CR> <RTRUE>)
+       (<VERB? OPEN>
+        <TELL "Through the first gap you can see where the wheel rut crosses the trolley groove. The coach passed after the supply cart." CR> <RTRUE>)>>
+
+<ROUTINE LH-TACK-SLIP-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The lead is smooth at the new end and ragged farther along, where it has been pulled from a standing animal." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "Someone wanted to lead without being heard. The brass part that would have jingled was cut away cleanly and tied off." CR> <RTRUE>)>>
+
+<ROUTINE LH-LIVERY-COUNTER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The booking is entered by destination rather than driver. One line was copied over with fresher ink." CR> <RTRUE>)
+       (<VERB? READ>
+        <TELL "The doctor's pickup was moved to the river after the domestic coach should have gone down to the manor. It is no longer a second alibi." CR> <RTRUE>)>>
+
+<ROUTINE LH-ADJOINING-FORGE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The angle guide was adjusted while the last hinge was hot." CR> <RTRUE>)
+       (<VERB? PUSH>
+        <TELL "A fine scarf beside the jig is wide enough to take the loose plate from the coach. A short piece of the plate was cut away so its number no longer read as issued." CR> <RTRUE>)>>
+
+<ROUTINE LH-HORSE-TROUGH-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The valve handle runs freely except at the final quarter turn." CR> <RTRUE>)
+       (<VERB? MOVE>
+        <TELL "Damp has risen from its collar under a black string. One side bears fresh dried clay matching the footboard." CR> <RTRUE>)>>
+
+<ROUTINE LH-STABLE-PASSAGE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The lid is held by a loose strap, not a lock." CR> <RTRUE>)
+       (<VERB? OPEN>
+        <TELL "The strap unrolls from a last-mile luggage tag. It has two destination stamps and the second was hurriedly smeared with tar." CR> <RTRUE>)>>
+
+<ROUTINE LH-APOTHECARY-FRONT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The frame is graduated in small fractions useful for a narrow parcel, not a bottle." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "The last drawer is empty. A regular customer could take a matched sample off without changing the total apparent weight." CR> <RTRUE>)>>
+
+<ROUTINE LH-GLAZER-S-BENCH-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "This little gauge measures the pointed stopper cut to order for small vials." CR> <RTRUE>)
+       (<VERB? TURN-BARE TURN SPIN>
+        <TELL "It catches on a small red stain where a wide cork was trimmed again. The manor vial was not bought as a standard measuring bottle." CR> <RTRUE>)>>
+
+<ROUTINE LH-GLASS-COUNTER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "An order number was printed before the bottle's label was trimmed." CR> <RTRUE>)
+       (<VERB? READ>
+        <TELL "There are two orders. The second used the same number and was entered to a different purchaser." CR> <RTRUE>)>>
+
+<ROUTINE LH-BOTTLE-RINSE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "One channel has a clean groove along its bottom." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "You find the last batch number pressed into warm wax just below the groove. The shipment can be traced even if a label is lifted." CR> <RTRUE>)>>
+
+<ROUTINE LH-DOSAGE-ROOM-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The sheet distinguishes look-alike labels. The printer kept one impression for the court." CR> <RTRUE>)
+       (<VERB? READ>
+        <COND (T <SETG LH-DUPLICATE-READ T> <TELL "The label numbered 17 was set for a harmless tonic. The peeled corner belongs to a duplicate slip printed afterward to look the same." CR>)> <RTRUE>)>>
+
+<ROUTINE LH-COLE-S-OFFICE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The order stub has all but one of its lines ruled out. The small stamp gives the hour and weight." CR> <RTRUE>)
+       (<AND <VERB? TAKE> <NOT <IN? ,LH-COLE-S-OFFICE-PROP ,WINNER>>>
+        <TELL "It comes away like damp fabric. Under the final hour is an embossed M that matches the doctor's correspondence." CR> <RFALSE>)>>
+
+<ROUTINE LH-CORK-CELLAR-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The drum can separate two widths at once. One pocket has been stopped up by a thin paper number." CR> <RTRUE>)
+       (<VERB? TURN-BARE TURN SPIN>
+        <TELL "The paper unfurls at the next stop. It identifies the defective mouth that would leave a notch under the bottle's lip." CR> <RTRUE>)>>
+
+<ROUTINE LH-SEALER-ANNEX-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The face could be compared to an embossed order stub, but there is no trace of hand oil from recent use." CR> <RTRUE>)
+       (<VERB? RUB>
+        <TELL "The numbers are mirror cut. The fresh ink on the stub did not come from here; someone applied the right number elsewhere with a copied stamp." CR> <RTRUE>)>>
+
+<ROUTINE LH-BOND-CELL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Unfilled orders are crossed in green, charged samples in black. The uncancelled duplicate has no name." CR> <RTRUE>)
+       (<VERB? READ>
+        <COND (,LH-DRUG-PROVED <TELL "You have already matched and noted the duplicate order." CR>) (<NOT <AND ,LH-DUPLICATE-READ <IN? ,LH-COLE-S-OFFICE-PROP ,WINNER>>> <TELL "Use the printed instructions in the dosage room and compare the order stub from Cole’s office." CR>) (T <SETG LH-DRUG-PROVED T> <TELL "The order stub pins down a reweighing after closing. The balance was operated by the doctor himself, and the original counter order was left intact." CR>)> <RTRUE>)>>
+
+<ROUTINE LH-RATES-VESTIBULE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Three properties were listed under private street addresses rather than one manor account." CR> <RTRUE>)
+       (<VERB? READ>
+        <TELL "One of the charges is for a stair outside the main house. Its continuation runs under the study's inner wall." CR> <RTRUE>)>>
+
+<ROUTINE LH-COUNTER-OFFICE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The bottom index has been neatly excised, leaving a sticky gutter under H." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "In the gutter is a house name written upside down. It is the manner in which a clerk filed unpaid property under a different ratepayer." CR> <RTRUE>)>>
+
+<ROUTINE LH-COPY-ROOM-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The frame clamps two originals accurately enough for their folds to line up." CR> <RTRUE>)
+       (<VERB? PUSH>
+        <TELL "It closes over a mismatch in the fold. Someone resealed a rate book with the wrong signature page inside." CR> <RTRUE>)>>
+
+<ROUTINE LH-SEAL-PRESS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The mark can be read only from the underside of the lower leaf." CR> <RTRUE>)
+       (<VERB? TURN-BARE TURN SPIN>
+        <TELL "After the leaf turns, a very late inspection year stands out in fresh lead. This impression could not have certified the older sale." CR> <RTRUE>)>>
+
+<ROUTINE LH-SUBLEASE-CAGES-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The thin flap leaves a corner of the registered notice visible through cloudy glass." CR> <RTRUE>)
+       (<VERB? OPEN>
+        <TELL "Consent to alter the property was denied for everyone except a mortgagee named only in a footnote." CR> <RTRUE>)>>
+
+<ROUTINE LH-INQUEST-DESK-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The backing carries indentations deep enough to read with sideways light." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "An unsigned question was copied here: could his visitor leave without opening the study door? It was never asked in the public room." CR> <RTRUE>)>>
+
+<ROUTINE LH-COPY-LEDGER-ROOM-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The tracing shows an interior wall rebuilt over a narrow servants' stair." CR> <RTRUE>)
+       (<AND <VERB? TAKE> <NOT <IN? ,LH-COPY-LEDGER-ROOM-PROP ,WINNER>>>
+        <TELL "The lines for the false wall do not quite meet the original floor. At one end someone has written ACCESS RETAINED." CR> <RFALSE>)>>
+
+<ROUTINE LH-PLANS-WELL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The cylinder holds a print that can be aligned with a survey copy." CR> <RTRUE>)
+       (<VERB? TURN-BARE TURN SPIN>
+        <COND (,LH-STAIR-PROVED <TELL "The certified plan and the survey copy agree that the passage was deliberately omitted." CR>) (<NOT <IN? ,LH-COPY-LEDGER-ROOM-PROP ,WINNER>> <TELL "Bring the survey copy from the desk in the copy ledger room to compare it properly against the roller." CR>) (T <SETG LH-STAIR-PROVED T> <TELL "The measurements line up with the copy. An architect certified a second passage on the original but not on the version released to the household." CR>)> <RTRUE>)>>
+
+<ROUTINE LH-DEBT-CLERK-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The schedule links two notes of debt to the same creditor without repeating his name." CR> <RTRUE>)
+       (<VERB? READ>
+        <COND (,LH-DEBT-TRACED <TELL "The clerk’s schedule ties the hidden stair to the two debts." CR>) (<NOT ,LH-STAIR-PROVED> <TELL "Without a certified comparison from the plans well, this tells you who held a debt, not which route it bought." CR>) (T <SETG LH-DEBT-TRACED T> <TELL "The survey stair was part of the security. If the debt became public the doctor would lose his house as well as his licence." CR>)> <RTRUE>)>>
+
+<ROUTINE LH-MARKET-MOUTH-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The soft brass fish mark is one the wick market uses to identify a night delivery." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "The wide edge has a nick cut in it. It would register at the river as an empty bushel, no matter what the bearer carried." CR> <RTRUE>)>>
+
+<ROUTINE LH-MARROW-STALL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The rib is strong enough to be hooked back without dropping the whole awning." CR> <RTRUE>)
+       (<VERB? MOVE>
+        <TELL "Covered by the folded cloth is a stack of borrowed empty medicine boxes. A delivery boy could pass unnoticed with one under his arm." CR> <RTRUE>)>>
+
+<ROUTINE LH-BAKERS-CORNER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The bakery adds deliveries to the doctor's lane after the ordinary orders." CR> <RTRUE>)
+       (<VERB? READ>
+        <TELL "The scheduled stop for tonight was cancelled after the bread had already left. A witness waited at the lane and saw no doctor arrive." CR> <RTRUE>)>>
+
+<ROUTINE LH-CHANDLERY-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The wick is coarser than a candle intended to burn in front of anyone's window." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "The end of the cord smells of wet tar. It burned on a boat, not in the doctor's parlour." CR> <RTRUE>)>>
+
+<ROUTINE LH-FLOWER-SHED-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The dead heads have a sharp earthy smell even before they are crushed." CR> <RTRUE>)
+       (<VERB? SMELL>
+        <TELL "One stem is split to tie a shipping note to it. The strong smell that witnesses attributed to the study might have been put there on purpose." CR> <RTRUE>)>>
+
+<ROUTINE LH-SCALE-SHED-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The wedge is stopping the smaller pan from returning to zero." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "A chalk mark shows the amount of the mismatch. Someone weighed a tiny packet on the empty side without anyone seeing its weight rise." CR> <RTRUE>)>>
+
+<ROUTINE LH-LANE-CROSS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Blue lines are deliveries made before the fog; red are jobs reassigned after dark." CR> <RTRUE>)
+       (<VERB? READ>
+        <TELL "The stable and surgery were both sent one fresh delivery notice after nine. The same hand is responsible for the name on the river ticket." CR> <RTRUE>)>>
+
+<ROUTINE LH-CRATE-WALK-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The edge away from the grain has a fleck of pale green paint in it." CR> <RTRUE>)
+       (<VERB? RUB>
+        <TELL "Rubbed edge on, the mark shows an upper-case A. The crate last sat against the window at Ashworth Manor." CR> <RTRUE>)>>
+
+<ROUTINE LH-FIRE-BASKET-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Someone fed only the address end to the fire. The market's count is still legible along the other end." CR> <RTRUE>)
+       (<AND <VERB? TAKE> <NOT <IN? ,LH-FIRE-BASKET-PROP ,WINNER>>>
+        <TELL "The remaining digits match the marked order at the apothecary, not the ordinary bread run." CR> <RFALSE>)>>
+
+<ROUTINE LH-LOWER-WALL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The socket is at knee height where an old outside step would fit." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "Fresh steel splinters lie under the rim; somebody used a step last night and removed it from the public side." CR> <RTRUE>)>>
+
+<ROUTINE LH-WALLED-BEDS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The screen slides between two iron stops. One stop is freshly marked with rust powder." CR> <RTRUE>)
+       (<VERB? MOVE>
+        <TELL "When moved, the screen hides the only lit window from the coach road. The someone in the garden could watch the house without showing against it." CR> <RTRUE>)>>
+
+<ROUTINE LH-SEED-LOFT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The lid is marked NOT FOR KITCHEN in a neat level hand." CR> <RTRUE>)
+       (<VERB? OPEN>
+        <TELL "The paper under the lid notes where bittercuttings were kept, away from the household pots and reachable from the alley." CR> <RTRUE>)>>
+
+<ROUTINE LH-FRUIT-WALL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The outer bracket has bent in only one direction." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "A strong arm pulled it toward the house. The paint on a second fork has been torn off at the height of a stepping boot." CR> <RTRUE>)>>
+
+<ROUTINE LH-WEST-TOOL-CELL-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Tool handles all pass through holes in an oak strip under the bench." CR> <RTRUE>)
+       (<VERB? PUSH>
+        <TELL "The back stops short of the wall. Beneath it is a mess of wool where the housekeeper hid coveralls from a guest, not a servant." CR> <RTRUE>)>>
+
+<ROUTINE LH-DRAIN-WALK-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A squared end still opens the inspection grille without lifting the rest of the gutter." CR> <RTRUE>)
+       (<VERB? TURN-BARE TURN SPIN>
+        <TELL "The dry underside carries a heel print with an odd missing point. The same print continues toward the secret stair's outer wall." CR> <RTRUE>)>>
+
+<ROUTINE LH-COLD-PEACH-HOUSE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The net was rolled along the lower frame to shade would-be fruit." CR> <RTRUE>)
+       (<VERB? MOVE>
+        <TELL "It has stopped a little green wing in its track, the dried skin of a greenhouse cutting. The net is not where it used to be." CR> <RTRUE>)>>
+
+<ROUTINE LH-KEEPER-STEPS-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The pockets hang to different lengths. One seam was stitched by someone in a hurry." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "The old gardener used the left pocket for dues. A dried strip of paper names a visitor from the doctor's address, charged to the conservatory." CR> <RTRUE>)>>
+
+<ROUTINE LH-BOUNDARY-ALCOVE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A well-drilled cable would have hung off the curled iron without buckling the fence." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "By feel it has one hidden hook, out of sight from both the garden and the street. It holds the spare key wire in a place no passerby could find." CR> <RTRUE>)>>
+
+<ROUTINE LH-WATCH-NICHE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "Each tick is doubled for one minute of overtime after the public bell." CR> <RTRUE>)
+       (<VERB? LISTEN>
+        <TELL "It is set four minutes ahead of the manor clock, to record a patrol leaving from a visibly wrong time." CR> <RTRUE>)>>
+
+<ROUTINE LH-WATCH-KITCHEN-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The casting is warmer next to the side away from the pipe. Only one watcher would have been sitting there." CR> <RTRUE>)
+       (<VERB? TOUCH FIDDLE RUB>
+        <TELL "Your right palm finds a recess filled with a day's worth of burned matches. The watchman was awake, not settling in after midnight." CR> <RTRUE>)>>
+
+<ROUTINE LH-WOMEN-S-LANDING-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The lines record who waited for news, and which public promises were passed indoors." CR> <RTRUE>)
+       (<VERB? READ>
+        <TELL "A late visitor asked about the library and was told the injured man was still awake. They did not ask whether the doctor was in the house." CR> <RTRUE>)>>
+
+<ROUTINE LH-WITNESS-COURT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The shallow curve makes low objects visible to someone waiting on the other side of the gate." CR> <RTRUE>)
+       (<VERB? TURN-BARE TURN SPIN>
+        <TELL "When angled down, only the lower coach step appears. A woman's earlier description of a gloved hand from outside is perfectly possible." CR> <RTRUE>)>>
+
+<ROUTINE LH-TAPE-ROOM-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The metal tray is lined with cheap wrapping tissue, printed on one side." CR> <RTRUE>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <TELL "The wrapping names the apothecary and the debt clerk on adjacent business slips. Somebody regularly carried messages for both." CR> <RTRUE>)>>
+
+<ROUTINE LH-PORTICO-FLAT-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The ring can part from the rail, letting half the curtain hang freely." CR> <RTRUE>)
+       (<VERB? MOVE>
+        <TELL "A witness could watch the upstairs corridor without showing from below. A fresh notch on the inner sill marks where she stood on tiptoe." CR> <RTRUE>)>>
+
+<ROUTINE LH-WORK-BENCH-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The template is made to copy a stamp backwards, away from the original flat face." CR> <RTRUE>)
+       (<VERB? RUB>
+        <TELL "The impression in the pasteboard spells a set of initials and the clinic address. A discarded letter seal could have been mistaken for an invitation." CR> <RTRUE>)>>
+
+<ROUTINE LH-COMMON-TABLE-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "The statement identifies an independent witness and says where she was standing, without naming anyone she could not see." CR> <RTRUE>)
+       (<AND <VERB? TAKE> <NOT <IN? ,LH-COMMON-TABLE-PROP ,WINNER>>>
+        <TELL "The seam faces inward. The witness had a way to stay anonymous until someone agreed to put her name in the public file." CR> <RFALSE>)>>
+
+<ROUTINE LH-DELIVERY-STAIR-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A hinged rail catches statements rather than letters; it would admit proof without saying whose hand put it there." CR> <RTRUE>)
+       (<VERB? OPEN>
+        <COND (,LH-WITNESS-LOGGED <TELL "The signed statement is safe. You keep the contents in your notes." CR>) (<NOT <IN? ,LH-COMMON-TABLE-PROP ,WINNER>> <TELL "The file will need a signature. Bring the witness’s intact statement from the common table." CR>) (T <SETG LH-WITNESS-LOGGED T> <TELL "You slide her statement under the keeper bar. The signed line stays intact. The clerk can consult it even if she will not come to the manor." CR>)> <RTRUE>)>>
+
+;"Main manor and investigation."
 <SYNTAX TURN OBJECT = V-SPIN>
 
 ; === ACTION ROUTINES ===

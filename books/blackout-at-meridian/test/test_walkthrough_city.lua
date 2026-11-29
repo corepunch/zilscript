@@ -8,20 +8,6 @@ local function play(walk, command)
 	return output
 end
 
-local function choose(walk, command)
-	local query = walk.game:resume("choices")
-	assert(query.ok, query.error)
-	for _, card in ipairs(query.choices) do
-		if card.command == command then
-			assert(not card.id:match("^fallback"), card.id)
-			local selected = walk.game:resume("choice-select:" .. card.id)
-			assert(selected.ok and selected.command == command, card.id)
-			return play(walk, command)
-		end
-	end
-	error(command .. " is missing from the companion menu at " .. walk:room())
-end
-
 local function includes(output, expected)
 	assert(output:find(expected, 1, true), output)
 end
@@ -30,9 +16,9 @@ for crew = 1, 2 do
 	local hero = Hero.new(97)
 	hero:force(100)
 	local walk, env = hero.w, hero.env
-	local run = crew == 1 and play or choose
-	for _, command in ipairs({ "choose lens", "north", "rescue tram", "east", "disable console" }) do
-		run(walk, command)
+	rooms[env.HERE] = true
+	for _, command in ipairs({ "north", "rescue tram", "east", "disable console" }) do
+		play(walk, command)
 	end
 	assert(walk:running() and env.MD_RELAY)
 	if crew == 1 then
@@ -46,7 +32,7 @@ for crew = 1, 2 do
 		if crew == 1 and command == "use roof plate" then typed = "press stud" end
 		if crew == 1 and command == "put wheel chock under market cart" then typed = "put chock under wheel" end
 		if crew == 1 and command == "pull cart brake" then typed = "release brake" end
-		local output = run(game, typed)
+		local output = play(game, typed)
 		if command == "use bay intercom" then includes(output, "Inez answers through the intercom") end
 		if command == "turn hand pump" then includes(output, "ramp rises flush with the floor") end
 		if command == "pull cart brake" then
@@ -120,4 +106,4 @@ end
 local count = 0
 for _ in pairs(rooms) do count = count + 1 end
 assert(count == 32, string.format("visited %d of 32 main-route rooms", count))
-print("ok - Meridian visits all 32 main-route rooms across both crew decisions, including a companion-only victory")
+print("ok - Meridian visits all 32 main-route rooms across both crew decisions using the typed parser")

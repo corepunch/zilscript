@@ -3,7 +3,6 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "look" T>
- <CO-RESUME ,CO "choose arc">
  <ASSERT-NOT-TEXT "We've got the net" <CO-RESUME ,CO "talk to chief">>
  <ASSERT-TEXT "from the overhead cable to the rails" <CO-RESUME ,CO "north">>
  <ASSERT-TEXT "That cable won't hold for long" <CO-RESUME ,CO "ask rescue crew about tram">>

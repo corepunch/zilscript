@@ -69,6 +69,6 @@ the urban routes rejoin the same mission spine, but the finale remembers
 specific good deeds. Zork's object-local actions and Beyond Zork's linked
 settlements informed the scope, modular room declarations, conditional
 connections and natural verbs. Maps, prose, props and incidents are original.
-The ZIL files separate the five topologies from their object handlers and
-the reader's authored choices. Neither the engine nor the superhero
-ruleset changes to accommodate the extensions.
+The ZIL files have Beyond Zork's roles: places, things, rarities, people,
+monsters and events on the shared Zork parser. Directions, objects and
+dialogue live in the world, not in a second per-room answer menu.

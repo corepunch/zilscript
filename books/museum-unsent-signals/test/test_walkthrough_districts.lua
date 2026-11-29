@@ -3,7 +3,6 @@
 local Walk = require("tests.story_walk")
 local module = "books.museum-unsent-signals.museum-unsent-signals"
 local w = Walk.new(module)
-w.env.require("books.museum-unsent-signals.companion")
 local edges, rooms, puzzles, shortcuts, final, finalText, coda = {
   ["ADMISSIONS"] = {{"east", "DEAD-LETTERS"}, {"west", "QUIET-HALL"}, {"north", "SIGNAL-BOOTH"}, {"up", "MS-REGISTER-LANDING"}, {"south", "MS-NIGHT-ENTRANCE"}},
   ["DEAD-LETTERS"] = {{"west", "ADMISSIONS"}, {"east", "MS-ACCESSION-WALK"}, {"north", "MS-WORKERS-GATE"}},

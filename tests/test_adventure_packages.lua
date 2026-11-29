@@ -50,18 +50,36 @@ for path in paths:lines() do
  local entry = "books/" .. book .. "/" .. start .. ".zil"
  check_zork_imports(entry)
  check(entry, graph)
- local dungeon = "books/" .. book .. "/dungeon.zil"
- assert(graph[dungeon], entry .. " does not load its dungeon.zil")
+ local folder = "books/" .. book .. "/"
+ local by_role = book == "blackout-at-meridian"
+ local expected = by_role and {
+  "constants", "misc", "verbs", "syntax", "events", "people", "monsters", "places", "things", "rarities",
+ } or {"dungeon", "actions"}
+ local allowed = {[entry] = true}
+ local sources = {}
  for _, source in ipairs(graph.order) do
-  if source:match("^books/") and source ~= dungeon then
-   for _, form in ipairs(Parser.parse(read(source), source)) do
-    local name = form[1] and form[1].value
-    -- Limehouse uses these invisible global parser tokens for quoted input;
-    -- they are not part of the map and moving them changes saved VM addresses.
-    local quote_token = source == "books/limehouse-killings/actions.zil" and
-        (name == "INTQUOTE" or name == "QUOTE")
-    assert(quote_token or (form.name ~= "ROOM" and form.name ~= "OBJECT"),
-           source .. ": move " .. tostring(name) .. " to dungeon.zil")
+  if source:match("^books/") and source ~= entry then sources[#sources + 1] = source end
+ end
+ assert(#sources == #expected, entry .. " has unexpected local source files")
+ for index, name in ipairs(expected) do
+  local path = folder .. name .. ".zil"
+  assert(sources[index] == path, entry .. " should load " .. path .. " in its source role")
+  allowed[path] = true
+ end
+ local world_roles = {dungeon = true, places = true, people = true, monsters = true, things = true, rarities = true}
+ for _, source in ipairs(sources) do
+  assert(allowed[source])
+  local role = assert(source:match("([^/]+)%.zil$"))
+  for _, form in ipairs(Parser.parse(read(source), source)) do
+   local name = form[1] and form[1].value
+   local parser_token = book == "limehouse-killings" and role == "actions" and (name == "INTQUOTE" or name == "QUOTE")
+   if form.name == "ROOM" then
+    assert(role == "dungeon" or role == "places", source .. " cannot declare room " .. tostring(name))
+   elseif form.name == "OBJECT" then
+    assert(parser_token or (world_roles[role] and role ~= "places"), source .. " cannot declare object " .. tostring(name))
+   end
+   if not by_role and role == "dungeon" then
+    assert(form.name ~= "ROUTINE", source .. " cannot define action routines")
    end
   end
  end

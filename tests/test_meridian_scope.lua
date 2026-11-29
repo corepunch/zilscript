@@ -6,7 +6,7 @@ local Walk = require("tests.story_walk")
 
 local slug = "blackout-at-meridian"
 local exclude = {
-	VANGUARD = true, ARC = true, LENS = true, DOSSIER = true, ["DUTY-BOARD"] = true,
+	["DUTY-BOARD"] = true,
 	["MD-DECKHAND"] = true, ["MD-PATIENTS"] = true, ["MD-STALLHOLDERS"] = true,
 	RAIN = true, CITY = true, RIVER = true, ["DISTANT-TRAM"] = true, STATION = true,
 }

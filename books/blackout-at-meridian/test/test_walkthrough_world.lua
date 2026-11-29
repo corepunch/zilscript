@@ -1,74 +1,32 @@
--- Story and companion regressions.
+-- Meridian parser regressions.
 local Hero = require("books.blackout-at-meridian.test.hero")
 
 local h = Hero.new()
 h:force(100)
 
--- Before a profile: no way out, no ranks, and every hero action refuses.
-h:expect("look", "Choose the hero you’ll play as")
-h:expect("north", "Choose a profile first")
-h:expect("out", "Choose a profile first")
+-- Dispatch starts in the middle of the emergency, with no setup prompt.
+h:expect("look", "fresh red pencil mark")
 h:expect("examine street door", "bowed inward")
-h:expect("open street door", "Profile first")
-h:expect("enter street door", "Choose a profile first")
-assert(h.env.HERE == h.env.DISPATCH, "the physical exit cannot bypass registration")
+h:expect("open street door", "The wind tries to take the door")
 h:expect("knock on street door", "loose fitting")
 h:expect("knock on window", "little tick")
 h:expect("listen to window", "rescue crew's whistles")
-h:expect("search duty board", "Three profile cards")
+h:expect("search duty board", "PASSENGERS STILL ABOARD")
 h:expect("touch duty board", "polished by years")
 for _, dir in ipairs({ "south", "east", "west", "up", "down" }) do h:expect(dir, "You can't go that way.") end
-h:expect("examine sheet", "No profile registered yet.")
-h:expect("score", "no profile registered yet")
-h:expect("diagnose", "You have no ranks yet")
-h:expect("help", "CHOOSE BULWARK, ARC or LENS")
+h:expect("score", "Health 90 of 90, Karma 50.")
+h:expect("diagnose", "Health 90 of 90")
+h:expect("help", "RESCUE the PASSENGERS")
 h:expect("rescue tram", "out on the bridge")
 h:expect("strike window", "enough to repair")
 h:expect("use kit", "You can't see")
-h:expect("take bulwark", "stays pinned to the board")
-assert(h:state().class == 0, "taking a card does not choose it")
-h:expect("examine profile", "Which profile do you mean")
-assert(not h.output:find("bulwark bulwark", 1, true), "disambiguation names the profile once:\n" .. h.output)
-for _, card in ipairs({ "bulwark", "arc", "lens" }) do h:expect("examine " .. card, "To take it on, choose it.") end
-
--- The typed name: READ lowercases it, so words are capitalised; spaces are
--- collapsed; a blank line or a non-ASCII line keeps the current name; a long
--- name is cut at the last whole word within 32 characters.
-local function name(text, expected)
-	h:expect("name sheet", "Type your hero name")
-	h:expect(text, expected)
-end
-name("", "Dispatch will keep calling you Meridian.")
-name("   ", "Dispatch will keep calling you Meridian.")
-name("Ünïcode", "Your name stays Meridian.")
-name("the very long hero name of the night watch", "Registered hero name: The Very Long Hero Name Of The\n")
-name("abcdefghijklmnopqrstuvwxyz0123456789abcdefgh", "Registered hero name: Abcdefghijklmnopqrstuvwxyz012345\n")
-name("captain rain", "Registered hero name: Captain Rain\n")
-name("Ñame", "Your name stays Captain Rain.")
-name("", "keep calling you Captain Rain.")
-name("  dr.   o'neil-smith, jr.!?  ", "Registered hero name: Dr. O'neil-Smith, Jr.!?\n")
-h:expect("read sheet", "Hero: Dr. O'neil-Smith, Jr.!?\n")
-h:expect("name me", "That has no name to give.")
-h:expect("drop sheet", "You keep your character sheet.")
-h:expect("throw sheet at window", "You keep your character sheet.")
-
--- One profile per call.
-h:expect("choose lens", "Dispatch registers you as Lens.")
-h:expect("choose arc", "already registered as Lens")
-h:expect("choose bulwark", "already registered as Lens")
-local s = h:state()
-assert(s.class == 3 and s.max == 60 and s.karma == 90, "a second choice changes nothing")
-h:expect("examine lens", "This is your profile.")
-h:expect("examine board", "The Lens card is marked ACTIVE")
-h:expect("look", "red ACTIVE stamp")
-h:expect("help", "RESCUE the PASSENGERS")
 
 -- Scenery named in prose answers, per room. Jumping and swimming never kill.
 local scenery = {
 	{ "examine window", "streaked glass" }, { "open window", "painted shut" }, { "look through window", "streaked glass" },
 	{ "examine rain", "silver lines" }, { "listen to rain", "steady roar" }, { "smell rain", "burned wiring" },
 	{ "examine city", "dark from the river" }, { "examine river", "high and fast" }, { "examine tram", "red warning light" },
-	{ "examine bridge", "short run north" }, { "examine board", "ACTIVE" }, { "listen", "rain on the glass" },
+	{ "examine bridge", "short run north" }, { "examine board", "PASSENGERS STILL ABOARD" }, { "listen", "rain on the glass" },
 	{ "jump", "ready for anything" }, { "swim", "current would take you" },
 }
 for _, step in ipairs(scenery) do h:expect(step[1], step[2]) end
@@ -125,11 +83,11 @@ for _, step in ipairs({
 	{ "examine console", "manual bypass lever" }, { "examine lever", "manual bypass lever" }, { "take console", "bolted" },
 	{ "strike console", "The lever will do." }, { "examine kit", "costs 10 Karma" }, { "take kit", "Use it where it hangs." },
 	{ "listen", "whine of the drone" }, { "jump", "ready for anything" }, { "rescue drone", "Nobody needs rescuing there." },
-	{ "choose drone", "That is not a profile." }, { "focus drone", "That does not help." }, { "east", "You can't go that way." },
+	{ "focus drone", "That does not help." }, { "east", "You can't go that way." },
 }) do h:expect(step[1], step[2]) end
 h:expect("out", "passengers are safe")
 h:expect("east", "concrete hall")
-assert(h:running() and h:state().health == 60, "nothing in the station hurts until the hero acts")
+assert(h:running() and h:state().health == 90, "nothing in the station hurts until the hero acts")
 
 h:expect("disable console", "console wakes")
 assert(h:running(), "the lever clears the first call")
@@ -139,7 +97,7 @@ assert(not h:running(), "the cleared city feed ends the story")
 -- Downed drone, used kit and the bridge after the rescue.
 h = Hero.new()
 h:force(100)
-h:start("arc")
+h:start()
 h:send("rescue tram")
 h:send("east")
 h:force(1)
@@ -151,4 +109,4 @@ h:expect("south", "You can't go that way.")
 h:expect("west", "passengers are safe")
 h:send("south")
 
-print("ok - Blackout at Meridian world and names")
+print("ok - Blackout at Meridian world interactions")

@@ -3,7 +3,7 @@
 Spoilers for the district rescues and finale.
 
 [The city walkthrough](test_walkthrough_city.lua) combines a typed clinic
-crew route with a companion-only market crew route. It enters 32 unique
+crew route with a typed market crew route. It enters 32 unique
 rooms, including Tool Stall on the run that needs the chock. Both runs start
 at Dispatch, rescue the tram, and take control of the relay before visiting
 the districts. Run it from ZILScript with
@@ -26,7 +26,7 @@ The walkthrough checks the revised cues, controls, and descriptions.
 The district routes use 37 distinct objects. Their interactions reveal
 usable information, expose a necessary tool, rescue someone, or change a
 route. This is the playable audit. The source inventory additionally
-includes original profiles, scenery, and other opening objects.
+includes original scenery, and other opening objects.
 
 | Area | Exercised nouns | Count |
 | --- | --- | ---: |
@@ -38,5 +38,5 @@ includes original profiles, scenery, and other opening objects.
 [Exact command sequences](city_walk.lua) start from the relay after the first
 successful console action. The pregame reader test covers the move from the
 relay to River Stairs through the app's story loader. The battle tests cover
-all three hero profiles, successful bypasses, drone combat, the recovery kit,
+the anonymous hero, successful bypasses, drone combat, the recovery kit,
 and defeat.

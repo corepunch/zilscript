@@ -1,7 +1,6 @@
 local Walk = require("tests.story_walk")
 local w = Walk.new("books.station-minus-one.station-minus-one")
 local e = w.env
-assert(e.require("books.station-minus-one.companion"))
 local function command(text, wanted, unwanted)
   local out = w:command(text)
   if wanted then assert(out:find(wanted, 1, true), out) end

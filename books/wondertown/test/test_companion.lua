@@ -14,11 +14,7 @@ test.describe("Wondertown companion integration", function(t)
 			{silent = true}
 		))
 
-		local loaded, load_error = pcall(
-			env.require,
-			"books.wondertown.companion"
-		)
-		assert.assert_true(loaded, tostring(load_error))
+		assert.assert_equal(type(env.SUGGEST_ACTIONS), "function")
 
 		local game = runtime.create_game(env, true)
 		game:start()
@@ -65,11 +61,7 @@ test.describe("Wondertown companion integration", function(t)
 			{silent = true}
 		))
 
-		local loaded, load_error = pcall(
-			env.require,
-			"books.wondertown.companion"
-		)
-		assert.assert_true(loaded, tostring(load_error))
+		assert.assert_equal(type(env.SUGGEST_ACTIONS), "function")
 
 		local game = runtime.create_game(env, true)
 		game:start()
@@ -189,11 +181,7 @@ test.describe("Wondertown companion integration", function(t)
 			{silent = true}
 		))
 
-		local loaded, load_error = pcall(
-			env.require,
-			"books.wondertown.companion"
-		)
-		assert.assert_true(loaded, tostring(load_error))
+		assert.assert_equal(type(env.SUGGEST_ACTIONS), "function")
 
 		local game = runtime.create_game(env, true)
 		game:start()

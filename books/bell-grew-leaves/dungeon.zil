@@ -1,9 +1,3 @@
-<DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<GLOBAL FLOWING <>>
-<GLOBAL WET-WICK <>>
-<GLOBAL PATTERN-KNOWN <>>
-<GLOBAL SPOUT-SEEN <>>
-<GLOBAL LEAF-GROWN <>>
 <ROOM COURT (DESC "Bell Court") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (EAST TO STORE) (NORTH TO SPRING)
  (SOUTH "The path down into the village is behind you. The bell is your job today, so you stay up here in the court.")

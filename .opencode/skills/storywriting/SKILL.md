@@ -56,7 +56,14 @@ after a visible consequence. Read the [conductor and conversation audit](../../.
 before turning every memorable speaker into a menu. Try the player's exact
 question, a different topic, an irrelevant topic and a return visit.
 
-Honor explicit room/object targets as scope floors, never as an artistic score. Walk the required map; sample its side streets as a curious non-completionist. Repeated layouts, interchangeable clue pedestals or renamed four-step switches are reasons to revise, not to add more. Identify what would be lost if a district were cut. Borrow **relationships**, not Infocom prose, puzzles, or compulsory systems. No automatic stats, combat, random maps, NPC timers or new rulesets. Use the book's existing Zork base, its single world-data file and book-local routines.
+Honor explicit room/object targets as scope floors, never as an artistic score. Walk the required map; sample its side streets as a curious non-completionist. Repeated layouts, interchangeable clue pedestals or renamed four-step switches are reasons to revise, not to add more. Identify what would be lost if a district were cut. Borrow **relationships**, not Infocom prose, puzzles, or compulsory systems. No automatic stats, combat, random maps, NPC timers or new rulesets. Use the shared Zork runtime and keep mechanics inside the book. Use the
+Zork I layout for ordinary books: title entry, `dungeon.zil` (rooms and
+objects), `actions.zil` (state and routines). Meridian uses the Beyond
+Zork roles: `places.zil`, `things.zil`, `rarities.zil`, `people.zil`,
+`monsters.zil`, `events.zil`, and corresponding language/startup files.
+Do not duplicate the parser or macros. Do not write a second per-room
+walkthrough menu. Give an exit, clue or action to the real world; generic
+reader affordances can show what is there, not solve the puzzle.
 
 ## Get the right specialist only when needed
 

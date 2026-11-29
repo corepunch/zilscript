@@ -1,16 +1,16 @@
--- Story and companion regressions.
+-- Meridian parser regressions.
 local Hero = require("books.blackout-at-meridian.test.hero")
 
 local outcomes = { victory = 0, defeat = 0 }
 
-local function play(key, seed, plan)
-	local p = Hero.profiles[key]
+local function play(seed, plan)
+	local p = Hero.ranks
 	local h = Hero.new(seed)
-	h:start(key)
+	h:start()
 	local steps = 0
 	local function step(command)
 		steps = steps + 1
-		assert(steps < 80, key .. " seed " .. seed .. " did not end")
+		assert(steps < 80,  "seed " .. seed .. " did not end")
 		local before = h:state()
 		local out = h:send(command)
 		local after = h:state()
@@ -19,7 +19,7 @@ local function play(key, seed, plan)
 	end
 	while not h:state().rescued and h:running() do
 		local out, before, after, report = step("rescue passengers")
-		assert(report and report.rank == p.rescue, "the rescue rolls the profile's rescue rank")
+		assert(report and report.rank == p.rescue, "the rescue rolls the hero's Agility")
 		if report.tier >= 1 then
 			assert(after.rescued and after.karma == before.karma + 10 and after.health == before.health, out)
 		else
@@ -70,11 +70,9 @@ local function play(key, seed, plan)
 	end
 end
 
-for _, key in ipairs({ "bulwark", "arc", "lens" }) do
-	for seed = 1, 4 do
-		play(key, seed * 7919, "lever")
-		play(key, seed * 104729, "strike")
-	end
+for seed = 1, 12 do
+	play(seed * 7919, "lever")
+	play(seed * 104729, "strike")
 end
 assert(outcomes.victory > 0, "some seeds win")
 print(string.format("ok - Blackout at Meridian seeded dice (%d victories, %d defeats)", outcomes.victory, outcomes.defeat))

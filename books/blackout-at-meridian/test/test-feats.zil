@@ -1,5 +1,5 @@
-<INSERT-FILE "books.blackout-at-meridian.character">
-<GLOBAL BULWARK <LTABLE 30 10 40 40 6 10 10 30>>
+<INSERT-FILE "books.blackout-at-meridian.blackout-at-meridian">
+<GLOBAL TEST-RANKS <LTABLE 30 10 40 40 6 10 10 30>>
 ;"Independently checked interval starts and odds, including the ordinary
   rank ranges and the special columns on the back of the 1986 Players' Book."
 <GLOBAL TIER-ROWS <TABLE FASERIP-BEYOND 2 21 61 5000 2 26 66 3000 2 31 71
@@ -26,7 +26,7 @@
  <RTRUE>>
 
 <ROUTINE RUN-TEST ()
- <BECOME ,HERO ,BULWARK>
+ <BECOME ,HERO ,TEST-RANKS>
  <ASSERT "health is the sum of physical ranks" <==? <MAX-STAT ,HERO ,A-HEALTH> 120>>
  <ASSERT "health starts full" <==? <STAT ,HERO ,A-HEALTH> 120>>
  <ASSERT "karma is the sum of mental ranks" <==? <STAT ,HERO ,A-KARMA> 26>>

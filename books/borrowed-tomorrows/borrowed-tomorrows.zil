@@ -6,7 +6,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<GLOBAL SNAPSHOT-LAYOUT "borrowed-tomorrows:district-1">
+<GLOBAL SNAPSHOT-LAYOUT "borrowed-tomorrows:zork-layout-1">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">
@@ -20,7 +20,6 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<INSERT-FILE "actions">
-<INSERT-FILE "district-actions">
+<DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 <INSERT-FILE "dungeon">
-<INSERT-FILE "companion">
+<INSERT-FILE "actions">

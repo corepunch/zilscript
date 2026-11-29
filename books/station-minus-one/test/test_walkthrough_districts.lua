@@ -3,7 +3,6 @@
 local W = require("tests.story_walk")
 local w = W.new("books.station-minus-one.station-minus-one")
 local env = w.env
-assert(env.require("books.station-minus-one.companion"))
 local rooms = {
   ["SN_NOTICE"] = {"examine inspection drum", "The reel carries the reader from the outer entrance to the first platform. Someone has spliced one turn of copper into the usual grey wire.", "turn inspection drum", "The copper turn winds past the shutter. On the old movement counter it registers one extra opening without the shutter moving.", {{"down", "up", "TICKET_HALL"}, {"east", "west", "SN_SIGNAL_SLIP"}, {"south", "north", "SN_LAUNDER"}}},
   ["SN_SIGNAL_SLIP"] = {"examine dispatch slip", "One end of the slip is torn along a row of perforations. The printed end is still legible.", "read dispatch slip", "Tuesday late working: delayed at gauge unless given a call-back. The packet for Station Minus One is signed N. Vale.", {{"west", "east", "SN_NOTICE"}, {"south", "north", "SN_COAT"}}},
@@ -197,7 +196,6 @@ local function snapshot_roundtrip(flag, command, phrase)
 end
 
 restart()
-assert(env.require("books.station-minus-one.companion"))
 go("SN_NOTICE")
 choose("station.annex.notice.shutter", "wind presses it down")
 go("SN_CURRENT")

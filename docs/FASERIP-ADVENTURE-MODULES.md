@@ -91,10 +91,9 @@ leaves the same approach available. Once the drone is down, throwing the
 lever needs no further roll. The guarded technical option previews its
 required FEAT tier. Both successful routes converge on the same ending;
 they do not preserve an evidence outcome or an independent rescue-method
-flag. The kit is single-use and can exchange Karma for recovery. Compare [setup and sheet
-export](../books/blackout-at-meridian/rules.zil), [encounter
-logic](../books/blackout-at-meridian/logic.zil), and [objects and
-reader contract](CHARACTER-SETUP.md).
+flag. The kit is single-use and can exchange Karma for recovery. The current book begins immediately with an anonymous hero. See [startup
+and stats](../books/blackout-at-meridian/misc.zil) and [relay
+objects](../books/blackout-at-meridian/things.zil).
 
 This resembles the chapter structure of *After Midnight* and *Kang*:
 description, approach, check, aftermath. It does not resemble a campaign

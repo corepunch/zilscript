@@ -127,7 +127,7 @@ No same-direction loops. All edges are bidirectional. No non-Euclidean exception
 
 ### E. Automated Test Suite
 
-**Walkthrough (walkthrough.zil):** PASS — 42 assertions, all green. Golden path completable.
+**Walkthrough (test/test-walkthrough.zil):** PASS — 42 assertions, all green. Golden path completable.
 
 **All regression tests:**
 | Test | Status | Notes |
@@ -406,7 +406,7 @@ Findings observed independently by multiple passes:
 
 - [x] Critical/High technical defects fixed and GREEN — ✅ (0 Critical, 0 High)
 - [x] Critical/High functional defects fixed and GREEN — ✅ (0 Critical, 0 High)
-- [x] Golden path passes from fresh save — ✅ (walkthrough.zil all PASS)
+- [x] Golden path passes from fresh save — ✅ (test/test-walkthrough.zil all PASS)
 - [x] Every REVISE artistic finding has documented resolution — N/A (READY WITH RISKS, not REVISE)
 - [ ] Every material accessibility barrier has mitigation or accepted limitation — ⚠️ (timer, parser gaps)
 - [x] Affected scenarios rerun after remediation — ✅ (all 18 tests PASS after fixes)

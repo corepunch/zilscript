@@ -1,5 +1,9 @@
 -- Resolve a story entry point and the sources used by the lint tools.
 local Story = {}
+local world_sources = {
+	dungeon = true, places = true, people = true, monsters = true,
+	things = true, rarities = true,
+}
 
 function Story.of(path, root)
 	root = root or "."
@@ -22,9 +26,9 @@ function Story.of(path, root)
 	pipe:close()
 	table.sort(story.sources)
 	for _, file in ipairs(story.sources) do
-		-- Role-playing stories describe objects across several scene files.
+		-- Zork I keeps world declarations in dungeon; Beyond Zork splits them by role.
 		local name = file:match("([^/]+)$")
-		if name == "dungeon.zil" or name:match("^dungeon%-") then
+		if world_sources[name:gsub("%.zil$", "")] then
 			table.insert(story.words, file)
 			table.insert(story.declarations, file)
 		elseif name == "actions.zil" then

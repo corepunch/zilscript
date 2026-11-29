@@ -268,7 +268,7 @@ test-pure-zil: test-adventure-packages test-new-books test-book-playtests test-b
 	@echo "All pure ZIL tests completed!"
 
 BOOK_DIRS := $(patsubst %/game.json,%,$(wildcard books/*/game.json))
-BOOK_WORDS := $(wildcard books/*/dungeon.zil books/*/dungeon-*.zil)
+BOOK_WORDS := $(foreach role,dungeon places people monsters things rarities,$(wildcard books/*/$(role).zil))
 
 lint-zil:
 	@echo "Checking vocabulary consistency in book adventures..."

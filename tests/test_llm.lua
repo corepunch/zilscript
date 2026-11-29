@@ -317,42 +317,21 @@ test.describe("LLM Mode", function(t)
 		cleanup(savefile)
 	end)
 
-	t.it("should deliver the answer to a routine's prompt from the next process", function(assert)
-		local savefile = "/tmp/test-llm-blackout-name.sav"
+	t.it("starts Meridian directly and restores a typed scene without setup", function(assert)
+		local savefile = "/tmp/test-llm-blackout-opening.sav"
 		cleanup(savefile)
 		local suffix = " --game blackout-at-meridian --save " .. shell_quote(savefile)
-
-		assert.assert_equal(run_command("lua5.4 llm.lua --new-game" .. suffix), 0)
-		local prompt_code, prompt_output = run_command(
-			"lua5.4 llm.lua --action " .. shell_quote("name sheet") .. suffix)
-		assert.assert_equal(prompt_code, 0)
-		assert.assert_match(prompt_output, "Type your hero name")
-		local name_code, name_output = run_command("lua5.4 llm.lua --action Nova" .. suffix)
-		assert.assert_equal(name_code, 0)
-		assert.assert_match(name_output, "Registered hero name: Nova")
-		assert.assert_true(not name_output:match("Type your hero name"))
-		assert.assert_true(not name_output:match("I don't know the word"))
-		-- The prompt is behind us: the next command is parsed as a command.
-		local sheet_code, sheet_output = run_command(
-			"lua5.4 llm.lua --action " .. shell_quote("examine sheet") .. suffix)
-		assert.assert_equal(sheet_code, 0)
-		assert.assert_match(sheet_output, "Hero: Nova")
-
-		cleanup(savefile)
-	end)
-
-	t.it("should recreate a routine's prompt from history without a snapshot", function(assert)
-		local savefile = "/tmp/test-llm-blackout-name-history.sav"
-		cleanup(savefile)
-		local suffix = " --game blackout-at-meridian --save " .. shell_quote(savefile)
-
-		run_command("lua5.4 llm.lua --new-game" .. suffix)
-		run_command("lua5.4 llm.lua --action " .. shell_quote("name sheet") .. suffix)
+		local code, output = run_command("lua5.4 llm.lua --new-game" .. suffix)
+		assert.assert_equal(code, 0)
+		assert.assert_match(output, "At nine o'clock")
+		assert.assert_true(not output:match("Choose the hero"))
+		local move, bridge = run_command("lua5.4 llm.lua --action north" .. suffix)
+		assert.assert_equal(move, 0)
+		assert.assert_match(bridge, "Faces crowd the high end")
 		remove_file(savefile)
-		local name_code, name_output = run_command("lua5.4 llm.lua --action Zed" .. suffix)
-		assert.assert_equal(name_code, 0)
-		assert.assert_match(name_output, "Registered hero name: Zed")
-
+		local resumed, probe = run_command("lua5.4 llm.lua --action " .. shell_quote("ask chief about cable") .. suffix)
+		assert.assert_equal(resumed, 0)
+		assert.assert_match(probe, "Clip the orange strap")
 		cleanup(savefile)
 	end)
 

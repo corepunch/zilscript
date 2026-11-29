@@ -1,7 +1,6 @@
 local Walk = require("tests.story_walk")
 local w = Walk.new("books.station-minus-one.station-minus-one")
 local e = w.env
-assert(e.require("books.station-minus-one.companion"))
 
 local function choice(id, expected)
   local moves = e.MOVES

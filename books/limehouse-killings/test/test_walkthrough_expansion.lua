@@ -13,7 +13,6 @@ for _, start in ipairs(starts) do graph[start[1]] = {[start[2]]=start[3]} end
 
 local function new()
   local w = Walk.new(main, 97)
-  w.env.require("books.limehouse-killings.companion")
   assert(w.env.HERE == w.env[reset])
   return w
 end
@@ -51,17 +50,6 @@ local function say(w, command, expected)
   return prose
 end
 
-local function apply_card(w, command)
-  local state = w.game:resume("choices")
-  assert(state.ok,state.error)
-  local card
-  for _, c in ipairs(state.choices) do if c.command == command then card = c; break end end
-  assert(card,"no authored card for " .. command)
-  local selected = w.game:resume("choice-select:" .. card.id)
-  assert(selected.ok and selected.command == command)
-  return selected.command
-end
-
 local walk = new()
 local visited, exercised = {}, 0
 for _, row in ipairs(config) do
@@ -72,21 +60,20 @@ for _, row in ipairs(config) do
   assert(walk.env.GETP(walk.env.HERE,walk.env.PQDESC) == name,name)
   local look = walk:command("look")
   assert(look:find("Paths:",1,true),code .. " exits aren't described")
-  say(walk,apply_card(walk,"examine "..phrase),seen)
-  local prose = walk:command(apply_card(walk,operation))
+  say(walk,"examine "..phrase,seen)
+  local prose = walk:command(operation)
   assert(prose:find(done,1,true) or (blocked ~= "" and prose:find(blocked,1,true)),
          operation.." didn't reach its object there: "..prose)
   exercised = exercised + 1
   for dir, dest in pairs(row.links) do
-    local card = apply_card(walk,dir)
-    local move = walk:command(card)
+    local move = walk:command(dir)
     assert(walk.env.HERE == walk.env[dest],name .. " " .. dir .. ": " .. move)
     move = walk:command(opposite[dir])
     assert(walk.env.HERE == walk.env[code],dest .. " " .. opposite[dir] .. ": " .. move)
   end
 end
 assert(exercised == #config)
-print(("limehouse-killings: %d new rooms reached, %d custom props played via companion and parser, every new exit backtracked"):format(#config,exercised))
+print(("limehouse-killings: %d new rooms reached, %d custom props exercised through the parser, every new exit backtracked"):format(#config,exercised))
 
 local w = new()
 local e = w.env

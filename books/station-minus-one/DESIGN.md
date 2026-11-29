@@ -80,8 +80,9 @@ the passengers got out.
 
 Pulling the handle after proof and isolation now catches Nella speaking to a
 child before she notices the player. The scene stays local to the box: she
-is hearable there, never present to hand somebody a ticket. The printed room
-description and companion cards expose the same choices.
+is hearable there, never present to hand somebody a ticket. The room
+description supplies the subjects of conversation; the player types the
+question rather than selecting a ready-made line.
 
 * `ask Nella about stop` points toward the blue call ticket. Carrying the
   blank ticket changes her advice to the date press; carrying the stamped
