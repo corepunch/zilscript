@@ -7,7 +7,7 @@ Quendor*, not a plan to port its runtime or reproduce its writing. We use the
 and the [vendored development source](../infocom/beyondzork/README.md).
 The source snapshot may differ in details from shipping versions or individual
 interpreters. Player-visible claims below refer to the relevant source or manual;
-proposed changes are labeled separately.
+proposed changes are labeled separately. See the [second source pass](BEYOND-ZORK-SOURCE-AUDIT.md) for intervention windows, offstage effects and explicit source-to-skill decisions.
 
 ## Read this first: the Rusty Lantern
 
