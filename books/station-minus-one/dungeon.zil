@@ -432,26 +432,27 @@
 
 <OBJECT SN-LEDGER-PROP (IN SN-LEDGER) (DESC "double ledger")
  (SYNONYM LEDGER BOOK REGISTER) (ADJECTIVE DOUBLE)
- (FLAGS NDESCBIT READBIT) (ACTION SN-LEDGER-PROP-F)>
+ (FLAGS NDESCBIT READBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-LEDGER-PROP-F)>
 
 <ROOM SN-STAMP (IN ROOMS) (DESC "Date Press") (FLAGS RLANDBIT ONBIT)
- (LDESC "The yellow floor is streaked with faded ink. A date stamp on a pivot overhangs the press bed. Ways lead east to Transfer Archive, north to Shelf of Cancelled Calls and west to Freight Office.")
+ (LDESC "The yellow floor is streaked with faded ink. A date stamp overhangs a card-sized recess in the press bed. Ways lead east to Transfer Archive, north to Shelf of Cancelled Calls and west to Freight Office.")
  (EAST TO SN-LEDGER)
  (NORTH TO SN-DRAWER)
  (WEST TO SN-DOCKET)>
 
 <OBJECT SN-STAMP-PROP (IN SN-STAMP) (DESC "date stamp")
- (SYNONYM STAMP PRESS INK) (ADJECTIVE DATE)
- (FLAGS NDESCBIT) (ACTION SN-STAMP-PROP-F)>
+ (SYNONYM STAMP PRESS INK BED) (ADJECTIVE DATE PIVOTING PRESS)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-STAMP-PROP-F)>
 
 <ROOM SN-DRAWER (IN ROOMS) (DESC "Shelf of Cancelled Calls") (FLAGS RLANDBIT ONBIT)
- (LDESC "Rows of curled card crowd a slot marked CLOSED. One unfinished call ticket is still clamped by its flap. Ways lead south to Date Press and east to Model Cabinet.")
+ (LDESC "Rows of curled card crowd a slot marked CLOSED. The brass catch has a thumbprint worn into it. Ways lead south to Date Press and east to Model Cabinet.")
  (SOUTH TO SN-STAMP)
  (EAST TO SN-RAILMAP)>
 
 <OBJECT SN-DRAWER-PROP (IN SN-DRAWER) (DESC "call ticket")
- (SYNONYM TICKET CALL CARD) (ADJECTIVE CALL)
- (FLAGS NDESCBIT READBIT) (ACTION SN-DRAWER-PROP-F)>
+ (SYNONYM TICKET CALL CARD) (ADJECTIVE CALL BLUE CANCELLED)
+ (FLAGS READBIT TAKEBIT TRYTAKEBIT) (FDESC "An unfinished blue call ticket is caught by its flap.")
+ (ACTION SN-DRAWER-PROP-F)>
 
 <ROOM SN-RAILMAP (IN ROOMS) (DESC "Model Cabinet") (FLAGS RLANDBIT ONBIT)
  (LDESC "A scale rail map curves across the cabinet like a river. The only straight line crosses the arrival berth. Ways lead west to Shelf of Cancelled Calls, east to Appeals Table and north to Heater Manifold.")

@@ -34,3 +34,19 @@ Infocom reference: Planetfall's live and dead instrument rooms use local
 maintenance labels and the behavior of physical equipment to give spatial
 directions. The island applies that logic to mechanical playback and wages,
 not to futuristic technology.
+
+### Optional acoustic experiment
+
+LISTEN at the landing, studio or control room separates air, insulation and
+playback. In Vane's office the apparently clocklike tick is a fountain pen
+striking its inkwell. Push it into the felt groove and listen below the open
+hatch: the tapping is gone, the diesel isn't. Pull the pen free again to
+restore the sound. LISTEN TO HATCH works on both sides; opening or shutting
+the iron changes which sounds carry, not what counts as evidence.
+
+Each opening samples one delayed change in diesel load. The office or
+passage can hear it only while the hatch is open, and the line differs if
+the pen is quiet. Missing this optional beat costs nothing: the reversible
+experiment remains available and only actually crossing the hatch proves
+the route. Neither the pen nor bare LISTEN can authenticate the recording
+or replace the voltage-chart comparison.

@@ -30,6 +30,16 @@ Enter from `GARDEN` by `down`.
 
 - 4. Bend Notice: `raise tin notice`.
 
+The downstream test is optional even within this repair. At the Sill of Twelve
+Saucers, `examine cracked saucer` shows what the downhill crack will do.
+`Turn cracked saucer` lifts it. At Runnel Fork, once the low route is verified,
+`turn copper diverter` sends a test drop. Follow it east to Slug Verge,
+then south by the mouse nursery and west to the saucers. The drop keeps
+moving even if you take the upper route. `Look in cracked saucer` shows either a
+water mark or a moth drinking, so missing the arrival is harmless. A spilled
+drop can be sent again; the safe diverter setting never changes. At the Verge
+try `walk across shard footbridge` before and after `touch shard footbridge`.
+
 ### Steam Works
 
 Enter from `KITCHEN` by `down`.

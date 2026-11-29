@@ -80,8 +80,9 @@ station is open.
 > east
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
 The relay console at the far end is lit brighter than anything left on the skyline. A
-guard drone hovers in front of it, its red eye following you. An emergency kit is
-clipped to the wall beside the door, which leads back west to the bridge.
+guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
+juts out beside the door. An emergency kit is clipped to the wall beside the door,
+which leads back west to the bridge.
 
 > examine relay console
 The ready lamp shines above a single manual bypass lever. The district screens are
@@ -442,8 +443,9 @@ open. At the console you can bring the city back onto the line.
 > down
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
 The relay console at the far end is lit brighter than anything left on the skyline.
-The guard drone lies dark on the floor in front of it. An emergency kit is clipped to
-the wall beside the door, which leads back west to the bridge.
+The guard drone lies dark on the floor in front of it. A hinged inspection lamp juts
+out beside the door. An emergency kit is clipped to the wall beside the door, which
+leads back west to the bridge.
 
 > disable console
 You throw the bypass lever. The relay takes the load.
@@ -467,8 +469,8 @@ Reason: 20, Intuition: 20
 Psyche: 10, Power: 40
 Health: 85/90, Karma: 90
 
-OPTIONAL SCENE: Arc's first rescue without a roll
--------------------------------------------------
+OPTIONAL SCENE: Arc saves the passengers and reaches the relay without a roll
+-----------------------------------------------------------------------------
 Start a new game for this separate route.
 
 > choose arc
@@ -515,6 +517,28 @@ The last of them, a boy in a yellow raincoat, holds your hand until both his boo
 on the ground. Then he taps your glove twice. (Karma +10.) The way east to the relay
 station is open.
 
+> east
+You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
+The relay console at the far end is lit brighter than anything left on the skyline. A
+guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
+juts out beside the door. An emergency kit is clipped to the wall beside the door,
+which leads back west to the bridge.
+
+> examine inspection lamp
+It throws a sharp oval across the threshold. The drone's red eye flicks to the beam
+each time rain crosses it. The lamp swivels on a hinge.
+
+> turn inspection lamp
+You swing the lamp toward the far wall. The patch of light skates across the concrete.
+The red eye follows it, then stays there, searching the wall. The lever is clear.
+
+> pull lever
+You reach the lever while the drone searches the wall. As the bypass takes over, it
+folds its rotors and settles to the floor without a shot.
+The console wakes. The guard's last order was to hold the relay until the streets were
+clear. The crews need to clear both district feeds before the city can take power. The
+rescue crew opens the river stairs west from the bridge. (Karma +20.)
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.
@@ -555,8 +579,9 @@ Relay Station
 > east
 You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
 The relay console at the far end is lit brighter than anything left on the skyline. A
-guard drone hovers in front of it, its red eye following you. An emergency kit is
-clipped to the wall beside the door, which leads back west to the bridge.
+guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
+juts out beside the door. An emergency kit is clipped to the wall beside the door,
+which leads back west to the bridge.
 
 > examine relay console
 The ready lamp shines above a single manual bypass lever. The district screens are
@@ -1185,6 +1210,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_intent.lua
   books/blackout-at-meridian/test/test_walkthrough_portraits.lua
   books/blackout-at-meridian/test/test_walkthrough_pregame.lua
+  books/blackout-at-meridian/test/test_walkthrough_quiet_relay.lua
   books/blackout-at-meridian/test/test_walkthrough_rules.lua
   books/blackout-at-meridian/test/test_walkthrough_seeds.lua
   books/blackout-at-meridian/test/test_walkthrough_story.lua

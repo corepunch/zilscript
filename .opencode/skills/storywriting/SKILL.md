@@ -29,6 +29,26 @@ Give each district a dramatic job. Sketch **what the player thinks at entry → 
 
 **For a full book or major expansion, write a short scope line in the existing design notes:** intended play time and route lengths, playable rooms (critical route vs. optional), meaningfully exercised objects, and any independent event threads with their pacing and consequences. Reconcile planned versus observed scale from the shipped routes. Keep the expanded catalog's explicit floors of 70 playable rooms and 70 exercised objects per book. A short scene needs no separate ledger. Counts of source lines or routines can describe implementation, not design targets; a book can work without a single interrupt.
 
+### Size a full Beyond Zork-scale book
+
+Use these **release planning ranges** for a flagship of comparable scope,
+not for a short prototype or small repair. The right score is a world that
+supports tests of many different player theories.
+
+| Measure | Order of magnitude |
+| --- | --- |
+| Locations and things | **110–130 playable rooms; 220–310 authored non-room objects.** Count actual reachable locations separately from declared setup or alternate templates. Track authored objects separately from the useful objects a player has exercised. |
+| Vocabulary | **800–1,200 synonym assignments (450–700 distinct spellings)** and **300–500 adjective assignments (180–270 distinct)**. The same ordinary word may describe several things; test qualifier and scope ambiguity. Don't add synonyms solely for the count. |
+| Routines | Roughly **700–1,100 authored routines** at historical source complexity, excluding the shared parser. Fewer are fine if the same breadth is visible in play: exits that change, several uses for an object, separate actor reactions, optional solutions, and independently active scenes. Do not split routines to reach a number. |
+| Clock behavior | At large-book maturity, budget roughly **30–65 distinct scheduled callbacks** if the authored processes warrant them, rather than one universal timer or one callback per room. The reference has **75 named I- routines, 65 named clock targets** in its story files; those are not 65 independent scenes. Start with **3–5 tested event threads per book**, then add new processes only as the world offers reasons to intervene, miss them, or see consequences later. |
+
+Run `lua5.4 scripts/audit-book-depth.lua` to compare raw source with the
+reference's **128 declared rooms, 308 objects, 1,185 synonyms, 492 adjectives
+and 1,077 routines**. Read the [definitions and staged bands](../../../docs/BEYOND-ZORK-DEPTH-BASELINE.md)
+before comparing counts and record actual story evidence alongside them.
+Use the [four-book plan](../../../docs/BEYOND-ZORK-FOUR-BOOK-PLAN.md) for the
+current priority books' distinct story and world targets.
+
 Honor explicit room/object targets as scope floors, never as an artistic score. Walk the required map; sample its side streets as a curious non-completionist. Repeated layouts, interchangeable clue pedestals or renamed four-step switches are reasons to revise, not to add more. Identify what would be lost if a district were cut. Borrow **relationships**, not Infocom prose, puzzles, or compulsory systems. No automatic stats, combat, random maps, NPC timers or new rulesets. Use the book's existing Zork base, its single world-data file and book-local routines.
 
 ## Get the right specialist only when needed

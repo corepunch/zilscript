@@ -19,7 +19,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<GLOBAL SNAPSHOT-LAYOUT "pocket-weather:roof-signal-2">
+<GLOBAL SNAPSHOT-LAYOUT "pocket-weather:test-water-3">
 <INSERT-FILE "actions">
 <INSERT-FILE "field-routes">
 <INSERT-FILE "dungeon">

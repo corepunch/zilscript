@@ -1,0 +1,54 @@
+# Four adventures at Beyond Zork scale
+
+The [depth census](BEYOND-ZORK-DEPTH-BASELINE.md) distinguishes declared
+rooms and objects from player-visible coverage. The goal is a world a player
+can learn: two routes through a district reveal different things, a tool keeps
+its identity and history outside its first puzzle, and the cast has priorities
+even when the player leaves. Target the original's order of magnitude in room,
+object, vocabulary and event coverage, without making its raw routine totals
+a writing quota. No new shared framework is required. The planning ranges for future full books are also in the [storywriting skill](../.opencode/skills/storywriting/SKILL.md#size-a-full-beyond-zork-scale-book).
+
+## Which story should become larger, and why?
+
+| Book | Next substantial district or sequence | Test it as a player, not a counter |
+| --- | --- | --- |
+| Blackout at Meridian | Build a city that responds to the clinic-versus-market choice. Give the same stranded crew, mobile power supply and rescue equipment a different home and purpose depending on who was helped first. Let a player send help, leave before it arrives, and meet the consequences later. Keep short, readable noncombat solutions for the opening. | Play the relay through observation, direct action, and a wrong approach. Spend time in the other district before returning. A crew choice should change what people have done, not just change their greeting. Both district orders must reach a complete ending. |
+| The Pocket Weather Bureau | Give rain a complete journey: it starts at a recognizable source, can be steered through two neighborhoods, and visibly changes plants, gutters, noises and how Nimbus reacts. Expand along that route first, not by adding a roof tile with a special command in every room. | Follow a sound or wet footprint to a real cause. Stop or redirect the same flow from both sides. Let a child miss the first hint and discover it using a deliberate command. The consequence should be joyful or funny before it is a progress flag. |
+| The Station at Minus One | Give the closed station a working service interval. One crew voice and one physical signal pass through differently weighted routes; shutters or switches alter what reaches the next room. Use geographically legible fallbacks, service traces and a way to recover a missed call. | Listen and check the same mechanism from two sides. Leave between calls, later hear or see a trace, and test one trip entirely without the optional window. Neither ending should be gated by an unexplained clock. |
+| The Last Broadcast | Expand the broadcast as a physical chain of connected sources and listeners. Filter a recording from live interference by moving or reconfiguring equipment, and let the same witness react to hearing it and to seeing solid proof differently. Preserve the evidentiary distinction between hearing, authentication, travel and guilt. | Listen with no source named; deduce which fixture carries what. Change one boundary (hatch, door or feed) and test the other side. Reach a tempting but wrong conclusion and see which independent check falsifies it. Do not let an optional timed conversation replace evidence. |
+
+## First pass: four connected scenes
+
+This pass improves existing rooms; it does **not** claim map or content
+parity. The object counts below are declarations, and the I- column counts
+named local clock callbacks, not breadth of plot. Reachability is checked
+through the existing walkthroughs. See the frozen baseline and live census
+for vocabulary and routine totals.
+
+| Book | Rooms / objects / I- | Player-visible change |
+| --- | ---: | --- |
+| Blackout at Meridian | 70 / 136 / 1 | Light from an inspection lamp lures the drone away from the lever. The rescue strap and the lamp now make the opening playable without fighting or rolling dice. Back on the bridge, the child from the tram can knock and wait for an answer. Leaving cannot block progress. |
+| Pocket Weather | 72 / 115 / 1 | A test drop moves through the garden course while the player walks elsewhere. A wedged bridge and the saucer affect what arrives. A missed drop leaves a trace and can be released again. |
+| Station Minus One | 78 / 99 / 1 | Carry the cancelled blue ticket to the date press and lodge both dates in the double ledger. Taking it back reverses the filing, and a filed ticket changes the coda without selecting a berth. No extra clock is required. |
+| Last Broadcast | 70 / 124 / 1 | Listen without naming a source. Compare the service hatch open and closed from both sides, and still the chained pen to separate live sounds. The one-shot machinery sound is optional and does not certify evidence. |
+
+## Release gates for each enlargement
+
+- Start with a playable chapter bounded by a remarkable place and a real
+  decision. Before adding the next district, make its equipment, people, and
+  timing interact with what is already shipped.
+- Use the census to spot weak categories, then play them. Compare raw
+  declarations and use there as diagnostics, but record separately: unique
+  reachable rooms, objects that do something understandable, ordinary
+  alternative wording that actually works, and independent event threads.
+  A clock callback must have a reason to exist and a test of trigger, stop,
+  offstage behavior and recovery; a helper wrapper does not count as a thread.
+- Check a complete typed route, companion cards when present, one alternate
+  order, attempts with the wrong object, and return or restore at the point
+  where the world is changing. Preserve the current endings. If a new room
+  neither offers an experiment or choice nor pays off an earlier curiosity,
+  cut or combine it before counting it.
+- Use 90–110 playable rooms and 160–220 useful objects as the next expansion
+  band where the new chapters earn that space. From there compare with
+  Beyond Zork again, including breadth of verbs and the density of purposeful
+  interactions instead of just walking toward the largest file.

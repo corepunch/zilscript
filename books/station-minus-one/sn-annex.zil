@@ -5,6 +5,7 @@
 <GLOBAL SN-BYPASS-OPEN <>>
 <GLOBAL SN-HEATED <>>
 <GLOBAL SN-NAMED <>>
+<GLOBAL SN-TICKET-DATED <>>
 <GLOBAL SN-NELLA-READ <>>
 <GLOBAL SN-CALLED <>>
 <GLOBAL SN-ANSWERED <>>
@@ -99,6 +100,8 @@
  <COND (<AND ,SN-HEATED <EQUAL? ,STATION-END 1>>
         <TELL "The warmed waiting room fills first. Someone puts both cups onto the same saucer so there is room on the table for a third." CR>)>
  <COND (,SN-NAMED <TELL "You leave the two copies of the register together with Nella's name facing up." CR>)>
+ <COND (<IN? ,SN-DRAWER-PROP ,SN-LEDGER-PROP>
+        <TELL "You leave the blue call ticket clipped across the double ledger. Someone coming on shift can no longer mistake a refused stop for a call nobody made." CR>)>
  <COND (,SN-SECOND-ANSWER
         <TELL "In the return log you leave room for the breath between the two notes. They belong to two people, not to one echo." CR>)>>
 
@@ -260,16 +263,63 @@
        (<VERB? LOOK-UNDER> <TELL "A notch for each return trip. The last notch is doubled, like a porter expecting to make the trip in both directions tonight." CR>)>>
 
 <ROUTINE SN-LEDGER-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "One spine covers a grey register and a yellow register. There is room for both only because the width of the counter was doubled." CR>)
-       (<VERB? READ> <TELL "The left entry says no departure. The right shows two minor injuries checked by N. Vale after arrival. Both pages are countersigned." CR>)>>
+ <COND (<AND <EQUAL? ,PRSI ,SN-LEDGER-PROP> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,SN-DRAWER-PROP>>
+               <TELL "The two clips are for the two ends of one call ticket, not for loose exhibits." CR>)
+              (<NOT <HELD? ,PRSO>> <TELL "You need the ticket in hand to feed both ends under the clips." CR>)
+              (<NOT ,SN-TICKET-DATED>
+               <TELL "The departure clip says YESTERDAY. The receipt clip says TODAY. Neither grips an unmarked flap. The date press is west of here." CR>)
+              (T <MOVE ,PRSO ,SN-LEDGER-PROP>
+                 <TELL "You slide one end under each clip. On the left the stop was refused yesterday. On the right the request arrived today. You can read both without having to cross either out." CR>)>)
+       (<EQUAL? ,PRSI ,SN-LEDGER-PROP> <RFALSE>)
+       (<VERB? OPEN CLOSE> <TELL "The rack holds both volumes flat. You can lift the clips without moving the pages." CR>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <TELL "One spine covers a grey register and a yellow register. There is room for both only because the width of the counter was doubled.">
+        <COND (<IN? ,SN-DRAWER-PROP ,SN-LEDGER-PROP>
+               <TELL " The blue call ticket lies across both pages." CR>)
+              (T <TELL " A spring clip on each page waits for the opposite end of a dated call ticket." CR>)>)
+       (<VERB? READ>
+        <TELL "The left entry says no departure. The right shows two minor injuries checked by N. Vale after arrival. Both pages are countersigned." CR>
+        <COND (<IN? ,SN-DRAWER-PROP ,SN-LEDGER-PROP>
+               <TELL "Between them, the new entry preserves a request the previous shift wasn't allowed to answer." CR>)>)>>
 
 <ROUTINE SN-STAMP-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "It has two hands like a clock, one for the day of departure, one for receipt. They disagree by one day." CR>)
-       (<VERB? PUSH> <TELL "The press gives a single sound but its arms come down twice. The test receipt would have identical serial letters on two different dates." CR>)>>
+ <COND (<AND <EQUAL? ,PRSI ,SN-STAMP-PROP> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,SN-DRAWER-PROP>>
+               <TELL "The recess takes a call ticket, not " THE ,PRSO ,PERIOD>)
+              (<NOT <HELD? ,PRSO>> <TELL "You need the ticket in hand to line up its perforations." CR>)
+              (T <MOVE ,PRSO ,SN-STAMP-PROP>
+                 <TELL "The blue card fits. One end goes under each stamp." CR>)>)
+       (<EQUAL? ,PRSI ,SN-STAMP-PROP> <RFALSE>)
+       (<VERB? OPEN CLOSE> <TELL "It has no lid. The handle strikes the card and springs back up." CR>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <TELL "It has two hands like a clock, one for the day of departure, one for receipt. They disagree by one day.">
+        <COND (<IN? ,SN-DRAWER-PROP ,SN-STAMP-PROP>
+               <TELL " The call ticket sits in the recess beneath both heads." CR>)
+              (T <TELL " It would take a call ticket the width of that recess. The shelf of cancelled calls is just north." CR>)>)
+       (<VERB? PUSH>
+        <COND (<NOT <IN? ,SN-DRAWER-PROP ,SN-STAMP-PROP>>
+               <TELL "The press gives a single sound but its arms come down twice. The test receipt would have identical serial letters on two different dates." CR>)
+              (,SN-TICKET-DATED
+               <TELL "You catch the handle before the heads fall. Another impression would only blur the dates." CR>)
+              (T <SETG SN-TICKET-DATED T>
+                 <TELL "Clack-clack. The two heads leave the same serial in different inks: YESTERDAY at one end, TODAY at the other. The call is still marked cancelled, but its receipt can no longer be filed as a different call." CR>)>)>>
 
 <ROUTINE SN-DRAWER-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The card was written on soft blue paper, with one signature printed from a different nib than the other." CR>)
-       (<VERB? READ> <TELL "Requested stop cancelled by authority. At the bottom, in fountain pen: 'Please leave the tea things out this time.'" CR>)>>
+ <COND (<AND <NOT ,PRSI> <VERB? TAKE> <IN? ,SN-DRAWER-PROP ,SN-DRAWER>
+             <NOT <FSET? ,SN-DRAWER-PROP ,TOUCHBIT>>>
+        <COND (<ITAKE>
+               <TELL "You ease the flap out from under the catch. There is a run of perforations at each end." CR>)>
+        <RTRUE>)
+       (<EQUAL? ,PRSI ,SN-DRAWER-PROP> <RFALSE>)
+       (<VERB? EXAMINE>
+        <TELL "The card was written on soft blue paper, with one signature printed from a different nib than the other.">
+        <COND (,SN-TICKET-DATED <TELL " It now has a date at each end and the same serial on both." CR>)
+              (T <TELL " The dates have been left blank." CR>)>)
+       (<VERB? READ>
+        <TELL "Requested stop cancelled by authority. At the bottom, in fountain pen: 'Please leave the tea things out this time.'">
+        <COND (,SN-TICKET-DATED <TELL " The two impressions say YESTERDAY: DISPATCHED and TODAY: RECEIVED.">)>
+        <CRLF>)>>
 
 <ROUTINE SN-RAILMAP-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Raised brass lines track current signalling into the old emergency bypass. Two pins mark a place that isn't a station anymore." CR>)
@@ -628,6 +678,10 @@
  (<EQUAL? ,HERE ,SN-LEDGER>
   <CHOICE "station.annex.ledger.examine" "Examine the double ledger" "examine double ledger" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.ledger.act" "Read the double ledger" "read double ledger" ,CHOICE-INTERACT 60>
+  <COND (<HELD? ,SN-DRAWER-PROP>
+         <CHOICE "station.annex.ledger.file" "Fit the call ticket under the ledger clips" "put call ticket on double ledger" ,CHOICE-INTERACT 65>)
+        (<IN? ,SN-DRAWER-PROP ,SN-LEDGER-PROP>
+         <CHOICE "station.annex.ledger.retrieve" "Lift the call ticket out of the clips" "take call ticket" ,CHOICE-INTERACT 55>)>
   <CHOICE "station.annex.ledger.west" "Go to Date Press" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.ledger.south" "Go to Noise Baffle" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.ledger.sw" "Go to Bogies on Blocks" "sw" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
@@ -635,12 +689,19 @@
  (<EQUAL? ,HERE ,SN-STAMP>
   <CHOICE "station.annex.stamp.examine" "Examine the date stamp" "examine date stamp" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.stamp.act" "Push the date stamp" "push date stamp" ,CHOICE-INTERACT 60>
+  <COND (<HELD? ,SN-DRAWER-PROP>
+         <CHOICE "station.annex.stamp.load" "Fit the call ticket under the date stamp" "put call ticket in press bed" ,CHOICE-INTERACT 65>)
+        (<IN? ,SN-DRAWER-PROP ,SN-STAMP-PROP>
+         <CHOICE "station.annex.stamp.retrieve" "Lift the call ticket from the press bed" "take call ticket" ,CHOICE-INTERACT 55>)>
   <CHOICE "station.annex.stamp.east" "Go to Transfer Archive" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.stamp.north" "Go to Shelf of Cancelled Calls" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.stamp.west" "Go to Freight Office" "west" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,SN-DRAWER>
-  <CHOICE "station.annex.drawer.examine" "Examine the call ticket" "examine call ticket" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "station.annex.drawer.act" "Read the call ticket" "read call ticket" ,CHOICE-INTERACT 60>
+  <COND (<OR <IN? ,SN-DRAWER-PROP ,SN-DRAWER> <HELD? ,SN-DRAWER-PROP>>
+         <CHOICE "station.annex.drawer.examine" "Examine the call ticket" "examine call ticket" ,CHOICE-INVESTIGATE 70>
+         <CHOICE "station.annex.drawer.act" "Read the call ticket" "read call ticket" ,CHOICE-INTERACT 60>)>
+  <COND (<IN? ,SN-DRAWER-PROP ,SN-DRAWER>
+         <CHOICE "station.annex.drawer.take" "Free the call ticket from the catch" "take call ticket" ,CHOICE-INTERACT 65>)>
   <CHOICE "station.annex.drawer.south" "Go to Date Press" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
   <CHOICE "station.annex.drawer.east" "Go to Model Cabinet" "east" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,SN-RAILMAP>

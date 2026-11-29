@@ -1,4 +1,4 @@
-;"Adventure-specific optional routes. Each repair is monotone and cannot make the original route unwinnable."
+;"Adventure-specific optional routes. None gates the main forecast."
 <GLOBAL PW-COPPER-DISH-DONE <>>
 <GLOBAL PW-DOUBLE-POINTER-DONE <>>
 <GLOBAL PW-ROOF-SPYGLASS-DONE <>>
@@ -75,10 +75,59 @@
 <GLOBAL PW-COPPER-DIVERTER-DONE <>>
 <GLOBAL PW-TIN-NOTICE-DONE <>>
 
+<GLOBAL PW-SAUCER-TILTED <>>
+<GLOBAL PW-TEST-WATER-ON-WAY <>>
+<GLOBAL PW-SAUCER-WATER <>>
+<GLOBAL PW-WET-BRICK <>>
+<GLOBAL PW-BRIDGE-WEDGED <>>
+
+;"The low branch makes a loop. The bead moves even if nobody follows it;
+  print only where its landing can actually be heard or seen."
+<ROUTINE I-PW-TEST-WATER ()
+ <DISABLE <INT I-PW-TEST-WATER>>
+ <SETG PW-TEST-WATER-ON-WAY <>>
+ <COND (,PW-SAUCER-TILTED
+        <SETG PW-SAUCER-WATER T>
+        <SETG PW-WET-BRICK <>>
+        <COND (<EQUAL? ,HERE ,PW-SILL-OF-TWELVE-SAUCERS>
+               <TELL CR "Plink! A bead of water drops into " THE ,PW-CRACKED-SAUCER " and stays there, round as a glass button" ,PERIOD>
+               <RTRUE>)>)
+       (T
+        <SETG PW-WET-BRICK T>
+        <COND (<EQUAL? ,HERE ,PW-SILL-OF-TWELVE-SAUCERS>
+               <TELL CR "Plink, splat! A bead strikes the saucer, slips out through the crack and darkens the brick." CR>
+               <RTRUE>)>)>
+ <COND (<EQUAL? ,HERE ,PW-BURROW-LOOKOUT>
+        <TELL CR "The whistling stops below ground. “Did you hear it go past?” asks a very small voice." CR>
+        <RTRUE>)>
+ <RFALSE>>
+
 <ROUTINE PW-CRACKED-SAUCER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CRACKED-SAUCER> <TELL "Children used the rings to compare how much landed at different levels. Water cannot tell whether a mark is official." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CRACKED-SAUCER>
+        <TELL "Children used the rings to compare how much landed at different levels. Water cannot tell whether a mark is official. The lower channel ends directly above the saucer.">
+        <COND (,PW-SAUCER-TILTED <TELL " The crack faces uphill, above the bottom of the bowl.">)
+              (T <TELL " The crack faces downhill; even a single drop would run out.">)>
+        <CRLF> <RTRUE>)
+       (<VERB? LOOK-INSIDE SEARCH>
+        <COND (,PW-SAUCER-WATER
+               <TELL "One drop rolls around the white bowl. A moth with a ruff like a wool scarf has unrolled its tongue to drink." CR>)
+              (,PW-WET-BRICK
+               <TELL "The saucer is empty, but there is a dark streak from the crack to the brick below." CR>)
+              (T <TELL "Only dust in the bottom. The crack reaches all the way to the rim." CR>)>
+        <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-CRACKED-SAUCER>
-        <TELL "You turn the crack uphill. This time the saucer holds enough for one thirsty moth." CR> <RTRUE>)>>
+        <COND (,PW-SAUCER-TILTED <TELL "The crack already faces uphill. You leave it there." CR>)
+              (T <SETG PW-SAUCER-TILTED T>
+                 <TELL "You turn the crack uphill. This time the saucer holds enough for one thirsty moth." CR>)>
+        <RTRUE>)
+       (<VERB? PUSH>
+        <COND (,PW-SAUCER-TILTED
+               <SETG PW-SAUCER-TILTED <>>
+               <COND (,PW-SAUCER-WATER <SETG PW-SAUCER-WATER <>> <SETG PW-WET-BRICK T>
+                      <TELL "You press on the cracked edge. The test drop runs out onto a patch of moss. No one will go thirsty." CR>)
+                     (T <TELL "The saucer rocks back. Its cracked edge is downhill again." CR>)>)
+              (T <TELL "You press the cracked edge against the brick. It can go no lower; turn the saucer to lift the crack." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE PW-KNOTTED-GRIP-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-KNOTTED-GRIP> <TELL "A single knot means deep water. There are three knots on the bottom step; a fast rain once made the stairs a little waterfall." CR> <RTRUE>)
@@ -100,18 +149,39 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-COPPER-DIVERTER> <TELL "Set low when the dipstick says roots and the sand table says a safe direction. A high setting floods the lookout at the far bend." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-COPPER-DIVERTER>
         <COND (<NOT ,PW-CARVED-DIVIDER-DONE> <TELL "Read the dipstick at Root Measure and test the route at the flood table first. Don't guess over somebody's front door." CR> <RTRUE>)>
-        <COND (,PW-COPPER-DIVERTER-DONE <TELL "It is already set. ">) (T <SETG PW-COPPER-DIVERTER-DONE T>)>
-        <TELL "The diverter settles at the low notch. Only a bead of test water reaches each branch." CR> <RTRUE>)>>
+        <COND (,PW-TEST-WATER-ON-WAY
+               <TELL "It is already set at the low notch. You can see the test bead heading east, under the footbridge. It needs a little time." CR>)
+              (,PW-SAUCER-WATER
+               <TELL "The diverter is already low. One bead is enough; sending another would spill the saucer." CR>)
+              (T <SETG PW-COPPER-DIVERTER-DONE T>
+                 <SETG PW-TEST-WATER-ON-WAY T>
+                 <ENABLE <QUEUE I-PW-TEST-WATER 4>>
+                 <TELL "The diverter settles at the low notch. Only a bead of test water reaches each branch. The larger bead slips east under the footbridge, on its way to the saucers." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE PW-SHARD-FOOTBRIDGE-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-SHARD-FOOTBRIDGE> <TELL "A painted toe on the tile marks the way for an animal small enough to disappear under a raindrop." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,PW-SHARD-FOOTBRIDGE>
-        <TELL "The tile shifts downward at the near edge. You slide a dry leaf under it and it holds." CR> <RTRUE>)>>
+        <COND (,PW-BRIDGE-WEDGED <TELL "The folded leaf still holds the tile level. You give it one last pat." CR>)
+              (T <SETG PW-BRIDGE-WEDGED T>
+                 <TELL "The tile shifts downward at the near edge. You slide a dry leaf under it and it holds." CR>)>
+        <RTRUE>)
+       (<VERB? CROSS>
+        <COND (<NOT ,PW-BRIDGE-WEDGED>
+               <TELL "The near edge tips as soon as you put a toe on it. You take your foot off before the tile can squash anything." CR>)
+              (T <TELL "You walk across " THE ,PW-SHARD-FOOTBRIDGE ". A little slug goes under it in the other direction. Neither of you has to stop.">
+                 <COND (,PW-TEST-WATER-ON-WAY <TELL " Behind the slug, the test drop shines in the runnel.">)>
+                 <TELL " The trail to the lookout goes south." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE PW-REED-SNORKEL-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-REED-SNORKEL> <TELL "A fact in tiny letters near the top: two grown mice and a nursery live below this line." CR> <RTRUE>)
        (<VERB? LISTEN> <THIS-IS-IT ,PW-REED-SNORKEL>
-        <TELL "Someone below is teaching someone smaller to whistle. They keep coming in on one another's notes." CR> <RTRUE>)>>
+        <COND (,PW-SAUCER-WATER
+               <TELL "“One plink! No splash,” says a little voice under the reed. “That one went past the front door. Can I whistle now?”" CR>)
+              (T <TELL "Someone below is teaching someone smaller to whistle. They keep coming in on one another's notes." CR>
+                 <COND (,PW-TEST-WATER-ON-WAY <TELL "“Wait,” says the teacher. “Let's listen to where that drop lands.”" CR>)>)>
+        <RTRUE>)>>
 
 <ROUTINE PW-UNGLAZED-CUP-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-UNGLAZED-CUP> <TELL "Damp clay smells like earth just before rain. An unglazed cup leaks slowly instead of spilling all at once." CR> <RTRUE>)

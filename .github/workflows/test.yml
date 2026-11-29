@@ -27,6 +27,9 @@ jobs:
     - name: Test the object prose tool
       run: python3 tests/test_object_prose.py
 
+    - name: Verify the authored story census
+      run: lua5.4 scripts/audit-book-depth.lua --self-test
+
     - name: Verify independent adventure packages
       run: make test-adventure-packages test-book-scale
 
