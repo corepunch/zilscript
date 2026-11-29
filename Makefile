@@ -281,6 +281,7 @@ lint-zil:
 .PHONY: test-book-scale test-book-expansion-coverage
 test-book-scale:
 	@lua5.4 scripts/check-book-scale.lua 70
+	@lua5.4 tests/test_book_scale_capacity.lua
 
 test-book-expansion-coverage:
 	@set -e; for book in $(notdir $(BOOK_DIRS)); do \

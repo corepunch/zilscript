@@ -726,9 +726,23 @@
         <TELL "You seat the wedge a finger deeper. The pane can shiver without clattering now." CR> <RTRUE>)>>
 
 <ROUTINE PW-ORANGE-BRIDLE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-ORANGE-BRIDLE> <TELL "The crew ties one wide loop that anyone in mittens can find. They do not tie a knot that only one person knows." CR> <RTRUE>)
+ <COND (<AND <EQUAL? ,PRSI ,PW-ORANGE-BRIDLE> <VERB? PUT PUT-ON>>
+        <COND (<AND <EQUAL? ,PRSO ,PW-BRASS-HOOK> <HELD? ,PW-BRASS-HOOK>>
+               <MOVE ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
+               <TELL "You clip the hook around both turns of the loop. A ladder unfolds below the rack, squeaking at every rung." CR>)
+              (T <TELL "That would slide through the loop. You need something curved that can hold both turns apart." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,PW-ORANGE-BRIDLE>
+        <TELL "The crew ties one wide loop that anyone in mittens can find. They do not tie a knot that only one person knows.">
+        <COND (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
+               <TELL " The brass hook holds the loop apart, keeping the ladder down.">)
+              (T <TELL " Pulling it lowers a ladder, but it springs up when you let go.">)>
+        <CRLF> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,PW-ORANGE-BRIDLE>
-        <TELL "You pull the release end. The loose loop slides clear without a struggle." CR> <RTRUE>)>>
+        <COND (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
+               <TELL "The hook already holds the loop. There’s no need to pull." CR>)
+              (T <TELL "You pull the release end. The loose loop slides clear without a struggle. Below the rack, the folded ladder goes down, then springs straight back." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE PW-GREEN-STAMP-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-GREEN-STAMP> <TELL "This is the roof crew's copy of the stop signal. The needlehouse pointer and the witness in the spyglass need to agree before you stamp it." CR> <RTRUE>)
@@ -1844,3 +1858,161 @@
 <ROUTINE PW-THUMB-CUP-F ()
  <COND (<VERB? EXAMINE> <TELL "Neri puts tools here if a child might need to borrow them. The bowl is shallow enough to fish in without looking." CR> <RTRUE>)
        (<VERB? RUB> <TELL "Inside feels like the inside of a glove, bright and worn where hands have searched." CR> <RTRUE>)>>
+
+;"The hook is visible before it is reachable. Losing the first opportunity
+  leaves the same physical object in one of two reachable catch places."
+<GLOBAL PW-KITE-WATCH-STARTED <>>
+<GLOBAL PW-KITE-HOOK-IN-GRILLE <>>
+<GLOBAL PW-KITE-BOARD-SET <>>
+
+<ROUTINE PW-KITE-LEDGE-F (RARG)
+ <COND (<EQUAL? .RARG ,M-ENTER>
+        <COND (<NOT ,PW-KITE-WATCH-STARTED>
+               <SETG PW-KITE-WATCH-STARTED T>
+               <ENABLE <QUEUE I-PW-HOOK-SLIPS 5>>)>
+        <RFALSE>)
+       (<EQUAL? .RARG ,M-LOOK>
+        <TELL "The path to the Kite Loft lies west. It is a long reach over a gap to the line, but the boards lead east around it to the low railing. The shutters are north; shallow steps lead down to the rafters.">
+        <COND (<IN? ,PW-BRASS-HOOK ,PW-HOOK-RAILING>
+               <TELL " A little brass hook glints on the line, just beyond your hand.">)
+              (,PW-KITE-HOOK-IN-GRILLE <TELL " A brass glint is moving behind the far chimney grille.">)>
+        <CRLF>)>>
+
+<ROUTINE I-PW-HOOK-SLIPS ()
+ <DISABLE <INT I-PW-HOOK-SLIPS>>
+ <FSET ,PW-HOOK-GLINT ,INVISIBLE>
+ <COND (<NOT <IN? ,PW-BRASS-HOOK ,PW-HOOK-RAILING>> <RFALSE>)>
+ <MOVE ,PW-BRASS-HOOK ,PW-TIN-FLUTE>
+ <SETG PW-KITE-HOOK-IN-GRILLE T>
+ <ENABLE <QUEUE I-PW-HOOK-DROPS 4>>
+ <COND (<EQUAL? ,HERE ,PW-KITE-LEDGE ,PW-HOOK-RAILING>
+        <TELL CR "The hook uncurls from the low iron post and slides east down the line toward the chimney." CR> <RTRUE>)
+       (<EQUAL? ,HERE ,PW-BREAD-TIN-ROOF>
+        <TELL CR "Moss catches a shutter before it falls. “There went the hook. Don't put a whole arm after a little thing.”" CR> <RTRUE>)
+       (<EQUAL? ,HERE ,PW-TIN-FLUTE>
+        <TELL CR "A brass hook comes skittering up the grille. It has dropped too low for the slit." CR> <RTRUE>)>
+ <RFALSE>>
+
+<ROUTINE I-PW-HOOK-DROPS ()
+ <DISABLE <INT I-PW-HOOK-DROPS>>
+ <SETG PW-KITE-HOOK-IN-GRILLE <>>
+ <COND (,PW-KITE-BOARD-SET
+        <MOVE ,PW-BRASS-HOOK ,PW-LAMP-SLING>
+        <COND (<EQUAL? ,HERE ,PW-CATCH-BENCH>
+               <TELL CR "The lamp sling jerks once. The brass hook has come through point first, without tearing the cloth." CR> <RTRUE>)>)
+       (T
+        <MOVE ,PW-BRASS-HOOK ,PW-BARE-RAFTER>
+        <COND (<EQUAL? ,HERE ,PW-RAFTER-RUN>
+               <TELL CR "Click! The brass hook catches on a nail in the bare rafter." CR> <RTRUE>)>)>
+ <RFALSE>>
+
+<ROUTINE PW-BRIDLE-DOWN ()
+ <COND (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE> <RETURN ,PW-RAFTER-RUN>)
+       (T <TELL "The ladder is folded up out of reach. Keep the orange bridle open first." CR> <RFALSE>)>>
+
+<ROUTINE PW-BRIDLE-UP ()
+ <COND (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE> <RETURN ,PW-KITE-LOFT>)
+       (T <TELL "The folded ladder does not reach your feet. The shallow steps north are always open." CR> <RFALSE>)>>
+
+<ROUTINE PW-HOOK-GLINT-F ()
+ <COND (<VERB? TAKE RUB REACH>
+        <TELL "You can see the open end, but the gap is beyond even your fingertips. The low railing east would bring it within reach." CR> <RTRUE>)
+       (<VERB? EXAMINE>
+        <TELL "It has a fat curve and a narrow end. It isn’t tied to anything. Each twitch of the line nudges it a little farther down." CR> <RTRUE>)>>
+
+<ROUTINE PW-BRASS-HOOK-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,PW-KITE-HOOK-IN-GRILLE
+               <TELL "It flashes below the narrow slit. There is no room to get at it from this side of the grille." CR>)
+              (T <TELL "Both ends are blunt. One end is broad enough to hold two turns of a cord apart, the way the loft's bridle needs." CR>)>
+        <RTRUE>)
+       (<VERB? RUB>
+        <COND (,PW-KITE-HOOK-IN-GRILLE <TELL "The grille is all you can feel from here." CR>)
+              (T <TELL "You find a worn place on the inside of the curve. It has pressed against cord, not cloth." CR>)>
+        <RTRUE>)
+       (<VERB? TAKE>
+        <COND (,PW-KITE-HOOK-IN-GRILLE
+               <TELL "It is below your hand; you would only push it farther away through the grille." CR> <RTRUE>)
+              (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
+               <MOVE ,PW-BRASS-HOOK ,WINNER>
+               <TELL "You unclip the hook. It comes free with a click; the ladder folds under the rack." CR> <RTRUE>)
+              (<IN? ,PW-BRASS-HOOK ,PW-HOOK-RAILING>
+               <MOVE ,PW-BRASS-HOOK ,WINNER>
+               <FSET ,PW-BRASS-HOOK ,TOUCHBIT>
+               <FSET ,PW-HOOK-GLINT ,INVISIBLE>
+               <DISABLE <INT I-PW-HOOK-SLIPS>>
+               <TELL "You get your finger through the broad curve just before the line twitches again." CR> <RTRUE>)>)>>
+
+<ROUTINE PW-SNAG-POST-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The low side of the post is almost polished away. Something small would come clear of it in the next tug of the line." CR> <RTRUE>)
+       (<VERB? KNOCK>
+        <TELL "The iron makes a dull note. The line answers farther along, where it meets the chimney." CR> <RTRUE>)>>
+
+<ROUTINE PW-MOSS-F ()
+ <COND (<AND <VERB? SHOW> <EQUAL? ,PRSI ,PW-MOSS> <EQUAL? ,PRSO ,PW-BRASS-HOOK>>
+        <TELL "Moss tries the hook on a shutter and hands it straight back. “Too stout for that. Your orange loop in the kite loft will mind it less.”" CR> <RTRUE>)
+       (<VERB? TELL>
+        <COND (,PW-KITE-HOOK-IN-GRILLE
+               <TELL "“The grille won't give.” Moss puts a shutter flat with two fingers. “If it doesn't land in the sling, try the bare rafter.”" CR>)
+              (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
+               <TELL "Moss stops balancing shutters for a moment. “That ladder used to take two people. Now a person with one spare hand can climb it.”" CR>)
+              (T
+               <TELL "“Everything that comes loose goes somewhere.” Moss catches a shutter by its edge. “Listen first. It saves climbing in the wrong direction.”" CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE>
+        <TELL "A shirt button stands in for one of Moss’s buckles. Nothing up here seems to keep its first job for long." CR> <RTRUE>)>>
+
+<ROUTINE PW-DRYING-SHUTTERS-F ()
+ <COND (<VERB? EXAMINE> <TELL "The edges are marked with tiny strokes, one for each time a shutter has been moved to a different window." CR> <RTRUE>)
+       (<VERB? LISTEN> <TELL "Tap. Tap-tap. The smallest shutter is the one doing all the interrupting." CR> <RTRUE>)>>
+
+<ROUTINE PW-LEANING-BOARD-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,PW-KITE-BOARD-SET <TELL "The board now meets the line like a little slide, pointing down to the lamp sling." CR>)
+              (T <TELL "The board is out of the path. A loose thing could go straight through to the bare rafter below the rack." CR>)>
+        <RTRUE>)
+       (<VERB? PUSH>
+        <COND (,PW-KITE-BOARD-SET <TELL "The board is already across the run." CR>)
+              (T <SETG PW-KITE-BOARD-SET T> <TELL "You put the board across the run. Anything small coming out of the grille will glance off toward the sling." CR>)>
+        <RTRUE>)
+       (<VERB? MOVE>
+        <COND (,PW-KITE-BOARD-SET <SETG PW-KITE-BOARD-SET <>>
+               <TELL "You pull the board back. The open run leads to the rafters again." CR>)
+              (T <TELL "The board is already clear of the run." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-FLUTE-GRILLE-F ()
+ <COND (<VERB? LISTEN EXAMINE>
+        <COND (,PW-KITE-HOOK-IN-GRILLE <TELL "A thin rap breaks the sound of the wire. The brass hook is rattling through the grille." CR>)
+              (T <TELL "The top slit whistles only when the line is taut. Below it, loose things fall where the chimney pipe ends." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE PW-LAMP-SLING-F ()
+ <COND (<VERB? SEARCH EXAMINE LOOK-INSIDE>
+        <COND (<IN? ,PW-BRASS-HOOK ,PW-LAMP-SLING>
+               <TELL "A broad brass curve presses through the folds. You can pick up the hook without putting a hole in the sling." CR> <RTRUE>)
+              (<FIRST? ,PW-LAMP-SLING> <RFALSE>)
+              (T <TELL "The sling hangs open, empty as a coat waiting for its owner." CR> <RTRUE>)>)>>
+
+<ROUTINE PW-BARE-RAFTER-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-ON>
+        <COND (<IN? ,PW-BRASS-HOOK ,PW-BARE-RAFTER>
+               <TELL "There is a small brass hook snagged on the hardest part of the rafter. It won’t fall any farther." CR> <RTRUE>)
+              (<FIRST? ,PW-BARE-RAFTER> <RFALSE>)
+              (T <TELL "A nail bends toward the incoming line, where it can catch things that drop without breaking them." CR> <RTRUE>)>)>>
+
+<ROUTINE PW-RACK-LADDER-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
+               <TELL "The rope is taut. The rungs reach all the way to the rafters now." CR>)
+              (T <TELL "The rungs fold back on themselves like a paper puppet. You’d need both hands to climb them, but someone or something must hold the bridle open." CR>)>
+        <RTRUE>)
+       (<VERB? CLIMB-FOO CLIMB-UP CLIMB-DOWN>
+        <COND (<AND <VERB? CLIMB-UP> <EQUAL? ,HERE ,PW-KITE-LOFT>>
+               <TELL "The rungs hang below you, not above you." CR>)
+              (<AND <VERB? CLIMB-DOWN> <EQUAL? ,HERE ,PW-RAFTER-RUN>>
+               <TELL "Those rungs go up from here. Your feet are already on the rafter." CR>)
+              (<EQUAL? ,HERE ,PW-KITE-LOFT> <DO-WALK ,P?DOWN>)
+              (T <DO-WALK ,P?UP>)>
+        <RTRUE>)>>

@@ -2050,3 +2050,100 @@
        (T <MOVE ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
           <TELL "Mina takes it with both hands and hangs it where she can reach. She taps the hook, just to check she'll find it without the lights." CR>)>
  <RTRUE>>
+
+<OBJECT MD-RAIL-CORD (IN MD-FLOOD-RAIL) (DESC "red rail cord")
+ (SYNONYM CORD RAIL) (ADJECTIVE RED RAIL)
+ (FLAGS NDESCBIT) (ACTION MD-RAIL-CORD-F)>
+<ROUTINE MD-RAIL-CORD-F ()
+ <COND (<VERB? EXAMINE TOUCH RUB>
+        <TELL "The knot keeps one loop clear, just big enough for two wet fingers. It marks the side of the rail where there are still stones underfoot." CR>)
+       (<VERB? PULL MOVE>
+        <TELL "The loop tightens against the rail. Whoever tied it meant somebody heavier than you to trust it." CR>)>>
+
+<OBJECT MD-POLE-RACK (IN MD-STICK-RACK) (DESC "slanting rack")
+ (SYNONYM RACK SLOT HOLES) (ADJECTIVE SLANTING POLE)
+ (FLAGS NDESCBIT) (ACTION MD-POLE-RACK-F)>
+<ROUTINE MD-POLE-RACK-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "Long poles would hit the ceiling. A shorter crook can slide out along the slant. Someone has chalked the word CLOTH near its slot." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "The inside of the slot has been worn slick by people in a hurry." CR>)>>
+
+<OBJECT MD-RIVER-CHANNEL (IN MD-REACH-GALLERY) (DESC "main current")
+ (SYNONYM RIVER CHANNEL CURRENT WATER) (ADJECTIVE MAIN RIVER)
+ (FLAGS NDESCBIT CONTBIT OPENBIT TRANSBIT) (ACTION MD-RIVER-CHANNEL-F)>
+<ROUTINE MD-RIVER-CHANNEL-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-RIVER-CHANNEL> <VERB? PUT PUT-ON>>
+        <TELL "The current will not keep what you give it. There is a wire basket farther down on the dry side, if you meant to put something somewhere." CR>)
+       (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <COND (<IN? ,MD-RIVER-PENNANT ,MD-RIVER-CHANNEL>
+               <TELL "A white pennant is visible below the rail. Its loose corner keeps lifting; the cloth is below the last place you could put a foot or reach a hand." CR>)
+              (T <TELL "The water is empty here now. It runs through a gap in the wall into the counterpool." CR>)>)
+       (<VERB? TOUCH RUB>
+        <TELL "Spray touches your knuckles before you can put a finger anywhere near the surface." CR>)>>
+
+<OBJECT MD-EDDY-VIEW (IN MD-COUNTERPOOL) (DESC "backflow pool")
+ (SYNONYM POOL EDDY BACKFLOW WATER) (ADJECTIVE BACKFLOW COUNTER)
+ (FLAGS NDESCBIT CONTBIT OPENBIT TRANSBIT) (ACTION MD-EDDY-VIEW-F)>
+<ROUTINE MD-EDDY-VIEW-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-EDDY-VIEW> <VERB? PUT PUT-ON>>
+        <TELL "The eddy is deep and quick. The basket to the south is on dry boards." CR>)
+       (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <COND (<IN? ,MD-RIVER-PENNANT ,MD-EDDY-VIEW>
+               <TELL "The white pennant is going round in the far half of the pool. The outlet gets a little of the cloth with every turn." CR>)
+              (T <TELL "A leaf circles once and sinks into the outlet. Anything wide enough will come to rest in the pier basket to the south." CR>)>)
+       (<VERB? TOUCH RUB>
+        <TELL "The wet mark on the nearest step has not moved. Everything that reaches it is travelling the other way." CR>)>>
+
+<OBJECT MD-SILT-BASKET (IN MD-BASKET-PIER) (DESC "wire basket")
+ (SYNONYM BASKET CATCHER WIRE) (ADJECTIVE WIRE OUTLET)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 9) (ACTION MD-SILT-BASKET-F)>
+<ROUTINE MD-SILT-BASKET-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-SILT-BASKET> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
+        <COND (<IN? ,MD-RIVER-PENNANT ,MD-SILT-BASKET>
+               <TELL "The bottom has stopped dripping. The pennant has folded itself between two loops but is easy to lift out by hand." CR>)
+              (T <TELL "The wire basket rests against the dry side of the wall. Long things settle across it; the narrow ones pass through." CR>)>)
+       (<VERB? PULL MOVE>
+        <TELL "The two knots keep the basket upright. You can reach its contents without untying it." CR>)>>
+
+<OBJECT MD-BOOT-PLANTER (IN MD-SILT-GARDEN) (DESC "boot planter")
+ (SYNONYM PLANTER BOOT BOOTS SHOOT ONION) (ADJECTIVE OLD GREEN BOOT)
+ (FLAGS NDESCBIT) (ACTION MD-BOOT-PLANTER-F)>
+<ROUTINE MD-BOOT-PLANTER-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "The shoot has come up through an eyelet, not through the top, where the silt is thickest. It is the only green thing level with your boots." CR>)
+       (<VERB? TOUCH RUB TAKE>
+        <TELL "It bends away without breaking. You leave it its one way out." CR>)>>
+
+<OBJECT MD-SIGNAL-ARM (IN MD-SIGNAL-APRON) (DESC "signal arm")
+ (SYNONYM ARM SIGNAL POST BRACKET) (ADJECTIVE SIGNAL IRON)
+ (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 8) (ACTION MD-SIGNAL-ARM-F)>
+<ROUTINE MD-SIGNAL-ARM-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-SIGNAL-ARM> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,MD-RIVER-PENNANT>>
+               <TELL "Only a pennant will catch the wind on the far side of the pier stone." CR>)
+              (T <MOVE ,PRSO ,PRSI>
+                 <TELL "The wet loop lies snug against the arm. Wind draws the white cloth out across the pier stone, so someone across the gate can see it." CR>
+                 <MD-ARM-LOW-WALK> <RTRUE>)>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM>
+               <TELL "The white cloth is the only bright thing beyond the pier stone. Its blue repair is too small for anyone across the arch to see." CR>)
+              (T <TELL "There is no cloth on the old signal arm. A slot at the tip would hold a loop at the right height to be seen from the turn arch." CR>)>)>>
+
+<OBJECT MD-TURN-GATE (IN MD-TURN-ARCH) (DESC "turn gate")
+ (SYNONYM GATE LATCH) (ADJECTIVE TURN LOW)
+ (FLAGS NDESCBIT) (ACTION MD-TURN-GATE-F)>
+<ROUTINE MD-TURN-GATE-F ()
+ <COND (<VERB? EXAMINE OPEN PULL PUSH>
+        <COND (,MD-LOW-WALK-OPEN
+               <TELL "Nabil has tied the open gate against the wall. It leaves enough room to turn a person who wants to come through sideways." CR>)
+              (T <TELL "The gate stays latched until the warden can confirm the low step is clear. The signal arm is where he can see it from this side." CR>)>)>>
+
+<OBJECT MD-MASONS-STONE (IN MD-MASONS-STOOP) (DESC "last stone")
+ (SYNONYM STONE BRICK THUMBPRINT) (ADJECTIVE LAST MASON WHITE)
+ (FLAGS NDESCBIT) (ACTION MD-MASONS-STONE-F)>
+<ROUTINE MD-MASONS-STONE-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "The mark is a thumbprint all the way down to its ridges. Below it, a second set of worn places belongs to people who are shorter than the mason." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "Your thumb finds the bottom of the print, but the stone always stays a little colder than a hand." CR>)>>

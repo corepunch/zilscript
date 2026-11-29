@@ -356,8 +356,8 @@
  (EAST TO BL-SHELTER-COAT-RAIL) (SOUTH TO BL-RIDGE-LISTENING-RAIL) (WEST TO BL-SHARDS-OF-LIGHT)>
 
 <ROOM BL-RIDGE-LISTENING-RAIL (IN ROOMS) (DESC "Ridge Listening Rail") (FLAGS RLANDBIT ONBIT)
- (LDESC "A sheltered rail feels warm against the stiff side of your hand. A grooved listening reed points the other way from the expected echo. Paths lead north to Quiet Turn and south to Shards of Light.")
- (NORTH TO BL-QUIET-TURN) (SOUTH TO BL-SHARDS-OF-LIGHT)>
+ (LDESC "A sheltered rail feels warm against the stiff side of your hand. A grooved listening reed points the other way from the expected echo. Paths lead north to Quiet Turn and south to Shards of Light. East, a narrow Felt Walk follows a low shelter wall.")
+ (NORTH TO BL-QUIET-TURN) (SOUTH TO BL-SHARDS-OF-LIGHT) (EAST TO BL-FELT-WALK)>
 
 
 ; === FIXTURES: VILLAGES OF THE HOLLOW ===
@@ -683,3 +683,54 @@
 <OBJECT BL-SNAG-CORD (IN BL-SNAG-SHELF) (DESC "dun snag cord")
  (SYNONYM CORD TWINE TWIGS) (ADJECTIVE DUN SNAG KNITTING)
  (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 20) (ACTION BL-SNAG-CORD-F)>
+
+;"The tapping walk. No new barriers between these paths."
+
+<ROOM BL-FELT-WALK (IN ROOMS) (DESC "Felt Walk") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BL-RIDGE-LISTENING-RAIL) (EAST TO BL-KNOCKING-ARCH) (NORTH TO BL-DRY-CUBBY)
+ (LDESC "The shelter wall comes only to your shoulder, but its far face is padded thickly. Someone has set a heel stone where two people could stop without blocking the path. The ridge listening rail is west, the old knocking arch east, and a dry cubby in the wall opens north.")>
+
+<OBJECT BL-HEEL-STONE (IN BL-FELT-WALK) (DESC "heel stone")
+ (SYNONYM STONE) (ADJECTIVE HEEL FLAT)
+ (FLAGS NDESCBIT) (ACTION BL-HEEL-STONE-F)>
+
+<ROOM BL-DRY-CUBBY (IN ROOMS) (DESC "Dry Cubby") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO BL-FELT-WALK) (EAST TO BL-WAITERS-LEDGE)
+ (LDESC "A stitched felt tongue rests on a drying peg, far enough under the low ceiling to stay out of the rain. The path back to Felt Walk is south; a shallow step goes east to the waiters' ledge.")>
+
+<OBJECT BL-FELT-TONGUE (IN BL-DRY-CUBBY) (DESC "felt tongue")
+ (SYNONYM TONGUE PAD) (ADJECTIVE FELT STITCHED DRY)
+ (FLAGS NDESCBIT TAKEBIT) (SIZE 2)
+ (INTERACTIONS "PUT:BL-TAP-BLOCK") (ACTION BL-FELT-TONGUE-F)>
+
+<ROOM BL-KNOCKING-ARCH (IN ROOMS) (DESC "Knocking Arch") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BL-FELT-WALK) (EAST TO BL-REED-MOUTH) (NORTH TO BL-WAITERS-LEDGE)
+ (LDESC "Someone has rounded the top of this little arch to the height of a child. A pearwood tapping block is set into its curve. A hand can cover its little socket, but wind comes through the deep gap below. Felt Walk is west, the reed mouth east, and the waiters' ledge north.")>
+
+<OBJECT BL-TAP-BLOCK (IN BL-KNOCKING-ARCH) (DESC "tapping block")
+ (SYNONYM BLOCK SOCKET WOOD) (ADJECTIVE TAPPING TAP PEARWOOD)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 6) (ACTION BL-TAP-BLOCK-F)>
+
+<ROOM BL-REED-MOUTH (IN ROOMS) (DESC "Reed Mouth") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BL-KNOCKING-ARCH) (NORTH TO BL-SLEEPERS-WINDOW)
+ (LDESC "A bundle of fixed reeds points out and down, no more than a hand's length beyond the stone. The old arch is west. North, past a corner of the shelter, a shuttered window faces the near village.")>
+
+<OBJECT BL-FIXED-REEDS (IN BL-REED-MOUTH) (DESC "fixed reeds")
+ (SYNONYM REEDS REED MOUTH) (ADJECTIVE FIXED REED BOUND)
+ (FLAGS NDESCBIT PLURALBIT) (ACTION BL-FIXED-REEDS-F)>
+
+<ROOM BL-SLEEPERS-WINDOW (IN ROOMS) (DESC "Sleepers' Window") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO BL-REED-MOUTH) (WEST TO BL-WAITERS-LEDGE)
+ (LDESC "The lower half of this little window is clouded by someone's breath on the inside. A piece of folded cloth keeps the top pane from rattling. The reed mouth is south. The waiters' ledge is west.")>
+
+<OBJECT BL-SLEEPERS-PANE (IN BL-SLEEPERS-WINDOW) (DESC "clouded pane")
+ (SYNONYM PANE WINDOW GLASS) (ADJECTIVE CLOUDED LOWER)
+ (FLAGS NDESCBIT) (ACTION BL-SLEEPERS-PANE-F)>
+
+<ROOM BL-WAITERS-LEDGE (IN ROOMS) (DESC "Waiters' Ledge") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BL-DRY-CUBBY) (SOUTH TO BL-KNOCKING-ARCH) (EAST TO BL-SLEEPERS-WINDOW)
+ (LDESC "There is just room to stand still with your hands in your sleeves. Someone has set a little sounding bowl on the wall, lips turned out across the hollow. The dry cubby is west, the knocking arch south, and the sleepers' window east.")>
+
+<OBJECT BL-SOUNDING-BOWL (IN BL-WAITERS-LEDGE) (DESC "sounding bowl")
+ (SYNONYM BOWL DISH) (ADJECTIVE SOUNDING LITTLE)
+ (FLAGS NDESCBIT) (ACTION BL-SOUNDING-BOWL-F)>

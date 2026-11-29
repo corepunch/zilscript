@@ -79,3 +79,22 @@ after the return. The board and her interview never supply a name.
 
 This area is optional and mechanical. Neither sending key changes, and
 the public label never tells the player what the private signal contains.
+
+## The old transfer run
+
+The Quiet Hall stair reaches a cylinder behind a fixed grille: the parser
+can look at it before a hand can reach it. A winch sends it down the rails,
+where a fork can still redirect it while it is moving. The padded western
+catch connects to the old Cork Corridor; the louder eastern basket is
+below the Pattern Desk. A miss is recoverable by walking to the other
+catch, and a return slot lets the same piece travel again. The timer moves
+a real object even if nobody is nearby, but only the landing and fork
+print its arrival.
+
+The old cylinder is not a recording. It leaves uneven chalk lines when a
+player rolls it on the pattern bed. Ask Mira about it in person; she
+explains the deliberate gap in the Quiet Hall stair, a place for someone
+to hear that a person is just ahead. The observation is optional and
+doesn't touch the original private/public ending. The old gallery and
+Cork Corridor bracket the six-room service loop, and the narrower
+drawing-tool lesson carries back to a person already in the museum.

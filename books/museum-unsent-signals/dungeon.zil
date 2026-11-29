@@ -7,8 +7,8 @@
  (WEST TO ADMISSIONS)
  (LDESC "You're in the Dead Letters gallery. The glass cases run down both walls. At first the dark glass shows you only your own reflection; the inspection lens on its stand was put there for a closer look. The door back to admissions is west. East leads to Accession Walk. North leads to Worker's Gate.")>
 <ROOM QUIET-HALL (WEST TO MS-NIGHT-STAIR) (NORTH TO MS-DOME-FOOT) (IN ROOMS) (GLOBAL RELAY) (DESC "Quiet Hall") (FLAGS RLANDBIT ONBIT)
- (EAST TO ADMISSIONS)
- (LDESC "This is the Quiet Hall, the one room in the museum built for listening to nothing. The thick carpet stops your footsteps so suddenly that you hear the sleeve of your coat brush your wrist. A straight wooden bench faces the far wall, where an old service diagram shows how the relay used to work. Admissions is back to the east. North leads to Dome Foot. West leads to Night Stair.")>
+ (EAST TO ADMISSIONS) (DOWN TO MS-GRILLE-LANDING)
+ (LDESC "This is the Quiet Hall, the one room in the museum built for listening to nothing. The thick carpet stops your footsteps so suddenly that you hear the sleeve of your coat brush your wrist. A straight wooden bench faces the far wall, where an old service diagram shows how the relay used to work. Admissions is back to the east. North leads to Dome Foot. West leads to Night Stair. A low stair goes down to the transfer grille.")>
 <ROOM SIGNAL-BOOTH (IN ROOMS) (GLOBAL RELAY) (DESC "Signal Booth") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO ADMISSIONS)
  (LDESC "You are in the signal booth, a small glass room at the heart of the relay. The relay hums under your feet. The glass is warm enough to lean your forehead against. Set into the desk is a shallow reading basin for playing spools, with a round audition stud beside it. Below them are two sending keys: the return key on the left and the memorial key on the right, with a little address indicator above them. The corridor leads back south to admissions.")>
@@ -125,8 +125,8 @@
  (FLAGS NDESCBIT TURNBIT) (ACTION MS-PARITY-GLASS-F)>
 
 <ROOM MS-CORK-CORRIDOR (IN ROOMS) (DESC "Cork Corridor") (FLAGS RLANDBIT ONBIT)
- (NORTH TO MS-SEAL-BOOTH)  (EAST TO MS-TONE-FOLD)
- (LDESC "A cork panel swallows your footsteps but not the little vibration near the threshold. North leads to Seal Booth. East leads to Tone Fold.")>
+ (NORTH TO MS-SEAL-BOOTH)  (EAST TO MS-TONE-FOLD) (UP TO MS-FELT-CATCH)
+ (LDESC "A cork panel swallows your footsteps but not the little vibration near the threshold. North leads to Seal Booth. East leads to Tone Fold. A narrow stair climbs to the Felt Catch.")>
 
 <OBJECT MS-CORK-PANEL (IN MS-CORK-CORRIDOR) (DESC "cork panel") (SYNONYM PANEL) (ADJECTIVE CORK)
  (FLAGS NDESCBIT) (ACTION MS-CORK-PANEL-F)>
@@ -605,3 +605,61 @@
 <OBJECT MS-CUSTODY-LABEL (IN MS-PUBLIC-NICHE) (DESC "enamel label")
  (SYNONYM LABEL PLATE TAG NOTICE SIGN) (ADJECTIVE ENAMEL PUBLIC REVERSIBLE)
  (FLAGS NDESCBIT READBIT) (ACTION MS-CUSTODY-LABEL-F)>
+
+;"The former transfer run shares walls with the old reading galleries."
+
+<ROOM MS-GRILLE-LANDING (IN ROOMS) (DESC "Grille Landing") (FLAGS RLANDBIT ONBIT)
+ (UP TO QUIET-HALL) (EAST TO MS-YOKE-FLOOR)
+ (ACTION MS-GRILLE-LANDING-F)>
+
+<OBJECT MS-TRANSFER-GRILLE (IN MS-GRILLE-LANDING) (DESC "transfer grille")
+ (SYNONYM GRILLE BARS) (ADJECTIVE TRANSFER IRON)
+ (FLAGS NDESCBIT CONTBIT TRANSBIT) (CAPACITY 10) (ACTION MS-TRANSFER-GRILLE-F)>
+
+<OBJECT MS-RUN-CYLINDER (IN MS-TRANSFER-GRILLE) (DESC "transfer cylinder")
+ (SYNONYM CYLINDER ROLLER) (ADJECTIVE TRANSFER BEECH WOODEN)
+ (FLAGS TAKEBIT) (SIZE 3) (INTERACTIONS "PUT-ON:MS-PATTERN-BED") (ACTION MS-RUN-CYLINDER-F)>
+
+<ROOM MS-YOKE-FLOOR (IN ROOMS) (DESC "Yoke Floor") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MS-GRILLE-LANDING) (EAST TO MS-PATTERN-DESK) (SOUTH TO MS-FORK-LANDING)
+ (LDESC "A hand winch sits on a block of wood almost as soft as cork. A shaft passes west through the wall to the transfer grille, beside a low return slot. West leads to Grille Landing, east to Pattern Desk and south down a shallow grade to Fork Landing.")>
+
+<OBJECT MS-HAND-WINCH (IN MS-YOKE-FLOOR) (DESC "hand winch")
+ (SYNONYM WINCH CRANK SHAFT) (ADJECTIVE HAND WOODEN)
+ (FLAGS NDESCBIT TURNBIT) (ACTION MS-HAND-WINCH-F)>
+
+<OBJECT MS-RELOAD-SLOT (IN MS-YOKE-FLOOR) (DESC "return slot")
+ (SYNONYM SLOT MOUTH) (ADJECTIVE RETURN RELOAD LOW)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT) (CAPACITY 6) (ACTION MS-RELOAD-SLOT-F)>
+
+<ROOM MS-FORK-LANDING (IN ROOMS) (DESC "Fork Landing") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO MS-YOKE-FLOOR) (WEST TO MS-FELT-CATCH) (EAST TO MS-DRY-BASKET)
+ (ACTION MS-FORK-LANDING-F)>
+
+<OBJECT MS-FORK-POINT (IN MS-FORK-LANDING) (DESC "bronze fork")
+ (SYNONYM FORK POINT DIVERTER) (ADJECTIVE BRONZE SWIVEL)
+ (FLAGS NDESCBIT TURNBIT) (ACTION MS-FORK-POINT-F)>
+
+<ROOM MS-FELT-CATCH (IN ROOMS) (DESC "Felt Catch") (FLAGS RLANDBIT ONBIT)
+ (EAST TO MS-FORK-LANDING) (DOWN TO MS-CORK-CORRIDOR)
+ (LDESC "A felt pocket hangs slack at the end of the west branch. It can take a fall without telling the galleries above. Fork Landing is east. The steps down lead to Cork Corridor.")>
+
+<OBJECT MS-FELT-POCKET (IN MS-FELT-CATCH) (DESC "felt pocket")
+ (SYNONYM POCKET BAG FELT) (ADJECTIVE FELT PADDED)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 7) (ACTION MS-RUN-CATCH-F)>
+
+<ROOM MS-DRY-BASKET (IN ROOMS) (DESC "Dry Basket") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MS-FORK-LANDING) (NORTH TO MS-PATTERN-DESK)
+ (LDESC "The east branch ends so high that anything it delivers falls one good arm's length into a wire basket. The basket is scarred on the inside and clean below. Fork Landing lies west; the Pattern Desk is north.")>
+
+<OBJECT MS-WIRE-BASKET (IN MS-DRY-BASKET) (DESC "wire basket")
+ (SYNONYM BASKET WIRE) (ADJECTIVE WIRE DRY)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 7) (ACTION MS-RUN-CATCH-F)>
+
+<ROOM MS-PATTERN-DESK (IN ROOMS) (DESC "Pattern Desk") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MS-YOKE-FLOOR) (SOUTH TO MS-DRY-BASKET)
+ (LDESC "The old cataloguers' pattern bed stands here under a flat paper shade. Its straight runners were polished by one short stroke at a time. West leads to Yoke Floor and south to the wire basket.")>
+
+<OBJECT MS-PATTERN-BED (IN MS-PATTERN-DESK) (DESC "pattern bed")
+ (SYNONYM BED RUNNERS RUNNER DESK) (ADJECTIVE PATTERN POLISHED)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT) (CAPACITY 7) (ACTION MS-PATTERN-BED-F)>

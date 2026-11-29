@@ -48,7 +48,7 @@
   (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the causeway, a raised stone road across the tidal flats that the sea covers twice a day. Seaweed has dried into the mortar between the stones in little commas, and the water sucks at them on either side.">
  <COND (,LENS-READY <TELL " Only your own boots answer the stones now.">)
        (T <TELL " Kit walks a pace behind you, close enough to touch.">)>
- <TELL " Ahead to the north stands the tide-house where you grew up, and someone has left a light burning in a house that has never had electricity." " To the west the old slipway steps are still out of the water, and east the ticket footbridge gives against the tide." CR>)>>
+ <TELL " Ahead to the north stands the tide-house where you grew up, and someone has left a light burning in a house that has never had electricity." " To the west the old slipway steps are still out of the water, and east the ticket footbridge gives against the tide. Between two stones to the south, a tongue of dry pebbles reaches into the channel." CR>)>>
 
 <ROUTINE HALL-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY> <NOT <IN? ,EKIT ,HALL>>>
@@ -184,7 +184,7 @@
   (<VERB? EXAMINE> <TELL "A brass bell bolted to its bracket, with a long clapper worn bright where hands have reached for it. The keeper rang it to call people from the shore to come and witness a search." CR>)
   (<VERB? TAKE> <TELL "It is bolted to the house. You could ring it here." CR>)
   (<VERB? RING> <COND (<NOT ,LENS-READY> <TELL "Not into a dark sea. Light the missing berth with the lens first; the lantern room is back to the west." CR>)
-    (T <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
+    (T <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <EBB-DRIFT-CODA> <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
   (<VERB? RUB> <TELL "The brass is wet and cold, and it hums under your hand with the wind." CR>)
   (<VERB? LISTEN> <TELL "Even unrung, the bell gives off a faint, high note as the wind crosses its mouth." CR>)
   (<VERB? KNOCK> <TELL "You tap it with a knuckle. It answers with a small sound, too small to carry, that dies away into the rain." CR>)>>
@@ -193,7 +193,7 @@
  <COND
   (<VERB? EXAMINE> <TELL "A brass brake that draws the clapper back from the bell and holds it there. With the bell silenced, no one ashore would hear anything, but no one here would have to wait for an answer either. It is a way to keep watch in private." CR>)
   (<VERB? MOVE PULL> <COND (,LENS-READY <SETG EBB-ENDING T>
-   <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <TELL "You draw the clapper back and hold it. In the silence where the bell would have rung, you say his name, once. The lens holds its light on the empty berth until morning. You will carry his name back over the causeway yourself, without asking the shore to witness it. To take his memory home is not to leave him here." CR CR "THE END: THE LIGHT STAYS" CR> <FINISH>) (T <TELL "The light must be ready first." CR>)>)
+   <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <EBB-DRIFT-CODA> <TELL "You draw the clapper back and hold it. In the silence where the bell would have rung, you say his name, once. The lens holds its light on the empty berth until morning. You will carry his name back over the causeway yourself, without asking the shore to witness it. To take his memory home is not to leave him here." CR CR "THE END: THE LIGHT STAYS" CR> <FINISH>) (T <TELL "The light must be ready first." CR>)>)
   (<VERB? RUB> <TELL "Kit's thumb is already on it. His hand is as cold as the brass, and it does not move away." CR>)
   (<VERB? LISTEN> <TELL "The clapper just brushes the brake in the wind. There is a sound of teeth almost closing." CR>)>>
 
@@ -452,7 +452,7 @@
          (T <SETG EBB-FARE-9-USED T> <TELL "The stub slides out dry on the innermost side. A crescent, and next to it the collector's mark for a fare paid in full." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-FARE-9-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "From the low-water ledge you can reach a stiff corner of a fare stub pressed between two rocks. The way leads up to Ferry Eaves." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "From the low-water ledge you can reach a stiff corner of a fare stub pressed between two rocks. Ferry Eaves is up; a low doorstone gives onto the outer channel to the west." CR>
   <COND (,EBB-FARE-4-USED <TELL "The opened way runs south to Keeper's Turnstile." CR>)
         (T <TELL "A closed connecting way runs south toward Keeper's Turnstile." CR>)>
   <RTRUE>)>>
@@ -1230,6 +1230,7 @@
  <EBB-SIDE-CHOICES>
  <EBB-CONNECTING-ROUTES>
  <EBB-KEEPSAKE-CHOICES>
+ <EBB-DRIFT-CHOICES>
  <COND
   (<EQUAL? ,HERE ,CAUSEWAY>
    <CHOICE "causeway.listen" "Stop and listen to the footsteps" "listen" ,CHOICE-INTERACT 60>
@@ -1735,3 +1736,135 @@
 
 <ROUTINE V-EBB-SHOW ()
  <TELL CTHE ,PRSI " looks, but has nothing to add." CR>>
+
+;"The night return: this tide moves once and strands the cork safely."
+
+<GLOBAL EBB-DRIFT-PHASE 0>
+<GLOBAL EBB-DRIFT-SWEEP-DOWN <>>
+<GLOBAL EBB-DRIFT-NAMED <>>
+
+<ROUTINE EBB-DRIFT-LAND ()
+ <FSET ,EBB-DRIFT-FLOAT ,TAKEBIT>
+ <COND (,EBB-DRIFT-SWEEP-DOWN
+        <SETG EBB-DRIFT-PHASE 4> <MOVE ,EBB-DRIFT-FLOAT ,EBB-DRIFT-RIB>
+        <COND (<EQUAL? ,HERE ,EBB-DRIFT-RIB>
+               <TELL "The bar splits the current. The cork comes to rest in the shallow pocket at your feet." CR>)>)
+       (T <SETG EBB-DRIFT-PHASE 3> <MOVE ,EBB-DRIFT-FLOAT ,EBB-DRIFT-GRATE>
+          <COND (<EQUAL? ,HERE ,EBB-DRIFT-GRATE>
+                 <TELL "The cork strikes the bars once. The last of the water slips under it, leaving it across two bars within reach." CR>)
+                (<EQUAL? ,HERE ,EBB-DRIFT-RIB ,EBB-DRIFT-OAR>
+                 <TELL "Something knocks once against the catch grate, and does not knock again." CR>)>)>
+ <DISABLE <INT I-EBB-DRIFT>>
+ <RTRUE>>
+
+<ROUTINE I-EBB-DRIFT ()
+ <COND (<EQUAL? ,EBB-DRIFT-PHASE 1>
+        <SETG EBB-DRIFT-PHASE 2> <MOVE ,EBB-DRIFT-FLOAT ,EBB-DRIFT-RIB>
+        <COND (,EBB-DRIFT-SWEEP-DOWN <EBB-DRIFT-LAND>)
+              (T <ENABLE <QUEUE I-EBB-DRIFT 3>>
+                 <COND (<EQUAL? ,HERE ,EBB-DRIFT-TONGUE ,EBB-DRIFT-RIB>
+                        <TELL "The current carries the cork round the submerged rib of the boat. On the turn you see that its underside is white, too." CR>)>)>)
+       (<EQUAL? ,EBB-DRIFT-PHASE 2> <EBB-DRIFT-LAND>)>
+ <RFALSE>>
+
+<ROUTINE EBB-DRIFT-SHORE-F (RARG)
+ <COND (<EQUAL? .RARG ,M-ENTER>
+        <COND (<ZERO? ,EBB-DRIFT-PHASE>
+               <SETG EBB-DRIFT-PHASE 1> <ENABLE <QUEUE I-EBB-DRIFT 3>>)> <RFALSE>)
+       (<EQUAL? .RARG ,M-LOOK>
+        <COND (<EQUAL? ,HERE ,EBB-DRIFT-TONGUE>
+               <TELL "The pebbles give a little under your boots. Beyond them the current runs too fast to step in. The causeway is north, an old boat rib east, and the hollow oar southwest.">)
+              (<EQUAL? ,HERE ,EBB-DRIFT-RIB>
+               <TELL "A curved rib of a boat breaks the current, but the water under it is still too deep for a boot. An iron sweep can be lowered into the slack beside the rib. The pebbles are west, the catch grate south, and a blue thread marks the slip to the east.">)
+              (T <TELL "You can stand on the landward lip of the catch grate. Water runs freely through its long bars. The old boat rib is north, the hollow oar west, and a dry wax bench east.">)>
+        <COND (<AND <IN? ,EBB-DRIFT-FLOAT ,HERE> <FSET? ,EBB-DRIFT-FLOAT ,NDESCBIT>>
+               <COND (<EQUAL? ,EBB-DRIFT-PHASE 1 2>
+                      <TELL " A white cork float bobs out in the current, well beyond an outstretched hand.">)
+                     (<EQUAL? ,EBB-DRIFT-PHASE 3 4>
+                      <TELL " A white cork float is stranded here, close enough to take.">)>)>
+        <CRLF> <RTRUE>)>>
+
+<ROUTINE EBB-DRIFT-FLOAT-F ()
+ <COND (<AND <VERB? EBB-SHOW> <EQUAL? ,PRSI ,EKIT>>
+        <COND (,EBB-DRIFT-NAMED <TELL "Kit keeps his eyes on the damp side of the cork. “It didn't need us to come back,” he says." CR>)
+              (T <SETG EBB-DRIFT-NAMED T>
+                 <TELL "“The night return,” Kit says at once. He cups his hands without quite touching it. “We put it out before a crossing so the grate could tell us which way the water ran. That night I sent it out myself.” He lets his hands fall. “It got written down when it came back. I didn't.”" CR>)>
+        <RTRUE>)
+       (<AND <VERB? TAKE MOVE RUB> <EQUAL? ,EBB-DRIFT-PHASE 1 2>>
+        <COND (<EQUAL? ,HERE ,EBB-DRIFT-TONGUE>
+               <TELL "The cork is an arm's length past your arm. The current is carrying it east past the boat rib, not out to sea." CR>)
+              (T <TELL "Your fingers close on nothing. The iron sweep could send it into the shallows; the catch grate is just downstream." CR>)> <RTRUE>)
+       (<VERB? EXAMINE READ>
+        <COND (<EQUAL? ,EBB-DRIFT-PHASE 1 2>
+               <TELL "Something round and hard glints whenever the water rolls it. You can't make out the rim from this far away." CR>)
+              (T <TELL "There is a nick in the white cork, filled with yellow wax. The wax has kept the water from getting at two small stamped dots." CR>)> <RTRUE>)
+       (<VERB? SWIM> <TELL "The outgoing water tugs at the stones in front of your boots. The cork has a safer way to travel than you do." CR> <RTRUE>)>>
+
+<ROUTINE EBB-DRIFT-SWEEP-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,EBB-DRIFT-SWEEP-DOWN <TELL "The iron sweep lies across the narrow flow, pointing into a pocket no deeper than your thumb." CR>)
+              (T <TELL "The iron end is hanging clear. Lowering the sweep would divide the current and skim anything floating into a shallow pocket by your feet." CR>)> <RTRUE>)
+       (<VERB? LOWER PUSH MOVE>
+        <COND (,EBB-DRIFT-SWEEP-DOWN <TELL "The iron is already across the narrow flow." CR>)
+              (T <SETG EBB-DRIFT-SWEEP-DOWN T>
+                 <TELL "You lower the iron into the stream. A line of foam bends into the shallows." CR>
+                 <COND (<EQUAL? ,EBB-DRIFT-PHASE 2> <EBB-DRIFT-LAND>)>)> <RTRUE>)
+       (<VERB? RAISE>
+        <COND (,EBB-DRIFT-SWEEP-DOWN <SETG EBB-DRIFT-SWEEP-DOWN <>> <TELL "Water slips straight under the raised iron again." CR>)
+              (T <TELL "The iron hangs clear already." CR>)> <RTRUE>)>>
+
+<ROUTINE EBB-DRIFT-RIB-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Only one piece of the boat stands above water. A thread of clean foam goes round it toward the grate; the iron sweep could divide that thread." CR>)
+       (<VERB? RUB LISTEN>
+        <TELL "The rib moves a little in the current, all by itself. There is no hull to answer it." CR>)>>
+
+<ROUTINE EBB-DRIFT-OAR-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE> <TELL "The underside is worn clean. A long groove points the water east to the grate; nothing has to fish it out along the way." CR>)
+       (<VERB? LISTEN KNOCK> <TELL "The first knock is wood. The second comes from the little air pocket under it. Then the channel goes quiet enough to hear the grate." CR>)
+       (<VERB? TAKE> <TELL "The oar is wedged between two stones, as deliberately as a gutter under a roof." CR>)>>
+
+<ROUTINE EBB-DRIFT-THREAD-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The blue thread trims the pale salt line to exactly the height of a thumb. To the south somebody took the trouble to keep the bench dry." CR>)
+       (<VERB? RUB MOVE>
+        <TELL "The thread cuts a white line into a finger before it moves. There is no slack to spare." CR>)>>
+
+<ROUTINE EBB-DRIFT-GRATE-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <COND (<IN? ,EBB-DRIFT-FLOAT ,HERE> <TELL "Two bars hold the float against the lip. Nothing is pulling it out again." CR>)
+              (T <TELL "The bars go lengthwise with the stream. Anything wide enough bridges them as the last of the water runs away." CR>)>)
+       (<VERB? OPEN MOVE>
+        <TELL "The two ends are pinned to the stone. You can reach whatever the bars strand without opening them." CR>)>>
+
+<ROUTINE EBB-DRIFT-BENCH-F ()
+ <COND (<AND <EQUAL? ,PRSI ,EBB-DRIFT-BENCH-FIX> <VERB? PUT PUT-ON>
+             <EQUAL? ,PRSO ,EBB-DRIFT-FLOAT>>
+        <MOVE ,EBB-DRIFT-FLOAT ,EBB-DRIFT-BENCH-FIX>
+        <TELL "The cork fits the groove without rolling. The wax lines up with one of the old thumbprints. Someone did this every time it came in." CR>
+        <RTRUE>)
+       (<AND <EQUAL? ,PRSO ,EBB-DRIFT-BENCH-FIX> <VERB? EXAMINE SEARCH>>
+        <TELL "Someone kept the seawater out of the wax just long enough to renew it. The groove is round and about the width of a cork.">
+        <COND (<IN? ,EBB-DRIFT-FLOAT ,EBB-DRIFT-BENCH-FIX> <TELL " The cork is sitting in it now.">)> <CRLF> <RTRUE>)>>
+
+<ROUTINE EBB-DRIFT-DOORSTONE-F ()
+ <COND (<VERB? EXAMINE READ LOOK-UNDER>
+        <TELL "The outward notch is square and the homeward one is worn round. Somebody gave every arrival an easy step that no one used on the way out." CR>)
+       (<VERB? RUB KNOCK>
+        <TELL "The polished edge stays warmer than the stone around it. There used to be a door here worth coming home through." CR>)>>
+
+<ROUTINE EBB-DRIFT-CODA ()
+ <COND (,EBB-DRIFT-NAMED
+        <TELL "You remember what Kit called the cork. A thing could come in alone and be entered in the book. A name should not need someone waiting at the grate." CR CR>)>>
+
+;"Only bridge into older authored scenes. The new rooms use their own
+   Zork declarations and the generic reader, not a duplicate exit list."
+<ROUTINE EBB-DRIFT-CHOICES ()
+ <COND (<EQUAL? ,HERE ,CAUSEWAY>
+        <CHOICE "ebb.drift.enter" "Step south onto the pebbles" "south" ,CHOICE-RETURN 65>
+        <CHOICE-DETAILS "group" "move">)
+       (<EQUAL? ,HERE ,EBB-FARE-9>
+        <CHOICE "ebb.drift.doorstone" "Go west over the doorstone" "west" ,CHOICE-RETURN 65>
+        <CHOICE-DETAILS "group" "move">)>
+ <COND (<AND <IN? ,EKIT ,HERE> <HELD? ,EBB-DRIFT-FLOAT> <NOT ,EBB-DRIFT-NAMED>>
+        <CHOICE "ebb.drift.recognize" "Show Kit the cork" "show cork float to kit" ,CHOICE-INTERACT 79>)>>

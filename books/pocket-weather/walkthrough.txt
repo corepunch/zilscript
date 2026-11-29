@@ -1,7 +1,7 @@
 The Pocket Weather Bureau
 =========================
 
-87 playable rooms; 112 objects exercised through the parser (95 with two or more verbs).
+94 playable rooms; 122 objects exercised through the parser (101 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -631,12 +631,14 @@ Kite Loft
 ~~~~~~~~~
 > south
 Frayed tails brush your neck as you pass beneath the rack. The orange bridle is the
-only one tied loosely enough to release in a hurry. Paths lead north to Skylight Turn
-and west to Roof Signal Desk.
+only one tied loosely enough to release in a hurry. Paths lead north to Skylight Turn,
+west to Roof Signal Desk, and east to the Kite Ledge. Below the rack, a folded ladder
+needs someone to hold its bridle open.
 
 > examine orange bridle
 The crew ties one wide loop that anyone in mittens can find. They do not tie a knot
-that only one person knows.
+that only one person knows. Pulling it lowers a ladder, but it springs up when you let
+go.
 
 Gull Step
 ~~~~~~~~~
@@ -1172,6 +1174,76 @@ Stop.
 Fitted after the shelter agrees, this means wait for a question and leave room for a
 no. It does not mean that quiet visitors want no visitors.
 
+Kite Ledge
+~~~~~~~~~~
+> east
+The path to the Kite Loft lies west. It is a long reach over a gap to the line, but
+the boards lead east around it to the low railing. The shutters are north; shallow
+steps lead down to the rafters. A little brass hook glints on the line, just beyond
+your hand.
+
+> examine distant hook
+It has a fat curve and a narrow end. It isn’t tied to anything. Each twitch of the
+line nudges it a little farther down.
+
+Snag Railing
+~~~~~~~~~~~~
+> east
+From this side of the ledge the ironwork is low enough to reach. The line slopes east
+toward a tin flute. Over your shoulder, the Kite Ledge is west.
+There is a small brass hook here.
+
+> examine post
+The low side of the post is almost polished away. Something small would come clear of
+it in the next tug of the line.
+
+Bread-Tin Roof
+~~~~~~~~~~~~~~
+> north
+Moss is setting tiny shutters out to dry on a bread tin. They tap an uneven tune in
+the wind. The Kite Ledge is south and Saddle Corner is east.
+
+> listen to shutters
+Tap. Tap-tap. The smallest shutter is the one doing all the interrupting.
+
+Rafter Run
+~~~~~~~~~~
+> climb ladder
+A ladder hangs from the kite loft above an unpainted rafter. It reaches the ground
+only when someone holds the loft’s orange bridle open. A low stair north reaches the
+exposed ledge, and the lamp sling is east.
+
+Catch Bench
+~~~~~~~~~~~
+> east
+A sagging lamp sling hangs above the bench. A stone lip turns anything larger toward
+the rafters. Tin Flute is north and the path runs west beneath the rack.
+
+> search lamp sling
+The sling hangs open, empty as a coat waiting for its owner.
+
+Saddle Corner
+~~~~~~~~~~~~~
+> east
+Where two runs of tiles meet, a leaning board can block the line down to the rafters.
+The Bread-Tin Roof is west and Tin Flute is south.
+
+> examine leaning board
+The board is out of the path. A loose thing could go straight through to the bare
+rafter below the rack.
+
+Tin Flute
+~~~~~~~~~
+> south
+The rack line draws across a slit in the chimney tin, where it can be seen through a
+grille but not reached. Go west to the low railing, north toward the saddle, or south
+to the catching bench.
+There is a small brass hook here.
+
+> listen to slit grille
+A thin rap breaks the sound of the wire. The brass hook is rattling through the
+grille.
+
 Thumb Ladder
 ~~~~~~~~~~~~
 > up
@@ -1346,6 +1418,7 @@ Beyond the felt stop, the roof runs in narrow stripes beneath you.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/pocket-weather/test/test_walkthrough_field_routes.lua
+  books/pocket-weather/test/test_walkthrough_kite_hook.lua
   books/pocket-weather/test/test_walkthrough_neri_ear.lua
   books/pocket-weather/test/test_walkthrough_object_play.lua
   books/pocket-weather/test/test_walkthrough_regressions.lua

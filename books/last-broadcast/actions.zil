@@ -1865,3 +1865,182 @@
         <TELL "One side slips away under your fingers; at the cut the wet fibres catch. Now you know why a torn cuff matters." CR>)
        (T <RFALSE>)>
  <RTRUE>>
+
+;"The loose board travels in the world, not in a narration-only queue."
+<GLOBAL LB-BOARD-WASH 0>
+
+<ROUTINE LB-SORTING-TALLY-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "The stripes sort the packing gear by where it fits, not who owns it. RED: ACROSS THE CUT. Strainer clears from the Net Arch if the water takes a piece." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-RUNNEL-LIP-F (RARG)
+ <COND (<EQUAL? .RARG ,M-ENTER>
+        <COND (<AND <EQUAL? ,LB-BOARD-WASH 0> <IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-LIP>>
+               <SETG LB-BOARD-WASH 1> <ENABLE <QUEUE I-LB-BOARD-DRIFT 4>>)>)
+       (<EQUAL? .RARG ,M-LOOK>
+        <TELL "The floor falls away into a white runnel. It drains in the direction of the Net Arch. Sorting Bay is south; the Near Socket is east." CR>
+        <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP>
+               <TELL "The red-striped board is bumping along the inner lip, still visible but beyond your fingers." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE I-LB-BOARD-DRIFT ()
+ <COND (<EQUAL? ,LB-BOARD-WASH 1>
+        <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-LIP>
+               <MOVE ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP>
+               <SETG LB-BOARD-WASH 2>
+               <ENABLE <QUEUE I-LB-BOARD-DRIFT 4>>
+               <COND (<HERE? LB-RUNNEL-LIP>
+                      <TELL CR "Water lifts the red-striped end and takes the board past the dry edge. You can still see it, but would need something longer than an arm." CR>
+                      <RTRUE>)>)
+              (T <SETG LB-BOARD-WASH 3>)>)
+       (<EQUAL? ,LB-BOARD-WASH 2>
+        <SETG LB-BOARD-WASH 3>
+        <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP>
+               <MOVE ,LB-DRIFT-BOARD ,LB-DRAIN-STRAINER>
+               <COND (<HERE? LB-RUNNEL-LIP>
+                      <TELL CR "The stripe slips round the bend towards the iron strainer at the Net Arch. The water here is clear of it now." CR>
+                      <RTRUE>)
+                     (<HERE? LB-STRAINER-LANDING>
+                      <TELL CR "The red-striped board strikes the strainer and stays. Water climbs between the bars and falls on the far side." CR>
+                      <RTRUE>)>)>)>
+ <RFALSE>>
+
+<ROUTINE LB-RUNNEL-PROP-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP>
+               <TELL "The shallow water is fast, and the board is just beyond your hand. A hook could get through the iron rail." CR>)
+              (T <TELL "Water skirts the near lip, then turns sharply toward an iron strainer downstream." CR>)>
+        <RTRUE>)
+       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-RUNNEL-PROP>>
+        <TELL "There's no reason to give the storm a second piece of equipment." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-RUNNEL-CONT ()
+ <COND (<AND <EQUAL? ,PRSO ,LB-DRIFT-BOARD> <VERB? TAKE>>
+        <TELL "You can see the stripe but your fingers will not reach. The iron rail will take a long hook, not a person." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-DRAIN-STRAINER-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,LB-DRIFT-BOARD ,LB-DRAIN-STRAINER>
+               <TELL "The cork board is pinned here by the current. Its stripe goes under the hinge." CR>)
+              (T <TELL "Rain pulls fragments of bark through the bars. Nothing the width of a board would make it under." CR>)>
+        <COND (<FSET? ,LB-DRAIN-STRAINER ,ONBIT>
+               <TELL "The hinged frame is tilted enough to reach inside." CR>)
+              (T <TELL "You could open the hinged frame by the slack counterweight." CR>)>
+        <RTRUE>)
+       (<VERB? OPEN MOVE>
+        <COND (<FSET? ,LB-DRAIN-STRAINER ,ONBIT> <TELL "The frame is already up on its weight." CR>)
+              (T <FSET ,LB-DRAIN-STRAINER ,ONBIT>
+                 <TELL "You take the counterweight's slack and the hinged frame tilts. A board caught here would now be in reach." CR>)>
+        <RTRUE>)
+       (<VERB? CLOSE PUSH>
+        <COND (<FSET? ,LB-DRAIN-STRAINER ,ONBIT>
+               <FCLEAR ,LB-DRAIN-STRAINER ,ONBIT>
+               <TELL "You ease the frame down. Its outer rail is too wide to reach around." CR>)
+              (T <TELL "The frame is already down." CR>)>
+        <RTRUE>)
+       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-DRAIN-STRAINER>>
+        <TELL "The strainer is a way to recover things, not a store for them." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-STRAINER-CONT ()
+ <COND (<AND <EQUAL? ,PRSO ,LB-DRIFT-BOARD> <VERB? TAKE> <NOT <FSET? ,LB-DRAIN-STRAINER ,ONBIT>>>
+        <TELL "You can see it, but the outer rail keeps your arm back. Open the hinged frame or fish it up with the reach hook." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-RECOVER-BOARD ()
+ <COND (<NOT <AND <HELD? ,LB-REACH-HOOK> <ACCESSIBLE? ,LB-DRIFT-BOARD>>>
+        <TELL "Hold the reach hook beside the board first." CR>)
+       (<OR <IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP> <IN? ,LB-DRIFT-BOARD ,LB-DRAIN-STRAINER>>
+        <MOVE ,LB-DRIFT-BOARD ,HERE>
+        <TELL "The hook finds a small slot at the striped end. You draw the cork board over the rail onto the dry paving. Now it is safe to take." CR>)
+       (T <TELL "There is no need to fish it up from here. You can take it directly." CR>)>
+ <RTRUE>>
+
+<ROUTINE LB-REACH-HOOK-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The handle is just long enough to work through either of the iron rails. Its tip is wider than a fishhook and narrower than the slot in a board." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "The grip is polished by rain and hands. At the far end a small turn in the iron catches your thumb." CR>)
+       (<AND <VERB? USE-ON> <EQUAL? ,PRSI ,LB-DRIFT-BOARD>> <LB-RECOVER-BOARD>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-DRIFT-BOARD-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Cork keeps this board on the water. Its near edge has a lifting slot and its two ends carry the same red stripe as the crossing sockets." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "The cork dents slightly under your finger. Its two end plates do not; those are made to take a person's weight." CR>)
+       (<AND <VERB? USE-WITH> <EQUAL? ,PRSI ,LB-REACH-HOOK>> <LB-RECOVER-BOARD>)
+       (<VERB? CROSS> <LB-CROSS-FROM-HERE>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-SPANNED? ()
+ <OR <IN? ,LB-DRIFT-BOARD ,LB-NEAR-SILL> <IN? ,LB-DRIFT-BOARD ,LB-FAR-SILL>>>
+
+<ROUTINE LB-SILL-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<LB-SPANNED?>
+               <TELL "The stripe crosses the slot at both banks. The board rests exactly on both stone catches." CR>)
+              (T <TELL "A red stripe comes up to each sharp edge, but nothing fills the gap. A board with that stripe would rest in both stone catches." CR>)>)
+       (<VERB? RUB TOUCH>
+        <TELL "The paint is rough to the touch so someone setting a board can feel the right place in the dark." CR>)
+       (<VERB? CROSS> <LB-CROSS-FROM-HERE>)
+       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-NEAR-SILL ,LB-FAR-SILL>>
+        <COND (<NOT <EQUAL? ,PRSO ,LB-DRIFT-BOARD>> <TELL "Only the marked board can carry your weight across the cut." CR>)
+              (<NOT <HELD? ,LB-DRIFT-BOARD>> <TELL "Take the board before trying to lay it." CR>)
+              (T <MOVE ,LB-DRIFT-BOARD ,PRSI>
+                 <TELL "The board drops into this catch. Its far end settles in the opposite socket. The lifting slot stays on this bank; the board will take your weight from either side." CR>)>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-SOCKET-LOOK (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "A narrow cut separates two stone sockets. ">
+        <COND (<LB-SPANNED?>
+               <TELL "A red stripe runs across both banks on the board. ">
+               <COND (<OR <AND <HERE? LB-NEAR-SOCKET> <IN? ,LB-DRIFT-BOARD ,LB-NEAR-SILL>>
+                          <AND <HERE? LB-FAR-SOCKET> <IN? ,LB-DRIFT-BOARD ,LB-FAR-SILL>>>
+                      <TELL "The lifting slot is on this side. ">)
+                     (T <TELL "This end is plain; the lifting slot is across the cut. ">)>)
+              (T <TELL "You can see the opposite socket, but there is nothing to step on. ">)>
+        <COND (<HERE? LB-NEAR-SOCKET>
+               <TELL "Runnel Lip is west, Tool Peg south, and the crossing east." CR>)
+              (T <TELL "Store Stairs are south, Strainer Landing north, and the crossing west." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-BOARD-EAST ()
+ <COND (<LB-SPANNED?> ,LB-FAR-SOCKET)
+       (T <TELL "There is nothing to step on. The Store Stairs reach the far bank without a board." CR> <RFALSE>)>>
+
+<ROUTINE LB-BOARD-WEST ()
+ <COND (<LB-SPANNED?> ,LB-NEAR-SOCKET)
+       (T <TELL "There is nothing to step on. Go around by the Store Stairs or Net Arch." CR> <RFALSE>)>>
+
+<ROUTINE LB-STAIR-RAIL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The marks slope upward at both corners. Boards were brought round the stairs often enough to leave their own route when the cut had no crossing." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "The worn handspan feels smooth until you reach the far turn. The stairs are still dry enough to get across without taking anything." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE LB-SEINE-ROLL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A knot wraps the oldest part of the net where it can do the least harm. From the arch you can look down to where bark stops at the strainer." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "The net is dry on top and salted below. Someone tied it here to keep the next high water from making it a second strainer." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<SYNTAX WALK ACROSS OBJECT = V-CROSS>
+
+<ROUTINE LB-CROSS-FROM-HERE ()
+ <COND (<AND <HERE? LB-NEAR-SOCKET> <EQUAL? ,PRSO ,LB-NEAR-SILL ,LB-DRIFT-BOARD>>
+        <DO-WALK ,P?EAST>)
+       (<AND <HERE? LB-FAR-SOCKET> <EQUAL? ,PRSO ,LB-FAR-SILL ,LB-DRIFT-BOARD>>
+        <DO-WALK ,P?WEST>)
+       (T <TELL "There is no prepared crossing there." CR> <RTRUE>)>>

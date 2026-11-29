@@ -10,6 +10,7 @@
        (<EQUAL? ,HERE ,GAUGE-ROOM> <PERFORM ,V?LISTEN ,GAUGE-FROST>)
        (<EQUAL? ,HERE ,SN-GRATE> <PERFORM ,V?LISTEN ,SN-GRATE-PROP>)
        (<EQUAL? ,HERE ,SN-LENGTH> <PERFORM ,V?LISTEN ,SN-LENGTH-PROP>)
+       (<EQUAL? ,HERE ,SN-DRAINPLUG> <PERFORM ,V?LISTEN ,SN-DRAINPLUG-PROP>)
        (<EQUAL? ,HERE ,LOWER-PLATFORM> <PERFORM ,V?LISTEN ,PLATFORM-TRACK>)>
  <RTRUE>>
 
@@ -580,7 +581,11 @@
 
 <ROUTINE SN-DRAINPLUG-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The handle also throws the drainage bypass, keeping the walking path from icing over." CR>)
-       (<VERB? MOVE>  <SN-DO-DRAIN>)>>
+       (<VERB? MOVE>  <SN-DO-DRAIN>)
+       (<VERB? LISTEN>
+        <COND (,SN-CISTERN-DRAINED
+               <TELL "The runoff no longer thunders back into the iron pan. On the other side of the bridge you can hear the platform bell stop cleanly between strokes." CR>)
+              (T <TELL "The iron pan sends the water's knock back at the pipe. It sounds like a bell that has forgotten to stop." CR>)>)>>
 
 <ROUTINE SN-RAMP-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Heavy enough for a full cage, but small enough to fit between the old gauge rails." CR>)
@@ -757,7 +762,9 @@
        (<VERB? EXAMINE>
         <TELL "There is no face in the dark window, only a voice coming out of the mouthpiece. Ask Nella about the stop or the passengers." CR>)
        (<VERB? LISTEN>
-        <TELL "Paper crackles on the other end. “You did write your name on it,” says Nella to someone out of earshot. “Here. I've still got the wrapper.”" CR>)
+        <TELL "Paper crackles on the other end. “You did write your name on it,” says Nella to someone out of earshot. “Here. I've still got the wrapper.”" CR>
+        <COND (,SN-CISTERN-DRAINED
+               <TELL "There's no second knock underneath her words now. “Whatever you got to stop rattling,” she says, “leave it that way.”" CR>)>)
        (<VERB? TAKE>
         <TELL "The signal carries her voice, not the rest of her." CR>)>>
 
@@ -1963,3 +1970,195 @@
         <TELL "On the underside somebody wrote WAIT FOR ME left to right, then again right to left so it could be read from the other end." CR>)
        (<VERB? CROSS PUSH RUB>
         <TELL "The middle dips just enough to let one step click before the next. Not much of a sound if you're already walking beside someone." CR>)>>
+
+;"Let what can be seen pull ahead of what a hand can reach."
+<SYNTAX TURN OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-SN-CISTERN-KEY>
+
+<GLOBAL SN-CISTERN-FLOAT-PHASE 0>
+<GLOBAL SN-CISTERN-TESTED <>>
+<GLOBAL SN-CISTERN-DRAINED <>>
+
+<ROUTINE SN-CISTERN-INLET-F (CONTEXT)
+ <COND (<AND <EQUAL? .CONTEXT ,M-ENTER>
+             <EQUAL? ,SN-CISTERN-FLOAT-PHASE 0>
+             <IN? ,SN-CISTERN-FLOAT ,HERE>>
+        <SETG SN-CISTERN-FLOAT-PHASE 1>
+        <ENABLE <QUEUE I-SN-CISTERN-FLOAT 3>>)
+       (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A thumb-wide eddy curls back toward the dry stone. ">
+        <COND (<IN? ,SN-CISTERN-FLOAT ,HERE>
+               <TELL "A birch float knocks gently against the same place, close enough to pick up. ">)
+              (T <TELL "A clean turn in the foam marks where something touched the stone. ">)>
+        <TELL "Warm Pipe Landing is south, Spill Lip north and Gauge Cut east." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-CISTERN-LIP-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The spill screen has been riveted into the stone below the lip. ">
+        <COND (<IN? ,SN-CISTERN-FLOAT ,HERE>
+               <TELL "The birch float rides up far below, on the other side of the screen. ">)>
+        <TELL "Inlet Walk is south and the Recovery Net is east." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-CISTERN-NET-ROOM-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A bent wicker net reaches over the place where the water leaves its lightest things. ">
+        <COND (<IN? ,SN-CISTERN-FLOAT ,SN-CISTERN-NET>
+               <TELL "The birch float lies in the nearest bend, out of the stream. ">)>
+        <TELL "Spill Lip is west, Gauge Cut south and the Trap Room east." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-CISTERN-FLOAT-STOP ()
+ <SETG SN-CISTERN-FLOAT-PHASE 3>
+ <DISABLE <INT I-SN-CISTERN-FLOAT>>>
+
+<ROUTINE I-SN-CISTERN-FLOAT ()
+ <COND (<EQUAL? ,SN-CISTERN-FLOAT-PHASE 1>
+        <COND (<NOT <IN? ,SN-CISTERN-FLOAT ,SN-CISTERN-INLET>>
+               <SN-CISTERN-FLOAT-STOP> <RFALSE>)>
+        <MOVE ,SN-CISTERN-FLOAT ,SN-CISTERN-LIP>
+        <SETG SN-CISTERN-FLOAT-PHASE 2>
+        <QUEUE I-SN-CISTERN-FLOAT 3>
+        <COND (<EQUAL? ,HERE ,SN-CISTERN-INLET>
+               <TELL CR "The eddy lets go. The birch float slips north without so much as a wake." CR>
+               <RTRUE>)
+              (<EQUAL? ,HERE ,SN-CISTERN-LIP>
+               <TELL CR "Something pale rides the fall. The birch float is still visible through the bars." CR>
+               <RTRUE>)>)
+       (<EQUAL? ,SN-CISTERN-FLOAT-PHASE 2>
+        <COND (<IN? ,SN-CISTERN-FLOAT ,SN-CISTERN-LIP>
+               <MOVE ,SN-CISTERN-FLOAT ,SN-CISTERN-NET>
+               <SN-CISTERN-FLOAT-STOP>
+               <COND (<EQUAL? ,HERE ,SN-CISTERN-NET-ROOM>
+                      <TELL CR "The wicker net nods, then straightens. It has kept the birch float." CR>
+                      <RTRUE>)
+                     (<EQUAL? ,HERE ,SN-CISTERN-LIP>
+                      <TELL CR "The float goes past the last bar. Something taps a wicker rib to the east." CR>
+                      <RTRUE>)>)
+              (T <SN-CISTERN-FLOAT-STOP>)>)
+       (T <SN-CISTERN-FLOAT-STOP>)>
+ <RFALSE>>
+
+<ROUTINE SN-CISTERN-FLOAT-F ()
+ <COND (<AND <EQUAL? ,HERE ,SN-CISTERN-LIP> <IN? ,SN-CISTERN-FLOAT ,HERE>>
+        <COND (<VERB? EXAMINE LOOK-UNDER>
+               <TELL "You can see a pale edge and one end of a brass fork, but only between the riveted bars. The water will take it east." CR>)
+              (<VERB? TAKE RUB OPEN MOVE SPIN PUT PUT-ON>
+               <TELL "You can see it through the bars. Your fingers can't get there. The wicker net is lower down." CR>)
+              (T <RFALSE>)>)
+       (<EQUAL? ,PRSI ,SN-CISTERN-FLOAT> <RFALSE>)
+       (<VERB? TAKE>
+        <COND (<NOT <HELD? ,SN-CISTERN-FLOAT>>
+               <COND (<ITAKE>
+                      <COND (<EQUAL? ,SN-CISTERN-FLOAT-PHASE 1> <SN-CISTERN-FLOAT-STOP>)>
+                      <TELL "The birch feels light enough to be hollow. You lift it by the brass fork: not only a float, but a key for a recessed spindle." CR>)>
+               <RTRUE>)>)
+       (<VERB? EXAMINE RUB LOOK-UNDER>
+        <TELL "There is a long brass fork in one end of the birch, wide enough to grip a square head under water. Turn a recessed fitting with it as you would a key." CR>)
+       (<VERB? SPIN>
+        <TELL "The birch turns in your hand but its fork stays tight. Long ago the wood was fitted to the key so that a dropped key would not go to the bottom." CR>)>>
+
+<ROUTINE SN-CISTERN-DRUM-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The drum is warmer above the join than below it. A strip of paper is tucked where a hand could feel the difference before stepping down." CR>)
+       (<VERB? KNOCK LISTEN>
+        <COND (,SN-CISTERN-DRAINED
+               <TELL "Your sound reaches the iron pan overhead, and stops there." CR>)
+              (T <TELL "Water answers underneath the copper. You cannot tell right away which note you made." CR>)>)>>
+
+<ROUTINE SN-CISTERN-EDDY-F ()
+ <COND (<VERB? EXAMINE LISTEN>
+        <COND (<IN? ,SN-CISTERN-FLOAT ,HERE>
+               <TELL "The current holds the float in a small loop, not in a pocket. It will go on north if nothing takes it first." CR>)
+              (T <TELL "The little circle keeps turning even after losing what was inside it." CR>)>)
+       (<VERB? RUB>
+        <TELL "Only the outside fringe reaches your fingers. It is not quite warm enough to steam." CR>)>>
+
+<ROUTINE SN-CISTERN-SCREEN-F ()
+ <COND (<VERB? EXAMINE RUB LOOK-UNDER>
+        <TELL "The outer bars are dry where the floor leaves them. Their inside faces shine with hard, shallow water." CR>)
+       (<VERB? OPEN MOVE PUSH>
+        <TELL "The screen is held by four old rivets. Prying here would put a hand under the fall; the wicker net below is made for loose things." CR>)>>
+
+<ROUTINE SN-CISTERN-TALLY-F ()
+ <COND (<VERB? READ EXAMINE>
+        <TELL "The lines give a sequence: TEST TAP TO OUTWARD, THEN OPEN DRAIN SPINDLE. Underneath, in a much smaller stamp: TAKE THE KEY BACK WITH YOU." CR>)
+       (<VERB? LOOK-BEHIND LOOK-UNDER>
+        <TELL "The hidden edge has one careful correction. It says LOWER PLATE rather than LOWER PERSON." CR>)>>
+
+<ROUTINE SN-CISTERN-PETCOCK-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A square head sits too far past the round rim for a hand. A brass fork would reach it." CR>)
+       (<VERB? SPIN MOVE>
+        <TELL "The rim turns easily under your fingers. The test head itself doesn't. Turn the test tap with the fork key." CR>)
+       (<VERB? LISTEN RUB>
+        <COND (,SN-CISTERN-TESTED
+               <TELL "A narrow mark stays on the outward half of the old brown ring. The test stream went away from the heater." CR>)
+              (T <TELL "The lower rim is cool and dry. Nothing is flowing through the test cut." CR>)>)>>
+
+<ROUTINE SN-CISTERN-SPINDLE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "There is a square socket past the iron collar. The drain ">
+        <COND (,SN-CISTERN-DRAINED <TELL "is open to the low bed.">)
+              (T <TELL "is shut against the hill.">)>
+        <CRLF>)
+       (<VERB? SPIN MOVE>
+        <TELL "The collar won't move the shaft. Use a fork that can reach the square head." CR>)>>
+
+<ROUTINE V-SN-CISTERN-KEY ()
+ <COND (<NOT <EQUAL? ,PRSO ,SN-CISTERN-PETCOCK ,SN-CISTERN-SPINDLE>>
+        <TELL "That fitting has no square head you could reach with " THE ,PRSI ,PERIOD>)
+       (<NOT <EQUAL? ,PRSI ,SN-CISTERN-FLOAT>>
+        <TELL "The head is both square and recessed. " CTHE ,PRSI " won't grip it." CR>)
+       (<NOT <HELD? ,SN-CISTERN-FLOAT>>
+        <TELL "You'll need the fork key in your hand." CR>)
+       (<EQUAL? ,PRSO ,SN-CISTERN-PETCOCK>
+        <COND (,SN-CISTERN-TESTED
+               <TELL "The outward mark is still plain. There is no need to waste another little stream." CR>)
+              (T <SETG SN-CISTERN-TESTED T>
+                 <TELL "The fork catches the head. A spoonful of water runs out and stains the far half of the ring. It will be safe to run the drain toward the low bed." CR>)>)
+       (<NOT ,SN-CISTERN-TESTED>
+        <TELL "Before letting the water out, test which way the forked channel runs. The little tap in Gauge Cut can show you." CR>)
+       (,SN-CISTERN-DRAINED
+        <SETG SN-CISTERN-DRAINED <>>
+        <TELL "You turn the drain back. The water begins to lie still and deep again. The ladder in the landing remains dry." CR>)
+       (T <SETG SN-CISTERN-DRAINED T>
+          <TELL "The fork catches below the collar. The water runs away from the heater and takes its echo with it. The upper plate at Skin Bridge will be dry." CR>)>>
+
+<ROUTINE SN-CISTERN-BRIDGE-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A paddle-shaped plate reaches up toward Runoff Walk. ">
+        <COND (,SN-CISTERN-DRAINED <TELL "You can see dry ribs on top of it, right up to the upper edge. ">)
+              (T <TELL "Grey water covers its ribs until they meet the far wall. ">)>
+        <TELL "The Tally Cavity is west, Tide Steps north and the plate goes up when dry." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-CISTERN-BOARD-F ()
+ <COND (<VERB? EXAMINE RUB LOOK-UNDER>
+        <COND (,SN-CISTERN-DRAINED
+               <TELL "The ribs are dry now; even in thin shoes you could feel where the next step is. This is the way up to Runoff Walk." CR>)
+              (T <TELL "Beneath the grey surface the plate wavers like a wrist in poor light. There is no safe place to put your weight yet." CR>)>)
+       (<VERB? CROSS>
+        <COND (,SN-CISTERN-DRAINED <DO-WALK ,P?UP> <RTRUE>)
+              (T <TELL "The plate goes under the water before your foot reaches its next rib. Try letting the drain run first." CR>)>)>>
+
+<ROUTINE SN-CISTERN-PEGS-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "Three knots, tied where fingers of three different lengths could find them.">
+        <COND (,SN-CISTERN-DRAINED <TELL " None is wet now.">)
+              (T <TELL " Water swings the lowest knot back and forth.">)>
+        <CRLF>)>>
+
+<ROUTINE SN-CISTERN-NET-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,SN-CISTERN-FLOAT ,SN-CISTERN-NET>
+               <TELL "The nearest bend has kept the birch float, lying with its fork toward you." CR>)
+              (T <TELL "The net is empty except for a reed caught by one end. It bends down to catch an object, then lifts it onto the dry edge." CR>)>)
+       (<VERB? OPEN CLOSE>
+        <TELL "The net has no lid. Its nearest rib need only be low enough to take a hand." CR>)>>
+
+<ROUTINE SN-CISTERN-CHANNEL-F ()
+ <COND (<VERB? EXAMINE LISTEN>
+        <COND (,SN-CISTERN-DRAINED
+               <TELL "Two notes used to knock against each other here. Now the open arm lets the water away and leaves the heater quiet." CR>)
+              (T <TELL "The fork's nearer arm is too flat to drain uphill. The second gives one hollow knock and waits." CR>)>)>>

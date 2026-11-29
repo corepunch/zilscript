@@ -359,11 +359,54 @@
         <COND (,BT-MEND-DONE <TELL "The menders’ wide seam catches the light without closing up." CR>)>
         <COND (,BT-ROOF-DONE <TELL "From the narrowest alley a bright window sends back its own square of light." CR>)>)>
  <COND (,BT-WINDOW-ANSWERED
-        <TELL "One window leaves the page open while somebody across the alley finishes the last line." CR>)>>
+        <TELL "One window leaves the page open while somebody across the alley finishes the last line." CR>)>
+ <COND (<IN? ,BT-OPEN-TAG ,BT-NAME-RACK>
+        <TELL "In the low rack, Ivo leaves the maple tag the way he found it, ready for another hand." CR>)>>
+
+<ROUTINE BT-WITNESS-PORCH-F (R)
+ <COND (<AND <EQUAL? .R ,M-END> <IN? ,BT-IVO ,HERE>
+             <NOT <IN? ,BT-OPEN-TAG ,BT-NAME-RACK>>>
+        <MOVE ,BT-IVO ,BT-SCRIBES-STEP>
+        <TELL "Ivo pushes his pencil behind his ear. “You can bring it back if you like.” He goes back to his letters." CR>
+        <RFALSE>)
+       (<EQUAL? .R ,M-LOOK>
+        <TELL "The name rack is low enough that small visitors can reach it without asking.">
+        <COND (<IN? ,BT-IVO ,HERE>
+               <TELL " Ivo is testing how lightly he can touch the tag without smudging the names beside it.">)>
+        <TELL " South leads to Copying Alcove. West leads to Petition Niche. East leads to Lending Hall." CR>
+        <RTRUE>)>>
+
+<ROUTINE BT-SCRIBES-STEP-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <TELL "A short stool bears two little shoe prints on its seat.">
+        <COND (<IN? ,BT-IVO ,HERE>
+               <TELL " Ivo, a boy with a pencil behind one ear, traces the letters in his name on his sleeve. The last letter has turned into a small wheel.">)>
+        <TELL " North leads to Copying Alcove. South leads to Index Bridge. West leads to Page Turn." CR>
+        <RTRUE>)>>
 
 <ROUTINE BT-NAME-RACK-F ()
- <COND (<VERB? EXAMINE> <TELL "Name tags fill the rack except at the bottom, where the rail is rubbed bare." CR>)
-       (<VERB? SEARCH> <TELL "Three slits along the bottom were never labelled. They fit tags the same size as anybody else's." CR>)
+ <COND (<EQUAL? ,PRSI ,BT-NAME-RACK>
+        <COND (<VERB? PUT PUT-ON>
+               <COND (<IN? ,BT-OPEN-TAG ,BT-NAME-RACK>
+                      <COND (<EQUAL? ,PRSO ,BT-OPEN-TAG> <TELL "The tag is already in the low slot." CR>)
+                            (T <TELL "That is not a tag; it would cover the names." CR>)>)
+                     (<NOT <EQUAL? ,PRSO ,BT-OPEN-TAG>>
+                      <TELL "The low slots take thin tags, not " THE ,PRSO ,PERIOD>)
+                     (T <MOVE ,BT-OPEN-TAG ,BT-NAME-RACK>
+                        <TELL "The tag clicks into the low slot. Its blank face is level with the names.">
+                        <COND (<IN? ,BT-IVO ,BT-SCRIBES-STEP>
+                               <MOVE ,BT-IVO ,BT-WITNESS-PORCH>
+                               <TELL CR "“That's not a name,” Ivo says behind you. He has come up from the copying alcove. He takes out his pencil, looks at the names on either side of the tag, and puts it back. “Leave it that way. I can find it, so the next person can too.”">)>
+                        <CRLF>)> <RTRUE>)
+              (T <RFALSE>)>)
+       (<VERB? EXAMINE>
+        <TELL "Name tags fill the rack except at the bottom, where the rail is rubbed bare.">
+        <COND (<IN? ,BT-OPEN-TAG ,BT-NAME-RACK> <TELL " One tag down there is blank, and easy to reach.">)>
+        <CRLF>)
+       (<VERB? SEARCH LOOK-INSIDE>
+        <COND (<IN? ,BT-OPEN-TAG ,BT-NAME-RACK> <TELL "The blank tag is resting in the lowest slot. It can be lifted by either corner." CR>)
+              (T <TELL "Three slits along the bottom were never labelled. They fit tags the same size as anybody else's." CR>)>)
+       (<VERB? OPEN CLOSE> <TELL "The rack has no door. Each tag slips out by its corner." CR> <RTRUE>)
        (<VERB? SPIN TURN> <TELL "The rack is pegged to the wall. You can turn your head to read the lowest tags without getting an adult to lift you." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-NAME-RACK>> <TELL "You leave the name rack in its place. Name tags fill the rack except at the bottom, where the rail is rubbed bare." CR>)>>
 
@@ -374,9 +417,44 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-CARBON-BOOK>> <TELL "You leave the carbon book in its place. The spine reads LOAN COPIES, NOT BORROWER COPIES. Some of its pages are half their usual width." CR>)>>
 
 <ROUTINE BT-SHORT-STOOL-F ()
- <COND (<VERB? EXAMINE> <TELL "The feet have been cut down and made level by hand. No two legs are quite the same length." CR>)
+ <COND (<VERB? EXAMINE> <TELL "The feet have been cut down and made level by hand. No two legs are quite the same length. A soft joint leaves the seat free to rock a little." CR>)
        (<VERB? RUB> <TELL "One rough edge still has bark on it. Someone cut a grown-up stool down rather than telling a child to come back taller." CR>)
+       (<VERB? LOOK-UNDER SEARCH LOOK-INSIDE>
+        <COND (<IN? ,BT-OPEN-TAG ,BT-SHORT-STOOL>
+               <FCLEAR ,BT-OPEN-TAG ,INVISIBLE>
+               <TELL "A blank maple tag is caught between the rung and the seat. You can reach a corner if you put your hand underneath." CR>)
+              (T <TELL "The joint closes almost flush; its pale edges show where something was pinched." CR>)> <RTRUE>)
+       (<VERB? OPEN CLOSE> <TELL "It is a stool, not a little cupboard. You can feel under the seat." CR> <RTRUE>)
+       (<VERB? BT-SIT CLIMB-ON>
+        <COND (<IN? ,BT-OPEN-TAG ,BT-SHORT-STOOL>
+               <FCLEAR ,BT-OPEN-TAG ,INVISIBLE> <MOVE ,BT-OPEN-TAG ,HERE>
+               <TELL "The stool rocks under you. A blank maple tag slips out of its joint and lands on the step, face up." CR>)
+              (T <TELL "Both heels reach the floor. Whoever cut the legs down got exactly that much right." CR>)> <RTRUE>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SHORT-STOOL>> <TELL "You leave the short stool in its place. The feet have been cut down and made level by hand. No two legs are quite the same length." CR>)>>
+
+<ROUTINE BT-OPEN-TAG-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,BT-OPEN-TAG>> <RFALSE>)
+       (<VERB? EXAMINE READ>
+        <TELL "The maple is rubbed smooth on both faces. There is no name to read, but two bright marks along the edge show where it was lifted out of a slot many times." CR>)
+       (<AND <VERB? TAKE> <IN? ,BT-OPEN-TAG ,BT-NAME-RACK>>
+        <COND (<ITAKE>
+               <TELL "You lift the tag clear. The little slot is empty again." CR>)>
+        <RTRUE>)
+       (<AND <VERB? GIVE> <EQUAL? ,PRSI ,BT-IVO>>
+        <TELL "Ivo turns his empty palms up. “If I keep it, the next person will just have to ask me. The rack can hold it where we both can reach.”" CR>
+        <RTRUE>)>>
+
+<ROUTINE BT-IVO-F ()
+ <COND (<VERB? TELL EXAMINE>
+        <COND (<IN? ,BT-OPEN-TAG ,BT-NAME-RACK>
+               <TELL "“I'm still going to learn to write my name,” Ivo says. He goes back to the wheel on his sleeve. “I just don't think the wood needs to know it.”" CR>)
+              (<HELD? ,BT-OPEN-TAG>
+               <TELL "Ivo looks at the two polished marks along the tag. “That's where you pull it out of the rack. The low slots don't have other people's paper stuck in them.”" CR>)
+              (T <TELL "Ivo holds up his sleeve. “I could write the whole thing this morning. Now the last letter won't stay put.”" CR>)>)
+       (<VERB? HELLO>
+        <TELL "“Hello.” Ivo holds up his sleeve so you can see where the wheel starts." CR>)
+       (<VERB? LISTEN>
+        <TELL "Under his breath he keeps saying the last letter, not angrily, just the way you might practise whistling." CR>)>>
 
 <ROUTINE BT-SPLIT-INDEX-F ()
  <COND (<VERB? EXAMINE> <TELL "The left leaves list people by name. The right leaves list places by what happens in them, not by who owns them." CR>)
@@ -793,6 +871,10 @@
        (<EQUAL? ,HERE ,BT-WITNESS-PORCH>
         <CHOICE "bt.annex.1.1.inspect" "Examine the name rack" "examine name rack" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.1.1.try" "Search the name rack" "search name rack" ,CHOICE-INTERACT 73>
+        <COND (<HELD? ,BT-OPEN-TAG>
+               <CHOICE "bt.annex.ivo.rack" "Try the blank tag in a low slot" "put blank tag in name rack" ,CHOICE-INTERACT 75>)
+              (<IN? ,BT-IVO ,HERE>
+               <CHOICE "bt.annex.ivo.porch" "Talk to Ivo by the rack" "talk to ivo" ,CHOICE-INTERACT 74>)>
         <CHOICE "bt.annex.1.1.south" "Go south to Copying Alcove" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "bt.annex.1.1.west" "Go west to Petition Niche" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "bt.annex.1.1.east" "Go east to Lending Hall" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
@@ -805,6 +887,10 @@
        (<EQUAL? ,HERE ,BT-SCRIBES-STEP>
         <CHOICE "bt.annex.1.3.inspect" "Examine the short stool" "examine short stool" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.1.3.try" "Rub the short stool" "rub short stool" ,CHOICE-INTERACT 73>
+        <COND (<IN? ,BT-OPEN-TAG ,BT-SHORT-STOOL>
+               <CHOICE "bt.annex.ivo.sit" "Try sitting on the low stool" "sit on short stool" ,CHOICE-INTERACT 74>)>
+        <COND (<IN? ,BT-IVO ,HERE>
+               <CHOICE "bt.annex.ivo.step" "Talk to Ivo about the letters" "talk to ivo" ,CHOICE-INTERACT 76>)>
         <CHOICE "bt.annex.1.3.north" "Go north to Copying Alcove" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "bt.annex.1.3.south" "Go south to Index Bridge" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "bt.annex.1.3.west" "Go west to Page Turn" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)

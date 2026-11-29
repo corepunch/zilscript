@@ -207,10 +207,10 @@
 
 <ROOM MD-X-EEL-STEPS (IN ROOMS)
  (DESC "Eel Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "Black water climbs the steps in little gulps. Someone bolted a depth pointer and an iron ladder to the wall. Paths lead south to Net Loft; west to Drowned Reading Room; north to Sluice Kitchen.")
+ (LDESC "Black water climbs the steps in little gulps. Someone bolted a depth pointer and an iron ladder to the wall. Net Loft is south, Drowned Reading Room west and Sluice Kitchen north. A flood-rail walk branches east.")
  (SOUTH TO MD-X-NET-LOFT)
  (WEST TO MD-X-DROWNED-READING-ROOM)
- (NORTH TO MD-X-SLUICE-KITCHEN)>
+ (NORTH TO MD-X-SLUICE-KITCHEN) (EAST TO MD-FLOOD-RAIL)>
 
 <ROOM MD-X-ROPEWALK (IN ROOMS)
  (DESC "Ropewalk") (FLAGS RLANDBIT ONBIT)
@@ -221,10 +221,10 @@
 
 <ROOM MD-X-SLUICE-KITCHEN (IN ROOMS)
  (DESC "Sluice Kitchen") (FLAGS RLANDBIT ONBIT)
- (LDESC "The shift ate here before the rains. The tin kettle is still warm; a biscuit tin has been pushed away from the window. Paths lead south to Eel Steps; west to Ropewalk; north to Pump Walk.")
+ (LDESC "The shift ate here before the rains. The tin kettle is still warm; a biscuit tin has been pushed away from the window. Eel Steps is south, Ropewalk west, Pump Walk north. The mason’s stoop leads east on a dry step.")
  (SOUTH TO MD-X-EEL-STEPS)
  (WEST TO MD-X-ROPEWALK)
- (NORTH TO MD-X-PUMP-WALK)>
+ (NORTH TO MD-X-PUMP-WALK) (EAST TO MD-MASONS-STOOP)>
 
 <ROOM MD-X-MARKER-BALCONY (IN ROOMS)
  (DESC "Marker Balcony") (FLAGS RLANDBIT ONBIT)
@@ -720,3 +720,50 @@
 <ROOM MD-COMMON-LANDING (IN ROOMS) (DESC "Rehearsal Landing") (FLAGS RLANDBIT ONBIT)
  (LDESC "The handrail ends in a tin bird, just where a small hand would need to let go. A bell hook hangs low beside it. The rehearsal turn is north and the recovery nook is up.")
  (NORTH TO MD-REHEARSAL-TURN) (UP TO MD-X-RECOVERY-NOOK)>
+
+;"The wall and drainage route are continuous even if the player follows them on foot."
+<ROOM MD-FLOOD-RAIL (IN ROOMS) (DESC "Flood-Rail Walk") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-X-EEL-STEPS) (EAST TO MD-REACH-GALLERY) (SOUTH TO MD-STICK-RACK)
+ (LDESC "The last town rail goes on past the last town lamp. Someone has tied a length of red cord to the safe side, where your hand can find it. Eel Steps is west, the reach gallery east and the stick rack down a shallow step south.")>
+
+<ROOM MD-STICK-RACK (IN ROOMS) (DESC "Stick Rack") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO MD-FLOOD-RAIL) (EAST TO MD-COUNTERPOOL)
+ (LDESC "The rack was made for poles taller than this ceiling. Each hole is high on one side and low on the other, so the poles can be slid in like letters. Flood-Rail Walk is north and the counterpool steps east.")>
+
+<ROOM MD-REACH-GALLERY (IN ROOMS) (DESC "Reach Gallery") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-FLOOD-RAIL) (SOUTH TO MD-COUNTERPOOL) (NORTH TO MD-MASONS-STOOP)
+ (ACTION MD-REACH-GALLERY-F)>
+
+<ROOM MD-COUNTERPOOL (IN ROOMS) (DESC "Counterpool Steps") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-STICK-RACK) (NORTH TO MD-REACH-GALLERY) (SOUTH TO MD-BASKET-PIER)
+ (LDESC "A backflow under the steps travels in the opposite direction from the main river. Old leaves turn the corner one by one. The gallery is north, the stick rack west, and a basket pier a little lower south.")>
+
+<ROOM MD-BASKET-PIER (IN ROOMS) (DESC "Basket Pier") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO MD-COUNTERPOOL) (EAST TO MD-SILT-GARDEN)
+ (LDESC "A wire basket hangs under the wall's outlet, tied by both its top corners. Its bottom is dry. Steps lead north to the counterpool and east to the silt garden.")>
+
+<ROOM MD-SILT-GARDEN (IN ROOMS) (DESC "Silt Garden") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-BASKET-PIER) (NORTH TO MD-SIGNAL-APRON)
+ (LDESC "The first planters on this street were old boots. Now they hold only coarse silt and a single onion shoot. The pier is west; the ground rises a little toward the signal apron north.")>
+
+<ROOM MD-SIGNAL-APRON (IN ROOMS) (DESC "Signal Apron") (FLAGS RLANDBIT ONBIT)
+ (GLOBAL MD-TURN-GATE)
+ (SOUTH TO MD-SILT-GARDEN)
+ (NORTH TO MD-TURN-ARCH IF MD-LOW-WALK-OPEN ELSE "The turn gate is latched from the far side. Use the signal arm to tell the warden someone is here.")
+ (LDESC "A shoulder-high signal arm bends out over a white pier stone. The silt garden is south; north, through the turn gate, you can see the old arch.")>
+
+<ROOM MD-TURN-ARCH (IN ROOMS) (DESC "Turn Arch") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-MASONS-STOOP)
+ (SOUTH TO MD-SIGNAL-APRON IF MD-LOW-WALK-OPEN ELSE "The warden has left the gate latched for now. The mason's stoop is west.")
+ (LDESC "The old arch narrows enough for one person to keep a hand on either side. On the south side a turn gate holds the higher path. The mason's stoop is west.")>
+
+<ROOM MD-MASONS-STOOP (IN ROOMS) (DESC "Mason's Stoop") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-X-SLUICE-KITCHEN) (SOUTH TO MD-REACH-GALLERY) (EAST TO MD-TURN-ARCH)
+ (LDESC "The mason set his last stone thumbprint-high, right where a person rounds the corner. From here, the reach gallery is south, the old turn arch east and Sluice Kitchen west.")>
+
+<ROUTINE MD-REACH-GALLERY-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The outer wall cuts the rain in two: straight rain on this side, pale spray beyond it. The rail keeps you above the main current. Flood-Rail Walk is west, the counterpool south and the mason's stoop north." CR>
+        <RTRUE>)
+       (<EQUAL? .CONTEXT ,M-ENTER>
+        <MD-START-DRIFT> <RFALSE>)>>

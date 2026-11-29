@@ -254,3 +254,44 @@ the original ending's record; it never chooses a berth. There is no
 price, item loss or one-turn condition. The scene borrows the distinction
 between looking, showing and handing over from Beyond Zork's cook, not
 his trade, setting or prose.
+
+## Thaw cisterns: in sight, out of reach
+
+Take the dry ladder down from Heater Sump. Nine places follow the old
+heater runoff: the warm landing, inlet, spill lip, tally cavity, gauge
+cut, skin bridge, tide steps, recovery net and drain trap. The stairs
+and dry ladder keep both ends explorable independently of the water.
+A submerged upper plate is not a safe crossing until the low drain has
+been tested and opened. It then joins the existing Runoff Walk in both
+directions.
+
+The inlet brings a light birch float close enough to take, then the
+current carries the *same object* north behind the riveted spill screen.
+You can still examine the float there, but reaching for it cannot move
+it into hand. The last leg takes it to the wicker net. The current
+doesn't wait for a reader: the net will keep the float if both beats
+pass offstage. Taking it early stops its passage without spawning a
+second key. There is no irrecoverable miss.
+
+From a native parser run at Spill Lip:
+
+> Something pale rides the fall. The birch float is still visible
+> through the bars.
+
+> **take float**
+>
+> You can see it through the bars. Your fingers can't get there.
+> The wicker net is lower down.
+
+Take the float from that net, or from the inlet on an earlier visit.
+Its brass fork fits both recessed fittings: turn the test tap with
+the key to leave an outward-flow stain, then use the same key on the
+drain spindle. Calibration equipment and other tools remain in hand
+when refused. Turning the spindle back covers the upper plate again;
+it does not take away the dry ladder or undo the original heater-sump
+bypass. The echo heard at the old sump changes with the real flow.
+If the old call has been connected, Nella hears the same difference.
+
+The scene borrows Beyond Zork's wharf distinction between visible
+driftwood and reachable driftwood. In this station, the lower bank
+holds what the reader missed, and the object can still do its work.

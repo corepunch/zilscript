@@ -1,7 +1,7 @@
 House of the Ebb
 ================
 
-73 playable rooms; 80 objects exercised through the parser (70 with two or more verbs).
+80 playable rooms; 88 objects exercised through the parser (74 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -28,7 +28,8 @@ commas, and the water sucks at them on either side. Kit walks a pace behind you,
 enough to touch. Ahead to the north stands the tide-house where you grew up, and
 someone has left a light burning in a house that has never had electricity. To the
 west the old slipway steps are still out of the water, and east the ticket footbridge
-gives against the tide.
+gives against the tide. Between two stones to the south, a tongue of dry pebbles
+reaches into the channel.
 
 > north
 Kit sets his bag beside the bench.
@@ -163,7 +164,8 @@ commas, and the water sucks at them on either side. Kit walks a pace behind you,
 enough to touch. Ahead to the north stands the tide-house where you grew up, and
 someone has left a light burning in a house that has never had electricity. To the
 west the old slipway steps are still out of the water, and east the ticket footbridge
-gives against the tide.
+gives against the tide. Between two stones to the south, a tongue of dry pebbles
+reaches into the channel.
 
 The Waiting Hall
 ~~~~~~~~~~~~~~~~
@@ -429,7 +431,8 @@ Ledge at Low Water
 ~~~~~~~~~~~~~~~~~~
 > down
 From the low-water ledge you can reach a stiff corner of a fare stub pressed between
-two rocks. The way leads up to Ferry Eaves.
+two rocks. Ferry Eaves is up; a low doorstone gives onto the outer channel to the
+west.
 A closed connecting way runs south toward Keeper's Turnstile.
 
 > examine fare stub
@@ -891,6 +894,76 @@ A closed connecting way runs southwest toward Low Witness Rail.
 There was a place for either kind of witness here. Anyone could hang their coat and
 stay while a name was said, or leave the peg empty.
 
+Pebble Tongue
+~~~~~~~~~~~~~
+> south
+The pebbles give a little under your boots. Beyond them the current runs too fast to
+step in. The causeway is north, an old boat rib east, and the hollow oar southwest. A
+white cork float bobs out in the current, well beyond an outstretched hand.
+
+Boat Rib
+~~~~~~~~
+> east
+A curved rib of a boat breaks the current, but the water under it is still too deep
+for a boot. An iron sweep can be lowered into the slack beside the rib. The pebbles
+are west, the catch grate south, and a blue thread marks the slip to the east.
+The current carries the cork round the submerged rib of the boat. On the turn you see
+that its underside is white, too.
+
+> examine rib
+Only one piece of the boat stands above water. A thread of clean foam goes round it
+toward the grate; the iron sweep could divide that thread.
+
+Thread Slip
+~~~~~~~~~~~
+> east
+A single blue thread is drawn taut between two nails. Someone has used it to mark how
+far the water may come before it reaches the dry bench south of here. Under the thread
+you can see the old boat rib to the west.
+
+Wax Bench
+~~~~~~~~~
+> south
+The wax bench is cut to take a round thing without letting it roll away. Two
+thumbprints in the wood have caught the old yellow wax like little cups. The grate is
+west, the blue thread north, and the step out to the ticket shore is east.
+
+> examine bench
+Someone kept the seawater out of the wax just long enough to renew it. The groove is
+round and about the width of a cork. The cork is sitting in it now.
+
+Ferry Doorstone
+~~~~~~~~~~~~~~~
+> east
+The door was taken away, but somebody left its stone where a tired foot would expect
+it. The homeward notch is worn deeper than the outward one. The dry wax bench is west;
+east, the shore rises to the low-water ledge.
+
+> read doorstone
+The outward notch is square and the homeward one is worn round. Somebody gave every
+arrival an easy step that no one used on the way out.
+
+Catch Grate
+~~~~~~~~~~~
+> west
+You can stand on the landward lip of the catch grate. Water runs freely through its
+long bars. The old boat rib is north, the hollow oar west, and a dry wax bench east.
+
+> search grate
+The bars go lengthwise with the stream. Anything wide enough bridges them as the last
+of the water runs away.
+
+Hollow Oar
+~~~~~~~~~~
+> west
+The blade of an old oar has been hollowed out from behind. The sea knocks in it even
+when nothing is touching it. The pebbles rise to the northeast; to the east the ledge
+beside the catch grate is just wide enough for a foot.
+
+> listen to oar
+The first knock is wood. The second comes from the little air pocket under it. Then
+the channel goes quiet enough to hear the grate.
+
 Pattern Alcove
 ~~~~~~~~~~~~~~
 > northeast
@@ -927,5 +1000,6 @@ hood sees without light.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/house-of-the-ebb/test/test_walkthrough_annexes.lua
+  books/house-of-the-ebb/test/test_walkthrough_night_return.lua
   books/house-of-the-ebb/test/test_walkthrough_sight_box.lua
   books/house-of-the-ebb/test/test_walkthrough_story.lua

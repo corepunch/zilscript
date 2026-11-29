@@ -23,18 +23,18 @@ coverage measurement, not an assertion that every command is interesting.
 
 | Book | Playable rooms reached | Objects exercised | Exercised with 2+ verbs | Player transcript | Editor's notes |
 | --- | ---: | ---: | ---: | --- | --- |
-| `bell-grew-leaves` | 73/73 | 84 | 78 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
-| `blackout-at-meridian` | 89/89 | 163 | 109 | [walkthrough.txt](../books/blackout-at-meridian/walkthrough.txt) | [Notes](../books/blackout-at-meridian/ARTISTIC-REVIEW.md) |
+| `bell-grew-leaves` | 79/79 | 90 | 82 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
+| `blackout-at-meridian` | 98/98 | 175 | 112 | [walkthrough.txt](../books/blackout-at-meridian/walkthrough.txt) | [Notes](../books/blackout-at-meridian/ARTISTIC-REVIEW.md) |
 | `blackwood-horror` | 72/72 | 106 | 62 | [walkthrough.txt](../books/blackwood-horror/walkthrough.txt) | [Notes](../books/blackwood-horror/EXPANSION.md) |
-| `borrowed-tomorrows` | 73/73 | 81 | 77 | [walkthrough.txt](../books/borrowed-tomorrows/walkthrough.txt) | [Notes](../books/borrowed-tomorrows/DESIGN.md) |
-| `house-of-the-ebb` | 73/73 | 80 | 70 | [walkthrough.txt](../books/house-of-the-ebb/walkthrough.txt) | [Notes](../books/house-of-the-ebb/ARTISTIC-REVIEW.md) |
-| `last-broadcast` | 86/86 | 109 | 96 | [walkthrough.txt](../books/last-broadcast/walkthrough.txt) | [Notes](../books/last-broadcast/DESIGN.md) |
+| `borrowed-tomorrows` | 73/73 | 83 | 78 | [walkthrough.txt](../books/borrowed-tomorrows/walkthrough.txt) | [Notes](../books/borrowed-tomorrows/DESIGN.md) |
+| `house-of-the-ebb` | 80/80 | 88 | 74 | [walkthrough.txt](../books/house-of-the-ebb/walkthrough.txt) | [Notes](../books/house-of-the-ebb/ARTISTIC-REVIEW.md) |
+| `last-broadcast` | 94/94 | 118 | 104 | [walkthrough.txt](../books/last-broadcast/walkthrough.txt) | [Notes](../books/last-broadcast/DESIGN.md) |
 | `last-door-of-battleworld` | 70/70 | 90 | 54 | [walkthrough.txt](../books/last-door-of-battleworld/walkthrough.txt) | [Notes](../books/last-door-of-battleworld/ARTISTIC-REVIEW.md) |
 | `limehouse-killings` | 74/74 | 104 | 79 | [walkthrough.txt](../books/limehouse-killings/walkthrough.txt) | [Notes](../books/limehouse-killings/EXPANSION.md) |
-| `museum-unsent-signals` | 74/74 | 82 | 75 | [walkthrough.txt](../books/museum-unsent-signals/walkthrough.txt) | [Notes](../books/museum-unsent-signals/DESIGN.md) |
-| `pocket-weather` | 87/87 | 112 | 95 | [walkthrough.txt](../books/pocket-weather/walkthrough.txt) | [Notes](../books/pocket-weather/FIELD-ROUTES.md) |
+| `museum-unsent-signals` | 80/80 | 90 | 78 | [walkthrough.txt](../books/museum-unsent-signals/walkthrough.txt) | [Notes](../books/museum-unsent-signals/DESIGN.md) |
+| `pocket-weather` | 94/94 | 122 | 101 | [walkthrough.txt](../books/pocket-weather/walkthrough.txt) | [Notes](../books/pocket-weather/FIELD-ROUTES.md) |
 | `silent-vector` | 70/70 | 75 | 69 | [walkthrough.txt](../books/silent-vector/walkthrough.txt) | [Notes](../books/silent-vector/DESIGN.md) |
-| `station-minus-one` | 95/95 | 116 | 98 | [walkthrough.txt](../books/station-minus-one/walkthrough.txt) | [Notes](../books/station-minus-one/DESIGN.md) |
+| `station-minus-one` | 104/104 | 125 | 100 | [walkthrough.txt](../books/station-minus-one/walkthrough.txt) | [Notes](../books/station-minus-one/DESIGN.md) |
 | `the-midnight-ledger` | 70/70 | 89 | 76 | [walkthrough.txt](../books/the-midnight-ledger/walkthrough.txt) | [Notes](../books/the-midnight-ledger/ARTISTIC-REVIEW.md) |
 | `the-water-that-answers` | 74/74 | 76 | 74 | [walkthrough.txt](../books/the-water-that-answers/walkthrough.txt) | [Notes](../books/the-water-that-answers/EXPANSION.md) |
 | `wondertown` | 72/72 | 105 | 87 | [walkthrough.txt](../books/wondertown/walkthrough.txt) | [Notes](../books/wondertown/FIELD-ROUTES.md) |

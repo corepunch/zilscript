@@ -94,3 +94,17 @@ Enter from `LANDING` by `up`.
 - The added areas ask why a village answers, not just how loudly. The bridge lamps protect people near their feet; the roof leaf's white side and the late echo distinguish a reply from weather and noise. The two reed routes teach different crafts: strengthening a bending boat signal and sheltering people who wait.
 - The reader can preserve the old short exchange by using the spring, wick and shutter immediately. A premature repair keeps the player at the fixture with a clue, and no action consumes the original wick or changes the original answer.
 - Author playtest: completed the short typed and numbered routes, then lit the safe bridge lamps and rang the bell through the old route again. The near and far lamps answered before the original ending marker. The expanded map has not had an external blind reading.
+
+### The Tapping Walk
+
+Six small places off the old ridge let a child try the village's answer at
+a quiet volume. The tapping block can send either one loud thump backwards
+toward the sleepers or three separated ticks out through the reeds. Look
+for something soft that fits the deep gap without covering the reeds. The
+felt tongue comes out again; the original wick cannot substitute for it.
+
+The reply takes a few turns to cross the hollow. The bowl can catch it at
+the ledge, or it can be heard at the mouth of the reeds. Missing it is
+safe and need not become a claim that the player heard something. You can
+knock again. Hearing the far child's stifled laugh leaves a small echo in
+the original ending; it never replaces the leaf signal or its solution.

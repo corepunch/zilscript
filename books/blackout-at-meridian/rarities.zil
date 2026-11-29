@@ -125,3 +125,32 @@
                <TELL "One low note, without the sharp aftersound. Try the bell by the curtain if you want Mina to hear it." CR>)>)
        (<AND <EQUAL? ,PRSO ,MD-PRACTICE-BELL> <VERB? LISTEN>>
         <TELL "Held still, the bell makes no sound. Ringing it will tell you what the rim does to the note." CR>)>>
+
+<OBJECT MD-WILLOW-CROOK (IN MD-STICK-RACK) (DESC "willow crook")
+ (SYNONYM CROOK POLE STICK ROD) (ADJECTIVE WILLOW SHORT)
+ (FLAGS TAKEBIT) (SIZE 4) (ACTION MD-WILLOW-CROOK-F)>
+<ROUTINE MD-WILLOW-CROOK-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-WILLOW-CROOK> <VERB? EXAMINE TOUCH RUB>>
+        <TELL "The end is bent, but not sharp. You could pull cloth out of the current without tearing it: SNAG PENNANT WITH CROOK." CR>)>>
+
+<OBJECT MD-RIVER-PENNANT (IN MD-RIVER-CHANNEL) (DESC "white pennant")
+ (SYNONYM PENNANT FLAG CLOTH BUNTING) (ADJECTIVE WHITE BLUE RIVER WET)
+ (FLAGS TAKEBIT) (SIZE 2) (ACTION MD-RIVER-PENNANT-F)>
+<ROUTINE MD-PENNANT-FLOATING? ()
+ <OR <IN? ,MD-RIVER-PENNANT ,MD-RIVER-CHANNEL> <IN? ,MD-RIVER-PENNANT ,MD-EDDY-VIEW>>>
+<ROUTINE MD-RIVER-PENNANT-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,MD-RIVER-PENNANT>> <RFALSE>)
+       (<VERB? EXAMINE>
+        <COND (<MD-PENNANT-FLOATING?>
+               <TELL "The white cloth is plain from here, but you can only just see a repair in the corner, a different colour from the rest." CR>)
+              (T <TELL "The water has not washed out all the white. One corner is sewn with blue thread, loop and all, by a person who expected to use it again." CR>)>)
+       (<AND <MD-PENNANT-FLOATING?> <VERB? TAKE TOUCH RUB>>
+        <TELL "You can see it, but it is beyond your reach. A willow crook could take hold of a corner. If it gets by you, follow the outlet to the wire basket." CR>)
+       (<VERB? MD-SNAG>
+        <COND (<NOT <MD-PENNANT-FLOATING?>>
+               <TELL "The pennant is no longer in the water. You don't need to fish for it." CR>)
+              (<NOT <EQUAL? ,PRSI ,MD-WILLOW-CROOK>>
+               <TELL "It needs a long, blunt crook that can catch the cloth without cutting it." CR>)
+              (T <MOVE ,PRSO ,WINNER>
+                 <DISABLE <INT I-MD-PENNANT-DRIFT>>
+                 <TELL "The willow tip catches the mended loop. You lift it just far enough to take " THE ,PRSO " off the crook with your other hand." CR>)>)>>
