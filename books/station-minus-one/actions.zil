@@ -451,6 +451,10 @@
 
 <ROUTINE SN-END-CODA ()
  <SN-GOODBYE-CODA>
+ <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
+        <COND (<EQUAL? ,STATION-END 1>
+               <TELL "At the receiving door Venn has rolled her sleeve back down. The new blue hem rests on a child's shoulder as she stoops to ask where they want to sit." CR>)
+              (T <TELL "Venn turns down the repaired cuff and slips the unused porter’s key into it. At the sealed rail there’s nothing to carry tonight, but she keeps the key near her hand." CR>)>)>
  <COND (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
         <TELL "Across the late docket, Venn has left both names blank and written TWO PEOPLE where the form asked for pieces. Whoever comes on shift can at least count them right." CR>)>
  <COND (<AND <EQUAL? ,STATION-END 1> ,SN-WEDGE-SEATED>
@@ -603,8 +607,21 @@
  <COND (<VERB? EXAMINE> <TELL "A hinged clasp whose stamping is clearer than the rest of the locker." CR>)
        (<VERB? OPEN> <TELL "The plate inside says MEDICAL, not FREIGHT. It was made for a container with a port at bed height." CR>)>>
 
+<ROUTINE SN-BUNK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The wall hook is low, horseshoe-shaped and polished on the inside.">
+        <COND (<NOT <IN? ,SN-BUNK-PROP ,HERE>> <TELL " Its wider end has come clean where the sling hung.">)>
+        <TELL " Ways lead west to Crate Cage, north to Freight Office and east to Porter's Hatch. A lower stair leads south to the Service Brake Gallery." CR>
+        <RTRUE>)>>
+
 <ROUTINE SN-BUNK-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Wide enough to support a person's knees. Someone added short wide ties so a porter could move it alone." CR>)
+ <COND (<EQUAL? ,PRSI ,SN-BUNK-PROP> <RFALSE>)
+       (<AND <IN? ,SN-BUNK-PROP ,SN-BOGIE-DRAWBAR> <VERB? TAKE UNTIE>>
+        <MOVE ,SN-BUNK-PROP ,WINNER>
+        <TELL "You slip the loose tie off the toe without crossing the opening." CR>)
+       (<AND <IN? ,SN-BUNK-PROP ,SN-BOGIE-DRAWBAR> <VERB? MOVE RAISE>>
+        <SN-BOGIE-LIFT>)
+       (<VERB? EXAMINE> <TELL "Wide enough to support a person's knees. Someone added short wide ties so a porter could move it alone. Either tie would fit around the toe of the low drawbar." CR>)
        (<VERB? RUB> <TELL "Your hand fits the same hollows as earlier hands. There are four sets, not the two a formal crew would have been given." CR>)>>
 
 <ROUTINE SN-DOCKET-PROP-F ()
@@ -1855,6 +1872,8 @@
               (,SN-CLAIM-TAG-SHOWN
                <TELL "Venn waits with one hand flat and the other under the lip of the cubby. ">)
               (T <TELL "A porter with the name VENN pinned upside-down is counting the teeth on a receipt. ">)>
+        <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
+               <TELL "Venn draws a little blue thread through her cuff. Every time it catches, she stops and lets the fold go slack instead of pulling. ">)>
         <TELL "The Receipt Gallery is west, the oil bench south and Footstep Passage east." CR>
         <RTRUE>)>>
 
@@ -1872,7 +1891,14 @@
 
 <ROUTINE SN-CLAIM-PORTER-F ()
  <COND (<AND <EQUAL? ,PRSI ,SN-CLAIM-PORTER> <VERB? SN-SHOW GIVE>>
-        <COND (<NOT <EQUAL? ,PRSO ,SN-CLAIM-TAG>>
+        <COND (<EQUAL? ,PRSO ,SN-BOGIE-TWILL>
+               <COND (<NOT <HELD? ,PRSO>>
+                      <TELL "Venn shows you her empty palm without drawing it closer." CR>)
+                     (<VERB? SN-SHOW>
+                      <TELL "Venn puts the frayed end of her cuff against the glass. “Same blue underneath. If you can spare that piece, I can turn this sleeve down again.”" CR>)
+                     (T <MOVE ,PRSO ,SN-CLAIM-PORTER>
+                        <TELL "Venn takes the twill through the hand slot. She lays the cross-stitched cuff flat beside it. “I can leave the other sleeve alone now.”" CR>)>)
+              (<NOT <EQUAL? ,PRSO ,SN-CLAIM-TAG>>
                <TELL "Venn lifts her thumb just far enough to see that you haven't brought a heel tag. “Not up to me to turn that into paperwork.”" CR>)
               (<NOT <HELD? ,PRSO>>
                <TELL "Venn holds out an empty hand. You haven't got the heel tag in yours." CR>)
@@ -1888,7 +1914,9 @@
        (<EQUAL? ,PRSI ,SN-CLAIM-PORTER> <RFALSE>)
        (<VERB? EXAMINE>
         <TELL "On the underside of her cuff somebody has cross-stitched a mark where she can stop winding it. ">
-        <COND (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
+        <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
+               <TELL "The seam she is holding shut with one finger is already more blue than grey." CR>)
+              (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
               (T <TELL "She notices what you're looking at. “Only got one sleeve left that fits,” she says." CR>)>)
        (<VERB? TELL HELLO>
         <COND (<IN? ,SN-CLAIM-TAG ,SN-CLAIM-CUBBY>
@@ -2351,3 +2379,72 @@
         <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT>
                <TELL "The loose buckle hits the glass once. You can hear the space after it." CR>)
               (T <TELL "You see the buckle touch the glass but you don't hear it with the sash down." CR>)>)>>
+
+;"One barred aperture, three physically different roles: look through it,
+  lift its obstruction with a real tool, or reach for the thing behind it."
+<GLOBAL SN-BOGIE-HIGH <>>
+
+<ROUTINE SN-BOGIE-ROOM-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Four old axle blocks keep the wheels of a goods bogie from touching rail. ">
+        <COND (,SN-BOGIE-HIGH <TELL "The drawbar points into the roof like a bent finger. ">)
+              (T <TELL "Its loose drawbar hangs almost to the floor. ">)>
+        <COND (<IN? ,SN-BUNK-PROP ,SN-BOGIE-DRAWBAR>
+               <TELL "The free end of the leather sling lies outside the frame. ">)>
+        <TELL "Thin vibration sometimes shivers the riveted axle label. Ways lead south to Cable Loft, west to Freight Return and northeast to Transfer Archive." CR>
+        <RTRUE>)>>
+
+<ROUTINE SN-BOGIE-FRAME-F ()
+ <COND (<EQUAL? ,PRSI ,SN-BOGIE-FRAME>
+        <COND (<VERB? PUT PUT-ON PUT-UNDER THROW>
+               <COND (,SN-BOGIE-HIGH <TELL "Don't leave anything where the drawbar has to fall." CR>)
+                     (T <TELL "The drawbar fills the opening. You can't put anything in behind it." CR>)>)>)
+       (<VERB? EXAMINE LOOK-INSIDE SEARCH LOOK-UNDER LOOK-BEHIND>
+        <TELL "The axle blocks keep the wheels clear, but the drawbar ">
+        <COND (,SN-BOGIE-HIGH <TELL "is caught up by its pawl. There's space for an arm in the dry recess now.">)
+              (T <TELL "lies across the dry recess. You can see under it, but its edge comes down like a blade.">)>
+        <COND (<IN? ,SN-BOGIE-TWILL ,SN-BOGIE-FRAME>
+               <TELL " Behind it lies " A ,SN-BOGIE-TWILL ", still in its factory fold.">)>
+        <CRLF>)
+       (<VERB? CLIMB-ON ENTER STAND-ON SIT THROUGH CROSS>
+        <TELL "The frame shivers as you put weight on it. You step off before the wheels can find the floor." CR>)
+       (<VERB? MOVE PUSH PULL TAKE>
+        <TELL "Four axle blocks are taking the weight. If you move the frame, all four stop doing their job at once." CR>)>>
+
+<ROUTINE SN-BOGIE-CONT-F ()
+ <COND (<AND <EQUAL? ,PRSO ,SN-BOGIE-TWILL> <NOT ,SN-BOGIE-HIGH>>
+        <COND (<VERB? EXAMINE>
+               <TELL "Close enough to see the weave, not close enough to put a hand on it. The drawbar is in the way." CR>)
+              (<VERB? LISTEN SMELL>
+               <TELL "Nothing from the cloth itself. The iron above it smells of old rain." CR>)
+              (T <TELL "You would have to put your wrist under the drawbar. Take its weight from the outside first." CR>)>)>>
+
+<ROUTINE SN-BOGIE-LIFT ()
+ <COND (,SN-BOGIE-HIGH <TELL "The pawl already has it." CR>)
+       (<NOT <IN? ,SN-BUNK-PROP ,SN-BOGIE-DRAWBAR>>
+        <TELL "The bar is too low to hold from outside. There is no safe place to get your fingers around it." CR>)
+       (T <SETG SN-BOGIE-HIGH T>
+          <TELL "You stand clear and lean back on the sling. The drawbar comes up, slowly enough to follow with your eyes. The pawl takes its weight with a single click." CR>)>>
+
+<ROUTINE SN-BOGIE-DRAWBAR-F ()
+ <COND (<EQUAL? ,PRSI ,SN-BOGIE-DRAWBAR>
+        <COND (<VERB? PUT PUT-ON TIE>
+               <COND (<NOT <EQUAL? ,PRSO ,SN-BUNK-PROP>>
+                      <TELL "It needs something that will bend around the toe without scraping when it takes the weight." CR>)
+                     (<NOT <HELD? ,PRSO>>
+                      <TELL "Bring the leather sling here and fit it from the outside." CR>)
+                     (T <MOVE ,PRSO ,SN-BOGIE-DRAWBAR>
+                        <TELL "You loop one wide tie around the toe of the drawbar. The other end stays well out of the opening." CR>)>)>)
+       (<VERB? EXAMINE>
+        <TELL "The toe is hollow underneath, about the width of a stretcher strap. ">
+        <COND (,SN-BOGIE-HIGH <TELL "The pawl is holding the whole weight at the top." CR>)
+              (T <TELL "The pawl would catch if you could lift the weight without getting under it." CR>)>)
+       (<VERB? RAISE MOVE> <SN-BOGIE-LIFT>)
+       (<VERB? PUSH LOWER>
+        <COND (,SN-BOGIE-HIGH <SETG SN-BOGIE-HIGH <>>
+               <TELL "From the side you press the pawl. The drawbar drops into the opening again." CR>)
+              (T <TELL "The bar can't go any lower." CR>)>)>>
+
+<ROUTINE SN-BOGIE-TWILL-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "This strip has a finished edge. Enough to turn one worn cuff, not enough to start a new sleeve." CR>)>>

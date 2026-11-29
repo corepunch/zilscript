@@ -333,3 +333,32 @@ child rehearse the same word again. A wave is not a substitute for
 quarantine, and a word is not a vote for rescue. All four combinations
 produce a different ending beat while the berth decision remains exactly
 where it was.
+
+## The bogie and Venn's cuff
+
+The old Cable Loft, Freight Return and Transfer Archive all still meet
+at Bogies on Blocks. The axle label is still readable. The frame now
+has its own scope: you can see the blue twill in the dry recess before
+you can reach it. Treating the frame as the subject (searching, trying
+to climb it) differs from treating it as a destination (putting
+something inside). The drawbar, not a hidden inventory condition,
+keeps your hand out. Its container hook checks the reachable object
+even when you address the cloth directly.
+
+> **look under wagon**
+>
+> The axle blocks keep the wheels clear, but the drawbar lies across
+> the dry recess. You can see under it, but its edge comes down like a
+> blade. Behind it lies a strip of blue twill, still in its factory fold.
+
+Take the actual leather sling from Stretcher Bay. `TIE SLING TO DRAWBAR`
+or `PUT SLING ON DRAWBAR` places the strap, but does not raise the bar.
+`PULL ON SLING` or `RAISE DRAWBAR` takes the weight and catches the pawl.
+After that you can untie the sling, take the cloth even with the strap
+removed, and lower the bar again. The old exits are never blocked.
+
+At the Claim Window, Venn's cuff connects the blue offcut to someone
+who could use it. Showing it leaves the cloth in hand; giving it changes
+what she does when you next look. It is not a second piece of evidence
+or a claim to file. The sleeve returns in either ending, whether she
+has a child to seat or only an unused key to put away.

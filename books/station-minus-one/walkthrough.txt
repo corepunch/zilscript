@@ -1,7 +1,7 @@
 The Station at Minus One
 ========================
 
-109 playable rooms; 133 objects exercised through the parser (104 with two or more verbs).
+109 playable rooms; 136 objects exercised through the parser (107 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -220,6 +220,185 @@ the south. West lies Ice Bridge.
 A grey latch marked QUARANTINE. Pressing it closes the berth and rings one signal back
 down the rail, telling its driver to brake and stay in yesterday. The train would be
 safe there, but it would never arrive here, and you would never see who is aboard.
+
+Acoustic Walk
+~~~~~~~~~~~~~
+> east
+A floor grate sags a little at the middle. It gives a low hum; the worn middle looks
+just loose enough to move under a boot. Ways lead west to Gauge Room and east to Bell
+Wire Desk.
+
+> examine floor grate
+The grate is hung on two steel straps, leaving room underneath for the old signalling
+conduit. The near strap has a flat patch polished by boots.
+
+Bell Wire Desk
+~~~~~~~~~~~~~~
+> east
+Three measured curves are scratched around the wire clamp on the desk. The room smells
+of graphite and hot solder. Ways lead west to Acoustic Walk, north to Anechoic Stair,
+southwest to Cloak Gallery and east to Signal Valve.
+
+> examine wire clamp
+The clamp can pivot to grip either one conductor or both. Setting it across both would
+short the return path.
+
+Signal Valve
+~~~~~~~~~~~~
+> east
+Green mineral dust gathers around the contact screw. It falls in a new little ring
+every time the line twitches. Ways lead north to Reed Cabinet, east to Noise Baffle
+and west to Bell Wire Desk.
+
+> examine contact screw
+The screw bears against the outer pickup. Its faint notch identifies the position that
+isolates the next block.
+
+Noise Baffle
+~~~~~~~~~~~~
+> east
+Heavy felt parts around a passage in this wall. A hinged baffle leaves a handbreadth
+of daylight over the control slot. Ways lead west to Signal Valve, south to
+Calibration Drain and north to Transfer Archive.
+
+> examine hinged baffle
+The upper hinge is warmer than the lower; the companion ladder runs right under this
+wall.
+
+Transfer Archive
+~~~~~~~~~~~~~~~~
+> north
+Laminated sheets click gently against each other in a rack. The double ledger is too
+wide to sit open without spanning both slots. Ways lead west to Date Press, south to
+Noise Baffle, southwest to Bogies on Blocks and east to Recorder's Alcove.
+
+> examine double ledger
+One spine covers a grey register and a yellow register. There is room for both only
+because the width of the counter was doubled. A spring clip on each page waits for the
+opposite end of a dated call ticket.
+
+Bogies on Blocks
+~~~~~~~~~~~~~~~~
+> sw
+Four old axle blocks keep the wheels of a goods bogie from touching rail. Its loose
+drawbar hangs almost to the floor. Thin vibration sometimes shivers the riveted axle
+label. Ways lead south to Cable Loft, west to Freight Return and northeast to Transfer
+Archive.
+The goods bogie contains:
+  A strip of blue twill
+
+> look under wagon
+The axle blocks keep the wheels clear, but the drawbar lies across the dry recess. You
+can see under it, but its edge comes down like a blade. Behind it lies a strip of blue
+twill, still in its factory fold.
+
+Cable Loft
+~~~~~~~~~~
+> south
+A little loft under the rearmost freight roof. The dry running groove of a rope pulley
+is the only polished thing here. Ways lead east to Freight Office and north to Bogies
+on Blocks.
+
+> examine rope pulley
+The pulley has two channels of very different widths; the newer one is for a single
+lift cable.
+
+Freight Office
+~~~~~~~~~~~~~~
+> east
+There is no chair behind the office counter. A late docket is held flat under its
+square glass weight. Ways lead south to Stretcher Bay, west to Cable Loft and east to
+Date Press. Above the counter, a freight stair leads up to the claim rooms.
+
+> examine late docket
+The paper underneath the glass carries a purple goods stamp and a blank destination
+field.
+
+Stretcher Bay
+~~~~~~~~~~~~~
+> south
+The wall hook is low, horseshoe-shaped and polished on the inside. Ways lead west to
+Crate Cage, north to Freight Office and east to Porter's Hatch. A lower stair leads
+south to the Service Brake Gallery.
+A leather sling hangs off-center from the low wall hook.
+
+> examine leather sling
+Wide enough to support a person's knees. Someone added short wide ties so a porter
+could move it alone. Either tie would fit around the toe of the low drawbar.
+
+Two-Pan Vestibule
+~~~~~~~~~~~~~~~~~
+> up
+Two shallow pans hang over circles the frost has not quite filled in. The left pan is
+big enough for a person's knees. A stair goes down to Freight Office. The Receipt
+Gallery is north and an oil bench is east.
+
+> look under low pan
+Two sets of scuffs under the low pan: one where a heel turned, one where a smaller
+heel was lifted off the floor.
+
+Oil Bench
+~~~~~~~~~
+> east
+A felt blotter sits on a bench that smells like the inside of a tool bag. The white
+side of the felt is nearly black except at one small rectangle. The vestibule is west,
+Brass Hook Bay is east and the Claim Window is north.
+
+> read tag
+One wide heel, one small one. The letters beside them say COUNT FEET, NOT WEIGHT.
+
+Claim Window
+~~~~~~~~~~~~
+> north
+The glass bends over a claim cubby broad enough for two open hands. A porter with the
+name VENN pinned upside-down is counting the teeth on a receipt. The Receipt Gallery
+is west, the oil bench south and Footstep Passage east.
+
+> examine Venn
+On the underside of her cuff somebody has cross-stitched a mark where she can stop
+winding it. Venn puts a thumb over the word PIECES. “I'll enter the number. You don't
+have to tell me their names. If you've found a heel tag, hold up the back so I can see
+what it counted.”
+
+Footstep Passage
+~~~~~~~~~~~~~~~~
+> east
+The floor peels back into a shallow step where the feet were meant to slow down before
+someone took a weight from them. A footplate lies across the worn patch. The Claim
+Window is west, Brass Hook Bay is south, and a narrow stair runs up to Appeals Desk.
+
+Appeals Desk
+~~~~~~~~~~~~
+> up
+The work lamp has been taken away but left its outline on the bench. A brass identity
+wheel is still fitted to the record slot. Ways lead north to Exhibit Shelf, west to
+Porter's Hatch and east to Old Call Box. An old return stair goes down to Footstep
+Passage.
+
+> examine identity wheel
+The wheel offers three settings: unknown, mechanical copy, or named passenger report.
+
+Porter's Hatch
+~~~~~~~~~~~~~~
+> west
+A wide tray catches things handed through the hatch. Its edge has one worn notch
+exactly at the middle of the opening. Ways lead north to Freight Return, west to
+Stretcher Bay, east to Appeals Desk and south to the Warm Receiving Bay.
+
+> examine hand-off tray
+The upper face has no destination marks. The only writing is a line of notches beneath
+its lip.
+
+Freight Return
+~~~~~~~~~~~~~~
+> north
+A brass lane marker projects from the end of a long rail recess. It glows blue in the
+sharp light. Ways lead east to Bogies on Blocks, south to Porter's Hatch and west to
+Calibration Drain.
+
+> examine brass marker
+Black wax fills the old lettering, obscuring where the return lane was meant to meet
+the main walk.
 
 Closed Entrance
 ~~~~~~~~~~~~~~~
@@ -493,82 +672,6 @@ the wall. Ways lead south to Freight Ramp and east to Stretcher Bay.
 > examine cargo clasp
 A hinged clasp whose stamping is clearer than the rest of the locker.
 
-Stretcher Bay
-~~~~~~~~~~~~~
-> east
-The wall hook is low, horseshoe-shaped and polished on the inside. A leather sling
-hangs from it, off-center. Ways lead west to Crate Cage, north to Freight Office and
-east to Porter's Hatch. A lower stair leads south to the Service Brake Gallery.
-
-> examine leather sling
-Wide enough to support a person's knees. Someone added short wide ties so a porter
-could move it alone.
-
-Freight Office
-~~~~~~~~~~~~~~
-> north
-There is no chair behind the office counter. A late docket is held flat under its
-square glass weight. Ways lead south to Stretcher Bay, west to Cable Loft and east to
-Date Press. Above the counter, a freight stair leads up to the claim rooms.
-
-> examine late docket
-The paper underneath the glass carries a purple goods stamp and a blank destination
-field.
-
-Cable Loft
-~~~~~~~~~~
-> west
-A little loft under the rearmost freight roof. The dry running groove of a rope pulley
-is the only polished thing here. Ways lead east to Freight Office and north to Bogies
-on Blocks.
-
-> examine rope pulley
-The pulley has two channels of very different widths; the newer one is for a single
-lift cable.
-
-Bogies on Blocks
-~~~~~~~~~~~~~~~~
-> north
-An old set of axle blocks supports the frame of an empty bogie. Thin vibration
-sometimes shivers the label riveted to it. Ways lead south to Cable Loft, west to
-Freight Return and northeast to Transfer Archive.
-
-> examine axle label
-The axle label is made for a removable vehicle, stamped in block lettering.
-
-Freight Return
-~~~~~~~~~~~~~~
-> west
-A brass lane marker projects from the end of a long rail recess. It glows blue in the
-sharp light. Ways lead east to Bogies on Blocks, south to Porter's Hatch and west to
-Calibration Drain.
-
-> examine brass marker
-Black wax fills the old lettering, obscuring where the return lane was meant to meet
-the main walk.
-
-Porter's Hatch
-~~~~~~~~~~~~~~
-> south
-A wide tray catches things handed through the hatch. Its edge has one worn notch
-exactly at the middle of the opening. Ways lead north to Freight Return, west to
-Stretcher Bay, east to Appeals Desk and south to the Warm Receiving Bay.
-
-> examine hand-off tray
-The upper face has no destination marks. The only writing is a line of notches beneath
-its lip.
-
-Appeals Desk
-~~~~~~~~~~~~
-> east
-The work lamp has been taken away but left its outline on the bench. A brass identity
-wheel is still fitted to the record slot. Ways lead north to Exhibit Shelf, west to
-Porter's Hatch and east to Old Call Box. An old return stair goes down to Footstep
-Passage.
-
-> examine identity wheel
-The wheel offers three settings: unknown, mechanical copy, or named passenger report.
-
 Exhibit Shelf
 ~~~~~~~~~~~~~
 > north
@@ -635,40 +738,6 @@ It has two hands like a clock, one for the day of departure, one for receipt. Th
 disagree by one day. It would take a call ticket the width of that recess. The shelf
 of cancelled calls is just north.
 
-Transfer Archive
-~~~~~~~~~~~~~~~~
-> east
-Laminated sheets click gently against each other in a rack. The double ledger is too
-wide to sit open without spanning both slots. Ways lead west to Date Press, south to
-Noise Baffle, southwest to Bogies on Blocks and east to Recorder's Alcove.
-
-> examine double ledger
-One spine covers a grey register and a yellow register. There is room for both only
-because the width of the counter was doubled. A spring clip on each page waits for the
-opposite end of a dated call ticket.
-
-Noise Baffle
-~~~~~~~~~~~~
-> south
-Heavy felt parts around a passage in this wall. A hinged baffle leaves a handbreadth
-of daylight over the control slot. Ways lead west to Signal Valve, south to
-Calibration Drain and north to Transfer Archive.
-
-> examine hinged baffle
-The upper hinge is warmer than the lower; the companion ladder runs right under this
-wall.
-
-Signal Valve
-~~~~~~~~~~~~
-> west
-Green mineral dust gathers around the contact screw. It falls in a new little ring
-every time the line twitches. Ways lead north to Reed Cabinet, east to Noise Baffle
-and west to Bell Wire Desk.
-
-> examine contact screw
-The screw bears against the outer pickup. Its faint notch identifies the position that
-isolates the next block.
-
 Reed Cabinet
 ~~~~~~~~~~~~
 > north
@@ -690,28 +759,6 @@ Reed Cabinet.
 > examine proof bell
 The bell has one hammer and two different stop blocks, giving it an alarm and an
 answer.
-
-Bell Wire Desk
-~~~~~~~~~~~~~~
-> south
-Three measured curves are scratched around the wire clamp on the desk. The room smells
-of graphite and hot solder. Ways lead west to Acoustic Walk, north to Anechoic Stair,
-southwest to Cloak Gallery and east to Signal Valve.
-
-> examine wire clamp
-The clamp can pivot to grip either one conductor or both. Setting it across both would
-short the return path.
-
-Acoustic Walk
-~~~~~~~~~~~~~
-> west
-A floor grate sags a little at the middle. It gives a low hum; the worn middle looks
-just loose enough to move under a boot. Ways lead west to Gauge Room and east to Bell
-Wire Desk.
-
-> examine floor grate
-The grate is hung on two steel straps, leaving room underneath for the old signalling
-conduit. The near strap has a flat patch polished by boots.
 
 Calibration Drain
 ~~~~~~~~~~~~~~~~~
@@ -1271,40 +1318,12 @@ A paddle-shaped plate reaches up toward Runoff Walk. Grey water covers its ribs 
 they meet the far wall. The Tally Cavity is west, Tide Steps north and the plate goes
 up when dry.
 
-Footstep Passage
-~~~~~~~~~~~~~~~~
-> down
-The floor peels back into a shallow step where the feet were meant to slow down before
-someone took a weight from them. A footplate lies across the worn patch. The Claim
-Window is west, Brass Hook Bay is south, and a narrow stair runs up to Appeals Desk.
-
 Brass Hook Bay
 ~~~~~~~~~~~~~~
 > south
 A rail hangs empty except for one brass hook. The wall behind it has been rubbed
 nearly clean in the shape of a pocket. The oil bench is west; Footstep Passage is
 north.
-
-Oil Bench
-~~~~~~~~~
-> west
-A felt blotter sits on a bench that smells like the inside of a tool bag. The white
-side of the felt is nearly black except at one small rectangle. The vestibule is west,
-Brass Hook Bay is east and the Claim Window is north.
-
-> read tag
-One wide heel, one small one. The letters beside them say COUNT FEET, NOT WEIGHT.
-
-Two-Pan Vestibule
-~~~~~~~~~~~~~~~~~
-> west
-Two shallow pans hang over circles the frost has not quite filled in. The left pan is
-big enough for a person's knees. A stair goes down to Freight Office. The Receipt
-Gallery is north and an oil bench is east.
-
-> look under low pan
-Two sets of scuffs under the low pan: one where a heel turned, one where a smaller
-heel was lifted off the floor.
 
 Receipt Gallery
 ~~~~~~~~~~~~~~~
@@ -1313,20 +1332,8 @@ Only the backs of the receipt frames face you. It looks like somebody turned the
 round to read the writing through the paper. The vestibule is south and the Claim
 Window is east.
 
-Claim Window
-~~~~~~~~~~~~
-> east
-The glass bends over a claim cubby broad enough for two open hands. It catches a
-rather pale copy of your face. The Receipt Gallery is west, the oil bench south and
-Footstep Passage east.
-
-> examine Venn
-On the underside of her cuff somebody has cross-stitched a mark where she can stop
-winding it. Venn puts a thumb over the word PIECES. “I'll enter the number. You don't
-have to tell me their names. If you've found a heel tag, hold up the back so I can see
-what it counted.”
-
 Source: real deterministic parser runs. Test commands not shown here are in:
+  books/station-minus-one/test/test_walkthrough_bogie_cuff.lua
   books/station-minus-one/test/test_walkthrough_companion.lua
   books/station-minus-one/test/test_walkthrough_districts.lua
   books/station-minus-one/test/test_walkthrough_glass_round.lua

@@ -1,6 +1,6 @@
 # Bureau Field Routes
 
-88 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+95 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
 
 The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
 
@@ -111,6 +111,19 @@ Enter from `KITCHEN` by `down`.
 - 3. Proofing Gallery: `push rubber gasket`.
 
 - 4. Test Oven: `open striped oven door`.
+
+### The Breath Loft
+
+The south stair from Cinder Vestibule reaches the bellows and proofing
+slate; the south exit from Tansy’s stitching room reaches the sail lining
+first. The entrances teach different jobs. Pull the white bellows for
+one warm breath. At the fork, either branch may be shut off; leaving both
+open is enough for both jobs. Push the slate toward the pipe to prove
+the dough, and pull the sail lining over the frame to dry it; the two
+processes keep different time even when the player leaves. Open the
+high shutter so that damp can leave the cloth. A failed rise or sticky
+fold isn't permanent. Both people have something different to say about
+the results, but neither job gates the original forecast.
 
 ### Wrong Forecasts Archive
 

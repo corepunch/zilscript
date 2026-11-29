@@ -363,7 +363,7 @@
  (FLAGS NDESCBIT) (ACTION SN-CAGE-PROP-F)>
 
 <ROOM SN-BUNK (IN ROOMS) (DESC "Stretcher Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "The wall hook is low, horseshoe-shaped and polished on the inside. A leather sling hangs from it, off-center. Ways lead west to Crate Cage, north to Freight Office and east to Porter's Hatch. A lower stair leads south to the Service Brake Gallery.")
+ (ACTION SN-BUNK-F)
  (WEST TO SN-CAGE)
  (NORTH TO SN-DOCKET)
  (EAST TO SN-TRAY)
@@ -371,7 +371,7 @@
 
 <OBJECT SN-BUNK-PROP (IN SN-BUNK) (DESC "leather sling")
  (SYNONYM SLING HOOK LEATHER) (ADJECTIVE LEATHER)
- (FLAGS NDESCBIT) (ACTION SN-BUNK-PROP-F)>
+ (FLAGS TAKEBIT) (FDESC "A leather sling hangs off-center from the low wall hook.") (ACTION SN-BUNK-PROP-F)>
 
 <ROOM SN-DOCKET (IN ROOMS) (DESC "Freight Office") (FLAGS RLANDBIT ONBIT)
  (LDESC "There is no chair behind the office counter. A late docket is held flat under its square glass weight. Ways lead south to Stretcher Bay, west to Cable Loft and east to Date Press. Above the counter, a freight stair leads up to the claim rooms.")
@@ -394,7 +394,7 @@
  (FLAGS NDESCBIT) (ACTION SN-PULLEY-PROP-F)>
 
 <ROOM SN-BOGIE (IN ROOMS) (DESC "Bogies on Blocks") (FLAGS RLANDBIT ONBIT)
- (LDESC "An old set of axle blocks supports the frame of an empty bogie. Thin vibration sometimes shivers the label riveted to it. Ways lead south to Cable Loft, west to Freight Return and northeast to Transfer Archive.")
+ (ACTION SN-BOGIE-ROOM-F)
  (SOUTH TO SN-PULLEY)
  (WEST TO SN-RUNNER)
  (NE TO SN-LEDGER)>
@@ -1206,3 +1206,17 @@
 <OBJECT SN-GOODBYE-BAG (IN SN-GOODBYE-PANE) (DESC "schoolbag")
  (SYNONYM BAG SCHOOLBAG BUCKLE ZIPPER) (ADJECTIVE SCHOOL LOOSE)
  (FLAGS NDESCBIT INVISIBLE) (ACTION SN-GOODBYE-BAG-F)>
+
+;"These late declarations are ordinary nouns, not byte-packed exit/global IDs."
+<OBJECT SN-BOGIE-FRAME (IN SN-BOGIE) (DESC "goods bogie")
+ (SYNONYM BOGIE WAGON FRAME CRADLE) (ADJECTIVE GOODS EMPTY)
+ (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 3)
+ (ACTION SN-BOGIE-FRAME-F) (CONTFCN SN-BOGIE-CONT-F)>
+
+<OBJECT SN-BOGIE-DRAWBAR (IN SN-BOGIE) (DESC "hanging drawbar")
+ (SYNONYM DRAWBAR BAR PAWL) (ADJECTIVE HANGING IRON)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT) (ACTION SN-BOGIE-DRAWBAR-F)>
+
+<OBJECT SN-BOGIE-TWILL (IN SN-BOGIE-FRAME) (DESC "strip of blue twill")
+ (SYNONYM TWILL STRIP CLOTH FABRIC) (ADJECTIVE BLUE SPARE)
+ (FLAGS TAKEBIT) (SIZE 1) (ACTION SN-BOGIE-TWILL-F)>

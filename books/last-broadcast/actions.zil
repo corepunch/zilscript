@@ -1171,6 +1171,7 @@
 				<COND (,LB-TOMAS-CLEARED <TELL "“The bookmaker knows. You know. Vane knew. Oddly, the third is no longer the worst of it. I shall leave the island owing an ordinary sum to an ordinary brute.”" CR>)
 					(T <TELL "“The mainland can verify my times. Please read the receipt yourself. I would rather be suspected of murder than discuss the message on the other side.” He pauses. “That came out badly.”" CR>)>)
 				(<EQUAL? ,PRSI ,LB-BROADCAST> <TELL "“I heard Ada from 9:17. I was answering challenge groups on this telegraph from 9:16 until 9:22. A recording cannot know which numbers the mainland will choose next.”" CR>)
+				(<EQUAL? ,PRSI ,LB-RELIEF-TOPIC> <LB-TOMAS-RELIEF>)
 				(<EQUAL? ,PRSI ,LB-VANE> <TELL "“He bought my gambling debt. Then he charged me for the favour every payday. I wanted to leave, not become a murderer permanently resident here.”" CR>)
 				(T <TELL "“Ask about the receipt, the broadcast, or Vane. I have no talent for looking innocent. The telegraph is better at it.”" CR>)> <RTRUE>)
 		(<VERB? SHOW GIVE> <LB-SHOW>)
@@ -2150,3 +2151,251 @@
 <ROUTINE LB-TEA-CODA ()
  <COND (<AND <EQUAL? ,LB-TEA-SCENE 3> <IN? ,LB-BLUE-CUP ,LB-KITCHEN>>
         <TELL "After the announcement, Edith sets the kettle back on the range. She leaves the blue cup with the handle facing the empty chair." CR CR>)>>
+
+;"Bess wants the name kept; Len wants the warmth dispatched. Neither needs
+  to be told anything about Vane. Two acceptable outcomes, no case flags."
+<GLOBAL LB-BESS-PERMISSION <>>
+<GLOBAL LB-RELIEF-SENT 0>
+
+<ROUTINE LB-TOMAS-RELIEF ()
+ <COND (<G? ,LB-RELIEF-SENT 0>
+        <TELL "Tomas moves the telegraph lead aside so a drop can fall between it and the shelf. “If Len put it in the sling, nothing more to send. There are households I should never have had to put on a list.”" CR>)
+       (T <TELL "“When the storm first cut the path I asked for a list of who was cold,” Tomas says. “Bess sent me a parcel that was warm. I haven't asked again.”" CR>)>>
+
+<ROUTINE LB-BESS-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<IN? ,LB-NAME-STRIP ,LB-BESS>
+               <TELL "Bess loops the strip over two fingers while she looks for the opening in her own cuff." CR>)
+              (<G? ,LB-RELIEF-SENT 0>
+               <TELL "Bess threads the empty needle at last." CR>)
+              (T <TELL "Bess has pricked the pad of her thumb. She keeps pressing it on a piece of brown paper to see if the mark has stopped growing." CR>)>
+        <RTRUE>)
+       (<AND <EQUAL? ,PRSO ,LB-BESS> <VERB? TELL>
+             <EQUAL? ,PRSI ,LB-RELIEF-TOPIC ,LB-WOOL-PARCEL ,LB-NAME-STRIP>>
+        <COND (<EQUAL? ,LB-RELIEF-SENT 2>
+               <TELL "“The Carters can unpick it themselves, if they want,” Bess says. “That's a better thing to be able to do than have it read out to you.”" CR>)
+              (<IN? ,LB-NAME-STRIP ,LB-BESS>
+               <TELL "“My sister is Nora Carter now. But when she stitched this she thought she'd always be Nora Dunn. I'm not throwing either name out.”" CR>)
+              (T <SETG LB-BESS-PERMISSION T>
+                 <TELL "“Len wants wool. I want my sister's stitching kept out of the handover. Bring me the strip if you like. Or tuck it deep and close the parcel; Nora can find it herself when she's warm. Don't hand it over open.”" CR>)>
+        <RTRUE>)
+       (<AND <EQUAL? ,PRSI ,LB-BESS> <VERB? SHOW GIVE>
+             <EQUAL? ,PRSO ,LB-NAME-STRIP>>
+        <COND (<VERB? SHOW>
+               <TELL "Bess starts to say the name, then only touches a loose red end. “There she is.” She leaves the strip in your hand." CR>)
+              (<NOT <HELD? ,LB-NAME-STRIP>>
+               <TELL "You'll have to take the strip out of its wrapping first." CR>)
+              (T <MOVE ,LB-NAME-STRIP ,LB-BESS>
+                 <TELL "Bess holds the strip against her cuff to check its length. “Trust wool to get there first,” she says. “Thank you.”" CR>)>
+        <RTRUE>)
+       (<AND <EQUAL? ,PRSO ,LB-BESS> <VERB? HELLO>>
+        <TELL "Bess taps her thumb twice on the paper. “If it's for the distribution, talk to Len. If it's about how we've packed things, talk to me.”" CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-LEN-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<G? ,LB-RELIEF-SENT 0>
+               <TELL "Len's hands are empty, but they still fall the distance apart they did with the sling between them." CR>)
+              (T <TELL "Len moves each knot half an inch with his thumb. The second time round he finds none that move." CR>)>
+        <RTRUE>)
+       (<AND <EQUAL? ,PRSO ,LB-LEN> <VERB? TELL>
+             <EQUAL? ,PRSI ,LB-RELIEF-TOPIC ,LB-WOOL-PARCEL ,LB-NAME-STRIP>>
+        <COND (<G? ,LB-RELIEF-SENT 0>
+               <TELL "“I'll put it right in their kitchen, not on the step,” Len says. “Houses feel warmer if there's something waiting inside.”" CR>)
+              (T <TELL "“Give me the wool, or set the parcel in the sling. I'll take it by the cottage path. If there's a name strip, finish with Bess first. Doesn't need to come open for my benefit.”" CR>)>
+        <RTRUE>)
+       (<AND <EQUAL? ,PRSI ,LB-LEN> <VERB? SHOW GIVE>>
+        <COND (<EQUAL? ,PRSO ,LB-WOOL-PARCEL>
+               <COND (<VERB? SHOW>
+                      <TELL "Len leaves both hands on the sling. “That looks dry. Are you showing it to me, or handing it over? You can set it in the sling if it’s for the cottages.”" CR>
+                      <RTRUE>)
+                     (T <LB-RELIEF-DELIVER>)>)
+              (<EQUAL? ,PRSO ,LB-NAME-STRIP>
+               <TELL "Len shields the cloth from the open end of the boat room with his forearm. “I don't need to read that. Ask Bess where it belongs.”" CR>
+               <RTRUE>)>)>>
+
+<ROUTINE LB-RELIEF-DELIVER ()
+ <COND (<G? ,LB-RELIEF-SENT 0> <TELL "Len has already tied off that load." CR>)
+       (<NOT <HELD? ,LB-WOOL-PARCEL>> <TELL "Take the parcel before passing it to Len." CR>)
+       (<FSET? ,LB-WOOL-PARCEL ,OPENBIT>
+        <TELL "Len puts his palm over the open end without looking. “Close the parcel first. It'll snag on the sling like that, and I don't need to see what's in it.”" CR>)
+       (<AND <IN? ,LB-NAME-STRIP ,LB-WOOL-PARCEL> ,LB-BESS-PERMISSION>
+        <SETG LB-RELIEF-SENT 2>
+        <MOVE ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
+        <TELL "Len draws the sling around the wrapped wool. “Not a name on it.” He tucks the opening against his chest. “Doesn't need one where it's going.”" CR>)
+       (<IN? ,LB-NAME-STRIP ,LB-BESS>
+        <SETG LB-RELIEF-SENT 1>
+        <MOVE ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
+        <TELL "Len seats the parcel low in the sling. “Good. The thing that goes has gone. The thing that stays has stayed.” He ties a lifting knot with one pull." CR>)
+       (T <TELL "Len keeps his hands on the knots. “Bess wants to say what happens to the name strip. We have a minute. Go and ask her about the relief.”" CR>)>
+ <RTRUE>>
+
+<ROUTINE LB-WOOL-PARCEL-F ()
+ <COND (<AND <EQUAL? ,PRSI ,LB-WOOL-PARCEL> <VERB? PUT PUT-ON>
+             <NOT <EQUAL? ,PRSO ,LB-NAME-STRIP>>>
+        <TELL "This wool is meant for somebody's bed. Leave other things out of it." CR>
+        <RTRUE>)
+       (<AND <G? ,LB-RELIEF-SENT 0> <VERB? OPEN TAKE UNWRAP EMPTY>>
+        <TELL "The lifting knots hold the whole parcel together now. Len rests his hand on them; it's packed for the cottages." CR>
+        <RTRUE>)
+       (<VERB? SEARCH LOOK-INSIDE>
+        <COND (<NOT <FSET? ,LB-WOOL-PARCEL ,OPENBIT>>
+               <TELL "The folded wool keeps what's inside out of sight." CR>)
+              (<IN? ,LB-NAME-STRIP ,LB-WOOL-PARCEL>
+               <TELL CA ,LB-NAME-STRIP " rests between the folds, under a loose red end." CR>)
+              (T <TELL "Only the dry wool folds touch each other." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE>
+        <TELL "The wool is still warm from drying. Its two folded edges meet like a mouth">
+        <COND (<FSET? ,LB-WOOL-PARCEL ,OPENBIT>
+               <TELL ", open under a loose loop">
+               <COND (<IN? ,LB-NAME-STRIP ,LB-WOOL-PARCEL>
+                      <TELL "; a red thread sticks out, still attached to an embroidered strip">)>)
+              (T <TELL ", closed by its loop">)>
+        <TELL ,PERIOD>
+        <RTRUE>)
+       (<VERB? OPEN CLOSE>
+        <COND (<VERB? CLOSE>
+               <COND (<FSET? ,LB-WOOL-PARCEL ,OPENBIT>
+                      <FCLEAR ,LB-WOOL-PARCEL ,OPENBIT>
+                      <TELL "You fold the warm edge inward and pull the loop over it." CR>)
+                     (T <TELL "The folded edge is already caught under the loop." CR>)>)
+              (<FSET? ,LB-WOOL-PARCEL ,OPENBIT> <TELL "The loop is already slack." CR>)
+              (T <FSET ,LB-WOOL-PARCEL ,OPENBIT>
+                 <TELL "The loop slips aside and the folded edge opens." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-NAME-STRIP-F ()
+ <COND (<AND <VERB? TAKE> <IN? ,LB-NAME-STRIP ,LB-BESS>>
+        <TELL "Bess hasn't offered to hand it back." CR>
+        <RTRUE>)
+       (<VERB? READ EXAMINE>
+        <TELL "The strip reads NORA DUNN in red. The tail of the last N is a tree with three branches. It isn't a mark anybody would put on an inventory." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-PACKING-LESSON-F ()
+ <COND (<VERB? READ EXAMINE>
+        <TELL "The lesson is sewn in wool, not written: a loose loop on one side; a tight one on the other. Small embroidered hands show you how to close a parcel without exposing what's inside." CR>
+        <RTRUE>)
+       (<VERB? TOUCH RUB>
+        <TELL "The ends of the thread are knotted on the front. Whoever made this wanted children to feel where the fingers go." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-RELIEF-GRILLE-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE LOOK-BEHIND>
+        <COND (<HERE? LB-PARCEL-STORE>
+               <TELL "You can see the trestle in the Exchange Counter through the bars. The shelf does not touch them; even a small hand could not reach either side." CR>)
+              (<IN? ,LB-WOOL-PARCEL ,LB-RELIEF-SHELF>
+               <TELL "A parcel of wool sits on the low shelf beyond the grille. The near edge of the shelf is behind solid brick. To touch anything on it you would have to use the store door by the Side Entry." CR>)
+              (T <TELL "One square on the shelf is a lighter colour than the rest. Nothing is close enough to touch through the grille." CR>)>
+        <RTRUE>)
+       (<VERB? TOUCH RUB PUSH OPEN TAKE ENTER THROUGH>
+        <COND (<HERE? LB-PARCEL-STORE> <TELL "The bars are set in brick. The Side Entry is east." CR>)
+              (T <TELL "The bars are set in brick. Your fingers touch neither shelf nor latch. The Side Entry is north." CR>)>
+        <RTRUE>)
+       (<AND <EQUAL? ,PRSI ,LB-RELIEF-GRILLE> <VERB? PUT PUT-ON THROW>>
+        <COND (<EQUAL? ,PRSO ,LB-NAME-STRIP>
+               <TELL "The cloth would fit, but you can't reach far enough to set it on anything. It would fall straight to the ground." CR>)
+              (T <TELL "That's too wide for the gap. There's a door through the Side Entry." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-RELIEF-SHELF-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<IN? ,LB-WOOL-PARCEL ,LB-RELIEF-SHELF>
+               <TELL "The shelf divides the room at the height a child can reach. A wool parcel rests on the low part." CR>)
+              (T <TELL "It looks exactly how a shelf should after it has done its job." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-LOAD-SLING-F ()
+ <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-LOAD-SLING>>
+        <COND (<EQUAL? ,PRSO ,LB-WOOL-PARCEL> <LB-RELIEF-DELIVER>)
+              (T <TELL "Len steadies the sling. “Only this load, please. There's a long path before anybody can put it down.”" CR>
+                 <RTRUE>)>)
+       (<VERB? EXAMINE LOOK-INSIDE>
+        <COND (<IN? ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
+               <TELL "The sling hugs the wool along both sides. The carrying knots stand up ready for a hand." CR>)
+              (T <TELL "The centre of the sling is deep enough to stop a wool parcel sliding out; the margin is broad enough to draw across it." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-RELIEF-BASIN-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE>
+        <TELL "The water makes two small rings at the copper dent, then one big one. The basin is wedged into the sill and keeps the broken gutter off the path." CR>
+        <RTRUE>)
+       (<VERB? LISTEN>
+        <TELL "The dent answers a falling drop like the short note of a wooden spoon on a pan." CR>
+        <RTRUE>)
+       (<VERB? TOUCH TAKE MOVE>
+        <TELL "The rim gives no purchase. Below it the little path goes round dry toward the Sling Floor." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-RELIEF-HATCH-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A chimney holds it upright. The hinge wears a bright crescent where a hundred boots walked down beside it." CR>
+        <RTRUE>)
+       (<VERB? ENTER THROUGH CLIMB-FOO CLIMB-DOWN>
+        <DO-WALK ,P?DOWN>
+        <RTRUE>)
+       (<VERB? CLOSE>
+        <TELL "Its end would thump right into the chimney. The route down is open." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-EXCHANGE-LOOK (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "Bess Dunn stands behind a trestle. ">
+        <COND (<IN? ,LB-NAME-STRIP ,LB-BESS>
+               <TELL "She has threaded her needle and is slipping a red strip into her cuff. ">)
+              (<G? ,LB-RELIEF-SENT 0>
+               <TELL "She has threaded her needle again. Whatever she is mending, the stitches face in. ">)
+              (T <TELL "She holds an unthreaded needle like a pointer, moving it from face to face as people pass. ">)>
+        <TELL "A packing lesson hangs beside the counter. Felt Lane is east, the Peep Grille west and the Drying Gallery north." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-BOAT-ROOM-LOOK (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "The bow of a little rescue boat is drawn up under the roof. ">
+        <COND (<G? ,LB-RELIEF-SENT 0>
+               <TELL "Len Sayer has a load lying ready in its sling; it is set well back from the damp boards. ">)
+              (T <TELL "Len Sayer walks his hand down a sling, testing the knots. ">)>
+        <TELL "The boat will not go out into this storm; he is making up loads for the cottage paths instead. The Sling Floor lies east." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-FELT-FOOTPRINTS-F ()
+ <COND (<VERB? EXAMINE FOLLOW>
+        <TELL "The prints slant west to the counter. They were made by stocking feet; whoever lifted the child did not have time to find its shoes." CR> <RTRUE>)
+       (<VERB? TOUCH RUB>
+        <TELL "The felt is soft under the fingers except where the cloth has worn thin under heels." CR> <RTRUE>)>>
+
+<ROUTINE LB-DRYING-SAUCERS-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE>
+        <TELL "Half the saucers hold water and half only a little lint. The one with a lion on it sits under a child's shirt with no buttons." CR> <RTRUE>)
+       (<VERB? LOOK-UNDER>
+        <TELL "Somebody turned each saucer so the chip was toward the wall. Underneath there is nothing fancier than three dried feet of glaze." CR> <RTRUE>)
+       (<VERB? TAKE MOVE>
+        <TELL "If you move the saucers the shirts will go on dripping. The bare boards are slippery enough without that." CR> <RTRUE>)>>
+
+<ROUTINE LB-LOW-DOOR-F ()
+ <COND (<VERB? EXAMINE TOUCH RUB>
+        <TELL "There is a thumbprint in the primer at the height of the latch. A very small thumb could let you into the store." CR> <RTRUE>)
+       (<VERB? ENTER THROUGH> <DO-WALK ,P?WEST> <RTRUE>)
+       (<VERB? OPEN>
+        <TELL "It stands open. All you need to take is a step west." CR> <RTRUE>)>>
+
+<ROUTINE LB-MEASUREMENTS-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "The marks are in three hands. Each hand has added one in pencil at the bottom: WITH SHOES, BOOTS, WITHOUT. It took them all morning to agree on a size for the stair." CR> <RTRUE>)
+       (<VERB? TOUCH RUB>
+        <TELL "The chimney is cool, but black dust still comes away at the edge of the tape. The strip is held fast." CR> <RTRUE>)>>
+
+<ROUTINE LB-WASHER-WALL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The patch is the colour of a chipped egg. All the basket handles wore it at the same height. Whoever carries your load this way has just room to turn." CR> <RTRUE>)
+       (<VERB? TOUCH RUB>
+        <TELL "It's dry as you run your shoulder over it. The gutter runs down the far side of the walk." CR> <RTRUE>)>>
+
+<ROUTINE LB-STRETCHER-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A child's size is chalked at one end and adult at the other. There's a single loop so whoever has only one good hand can hold on from either end." CR> <RTRUE>)
+       (<VERB? TAKE MOVE>
+        <TELL "It is here in case someone cannot make the turn upright. Better leave it where two people can reach it." CR> <RTRUE>)
+       (<VERB? SIT LIE-DOWN ENTER>
+        <TELL "The canvas sinks into a seat, but the crossbar is designed for someone lying still, not waiting in comfort. You get up again." CR> <RTRUE>)>>

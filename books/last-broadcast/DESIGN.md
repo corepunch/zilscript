@@ -158,3 +158,26 @@ There is a little extra quiet after the existing announcement if that
 cup is back in the kitchen. The case can still be solved with or
 without the exchange; nobody is cleared, suspected, moved or forced
 to talk by accepting a drink.
+
+### Relief rooms off Reliance Shelter
+
+The south end of this twelve-room loop was built around loads a child
+could carry, not boxes large enough for a boat. Tomas used to ask the
+shelter for lists of cold households. Bess sent wool instead. Asking
+him about relief before and after a handover changes the story he tells,
+not the receipt or the station's evidence.
+
+The Peep Grille makes a false shortcut: you can see a parcel through it
+but cannot reach the shelf (or pass the parcel through the bars). Both
+the grille path and the Drying Gallery reach the actual store door. The
+inner attic stairs are the short route from the store to the Boat Room;
+the lower washer route remains open in both directions.
+
+Bess wants her sister's old name off a public handover. Len wants the
+wool delivered dry. Either give Bess the physical name strip and close
+the wool parcel, or get her permission to leave it folded inside and
+close it so the next person to see it is its owner. Len can take a
+parcel directly or from his sling. Showing and giving differ; open
+parcels and stray objects are refused without being confiscated. The
+contents, sling and two witnesses show each result. Neither contributes
+a clue or is required before leaving.

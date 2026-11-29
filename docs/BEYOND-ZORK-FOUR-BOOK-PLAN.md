@@ -147,3 +147,35 @@ recovery, supplies the meaning.
 - The cup in Broadcast can be offered as something ordinary rather than
   shown as an exhibit. Ruth can accept the visit and Edith can make a
   place for her without changing a single piece of the case.
+
+## Physical scope: the cot, bogie, and relief grille
+
+Beyond Zork's trench can show one thing, let you put in another, and
+still prevent reaching something inside while the horse lies across it.
+Ordinary Zork dispatch already offers a container hook. Use it for that
+distinction rather than replacing examination or printing a warning
+after an unrelated action has succeeded.
+
+- Meridian's cot literally occupies the hatch and can carry the player;
+  rolling it back reverses the block, and taking the wheel through
+  another verb cannot bypass it. A real door joins the river route only
+  after the relay releases the ordinary stairs. In this test, southeast
+  also exposed an engine bug: a direction property number equaled the
+  pronoun object ID. Now movement bypasses object pronoun substitution;
+  directions and pronouns both have ordinary native tests.
+- The Station's original wagon lowers and raises a drawbar with a real
+  sling. Its cloth can be seen first, carried later, and handed to Venn
+  without changing evidence or the berth.
+- In Broadcast, a package visible behind a grille belongs to the store on
+  the other side. Two physical routes reach it. Bess and Len want
+  different things from the same parcel, and the player can choose what
+  to carry through the relief shelter without changing the case.
+- Pocket's working kitchen and stitching room can use the same warm air.
+  Their tasks overlap without advancing each other for free. The fork
+  can favor either or share; the player can read the actual results in
+  both old rooms.
+
+The [current parser census](ADVENTURE-CATALOG-QA.md) distinguishes
+declared objects from those exercised with custom responses. Room counts
+are approaching the reference; density of independent processes and
+alternate verbs still has more headroom than map size.

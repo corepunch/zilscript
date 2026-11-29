@@ -86,3 +86,7 @@
 
 <ROUTINE V-MD-SNAG ()
  <TELL "You can't get a useful hold on " THE ,PRSO " with " THE ,PRSI ,PERIOD>>
+
+<ROUTINE V-MD-MOUNT ()
+ <PERFORM ,V?BOARD ,PRSO>
+ <RTRUE>>

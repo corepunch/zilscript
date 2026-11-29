@@ -12,7 +12,7 @@
  (DESC "Meridian Bridge")
  (SOUTH TO DISPATCH)
  (EAST TO RELAY IF RESCUED ELSE "Not while the passengers are hanging over the river. Rescue them first.")
- (DOWN "The crew has the riverbank. The passengers need you up here.")
+ (DOWN TO MD-FOIL-LANDING IF RESCUED ELSE "The crew has the riverbank. The passengers need you up here.")
  (WEST TO MD-RIVER-STAIRS IF MD-RELAY ELSE "Ask the relay console to clear the river stairs first.")>
 
 <ROOM RELAY (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR) (ACTION RELAY-F)
@@ -24,10 +24,12 @@
 
 ;"Riverbank."
 <ROOM MD-RIVER-STAIRS (IN ROOMS) (DESC "River Stairs") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water carries a paper cup across the bottom step. Look at the flood gauge to see how high it has come. The bridge is east, the quay west and the floodgate yard north. Down, under the stairs, you can reach the tide arcade.")
+ (GLOBAL MD-UNDERBRIDGE-DOOR)
+ (LDESC "Water carries a paper cup across the bottom step. Look at the flood gauge to see how high it has come. The bridge is east, the quay west and the floodgate yard north. Down, under the stairs, you can reach the tide arcade. A small door east of the quay steps leads southeast beneath the bridge.")
  (EAST TO BRIDGE)
  (WEST TO MD-QUAY)
  (NORTH TO MD-FLOOD-YARD)
+ (SE TO MD-HANDWHEEL-ARCH IF MD-UNDERBRIDGE-OPEN ELSE "The heavy underbridge door is still held from the far side.")
  (DOWN TO MD-X-TIDE-ARCADE)>
 
 <ROOM MD-FLOOD-YARD (IN ROOMS) (DESC "Floodgate Yard") (FLAGS RLANDBIT ONBIT)
@@ -484,7 +486,9 @@
         <COND (,RESCUED <MSG-BRIDGE-LOOK-RESCUED>)
               (T <MSG-BRIDGE-LOOK-HANGING>)>
         <MSG-BRIDGE-STRAP>
-        <MSG-BRIDGE-LOOK-END>)>>
+        <MSG-BRIDGE-LOOK-END>
+        <COND (,RESCUED <TELL "You can go down the crew's stair under the bridge." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE RELAY-F (RARG)
  <COND (<EQUAL? .RARG ,M-BEG> <ROOM-BEG>)
@@ -767,3 +771,76 @@
         <RTRUE>)
        (<EQUAL? .CONTEXT ,M-ENTER>
         <MD-START-DRIFT> <RFALSE>)>>
+
+;"The dry way below the bridge. It never bypasses clearing the relay."
+<ROOM MD-FOIL-LANDING (IN ROOMS) (DESC "Foil Landing") (FLAGS RLANDBIT ONBIT)
+ (UP TO BRIDGE) (EAST TO MD-HANDOVER-PORCH)
+ (LDESC "Here the storm is mostly a sound over your head. A used square of foil is tucked under the lowest rung so it won't blow away. The bridge is up; the handover porch is east.")>
+
+<ROOM MD-HANDOVER-PORCH (IN ROOMS) (DESC "Handover Porch") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-FOIL-LANDING) (NORTH TO MD-COT-ROOM) (SOUTH TO MD-SILL-BALCONY)
+ (LDESC "One side of the porch has been used for names, the other for wet coats. Someone has wiped the chalk clean for whoever comes after you. The cot room is north, the sill balcony south and Foil Landing west.")>
+
+<ROOM MD-COT-ROOM (IN ROOMS) (DESC "Cot Room") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-WOOL-STORE) (EAST TO MD-PUMP-SHELF) (SOUTH TO MD-HANDOVER-PORCH)
+ (ACTION MD-COT-LOOK-F)>
+
+<ROOM MD-WOOL-STORE (IN ROOMS) (DESC "Wool Store") (FLAGS RLANDBIT ONBIT)
+ (EAST TO MD-COT-ROOM) (NORTH TO MD-NARROW-STEPS)
+ (LDESC "Blankets are folded with their rough edges in so a stranger can pull one out without sorting the pile. The cot room is east. Narrow steps rise toward the old knee wall north.")>
+
+<ROOM MD-NARROW-STEPS (IN ROOMS) (DESC "Narrow Steps") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-WOOL-STORE) (SE TO MD-PUMP-SHELF) (NORTH TO MD-TRESTLE-NOOK)
+ (LDESC "In the narrowest spot, a pair of white shoeprints faces both ways. Someone has made a place to turn around. Wool Store is south, the pump shelf southeast and the trestle nook north.")>
+
+<ROOM MD-PUMP-SHELF (IN ROOMS) (DESC "Pump Shelf") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-COT-ROOM) (NW TO MD-NARROW-STEPS)
+ (NORTH TO MD-VALVE-PORCH)
+ (LDESC "The pump is built into the underside of the bridge here. Beside it is half a pencil tied to a grease card. The cot room is west, the narrow steps northwest and the valve porch north.")>
+
+<ROOM MD-SILL-BALCONY (IN ROOMS) (DESC "Sill Balcony") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO MD-HANDOVER-PORCH) (EAST TO MD-REFLECTION-RUN)
+ (LDESC "The line of the old wall is low enough for a child to see over. A bright square has been fastened where a hand would touch first. Handover Porch is north and the reflection run east.")>
+
+<ROOM MD-REFLECTION-RUN (IN ROOMS) (DESC "Reflection Run") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-SILL-BALCONY) (NORTH TO MD-CANVAS-WALL)
+ (LDESC "Water throws bands of light onto the underside of the span. As you walk they break on a slate set flat against the wall. The sill balcony is west; the canvas wall begins north.")>
+
+<ROOM MD-CANVAS-WALL (IN ROOMS) (DESC "Canvas Wall") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-REFLECTION-RUN) (WEST TO MD-VALVE-PORCH) (NW TO MD-BOOT-END)
+ (LDESC "A hanging canvas takes some of the wind out of the passage. You can see someone thought to sew a high handhold and then came back to sew a low one. The valve porch is west, the reflection run south and Boot End northwest.")>
+
+<ROOM MD-VALVE-PORCH (IN ROOMS) (DESC "Valve Porch") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-PUMP-SHELF) (EAST TO MD-CANVAS-WALL) (NORTH TO MD-BOOT-END)
+ (LDESC "The lower valve has spent its life in one position. Someone painted the stem white to be sure it stayed there. The pump shelf is south, the canvas wall east and Boot End north.")>
+
+<ROOM MD-BOOT-END (IN ROOMS) (DESC "Boot End") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-VALVE-PORCH) (SE TO MD-CANVAS-WALL) (WEST TO MD-TRESTLE-NOOK)
+ (EAST TO MD-HANDWHEEL-ARCH)
+ (LDESC "Many pairs of boots have left wet outlines on the boards. A single dry print shows where someone stopped just before the low doorway. The valve porch is south, the canvas wall southeast, the trestle nook west and the handwheel arch east.")>
+
+<ROOM MD-TRESTLE-NOOK (IN ROOMS) (DESC "Trestle Nook") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-NARROW-STEPS) (EAST TO MD-BOOT-END)
+ (LDESC "One of the bridge legs divides the room neatly in two; the bench has room on both sides. Here the water under the span sounds farther away than it is. Narrow Steps is south and Boot End east.")>
+
+<ROOM MD-HANDWHEEL-ARCH (IN ROOMS) (DESC "Handwheel Arch") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-BOOT-END)
+ (NW TO MD-RIVER-STAIRS IF MD-UNDERBRIDGE-OPEN ELSE "The dry escape still has its bar across. Read the square stem if you're looking for the release.")
+ (ACTION MD-HANDWHEEL-LOOK-F)>
+
+<ROUTINE MD-HANDWHEEL-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <COND (,MD-UNDERBRIDGE-OPEN
+               <TELL "The underbridge door is held open against the wall. Through it you can see the river stairs northwest. ">)
+              (T <TELL "A barred door keeps the route closed toward River Stairs northwest. ">)>
+        <TELL "A square stem comes through at knee height, in a circle someone scrubbed with a rag. Boot End is west." CR>
+        <RTRUE>)>>
+
+<ROUTINE MD-COT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A rescue cot stands on old railway casters. In the floor nearby is a recessed hatch. ">
+        <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL> <TELL "The cot is parked across the recess. ">)
+              (T <TELL "The cot is out of the way and you can see all of the recessed hatch. ">)>
+        <COND (<IN? ,WINNER ,MD-RESCUE-COT>
+               <TELL "The canvas takes your weight. You are on the cot, not on the floor. ">)>
+        <TELL "Wool Store is west, the pump shelf east, and the handover porch south." CR> <RTRUE>)>>

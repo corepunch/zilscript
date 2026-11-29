@@ -174,19 +174,21 @@
 	<SET OA ,PRSA>
 	<SET OO ,PRSO>
 	<SET OI ,PRSI>
-	<COND (<AND <EQUAL? ,IT .I .O>
-		    <NOT <ACCESSIBLE? ,P-IT-OBJECT>>>
-	       <TELL "I don't see what you are referring to." CR>
-	       <RFATAL>)>
-	<COND (<==? .O ,IT> <SET O ,P-IT-OBJECT>)>
-	<COND (<==? .I ,IT> <SET I ,P-IT-OBJECT>)>
-	<COND (<AND <EQUAL? ,HIM-OR-HER .I .O>
-		    <OR <NOT ,P-HIM-OR-HER> <NOT <ACCESSIBLE? ,P-HIM-OR-HER>>>>
-	       <TELL "I don't see who you are referring to." CR>
-	       <RFATAL>)>
-	<COND (<==? .O ,HIM-OR-HER> <SET O ,P-HIM-OR-HER>)>
-	<COND (<==? .I ,HIM-OR-HER> <SET I ,P-HIM-OR-HER>)>
+	;"A WALK operand is a direction property number, not an object.
+	  Both occupy small integers: NW and SE can alias IT or HIM-OR-HER."
 	<COND (<NOT <EQUAL? .A ,V?WALK>>
+	       <COND (<AND <EQUAL? ,IT .I .O>
+			   <NOT <ACCESSIBLE? ,P-IT-OBJECT>>>
+		      <TELL "I don't see what you are referring to." CR>
+		      <RFATAL>)
+		     (<AND <EQUAL? ,HIM-OR-HER .I .O>
+			   <OR <NOT ,P-HIM-OR-HER> <NOT <ACCESSIBLE? ,P-HIM-OR-HER>>>>
+		      <TELL "I don't see who you are referring to." CR>
+		      <RFATAL>)>
+	       <COND (<==? .O ,IT> <SET O ,P-IT-OBJECT>)>
+	       <COND (<==? .I ,IT> <SET I ,P-IT-OBJECT>)>
+	       <COND (<==? .O ,HIM-OR-HER> <SET O ,P-HIM-OR-HER>)>
+	       <COND (<==? .I ,HIM-OR-HER> <SET I ,P-HIM-OR-HER>)>
 	       <COND (<AND .O <FSET? .O ,ACTORBIT> <NOT <EQUAL? .O ,ME ,ADVENTURER ,WINNER>>>
 		      <SETG P-HIM-OR-HER .O>)
 		     (<AND .I <FSET? .I ,ACTORBIT> <NOT <EQUAL? .I ,ME ,ADVENTURER ,WINNER>>>

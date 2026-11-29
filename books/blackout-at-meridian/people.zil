@@ -226,3 +226,17 @@
                <TELL "He puts his palms up. “Keep it as high as you can. The arm by the pier stone is high enough.”" CR>)
               (T
                <TELL "Nabil finds the faded blue thread without turning the cloth over. “Your ferry's night pennant. White for standing room; blue for seated. It's been darned since I was the one allowed to tie it.”" CR>)>)>>
+
+<OBJECT MD-YELLOW-BOY (IN MD-HANDOVER-PORCH) (DESC "boy in the yellow raincoat")
+ (SYNONYM BOY CHILD PASSENGER) (ADJECTIVE YELLOW SMALL)
+ (FLAGS ACTORBIT) (ACTION MD-YELLOW-BOY-F)>
+<ROUTINE MD-YELLOW-BOY-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-YELLOW-BOY> <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? MD-SHOW>>
+        <TELL "He peers through the red circle. “Is that what opens the low door? The first step there is nearly at my height. I can help someone see over it.”" CR>)
+       (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? EXAMINE>>
+        <TELL "The raincoat's wet sleeves reach right past his fingers. It's the same boy who waited until both boots were on the ground before he let go." CR>)
+       (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? TELL HELLO LISTEN>>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <COND (,MD-UNDERBRIDGE-OPEN
+               <TELL "He leans in the doorway, looking across instead of down. “Somebody has to show them the low handhold. I'll stay till the last person knows.”" CR>)
+              (T <TELL "He finds the end of one sleeve and pushes his hand through. “Everyone keeps saying ‘hold my hand.’ Can I ask them to hold mine?”" CR>)>)>>
