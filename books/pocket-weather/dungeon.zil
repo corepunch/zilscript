@@ -343,8 +343,8 @@
  (WEST TO PW-VANE-NEEDLEHOUSE) (SOUTH TO PW-KITE-LOFT)>
 
 <ROOM PW-KITE-LOFT (IN ROOMS) (DESC "Kite Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "Frayed tails brush your neck as you pass beneath the rack. The orange bridle is the only one tied loosely enough to release in a hurry. Paths lead north to Skylight Turn and west to Roof Signal Desk.")
- (NORTH TO PW-SKYLIGHT-TURN) (WEST TO PW-ROOF-SIGNAL-DESK)>
+ (LDESC "Frayed tails brush your neck as you pass beneath the rack. The orange bridle is the only one tied loosely enough to release in a hurry. Paths lead north to Skylight Turn, west to Roof Signal Desk, and east to the Kite Ledge. Below the rack, a folded ladder needs someone to hold its bridle open.")
+ (NORTH TO PW-SKYLIGHT-TURN) (WEST TO PW-ROOF-SIGNAL-DESK) (EAST TO PW-KITE-LEDGE) (DOWN PER PW-BRIDLE-DOWN) (GLOBAL PW-RACK-LADDER)>
 
 <ROOM PW-ROOF-SIGNAL-DESK (IN ROOMS) (DESC "Roof Signal Desk") (FLAGS RLANDBIT ONBIT)
  (LDESC "The desk's weatherproof paper curls only at the left edge. A green stamp sits in its own shallow cup. Paths lead east to Kite Loft, north to Gutter Crown, and south to Gull Step.")
@@ -597,7 +597,7 @@
 
 <OBJECT PW-ORANGE-BRIDLE (IN PW-KITE-LOFT) (DESC "orange bridle")
  (SYNONYM BRIDLE HARNESS LOOP) (ADJECTIVE ORANGE)
- (FLAGS NDESCBIT) (INTERACTIONS "pull") (ACTION PW-ORANGE-BRIDLE-F)>
+ (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT) (CAPACITY 12) (INTERACTIONS "pull") (ACTION PW-ORANGE-BRIDLE-F)>
 
 <OBJECT PW-GREEN-STAMP (IN PW-ROOF-SIGNAL-DESK) (DESC "green stamp")
  (SYNONYM DIE SEAL STAMP) (ADJECTIVE GREEN)
@@ -968,3 +968,66 @@
 <OBJECT PW-WORK-THIMBLE (IN PW-DARNING-SHELF) (DESC "blue working thimble")
  (SYNONYM THIMBLE CAP) (ADJECTIVE BLUE WORK WORKING OLD)
  (FLAGS TAKEBIT INVISIBLE) (INTERACTIONS "PUT-ON:PW-CHIMNEY-WIRE;SHOW:PW-NERI;GIVE:PW-NERI") (ACTION PW-WORK-THIMBLE-F)>
+
+;"An independent run of wind along the old kite rack."
+
+;"Declare the local-global before the late world entries: GLOBAL holds byte-sized IDs."
+<OBJECT PW-RACK-LADDER (IN LOCAL-GLOBALS) (DESC "rack ladder")
+ (SYNONYM LADDER RUNGS) (ADJECTIVE FOLDED RACK)
+ (FLAGS CLIMBBIT NDESCBIT) (ACTION PW-RACK-LADDER-F)>
+
+<ROOM PW-KITE-LEDGE (IN ROOMS) (DESC "Kite Ledge") (FLAGS RLANDBIT ONBIT)
+ (WEST TO PW-KITE-LOFT) (EAST TO PW-HOOK-RAILING) (NORTH TO PW-BREAD-TIN-ROOF) (DOWN TO PW-RAFTER-RUN)
+ (ACTION PW-KITE-LEDGE-F)>
+
+<ROOM PW-HOOK-RAILING (IN ROOMS) (DESC "Snag Railing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "From this side of the ledge the ironwork is low enough to reach. The line slopes east toward a tin flute. Over your shoulder, the Kite Ledge is west.")
+ (WEST TO PW-KITE-LEDGE) (EAST TO PW-TIN-FLUTE)>
+
+<ROOM PW-BREAD-TIN-ROOF (IN ROOMS) (DESC "Bread-Tin Roof") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Moss is setting tiny shutters out to dry on a bread tin. They tap an uneven tune in the wind. The Kite Ledge is south and Saddle Corner is east.")
+ (SOUTH TO PW-KITE-LEDGE) (EAST TO PW-SADDLE-CORNER) (GLOBAL FORECAST)>
+
+<ROOM PW-SADDLE-CORNER (IN ROOMS) (DESC "Saddle Corner") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Where two runs of tiles meet, a leaning board can block the line down to the rafters. The Bread-Tin Roof is west and Tin Flute is south.")
+ (WEST TO PW-BREAD-TIN-ROOF) (SOUTH TO PW-TIN-FLUTE)>
+
+<ROOM PW-TIN-FLUTE (IN ROOMS) (DESC "Tin Flute") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The rack line draws across a slit in the chimney tin, where it can be seen through a grille but not reached. Go west to the low railing, north toward the saddle, or south to the catching bench.")
+ (WEST TO PW-HOOK-RAILING) (NORTH TO PW-SADDLE-CORNER) (SOUTH TO PW-CATCH-BENCH)>
+
+<ROOM PW-CATCH-BENCH (IN ROOMS) (DESC "Catch Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A sagging lamp sling hangs above the bench. A stone lip turns anything larger toward the rafters. Tin Flute is north and the path runs west beneath the rack.")
+ (NORTH TO PW-TIN-FLUTE) (WEST TO PW-RAFTER-RUN)>
+
+<ROOM PW-RAFTER-RUN (IN ROOMS) (DESC "Rafter Run") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A ladder hangs from the kite loft above an unpainted rafter. It reaches the ground only when someone holds the loft’s orange bridle open. A low stair north reaches the exposed ledge, and the lamp sling is east.")
+ (NORTH TO PW-KITE-LEDGE) (EAST TO PW-CATCH-BENCH) (UP PER PW-BRIDLE-UP) (GLOBAL PW-RACK-LADDER)>
+
+<OBJECT PW-HOOK-GLINT (IN PW-KITE-LEDGE) (DESC "distant brass hook")
+ (SYNONYM HOOK GLINT) (ADJECTIVE DISTANT BRASS) (FLAGS NDESCBIT) (ACTION PW-HOOK-GLINT-F)>
+
+<OBJECT PW-SNAG-POST (IN PW-HOOK-RAILING) (DESC "low iron post")
+ (SYNONYM POST RAILING) (ADJECTIVE LOW IRON) (FLAGS NDESCBIT) (ACTION PW-SNAG-POST-F)>
+
+<OBJECT PW-BRASS-HOOK (IN PW-HOOK-RAILING) (DESC "small brass hook")
+ (SYNONYM HOOK CLIP) (ADJECTIVE SMALL BRASS KITE) (FLAGS TAKEBIT)
+ (INTERACTIONS "PUT-ON:PW-ORANGE-BRIDLE;SHOW:PW-MOSS") (ACTION PW-BRASS-HOOK-F)>
+
+<OBJECT PW-MOSS (IN PW-BREAD-TIN-ROOF) (DESC "Moss")
+ (SYNONYM MOSS KITEMAKER) (FLAGS NDESCBIT ACTORBIT) (INTERACTIONS "SHOW:PW-BRASS-HOOK") (ACTION PW-MOSS-F)>
+
+<OBJECT PW-DRYING-SHUTTERS (IN PW-BREAD-TIN-ROOF) (DESC "drying shutters")
+ (SYNONYM SHUTTERS SLATS) (ADJECTIVE DRYING TINY) (FLAGS PLURALBIT NDESCBIT) (ACTION PW-DRYING-SHUTTERS-F)>
+
+<OBJECT PW-LEANING-BOARD (IN PW-SADDLE-CORNER) (DESC "leaning board")
+ (SYNONYM BOARD DEFLECTOR) (ADJECTIVE LEANING) (FLAGS NDESCBIT) (ACTION PW-LEANING-BOARD-F)>
+
+<OBJECT PW-FLUTE-GRILLE (IN PW-TIN-FLUTE) (DESC "slit grille")
+ (SYNONYM GRILLE SLIT) (ADJECTIVE SLIT TIN) (FLAGS NDESCBIT) (ACTION PW-FLUTE-GRILLE-F)>
+
+<OBJECT PW-LAMP-SLING (IN PW-CATCH-BENCH) (DESC "lamp sling")
+ (SYNONYM SLING BAG POUCH) (ADJECTIVE LAMP SAGGING) (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 15) (ACTION PW-LAMP-SLING-F)>
+
+<OBJECT PW-BARE-RAFTER (IN PW-RAFTER-RUN) (DESC "bare rafter")
+ (SYNONYM RAFTER BEAM) (ADJECTIVE BARE UNPAINTED) (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 15) (ACTION PW-BARE-RAFTER-F)>

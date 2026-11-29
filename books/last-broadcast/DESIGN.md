@@ -117,3 +117,24 @@ seam while keeping it in hand; only handing it over lets him test the
 cuff himself. A change in his speech and wearing the real garment
 acknowledge the work. The existing rooms, culprit
 and public accounting ending do not change.
+
+### The storm warehouse
+
+The old shoreline gets an alternate passage: east from Coil Steps to
+the sorting bay and north from Net Arch to Fisherman's Turn. The stairs
+always connect the two halves. The faster way across the cut is a real
+board, not an unlocked abstract route.
+
+The striped board at Runnel Lip floats away from the dry edge in two
+visible stages. Take it promptly, pull it to dry paving with the reach
+hook once your arm will not reach, or find the same board at the
+downstream strainer. The hinged frame there opens by hand, so missing
+the whole drift, leaving the hook behind or carrying too much cannot
+lose the board. Once you set it into either red socket, both banks are
+walkable (including CROSS GAP); the bank with the lifting slot is
+where you remove it again.
+Going around by the stairs works even if somebody lifts the board.
+
+The sorting tally is a working instruction, not a clue to a suspect.
+The changes are to reach, position and travel only. No new case fact
+appears because the player crossed the board.

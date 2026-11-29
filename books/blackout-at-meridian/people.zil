@@ -193,3 +193,23 @@
               (<VERB? MD-SHOW>
                <TELL "Mina measures the handle against her fist without taking it. “Will they still hear me when I say wait?”" CR>)
               (T <MD-HANG-PRACTICE-BELL>)>)>>
+
+<OBJECT MD-NABIL (IN MD-TURN-ARCH) (DESC "Nabil")
+ (SYNONYM NABIL WARDEN) (ADJECTIVE RIVER)
+ (FLAGS ACTORBIT ARTICLEBIT) (ACTION MD-NABIL-F)>
+
+<ROUTINE MD-NABIL-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-NABIL> <VERB? EXAMINE>>
+        <TELL "There is a patch of dry dust at the knee of Nabil's trousers. Wherever the flood has reached, he has found a place to kneel and look it in the eye." CR>)
+       (<AND <EQUAL? ,PRSO ,MD-NABIL> <VERB? TELL HELLO>>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <COND (,MD-LOW-WALK-OPEN
+               <TELL "“It'll stay open,” says Nabil. “I checked the far step myself. Leave the pennant if you can; from the water you can't see a gate.”" CR>)
+              (T
+               <TELL "He points at the white pier stone. “I can see a pennant on the signal arm from here. If I see someone needs the walk, I'll check the step and open it.”" CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-RIVER-PENNANT> <EQUAL? ,PRSI ,MD-NABIL>
+             <VERB? MD-SHOW GIVE>>
+        <COND (<VERB? GIVE>
+               <TELL "He puts his palms up. “Keep it as high as you can. The arm by the pier stone is high enough.”" CR>)
+              (T
+               <TELL "Nabil finds the faded blue thread without turning the cloth over. “Your ferry's night pennant. White for standing room; blue for seated. It's been darned since I was the one allowed to tie it.”" CR>)>)>>

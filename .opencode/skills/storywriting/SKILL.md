@@ -46,7 +46,9 @@ supports tests of many different player theories.
 Run `lua5.4 scripts/audit-book-depth.lua` to compare raw source with the
 reference's **128 declared rooms, 308 objects, 1,185 synonyms, 492 adjectives
 and 1,077 routines**. Read the [definitions and staged bands](../../../docs/BEYOND-ZORK-DEPTH-BASELINE.md)
-before comparing counts and record actual story evidence alongside them.
+before comparing counts and record actual story evidence alongside them. If a large title hits a byte-sized object/exit error,
+follow the [verified declaration order](../../../docs/BEYOND-ZORK-FOUR-BOOK-PLAN.md#a-loader-limit-not-an-adventure-size-limit)
+before changing the engine or replacing normal exits with routines.
 Use the [four-book plan](../../../docs/BEYOND-ZORK-FOUR-BOOK-PLAN.md) for the
 current priority books' distinct story and world targets.
 

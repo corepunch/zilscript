@@ -1,7 +1,7 @@
 The Station at Minus One
 ========================
 
-95 playable rooms; 116 objects exercised through the parser (98 with two or more verbs).
+104 playable rooms; 125 objects exercised through the parser (100 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -383,7 +383,7 @@ Heater Sump
 > south
 Below the crossing a shallow iron pan catches a fan of meltwater. The sump plug is a
 heavy handle with a soft leather seal. Ways lead north to Ice Bridge and south to
-Heater Manifold.
+Heater Manifold. A dry ladder goes down to the thaw cisterns.
 
 > examine sump plug
 The handle also throws the drainage bypass, keeping the walking path from icing over.
@@ -403,7 +403,8 @@ Runoff Walk
 ~~~~~~~~~~~
 > east
 Sheets of ice stack against the curve of a retaining wall. A scoop of blue grit rests
-on its lip. Ways lead west to Heater Manifold and south to Warming Screen.
+on its lip. Ways lead west to Heater Manifold and south to Warming Screen. A lower
+plate runs down to the cisterns when the water is out of the way.
 
 > examine blue scoop
 Blue grit marks a walking path intended to refreeze under someone else's feet; it
@@ -1143,6 +1144,84 @@ The wheels clatter past the open catch and drop onto the lower return rail.
 Not much more than two cleats and four wheels; the near rim is bent. Between the
 cleats: the flannel sleeve.
 
+Warm Pipe Landing
+~~~~~~~~~~~~~~~~~
+> down
+A fat copper drum takes the ladder's bottom rung out of the cold. Near your shoe a
+thin rail slopes in the same direction as the running water. The ladder goes up to
+Heater Sump; Inlet Walk is north and the Tally Cavity east.
+
+Inlet Walk
+~~~~~~~~~~
+> north
+A thumb-wide eddy curls back toward the dry stone. A birch float knocks gently against
+the same place, close enough to pick up. Warm Pipe Landing is south, Spill Lip north
+and Gauge Cut east.
+
+Tally Cavity
+~~~~~~~~~~~~
+> east
+The little tunnel runs behind an old tally plate. Only half the writing faces the
+person who can reach it. The landing is west, Gauge Cut north and Skin Bridge east.
+
+> read tally plate
+The lines give a sequence: TEST TAP TO OUTWARD, THEN OPEN DRAIN SPINDLE. Underneath,
+in a much smaller stamp: TAKE THE KEY BACK WITH YOU.
+
+Gauge Cut
+~~~~~~~~~
+> north
+A test tap sticks out from a round brown ring on the wall. Whoever drew the ring has
+left the bottom of it open. Inlet Walk is west, the Tally Cavity south, the Tide Steps
+east and Recovery Net north.
+
+Recovery Net
+~~~~~~~~~~~~
+> north
+A bent wicker net reaches over the place where the water leaves its lightest things.
+The birch float lies in the nearest bend, out of the stream. Spill Lip is west, Gauge
+Cut south and the Trap Room east.
+
+> look in net
+The nearest bend has kept the birch float, lying with its fork toward you.
+
+Spill Lip
+~~~~~~~~~
+> north
+The spill screen has been riveted into the stone below the lip. Inlet Walk is south
+and the Recovery Net is east.
+
+> look under spill screen
+The outer bars are dry where the floor leaves them. Their inside faces shine with
+hard, shallow water.
+
+Something pale rides the fall. The birch float is still visible through the bars.
+
+Trap Room
+~~~~~~~~~
+> east
+An iron drain spindle points back into the hill, instead of down. Beside it a fork in
+the floor channel keeps the heater water away from the lower walk. Recovery Net is
+west and Tide Steps south.
+
+> listen to forked channel
+Two notes used to knock against each other here. Now the open arm lets the water away
+and leaves the heater quiet.
+
+Tide Steps
+~~~~~~~~~~
+> south
+The stone steps go past a row of pegs. The lowest peg has been tied in twice, as if
+someone expected a little hand to pull on it. Gauge Cut is west, Skin Bridge south and
+the Trap Room north.
+
+Skin Bridge
+~~~~~~~~~~~
+> south
+A paddle-shaped plate reaches up toward Runoff Walk. Grey water covers its ribs until
+they meet the far wall. The Tally Cavity is west, Tide Steps north and the plate goes
+up when dry.
+
 Footstep Passage
 ~~~~~~~~~~~~~~~~
 > down
@@ -1207,5 +1286,6 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_overheard.lua
   books/station-minus-one/test/test_walkthrough_reader.lua
   books/station-minus-one/test/test_walkthrough_relief_line.lua
+  books/station-minus-one/test/test_walkthrough_thaw_cisterns.lua
   books/station-minus-one/test/test_walkthrough_ticket_record.lua
   books/station-minus-one/test/test_walkthrough_venn_claim.lua

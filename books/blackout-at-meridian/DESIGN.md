@@ -2,7 +2,7 @@
 
 The hero's first night becomes a rescue across a city that already knows
 how to look after itself. The hero brings people and routes back into contact.
-The city has 89 reachable rooms. The major rescue route uses 32; the
+The city has 98 reachable rooms. The major rescue route uses 32; the
 rest belong to optional loops. The catalog QA records exercised objects
 separately from declarations and explores every optional district.
 
@@ -134,3 +134,20 @@ still speak after it. GIVE then puts the bell on its low hook, where it can
 be rung without being picked up; the pad can be removed and put back. The
 city ending only adds Mina's moment if the bell remains fitted and hung.
 Both ordinary clinic routes and the city ending remain open without a visit.
+
+## The flood-rail walk
+
+Nine connected rooms fill in the strip beside Eel Steps and Sluice
+Kitchen. From the reach gallery a real white pennant can be seen
+beyond reach. The willow crook can recover it from the gallery or
+counterpool, but the visit is not timed against the player: the current
+carries the same cloth through the outlet to a dry wire basket and
+leaves it there. An early snag and a late walk reach the same scene.
+
+Nabil recognizes the repair in the flag when it is shown to him; a
+handed flag would be too low for that purpose. Hanging it on the signal
+arm gets the low gate looked at. Removing it too early cancels the
+signal. Once Nabil has tested the step and latched the gate open, the
+route stays usable both ways. The city coda follows the flag only when
+it remains up, where someone on the water can actually see it. The
+ordinary city rescue does not depend on the walk or the flag.

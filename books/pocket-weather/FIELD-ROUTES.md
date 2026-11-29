@@ -1,6 +1,6 @@
 # Bureau Field Routes
 
-75 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+82 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
 
 The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
 
@@ -17,6 +17,21 @@ Enter from `ROOKERY` by `up`.
 - 2. Vane Needlehouse: `turn double pointer`.
 
 - 4. Roof Signal Desk: `press green stamp`.
+
+### The kite rack’s brass hook
+
+Head east from Kite Loft to see something bright on the old rack line. You
+can see the hook from the ledge without being able to touch it. The low
+railing east is the quick approach; lingering lets the hook slip behind
+the chimney grille. If that happens, check the bare rafter below the rack.
+Pushing the leaning board at Saddle Corner before the hook drops sends it
+to the lamp sling instead. Both places can be reached on foot.
+
+The same hook opens a shortcut in familiar territory: put it on the loft’s
+orange bridle to keep the rack ladder down, then climb it to the rafters.
+Removing the hook folds the ladder again; the shallow steps are always
+open. Moss notices the hook and the change it makes, but you can find and
+use it without speaking to anyone.
 
 ### Shade Walk
 

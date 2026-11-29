@@ -27,6 +27,8 @@
  <COND (<AND <IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
              <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
         <TELL "In the clinic, Mina gives her little bell one low note. Two people put down what they are doing and walk to the landing. Nobody runs. She waits until they see her." CR>)>
+ <COND (<AND ,MD-LOW-WALK-OPEN <IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM>>
+        <TELL "Nabil leads the last two people along the low walk. One stops where the pennant knocks at the pier. The other puts a hand in the small of his back until he moves." CR>)>
  <TELL "From the Heights, the two roofs answer each other one last time. The whole skyline comes back a window at a time." CR CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
@@ -123,4 +125,42 @@
  <COND (<EQUAL? ,HERE ,MD-BELL-BENCH ,MD-RAMP-GALLERY>
         <TELL CR "Edda tests the ramp with the flat of her boot. “I'll wait by the curtain. If you find a note we can bear, try it there.” She takes the turn slowly, leaving the bench empty." CR>
         <RTRUE>)
+       (T <RFALSE>)>>
+
+<ROUTINE MD-START-DRIFT ()
+ <COND (<AND <NOT ,MD-PENNANT-STARTED> <IN? ,MD-RIVER-PENNANT ,MD-RIVER-CHANNEL>>
+        <SETG MD-PENNANT-STARTED T>
+        <ENABLE <QUEUE I-MD-PENNANT-DRIFT 5>>)>>
+
+<ROUTINE I-MD-PENNANT-DRIFT ()
+ <COND (<IN? ,MD-RIVER-PENNANT ,MD-RIVER-CHANNEL>
+        <MOVE ,MD-RIVER-PENNANT ,MD-EDDY-VIEW>
+        <QUEUE I-MD-PENNANT-DRIFT 5>
+        <COND (<EQUAL? ,HERE ,MD-REACH-GALLERY>
+               <TELL CR "One wet corner of the white pennant slips free. A little tug from the current takes it under the wall, toward the counterpool." CR> <RTRUE>)
+              (<EQUAL? ,HERE ,MD-COUNTERPOOL>
+               <TELL CR "The white pennant comes round the corner, pointed end first, and circles in the counterpool." CR> <RTRUE>)>
+        <RFALSE>)
+       (<IN? ,MD-RIVER-PENNANT ,MD-EDDY-VIEW>
+        <MOVE ,MD-RIVER-PENNANT ,MD-SILT-BASKET>
+        <DISABLE <INT I-MD-PENNANT-DRIFT>>
+        <COND (<EQUAL? ,HERE ,MD-COUNTERPOOL>
+               <TELL CR "The little current lets go. The fabric goes through the outlet toward the wire basket off the pier." CR> <RTRUE>)
+              (<EQUAL? ,HERE ,MD-BASKET-PIER>
+               <TELL CR "Water rasps at the bottom of the wire basket. Something white stays behind when the water leaves." CR> <RTRUE>)>
+        <RFALSE>)>
+ <DISABLE <INT I-MD-PENNANT-DRIFT>>
+ <RFALSE>>
+
+<ROUTINE MD-ARM-LOW-WALK ()
+ <COND (<NOT ,MD-LOW-WALK-OPEN>
+        <ENABLE <QUEUE I-MD-LOW-WALK 4>>)>>
+
+<ROUTINE I-MD-LOW-WALK ()
+ <DISABLE <INT I-MD-LOW-WALK>>
+ <COND (<OR ,MD-LOW-WALK-OPEN <NOT <IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM>>> <RFALSE>)>
+ <SETG MD-LOW-WALK-OPEN T>
+ <MOVE ,MD-NABIL ,MD-SIGNAL-APRON>
+ <COND (<EQUAL? ,HERE ,MD-SIGNAL-APRON ,MD-TURN-ARCH>
+        <TELL CR "Nabil sees the white pennant clear the pier stone. The latch knocks against the arch. He comes through the turn gate, walks it once and leaves it open." CR> <RTRUE>)
        (T <RFALSE>)>>

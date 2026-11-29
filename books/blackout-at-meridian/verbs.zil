@@ -82,3 +82,6 @@
 
 <ROUTINE V-MD-SHOW ()
  <TELL CTHE ,PRSI " doesn't know what you want to show about " THE ,PRSO ,PERIOD>>
+
+<ROUTINE V-MD-SNAG ()
+ <TELL "You can't get a useful hold on " THE ,PRSO " with " THE ,PRSI ,PERIOD>>

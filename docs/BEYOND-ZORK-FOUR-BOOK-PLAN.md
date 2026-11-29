@@ -74,3 +74,53 @@ reply, a named object was not actually in parser scope, and a character
 described handling something still installed elsewhere. The fixes
 assert the player's real input and the resulting state, not merely
 that a routine can be called directly.
+
+## A loader limit, not an adventure size limit
+
+The scale test builds and plays a generated package of **128 ordinary
+rooms and 308 fixtures** without adding engine code. It traverses every
+declarative exit and examines, picks up, carries and drops a fixture
+with an ID above 255. It does not say the real books have those counts;
+it proves ordinary objects can be that numerous with the existing map format.
+
+The current Zork-compatible format still encodes a declarative exit's
+destination and some small relationship properties as one byte. A room,
+door or object named in a room's `GLOBAL` list can hit the ID 255 boundary
+even though a normal item can have a larger ID. Load the shared Zork
+sources before the book's declarations; in the appropriate role file,
+declare rooms and objects referenced by byte fields before ordinary props.
+In single-file Zork-style books that means keeping room declarations early
+in `dungeon.zil`, not splitting the dungeon. Re-run typed walks and old
+command-history replay after rearranging definitions: raw snapshot layouts
+are versioned separately. Don't replace ordinary exits with opaque routine
+exits to get around an allocation error; the reader shouldn't execute a
+side-effectful exit routine just to decide which direction to offer.
+
+The clock has a different ceiling. The shared Zork table has 180 units
+in six-unit records: 30 distinct routine registrations in one run.
+Disabling a routine stops it but does not release its record. Beyond
+Zork's 100-unit table is four units per record, and its DEQUEUE clears
+an entry for reuse; its 65 named clock targets were not all active
+together. Treat totals in the reference census as authoring observations,
+not a reason to register dozens of clocks. Before approaching 30
+registrations on any route, test the peak on a real playthrough and
+address table reuse explicitly rather than silently relying on it.
+
+## A third comparison: reachability is not visibility
+
+The next district pass checked that visible, reachable and held were
+different states without making a missed chance irreversible. Meridian's
+pennant reaches a dry basket even unattended; it can still signal a
+real crossing. Pocket's brass hook moves between accessible landings and
+then releases an earlier kite bridle. The Station float is the same key
+at either reachable end of its channel and still changes an old pipe's
+echo. Broadcast's board can end up below the warehouse or be laid on a
+real gap; the mystery is still solved through its original evidence.
+The older endings were deliberately re-played rather than inferred.
+
+Related behavior in the next four is not always a clock: a child in
+Borrowed waits for a blank tag to be offered publicly or withdrawn, and
+Bell's child can answer a muted tapping block from across the hollow.
+The Museum's transfer cylinder and Ebb's cork both travel, but their
+destination is deliberately recoverable and the old scene, not the mere
+recovery, supplies the meaning.

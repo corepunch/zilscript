@@ -1179,7 +1179,11 @@
        (<VERB? HELLO>
         <TELL "“Evening.” She pulls the last bit of tape up with both thumbs. “Sorry. It had forty years to get good at sticking.”" CR>)
        (<VERB? TELL>
-        <COND (<EQUAL? ,PRSI ,MS-LOAN-TOPIC ,MS-LOAN-CASE ,MS-EARCAP>
+        <COND (<AND <EQUAL? ,PRSI ,MS-RUN-CYLINDER> <HELD? ,MS-RUN-CYLINDER>>
+               <COND (,MS-TRANSFER-MARKED
+                      <TELL "Mira steadies the cylinder with a knuckle. Her finger stops where the chalk stops. “That's where you put your heel on the Quiet Hall stair. We laid the carpet around it so the person behind you could tell there was someone ahead.” She takes her hand away. “We didn't build it for silence all the way down.”" CR>)
+                     (T <TELL "Mira leaves both hands on the table. “Those lines mean something when they all meet a flat bed. Turning it in the air won't tell you much.”" CR>)>)
+              (<EQUAL? ,PRSI ,MS-LOAN-TOPIC ,MS-LOAN-CASE ,MS-EARCAP>
                <COND (<MS-LOAN-IN-CUSTODY?>
                       <TELL "Mira brushes the last grey crumbs into her palm. “It's home, then. Put a date by that, not a name.” She leaves a clear space on the table for the morning packers." CR>)
                      (T <TELL "Mira turns a scrap of tape so the sticky side won't catch your cuff. “The last loan's in the Fitting Bay. Close the case before you put it in the custody drawer. The gallery only needs to know it came back.”" CR>)>)
@@ -1268,4 +1272,135 @@
        (<VERB? PUSH MOVE SPIN>
         <TELL "The plate is captive on its spring. It won't be made to say RETURNED by someone on this side of the wall." CR>)
        (T <RFALSE>)>
+ <RTRUE>>
+
+;"Transfer run. A single cylinder can fall into either catch or be reloaded."
+
+<GLOBAL MS-RUN-IN-FLIGHT <>>
+<GLOBAL MS-DIVERT-WEST T>
+<GLOBAL MS-TRANSFER-MARKED <>>
+
+<ROUTINE MS-GRILLE-LANDING-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Light from the Quiet Hall falls between the iron bars of a transfer grille. ">
+        <COND (<IN? ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>
+               <TELL "Behind the bars, a small beech cylinder stands on a sprung ledge. You can see its worn rings without touching them. ">)
+              (,MS-RUN-IN-FLIGHT <TELL "The ledge is still trembling. Something is in the run. ">)
+              (T <TELL "There is nothing on the sprung ledge. ">)>
+        <TELL "The Quiet Hall is up; the shaft goes east to Yoke Floor." CR> <RTRUE>)>>
+
+<ROUTINE MS-TRANSFER-GRILLE-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <TELL "The bars are close enough to catch the thick part of a thumb. Along the far wall a shaft leads east to the hand winch." CR> <RTRUE>)
+       (<VERB? OPEN MOVE PUSH>
+        <TELL "The iron is fixed to the wall. You need to lower the ledge from the winch side, not prise the grille open." CR> <RTRUE>)
+       (<VERB? LISTEN>
+        <COND (,MS-RUN-IN-FLIGHT <TELL "A soft ticking goes away from you, down the rails." CR>)
+              (T <TELL "You can hear your own breathing between the bars." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE MS-HAND-WINCH-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The handle goes half a turn before it lowers the ledge into the old transfer run. A worn arrow reads FORK BELOW." CR> <RTRUE>)
+       (<VERB? TURN SPIN MOVE>
+        <COND (,MS-RUN-IN-FLIGHT
+               <TELL "The handle moves under your hand. Another turn would only pull against the moving load." CR>)
+              (<NOT <IN? ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>>
+               <TELL "A loose turn gives the shaft nothing to lower. Put a cylinder in the return slot to try again." CR>)
+              (T <REMOVE ,MS-RUN-CYLINDER>
+                 <SETG MS-RUN-IN-FLIGHT T>
+                 <ENABLE <QUEUE I-MS-TRANSFER-RUN 5>>
+                 <TELL "You lean on the handle. The ledge drops; a wooden edge ticks over the first joint and heads down toward the fork." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE MS-RELOAD-SLOT-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MS-RELOAD-SLOT> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,MS-RUN-CYLINDER>>
+               <TELL "That cannot roll through the slot. Keep hold of it." CR>)
+              (T <MOVE ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>
+                 <TELL "The cylinder rolls just out of reach and knocks once against the sprung ledge behind the grille." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE SEARCH>
+        <TELL "The mouth is a little wider than the transfer cylinder. It leads west and slightly down to the sprung ledge." CR> <RTRUE>)>>
+
+<ROUTINE MS-FORK-LANDING-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A bronze fork tips one rail down and the other up. The current lip points ">
+        <COND (,MS-DIVERT-WEST <TELL "west into the padded felt pocket. ">)
+              (T <TELL "east over the wire basket. ">)>
+        <TELL "Yoke Floor is up to the north. Follow the west branch to Felt Catch or the east one to Dry Basket." CR> <RTRUE>)>>
+
+<ROUTINE MS-FORK-POINT-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Its short handle is polished at both stops. Turning it changes which rail an arriving cylinder will find first." CR> <RTRUE>)
+       (<VERB? TURN SPIN MOVE>
+        <COND (,MS-DIVERT-WEST
+               <SETG MS-DIVERT-WEST <>>
+               <TELL "The bronze point slips east. The next thing down the run will fall into the wire basket." CR>)
+              (T <SETG MS-DIVERT-WEST T>
+                 <TELL "The bronze point slips west. The felt pocket will take the next thing down." CR>)>
+        <RTRUE>)
+       (<VERB? LISTEN>
+        <COND (,MS-RUN-IN-FLIGHT <TELL "The ticking is coming closer. It has not split off to either catch yet." CR>)
+              (T <TELL "Both rails are still." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE I-MS-TRANSFER-RUN ()
+ <COND (<NOT ,MS-RUN-IN-FLIGHT> <RFALSE>)>
+ <SETG MS-RUN-IN-FLIGHT <>>
+ <COND (,MS-DIVERT-WEST
+        <MOVE ,MS-RUN-CYLINDER ,MS-FELT-POCKET>
+        <COND (<EQUAL? ,HERE ,MS-FELT-CATCH>
+               <TELL CR "The felt takes the cylinder without a knock. The bottom of the pocket comes down like a hand opening." CR> <RTRUE>)
+              (<EQUAL? ,HERE ,MS-FORK-LANDING>
+               <TELL CR "One last tick follows the western rail. Then your own footsteps are the only thing making any sound." CR> <RTRUE>)>)
+       (T <MOVE ,MS-RUN-CYLINDER ,MS-WIRE-BASKET>
+          <COND (<EQUAL? ,HERE ,MS-DRY-BASKET>
+                 <TELL CR "Clink. The cylinder jumps once in the wire basket and settles broad side down." CR> <RTRUE>)
+                (<EQUAL? ,HERE ,MS-FORK-LANDING>
+                 <TELL CR "The eastern rail sings once. Metal answers it from the basket end." CR> <RTRUE>)>)>
+ <RFALSE>>
+
+<ROUTINE MS-RUN-CATCH-F ()
+ <COND (<AND <VERB? EXAMINE SEARCH LOOK-INSIDE>
+             <EQUAL? ,PRSO ,MS-FELT-POCKET ,MS-WIRE-BASKET>>
+        <COND (<IN? ,MS-RUN-CYLINDER ,PRSO>
+               <TELL "The transfer cylinder has landed here. Its worn rings are close enough to take now." CR>)
+              (T <TELL "This catch is empty. The fork sends a load down just one rail at a time." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE MS-RUN-CYLINDER-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,MS-RUN-CYLINDER>> <RFALSE>)
+       (<VERB? EXAMINE>
+        <COND (<IN? ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>
+               <TELL "Behind the bars you can make out a seam and two raised rings. There is not enough room to fit a hand in." CR>)
+              (,MS-TRANSFER-MARKED
+               <TELL "Chalk clings to the two raised rings. A third line is cut shorter: the mark you saw appear on the pattern bed." CR>)
+              (T <TELL "Two raised rings run all the way round, and one cut stops partway. It fits a pattern bed, not the old relay." CR>)>
+        <RTRUE>)
+       (<VERB? SPIN TURN MOVE RUB>
+        <COND (<IN? ,MS-RUN-CYLINDER ,MS-PATTERN-BED> <MS-ROLL-PATTERN>)
+              (<HELD? ,MS-RUN-CYLINDER>
+               <TELL "The rings turn in your hands without leaving a mark. You would need a flat, chalked bed to see how far each line goes." CR>)
+              (T <TELL "It wobbles on one ring. The floor is too rough to take a pattern." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE MS-PATTERN-BED-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MS-PATTERN-BED> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,MS-RUN-CYLINDER>
+               <MOVE ,MS-RUN-CYLINDER ,MS-PATTERN-BED>
+               <TELL "The rings settle between the runners. There is a little chalk left where the old paper shade kept it dry." CR>)
+              (T <TELL "This bed fits one transfer cylinder. A recording spool would scrape its tape on the runners." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE SEARCH>
+        <COND (,MS-TRANSFER-MARKED
+               <TELL "Two straight chalk lines cross the bed. The third stops at a gap wide enough for a heel. Below it someone has pencilled QUIET HALL." CR>)
+              (T <TELL "The runners hold a transfer cylinder still enough to roll. Blank chalk dust lies under the paper shade." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE MS-ROLL-PATTERN ()
+ <COND (,MS-TRANSFER-MARKED
+        <TELL "The same short third mark appears. The gap is deliberate, not a missed stroke." CR>)
+       (T <SETG MS-TRANSFER-MARKED T>
+          <TELL "The first two rings draw full lines. Where you expect the third, the chalk breaks before a gap wide enough for a heel. Under the runners, in pencil: QUIET HALL. Somebody made a place in the pattern for a person to step." CR>)>
  <RTRUE>>

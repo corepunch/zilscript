@@ -2,7 +2,7 @@
 
 The return to the tide-house begins as a sibling reconciliation and turns into recognition that a name, not a body, is missing. Kit first acts like a living brother, then recalls a telling detail of the keeper, then cannot follow the lantern's light toward the shore. His promise is not fulfilled by denying the loss; the last choice gives grief a public or private form.
 
-Map: Causeway → Hall; Kitchen and Office are separate wings, Stairs leads up to Lantern, and Gallery leads back to Lantern. Every edge is bidirectional and there are no inventory gates, timers or deaths.
+Map: Causeway → Hall; Kitchen and Office are separate wings, Stairs leads up to Lantern, and Gallery leads back to Lantern. Every edge on that original route is bidirectional and it has no inventory gates, timers or deaths. The outer channel has its own optional turn clock.
 
 Clue order is unconstrained. The mug proves whose initials survive; the tally establishes the falsified berth; the plate teaches the lighthouse sequence and distinguishes the two endings. Shutter physically opens; lens refuses the shutter closed, names missing evidence, and never resets. Early bell redisplays the constraint instead of ending. Route checks exercise premature turn and both endings with typed commands. Companion explicitly routes every room, separates the closing choices, and never advertises the concealed brake before the light comes on.
 
@@ -53,3 +53,22 @@ card; west; southwest; show card to Kit`. To falsify the reflection,
 step south from the hood, close the canvas, return and try the same look.
 Save with the card in the hood and the screen closed: the same experiment
 should continue correctly from that half-finished state.
+
+## The cork on the outer channel
+
+Seven rooms connect the causeway's southern pebbles and the low-water
+ledge on the ticket shore, with a second way around the boat rib. A cork
+floats from Pebble Tongue to Boat Rib and only then becomes reachable:
+lower the iron sweep to leave it in the shallows, or let it strand safely
+at Catch Grate, even if you were elsewhere. The oar and current show where
+to follow, not a deadline you can miss. The dry bench accepts the cork in
+its old waxing groove; you can pick it up again. Kit calls it *the night
+return* and explains how the keeper counted it, even though he left a
+person off the tally. This is a memory the player can earn, not substitute
+evidence or a third ending.
+
+The sweep route takes a few ordinary turns; the seven-room loop, wax
+bench, and conversation make this an optional ten-minute detour. The
+authored route checks eight interacting props and both arrival routes,
+including leaving a pending tide offstage, restoring it, and recovering
+the same cork without the moment of arrival.

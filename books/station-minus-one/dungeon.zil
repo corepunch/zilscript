@@ -330,9 +330,10 @@
  (FLAGS NDESCBIT READBIT) (ACTION SN-COATWIRE-PROP-F)>
 
 <ROOM SN-DRAINPLUG (IN ROOMS) (DESC "Heater Sump") (FLAGS RLANDBIT ONBIT)
- (LDESC "Below the crossing a shallow iron pan catches a fan of meltwater. The sump plug is a heavy handle with a soft leather seal. Ways lead north to Ice Bridge and south to Heater Manifold.")
+ (LDESC "Below the crossing a shallow iron pan catches a fan of meltwater. The sump plug is a heavy handle with a soft leather seal. Ways lead north to Ice Bridge and south to Heater Manifold. A dry ladder goes down to the thaw cisterns.")
  (NORTH TO SN-COATWIRE)
- (SOUTH TO SN-RADIANT)>
+ (SOUTH TO SN-RADIANT)
+ (DOWN TO SN-CISTERN-LANDING)>
 
 <OBJECT SN-DRAINPLUG-PROP (IN SN-DRAINPLUG) (DESC "sump plug")
  (SYNONYM PLUG SEAL HANDLE) (ADJECTIVE SUMP)
@@ -638,9 +639,10 @@
  (FLAGS NDESCBIT) (ACTION SN-RADIANT-PROP-F)>
 
 <ROOM SN-SALT (IN ROOMS) (DESC "Runoff Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Sheets of ice stack against the curve of a retaining wall. A scoop of blue grit rests on its lip. Ways lead west to Heater Manifold and south to Warming Screen.")
+ (LDESC "Sheets of ice stack against the curve of a retaining wall. A scoop of blue grit rests on its lip. Ways lead west to Heater Manifold and south to Warming Screen. A lower plate runs down to the cisterns when the water is out of the way.")
  (WEST TO SN-RADIANT)
- (SOUTH TO SN-LOUVER)>
+ (SOUTH TO SN-LOUVER)
+ (DOWN TO SN-CISTERN-BRIDGE IF SN-CISTERN-DRAINED ELSE "Water covers the bottom plate. Try the dry ladder from Heater Sump.")>
 
 <OBJECT SN-SALT-PROP (IN SN-SALT) (DESC "blue scoop")
  (SYNONYM SCOOP SALT GRIT) (ADJECTIVE BLUE)
@@ -1054,3 +1056,87 @@
 <OBJECT SN-VIEW-PROP (IN SN-VIEW) (DESC "handrail tablet")
  (SYNONYM TABLET NOTICE PLATE) (ADJECTIVE HANDRAIL)
  (FLAGS NDESCBIT READBIT) (ACTION SN-VIEW-PROP-F)>
+
+;"Ordinary meltwater keeps its own time."
+; Keep new exit destinations before their fixtures: the Zork I exit format stores room IDs in one byte.
+
+<ROOM SN-CISTERN-LANDING (IN ROOMS) (DESC "Warm Pipe Landing") (FLAGS RLANDBIT ONBIT)
+ (UP TO SN-DRAINPLUG) (NORTH TO SN-CISTERN-INLET) (EAST TO SN-CISTERN-MARKS)
+ (LDESC "A fat copper drum takes the ladder's bottom rung out of the cold. Near your shoe a thin rail slopes in the same direction as the running water. The ladder goes up to Heater Sump; Inlet Walk is north and the Tally Cavity east.")>
+
+<ROOM SN-CISTERN-INLET (IN ROOMS) (DESC "Inlet Walk") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO SN-CISTERN-LANDING) (NORTH TO SN-CISTERN-LIP) (EAST TO SN-CISTERN-GAUGE)
+ (ACTION SN-CISTERN-INLET-F)>
+
+<ROOM SN-CISTERN-LIP (IN ROOMS) (DESC "Spill Lip") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO SN-CISTERN-INLET) (EAST TO SN-CISTERN-NET-ROOM)
+ (ACTION SN-CISTERN-LIP-F)>
+
+<ROOM SN-CISTERN-MARKS (IN ROOMS) (DESC "Tally Cavity") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CISTERN-LANDING) (NORTH TO SN-CISTERN-GAUGE) (EAST TO SN-CISTERN-BRIDGE)
+ (LDESC "The little tunnel runs behind an old tally plate. Only half the writing faces the person who can reach it. The landing is west, Gauge Cut north and Skin Bridge east.")>
+
+<ROOM SN-CISTERN-GAUGE (IN ROOMS) (DESC "Gauge Cut") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CISTERN-INLET) (SOUTH TO SN-CISTERN-MARKS) (EAST TO SN-CISTERN-STEPS) (NORTH TO SN-CISTERN-NET-ROOM)
+ (LDESC "A test tap sticks out from a round brown ring on the wall. Whoever drew the ring has left the bottom of it open. Inlet Walk is west, the Tally Cavity south, the Tide Steps east and Recovery Net north.")>
+
+<ROOM SN-CISTERN-BRIDGE (IN ROOMS) (DESC "Skin Bridge") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CISTERN-MARKS) (NORTH TO SN-CISTERN-STEPS)
+ (UP TO SN-SALT IF SN-CISTERN-DRAINED ELSE "Grey water covers the plate's upper edge. Leave it until the drain is running.")
+ (ACTION SN-CISTERN-BRIDGE-F)>
+
+<ROOM SN-CISTERN-STEPS (IN ROOMS) (DESC "Tide Steps") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CISTERN-GAUGE) (SOUTH TO SN-CISTERN-BRIDGE) (NORTH TO SN-CISTERN-TRAP)
+ (LDESC "The stone steps go past a row of pegs. The lowest peg has been tied in twice, as if someone expected a little hand to pull on it. Gauge Cut is west, Skin Bridge south and the Trap Room north.")>
+
+<ROOM SN-CISTERN-NET-ROOM (IN ROOMS) (DESC "Recovery Net") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CISTERN-LIP) (SOUTH TO SN-CISTERN-GAUGE) (EAST TO SN-CISTERN-TRAP)
+ (ACTION SN-CISTERN-NET-ROOM-F)>
+
+<ROOM SN-CISTERN-TRAP (IN ROOMS) (DESC "Trap Room") (FLAGS RLANDBIT ONBIT)
+ (WEST TO SN-CISTERN-NET-ROOM) (SOUTH TO SN-CISTERN-STEPS)
+ (LDESC "An iron drain spindle points back into the hill, instead of down. Beside it a fork in the floor channel keeps the heater water away from the lower walk. Recovery Net is west and Tide Steps south.")>
+
+<OBJECT SN-CISTERN-DRUM (IN SN-CISTERN-LANDING) (DESC "warm drum")
+ (SYNONYM DRUM PIPE RUNG) (ADJECTIVE WARM COPPER)
+ (FLAGS NDESCBIT) (ACTION SN-CISTERN-DRUM-F)>
+
+<OBJECT SN-CISTERN-EDDY (IN SN-CISTERN-INLET) (DESC "inlet eddy")
+ (SYNONYM EDDY CURRENT WATER FOAM) (ADJECTIVE INLET SLOW)
+ (FLAGS NDESCBIT) (ACTION SN-CISTERN-EDDY-F)>
+
+<OBJECT SN-CISTERN-FLOAT (IN SN-CISTERN-INLET) (DESC "birch float")
+ (SYNONYM FLOAT BOBBIN KEY FORK) (ADJECTIVE BIRCH BRASS DRAIN FORK)
+ (FLAGS NDESCBIT TAKEBIT TRYTAKEBIT) (ACTION SN-CISTERN-FLOAT-F)>
+
+<OBJECT SN-CISTERN-SCREEN (IN SN-CISTERN-LIP) (DESC "spill screen")
+ (SYNONYM SCREEN BARS MESH) (ADJECTIVE SPILL FIXED)
+ (FLAGS NDESCBIT) (ACTION SN-CISTERN-SCREEN-F)>
+
+<OBJECT SN-CISTERN-TALLY (IN SN-CISTERN-MARKS) (DESC "tally plate")
+ (SYNONYM TALLY PLATE NOTICE) (ADJECTIVE TALLY OLD)
+ (FLAGS NDESCBIT READBIT) (ACTION SN-CISTERN-TALLY-F)>
+
+<OBJECT SN-CISTERN-PETCOCK (IN SN-CISTERN-GAUGE) (DESC "test tap")
+ (SYNONYM TAP COCK PETCOCK VALVE RING) (ADJECTIVE TEST GAUGE)
+ (FLAGS NDESCBIT TURNBIT) (ACTION SN-CISTERN-PETCOCK-F)>
+
+<OBJECT SN-CISTERN-BOARD (IN SN-CISTERN-BRIDGE) (DESC "upper plate")
+ (SYNONYM PLATE BOARD TREAD) (ADJECTIVE UPPER STEPPING)
+ (FLAGS NDESCBIT) (ACTION SN-CISTERN-BOARD-F)>
+
+<OBJECT SN-CISTERN-PEGS (IN SN-CISTERN-STEPS) (DESC "height pegs")
+ (SYNONYM PEGS MARKS KNOTS) (ADJECTIVE HEIGHT WATER)
+ (FLAGS NDESCBIT PLURALBIT) (ACTION SN-CISTERN-PEGS-F)>
+
+<OBJECT SN-CISTERN-NET (IN SN-CISTERN-NET-ROOM) (DESC "bent wicker net")
+ (SYNONYM NET POCKET WICKER) (ADJECTIVE BENT WICKER)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-CISTERN-NET-F)>
+
+<OBJECT SN-CISTERN-SPINDLE (IN SN-CISTERN-TRAP) (DESC "drain spindle")
+ (SYNONYM SPINDLE DRAIN SOCKET) (ADJECTIVE DRAIN IRON)
+ (FLAGS NDESCBIT TURNBIT) (ACTION SN-CISTERN-SPINDLE-F)>
+
+<OBJECT SN-CISTERN-CHANNEL (IN SN-CISTERN-TRAP) (DESC "forked channel")
+ (SYNONYM CHANNEL CUT) (ADJECTIVE FORKED FLOOR)
+ (FLAGS NDESCBIT) (ACTION SN-CISTERN-CHANNEL-F)>

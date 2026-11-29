@@ -101,6 +101,7 @@
                        (T <TELL "Water climbs the wet wick and three small leaves uncurl from the rim.">)>
                  <TELL " All three let go and sail through the shutter. The first turns its white side up, then the second, then the third. You wait until your fingers go cold. Then, in the far fog, three white leaves turn over in answer. Someone has been standing out in the cold with you this whole time." CR CR>
                  <BL-ROUNDS-EPILOGUE>
+                 <COND (,BL-TAP-HEARD <TELL "You think of the laugh the bowl caught and how quickly it went quiet again. You wave instead of calling." CR CR>)>
                  <TELL "THE END -- THREE LEAVES FOR YES" CR>
                  <FINISH> <RTRUE>)>)
        (<VERB? RUB>
@@ -1253,3 +1254,79 @@
               (<FIRST? ,BL-SNAG-CORD> <RFALSE>)
               (T <TELL "Fog beads down the loose cord. Whatever falls from the wind slot would stop here without dropping over the edge." CR> <RTRUE>)>)
        (<VERB? RUB> <TELL "The dun wool is rough enough to snag paper without tearing it." CR> <RTRUE>)>>
+
+;"The tapping walk: sound is an answer in its own right, not another ending gate."
+
+<GLOBAL BL-TAP-PENDING <>>
+<GLOBAL BL-TAP-ANSWERED <>>
+<GLOBAL BL-TAP-HEARD <>>
+
+<ROUTINE BL-HEEL-STONE-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "Two half soles have worn this stone smooth, toes pointing away from each other. This is where you stop so the person behind you can pass without pretending not to be afraid." CR> <RTRUE>)
+       (<VERB? KNOCK>
+        <TELL "Your nail makes a dry tick. The padded wall takes it before it can sail across the hollow." CR> <RTRUE>)>>
+
+<ROUTINE BL-FELT-TONGUE-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "The felt thins at the stitched end. A little pearwood dust is caught in the seam, as if someone took this out of a wooden socket and hung it up to dry." CR> <RTRUE>)
+       (<VERB? SMELL>
+        <TELL "It smells like a coat the instant you bring it in from cold air." CR> <RTRUE>)>>
+
+<ROUTINE BL-TAP-BLOCK-F ()
+ <COND (<AND <EQUAL? ,PRSI ,BL-TAP-BLOCK> <VERB? PUT PUT-ON>>
+        <COND (<EQUAL? ,PRSO ,BL-FELT-TONGUE>
+               <MOVE ,BL-FELT-TONGUE ,BL-TAP-BLOCK>
+               <TELL "The stitched end fits under the edge. The low gap goes dark; the small reed holes still face out across the hollow." CR>)
+              (T <TELL "That won't keep the deep gap quiet without blocking the thin reed holes. You leave it in your hand." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE SEARCH>
+        <TELL "Three thin holes point away from the village, and one deep gap opens behind you. ">
+        <COND (<IN? ,BL-FELT-TONGUE ,BL-TAP-BLOCK> <TELL "Felt fills the deep gap. The thin holes are still open." CR>)
+              (T <TELL "One edge of the empty socket is lined with old brown fibres." CR>)>
+        <RTRUE>)
+       (<VERB? KNOCK>
+        <COND (,BL-TAP-PENDING
+               <TELL "One knock is enough for now. The answer needs time to cross the hollow." CR>)
+              (<NOT <IN? ,BL-FELT-TONGUE ,BL-TAP-BLOCK>>
+               <TELL "One deep BONG comes back through the gap and into your own village. You put a hand over the empty socket. It needs something soft inside, not a harder knock." CR>)
+              (T <SETG BL-TAP-PENDING T>
+                 <ENABLE <QUEUE I-BL-QUIET-TAPPING 4>>
+                 <TELL "You tap once on the block. Through the thin holes the reeds set it down as three little ticks. Behind you, the sleepers' window does not rattle." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE BL-FIXED-REEDS-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Three reeds share one wooden shoe, but each is cut a little shorter than the last. A breath from one tap goes out in three parts." CR> <RTRUE>)
+       (<VERB? LISTEN>
+        <COND (,BL-TAP-PENDING <TELL "The last note has already left the mouth. Nothing is touching the reeds now." CR>)
+              (T <TELL "Between notes they sound exactly like the wind." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE BL-SLEEPERS-PANE-F ()
+ <COND (<VERB? EXAMINE LISTEN>
+        <TELL "The cloth in the corner keeps the loose glass against its frame. On the other side someone is breathing softly enough to get halfway through a breath before you notice." CR> <RTRUE>)
+       (<VERB? KNOCK>
+        <TELL "You bring your knuckle almost to the glass and stop. This side is for keeping quiet, not for asking the other village to listen." CR> <RTRUE>)>>
+
+<ROUTINE BL-SOUNDING-BOWL-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The bowl lies on its side. It gathers what comes up the hollow without making a sound of its own." CR> <RTRUE>)
+       (<VERB? LISTEN>
+        <COND (,BL-TAP-PENDING <TELL "You hold still. Wind tries to make a note of its own, then gives up." CR>)
+              (,BL-TAP-HEARD <TELL "The answer has stopped, but your ear remembers its place: a low note, right where the wind had left a gap." CR>)
+              (,BL-TAP-ANSWERED <TELL "The bowl is quiet now. If you want to hear an answer, you can go back and tap again." CR>)
+              (T <TELL "A drip from the roof is the only thing close enough to count." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE I-BL-QUIET-TAPPING ()
+ <COND (<NOT ,BL-TAP-PENDING> <RFALSE>)>
+ <SETG BL-TAP-PENDING <>>
+ <SETG BL-TAP-ANSWERED T>
+ <COND (<EQUAL? ,HERE ,BL-WAITERS-LEDGE>
+        <SETG BL-TAP-HEARD T>
+        <TELL CR "The bowl gathers one low note from the far side. There is a laugh just behind it: a child's laugh, cut short on purpose. Someone over there is trying to be quiet, too." CR> <RTRUE>)
+       (<EQUAL? ,HERE ,BL-REED-MOUTH ,BL-KNOCKING-ARCH>
+        <SETG BL-TAP-HEARD T>
+        <TELL CR "A low reply comes through the reeds, followed by the beginning of a laugh." CR> <RTRUE>)>
+ <RFALSE>>

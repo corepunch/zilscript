@@ -1,7 +1,7 @@
 The Last Broadcast
 ==================
 
-86 playable rooms; 109 objects exercised through the parser (96 with two or more verbs).
+94 playable rooms; 118 objects exercised through the parser (104 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -957,7 +957,8 @@ Coil Steps
 ~~~~~~~~~~
 > south
 The rain looks almost horizontal from this stair. A wire drum is tied outside the rail
-where it can drain. Ways lead north to Sea Recorder House and west to Lamp Cut.
+where it can drain. Ways lead north to Sea Recorder House, west to Lamp Cut and east
+to the Sorting Bay.
 
 > examine wire drum
 The drum holds plain copper used to link the tide recorder to the station.
@@ -977,8 +978,8 @@ Fisherman's Turn
 ~~~~~~~~~~~~~~~~
 > west
 Ropes make deep grey loops in the stone where the fishermen have leaned over. A brass
-mooring eye still carries a fleck of green paint. Ways lead east to Lamp Cut and west
-to Plaster Run.
+mooring eye still carries a fleck of green paint. Ways lead east to Lamp Cut, west to
+Plaster Run and south under the Net Arch.
 
 > examine mooring eye
 It is heavy enough for a boat twice the size of the usual mail boat. The bolt is new,
@@ -1493,6 +1494,96 @@ Shelf and west to Roof Service Riser.
 > examine listener log
 Written in two columns: heard, and seen. The latter is very thin.
 
+Sorting Bay
+~~~~~~~~~~~
+> east
+Net floats have been sorted by how far they still sit out of water. A chalk tally is
+scratched on the highest crate. Coil Steps are west, the Runnel Lip north, and the
+Tool Peg east.
+
+> examine tally
+The stripes sort the packing gear by where it fits, not who owns it. RED: ACROSS THE
+CUT. Strainer clears from the Net Arch if the water takes a piece.
+
+Tool Peg
+~~~~~~~~
+> east
+The nail in the wall has a clean face where the door used to knock against it. A
+long-handled reach hook was left there. Sorting Bay is west, the Near Socket north,
+and Store Stairs east.
+A reach hook hangs on the nail.
+
+> examine hook
+The handle is just long enough to work through either of the iron rails. Its tip is
+wider than a fishhook and narrower than the slot in a board.
+
+Near Socket
+~~~~~~~~~~~
+> north
+A narrow cut separates two stone sockets. You can see the opposite socket, but there
+is nothing to step on. Runnel Lip is west, Tool Peg south, and the crossing east.
+
+> examine near socket
+A red stripe comes up to each sharp edge, but nothing fills the gap. A board with that
+stripe would rest in both stone catches.
+
+Runnel Lip
+~~~~~~~~~~
+> west
+The floor falls away into a white runnel. It drains in the direction of the Net Arch.
+Sorting Bay is south; the Near Socket is east.
+A red stripe on a fat cork board cuts across the pale waterline. This end is still in
+reach.
+
+> examine runnel
+The shallow water is fast, and the board is just beyond your hand. A hook could get
+through the iron rail.
+
+Store Stairs
+~~~~~~~~~~~~
+> east
+Halfway up, the stairs widen enough for a long object to turn. The rail is carved with
+a handspan where planks used to hit it. The Tool Peg is west, the Far Socket north,
+and the Net Arch east.
+
+> examine stair rail
+The marks slope upward at both corners. Boards were brought round the stairs often
+enough to leave their own route when the cut had no crossing.
+
+Net Arch
+~~~~~~~~
+> east
+A rolled seine has been tied to the underside of the arch in a sailor's knot. From
+here you can get above the water without using the crossing. Store Stairs are west,
+Strainer Landing northwest and Fisherman's Turn north.
+
+> examine net
+A knot wraps the oldest part of the net where it can do the least harm. From the arch
+you can look down to where bark stops at the strainer.
+
+Strainer Landing
+~~~~~~~~~~~~~~~~
+> northwest
+Water goes under the paving through a hinged iron strainer. The spaces between the
+bars are narrow enough to stop a board without stopping the current. A counterweight
+hangs slack. Far Socket is south; Net Arch is southeast.
+A cork board is in the hinged strainer.
+
+> examine strainer
+The cork board is pinned here by the current. Its stripe goes under the hinge.
+You could open the hinged frame by the slack counterweight.
+
+Far Socket
+~~~~~~~~~~
+> south
+A narrow cut separates two stone sockets. You can see the opposite socket, but there
+is nothing to step on. Store Stairs are south, Strainer Landing north, and the
+crossing west.
+
+> examine far socket
+A red stripe comes up to each sharp edge, but nothing fills the gap. A board with that
+stripe would rest in both stone catches.
+
 Oil Steps
 ~~~~~~~~~
 > east
@@ -1675,6 +1766,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/last-broadcast/test/test_walkthrough_acoustics.lua
   books/last-broadcast/test/test_walkthrough_adversarial.lua
   books/last-broadcast/test/test_walkthrough_districts.lua
+  books/last-broadcast/test/test_walkthrough_drift_board.lua
   books/last-broadcast/test/test_walkthrough_oilskin.lua
   books/last-broadcast/test/test_walkthrough_return_bench.lua
   books/last-broadcast/test/test_walkthrough_roof_sight.lua

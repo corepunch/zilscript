@@ -1,7 +1,7 @@
 The Museum of Unsent Signals
 ============================
 
-74 playable rooms; 82 objects exercised through the parser (75 with two or more verbs).
+80 playable rooms; 90 objects exercised through the parser (78 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -245,7 +245,8 @@ Cork Corridor
 ~~~~~~~~~~~~~
 > south
 A cork panel swallows your footsteps but not the little vibration near the threshold.
-North leads to Seal Booth. East leads to Tone Fold.
+North leads to Seal Booth. East leads to Tone Fold. A narrow stair climbs to the Felt
+Catch.
 
 > examine cork panel
 Its corners are much darker than the centre. Someone must have leaned in to hear
@@ -389,7 +390,7 @@ This is the Quiet Hall, the one room in the museum built for listening to nothin
 thick carpet stops your footsteps so suddenly that you hear the sleeve of your coat
 brush your wrist. A straight wooden bench faces the far wall, where an old service
 diagram shows how the relay used to work. Admissions is back to the east. North leads
-to Dome Foot. West leads to Night Stair.
+to Dome Foot. West leads to Night Stair. A low stair goes down to the transfer grille.
 
 Dome Foot
 ~~~~~~~~~
@@ -866,8 +867,72 @@ around the wall to the Public Niche.
 The rest is empty. It has a notch for the stud on the hinged loan case. Its linkage
 disappears through the wall toward the Public Niche.
 
+Grille Landing
+~~~~~~~~~~~~~~
+> down
+Light from the Quiet Hall falls between the iron bars of a transfer grille. Behind the
+bars, a small beech cylinder stands on a sprung ledge. You can see its worn rings
+without touching them. The Quiet Hall is up; the shaft goes east to Yoke Floor.
+The transfer grille contains:
+  A transfer cylinder
+
+> examine wooden cylinder
+Behind the bars you can make out a seam and two raised rings. There is not enough room
+to fit a hand in.
+
+Yoke Floor
+~~~~~~~~~~
+> east
+A hand winch sits on a block of wood almost as soft as cork. A shaft passes west
+through the wall to the transfer grille, beside a low return slot. West leads to
+Grille Landing, east to Pattern Desk and south down a shallow grade to Fork Landing.
+
+Fork Landing
+~~~~~~~~~~~~
+> south
+A bronze fork tips one rail down and the other up. The current lip points west into
+the padded felt pocket. Yoke Floor is up to the north. Follow the west branch to Felt
+Catch or the east one to Dry Basket.
+
+> listen to fork
+The ticking is coming closer. It has not split off to either catch yet.
+
+Dry Basket
+~~~~~~~~~~
+> east
+The east branch ends so high that anything it delivers falls one good arm's length
+into a wire basket. The basket is scarred on the inside and clean below. Fork Landing
+lies west; the Pattern Desk is north.
+
+> search basket
+This catch is empty. The fork sends a load down just one rail at a time.
+
+Felt Catch
+~~~~~~~~~~
+> west
+A felt pocket hangs slack at the end of the west branch. It can take a fall without
+telling the galleries above. Fork Landing is east. The steps down lead to Cork
+Corridor.
+The felt pocket contains:
+  A transfer cylinder
+
+> look in felt pocket
+The transfer cylinder has landed here. Its worn rings are close enough to take now.
+
+Pattern Desk
+~~~~~~~~~~~~
+> north
+The old cataloguers' pattern bed stands here under a flat paper shade. Its straight
+runners were polished by one short stroke at a time. West leads to Yoke Floor and
+south to the wire basket.
+
+> examine pattern bed
+Two straight chalk lines cross the bed. The third stops at a gap wide enough for a
+heel. Below it someone has pencilled QUIET HALL.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/museum-unsent-signals/test/test_walkthrough_companion.lua
   books/museum-unsent-signals/test/test_walkthrough_districts.lua
   books/museum-unsent-signals/test/test_walkthrough_loan_custody.lua
   books/museum-unsent-signals/test/test_walkthrough_reader.lua
+  books/museum-unsent-signals/test/test_walkthrough_transfer_run.lua

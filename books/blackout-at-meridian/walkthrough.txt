@@ -1,7 +1,7 @@
 Blackout at Meridian
 ====================
 
-89 playable rooms; 163 objects exercised through the parser (109 with two or more verbs).
+98 playable rooms; 175 objects exercised through the parser (112 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 The transcript uses test dice where the story has checks; live rolls can differ.
@@ -895,8 +895,8 @@ Eel Steps
 ~~~~~~~~~
 > north
 Black water climbs the steps in little gulps. Someone bolted a depth pointer and an
-iron ladder to the wall. Paths lead south to Net Loft; west to Drowned Reading Room;
-north to Sluice Kitchen.
+iron ladder to the wall. Net Loft is south, Drowned Reading Room west and Sluice
+Kitchen north. A flood-rail walk branches east.
 
 > examine depth pointer
 The pointer floats at the end of a sealed arm. Its yellow tip follows the water.
@@ -905,8 +905,8 @@ Sluice Kitchen
 ~~~~~~~~~~~~~~
 > north
 The shift ate here before the rains. The tin kettle is still warm; a biscuit tin has
-been pushed away from the window. Paths lead south to Eel Steps; west to Ropewalk;
-north to Pump Walk.
+been pushed away from the window. Eel Steps is south, Ropewalk west, Pump Walk north.
+The mason’s stoop leads east on a dry step.
 
 > examine tin kettle
 The kettle's bent spout points inland. A dry circle shows it was filled a while ago.
@@ -1364,6 +1364,95 @@ A ramp with no stairs and no handrail would normally be an odd place to practise
 leaving. Here, a broad green stripe already points your feet at the turn. The bell
 bench is north and the turn east.
 
+Flood-Rail Walk
+~~~~~~~~~~~~~~~
+> east
+The last town rail goes on past the last town lamp. Someone has tied a length of red
+cord to the safe side, where your hand can find it. Eel Steps is west, the reach
+gallery east and the stick rack down a shallow step south.
+
+Stick Rack
+~~~~~~~~~~
+> south
+The rack was made for poles taller than this ceiling. Each hole is high on one side
+and low on the other, so the poles can be slid in like letters. Flood-Rail Walk is
+north and the counterpool steps east.
+There is a willow crook here.
+
+> examine slanting rack
+Long poles would hit the ceiling. A shorter crook can slide out along the slant.
+Someone has chalked the word CLOTH near its slot.
+
+Reach Gallery
+~~~~~~~~~~~~~
+> east
+The outer wall cuts the rain in two: straight rain on this side, pale spray beyond it.
+The rail keeps you above the main current. Flood-Rail Walk is west, the counterpool
+south and the mason's stoop north.
+A white pennant is in the main current.
+
+> examine main current
+A white pennant is visible below the rail. Its loose corner keeps lifting; the cloth
+is below the last place you could put a foot or reach a hand.
+
+Mason's Stoop
+~~~~~~~~~~~~~
+> north
+The mason set his last stone thumbprint-high, right where a person rounds the corner.
+From here, the reach gallery is south, the old turn arch east and Sluice Kitchen west.
+
+Turn Arch
+~~~~~~~~~
+> east
+The old arch narrows enough for one person to keep a hand on either side. On the south
+side a turn gate holds the higher path. The mason's stoop is west.
+There is Nabil here.
+
+Counterpool Steps
+~~~~~~~~~~~~~~~~~
+> south
+A backflow under the steps travels in the opposite direction from the main river. Old
+leaves turn the corner one by one. The gallery is north, the stick rack west, and a
+basket pier a little lower south.
+
+> examine backflow pool
+A leaf circles once and sinks into the outlet. Anything wide enough will come to rest
+in the pier basket to the south.
+
+The white pennant comes round the corner, pointed end first, and circles in the
+counterpool.
+
+Basket Pier
+~~~~~~~~~~~
+> south
+A wire basket hangs under the wall's outlet, tied by both its top corners. Its bottom
+is dry. Steps lead north to the counterpool and east to the silt garden.
+
+> examine wire basket
+The bottom has stopped dripping. The pennant has folded itself between two loops but
+is easy to lift out by hand.
+
+Silt Garden
+~~~~~~~~~~~
+> east
+The first planters on this street were old boots. Now they hold only coarse silt and a
+single onion shoot. The pier is west; the ground rises a little toward the signal
+apron north.
+
+> examine boot planter
+The shoot has come up through an eyelet, not through the top, where the silt is
+thickest. It is the only green thing level with your boots.
+
+Signal Apron
+~~~~~~~~~~~~
+> north
+A shoulder-high signal arm bends out over a white pier stone. The silt garden is
+south; north, through the turn gate, you can see the old arch.
+
+> examine turn gate
+The gate stays latched until the warden can confirm the low step is clear. The signal
+arm is where he can see it from this side.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_city.lua
   books/blackout-at-meridian/test/test_walkthrough_coat_ramp.lua
@@ -1375,6 +1464,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_pregame.lua
   books/blackout-at-meridian/test/test_walkthrough_quiet_relay.lua
   books/blackout-at-meridian/test/test_walkthrough_rehearsal.lua
+  books/blackout-at-meridian/test/test_walkthrough_river_pennant.lua
   books/blackout-at-meridian/test/test_walkthrough_rules.lua
   books/blackout-at-meridian/test/test_walkthrough_seeds.lua
   books/blackout-at-meridian/test/test_walkthrough_story.lua

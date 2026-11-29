@@ -1,7 +1,7 @@
 The Library of Borrowed Tomorrows
 =================================
 
-73 playable rooms; 81 objects exercised through the parser (77 with two or more verbs).
+73 playable rooms; 83 objects exercised through the parser (78 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -223,12 +223,14 @@ The paper has been folded and unfolded so often that one crease has a hairline s
 Scribes' Step
 ~~~~~~~~~~~~~
 > south
-A short stool bears two little shoe prints on its seat. North leads to Copying Alcove.
-South leads to Index Bridge. West leads to Page Turn.
+A short stool bears two little shoe prints on its seat. Ivo, a boy with a pencil
+behind one ear, traces the letters in his name on his sleeve. The last letter has
+turned into a small wheel. North leads to Copying Alcove. South leads to Index Bridge.
+West leads to Page Turn.
 
 > examine short stool
 The feet have been cut down and made level by hand. No two legs are quite the same
-length.
+length. A soft joint leaves the seat free to rock a little.
 
 Witness Rail
 ~~~~~~~~~~~~
@@ -877,6 +879,7 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/borrowed-tomorrows/test/test_walkthrough_adversarial.lua
   books/borrowed-tomorrows/test/test_walkthrough_companion.lua
   books/borrowed-tomorrows/test/test_walkthrough_districts.lua
+  books/borrowed-tomorrows/test/test_walkthrough_ivo_tag.lua
   books/borrowed-tomorrows/test/test_walkthrough_low_window.lua
   books/borrowed-tomorrows/test/test_walkthrough_qa.lua
   books/borrowed-tomorrows/test/test_walkthrough_story.lua

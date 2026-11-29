@@ -358,9 +358,10 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-TIDEHOUSE-PROP-F)>
 
 <ROOM LX-STEPS (IN ROOMS) (DESC "Coil Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rain looks almost horizontal from this stair. A wire drum is tied outside the rail where it can drain. Ways lead north to Sea Recorder House and west to Lamp Cut.")
+ (LDESC "The rain looks almost horizontal from this stair. A wire drum is tied outside the rail where it can drain. Ways lead north to Sea Recorder House, west to Lamp Cut and east to the Sorting Bay.")
  (NORTH TO LX-TIDEHOUSE)
- (WEST TO LX-MORTAR)>
+ (WEST TO LX-MORTAR)
+ (EAST TO LB-SORTING-BAY)>
 
 <OBJECT LX-STEPS-PROP (IN LX-STEPS) (DESC "wire drum")
  (SYNONYM DRUM REEL SPINDLE) (ADJECTIVE WIRE)
@@ -377,9 +378,10 @@
  (FLAGS NDESCBIT) (ACTION LX-MORTAR-PROP-F)>
 
 <ROOM LX-DRYSTEP (IN ROOMS) (DESC "Fisherman's Turn") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ropes make deep grey loops in the stone where the fishermen have leaned over. A brass mooring eye still carries a fleck of green paint. Ways lead east to Lamp Cut and west to Plaster Run.")
+ (LDESC "Ropes make deep grey loops in the stone where the fishermen have leaned over. A brass mooring eye still carries a fleck of green paint. Ways lead east to Lamp Cut, west to Plaster Run and south under the Net Arch.")
  (EAST TO LX-MORTAR)
- (WEST TO LX-PLASTER)>
+ (WEST TO LX-PLASTER)
+ (SOUTH TO LB-NET-ARCH)>
 
 <OBJECT LX-DRYSTEP-PROP (IN LX-DRYSTEP) (DESC "mooring eye")
  (SYNONYM EYE RING MOORING) (ADJECTIVE MOORING)
@@ -965,21 +967,85 @@
  (SYNONYM GAUGE BOARD GRID CHALK SQUARE) (ADJECTIVE BEAM CHALKED)
  (FLAGS NDESCBIT READBIT) (ACTION LB-BEAM-GAUGE-F)>
 
+;"Keep the late shore rooms before their props so declarative exits stay
+  in the native ZIP room-number range."
+
+<OBJECT LB-COAT-TOPIC (IN LOCAL-GLOBALS) (DESC "shore gear")
+ (SYNONYM GEAR MENDING REPAIR) (ADJECTIVE SHORE SPARE)
+ (FLAGS NDESCBIT)>
+
 ;"The shore crew's spare oilskin is a working garment, not an exhibit."
 
 <ROOM LB-OIL-STEPS (IN ROOMS) (DESC "Oil Steps") (FLAGS RLANDBIT ONBIT)
  (LDESC "A boot has printed a white half-moon of salt on every second tread. A gear roster is clipped under a fold of tin. Boat-hook Rack is west, the Peg Porch south, and the Seam Room east.")
  (WEST TO LX-BOATHOOK) (SOUTH TO LB-PEG-PORCH) (EAST TO LB-SEAM-ROOM)>
-<OBJECT LB-GEAR-ROSTER (IN LB-OIL-STEPS) (DESC "gear roster")
- (SYNONYM ROSTER LIST ROLL GEAR) (ADJECTIVE WORK GEAR)
- (FLAGS NDESCBIT READBIT) (ACTION LB-GEAR-ROSTER-F)>
 
 <ROOM LB-PEG-PORCH (IN ROOMS) (DESC "Peg Porch") (FLAGS RLANDBIT ONBIT)
  (LDESC "The pegs have all been driven in at shoulder height, except the last, which sits where somebody shorter could take their own coat. The Oil Steps are north and the Salt Store east.")
  (NORTH TO LB-OIL-STEPS) (EAST TO LB-SALT-STORE)>
+
+<ROOM LB-SALT-STORE (IN ROOMS) (DESC "Salt Store") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A shallow tray catches the salt knocked out of work clothes. The ridge in it is as sharp as sand at the foot of a door. Peg Porch is west, the Seam Room north, and the Storm Bench east.")
+ (WEST TO LB-PEG-PORCH) (NORTH TO LB-SEAM-ROOM) (EAST TO LB-STORM-BENCH)>
+
+<ROOM LB-SEAM-ROOM (IN ROOMS) (DESC "Seam Room") (FLAGS RLANDBIT ONBIT)
+ (ACTION LB-SEAM-ROOM-F)
+ (WEST TO LB-OIL-STEPS) (SOUTH TO LB-SALT-STORE) (EAST TO LB-ISSUE-LANDING)
+ (GLOBAL LB-COAT-TOPIC)>
+
+<ROOM LB-ISSUE-LANDING (IN ROOMS) (DESC "Issue Landing") (FLAGS RLANDBIT ONBIT)
+ (ACTION LB-ISSUE-LANDING-F)
+ (WEST TO LB-SEAM-ROOM) (SOUTH TO LB-STORM-BENCH)
+ (GLOBAL LB-COAT-TOPIC)>
+
+<ROOM LB-STORM-BENCH (IN ROOMS) (DESC "Storm Bench") (FLAGS RLANDBIT ONBIT)
+ (LDESC "From the bench you can see the path the messenger will take without having to stand in it. Water slants into a chalked recess where an oiled strap has been stretched as a test. The Salt Store is west, the Issue Landing north, and the Sea Recorder House southwest.")
+ (WEST TO LB-SALT-STORE) (NORTH TO LB-ISSUE-LANDING) (SW TO LX-TIDEHOUSE)>
+
+;"Storm warehouse: a real floating walkway board and two sides of one gap."
+
+<ROOM LB-SORTING-BAY (IN ROOMS) (DESC "Sorting Bay") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Net floats have been sorted by how far they still sit out of water. A chalk tally is scratched on the highest crate. Coil Steps are west, the Runnel Lip north, and the Tool Peg east.")
+ (WEST TO LX-STEPS) (NORTH TO LB-RUNNEL-LIP) (EAST TO LB-TOOL-PEG)>
+
+<ROOM LB-RUNNEL-LIP (IN ROOMS) (DESC "Runnel Lip") (FLAGS RLANDBIT ONBIT)
+ (ACTION LB-RUNNEL-LIP-F)
+ (SOUTH TO LB-SORTING-BAY) (EAST TO LB-NEAR-SOCKET)>
+
+<ROOM LB-TOOL-PEG (IN ROOMS) (DESC "Tool Peg") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The nail in the wall has a clean face where the door used to knock against it. A long-handled reach hook was left there. Sorting Bay is west, the Near Socket north, and Store Stairs east.")
+ (WEST TO LB-SORTING-BAY) (NORTH TO LB-NEAR-SOCKET) (EAST TO LB-STORE-STAIRS)>
+
+<ROOM LB-NEAR-SOCKET (IN ROOMS) (DESC "Near Socket") (FLAGS RLANDBIT ONBIT)
+ (ACTION LB-SOCKET-LOOK)
+ (WEST TO LB-RUNNEL-LIP) (SOUTH TO LB-TOOL-PEG) (EAST PER LB-BOARD-EAST)>
+
+<ROOM LB-STORE-STAIRS (IN ROOMS) (DESC "Store Stairs") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Halfway up, the stairs widen enough for a long object to turn. The rail is carved with a handspan where planks used to hit it. The Tool Peg is west, the Far Socket north, and the Net Arch east.")
+ (WEST TO LB-TOOL-PEG) (NORTH TO LB-FAR-SOCKET) (EAST TO LB-NET-ARCH)>
+
+<ROOM LB-FAR-SOCKET (IN ROOMS) (DESC "Far Socket") (FLAGS RLANDBIT ONBIT)
+ (ACTION LB-SOCKET-LOOK)
+ (WEST PER LB-BOARD-WEST) (SOUTH TO LB-STORE-STAIRS) (NORTH TO LB-STRAINER-LANDING)>
+
+<ROOM LB-STRAINER-LANDING (IN ROOMS) (DESC "Strainer Landing") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Water goes under the paving through a hinged iron strainer. The spaces between the bars are narrow enough to stop a board without stopping the current. A counterweight hangs slack. Far Socket is south; Net Arch is southeast.")
+ (SOUTH TO LB-FAR-SOCKET) (SE TO LB-NET-ARCH)>
+
+<ROOM LB-NET-ARCH (IN ROOMS) (DESC "Net Arch") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A rolled seine has been tied to the underside of the arch in a sailor's knot. From here you can get above the water without using the crossing. Store Stairs are west, Strainer Landing northwest and Fisherman's Turn north.")
+ (WEST TO LB-STORE-STAIRS) (NW TO LB-STRAINER-LANDING) (NORTH TO LX-DRYSTEP)>
+
+;"Shore crew fixtures and people."
+
+<OBJECT LB-GEAR-ROSTER (IN LB-OIL-STEPS) (DESC "gear roster")
+ (SYNONYM ROSTER LIST ROLL GEAR) (ADJECTIVE WORK GEAR)
+ (FLAGS NDESCBIT READBIT) (ACTION LB-GEAR-ROSTER-F)>
+
 <OBJECT LB-COAT-PEG (IN LB-PEG-PORCH) (DESC "short brass peg")
  (SYNONYM PEG HOOK BRACKET) (ADJECTIVE BRASS SHORT LOW)
  (FLAGS NDESCBIT) (ACTION LB-COAT-PEG-F)>
+
 <OBJECT LB-OILSKIN (IN LB-PEG-PORCH) (DESC "yellow oilskin")
  (SYNONYM OILSKIN COAT JACKET CUFF PATCH) (ADJECTIVE YELLOW SALTED SPLIT RAIN)
  (FLAGS TAKEBIT) (SIZE 1)
@@ -988,9 +1054,6 @@
  (INTERACTIONS "SHOW:LB-ELLEN,LB-NOLL;GIVE:LB-ELLEN,LB-NOLL;USE-WITH:LB-SALT-BRUSH")
  (ACTION LB-OILSKIN-F)>
 
-<ROOM LB-SALT-STORE (IN ROOMS) (DESC "Salt Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "A shallow tray catches the salt knocked out of work clothes. The ridge in it is as sharp as sand at the foot of a door. Peg Porch is west, the Seam Room north, and the Storm Bench east.")
- (WEST TO LB-PEG-PORCH) (NORTH TO LB-SEAM-ROOM) (EAST TO LB-STORM-BENCH)>
 <OBJECT LB-SALT-BRUSH (IN LB-SALT-STORE) (DESC "horsehair brush")
  (SYNONYM BRUSH BRISTLES HORSEHAIR) (ADJECTIVE SALT HORSEHAIR SOFT)
  (FLAGS TAKEBIT TOOLBIT) (SIZE 0)
@@ -998,39 +1061,75 @@
  (INTERACTIONS "USE-ON:LB-OILSKIN")
  (ACTION LB-SALT-BRUSH-F)>
 
-<ROOM LB-SEAM-ROOM (IN ROOMS) (DESC "Seam Room") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-SEAM-ROOM-F)
- (WEST TO LB-OIL-STEPS) (SOUTH TO LB-SALT-STORE) (EAST TO LB-ISSUE-LANDING)
- (GLOBAL LB-COAT-TOPIC)>
 <OBJECT LB-ELLEN (IN LB-SEAM-ROOM) (DESC "Ellen Gill")
  (SYNONYM ELLEN GILL MENDER WOMAN) (ADJECTIVE ELLEN SHORE)
  (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
  (INTERACTIONS "TELL:LB-COAT-TOPIC;SHOW:LB-OILSKIN;GIVE:LB-OILSKIN")
  (ACTION LB-ELLEN-F)>
+
 <OBJECT LB-SEAM-BLOCK (IN LB-SEAM-ROOM) (DESC "seam block")
  (SYNONYM BLOCK WOOD REST ANVIL) (ADJECTIVE SEAM OAK)
  (FLAGS NDESCBIT) (ACTION LB-SEAM-BLOCK-F)>
-<OBJECT LB-COAT-TOPIC (IN LOCAL-GLOBALS) (DESC "shore gear")
- (SYNONYM GEAR MENDING REPAIR) (ADJECTIVE SHORE SPARE)
- (FLAGS NDESCBIT)>
 
-<ROOM LB-ISSUE-LANDING (IN ROOMS) (DESC "Issue Landing") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-ISSUE-LANDING-F)
- (WEST TO LB-SEAM-ROOM) (SOUTH TO LB-STORM-BENCH)
- (GLOBAL LB-COAT-TOPIC)>
 <OBJECT LB-NOLL (IN LB-ISSUE-LANDING) (DESC "Hugh Noll")
  (SYNONYM NOLL HUGH MESSENGER RUNNER MAN) (ADJECTIVE HUGH SHORE)
  (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
  (INTERACTIONS "TELL:LB-COAT-TOPIC;SHOW:LB-OILSKIN;GIVE:LB-OILSKIN")
  (ACTION LB-NOLL-F)>
+
 <OBJECT LB-ISSUE-RACK (IN LB-ISSUE-LANDING) (DESC "issue rack")
  (SYNONYM RACK STAND ISSUE) (ADJECTIVE ISSUE WOODEN)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
  (ACTION LB-ISSUE-RACK-F)>
 
-<ROOM LB-STORM-BENCH (IN ROOMS) (DESC "Storm Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "From the bench you can see the path the messenger will take without having to stand in it. Water slants into a chalked recess where an oiled strap has been stretched as a test. The Salt Store is west, the Issue Landing north, and the Sea Recorder House southwest.")
- (WEST TO LB-SALT-STORE) (NORTH TO LB-ISSUE-LANDING) (SW TO LX-TIDEHOUSE)>
 <OBJECT LB-WEATHER-STRAP (IN LB-STORM-BENCH) (DESC "oiled test strap")
  (SYNONYM STRAP SAMPLE LEATHER) (ADJECTIVE OILED TEST WEATHER)
  (FLAGS NDESCBIT) (ACTION LB-WEATHER-STRAP-F)>
+
+;"Storm warehouse fixtures and tools."
+
+<OBJECT LB-SORTING-TALLY (IN LB-SORTING-BAY) (DESC "chalk tally")
+ (SYNONYM TALLY CHALK MARK CRATE) (ADJECTIVE CHALK SORTING HIGH)
+ (FLAGS NDESCBIT READBIT) (ACTION LB-SORTING-TALLY-F)>
+
+<OBJECT LB-RUNNEL-PROP (IN LB-RUNNEL-LIP) (DESC "white runnel")
+ (SYNONYM RUNNEL CHANNEL STREAM WATER MOUTH) (ADJECTIVE WHITE FAST RAIN)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (CAPACITY 8)
+ (CONTFCN LB-RUNNEL-CONT) (ACTION LB-RUNNEL-PROP-F)>
+
+<OBJECT LB-DRIFT-BOARD (IN LB-RUNNEL-LIP) (DESC "cork board")
+ (SYNONYM BOARD PLANK FLOAT PANEL GANGBOARD) (ADJECTIVE CORK STRIPED RED LANDING)
+ (FLAGS TAKEBIT) (SIZE 2)
+ (FDESC "A red stripe on a fat cork board cuts across the pale waterline. This end is still in reach.")
+ (LDESC "A cork board with a red stripe is here.")
+ (INTERACTIONS "PUT:LB-NEAR-SILL,LB-FAR-SILL;USE-WITH:LB-REACH-HOOK")
+ (ACTION LB-DRIFT-BOARD-F)>
+
+<OBJECT LB-REACH-HOOK (IN LB-TOOL-PEG) (DESC "long reach hook")
+ (SYNONYM HOOK POLE GAFF STAVE TOOL) (ADJECTIVE LONG REACH WOODEN)
+ (FLAGS TAKEBIT TOOLBIT) (SIZE 1)
+ (FDESC "A reach hook hangs on the nail.") (LDESC "A long reach hook lies here.")
+ (INTERACTIONS "USE-ON:LB-DRIFT-BOARD") (ACTION LB-REACH-HOOK-F)>
+
+<OBJECT LB-NEAR-SILL (IN LB-NEAR-SOCKET) (DESC "near socket")
+ (SYNONYM SOCKET SILL GAP CUT GROOVE) (ADJECTIVE NEAR RED STONE CROSSING)
+ (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
+ (INTERACTIONS "PUT:LB-DRIFT-BOARD") (ACTION LB-SILL-F)>
+
+<OBJECT LB-STAIR-RAIL (IN LB-STORE-STAIRS) (DESC "store stair rail")
+ (SYNONYM RAIL RAILING HANDSPAN) (ADJECTIVE STAIR STORE CARVED)
+ (FLAGS NDESCBIT) (ACTION LB-STAIR-RAIL-F)>
+
+<OBJECT LB-FAR-SILL (IN LB-FAR-SOCKET) (DESC "far socket")
+ (SYNONYM SOCKET SILL GAP CUT GROOVE) (ADJECTIVE FAR RED STONE CROSSING)
+ (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
+ (INTERACTIONS "PUT:LB-DRIFT-BOARD") (ACTION LB-SILL-F)>
+
+<OBJECT LB-DRAIN-STRAINER (IN LB-STRAINER-LANDING) (DESC "hinged strainer")
+ (SYNONYM STRAINER GRATING GRILLE BARS WEIGHT) (ADJECTIVE HINGED IRON DRAIN)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (CAPACITY 8)
+ (INTERACTIONS "OPEN;CLOSE") (CONTFCN LB-STRAINER-CONT) (ACTION LB-DRAIN-STRAINER-F)>
+
+<OBJECT LB-SEINE-ROLL (IN LB-NET-ARCH) (DESC "rolled seine")
+ (SYNONYM SEINE NET ROLL KNOT) (ADJECTIVE ROLLED HEAVY SALTED)
+ (FLAGS NDESCBIT) (ACTION LB-SEINE-ROLL-F)>

@@ -6,7 +6,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<GLOBAL SNAPSHOT-LAYOUT "borrowed-tomorrows:two-moons-2">
+<GLOBAL SNAPSHOT-LAYOUT "borrowed-tomorrows:open-tag-1">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">

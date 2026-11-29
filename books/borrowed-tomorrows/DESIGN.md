@@ -39,7 +39,7 @@ its particular effect at the original ending.
 
 The six wings have eleven real rooms each and link to the four original
 rooms, with three earned shortcuts between districts. The original six optional wings brought the book to 70 rooms and 78 authored
-objects. The Low Loan Window route brings it to **73 rooms and 84 objects**;
+objects. With the Low Loan Window and the Ivo scene the book has **73 rooms and 87 objects**;
 the original annexes include two carryable implements. Those implements can be dropped, picked back up, reused and
 cannot replace or consume the tomorrow leaf. Wrong instrument, wrong order
 and premature exits explain a physical obstruction. The dry basin still
@@ -102,3 +102,19 @@ says. A grown-up stops winding a clock. Follow the wire to the Little
 Book Bridge, or come back later and `read reply`. The child asks, “Can
 we do the next one tomorrow?” The original ending may acknowledge the
 second reader; it doesn't require sending or receiving their reply.
+
+## Ivo and the empty tag
+
+The old short stool at Scribes' Step is cut down to a child's height.
+Its loose joint holds a spare maple tag. Looking under it shows the
+corner in reach; sitting makes the same tag fall onto the floor. You
+can leave it there or take it. Ivo is trying to finish his name, but
+when you offer him the tag he decides against keeping it for himself.
+
+Put the tag in the low name rack on Witness Porch and Ivo comes to see
+it; what he chooses not to write matters as much as the thing you did.
+There is no other puzzle flag: the tag is physically there, and taking
+it back sends Ivo back to the step. The original ending can notice the
+tag if it remains in the rack, but does not require it. Tested through
+both stool affordances, the wrong item, the offer, ordinary and implicit
+taking, and restoring with Ivo on the porch.
