@@ -1,9 +1,9 @@
 <INSERT-FILE "infocom/zork1/globals">
-<INSERT-FILE "core.clock">
+<INSERT-FILE "zork.clock">
 <INSERT-FILE "infocom/zork1/parser">
 <INSERT-FILE "infocom/zork1/verbs">
-<INSERT-FILE "world.syntax">
-<INSERT-FILE "rulesets.classic.syntax">
+<INSERT-FILE "zork.syntax">
+<INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "infocom/zork1/main">
 
 <DIRECTIONS NORTH SOUTH EAST WEST>

@@ -10,7 +10,7 @@
 "
 
 
-<INSERT-FILE "core.parser">
+<INSERT-FILE "zork.parser-state">
 
 <SETG SIBREAKS ".,\"">
 

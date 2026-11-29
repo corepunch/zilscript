@@ -1,7 +1,19 @@
 "Completion fixture: verbs that require the object to be in hand."
 <CONSTANT RELEASEID 1>
 <VERSION ZIP>
-<INSERT-FILE "rulesets.classic.init">
+<INSERT-FILE "zork.main">
+<INSERT-FILE "zork.clock">
+<INSERT-FILE "zork.parser">
+<INSERT-FILE "zork.syntax">
+<INSERT-FILE "zork.macros">
+<INSERT-FILE "zork.objects">
+<INSERT-FILE "zork.movement">
+<INSERT-FILE "zork.verbs">
+<INSERT-FILE "zork.globals">
+<INSERT-FILE "zork.helpers">
+<INSERT-FILE "zork.extra-syntax">
+<INSERT-FILE "zork.extra-verbs">
+<INSERT-FILE "zork.scenery">
 
 ;"FIX is shorter than nothing, but as long as PUT: a story synonym must not
 replace the ruleset's own verb for V-PUT-ON in completion."

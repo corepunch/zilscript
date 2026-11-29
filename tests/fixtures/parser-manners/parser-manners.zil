@@ -6,7 +6,19 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH SOUTH>
-<INSERT-FILE "rulesets.classic.init">
+<INSERT-FILE "zork.main">
+<INSERT-FILE "zork.clock">
+<INSERT-FILE "zork.parser">
+<INSERT-FILE "zork.syntax">
+<INSERT-FILE "zork.macros">
+<INSERT-FILE "zork.objects">
+<INSERT-FILE "zork.movement">
+<INSERT-FILE "zork.verbs">
+<INSERT-FILE "zork.globals">
+<INSERT-FILE "zork.helpers">
+<INSERT-FILE "zork.extra-syntax">
+<INSERT-FILE "zork.extra-verbs">
+<INSERT-FILE "zork.scenery">
 
 <ROUTINE V-VERSION () <TELL "Parser manners" CR>>
 

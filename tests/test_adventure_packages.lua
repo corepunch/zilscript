@@ -11,7 +11,7 @@ local function check(path, seen)
  for target in read(path):gmatch('<INSERT%-FILE%s+"([^"]+)"') do
   assert(not target:lower():match("infocom[./]"), path .. " depends on " .. target)
   local dependency
-  if target:match("^core[.]") or target:match("^world[.]") or target:match("^rulesets[.]") or target:match("^books[.]") then
+  if target:match("^zork[.]") or target:match("^books[.]") then
    dependency = (target:gsub("%.", "/")) .. ".zil"
   else
    assert(path:match("^books/"), path .. " has a local dependency " .. target)
@@ -20,33 +20,53 @@ local function check(path, seen)
   local owner = path:match("^books/([^/]+)/")
   local other = dependency:match("^books/([^/]+)/")
   assert(not other or owner == other, path .. " imports another story: " .. dependency)
-  assert(not dependency:match("^rulesets/") or dependency:match("^rulesets/classic/"),
-   path .. " imports a separate rules system: " .. dependency)
   check(dependency, seen)
  end
 end
+local zork_files = {
+ "main", "clock", "parser", "syntax", "macros", "objects", "movement",
+ "verbs", "globals", "helpers", "extra-syntax", "extra-verbs", "scenery",
+}
+local function check_zork_imports(entry)
+ local index = 0
+ for target in read(entry):gmatch('<INSERT%-FILE%s+"([^"]+)"') do
+  if target:match("^zork[.]") then
+   index = index + 1
+   assert(target == "zork." .. (zork_files[index] or ""), entry .. ": unexpected Zork import " .. target)
+  else
+   assert(index == #zork_files, entry .. ": book content loads before the Zork files")
+  end
+ end
+ assert(index == #zork_files, entry .. ": missing direct Zork imports")
+end
+
 local books = {}
 local paths = assert(io.popen("find books -mindepth 2 -maxdepth 2 -type f -name game.json | sort", "r"))
 for path in paths:lines() do
  local book = assert(path:match("books/([^/]+)/game.json"))
  local start = assert(read(path):match('"startFile"%s*:%s*"([^"]+)%.zil"'), path)
  local graph = {}
- check("books/" .. book .. "/" .. start .. ".zil", graph)
- assert(graph["rulesets/classic/init.zil"] and graph["world/base.zil"], book .. " must use the Zork base")
+ local entry = "books/" .. book .. "/" .. start .. ".zil"
+ check_zork_imports(entry)
+ check(entry, graph)
  books[#books + 1] = "books." .. book .. "." .. start
 end
 assert(paths:close())
 assert(#books > 0, "no adventure packages found")
 
--- Core and the shared world name none of Zork I's rooms and objects and
--- test no ZORK-NUMBER: Zork I's special cases live in infocom/zork1. A name
--- Zork I shares with the world (GROUND, STAIRS) belongs to the world.
+-- The common room, object and parser routines must not depend on Zork I's
+-- map or objects. The stock puzzle verb library has legacy Zork I fallbacks;
+-- this check covers the same generic routines as before moving the files.
 local world = {}
-check("world/base.zil", world)
+for _, name in ipairs({"main", "clock", "parser", "syntax", "macros",
+                       "objects", "movement", "verbs", "globals"}) do
+ check("zork/" .. name .. ".zil", world)
+end
 local defined = {}
 for _, path in ipairs(world.order) do
  for name in read(path):gmatch("\n<[A-Z]+%s+([%w%-%?]+)") do defined[name] = true end
 end
+check_zork_imports("infocom/zork1/zork1.zil")
 local zork1 = {}
 for _, kind in ipairs({"OBJECT", "ROOM"}) do
  for name in read("infocom/zork1/dungeon.zil"):gmatch("\n<" .. kind .. "%s+([%w%-%?]+)") do
