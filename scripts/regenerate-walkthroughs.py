@@ -18,6 +18,10 @@ ALT_TEST = {
     "the-water-that-answers": "test_walkthrough_investigation.lua",
 }
 OPTIONAL_SCENES = {
+    "blackout-at-meridian": ("Arc's first rescue without a roll",
+        ["choose arc", "north", "examine rescue strap", "take rescue strap",
+         "tie rescue strap to rails", "rescue passengers"],
+        "Karma +10"),
     "pocket-weather": ("The spring that makes the rook answer",
         ["north", "walk across warm tiles", "up", "listen to weather vane",
          "touch weather vane", "touch spring catch"],

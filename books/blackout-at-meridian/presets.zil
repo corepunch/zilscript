@@ -4,6 +4,9 @@
 <CONSTANT PRESET-ARC "arc">
 <CONSTANT PRESET-LENS "lens">
 
+;"The app can begin new sessions with this authored hero. Save IDs stay stable."
+<CONSTANT RPG-DEFAULT-PROFILE "arc">
+
 ;"The three profiles: starting ranks for Fighting, Agility, Strength,
   Endurance, Reason, Intuition, Psyche and Power."
 <GLOBAL BULWARK-RANKS <LTABLE 30 10 40 40 6 10 10 30>>

@@ -73,6 +73,7 @@
         <MSG-BRIDGE-LOOK-START>
         <COND (,RESCUED <MSG-BRIDGE-LOOK-RESCUED>)
               (T <MSG-BRIDGE-LOOK-HANGING>)>
+        <MSG-BRIDGE-STRAP>
         <MSG-BRIDGE-LOOK-END>)>>
 
 <ROUTINE RELAY-F (RARG)
@@ -143,6 +144,29 @@
        (<==? ,HERO-CLASS 2> <MSG-CHECK-AGILITY> ,A-AGILITY)
        (T <MSG-CHECK-POWER> ,A-POWER)>>
 
+<ROUTINE MD-STRAP-TAUT? () <IN? ,MD-RESCUE-STRAP ,RAILS>>
+
+<ROUTINE MD-RESCUE-STRAP-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,MD-RESCUE-STRAP>> <RFALSE>)
+       (<VERB? EXAMINE>
+        <COND (<MD-STRAP-TAUT?>
+               <TELL "The strap holds the tram against the rail. The old cable no longer jerks when the carriage moves" ,PERIOD>)
+              (T <TELL "A bright orange strap with a hook at each end. One fits the tram's grab bar; the other could clip around an unbroken rail" ,PERIOD>)>)
+       (<AND <MD-STRAP-TAUT?> <VERB? TAKE UNTIE>>
+        <COND (,RESCUED <TELL "Leave the strap in place for the repair crew" ,PERIOD>)
+              (<ITAKE> <TELL "You unclip the strap. The tram swings again" ,PERIOD>)>
+        <RTRUE>)
+       (<VERB? TIE PUT-ON>
+        <COND (,RESCUED <TELL "The passengers are safe. Leave the tram for the repair crew" ,PERIOD>)
+              (<NOT <EQUAL? ,PRSI ,RAILS>>
+               <TELL "The strap needs something solid that won't swing along with the tram. Try a rail on the bridge" ,PERIOD>)
+              (<MD-STRAP-TAUT?> <TELL "The strap is already holding the tram steady" ,PERIOD>)
+              (<NOT <HELD? ,MD-RESCUE-STRAP>> <TELL "Pick up the orange strap first" ,PERIOD>)
+              (T <MOVE ,MD-RESCUE-STRAP ,RAILS>
+                 <FSET ,MD-RESCUE-STRAP ,NDESCBIT>
+                 <TELL "You clip one hook to the tram's grab bar and the other to a solid rail. The carriage stops swinging. Below you, the chief moves the net underneath the children and gives you a thumbs-up" ,PERIOD>)>)
+       (<VERB? USE> <TELL "Tie the strap to the rail to steady the carriage" ,PERIOD>)>>
+
 <ROUTINE TRAM-F ()
  <COND (<NOT <EQUAL? ,PRSO ,TRAM>> <RFALSE>)
        (<VERB? EXAMINE LOOK-INSIDE>
@@ -159,7 +183,7 @@
        (<VERB? RPG-RESCUE PULL MOVE RAISE>
         <COND (<0? ,HERO-CLASS> <MSG-TRAM-RESCUE-UNREGISTERED> <RTRUE>)>
         <COND (,RESCUED <MSG-TRAM-RESCUE-RESCUED>)
-              (<FASERIP-FEAT ,HERO <HERO-RESCUE-ATTR> ,TRAM-INTENSITY>
+              (<OR <MD-STRAP-TAUT?> <FASERIP-FEAT ,HERO <HERO-RESCUE-ATTR> ,TRAM-INTENSITY>>
                <SETG RESCUED T> <GAIN ,HERO ,A-KARMA 10>
                <MSG-TRAM-RESCUED-NOW>)
               (T <MSG-TRAM-RESCUE-FAILED> <HERO-HURT 5>)>
