@@ -3,8 +3,8 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "look" T>
- <ASSERT-NOT-TEXT "We've got the net" <CO-RESUME ,CO "talk to chief">>
- <ASSERT-TEXT "from the overhead cable to the rails" <CO-RESUME ,CO "north">>
+ <ASSERT-TEXT "The rescue crew holds a net" <CO-RESUME ,CO "look">>
+ <ASSERT-TEXT "from the overhead cable to the broken rails" <CO-RESUME ,CO "examine chief">>
  <ASSERT-TEXT "That cable won't hold for long" <CO-RESUME ,CO "ask rescue crew about tram">>
  <ASSERT-TEXT "Clip the orange strap to that" <CO-RESUME ,CO "ask chief about overhead cable">>
  <ASSERT-TEXT "dry feet to count" <CO-RESUME ,CO "ask chief about relay station">>

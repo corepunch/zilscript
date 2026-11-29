@@ -175,51 +175,51 @@
 
 <ROOM LH-WATCH-NICHE
  (IN ROOMS) (DESC "Watch Niche") (FLAGS RLANDBIT ONBIT)
- (LDESC "Now and then a stationary tick comes from deep under a brass dial. Paths: east to Watch Kitchen; south to Witness Court.")
+ (LDESC "Now and then a stationary tick comes from deep under a brass dial. The Watch Kitchen is to the east, with the Witness Court to the south.")
  (EAST TO LH-WATCH-KITCHEN)
  (SOUTH TO LH-WITNESS-COURT)>
 <ROOM LH-WATCH-KITCHEN
  (IN ROOMS) (DESC "Watch Kitchen") (FLAGS RLANDBIT ONBIT)
- (LDESC "A small low kettle sits where a person could warm both hands and still hear the door. Paths: west to Watch Niche; east to Women's Landing.")
+ (LDESC "A small low kettle sits where a person could warm both hands and still hear the door. The Watch Niche is to the west, with Women's Landing to the east.")
  (WEST TO LH-WATCH-NICHE)
  (EAST TO LH-WOMEN-S-LANDING)>
 <ROOM LH-WOMEN-S-LANDING
  (IN ROOMS) (DESC "Women's Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A log cover stands between an upright water barrel and the line where dripping clothes were hung. Paths: west to Watch Kitchen; south to Portico Flat; east to Brick Arcade; down to Pantry.")
+ (LDESC "A log cover stands between an upright water barrel and the line where dripping clothes were hung. The Watch Kitchen is to the west, with the Portico Flat to the south. The Brick Arcade runs east. The Pantry is below.")
  (WEST TO LH-WATCH-KITCHEN) (EAST TO LH-BRICK-ARCADE)
  (SOUTH TO LH-PORTICO-FLAT)
  (DOWN TO PANTRY)>
 <ROOM LH-WITNESS-COURT
  (IN ROOMS) (DESC "Witness Court") (FLAGS RLANDBIT ONBIT)
- (LDESC "A framed glass pane under an arch shows more of the pavement than the window at head height. Paths: east to Tape Room; north to Watch Niche; south to Work Bench; northwest to Keeper Steps.")
+ (LDESC "A low glass pane overlooks the pavement. Tape Room is east, Watch Niche north and Work Bench south. The keeper's steps rise northwest.")
  (EAST TO LH-TAPE-ROOM)
  (NORTH TO LH-WATCH-NICHE)
  (SOUTH TO LH-WORK-BENCH)
  (NW TO LH-KEEPER-STEPS)>
 <ROOM LH-TAPE-ROOM
  (IN ROOMS) (DESC "Tape Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "In the small rented room a brass guide spoon sits next to a packet of fraying red cotton tape. Paths: west to Witness Court; east to Portico Flat.")
+ (LDESC "In the small rented room a brass guide spoon sits next to a packet of fraying red cotton tape. The Witness Court is to the west, with the Portico Flat to the east.")
  (WEST TO LH-WITNESS-COURT)
  (EAST TO LH-PORTICO-FLAT)>
 <ROOM LH-PORTICO-FLAT
  (IN ROOMS) (DESC "Portico Flat") (FLAGS RLANDBIT ONBIT)
- (LDESC "Half of the upper window rises above a cheap curtain that has been let down hard against its ring. Paths: west to Tape Room; north to Women's Landing; south to Delivery Stair.")
+ (LDESC "Half of the upper window rises above a cheap curtain that has been let down hard against its ring. The Tape Room is to the west, with Women's Landing to the north. The Delivery Stair stands to the south.")
  (WEST TO LH-TAPE-ROOM)
  (NORTH TO LH-WOMEN-S-LANDING)
  (SOUTH TO LH-DELIVERY-STAIR)>
 <ROOM LH-WORK-BENCH
  (IN ROOMS) (DESC "Work Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Fine thread catches the light from a short window beside a horseshoe-shaped ruled template. Paths: east to Common Table; north to Witness Court.")
+ (LDESC "Fine thread catches the light from a short window beside a horseshoe-shaped ruled template. The Common Table is to the east, with the Witness Court to the north.")
  (EAST TO LH-COMMON-TABLE)
  (NORTH TO LH-WITNESS-COURT)>
 <ROOM LH-COMMON-TABLE
  (IN ROOMS) (DESC "Common Table") (FLAGS RLANDBIT ONBIT)
- (LDESC "A cold patch of the trestle stands in the cone of the lamp. Paths: west to Work Bench; east to Delivery Stair.")
+ (LDESC "A cold patch of the trestle stands in the cone of the lamp. The Work Bench is to the west, with the Delivery Stair to the east.")
  (WEST TO LH-WORK-BENCH)
  (EAST TO LH-DELIVERY-STAIR)>
 <ROOM LH-DELIVERY-STAIR
  (IN ROOMS) (DESC "Delivery Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "On the stair landing a brass mailbox has been fixed between two deep holes in the wall. Paths: west to Common Table; north to Portico Flat; down to Bough Ferry.")
+ (LDESC "On the stair landing a brass mailbox has been fixed between two deep holes in the wall. The Common Table is to the west, with the Portico Flat to the north. The Bough Ferry is below.")
  (WEST TO LH-COMMON-TABLE)
  (NORTH TO LH-PORTICO-FLAT)
  (DOWN TO LH-BOUGH-FERRY)>
@@ -1101,7 +1101,7 @@
 
 <ROOM LH-FOG-LANDING
  (IN ROOMS) (DESC "Fog Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A lantern broken by frosted ribs throws black stripes across the landing rail. Paths: east to Bonded Steps; south to Mooring Quay; north to Ashworth Manor Gate.")
+ (LDESC "A lantern broken by frosted ribs throws black stripes across the landing rail. The way forks east to the Bonded Steps and south to the Mooring Quay. The Ashworth Manor Gate stands to the north.")
  (EAST TO LH-BONDED-STEPS)
  (SOUTH TO LH-MOORING-QUAY)
  (NORTH TO ASHWORTH-MANOR-GATE)>
@@ -1112,7 +1112,7 @@
 
 <ROOM LH-BONDED-STEPS
  (IN ROOMS) (DESC "Bonded Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The landing steps widen under a dry little box marked in six places along its edge. Paths: west to Fog Landing; east to Bough Ferry; south to Coal Ramp.")
+ (LDESC "The landing steps widen under a dry little box marked in six places along its edge. The Fog Landing is to the west, with the Bough Ferry to the east. The Coal Ramp is to the south.")
  (WEST TO LH-FOG-LANDING)
  (EAST TO LH-BOUGH-FERRY)
  (SOUTH TO LH-COAL-RAMP)>
@@ -1123,7 +1123,7 @@
 
 <ROOM LH-BOUGH-FERRY
  (IN ROOMS) (DESC "Bough Ferry") (FLAGS RLANDBIT ONBIT)
- (LDESC "Lamps shine through tarred oar blades pulled up in a loose rack. Paths: west to Bonded Steps; south to Candle Dock; up to Delivery Stair.")
+ (LDESC "Lamps shine through tarred oar blades pulled up in a loose rack. The Bonded Steps are to the west, with the Candle Dock to the south. The Delivery Stair continues up.")
  (WEST TO LH-BONDED-STEPS)
  (SOUTH TO LH-CANDLE-DOCK)
  (UP TO LH-DELIVERY-STAIR)>
@@ -1134,7 +1134,7 @@
 
 <ROOM LH-MOORING-QUAY
  (IN ROOMS) (DESC "Mooring Quay") (FLAGS RLANDBIT ONBIT)
- (LDESC "A leather binding holds the first page of a narrow quartz-faced timetable. Paths: east to Coal Ramp; north to Fog Landing; south to Winch Bank.")
+ (LDESC "A leather binding holds the first page of a narrow quartz-faced timetable. The Coal Ramp is to the east, with the Fog Landing to the north. The Winch Bank is to the south.")
  (EAST TO LH-COAL-RAMP)
  (NORTH TO LH-FOG-LANDING)
  (SOUTH TO LH-WINCH-BANK)>
@@ -1145,7 +1145,7 @@
 
 <ROOM LH-COAL-RAMP
  (IN ROOMS) (DESC "Coal Ramp") (FLAGS RLANDBIT ONBIT)
- (LDESC "At the head of a dark ramp a low lug projects just far enough to catch cloth. Paths: west to Mooring Quay; east to Candle Dock; north to Bonded Steps.")
+ (LDESC "At the head of a dark ramp a low lug projects just far enough to catch cloth. The Mooring Quay is to the west, with the Candle Dock to the east. The Bonded Steps are to the north.")
  (WEST TO LH-MOORING-QUAY)
  (EAST TO LH-CANDLE-DOCK)
  (NORTH TO LH-BONDED-STEPS)>
@@ -1156,7 +1156,7 @@
 
 <ROOM LH-CANDLE-DOCK
  (IN ROOMS) (DESC "Candle Dock") (FLAGS RLANDBIT ONBIT)
- (LDESC "A little candle is fixed behind a perforated notice case. The brightest hole falls just off its hour mark. Paths: west to Coal Ramp; north to Bough Ferry; south to Strand Office.")
+ (LDESC "A little candle is fixed behind a perforated notice case. The brightest hole falls just off its hour mark. The Coal Ramp is to the west, with the Bough Ferry to the north. The Strand Office is to the south.")
  (WEST TO LH-COAL-RAMP)
  (NORTH TO LH-BOUGH-FERRY)
  (SOUTH TO LH-STRAND-OFFICE)>
@@ -1167,7 +1167,7 @@
 
 <ROOM LH-WINCH-BANK
  (IN ROOMS) (DESC "Winch Bank") (FLAGS RLANDBIT ONBIT)
- (LDESC "A ring of hemp lint has collected underneath the wooden drum. Paths: east to Ticket Bench; north to Mooring Quay.")
+ (LDESC "A ring of hemp lint has collected underneath the wooden drum. The Ticket Bench is to the east, with the Mooring Quay to the north.")
  (EAST TO LH-TICKET-BENCH)
  (NORTH TO LH-MOORING-QUAY)>
 
@@ -1177,7 +1177,7 @@
 
 <ROOM LH-TICKET-BENCH
  (IN ROOMS) (DESC "Ticket Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "A paving plate tilts against an upright wedge; the sheltered side is dry. Paths: west to Winch Bank; east to Strand Office.")
+ (LDESC "A paving plate tilts against an upright wedge; the sheltered side is dry. The Winch Bank is to the west, with the Strand Office to the east.")
  (WEST TO LH-WINCH-BANK)
  (EAST TO LH-STRAND-OFFICE)>
 
@@ -1187,7 +1187,7 @@
 
 <ROOM LH-STRAND-OFFICE
  (IN ROOMS) (DESC "Strand Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A receipt binder lies weighted under a bent quill that was tied to its ring. Paths: west to Ticket Bench; north to Candle Dock; down to Coach Mouth.")
+ (LDESC "A receipt binder lies weighted under a bent quill that was tied to its ring. The Ticket Bench is to the west, with the Candle Dock to the north. The Coach Mouth is below.")
  (WEST TO LH-TICKET-BENCH)
  (NORTH TO LH-CANDLE-DOCK)
  (DOWN TO LH-COACH-MOUTH)>
@@ -1200,7 +1200,7 @@
 
 <ROOM LH-COACH-MOUTH
  (IN ROOMS) (DESC "Coach Mouth") (FLAGS RLANDBIT ONBIT)
- (LDESC "The cobbles at the bend are rubbed bright around two square turning marks. Paths: east to Night Coach Yard; south to Mews Blind; up to Strand Office.")
+ (LDESC "The cobbles at the bend are rubbed bright around two square turning marks. The Night Coach Yard is to the east, with the Mews Blind to the south. The Strand Office is above.")
  (EAST TO LH-NIGHT-COACH-YARD)
  (SOUTH TO LH-MEWS-BLIND)
  (UP TO LH-STRAND-OFFICE)>
@@ -1211,7 +1211,7 @@
 
 <ROOM LH-NIGHT-COACH-YARD
  (IN ROOMS) (DESC "Night Coach Yard") (FLAGS RLANDBIT ONBIT)
- (LDESC "The only coach still under cover has an open frame where its plate should be. Paths: west to Coach Mouth; east to Wheel Loft; up to Marrow Stall.")
+ (LDESC "The only coach still under cover has an open frame where its plate should be. The Coach Mouth is to the west, with the Wheel Loft to the east. The Marrow Stall is above.")
  (WEST TO LH-COACH-MOUTH)
  (EAST TO LH-WHEEL-LOFT)
  (UP TO LH-MARROW-STALL)>
@@ -1222,7 +1222,7 @@
 
 <ROOM LH-WHEEL-LOFT
  (IN ROOMS) (DESC "Wheel Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wooden shoe has been pinned in the wall beside a marksman's stick. Paths: west to Night Coach Yard; south to Livery Counter.")
+ (LDESC "A wooden shoe has been pinned in the wall beside a marksman's stick. The Night Coach Yard is to the west, with the Livery Counter to the south.")
  (WEST TO LH-NIGHT-COACH-YARD)
  (SOUTH TO LH-LIVERY-COUNTER)>
 
@@ -1232,7 +1232,7 @@
 
 <ROOM LH-MEWS-BLIND
  (IN ROOMS) (DESC "Mews Blind") (FLAGS RLANDBIT ONBIT)
- (LDESC "A shutter has been shaped to expose one corner of the courtyard without showing who looks out. Paths: east to Tack Slip; north to Coach Mouth; south to Adjoining Forge.")
+ (LDESC "A shutter has been shaped to expose one corner of the courtyard without showing who looks out. The Tack Slip is to the east, with the Coach Mouth to the north. The Adjoining Forge is to the south.")
  (EAST TO LH-TACK-SLIP)
  (NORTH TO LH-COACH-MOUTH)
  (SOUTH TO LH-ADJOINING-FORGE)>
@@ -1243,7 +1243,7 @@
 
 <ROOM LH-TACK-SLIP
  (IN ROOMS) (DESC "Tack Slip") (FLAGS RLANDBIT ONBIT)
- (LDESC "Fresh straw in the narrow side passage smells of leather dressing. A cropped lead strap rests on its hook. Paths: west to Mews Blind; east to Livery Counter; south to Horse Trough.")
+ (LDESC "Fresh straw in the narrow side passage smells of leather dressing. A cropped lead strap rests on its hook. The Mews Blind is to the west, with the Livery Counter to the east. The Horse Trough is to the south.")
  (WEST TO LH-MEWS-BLIND)
  (EAST TO LH-LIVERY-COUNTER)
  (SOUTH TO LH-HORSE-TROUGH)>
@@ -1254,7 +1254,7 @@
 
 <ROOM LH-LIVERY-COUNTER
  (IN ROOMS) (DESC "Livery Counter") (FLAGS RLANDBIT ONBIT)
- (LDESC "A broad half-height counter has only a pencil line where the delivery ledger used to lie. Paths: west to Tack Slip; north to Wheel Loft; south to Stable Passage.")
+ (LDESC "A broad half-height counter has only a pencil line where the delivery ledger used to lie. The Tack Slip is to the west, with the Wheel Loft to the north. The Stable Passage runs south.")
  (WEST TO LH-TACK-SLIP)
  (NORTH TO LH-WHEEL-LOFT)
  (SOUTH TO LH-STABLE-PASSAGE)>
@@ -1265,7 +1265,7 @@
 
 <ROOM LH-ADJOINING-FORGE
  (IN ROOMS) (DESC "Adjoining Forge") (FLAGS RLANDBIT ONBIT)
- (LDESC "A hearth under the old forge vent holds a curled thin piece of iron where the fire would have been. Paths: east to Horse Trough; north to Mews Blind.")
+ (LDESC "A hearth under the old forge vent holds a curled thin piece of iron where the fire would have been. The Horse Trough is to the east, with the Mews Blind to the north.")
  (EAST TO LH-HORSE-TROUGH)
  (NORTH TO LH-MEWS-BLIND)>
 
@@ -1275,7 +1275,7 @@
 
 <ROOM LH-HORSE-TROUGH
  (IN ROOMS) (DESC "Horse Trough") (FLAGS RLANDBIT ONBIT)
- (LDESC "The trough is treacherous with frost except for two pale strips of stone. Paths: west to Adjoining Forge; east to Stable Passage; north to Tack Slip.")
+ (LDESC "The trough is treacherous with frost except for two pale strips of stone. The Adjoining Forge is to the west, with the Stable Passage to the east. The Tack Slip is to the north.")
  (WEST TO LH-ADJOINING-FORGE)
  (EAST TO LH-STABLE-PASSAGE)
  (NORTH TO LH-TACK-SLIP)>
@@ -1286,7 +1286,7 @@
 
 <ROOM LH-STABLE-PASSAGE
  (IN ROOMS) (DESC "Stable Passage") (FLAGS RLANDBIT ONBIT)
- (LDESC "A little luggage chest is wedged above the floor, in the bow of an old cough of wind. Paths: west to Horse Trough; north to Livery Counter; south to Apothecary Front.")
+ (LDESC "A little luggage chest is wedged above the floor, in the bow of an old cough of wind. The Horse Trough is to the west, with the Livery Counter to the north. The Apothecary Front is to the south.")
  (WEST TO LH-HORSE-TROUGH)
  (NORTH TO LH-LIVERY-COUNTER)
  (SOUTH TO LH-APOTHECARY-FRONT)>
@@ -1299,7 +1299,7 @@
 
 <ROOM LH-APOTHECARY-FRONT
  (IN ROOMS) (DESC "Apothecary Front") (FLAGS RLANDBIT ONBIT)
- (LDESC "A plain glass front gives just enough light to see a weighing frame on its shelf. Paths: east to Glazer's Bench; south to Bottle Rinse; north to Stable Passage.")
+ (LDESC "A plain glass front gives just enough light to see a weighing frame on its shelf. Glazer's Bench is to the east, with the Bottle Rinse to the south. The Stable Passage runs north.")
  (EAST TO LH-GLAZER-S-BENCH)
  (SOUTH TO LH-BOTTLE-RINSE)
  (NORTH TO LH-STABLE-PASSAGE)>
@@ -1310,7 +1310,7 @@
 
 <ROOM LH-GLAZER-S-BENCH
  (IN ROOMS) (DESC "Glazer's Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "A bowl of sugar sand stands under strips of cork ready to be cut. Paths: west to Apothecary Front; east to Glass Counter.")
+ (LDESC "A bowl of sugar sand stands under strips of cork ready to be cut. The Apothecary Front is to the west, with the Glass Counter to the east.")
  (WEST TO LH-APOTHECARY-FRONT)
  (EAST TO LH-GLASS-COUNTER)>
 
@@ -1320,7 +1320,7 @@
 
 <ROOM LH-GLASS-COUNTER
  (IN ROOMS) (DESC "Glass Counter") (FLAGS RLANDBIT ONBIT)
- (LDESC "A high counter holds a strip of the label stock face down beside a low bell. Paths: west to Glazer's Bench; south to Cole's Office.")
+ (LDESC "A high counter holds a strip of the label stock face down beside a low bell. Glazer's Bench is to the west, with Cole's Office to the south.")
  (WEST TO LH-GLAZER-S-BENCH)
  (SOUTH TO LH-COLE-S-OFFICE)>
 
@@ -1330,7 +1330,7 @@
 
 <ROOM LH-BOTTLE-RINSE
  (IN ROOMS) (DESC "Bottle Rinse") (FLAGS RLANDBIT ONBIT)
- (LDESC "A copper trough under the drain is cut by three deep channels with nothing behind it. Paths: east to Dosage Room; north to Apothecary Front; south to Cork Cellar.")
+ (LDESC "A copper trough under the drain is cut by three deep channels with nothing behind it. The Dosage Room is to the east, with the Apothecary Front to the north. The Cork Cellar is to the south.")
  (EAST TO LH-DOSAGE-ROOM)
  (NORTH TO LH-APOTHECARY-FRONT)
  (SOUTH TO LH-CORK-CELLAR)>
@@ -1341,7 +1341,7 @@
 
 <ROOM LH-DOSAGE-ROOM
  (IN ROOMS) (DESC "Dosage Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "A frame laid between two linseed boards keeps instructions in front of the balance. Paths: west to Bottle Rinse; east to Cole's Office.")
+ (LDESC "A frame laid between two linseed boards keeps instructions in front of the balance. The Bottle Rinse is to the west, with Cole's Office to the east.")
  (WEST TO LH-BOTTLE-RINSE)
  (EAST TO LH-COLE-S-OFFICE)>
 
@@ -1351,7 +1351,7 @@
 
 <ROOM LH-COLE-S-OFFICE
  (IN ROOMS) (DESC "Cole's Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "The little room smells of sawdust. A correspondence slot has a shallow keyed shape at its base. Paths: west to Dosage Room; north to Glass Counter; south to Bond Cell.")
+ (LDESC "The little room smells of sawdust. A correspondence slot has a shallow keyed shape at its base. The Dosage Room is to the west, with the Glass Counter to the north. The Bond Cell is to the south.")
  (WEST TO LH-DOSAGE-ROOM)
  (NORTH TO LH-GLASS-COUNTER)
  (SOUTH TO LH-BOND-CELL)>
@@ -1362,7 +1362,7 @@
 
 <ROOM LH-CORK-CELLAR
  (IN ROOMS) (DESC "Cork Cellar") (FLAGS RLANDBIT ONBIT)
- (LDESC "Flakes of red sealing wax have washed below a cork sorter that is still square to the wall. Paths: east to Sealer Annex; north to Bottle Rinse.")
+ (LDESC "Flakes of red sealing wax have washed below a cork sorter that is still square to the wall. The Sealer Annex is to the east, with the Bottle Rinse to the north.")
  (EAST TO LH-SEALER-ANNEX)
  (NORTH TO LH-BOTTLE-RINSE)>
 
@@ -1372,7 +1372,7 @@
 
 <ROOM LH-SEALER-ANNEX
  (IN ROOMS) (DESC "Sealer Annex") (FLAGS RLANDBIT ONBIT)
- (LDESC "A working taper sits cold in a little cup, set under a flat striking seal. Paths: west to Cork Cellar; east to Bond Cell.")
+ (LDESC "A working taper sits cold in a little cup, set under a flat striking seal. The Cork Cellar is to the west, with the Bond Cell to the east.")
  (WEST TO LH-CORK-CELLAR)
  (EAST TO LH-BOND-CELL)>
 
@@ -1382,7 +1382,7 @@
 
 <ROOM LH-BOND-CELL
  (IN ROOMS) (DESC "Bond Cell") (FLAGS RLANDBIT ONBIT)
- (LDESC "Iron bars stop well above the floor where a narrow tray could be passed into the keeping cage. Paths: west to Sealer Annex; north to Cole's Office; up to Rates Vestibule.")
+ (LDESC "Iron bars stop well above the floor where a narrow tray could be passed into the keeping cage. The Sealer Annex is to the west, with Cole's Office to the north. The Rates Vestibule is above.")
  (WEST TO LH-SEALER-ANNEX)
  (NORTH TO LH-COLE-S-OFFICE)
  (UP TO LH-RATES-VESTIBULE)>
@@ -1395,7 +1395,7 @@
 
 <ROOM LH-RATES-VESTIBULE
  (IN ROOMS) (DESC "Rates Vestibule") (FLAGS RLANDBIT ONBIT)
- (LDESC "The office entrance smells of wet blotting paper. A wide plate is let into the plaster beside an old hatch. Paths: east to Counter Office; south to Seal Press; down to Bond Cell.")
+ (LDESC "The office entrance smells of wet blotting paper. A wide plate is let into the plaster beside an old hatch. The Counter Office is to the east, with the Seal Press to the south. The Bond Cell is below.")
  (EAST TO LH-COUNTER-OFFICE)
  (SOUTH TO LH-SEAL-PRESS)
  (DOWN TO LH-BOND-CELL)>
@@ -1406,7 +1406,7 @@
 
 <ROOM LH-COUNTER-OFFICE
  (IN ROOMS) (DESC "Counter Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A service counter divides the short end of the office. Dark wax has splashed across a wooden alphabet. Paths: west to Rates Vestibule; east to Copy Room.")
+ (LDESC "A service counter divides the short end of the office. Dark wax has splashed across a wooden alphabet. The Rates Vestibule is to the west, with the Copy Room to the east.")
  (WEST TO LH-RATES-VESTIBULE)
  (EAST TO LH-COPY-ROOM)>
 
@@ -1416,7 +1416,7 @@
 
 <ROOM LH-COPY-ROOM
  (IN ROOMS) (DESC "Copy Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Blotting sand has fallen in a gold bar across the open copy frame. Paths: west to Counter Office; south to Inquest Desk.")
+ (LDESC "Blotting sand has fallen in a gold bar across the open copy frame. The Counter Office is to the west, with the Inquest Desk to the south.")
  (WEST TO LH-COUNTER-OFFICE)
  (SOUTH TO LH-INQUEST-DESK)>
 
@@ -1426,7 +1426,7 @@
 
 <ROOM LH-SEAL-PRESS
  (IN ROOMS) (DESC "Seal Press") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two brass leaves grip a counter-matrix by a tiny post. Paths: east to Sublease Cages; north to Rates Vestibule; south to Copy Ledger Room.")
+ (LDESC "Two brass leaves grip a counter-matrix by a tiny post. The Sublease Cages is to the east, with the Rates Vestibule to the north. The Copy Ledger Room is to the south.")
  (EAST TO LH-SUBLEASE-CAGES)
  (NORTH TO LH-RATES-VESTIBULE)
  (SOUTH TO LH-COPY-LEDGER-ROOM)>
@@ -1437,7 +1437,7 @@
 
 <ROOM LH-SUBLEASE-CAGES
  (IN ROOMS) (DESC "Sublease Cages") (FLAGS RLANDBIT ONBIT)
- (LDESC "Each old steel cage has a window with a space just wide enough for an official's key. Paths: west to Seal Press; east to Inquest Desk.")
+ (LDESC "Each old steel cage has a window with a space just wide enough for an official's key. The Seal Press is to the west, with the Inquest Desk to the east.")
  (WEST TO LH-SEAL-PRESS)
  (EAST TO LH-INQUEST-DESK)>
 
@@ -1447,7 +1447,7 @@
 
 <ROOM LH-INQUEST-DESK
  (IN ROOMS) (DESC "Inquest Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two pens are chained separately to a wood strip with a ragged blotted end. Paths: west to Sublease Cages; north to Copy Room; south to Debt Clerk.")
+ (LDESC "Two pens are chained separately to a wood strip with a ragged blotted end. The Sublease Cages is to the west, with the Copy Room to the north. The Debt Clerk is to the south.")
  (WEST TO LH-SUBLEASE-CAGES)
  (NORTH TO LH-COPY-ROOM)
  (SOUTH TO LH-DEBT-CLERK)>
@@ -1458,7 +1458,7 @@
 
 <ROOM LH-COPY-LEDGER-ROOM
  (IN ROOMS) (DESC "Copy Ledger Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "A loose cord lies on a shallow sorting table. Paths: east to Plans Well; north to Seal Press.")
+ (LDESC "A loose cord lies on a shallow sorting table. The Plans Well is to the east, with the Seal Press to the north.")
  (EAST TO LH-PLANS-WELL)
  (NORTH TO LH-SEAL-PRESS)>
 
@@ -1468,7 +1468,7 @@
 
 <ROOM LH-PLANS-WELL
  (IN ROOMS) (DESC "Plans Well") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wide brass cylinder on the sorting table was often rolled ink side up. Paths: west to Copy Ledger Room; east to Debt Clerk.")
+ (LDESC "A wide brass cylinder on the sorting table was often rolled ink side up. The Copy Ledger Room is to the west, with the Debt Clerk to the east.")
  (WEST TO LH-COPY-LEDGER-ROOM)
  (EAST TO LH-DEBT-CLERK)>
 
@@ -1478,7 +1478,7 @@
 
 <ROOM LH-DEBT-CLERK
  (IN ROOMS) (DESC "Debt Clerk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The small end of the office has a thin tin edge on the counter, to protect the date stamp. Paths: west to Plans Well; north to Inquest Desk; south to Market Mouth.")
+ (LDESC "The small end of the office has a thin tin edge on the counter, to protect the date stamp. The Plans Well is to the west, with the Inquest Desk to the north. The Market Mouth is to the south.")
  (WEST TO LH-PLANS-WELL)
  (NORTH TO LH-INQUEST-DESK)
  (SOUTH TO LH-MARKET-MOUTH)>
@@ -1491,7 +1491,7 @@
 
 <ROOM LH-MARKET-MOUTH
  (IN ROOMS) (DESC "Market Mouth") (FLAGS RLANDBIT ONBIT)
- (LDESC "Thin lamps have been spiked through fish boxes to keep them steady in the wind. Paths: east to Marrow Stall; south to Chandlery; north to Debt Clerk.")
+ (LDESC "Thin lamps have been spiked through fish boxes to keep them steady in the wind. The Marrow Stall is to the east, with the Chandlery to the south. The Debt Clerk is to the north.")
  (EAST TO LH-MARROW-STALL)
  (SOUTH TO LH-CHANDLERY)
  (NORTH TO LH-DEBT-CLERK)>
@@ -1502,7 +1502,7 @@
 
 <ROOM LH-MARROW-STALL
  (IN ROOMS) (DESC "Marrow Stall") (FLAGS RLANDBIT ONBIT)
- (LDESC "The canvas has rubbed itself pale against a suspended wood rib. Paths: west to Market Mouth; east to Bakers' Corner; south to Flower Shed; down to Night Coach Yard.")
+ (LDESC "The canvas has rubbed itself pale against a suspended wood rib. The Market Mouth is to the west, with the Bakers' Corner to the east. The Flower Shed is to the south. The Night Coach Yard is below.")
  (WEST TO LH-MARKET-MOUTH)
  (EAST TO LH-BAKERS-CORNER)
  (SOUTH TO LH-FLOWER-SHED)
@@ -1514,7 +1514,7 @@
 
 <ROOM LH-BAKERS-CORNER
  (IN ROOMS) (DESC "Bakers' Corner") (FLAGS RLANDBIT ONBIT)
- (LDESC "Heat from a shut bakery takes the chill off one slab near the narrow frontage. Paths: west to Marrow Stall; south to Scale Shed.")
+ (LDESC "Heat from a shut bakery takes the chill off one slab near the narrow frontage. The Marrow Stall is to the west, with the Scale Shed to the south.")
  (WEST TO LH-MARROW-STALL)
  (SOUTH TO LH-SCALE-SHED)>
 
@@ -1524,7 +1524,7 @@
 
 <ROOM LH-CHANDLERY
  (IN ROOMS) (DESC "Chandlery") (FLAGS RLANDBIT ONBIT)
- (LDESC "One tray under the shop eaves holds bundles of wickets for short candles. Paths: east to Flower Shed; north to Market Mouth; south to Lane Cross.")
+ (LDESC "One tray under the shop eaves holds bundles of wickets for short candles. The Flower Shed is to the east, with the Market Mouth to the north. The Lane Cross runs south.")
  (EAST TO LH-FLOWER-SHED)
  (NORTH TO LH-MARKET-MOUTH)
  (SOUTH TO LH-LANE-CROSS)>
@@ -1535,7 +1535,7 @@
 
 <ROOM LH-FLOWER-SHED
  (IN ROOMS) (DESC "Flower Shed") (FLAGS RLANDBIT ONBIT)
- (LDESC "Cold field-cut flowers lean away from the draught above a dry saucer of old stems. Paths: west to Chandlery; east to Scale Shed; north to Marrow Stall.")
+ (LDESC "Cold field-cut flowers lean away from the draught above a dry saucer of old stems. The Chandlery is to the west, with the Scale Shed to the east. The Marrow Stall is to the north.")
  (WEST TO LH-CHANDLERY)
  (EAST TO LH-SCALE-SHED)
  (NORTH TO LH-MARROW-STALL)>
@@ -1546,7 +1546,7 @@
 
 <ROOM LH-SCALE-SHED
  (IN ROOMS) (DESC "Scale Shed") (FLAGS RLANDBIT ONBIT)
- (LDESC "The right pan of the old market scales has a thin wedge of foreign wood below it. Paths: west to Flower Shed; north to Bakers' Corner; south to Fire Basket.")
+ (LDESC "The right pan of the old market scales has a thin wedge of foreign wood below it. The Flower Shed is to the west, with the Bakers' Corner to the north. The Fire Basket is to the south.")
  (WEST TO LH-FLOWER-SHED)
  (NORTH TO LH-BAKERS-CORNER)
  (SOUTH TO LH-FIRE-BASKET)>
@@ -1557,7 +1557,7 @@
 
 <ROOM LH-LANE-CROSS
  (IN ROOMS) (DESC "Lane Cross") (FLAGS RLANDBIT ONBIT)
- (LDESC "A messenger's wooden marker sits where two shop lamps no longer overlap. Paths: east to Crate Walk; north to Chandlery.")
+ (LDESC "A messenger's wooden marker sits where two shop lamps no longer overlap. The Crate Walk runs east, with the Chandlery to the north.")
  (EAST TO LH-CRATE-WALK)
  (NORTH TO LH-CHANDLERY)>
 
@@ -1567,7 +1567,7 @@
 
 <ROOM LH-CRATE-WALK
  (IN ROOMS) (DESC "Crate Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is a little red sealing ring stuck to a crate side at finger height. Paths: west to Lane Cross; east to Fire Basket.")
+ (LDESC "There is a little red sealing ring stuck to a crate side at finger height. The Lane Cross runs west, with the Fire Basket to the east.")
  (WEST TO LH-LANE-CROSS)
  (EAST TO LH-FIRE-BASKET)>
 
@@ -1577,7 +1577,7 @@
 
 <ROOM LH-FIRE-BASKET
  (IN ROOMS) (DESC "Fire Basket") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rim of the coal basket is cooler than the glowing middle. Paths: west to Crate Walk; north to Scale Shed; down to Boundary Alcove.")
+ (LDESC "The rim of the coal basket is cooler than the glowing middle. The Crate Walk runs west, with the Scale Shed to the north. The Boundary Alcove is below.")
  (WEST TO LH-CRATE-WALK)
  (NORTH TO LH-SCALE-SHED)
  (DOWN TO LH-BOUNDARY-ALCOVE)>
@@ -1590,7 +1590,7 @@
 
 <ROOM LH-LOWER-WALL
  (IN ROOMS) (DESC "Lower Wall") (FLAGS RLANDBIT ONBIT)
- (LDESC "The underside of a high garden wall gives a little shelter from the fine rain. Paths: east to Walled Beds; south to Fruit Wall; west to Lamp Slope; up to Garden.")
+ (LDESC "The underside of a high garden wall gives a little shelter from the fine rain. The way forks east to the Walled Beds and south to the Fruit Wall. The Lamp Slope is to the west. The Garden is above.")
  (EAST TO LH-WALLED-BEDS)
  (SOUTH TO LH-FRUIT-WALL) (WEST TO LH-LAMP-SLOPE)
  (UP TO GARDEN)>
@@ -1601,7 +1601,7 @@
 
 <ROOM LH-WALLED-BEDS
  (IN ROOMS) (DESC "Walled Beds") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wire circles gather brown holly leaves in three spots on the dark soil. Paths: west to Lower Wall; east to Seed Loft.")
+ (LDESC "Wire circles gather brown holly leaves in three spots on the dark soil. The Lower Wall is to the west, with the Seed Loft to the east.")
  (WEST TO LH-LOWER-WALL)
  (EAST TO LH-SEED-LOFT)>
 
@@ -1611,7 +1611,7 @@
 
 <ROOM LH-SEED-LOFT
  (IN ROOMS) (DESC "Seed Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "A little shelves room retains dry straw under an old seed sorter. Paths: west to Walled Beds; south to Drain Walk.")
+ (LDESC "A little shelves room retains dry straw under an old seed sorter. The Walled Beds is to the west, with the Drain Walk to the south.")
  (WEST TO LH-WALLED-BEDS)
  (SOUTH TO LH-DRAIN-WALK)>
 
@@ -1621,7 +1621,7 @@
 
 <ROOM LH-FRUIT-WALL
  (IN ROOMS) (DESC "Fruit Wall") (FLAGS RLANDBIT ONBIT)
- (LDESC "Sun would reach this flat slope before the rest of the garden. Dark strips of iron still support its frame. Paths: east to West Tool Cell; north to Lower Wall; south to Cold Peach House.")
+ (LDESC "Sun would reach this flat slope before the rest of the garden. Dark strips of iron still support its frame. The way forks east to the West Tool Cell and north to the Lower Wall. The Cold Peach House is to the south.")
  (EAST TO LH-WEST-TOOL-CELL)
  (NORTH TO LH-LOWER-WALL)
  (SOUTH TO LH-COLD-PEACH-HOUSE)>
@@ -1632,7 +1632,7 @@
 
 <ROOM LH-WEST-TOOL-CELL
  (IN ROOMS) (DESC "West Tool Cell") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wooden tool stand remains under the narrow brick arch, its old feet sunk level with the floor. Paths: west to Fruit Wall; east to Drain Walk; south to Keeper Steps.")
+ (LDESC "A wooden tool stand remains under the narrow brick arch, its old feet sunk level with the floor. The Fruit Wall is to the west, with the Drain Walk to the east. The Keeper Steps are to the south.")
  (WEST TO LH-FRUIT-WALL)
  (EAST TO LH-DRAIN-WALK)
  (SOUTH TO LH-KEEPER-STEPS)>
@@ -1643,7 +1643,7 @@
 
 <ROOM LH-DRAIN-WALK
  (IN ROOMS) (DESC "Drain Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "A band of clay about a hand wide shows where the ground slopes into an old lined drain. Paths: west to West Tool Cell; north to Seed Loft; south to Boundary Alcove.")
+ (LDESC "A band of clay about a hand wide shows where the ground slopes into an old lined drain. The West Tool Cell is to the west, with the Seed Loft to the north. The Boundary Alcove is to the south.")
  (WEST TO LH-WEST-TOOL-CELL)
  (NORTH TO LH-SEED-LOFT)
  (SOUTH TO LH-BOUNDARY-ALCOVE)>
@@ -1654,7 +1654,7 @@
 
 <ROOM LH-COLD-PEACH-HOUSE
  (IN ROOMS) (DESC "Cold Peach House") (FLAGS RLANDBIT ONBIT)
- (LDESC "A damp cord runs from a dying branch to the outside window guide. Paths: east to Keeper Steps; north to Fruit Wall.")
+ (LDESC "A damp cord runs from a dying branch to the outside window guide. The Keeper Steps are to the east, with the Fruit Wall to the north.")
  (EAST TO LH-KEEPER-STEPS)
  (NORTH TO LH-FRUIT-WALL)>
 
@@ -1664,7 +1664,7 @@
 
 <ROOM LH-KEEPER-STEPS
  (IN ROOMS) (DESC "Keeper Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two garments could hang below the rail without either touching the wet wall. Paths: west to Cold Peach House; east to Boundary Alcove; north to West Tool Cell; southeast to Witness Court.")
+ (LDESC "Two garments could hang below the rail without either touching the wet wall. The way forks west to the Cold Peach House and east to the Boundary Alcove. The way forks north to the West Tool Cell and southeast to the Witness Court.")
  (WEST TO LH-COLD-PEACH-HOUSE)
  (EAST TO LH-BOUNDARY-ALCOVE)
  (NORTH TO LH-WEST-TOOL-CELL)
@@ -1676,7 +1676,7 @@
 
 <ROOM LH-BOUNDARY-ALCOVE
  (IN ROOMS) (DESC "Boundary Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "A bent iron fence part forms a braid over a shallow black sill. Paths: west to Keeper Steps; north to Drain Walk; up to Fire Basket.")
+ (LDESC "A bent iron fence part forms a braid over a shallow black sill. The way forks west to the Keeper Steps and north to the Drain Walk. The Fire Basket is above.")
  (WEST TO LH-KEEPER-STEPS)
  (NORTH TO LH-DRAIN-WALK)
  (UP TO LH-FIRE-BASKET)>

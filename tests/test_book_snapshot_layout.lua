@@ -6,7 +6,6 @@ local w = Walk.new(meridian)
 local e = w.env
 local path, old_path, pre_dungeon_path = os.tmpname(), os.tmpname(), os.tmpname()
 local ok, failure = pcall(function()
-	w:play({"north"})
 	local room, layout = e.HERE, assert(e.SNAPSHOT_LAYOUT)
 	assert(e.SAVE(path))
 	-- Legacy raw snapshots have no layout tag. Rejection must be atomic.
@@ -17,7 +16,7 @@ local ok, failure = pcall(function()
 	e.SNAPSHOT_LAYOUT = "blackout-at-meridian:zork-1"
 	assert(e.SAVE(pre_dungeon_path))
 	e.SNAPSHOT_LAYOUT = layout
-	w:command("south")
+	w:play({"take rescue strap", "tie strap to rails", "rescue passengers", "east"})
 	local current, moves = e.HERE, e.MOVES
 	assert(current ~= room and not e.RESTORE(old_path))
 	assert(e.HERE == current and e.MOVES == moves and e.SNAPSHOT_LAYOUT == layout)
@@ -33,7 +32,7 @@ local ok, failure = pcall(function()
 	assert(other.env.HERE == otherRoom and other.env.SNAPSHOT_LAYOUT == otherLayout)
 	assert(not other.env.RESTORE(path) and other.env.HERE == otherRoom)
 	assert(e.RESTORE(path) and e.HERE == room and e.STAT(e.HERO, e.A_HEALTH) == 90)
-	assert(w:command("look"):find("carriage", 1, true))
+	assert(w:command("look"):find("tram full of passengers", 1, true))
 	local horror = Walk.new(blackwood).env
 	local horrorRoom, horrorLayout = horror.HERE, assert(horror.SNAPSHOT_LAYOUT)
 	horror.SNAPSHOT_LAYOUT = nil

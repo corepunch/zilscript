@@ -260,7 +260,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,ADMISSIONS> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "The museum is closing for good. Tonight is the last night of the Museum of Unsent Signals, the place where the city kept every message that was recorded and never sent. Tomorrow morning the old relay under the dome will be switched off. The caretaker left you in charge of the last shift. There is a note on the plaque and one piece of advice: “You don't have to make everything speak.”" CR CR>
+ <TELL "The museum is closing for good. The relay goes dark at dawn. “You don't have to make everything speak,” the caretaker told you." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -1275,7 +1275,7 @@
 
 <ROUTINE MS-PUBLIC-NICHE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "A pale oval on the display felt shows where an earcap used to sit. The exhibition is ending; that oval will not be filled. The enamel label underneath reads ">
+        <TELL "An earcap left a pale oval on the display felt. The label reads ">
         <COND (<MS-LOAN-IN-CUSTODY?> <TELL "RETURNED.">)
               (T <TELL "DUE BACK.">)>
         <TELL " West is the back of the wall at the Return Lock; the Fitting Bay is south." CR>
@@ -1299,9 +1299,9 @@
 
 <ROUTINE MS-GRILLE-LANDING-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "Light from the Quiet Hall falls between the iron bars of a transfer grille. ">
+        <TELL "Light from the Quiet Hall stripes the transfer grille. ">
         <COND (<IN? ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>
-               <TELL "Behind the bars, a small beech cylinder stands on a sprung ledge. You can see its worn rings without touching them. ">)
+               <TELL "A beech cylinder stands behind the bars. ">)
               (,MS-RUN-IN-FLIGHT <TELL "The ledge is still trembling. Something is in the run. ">)
               (T <TELL "There is nothing on the sprung ledge. ">)>
         <TELL "The Quiet Hall is up; the shaft goes east to Yoke Floor." CR> <RTRUE>)>>

@@ -42,38 +42,38 @@
  <SETG COMPACT-ROOM-LISTS T>
  <SETG HERE ,COURT> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Three soft taps come up through the fog: tap, tap, tap. That is the village across the hollow, asking whether your village is still there. Your old bell is made of wood, too brittle to strike, and for the first time the grown-ups have left it to you to answer. You have come up to the Bell Court to find a way." CR CR>
+ <TELL "Three taps through the fog. The village across the hollow is waiting for an answer. The grown-ups have left the bell to you." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <ROUTINE COURT-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "You are in the Bell Court, a small cobbled yard at the top of the village. Fog beads on the low wall. One cobble rocks under your shoe with a tiny clack. In the middle hangs the old root bell, carved from wood and low enough to touch, with pale roots growing down around its rim.">
-        <COND (<IN? ,WICK ,BELL> <TELL " A reed wick hangs from a hole in one of the roots.">)>
+        <TELL "Fog beads on the court wall. The old root bell hangs low.">
+        <COND (<IN? ,WICK ,BELL> <TELL " A wick hangs from a root.">)>
         <COND (,LEAF-GROWN <TELL " One pale leaf still clings to the rim.">)>
-        <COND (<FSET? ,SHUTTER ,OPENBIT> <TELL " A cool draft drifts down from the north and stirs the roots.">)>
-        <TELL " The reed store is through a low doorway to the east, and the spring walk lies uphill to the north." CR>
-        <TELL "A hint of warm ash drifts up from the lower gate. Go down for the lamps along the safe side of the bridge. Pale leaf backs catch the light up on the roof gardens. You can climb up to them." CR>)>>
+        <COND (<FSET? ,SHUTTER ,OPENBIT> <TELL " A draft stirs the roots.">)>
+        <TELL " A low doorway opens east into the reed store. Spring Walk climbs north." CR>
+        <TELL "Ash drifts up from Lower Gate. Pale leaves catch the light on the roof above." CR>)>>
 <ROUTINE STORE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "This is the Reed Store, a narrow wooden shed that smells like a field in August. Tied bundles of reeds lean in the corners, and a painted signal tile hangs on the wall above a plain shelf.">
-        <TELL " The original path runs back west to the bell court." CR>
-        <TELL "The boards underfoot smell of river water. You can go down to the damp store foot. The fresh reeds click together overhead in the draft. You can climb up to the shelf hatch." CR>)>>
+        <TELL "The reed bundles smell like a field in August. A painted signal tile hangs over a shelf.">
+        <TELL " The court is back west." CR>
+        <TELL "The store foot is below, the shelf hatch above." CR>)>>
 <ROUTINE SPRING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "You are on the Spring Walk, a mossy ledge where a cold spring bubbles out of the hillside. A brass turning spout pokes out of the rock beside a shallow stone soaking bowl.">
-        <COND (,FLOWING <TELL " Water pours into the bowl, and the bowl holds a shaking picture of the sky.">)
-              (T <TELL " The bowl is dry, though you can hear water running away somewhere nearby.">)>
-        <TELL " The bell court is back down the hill to the south, and stone steps lead east to the shutter landing." CR>
-        <TELL "Some of the spring water comes from higher up. You can follow its sound up toward the warming hut." CR>)>>
+        <TELL "A turning spout sticks out of the mossy rock beside a soaking bowl.">
+        <COND (,FLOWING <TELL " Water shakes in the bowl.">)
+              (T <TELL " The bowl is dry.">)>
+        <TELL " The court is south, and stone steps run east to the shutter." CR>
+        <TELL "Water sounds from the path up to the warming hut." CR>)>>
 <ROUTINE LANDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "This is the Shutter Landing, a little stone platform at the edge of the village. Here the wall ends and the white sky seems to start below your feet.">
+        <TELL "Fog begins where the landing ends.">
         <COND (<FSET? ,SHUTTER ,OPENBIT>
-               <TELL " The square frost shutter in the wall stands open, and strands of fog drift in and come apart around you. Somewhere out there, across the hollow, is the other village.">)
-              (T <TELL " A closed frost shutter, square and wooden, covers the wall that faces the hollow. Frost glitters at its corners, and everything is very quiet.">)>
-        <TELL " The stone steps lead back west to the spring walk." CR>
-        <TELL "The fog goes thinner above you. You can climb up to the ridge to find out what carries all the way across." CR>)>>
+               <TELL " Fog drifts through the open frost shutter.">)
+              (T <TELL " A closed frost shutter faces the hollow.">)>
+        <TELL " Stone steps descend west to Spring Walk." CR>
+        <TELL "The fog thins up toward the ridge." CR>)>>
 
 <ROUTINE BELL-F ()
  <COND (<VERB? EXAMINE>
@@ -281,7 +281,7 @@
         <TELL "You call out, but the fog swallows your voice before it gets anywhere." CR>)>>
 <ROUTINE COURT-YARD-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Round grey cobbles, green with moss between them, and a low stone wall all around. The yard is just big enough for the whole village to stand in when the bell is rung, though today it's only you." CR>)
+        <TELL "Round grey cobbles, green with moss between them, and a low stone wall all around. One cobble rocks with a tiny clack. The yard is just big enough for the whole village to stand in when the bell is rung, though today it's only you." CR>)
        (<VERB? LISTEN>
         <TELL "A drop ticks off the low wall. You wait for the next one and hear your own shoe squeak instead." CR>)
        (<VERB? RUB>
@@ -1201,7 +1201,7 @@
 
 <ROUTINE BL-LAUNCH-BOARD-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "There is room under the thumb catch for a leaf and no more. On the top edge, the varnish is rubbed to bare wood by fingers holding leaves in the draft.">
+        <TELL "There is room under the thumb catch for a leaf and no more. Three fingernail dents mark the edge where children held leaves in the draft.">
         <COND (<IN? ,BL-RUSSET-LEAF ,BL-LAUNCH-BOARD> <TELL " The russet practice leaf is clipped down here.">)>
         <CRLF> <RTRUE>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BL-LAUNCH-BOARD>>
@@ -1380,7 +1380,7 @@
        (T
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
                <TELL "Gran has both boots on. She leans forward with her chin on her hand, watching a sparrow check the seams for crumbs.">)
-              (T <TELL "Gran sits with one boot off. With each pull at the lace a pale toe pops out into the cold. She keeps tucking it back as if it belonged to someone else.">)>
+              (T <TELL "Gran sits with one boot off, tucking a toe back into her sock.">)>
         <TELL " You can climb up to the flour threshold or go south down a ramp." CR>)>>
 
 <ROUTINE BL-BAKE-SHARE ()

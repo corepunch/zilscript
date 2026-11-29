@@ -2,7 +2,7 @@
 
 The hero's first night becomes a rescue across a city that already knows
 how to look after itself. The hero brings people and routes back into contact.
-The city has 111 reachable rooms. The major rescue route uses 32; the
+The city has 110 reachable rooms. The major rescue route uses 31; the
 rest belong to optional loops. The catalog QA records exercised objects
 separately from declarations and explores every optional district.
 
@@ -26,7 +26,7 @@ separately from declarations and explores every optional district.
 
 ## Map and recovery
 
-- Dispatch, bridge and relay form the opening. The relay clearance opens
+- The opening starts on the bridge and continues at the relay. The relay clearance opens
   the west approach from the bridge.
 - The riverbank has eight rooms, including a loop between the stairs and
   the quay. The triage junction connects the district approaches.

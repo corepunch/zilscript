@@ -231,7 +231,7 @@
 
 <ROOM BWX-COMMONS
  (IN ROOMS) (DESC "The Village Commons") (FLAGS RLANDBIT ONBIT)
- (LDESC "A family board stands where four pieces of roadway meet. Someone has rubbed out the word STRANGERS. The village is south, the ridge path north, and the canal path east. A gap behind a short bench leads west. The signal determines which path the dispatch crew can reach.")
+ (LDESC "Someone rubbed STRANGERS off the family board. The village is south, the ridge path north and the canal path east. A gap behind the bench leads west.")
  (SOUTH TO VILLAGE) (NORTH PER BW-RIDGE-PATH) (EAST PER BW-CANAL-PATH) (WEST TO BW-SHORT-BENCH)>
 
 <ROOM BWX-MILL-WALK
@@ -469,7 +469,7 @@
 
 <ROOM BWD-MEASURE
  (IN ROOMS) (DESC "Measuring Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "A depth peg leans out over the black edge of a low crossing. Drops from it land a beat apart. The sluice shelf is west and the wire bench south. The low crossing points north toward Rag Grating.")
+ (LDESC "Drops tick from a depth peg over the crossing. The low crossing runs north to Rag Grating. The sluice shelf is west and the wire bench south.")
  (WEST TO BWD-SLUICE)
  (SOUTH TO BWD-BENCH)
  (NORTH TO BWD-RAG IF BWD-DRAIN-LOW ELSE "The near treads are submerged. Lower the water at the piston pump.")
@@ -491,7 +491,7 @@
 
 <ROOM BWD-TELLTALE
  (IN ROOMS) (DESC "Pressure Telltale") (FLAGS RLANDBIT ONBIT)
- (LDESC "A pressure strip stitched to the wall lifts in the draft. Its run of quiet clicks ends in a long pause. The cupboard is south and the rotor is north. The low crossing points west toward Rag Grating.")
+ (LDESC "A stitched pressure strip lifts with a series of clicks. The low crossing runs west to Rag Grating. The cupboard is south and the rotor north.")
  (SOUTH TO BWD-CABINET)
  (WEST TO BWD-RAG IF BWD-DRAIN-LOW ELSE "The crossing is too deep. Lower the water at the piston pump.")
  (NORTH TO BWD-ROTOR)
@@ -503,7 +503,7 @@
 
 <ROOM BWD-RAG
  (IN ROOMS) (DESC "Rag Grating") (FLAGS RLANDBIT ONBIT)
- (LDESC "A rag grating keeps scraps out of a freshly cut trench. Its wet cloth gives off a faint soap smell. A still-air recess lies north. The low crossing runs south to Measuring Alcove and east to Pressure Telltale.")
+ (LDESC "A rag grating catches scraps in the trench. The low crossing goes south to Measuring Alcove and east to Pressure Telltale. A still-air recess is north.")
  (SOUTH TO BWD-MEASURE IF BWD-DRAIN-LOW ELSE "The near treads are submerged. Lower the water at the piston pump.")
  (EAST TO BWD-TELLTALE IF BWD-DRAIN-LOW ELSE "The crossing is too deep. Lower the water at the piston pump.")
  (NORTH TO BWD-WIND)
@@ -552,7 +552,7 @@
 
 <ROOM BWD-CHALK
  (IN ROOMS) (DESC "Chalk Court") (FLAGS RLANDBIT ONBIT)
- (LDESC "Near the village, a chalk slate is set across two stones. The chalk sits where a child can reach it. East lies the village and west the warming bench. The bedding ward is north.")
+ (LDESC "Near the village, a chalk slate is set across two stones. The chalk sits where a child can reach it. The village and west the warming bench is to the east. The bedding ward is north.")
  (WEST TO BWD-WARM)
  (NORTH TO BWD-TALLY)
  (EAST TO VILLAGE)>
@@ -722,7 +722,7 @@
 
 <ROOM BWD-CHEST
  (IN ROOMS) (DESC "Supply Cradle") (FLAGS RLANDBIT ONBIT)
- (LDESC "A paper sleeve hangs in a cradle by the wall. Many deliveries have worn the edge of the cradle smooth. West lies the wake walk. The print queue begins north.")
+ (LDESC "A paper sleeve hangs in a cradle by the wall. Many deliveries have worn the edge of the cradle smooth. The wake walk runs west. The print queue begins north.")
  (WEST TO BWD-WAKE)
  (NORTH TO BWD-PRINT)>
 
@@ -837,7 +837,7 @@
 
 <ROOM BW-PARCEL-ARCH (IN ROOMS) (DESC "Parcel Arch") (FLAGS RLANDBIT ONBIT)
  (WEST TO BWX-DISPATCH-YARD) (EAST TO BW-COUNTER-SHELF) (DOWN TO BW-LOAN-STAIRS)
- (LDESC "The two halves of the old station don't agree about where a passage ought to end. Someone has set a small parcel scale over the join. The dispatch yard is west. The old parcel shelf is east, and loan stairs go down beneath it.")>
+ (LDESC "A parcel scale sits across the station's crooked join. The dispatch yard is west. Loan stairs go down beneath the old parcel shelf east.")>
 
 <ROOM BW-COUNTER-SHELF (IN ROOMS) (DESC "Counter Shelf") (FLAGS RLANDBIT ONBIT)
  (WEST TO BW-PARCEL-ARCH) (EAST TO BW-TAG-PASSAGE) (DOWN TO BW-RETURN-TRAY)

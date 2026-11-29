@@ -15,7 +15,7 @@ for i = 1, 3 do
 	local w = Walk.new(module, 97 + i)
 	w:play({
 		{ "status", expect = "Health 90 of 90" },
-		{ "north", expect = "Faces crowd the high end" },
+		{ "look", expect = "tram full of passengers" },
 		{ "examine front tram", expect = "nose-down" },
 	})
 	until_text(w, "rescue front tram", "pass the passengers down")
@@ -49,7 +49,6 @@ local function canGoEast()
 	end
 	return false
 end
-w:play({ "north" })
 assert(not canGoEast(), "the closed exit is not an affordance yet")
 w:play({ "take rescue strap", "tie rescue strap to rails", "rescue tram" })
 assert(canGoEast(), "the real east exit is available after the rescue")

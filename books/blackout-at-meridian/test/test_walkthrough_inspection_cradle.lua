@@ -1,7 +1,7 @@
 local Hero = require("books.blackout-at-meridian.test.hero")
 local h = Hero.new(97)
 local w, e = h.w, h.env
-w:play({"north","take rescue strap","tie strap to rails","rescue tram","east",
+w:play({"take rescue strap","tie strap to rails","rescue tram","east",
   "turn inspection lamp","pull lever","south","east",{"examine pin", expect = "two short bands"},
   "take pin","down",{"examine sheave", expect = "resting level"}, "up","in",
   {"examine tool cup", expect = "ready to roll"},

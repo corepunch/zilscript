@@ -31,13 +31,12 @@
 
 <ROUTINE V-BOOK-HELP ()
  <MSG-HELP-HOW>
- <COND (<NOT ,RESCUED> <MSG-HELP-RESCUE <EQUAL? ,HERE ,BRIDGE>>)
+ <COND (<NOT ,RESCUED> <MSG-HELP-RESCUE>)
        (,MD-RELAY <MD-CITY-HELP>)
        (T <MSG-HELP-RELAY>)>>
 
 <ROUTINE V-BOOK-LISTEN ()
- <COND (<EQUAL? ,HERE ,DISPATCH> <MSG-LISTEN-DISPATCH>)
-       (<EQUAL? ,HERE ,BRIDGE>
+ <COND (<EQUAL? ,HERE ,BRIDGE>
         <COND (<MD-BRIDGE-CALL-AVAILABLE?> <MD-NOTICE-BRIDGE-CALL>)
               (T <MSG-LISTEN-BRIDGE>)>)
        (<EQUAL? ,HERE ,MD-SORTING-LOFT>
@@ -54,15 +53,11 @@
 <ROUTINE MSG-HELP-HOW ()
  <TELL "Start with LOOK. Examine anything in the room that seems useful and talk to people who are there. NORTH, EAST, SOUTH and WEST are enough to get around most of the city." CR>>
 
-<ROUTINE MSG-HELP-RESCUE (AT-BRIDGE)
- <COND (.AT-BRIDGE <TELL "On the bridge, take the orange rescue strap and tie it to the rails. Once the tram stops swinging, RESCUE the PASSENGERS." CR>)
-       (T <TELL "Go north to the bridge. Look for something to steady the tram, then RESCUE the PASSENGERS." CR>)>>
+<ROUTINE MSG-HELP-RESCUE ()
+ <TELL "Take the orange rescue strap and tie it to the rails. Once the tram stops swinging, RESCUE the PASSENGERS." CR>>
 
 <ROUTINE MSG-HELP-RELAY ()
  <TELL "Examine the inspection lamp in the relay station. Turn the light away from the lever so the drone follows it, then pull the lever." CR>>
-
-<ROUTINE MSG-LISTEN-DISPATCH ()
- <TELL "Only the rain on the glass." CR>>
 
 <ROUTINE MSG-LISTEN-BRIDGE ()
  <TELL "Rain, wind, and the cable creaking over the river." CR>>

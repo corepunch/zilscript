@@ -2,7 +2,7 @@
 <GLOBAL CO <CO-CREATE GO>>
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "" T>
- <CO-RESUME ,CO "north"> <CO-RESUME ,CO "take strap"> <CO-RESUME ,CO "tie strap to rails"> <CO-RESUME ,CO "rescue tram"> <CO-RESUME ,CO "east">
+ <CO-RESUME ,CO "take strap"> <CO-RESUME ,CO "tie strap to rails"> <CO-RESUME ,CO "rescue tram"> <CO-RESUME ,CO "east">
  <CO-RESUME ,CO "south">
  <ASSERT-TEXT "already level" <CO-RESUME ,CO "pull call chain">>
  <CO-RESUME ,CO "in">

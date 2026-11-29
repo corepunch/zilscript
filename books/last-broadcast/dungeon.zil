@@ -58,17 +58,17 @@
 
 <ROOM LB-LANDING (IN ROOMS) (DESC "Saint Bride Landing")
  (EAST TO LX-EBB)
-	(LDESC "You are on the landing stage below the station, where the mail boat ties up in better weather. Rain drives across the planks, and every few seconds a wave bursts over the breakwater and runs back hissing between them. A salt-crusted station clock is bolted to an iron post at the head of the landing. Ahead, through the station's open door, a hall light swings on its bracket. The station hall lies to the north. There is no boat tonight. East lies Ebb Steps.")
+	(LDESC "Rain drives across the landing past a salt-crusted station clock. A light swings in the station doorway north. No mail boat is coming. The Ebb Steps descend to the east.")
 	(NORTH TO LB-HALL) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-HALL (IN ROOMS) (DESC "Station Hall")
-	(LDESC "This is the hall of the station, a narrow room of varnished pine that smells of paraffin and wet oilskins. Water from the coats on their pegs has made a dark pool on the floor, and a freshly lettered appeal board hangs beside the door. Whoever killed Vane is still shut in here with the people who wanted to save his station. Vane's office is to the north, the studio to the east and the kitchen to the west. Wooden stairs climb up to the bunkroom, and the landing stage is back to the south.")
+	(LDESC "Wet coats drip beneath the appeal board. Vane's office lies north, the studio east and the kitchen west. Stairs climb to the bunkroom, and the landing stage is out to the south.")
 	(NORTH TO LB-OFFICE) (EAST TO LB-STUDIO) (WEST TO LB-KITCHEN) (UP TO LB-BUNKROOM) (SOUTH TO LB-LANDING) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-OFFICE (IN ROOMS) (DESC "Vane's Office")
 	(ACTION LB-OFFICE-F)
 	(SOUTH TO LB-HALL) (DOWN TO LB-PASSAGE IF LB-HATCH IS OPEN ELSE "The hatch is bolted shut; its square spindle takes a spanner.") (GLOBAL LB-HATCH LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-STUDIO (IN ROOMS) (DESC "Broadcast Studio")
  (NORTH TO LX-DUBBING)
-	(LDESC "This is the broadcast studio, a small square room hung all round with brown felt to deaden the sound. In here the storm is only a pressure against the walls, and your own breathing seems loud. A microphone stands in the middle of the floor, a small red lamp glowing at its collar. A felt-lined ledge runs under the inner wall. Ruth Bell waits beside it, murmuring to herself in the trained voice of an announcer. The hall is back to the west, and a door with a glass panel leads east into the control room. North lies Dubbing Walk.")
+	(LDESC "Brown felt muffles the storm. Ruth Bell murmurs beside a ledge near the microphone. A glass-panelled door opens east into the control room, Dubbing Walk runs north, and the hall is west.")
 	(WEST TO LB-HALL) (EAST TO LB-CONTROL) (GLOBAL LB-VANE LB-BROADCAST LB-DOORS LB-TEA-TOPIC) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-CONTROL (IN ROOMS) (ACTION LB-CONTROL-LOOK) (DESC "Control Room")
 	(WEST TO LB-STUDIO) (NORTH TO LB-CUTTING) (SOUTH TO LB-WORKSHOP) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
@@ -78,11 +78,11 @@
 	(WEST TO LB-CUTTING) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-WORKSHOP (IN ROOMS) (DESC "Service Workshop")
  (EAST TO LX-CHARTROOM)
-	(LDESC "This is the service workshop, a low room that smells of solder and machine oil. Coils of wire and the gutted cases of old receivers crowd the shelves, and burn marks freckle the long workbench. The control room is up a step to the north. An iron ladder goes down to the generator room, and the floor trembles faintly with its engine. East lies Pay Desk.")
+	(LDESC "Solder and oil hang in the air above the workbench. A step north leads into the control room. An iron ladder descends to the generator, and Pay Desk is east.")
 	(NORTH TO LB-CONTROL) (DOWN TO LB-GENERATOR) (GLOBAL LB-LADDER) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-GENERATOR (IN ROOMS) (DESC "Generator Room")
  (EAST TO LX-SUMP)
-	(LDESC "You are in the generator room, under the workshop. A diesel generator fills most of the space, thumping steadily, and the smell of hot oil is thick enough to taste. Beside it a small recording instrument ticks over a drum of paper. An iron ladder leads up to the workshop, and the cable passage begins to the north. East lies Intake Sump.")
+	(LDESC "The diesel generator thumps beside a paper-drum recorder. An iron ladder climbs to the workshop. The cable passage begins north, with the intake sump to the east.")
 	(UP TO LB-WORKSHOP) (NORTH TO LB-PASSAGE) (GLOBAL LB-LADDER) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-PASSAGE (IN ROOMS) (DESC "Cable Passage")
 	(ACTION LB-PASSAGE-F)
@@ -91,64 +91,64 @@
 	(EAST TO LB-HALL) (WEST TO LB-TELEGRAPH) (GLOBAL LB-VANE LB-BROADCAST LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-TELEGRAPH (IN ROOMS) (DESC "Telegraph Room")
  (NORTH TO LX-CANVAS)
-	(LDESC "This is the telegraph room, hardly bigger than a cupboard and crowded with glass batteries and coils of wire. The brass sounder of the telegraph clicks to itself, and Tomas Vale, the operator, sits hunched at the key without a word. The kitchen is back to the east. Iron stairs climb up through a trapdoor to the aerial platform, and cold air comes down them. North lies Reliance Shelter.")
+	(LDESC "The brass sounder clicks among glass batteries. Tomas Vale is hunched at the key. An iron stair climbs through a trapdoor to the roof. The kitchen is east and Reliance Shelter north.")
 	(EAST TO LB-KITCHEN) (UP TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST LB-RELIEF-TOPIC) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-PLATFORM (IN ROOMS) (DESC "Aerial Platform")
  (NORTH TO LX-WALKFAST)
-	(LDESC "You are on the aerial platform, on the roof of the station and open to the full force of the gale. The aerial wires climb from here into the dark, humming in the wind, and a green signal lamp shines on the wet iron. Cold rain drives across the platform in sheets. Iron stairs lead down to the telegraph room. A covered walk runs across the roof to the bunkroom. North lies Covered Eave.")
+	(LDESC "The gale sings in the aerial wires. A green signal lamp shines on the wet iron. The telegraph room is down the iron stair. A covered walk east reaches the bunkroom, and the eave is north.")
 	(DOWN TO LB-TELEGRAPH) (EAST TO LB-BUNKROOM) (GLOBAL LB-COVERED-WALK) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-BUNKROOM (IN ROOMS) (DESC "Staff Bunkroom")
  (NORTH TO LX-SPINE)
-	(LDESC "This is the staff bunkroom, under the eaves at the top of the house. Four iron bunks stand against the walls, and the rain is loud just overhead. Ada Mercer, the station engineer, sits very straight on a hard chair beneath a maintenance roster pinned to the wall. The stairs lead down to the hall. A door opens onto the covered walk, which crosses the roof to the aerial platform. North lies Evidence Recess.")
+	(LDESC "Rain drums above four iron bunks. Ada Mercer sits beneath the maintenance roster. Stairs descend to the hall, a covered walk west reaches the aerial, and Evidence Recess is north.")
 	(DOWN TO LB-HALL) (WEST TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST LB-COVERED-WALK LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 
 <ROOM LX-SPINE (IN ROOMS) (DESC "Evidence Recess") (FLAGS RLANDBIT ONBIT)
- (LDESC "A white diagonal drips along the wall where the roof is cracked. A file spine stays dry between two surviving ledges. Ways lead south to Staff Bunkroom, east to Insurance Landing, west to Jointing Desk, southwest to Tool Return Bay and northeast to Quiet Cut.")
+ (LDESC "Rain runs down the cracked wall beside a dry file spine. The bunkroom is south, Insurance Landing east. Jointing Desk lies west, Tool Return Bay southwest and Quiet Cut northeast.")
  (SOUTH TO LB-BUNKROOM)
  (EAST TO LX-TAGSTAMP)
  (WEST TO LX-JOIN)
  (SW TO LX-ROLLUP)
  (NE TO LX-COLDWALK)>
 <ROOM LX-TAGSTAMP (IN ROOMS) (DESC "Insurance Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wooden scale projects out over the passage. Its steel report die hangs above a narrow platform where a packet could be raised. Ways lead west to Evidence Recess, north to Witness Chair and northeast to Investigator's Shelf.")
+ (LDESC "A wooden scale projects out over the passage. Its steel report die hangs above a narrow platform where a packet could be raised. The way forks west to the Evidence Recess and north to the Witness Chair. Investigator's Shelf is to the northeast.")
  (WEST TO LX-SPINE)
  (NORTH TO LX-LIFTBENCH)
  (NE TO LX-BOXSLOT)>
 <ROOM LX-LIFTBENCH (IN ROOMS) (DESC "Witness Chair") (FLAGS RLANDBIT ONBIT)
- (LDESC "One chair faces the wall rather than the table. A folded green handrail under its seat is padded with old rope. Ways lead south to Insurance Landing, east to Transfer Recess and north to Top of the Rack.")
+ (LDESC "One chair faces the wall rather than the table. A folded green handrail under its seat is padded with old rope. The Insurance Landing is to the south, with the Transfer Recess to the east. The Top of the Rack is to the north.")
  (SOUTH TO LX-TAGSTAMP)
  (EAST TO LX-ROPECROSS)
  (NORTH TO LX-SOAK)>
 <ROOM LX-ROPECROSS (IN ROOMS) (DESC "Transfer Recess") (FLAGS RLANDBIT ONBIT)
- (LDESC "The passage narrows around a pillar of lime. A proof cord sits between two hooks on the inner side. Ways lead west to Witness Chair, south to Investigator's Shelf and east to Test Rack.")
+ (LDESC "The passage narrows around a pillar of lime. A proof cord sits between two hooks on the inner side. The Witness Chair is to the west, with Investigator's Shelf to the south. The Test Rack is to the east.")
  (WEST TO LX-LIFTBENCH)
  (SOUTH TO LX-BOXSLOT)
  (EAST TO LX-RETURNKEY IF LX-SERVICE-CUT ELSE "The witness cutout in the Test Rack holds the dry recess shut.")>
 <ROOM LX-BOXSLOT (IN ROOMS) (DESC "Investigator's Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can turn in a little more space here, with boards either side to keep papers dry. A numbered seal box has two unoccupied slots. Ways lead north to Transfer Recess, east to Storm Statement Room, west to Sale Forms Office and southwest to Insurance Landing.")
+ (LDESC "Boards keep the numbered seal box dry. The transfer recess is north beside the statement room east. The sales office is west, and the insurance landing southwest.")
  (NORTH TO LX-ROPECROSS)
  (EAST TO LX-SLAT)
  (WEST TO LX-FORM)
  (SW TO LX-TAGSTAMP)>
 <ROOM LX-SLAT (IN ROOMS) (DESC "Storm Statement Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rain sounds different above three thin slats in place of a plank. A row of statement cards is flat beneath an old brass stay. Ways lead west to Investigator's Shelf, north to Quiet Cut and south to Parcel Room.")
+ (LDESC "The rain sounds different above three thin slats in place of a plank. A row of statement cards is flat beneath an old brass stay. Investigator's Shelf is to the west, with the Quiet Cut to the north. The Parcel Room is to the south.")
  (WEST TO LX-BOXSLOT)
  (NORTH TO LX-COLDWALK)
  (SOUTH TO LX-UNIONSEAL)>
 <ROOM LX-COLDWALK (IN ROOMS) (DESC "Quiet Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here you can hear the waves without hearing their first strike. A black acoustic shield projects from the doorframe. Ways lead south to Storm Statement Room, east to Mail Capstan and southwest to Evidence Recess.")
+ (LDESC "Here you can hear the waves without hearing their first strike. A black acoustic shield projects from the doorframe. The Storm Statement Room is to the south, with the Mail Capstan to the east. The Evidence Recess is to the southwest.")
  (SOUTH TO LX-SLAT)
  (EAST TO LX-RAINCHECK)
  (SW TO LX-SPINE)>
 <ROOM LX-RAINCHECK (IN ROOMS) (DESC "Mail Capstan") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is a narrow time when the wind falls enough to hear water dropping in the centre of the shaft. A hand capstan takes a heavy rope over a small dry pulley. Ways lead west to Quiet Cut and east to Auxiliary Lamp Cabinet.")
+ (LDESC "Water drops into the shaft. A hand capstan holds a rope above it. Quiet Cut runs west, and the auxiliary lamp cabinet is east.")
  (WEST TO LX-COLDWALK)
  (EAST TO LX-LEVER)>
 <ROOM LB-DRIP-STAIR (IN ROOMS) (DESC "Drip Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "A copper wire comes down the wall, then makes a little bow before it goes indoors. Rain falls from the bottom of the bow instead of following it into the station. A job board hangs where the stairs flatten. The Covered Eave is south; the proving bench is north.")
+ (LDESC "Rain falls from a loop in the copper wire before it reaches the station. A job board hangs on the landing. The covered eave lies south and the proving bench north.")
  (SOUTH TO LX-WALKFAST) (NORTH TO LB-RETURN-BENCH)>
 <ROOM LB-RETURN-BENCH (IN ROOMS) (DESC "Return-Line Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Pike works at a bench narrow enough to school a child at. She draws a strip of paper between two contacts and shakes the filings out into her palm. A spring crank stands beside her. The Drip Stair lies south, the Receiver Hood east, and a low doorway leads north to the Cutout Cupboard.")
+ (LDESC "Pike works at a bench, shaking filings from between two contacts. A spring crank stands beside her. The stair is south, a doorway north opens to the cutout cupboard, and the receiver hood is east.")
  (SOUTH TO LB-DRIP-STAIR) (EAST TO LB-RECEIVER-HOOD) (NORTH TO LB-CUTOUT-CUPBOARD) (GLOBAL LB-BROADCAST)>
 <ROOM LB-CUTOUT-CUPBOARD (IN ROOMS) (DESC "Cutout Cupboard") (FLAGS RLANDBIT ONBIT)
  (LDESC "The station's return pair ends here at a wooden cutout lever. Nothing else is connected to it. One cable runs down through the bench wall; the other disappears east under the receiver floor. The bench is south and the hood is southeast.")
@@ -182,7 +182,7 @@
  (LDESC "The pegs have all been driven in at shoulder height, except the last, which sits where somebody shorter could take their own coat. The Oil Steps are north and the Salt Store east.")
  (NORTH TO LB-OIL-STEPS) (EAST TO LB-SALT-STORE)>
 <ROOM LB-SALT-STORE (IN ROOMS) (DESC "Salt Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "A shallow tray catches the salt knocked out of work clothes. The ridge in it is as sharp as sand at the foot of a door. Peg Porch is west, the Seam Room north, and the Storm Bench east.")
+ (LDESC "Salt has piled in a tray under the work clothes. Peg Porch is west, the seam room north, and the storm bench east.")
  (WEST TO LB-PEG-PORCH) (NORTH TO LB-SEAM-ROOM) (EAST TO LB-STORM-BENCH)>
 <ROOM LB-SEAM-ROOM (IN ROOMS) (DESC "Seam Room") (FLAGS RLANDBIT ONBIT)
  (ACTION LB-SEAM-ROOM-F)
@@ -193,7 +193,7 @@
  (WEST TO LB-SEAM-ROOM) (SOUTH TO LB-STORM-BENCH)
  (GLOBAL LB-COAT-TOPIC)>
 <ROOM LB-STORM-BENCH (IN ROOMS) (DESC "Storm Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "From the bench you can see the path the messenger will take without having to stand in it. Water slants into a chalked recess where an oiled strap has been stretched as a test. The Salt Store is west, the Issue Landing north, and the Sea Recorder House southwest.")
+ (LDESC "Water slants into a recess where an oiled strap is stretched. The salt store is west, Issue Landing north, and the sea recorder house southwest.")
  (WEST TO LB-SALT-STORE) (NORTH TO LB-ISSUE-LANDING) (SW TO LX-TIDEHOUSE)>
 
 <ROOM LB-SORTING-BAY (IN ROOMS) (DESC "Sorting Bay") (FLAGS RLANDBIT ONBIT)
@@ -238,7 +238,7 @@
  (LDESC "A little door opens into Parcel Store to the west. Its latch has been put low so the children can run dry blankets out. The Drying Gallery lies east and the Peep Grille south.")
  (WEST TO LB-PARCEL-STORE) (EAST TO LB-DRYING-GALLERY) (SOUTH TO LB-PEEP-GRILLE)>
 <ROOM LB-PARCEL-STORE (IN ROOMS) (DESC "Parcel Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "Through the grille in the south wall you can see the empty end of the Exchange Counter, and cannot reach it. Side Entry is east; the Attic Turn is west.")
+ (LDESC "The exchange counter is visible through a grille in the south wall, out of reach. The side entry is east and the attic turn is west.")
  (EAST TO LB-SIDE-ENTRY) (WEST TO LB-ATTIC-TURN) (GLOBAL LB-RELIEF-GRILLE)>
 <ROOM LB-ATTIC-TURN (IN ROOMS) (DESC "Attic Turn") (FLAGS RLANDBIT ONBIT)
  (LDESC "The stair runs round a chimney, not straight up. At the turn someone has taped a torn strip of measurement marks to the bricks. The Parcel Store is east and the Loft Hatch is south.")
@@ -471,7 +471,7 @@
 ;"Shore works"
 
 <ROOM LX-EBB (IN ROOMS) (DESC "Ebb Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The steps run down to the flat black sheet of the tide. A calf-high tide marker stands right against the bottom rail. Ways lead west to Saint Bride Landing, east to Boat-hook Rack and south to East Breakwater.")
+ (LDESC "The steps run down to the flat black sheet of the tide. A calf-high tide marker stands right against the bottom rail. The way forks west to the Saint Bride Landing and east to the Boat-hook Rack. The East Breakwater is to the south.")
  (WEST TO LB-LANDING)
  (EAST TO LX-BOATHOOK)
  (SOUTH TO LX-CREEK)>
@@ -481,7 +481,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-EBB-PROP-F)>
 
 <ROOM LX-BOATHOOK (IN ROOMS) (DESC "Boat-hook Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "The boat-hook rack is set on a little shelf that stays dry between waves. A tarred hook has been lashed to its upright with new rope. Ways lead west to Ebb Steps, north to Dry Slip, south to Lamp Cut and east to the Oil Steps.")
+ (LDESC "A tarred hook hangs on a shelf clear of the waves. The dry slip is north and the ebb steps west. Oil Steps rise east, and Lamp Cut runs south.")
  (WEST TO LX-EBB)
  (NORTH TO LX-DRYSLIP)
  (SOUTH TO LX-MORTAR)
@@ -492,7 +492,7 @@
  (FLAGS NDESCBIT) (ACTION LX-BOATHOOK-PROP-F)>
 
 <ROOM LX-DRYSLIP (IN ROOMS) (DESC "Dry Slip") (FLAGS RLANDBIT ONBIT)
- (LDESC "Under the slipway you can smell water draining out of sandstone. A cradle block holds the empty ways apart. Ways lead south to Boat-hook Rack, east to East Breakwater and west to Reliance Shelter.")
+ (LDESC "Under the slipway you can smell water draining out of sandstone. A cradle block holds the empty ways apart. The Boat-hook Rack is to the south, with the East Breakwater to the east. The Reliance Shelter is to the west.")
  (SOUTH TO LX-BOATHOOK)
  (EAST TO LX-CREEK)
  (WEST TO LX-CANVAS)>
@@ -502,7 +502,7 @@
  (FLAGS NDESCBIT) (ACTION LX-DRYSLIP-PROP-F)>
 
 <ROOM LX-CREEK (IN ROOMS) (DESC "East Breakwater") (FLAGS RLANDBIT ONBIT)
- (LDESC "A thin spray lifts off the lee side of the wall like boiling milk. An old speaking port is set into the wall. Ways lead west to Dry Slip, south to Sea Recorder House, north to Ebb Steps and east to Dubbing Walk.")
+ (LDESC "Spray bursts past a speaking port in the wall. Dry Slip is west and the sea recorder house south. The ebb steps climb north, and Dubbing Walk runs east.")
  (WEST TO LX-DRYSLIP)
  (SOUTH TO LX-TIDEHOUSE)
  (NORTH TO LX-EBB)
@@ -513,7 +513,7 @@
  (DESCFCN LX-CREEK-PROP-F) (ACTION LX-CREEK-PROP-F)>
 
 <ROOM LX-TIDEHOUSE (IN ROOMS) (DESC "Sea Recorder House") (FLAGS RLANDBIT ONBIT)
- (LDESC "The chart is rolled into a mechanism that clicks even when the wind drops. A punched tide chart trails off the side of the roller. Ways lead north to East Breakwater, south to Coil Steps and northeast to the Storm Bench.")
+ (LDESC "A punched tide chart trails off a clicking roller. Breakwater is north, Coil Steps south and the storm bench northeast.")
  (NORTH TO LX-CREEK)
  (SOUTH TO LX-STEPS)
  (NE TO LB-STORM-BENCH)>
@@ -523,7 +523,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-TIDEHOUSE-PROP-F)>
 
 <ROOM LX-STEPS (IN ROOMS) (DESC "Coil Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rain looks almost horizontal from this stair. A wire drum is tied outside the rail where it can drain. Ways lead north to Sea Recorder House, west to Lamp Cut and east to the Sorting Bay.")
+ (LDESC "The rain looks almost horizontal from this stair. A wire drum is tied outside the rail where it can drain. The way forks north to the Sea Recorder House and west to the Lamp Cut. The Sorting Bay is to the east.")
  (NORTH TO LX-TIDEHOUSE)
  (WEST TO LX-MORTAR)
  (EAST TO LB-SORTING-BAY)>
@@ -533,7 +533,7 @@
  (FLAGS NDESCBIT) (ACTION LX-STEPS-PROP-F)>
 
 <ROOM LX-MORTAR (IN ROOMS) (DESC "Lamp Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "Cold air moves sideways through a gap shaped like a rifle sight. A lamp niche halfway down is stained dark above its opening. Ways lead east to Coil Steps, west to Fisherman's Turn and north to Boat-hook Rack.")
+ (LDESC "Cold air moves sideways through a gap shaped like a rifle sight. A lamp niche halfway down is stained dark above its opening. The Coil Steps are to the east, with Fisherman's Turn to the west. The Boat-hook Rack is to the north.")
  (EAST TO LX-STEPS)
  (WEST TO LX-DRYSTEP)
  (NORTH TO LX-BOATHOOK)>
@@ -543,7 +543,7 @@
  (FLAGS NDESCBIT) (ACTION LX-MORTAR-PROP-F)>
 
 <ROOM LX-DRYSTEP (IN ROOMS) (DESC "Fisherman's Turn") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ropes make deep grey loops in the stone where the fishermen have leaned over. A brass mooring eye still carries a fleck of green paint. Ways lead east to Lamp Cut, west to Plaster Run and south under the Net Arch.")
+ (LDESC "Ropes make deep grey loops in the stone where the fishermen have leaned over. A brass mooring eye still carries a fleck of green paint. The Lamp Cut is to the east, with the Plaster Run and south under the Net Arch to the west.")
  (EAST TO LX-MORTAR)
  (WEST TO LX-PLASTER)
  (SOUTH TO LB-NET-ARCH)>
@@ -555,7 +555,7 @@
 ;"Parts of a borrowed voice"
 
 <ROOM LX-DUBBING (IN ROOMS) (DESC "Dubbing Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The stone under the house muffles the engine but passes its sharper knocks. An ebonite jack is fixed to the first recess. Ways lead south to Broadcast Studio, north to Rush Basket Room, west to East Breakwater and east to Line Selector Room.")
+ (LDESC "The engine knocks under the stone floor. An ebonite jack sits in a recess. The studio is south, the rush basket room north, the breakwater west and the line selector east.")
  (SOUTH TO LB-STUDIO)
  (NORTH TO LX-RUSH)
  (WEST TO LX-CREEK)
@@ -566,7 +566,7 @@
  (FLAGS NDESCBIT) (ACTION LX-DUBBING-PROP-F)>
 
 <ROOM LX-RUSH (IN ROOMS) (DESC "Rush Basket Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "One lamp makes upright shadows out of a dozen flat pieces of rush. A wicker muffler has lost all its stuffing at one edge. Ways lead south to Dubbing Walk and east to Blank-Groove Bench.")
+ (LDESC "One lamp makes upright shadows out of a dozen flat pieces of rush. A wicker muffler has lost all its stuffing at one edge. The Dubbing Walk runs south, with the Blank-Groove Bench to the east.")
  (SOUTH TO LX-DUBBING)
  (EAST TO LX-SILENCE)>
 
@@ -575,7 +575,7 @@
  (FLAGS NDESCBIT) (ACTION LX-RUSH-PROP-F)>
 
 <ROOM LX-SILENCE (IN ROOMS) (DESC "Blank-Groove Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "You hear the bench ticking down from some remembered heat. A plain lacquer coupon sits captive under a small sprung finger. Ways lead west to Rush Basket Room and south to Line Selector Room.")
+ (LDESC "You hear the bench ticking down from some remembered heat. A plain lacquer coupon sits captive under a small sprung finger. The Rush Basket Room is to the west, with the Line Selector Room to the south.")
  (WEST TO LX-RUSH)
  (SOUTH TO LX-SELECTOR)>
 
@@ -584,7 +584,7 @@
  (FLAGS NDESCBIT) (ACTION LX-SILENCE-PROP-F)>
 
 <ROOM LX-SELECTOR (IN ROOMS) (DESC "Line Selector Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tin panel high on the wall is the only surface that doesn't smell of damp. Its monitor selector has a blank between the microphone and disc contacts. Ways lead north to Blank-Groove Bench, south to Dead Microphone Nook and west to Dubbing Walk.")
+ (LDESC "A tin monitor selector hangs high on the damp wall. Dubbing Walk runs west between Blank-Groove Bench north and Dead Microphone Nook south.")
  (NORTH TO LX-SILENCE)
  (SOUTH TO LX-ECHO)
  (WEST TO LX-DUBBING)>
@@ -594,7 +594,7 @@
  (FLAGS NDESCBIT) (ACTION LX-SELECTOR-PROP-F)>
 
 <ROOM LX-ECHO (IN ROOMS) (DESC "Dead Microphone Nook") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can stand here without hearing your own footsteps. A felt hood sits loose around a recording control. Ways lead north to Line Selector Room, east to Test Whistle Room and south to Intake Sump.")
+ (LDESC "You can stand here without hearing your own footsteps. A felt hood sits loose around a recording control. The Line Selector Room is to the north, with the Test Whistle Room to the east. The Intake Sump is to the south.")
  (NORTH TO LX-SELECTOR)
  (EAST TO LX-REED)
  (SOUTH TO LX-SUMP)>
@@ -604,7 +604,7 @@
  (FLAGS NDESCBIT) (ACTION LX-ECHO-PROP-F)>
 
 <ROOM LX-REED (IN ROOMS) (DESC "Test Whistle Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Where the floor bends a whistle hangs exactly over the wall bracket. Its ivory slide has turned yellow. Ways lead west to Dead Microphone Nook and north to Jointing Desk.")
+ (LDESC "Where the floor bends a whistle hangs exactly over the wall bracket. Its ivory slide has turned yellow. The Dead Microphone Nook is to the west, with the Jointing Desk to the north.")
  (WEST TO LX-ECHO)
  (NORTH TO LX-JOIN)>
 
@@ -613,7 +613,7 @@
  (FLAGS NDESCBIT) (ACTION LX-REED-PROP-F)>
 
 <ROOM LX-JOIN (IN ROOMS) (DESC "Jointing Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "A great ribbon of grease paper lies across a desk narrow enough to cross at a stride. A solder stump shines in one little cutout. Ways lead south to Test Whistle Room, north to Witness Playback and east to Evidence Recess.")
+ (LDESC "A solder stump shines beside a ribbon of grease paper. The test whistle room is south, Witness Playback north and Evidence Recess east.")
  (SOUTH TO LX-REED)
  (NORTH TO LX-ECHOPORT)
  (EAST TO LX-SPINE)>
@@ -623,7 +623,7 @@
  (FLAGS NDESCBIT) (ACTION LX-JOIN-PROP-F)>
 
 <ROOM LX-ECHOPORT (IN ROOMS) (DESC "Witness Playback") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two listening cups swing freely on hooks where an editing chair has been pushed away. The left witness cup faces out. Ways lead south to Jointing Desk and east to Covered Eave.")
+ (LDESC "Two listening cups swing freely on hooks where an editing chair has been pushed away. The left witness cup faces out. The Jointing Desk is to the south, with the Covered Eave to the east.")
  (SOUTH TO LX-JOIN)
  (EAST TO LX-WALKFAST)>
 
@@ -634,7 +634,7 @@
 ;"Cable works"
 
 <ROOM LX-SUMP (IN ROOMS) (DESC "Intake Sump") (FLAGS RLANDBIT ONBIT)
- (LDESC "A yellow glimmer follows a patch of oil downstream. A shear pin is taped beside the rather dented sump lid. Ways lead west to Generator Room, east to Plaster Run, north to Dead Microphone Nook and northeast to Splice Well.")
+ (LDESC "Oil glimmers beside a dented sump lid and a taped shear pin. The generator room is west, Plaster Run east, the microphone nook north and Splice Well northeast.")
  (WEST TO LB-GENERATOR)
  (EAST TO LX-PLASTER)
  (NORTH TO LX-ECHO)
@@ -645,7 +645,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-SUMP-PROP-F)>
 
 <ROOM LX-PLASTER (IN ROOMS) (DESC "Plaster Run") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can set a palm in a long groove left by someone carrying a bucket in the dark. A lime flake is caught on the bottom edge. Ways lead west to Intake Sump, north to Cable Bend and east to Fisherman's Turn.")
+ (LDESC "A flake of lime catches in a long groove in the wall. The sump is west, Cable Bend north and Fisherman's Turn east.")
  (WEST TO LX-SUMP)
  (NORTH TO LX-LOOP)
  (EAST TO LX-DRYSTEP)>
@@ -655,7 +655,7 @@
  (FLAGS NDESCBIT) (ACTION LX-PLASTER-PROP-F)>
 
 <ROOM LX-LOOP (IN ROOMS) (DESC "Cable Bend") (FLAGS RLANDBIT ONBIT)
- (LDESC "Sweating sheaths turn overhead under a mechanical joint. A cable shoe has two bright polished edges and a single rusty one. Ways lead south to Plaster Run and west to Splice Well.")
+ (LDESC "Sweating sheaths turn overhead under a mechanical joint. A cable shoe has two bright polished edges and a single rusty one. The Plaster Run is to the south, with the Splice Well to the west.")
  (SOUTH TO LX-PLASTER)
  (WEST TO LX-SPLICE)>
 
@@ -664,7 +664,7 @@
  (FLAGS NDESCBIT) (ACTION LX-LOOP-PROP-F)>
 
 <ROOM LX-SPLICE (IN ROOMS) (DESC "Splice Well") (FLAGS RLANDBIT ONBIT)
- (LDESC "The air has a bitter smell and the steps sound solid even where the wall looks hollow. A fire tongue hangs from its holder beside the old service door. Ways lead east to Cable Bend, north to Dry Relay Cut and southwest to Intake Sump.")
+ (LDESC "The air smells bitter around an old service door and its fire tongue. Cable Bend is east, Dry Relay Cut north and the intake sump southwest.")
  (EAST TO LX-LOOP)
  (NORTH TO LX-RACK)
  (SW TO LX-SUMP)>
@@ -674,7 +674,7 @@
  (FLAGS NDESCBIT) (ACTION LX-SPLICE-PROP-F)>
 
 <ROOM LX-RACK (IN ROOMS) (DESC "Dry Relay Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can hear a floorboard creak twice through the dry masonry. A cable tag at your eye level is curled at the corners. Ways lead south to Splice Well and east to Cavity Stair.")
+ (LDESC "You can hear a floorboard creak twice through the dry masonry. A cable tag at your eye level is curled at the corners. The Splice Well is to the south, with the Cavity Stair to the east.")
  (SOUTH TO LX-SPLICE)
  (EAST TO LX-WALLCODE)>
 
@@ -683,7 +683,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-RACK-PROP-F)>
 
 <ROOM LX-WALLCODE (IN ROOMS) (DESC "Cavity Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "A flight curves just enough to hide the lower step. A nail witness is driven into the handrail to show how far the cable shaft may twist. Ways lead west to Dry Relay Cut, north to Tool Return Bay and northeast to Pay Desk.")
+ (LDESC "A flight curves out of sight below a nail driven into the handrail. Dry Relay Cut runs west, Tool Return Bay is north and Pay Desk northeast.")
  (WEST TO LX-RACK)
  (NORTH TO LX-ROLLUP)
  (NE TO LX-CHARTROOM)>
@@ -693,7 +693,7 @@
  (FLAGS NDESCBIT) (ACTION LX-WALLCODE-PROP-F)>
 
 <ROOM LX-ROLLUP (IN ROOMS) (DESC "Tool Return Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "Dry paper piles up against the former rack. A peg slip has been tucked underneath the row beside an empty rectangular socket. Ways lead south to Cavity Stair, west to Test Rack and northeast to Evidence Recess.")
+ (LDESC "Dry paper piles up against the former rack. A peg slip has been tucked underneath the row beside an empty rectangular socket. The Cavity Stair stands to the south, with the Test Rack to the west. The Evidence Recess is to the northeast.")
  (SOUTH TO LX-WALLCODE)
  (WEST TO LX-RETURNKEY)
  (NE TO LX-SPINE)>
@@ -703,7 +703,7 @@
  (FLAGS NDESCBIT) (ACTION LX-ROLLUP-PROP-F)>
 
 <ROOM LX-RETURNKEY (IN ROOMS) (DESC "Test Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "A brown lug sits loose in a rack for lost valves. The rack has a separate witness cutout that takes pressure off the office hatch line. Ways lead east to Tool Return Bay and west to Transfer Recess.")
+ (LDESC "A brown lug sits loose in a rack for lost valves. The rack has a separate witness cutout that takes pressure off the office hatch line. The Tool Return Bay is to the east, with the Transfer Recess to the west.")
  (EAST TO LX-ROLLUP)
  (WEST TO LX-ROPECROSS IF LX-SERVICE-CUT ELSE "The witness cutout in the Test Rack holds the dry recess shut.")>
 
@@ -714,7 +714,7 @@
 ;"The workers' second set of books"
 
 <ROOM LX-CHARTROOM (IN ROOMS) (DESC "Pay Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "There are three shadows of a lamp on the ceiling but only one bulb in its holder. A wages index stands on edge beside the ledger slot. Ways lead west to Service Workshop, north to Numbered Drawers, southwest to Cavity Stair and south to Duplicating Room.")
+ (LDESC "A wages index stands beside the ledger slot. The workshop lies west and the numbered drawers north. The cavity stair descends southwest near the duplicating room south.")
  (WEST TO LB-WORKSHOP)
  (NORTH TO LX-FLAPDOOR)
  (SW TO LX-WALLCODE)
@@ -725,7 +725,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-CHARTROOM-PROP-F)>
 
 <ROOM LX-FLAPDOOR (IN ROOMS) (DESC "Numbered Drawers") (FLAGS RLANDBIT ONBIT)
- (LDESC "The drawer faces have been painted so often only their lower edges will slide. A false drawer lip moves when the cabinet shivers. Ways lead south to Pay Desk and east to Docket Alcove.")
+ (LDESC "The drawer faces have been painted so often only their lower edges will slide. A false drawer lip moves when the cabinet shivers. The Pay Desk is to the south, with the Docket Alcove to the east.")
  (SOUTH TO LX-CHARTROOM)
  (EAST TO LX-DESKAPRON)>
 
@@ -734,7 +734,7 @@
  (FLAGS NDESCBIT) (ACTION LX-FLAPDOOR-PROP-F)>
 
 <ROOM LX-DESKAPRON (IN ROOMS) (DESC "Docket Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "A long cloth apron hangs under a row of square recesses. The docket press above it has been worn to bare brass on two corners. Ways lead west to Numbered Drawers, south to Stores Office and northeast to Errand Stair.")
+ (LDESC "A cloth apron hangs under a worn docket press. The numbered drawers are west, the stores office south, and the errand stair northeast.")
  (WEST TO LX-FLAPDOOR)
  (SOUTH TO LX-SACK)
  (NE TO LX-WICKETS)>
@@ -744,7 +744,7 @@
  (FLAGS NDESCBIT) (ACTION LX-DESKAPRON-PROP-F)>
 
 <ROOM LX-SACK (IN ROOMS) (DESC "Stores Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A canvas partition doesn't quite keep the weather out. A cooper's account sits under its bottom roll to keep it still. Ways lead north to Docket Alcove and east to Parcel Room.")
+ (LDESC "A canvas partition doesn't quite keep the weather out. A cooper's account sits under its bottom roll to keep it still. The Docket Alcove is to the north, with the Parcel Room to the east.")
  (NORTH TO LX-DESKAPRON)
  (EAST TO LX-UNIONSEAL)>
 
@@ -758,7 +758,7 @@
  (FLAGS NDESCBIT)>
 
 <ROOM LX-UNIONSEAL (IN ROOMS) (DESC "Parcel Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wax granules have rolled against the wall and stuck along a thin seam. An old parcel stamp leans over the counter. Ways lead west to Stores Office, south to Sale Forms Office and north to Storm Statement Room.")
+ (LDESC "Wax granules have rolled against the wall and stuck along a thin seam. An old parcel stamp leans over the counter. The Stores Office is to the west, with the Sale Forms Office to the south. The Storm Statement Room is to the north.")
  (WEST TO LX-SACK)
  (SOUTH TO LX-FORM)
  (NORTH TO LX-SLAT)>
@@ -768,7 +768,7 @@
  (FLAGS NDESCBIT) (ACTION LX-UNIONSEAL-PROP-F)>
 
 <ROOM LX-FORM (IN ROOMS) (DESC "Sale Forms Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A fine draught opens and closes an inkwell lid. An unsigned deed is held flat by the bottle. Ways lead north to Parcel Room, west to Counting House Porch and east to Investigator's Shelf.")
+ (LDESC "A fine draught opens and closes an inkwell lid. An unsigned deed is held flat by the bottle. The Parcel Room is to the north, with the Counting House Porch to the west. Investigator's Shelf is to the east.")
  (NORTH TO LX-UNIONSEAL)
  (WEST TO LX-ENAMEL)
  (EAST TO LX-BOXSLOT)>
@@ -778,7 +778,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-FORM-PROP-F)>
 
 <ROOM LX-ENAMEL (IN ROOMS) (DESC "Counting House Porch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A baffle keeps rain off the nail hooks. A white enamel pay tray is set on the outside sill. Ways lead east to Sale Forms Office and west to Duplicating Room.")
+ (LDESC "A baffle keeps rain off the nail hooks. A white enamel pay tray is set on the outside sill. The way forks east to the Sale Forms Office and west to the Duplicating Room.")
  (EAST TO LX-FORM)
  (WEST TO LX-PLAIN)>
 
@@ -787,7 +787,7 @@
  (FLAGS NDESCBIT) (ACTION LX-ENAMEL-PROP-F)>
 
 <ROOM LX-PLAIN (IN ROOMS) (DESC "Duplicating Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Carbon paper smells of metal and old smoke. A brass carbon clamp holds the duplicate flat against the nearest wall. Ways lead east to Counting House Porch, north to Pay Desk and northeast to Reliance Shelter.")
+ (LDESC "Carbon paper smells of metal and old smoke. A brass carbon clamp holds the duplicate flat against the nearest wall. The Counting House Porch is to the east, with the Pay Desk to the north. The Reliance Shelter is to the northeast.")
  (EAST TO LX-ENAMEL)
  (NORTH TO LX-CHARTROOM)
  (NE TO LX-CANVAS)>
@@ -799,7 +799,7 @@
 ;"Island voices"
 
 <ROOM LX-CANVAS (IN ROOMS) (DESC "Reliance Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "The canvas roof sags in three shallow basins. A storm shutter has been wedged half open by an ordinary dinner knife. Ways lead south to Telegraph Room, north to Callers' Booth, east to Dry Slip and southwest to Duplicating Room. A row of felt footprints leads west into the relief rooms.")
+ (LDESC "A storm shutter is wedged halfway open under the sagging canvas. The telegraph room lies south, the callers' booth north, the dry slip east and the duplicating room southwest. Felt footprints lead west.")
  (SOUTH TO LB-TELEGRAPH)
  (NORTH TO LX-QUERY) (WEST TO LB-FELT-LANE)
  (EAST TO LX-DRYSLIP)
@@ -810,7 +810,7 @@
  (FLAGS NDESCBIT) (ACTION LX-CANVAS-PROP-F)>
 
 <ROOM LX-QUERY (IN ROOMS) (DESC "Callers' Booth") (FLAGS RLANDBIT ONBIT)
- (LDESC "An ordinary black telephone hangs under an oversized board. A cream inquiry ticket sits tied to the board with braid. Ways lead south to Reliance Shelter, east to Second Kettle Room and northeast to Covered Eave.")
+ (LDESC "An ordinary black telephone hangs under an oversized board. A cream inquiry ticket sits tied to the board with braid. The Reliance Shelter is to the south, with the Second Kettle Room to the east. The Covered Eave is to the northeast.")
  (SOUTH TO LX-CANVAS)
  (EAST TO LX-KETTLE)
  (NE TO LX-WALKFAST)>
@@ -820,7 +820,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-QUERY-PROP-F)>
 
 <ROOM LX-KETTLE (IN ROOMS) (DESC "Second Kettle Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here the roof sounds like loose paper. A tin tea counter has seven dents and no cash drawer. Ways lead west to Callers' Booth and north to Seating Gallery.")
+ (LDESC "Here the roof sounds like loose paper. A tin tea counter has seven dents and no cash drawer. The way forks west to the Callers' Booth and north to the Seating Gallery.")
  (WEST TO LX-QUERY)
  (NORTH TO LX-PAD)>
 
@@ -829,7 +829,7 @@
  (FLAGS NDESCBIT) (ACTION LX-KETTLE-PROP-F)>
 
 <ROOM LX-PAD (IN ROOMS) (DESC "Seating Gallery") (FLAGS RLANDBIT ONBIT)
- (LDESC "Paint has pulled away from each of the deep-set screw heads. A stained seat pad is stitched into the widest chair. Ways lead south to Second Kettle Room and east to Errand Stair.")
+ (LDESC "Paint has pulled away from each of the deep-set screw heads. A stained seat pad is stitched into the widest chair. The Second Kettle Room is to the south, with the Errand Stair to the east.")
  (SOUTH TO LX-KETTLE)
  (EAST TO LX-WICKETS)>
 
@@ -838,7 +838,7 @@
  (FLAGS NDESCBIT) (ACTION LX-PAD-PROP-F)>
 
 <ROOM LX-WICKETS (IN ROOMS) (DESC "Errand Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "A long stair comes down to a one-person landing. An errand hook sticks out on the side a person going down can reach. Ways lead west to Seating Gallery, south to Clean Rag Room and southwest to Docket Alcove.")
+ (LDESC "A long stair comes down to a one-person landing. An errand hook sticks out on the side a person going down can reach. The Seating Gallery is to the west, with the Clean Rag Room to the south. The Docket Alcove is to the southwest.")
  (WEST TO LX-PAD)
  (SOUTH TO LX-WASH)
  (SW TO LX-DESKAPRON)>
@@ -848,7 +848,7 @@
  (FLAGS NDESCBIT) (ACTION LX-WICKETS-PROP-F)>
 
 <ROOM LX-WASH (IN ROOMS) (DESC "Clean Rag Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wet cloth lies flat over a narrow heater. A clean rag rack has the shape of a hospital towel rail. Ways lead north to Errand Stair, east to Unused Envelope Shelf and south to Top of the Rack.")
+ (LDESC "Wet cloth lies flat over a narrow heater. A clean rag rack has the shape of a hospital towel rail. The way forks north to the Errand Stair and east to the Unused Envelope Shelf. The Top of the Rack is to the south.")
  (NORTH TO LX-WICKETS)
  (EAST TO LX-ENVELOPE)
  (SOUTH TO LX-SOAK)>
@@ -858,7 +858,7 @@
  (FLAGS NDESCBIT) (ACTION LX-WASH-PROP-F)>
 
 <ROOM LX-ENVELOPE (IN ROOMS) (DESC "Unused Envelope Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "The shelf has nail heads where folders used to drop. A sealed envelope has been pushed past the last nail. Ways lead west to Clean Rag Room and south to Public Listener's Log.")
+ (LDESC "The shelf has nail heads where folders used to drop. A sealed envelope has been pushed past the last nail. The Clean Rag Room is to the west, with the Public Listener's Log to the south.")
  (WEST TO LX-WASH)
  (SOUTH TO LX-WITNESSLIST)>
 
@@ -867,7 +867,7 @@
  (FLAGS NDESCBIT) (ACTION LX-ENVELOPE-PROP-F)>
 
 <ROOM LX-WITNESSLIST (IN ROOMS) (DESC "Public Listener's Log") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is a stool instead of a chair. A paper listener log lies open at a date people used often enough to wear fingerprints into it. Ways lead north to Unused Envelope Shelf and west to Roof Service Riser.")
+ (LDESC "There is a stool instead of a chair. A paper listener log lies open at a date people used often enough to wear fingerprints into it. The Unused Envelope Shelf is to the north, with the Roof Service Riser to the west.")
  (NORTH TO LX-ENVELOPE)
  (WEST TO LX-RISER IF LX-RISER-OPEN ELSE "The roof service catch still holds this narrow stair.")>
 
@@ -878,7 +878,7 @@
 ;"Weather and service ledges"
 
 <ROOM LX-WALKFAST (IN ROOMS) (DESC "Covered Eave") (FLAGS RLANDBIT ONBIT)
- (LDESC "The support rod beside the eave moves against the end of its wooden plate. A rain cleat has a twist of lead wrapped around it. Ways lead south to Aerial Platform, east to Spill Roof, west to Witness Playback, southwest to Callers' Booth and north up the Drip Stair.")
+ (LDESC "A rain cleat is wrapped with lead under the trembling eave. The aerial platform is south and Spill Roof east. Witness Playback is west, the callers' booth southwest, and the drip stair north.")
  (SOUTH TO LB-PLATFORM)
  (EAST TO LX-ICECHUTE)
  (WEST TO LX-ECHOPORT)
@@ -890,7 +890,7 @@
  (FLAGS NDESCBIT) (ACTION LX-WALKFAST-PROP-F)>
 
 <ROOM LX-ICECHUTE (IN ROOMS) (DESC "Spill Roof") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wind drives the rain water across the gutter rather than into it. A rain cup has been tied under the end pipe. Ways lead west to Covered Eave, north to Wind Screen and northeast to Auxiliary Lamp Cabinet.")
+ (LDESC "Wind drives the rain water across the gutter rather than into it. A rain cup has been tied under the end pipe. The Covered Eave is to the west, with the Wind Screen to the north. The Auxiliary Lamp Cabinet is to the northeast.")
  (WEST TO LX-WALKFAST)
  (NORTH TO LX-LATTICE)
  (NE TO LX-LEVER)>
@@ -900,7 +900,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION LX-ICECHUTE-PROP-F)>
 
 <ROOM LX-LATTICE (IN ROOMS) (DESC "Wind Screen") (FLAGS RLANDBIT ONBIT)
- (LDESC "The screen moves in a rigid plane under gusts. You can touch the old cotton wind strip on the inside without getting wet. Ways lead south to Spill Roof, east to Aerial Anchor and north to Low Sight.")
+ (LDESC "The screen moves in a rigid plane under gusts. You can touch the old cotton wind strip on the inside without getting wet. The Spill Roof is to the south, with the Aerial Anchor to the east. The Low Sight is to the north.")
  (SOUTH TO LX-ICECHUTE)
  (EAST TO LX-CONDOR)
  (NORTH TO LB-LOW-SIGHT)>
@@ -910,7 +910,7 @@
  (FLAGS NDESCBIT) (ACTION LX-LATTICE-PROP-F)>
 
 <ROOM LX-CONDOR (IN ROOMS) (DESC "Aerial Anchor") (FLAGS RLANDBIT ONBIT)
- (LDESC "The sky is a fraction lighter beyond the top cable. A split anchor sleeve vibrates at the end of the line. Ways lead west to Wind Screen, south to Auxiliary Lamp Cabinet and northeast to Beam Gauge Walk.")
+ (LDESC "The sky is a fraction lighter beyond the top cable. A split anchor sleeve vibrates at the end of the line. The Wind Screen is to the west, with the Auxiliary Lamp Cabinet to the south. The Beam Gauge Walk runs northeast.")
  (WEST TO LX-LATTICE)
  (SOUTH TO LX-LEVER)
  (NE TO LB-GAUGE-WALK)>
@@ -920,7 +920,7 @@
  (FLAGS NDESCBIT) (ACTION LX-CONDOR-PROP-F)>
 
 <ROOM LX-LEVER (IN ROOMS) (DESC "Auxiliary Lamp Cabinet") (FLAGS RLANDBIT ONBIT)
- (LDESC "A yellow cabinet holds a row of glass reflectors. A flash gate makes a smaller mark than the main signal arm. Ways lead north to Aerial Anchor, east to Slate Walk, west to Mail Capstan and southwest to Spill Roof.")
+ (LDESC "A yellow cabinet holds glass reflectors and a flash gate. The aerial anchor is north, Slate Walk east, the mail capstan west and Spill Roof southwest.")
  (NORTH TO LX-CONDOR)
  (EAST TO LX-RAINRAIL)
  (WEST TO LX-RAINCHECK)
@@ -931,7 +931,7 @@
  (FLAGS NDESCBIT) (ACTION LX-LEVER-PROP-F)>
 
 <ROOM LX-RAINRAIL (IN ROOMS) (DESC "Slate Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water runs toward the lip. A slate tie above the handrail carries an old fracture sewn up with copper wire. Ways lead west to Auxiliary Lamp Cabinet and south to Roof Service Riser.")
+ (LDESC "Water runs toward the lip. A slate tie above the handrail carries an old fracture sewn up with copper wire. The Auxiliary Lamp Cabinet is to the west, with the Roof Service Riser to the south.")
  (WEST TO LX-LEVER)
  (SOUTH TO LX-RISER)>
 
@@ -940,7 +940,7 @@
  (FLAGS NDESCBIT) (ACTION LX-RAINRAIL-PROP-F)>
 
 <ROOM LX-RISER (IN ROOMS) (DESC "Roof Service Riser") (FLAGS RLANDBIT ONBIT)
- (LDESC "The paint smells sharp where it has chipped. A service catch swings at the bottom of the riser where only an adjoining walkway reaches it. Ways lead north to Slate Walk, west to Top of the Rack and east to Public Listener's Log.")
+ (LDESC "Chipped paint smells sharp around a service catch. Slate Walk continues north past the rack to the west. The listener's log is east.")
  (NORTH TO LX-RAINRAIL)
  (WEST TO LX-SOAK)
  (EAST TO LX-WITNESSLIST IF LX-RISER-OPEN ELSE "The roof service catch still holds this narrow stair.")>
@@ -950,7 +950,7 @@
  (FLAGS NDESCBIT) (ACTION LX-RISER-PROP-F)>
 
 <ROOM LX-SOAK (IN ROOMS) (DESC "Top of the Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wet boards between tar sections have grown fuzzy at the ends. An insulation block hangs from a pair of hooks. Ways lead east to Roof Service Riser, north to Clean Rag Room and south to Witness Chair.")
+ (LDESC "Wet boards between tar sections have grown fuzzy at the ends. An insulation block hangs from a pair of hooks. The Roof Service Riser is to the east, with the Clean Rag Room to the north. The Witness Chair is to the south.")
  (EAST TO LX-RISER)
  (NORTH TO LX-WASH)
  (SOUTH TO LX-LIFTBENCH)>

@@ -1,3 +1,5 @@
+<TELL-TOKENS DIR * <PRINT-DIRECTION .X>>
+
 ;"Constants, initial tables and story state."
 
 <CONSTANT MAX-OFFSET 16>

@@ -41,7 +41,7 @@
  (SOUTH TO BH-TICKET-LODGE)
       (IN ROOMS)
       (DESC "Sanitarium Gate")
-      (LDESC "You are standing at the gates of Blackwood Sanitarium. The rusted iron gates hang open. A brass plaque has worked loose at one corner. Crows crowd the dead oak beside it without making a sound. The gravel path enters the building north, under rows of black windows. The old service road goes south to a ticket lodge.")
+      (LDESC "A brass plaque hangs loose on the rusted gates of Blackwood Sanitarium. Crows crowd the dead oak without a sound. Gravel leads north under the building's black windows. The service road runs south to a ticket lodge.")
       (NORTH TO SANITARIUM-ENTRANCE)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL SANITARIUM-BUILDING DEAD-OAK-TREE)>
@@ -49,7 +49,7 @@
 <ROOM SANITARIUM-ENTRANCE
       (IN ROOMS)
       (DESC "Sanitarium Entrance Hall")
-      (LDESC "You are in the entrance hall of the sanitarium. Half of the grand staircase has fallen in, and the plaster dust on the floor shows no footprints but yours. Black mold has crept up the peeling wallpaper. Reception is to the west, and the patient ward lies to the east. A sagging door stands half-open to the north, narrow stairs go down to the basement, and the gates are back to the south.")
+      (LDESC "Black mold creeps up the half-collapsed staircase. Plaster dust shows only your own footprints. Reception opens west, the ward east. A door sags to the north. Narrow stairs descend to the basement, and the gates are back to the south.")
       (SOUTH TO SANITARIUM-GATE)
       (WEST TO RECEPTION-ROOM)
       (NORTH TO OPERATING-THEATER)
@@ -96,7 +96,7 @@
 <ROOM BASEMENT-STAIRS
       (IN ROOMS)
       (DESC "Basement Stairs")
-      (LDESC "You are on a narrow stone staircase that runs from the hall down into the basement. Every step is wet, and each one is colder than the last. From somewhere below comes a slow, steady dripping. The stairs climb up to the entrance hall and go on down to the basement corridor.")
+      (LDESC "Water drips onto the narrow stone staircase. The entrance hall is above, and every step down toward the basement corridor is colder than the last.")
       (UP TO SANITARIUM-ENTRANCE)
       (DOWN TO BASEMENT-CORRIDOR)
       (FLAGS RLANDBIT ONBIT)>
@@ -145,7 +145,7 @@
 <ROOM ISOLATION-WARD
       (IN ROOMS)
       (DESC "Isolation Ward")
-      (LDESC "This is the isolation ward, a narrow hall lined with heavy cell doors, each with a small barred window. Between the doors, thousands of scratches have been cut by fingernails, row upon row. Your lantern light shakes on them. One set of scratches stops at shoulder height; the next begins lower, as if the hand that made it had slid down the wall. To the north lies a room of scorched concrete, and the flooded chamber is back to the south.")
+      (LDESC "Fingernail scratches cover the walls between the barred cell doors. The hall smells scorched toward the theater north. The flooded chamber is south.")
       (SOUTH TO FLOODING-CHAMBER)
       (NORTH TO ELECTROSHOCK-THEATER)
       (FLAGS RLANDBIT)
@@ -154,7 +154,7 @@
 <ROOM ELECTROSHOCK-THEATER
       (IN ROOMS)
       (DESC "Electroshock Theater")
-      (LDESC "You are in the electroshock theater, a bare room of scorched concrete that still smells faintly of burning. In the middle, a metal chair is bolted to the floor, facing a machine of dials and electrodes. Stone stairs climb east toward an observation deck, and a heavy door stands ajar to the west, on a padded cell. The isolation ward is back to the south.")
+      (LDESC "A metal chair faces a bank of electrodes in the scorched theater. Stone stairs climb east to the observation deck. A heavy door stands ajar to the padded cell west. The ward is back south.")
       (SOUTH TO ISOLATION-WARD)
       (EAST TO OBSERVATION-DECK)
       (WEST TO PADDED-CELL)
@@ -164,7 +164,7 @@
 <ROOM PADDED-CELL
       (IN ROOMS)
       (DESC "Padded Cell")
-      (LDESC "This is a padded cell, hardly wider than your outstretched arms. The padding on the walls is torn and rotting, and in places dark writing shows through the splits. The air is damp and sour. The heavy door to the east is the only way out, back to the electroshock theater.")
+      (LDESC "Writing shows through splits in the wall padding. The heavy door east is the only way back to the electroshock theater.")
       (EAST TO ELECTROSHOCK-THEATER)
       (FLAGS RLANDBIT)
       (VALUE 5)>
@@ -173,7 +173,7 @@
  (UP TO BH-EXAMINATION-ANNEX)
       (IN ROOMS)
       (DESC "Observation Deck")
-      (LDESC "You are on the observation deck, a long, narrow room where the doctors once watched their treatments. A one-way mirror fills one side of it, and a narrow desk runs beneath it, worn smooth along its edge. Stone stairs lead down to the west, a door north opens into the administrative wing, and a maintenance ladder goes up to an examination annex.")
+      (LDESC "A narrow desk stands beneath the one-way mirror. Stone stairs descend west, a door leads north into the administrative wing, and a ladder rises to the examination annex.")
       (WEST PER UNLIT-STAIRWAY)
       (NORTH TO ADMINISTRATIVE-WING)
       (FLAGS RLANDBIT ONBIT)>
@@ -181,7 +181,7 @@
 <ROOM ADMINISTRATIVE-WING
       (IN ROOMS)
       (DESC "Administrative Wing")
-      (LDESC "This is the administrative wing, and it smells of damp paper and old ink. Filing cabinets lie overturned on their sides, and loose papers have spilled from them across the floor like dirty snow. The director’s office is to the east and the staff quarters to the north. The observation deck is back to the south.")
+      (LDESC "Damp filings spill from overturned cabinets. The director's office is east, the staff quarters north. Paper trails back to the observation deck south.")
       (SOUTH TO OBSERVATION-DECK)
       (EAST TO DIRECTORS-OFFICE)
       (NORTH TO STAFF-QUARTERS)
@@ -199,7 +199,7 @@
  (UP TO BH-LAUNDRY-PORCH)
       (IN ROOMS)
       (DESC "Staff Quarters")
-      (LDESC "These are the staff quarters, where the night nurses slept between their rounds. Narrow iron beds stand in two rows, stripped down to their springs, and a bank of dented lockers leans crookedly at the far end. The cafeteria is west, the night office east, and the administrative wing south. A set of worn stairs goes up to the laundry porch.")
+      (LDESC "Stripped iron beds face a bank of lockers. The cafeteria is west, the night office east, and the administrative wing south. Worn stairs climb to the laundry porch.")
       (SOUTH TO ADMINISTRATIVE-WING)
       (WEST TO CAFETERIA)
       (EAST TO NIGHT-OFFICE)
@@ -208,7 +208,7 @@
 <ROOM CAFETERIA
       (IN ROOMS)
       (DESC "Cafeteria")
-      (LDESC "This is the staff cafeteria. A long serving counter runs down one side under a grey skin of dust, and the chairs are stacked upside down on the tables, as if someone meant to come back and mop. A wooden door with a cracked pane leads north into the garden, and the staff quarters are back to the east.")
+      (LDESC "Dust coats the serving counter, and chairs are stacked on the tables. The garden shows through a cracked pane in the door north. The staff quarters are east.")
       (EAST TO STAFF-QUARTERS)
       (NORTH TO OVERGROWN-GARDEN)
       (FLAGS RLANDBIT ONBIT)>
@@ -248,7 +248,7 @@
 
 <ROOM BH-VISIT-SHOES
  (IN ROOMS) (DESC "Shoe Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "There are two shoe shelves, both too low for a grown person reaching without looking. The apron is west. A listening bench is north and a narrow leaf hangs east.")
+ (LDESC "Two shoe shelves sit at a child's height. The apron is west, the listening bench north. A narrow leaf hangs across the opening east.")
  (WEST TO BH-VISIT-APRON) (NORTH TO BH-VISIT-BENCH) (EAST TO BH-VISIT-HINGE)>
 
 <ROOM BH-VISIT-BENCH
@@ -258,7 +258,7 @@
 
 <ROOM BH-VISIT-HINGE
  (IN ROOMS) (DESC "Weighted Leaf") (FLAGS RLANDBIT ONBIT)
- (LDESC "The edge of a wooden partition drags a pale half-circle across the floor. It is possible to go around its foot, to Hush Sill east. The shoe room is west and the listening bench northwest.")
+ (LDESC "The partition has scraped a pale arc across the floor. You can go around its foot east to Hush Sill. The shoe room lies west, the listening bench northwest.")
  (WEST TO BH-VISIT-SHOES) (NW TO BH-VISIT-BENCH) (EAST TO BH-VISIT-SILL)>
 
 <ROOM BH-VISIT-SILL
@@ -273,244 +273,244 @@
 
 <ROOM BH-TICKET-LODGE
  (IN ROOMS) (DESC "Ticket Lodge") (FLAGS RLANDBIT ONBIT)
- (LDESC "The old road widens under a pitched ticket roof. A stamped brass rail runs through the little hatch. Paths: east to Vehicle Wash; south to Waiting Shelter; north to Sanitarium Gate.")
+ (LDESC "The old road widens under a pitched ticket roof. A stamped brass rail runs through the little hatch. The way forks east to the Vehicle Wash and south to the Waiting Shelter. The Sanitarium Gate stands to the north.")
  (EAST TO BH-VEHICLE-WASH)
  (SOUTH TO BH-WAITING-SHELTER)
  (NORTH TO SANITARIUM-GATE)>
 
 <ROOM BH-VEHICLE-WASH
  (IN ROOMS) (DESC "Vehicle Wash") (FLAGS RLANDBIT ONBIT)
- (LDESC "The wash drain has gathered leaves in the exact shape of a wheel. A metal trough is welded to the side. Paths: west to Ticket Lodge; east to Covered Walk; south to Lamp Niche.")
+ (LDESC "The wash drain has gathered leaves in the exact shape of a wheel. A metal trough is welded to the side. The Ticket Lodge is to the west, with the Covered Walk to the east. The Lamp Niche is to the south.")
  (WEST TO BH-TICKET-LODGE)
  (EAST TO BH-COVERED-WALK)
  (SOUTH TO BH-LAMP-NICHE)>
 
 <ROOM BH-COVERED-WALK
  (IN ROOMS) (DESC "Covered Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Under the awning is a rusty hook high enough for a conductor's hand. Paths: west to Vehicle Wash; south to Stile Yard.")
+ (LDESC "Under the awning is a rusty hook high enough for a conductor's hand. The Vehicle Wash is to the west, with the Stile Yard to the south.")
  (WEST TO BH-VEHICLE-WASH)
  (SOUTH TO BH-STILE-YARD)>
 
 <ROOM BH-WAITING-SHELTER
  (IN ROOMS) (DESC "Waiting Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is room to turn a wheelchair between the seats. The nearer oak bench has a handspan of bare wood at one end. Paths: east to Lamp Niche; north to Ticket Lodge; south to Porter's Booth.")
+ (LDESC "There is room to turn a wheelchair between the seats. The nearer oak bench has a handspan of bare wood at one end. The Lamp Niche is to the east, with the Ticket Lodge to the north. Porter's Booth is to the south.")
  (EAST TO BH-LAMP-NICHE)
  (NORTH TO BH-TICKET-LODGE)
  (SOUTH TO BH-PORTER-S-BOOTH)>
 
 <ROOM BH-LAMP-NICHE
  (IN ROOMS) (DESC "Lamp Niche") (FLAGS RLANDBIT ONBIT)
- (LDESC "Soot marks a long rectangle above a square glass lantern. Paths: west to Waiting Shelter; east to Stile Yard; north to Vehicle Wash.")
+ (LDESC "Soot marks a long rectangle above a square glass lantern. The Waiting Shelter is to the west, with the Stile Yard to the east. The Vehicle Wash is to the north.")
  (WEST TO BH-WAITING-SHELTER)
  (EAST TO BH-STILE-YARD)
  (NORTH TO BH-VEHICLE-WASH)>
 
 <ROOM BH-STILE-YARD
  (IN ROOMS) (DESC "Stile Yard") (FLAGS RLANDBIT ONBIT)
- (LDESC "The upright of the boundary stile is smooth except for an iron counter set into the wood. Paths: west to Lamp Niche; north to Covered Walk; south to Boundary Bell.")
+ (LDESC "The upright of the boundary stile is smooth except for an iron counter set into the wood. The Lamp Niche is to the west, with the Covered Walk to the north. The Boundary Bell is to the south.")
  (WEST TO BH-LAMP-NICHE)
  (NORTH TO BH-COVERED-WALK)
  (SOUTH TO BH-BOUNDARY-BELL)>
 
 <ROOM BH-PORTER-S-BOOTH
  (IN ROOMS) (DESC "Porter's Booth") (FLAGS RLANDBIT ONBIT)
- (LDESC "A small book sits open under a stone to keep its pages down. Paths: east to Stable Store; north to Waiting Shelter; south to Wood Pile.")
+ (LDESC "A small book sits open under a stone to keep its pages down. The Stable Store is to the east, with the Waiting Shelter to the north. The Wood Pile is to the south.")
  (EAST TO BH-STABLE-STORE)
  (NORTH TO BH-WAITING-SHELTER)
  (SOUTH TO BH-WOOD-PILE)>
 
 <ROOM BH-STABLE-STORE
  (IN ROOMS) (DESC "Stable Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "Someone left a coil of string on the peg that has a dent beneath it. Paths: west to Porter's Booth; east to Boundary Bell; down to Sewing Room.")
+ (LDESC "Someone left a coil of string on the peg that has a dent beneath it. Porter's Booth is to the west, with the Boundary Bell to the east. The Sewing Room is below.")
  (WEST TO BH-PORTER-S-BOOTH)
  (EAST TO BH-BOUNDARY-BELL)
  (DOWN TO BH-SEWING-ROOM)>
 
 <ROOM BH-BOUNDARY-BELL
  (IN ROOMS) (DESC "Boundary Bell") (FLAGS RLANDBIT ONBIT)
- (LDESC "A dense hedge has grown over this stretch of the boundary wall. Paths: west to Stable Store; north to Stile Yard; northeast to Wood Pile.")
+ (LDESC "A hedge overhangs the boundary wall. The stable store is west, the stile yard north and the woodpile northeast.")
  (WEST TO BH-STABLE-STORE)
  (NORTH TO BH-STILE-YARD)
  (NE TO BH-WOOD-PILE)>
 
 <ROOM BH-WOOD-PILE
  (IN ROOMS) (DESC "Wood Pile") (FLAGS RLANDBIT ONBIT)
- (LDESC "Lengths of rain-dark timber lie under the narrow overhang, held clear of the ground by a wooden block. Paths: north to Porter's Booth; southwest to Boundary Bell; down to Back Wall.")
+ (LDESC "Lengths of rain-dark timber lie under the narrow overhang, held clear of the ground by a wooden block. Porter's Booth is to the north, with the Boundary Bell to the southwest. The Back Wall is below.")
  (NORTH TO BH-PORTER-S-BOOTH)
  (SW TO BH-BOUNDARY-BELL)
  (DOWN TO BH-BACK-WALL)>
 
 <ROOM BH-LAUNDRY-PORCH
  (IN ROOMS) (DESC "Laundry Porch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A scrap of dry shirting lies stiff across a bent peg. Paths: east to Dye Room; south to Press Room; down to Staff Quarters.")
+ (LDESC "A scrap of dry shirting lies stiff across a bent peg. The Dye Room is to the east, with the Press Room to the south. The Staff Quarters are below.")
  (EAST TO BH-DYE-ROOM)
  (SOUTH TO BH-PRESS-ROOM)
  (DOWN TO STAFF-QUARTERS)>
 
 <ROOM BH-DYE-ROOM
  (IN ROOMS) (DESC "Dye Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water has dried white around the mouth of a green vat. Paths: west to Laundry Porch; east to Sewing Room.")
+ (LDESC "Water has dried white around the mouth of a green vat. The Laundry Porch is to the west, with the Sewing Room to the east.")
  (WEST TO BH-LAUNDRY-PORCH)
  (EAST TO BH-SEWING-ROOM)>
 
 <ROOM BH-SEWING-ROOM
  (IN ROOMS) (DESC "Sewing Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Three pedal grooves mark the floor. At the nearest table, a wooden frame holds a single blank tab. Paths: west to Dye Room; south to Repair Alcove; up to Stable Store.")
+ (LDESC "Three pedal grooves mark the floor. At the nearest table, a wooden frame holds a single blank tab. The Dye Room is to the west, with the Repair Alcove to the south. The Stable Store is above.")
  (WEST TO BH-DYE-ROOM)
  (SOUTH TO BH-REPAIR-ALCOVE)
  (UP TO BH-STABLE-STORE)>
 
 <ROOM BH-PRESS-ROOM
  (IN ROOMS) (DESC "Press Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "The treadle of a narrow press has been pinned halfway to the floor, leaving its jaws open. Paths: east to Ironing Bay; north to Laundry Porch; south to Soap Vault.")
+ (LDESC "The treadle of a narrow press has been pinned halfway to the floor, leaving its jaws open. The Ironing Bay is to the east, with the Laundry Porch to the north. The Soap Vault is to the south.")
  (EAST TO BH-IRONING-BAY)
  (NORTH TO BH-LAUNDRY-PORCH)
  (SOUTH TO BH-SOAP-VAULT)>
 
 <ROOM BH-IRONING-BAY
  (IN ROOMS) (DESC "Ironing Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "A crease in the white cloth follows a dead-straight line of salt. Paths: west to Press Room; east to Repair Alcove; south to Button Shop.")
+ (LDESC "A crease in the white cloth follows a dead-straight line of salt. The Press Room is to the west, with the Repair Alcove to the east. The Button Shop is to the south.")
  (WEST TO BH-PRESS-ROOM)
  (EAST TO BH-REPAIR-ALCOVE)
  (SOUTH TO BH-BUTTON-SHOP)>
 
 <ROOM BH-REPAIR-ALCOVE
  (IN ROOMS) (DESC "Repair Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two straight pins and a sampler lie beside a needlework stool. The stool has a red cushion. Paths: west to Ironing Bay; north to Sewing Room; south to Drying Rig.")
+ (LDESC "Two straight pins and a sampler lie beside a needlework stool. The stool has a red cushion. The Ironing Bay is to the west, with the Sewing Room to the north. The Drying Rig is to the south.")
  (WEST TO BH-IRONING-BAY)
  (NORTH TO BH-SEWING-ROOM)
  (SOUTH TO BH-DRYING-RIG)>
 
 <ROOM BH-SOAP-VAULT
  (IN ROOMS) (DESC "Soap Vault") (FLAGS RLANDBIT ONBIT)
- (LDESC "An empty soap rack casts a pale ladder down the bricks. A twisted iron mould blocks the drain. Paths: east to Button Shop; north to Press Room; south to Lockers Landing.")
+ (LDESC "An empty soap rack casts a pale ladder down the bricks. A twisted iron mould blocks the drain. The Button Shop is to the east, with the Press Room to the north. The Lockers Landing is to the south.")
  (EAST TO BH-BUTTON-SHOP)
  (NORTH TO BH-PRESS-ROOM)
  (SOUTH TO BH-LOCKERS-LANDING)>
 
 <ROOM BH-BUTTON-SHOP
  (IN ROOMS) (DESC "Button Shop") (FLAGS RLANDBIT ONBIT)
- (LDESC "A little frame for taking impressions sits among rings sorted by size. Paths: west to Soap Vault; east to Drying Rig; north to Ironing Bay.")
+ (LDESC "A little frame for taking impressions sits among rings sorted by size. The Soap Vault is to the west, with the Drying Rig to the east. The Ironing Bay is to the north.")
  (WEST TO BH-SOAP-VAULT)
  (EAST TO BH-DRYING-RIG)
  (NORTH TO BH-IRONING-BAY)>
 
 <ROOM BH-DRYING-RIG
  (IN ROOMS) (DESC "Drying Rig") (FLAGS RLANDBIT ONBIT)
- (LDESC "Iron arms open from the wall like ribs. A canvas proof hangs on their outermost hook. Paths: west to Button Shop; north to Repair Alcove; northeast to Lockers Landing.")
+ (LDESC "Iron arms open from the wall like ribs. A canvas proof hangs on their outermost hook. The Button Shop is to the west, with the Repair Alcove to the north. The Lockers Landing is to the northeast.")
  (WEST TO BH-BUTTON-SHOP)
  (NORTH TO BH-REPAIR-ALCOVE)
  (NE TO BH-LOCKERS-LANDING)>
 
 <ROOM BH-LOCKERS-LANDING
  (IN ROOMS) (DESC "Lockers Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warm air from the lower doors has warped a thin bent panel outward. Paths: north to Soap Vault; southwest to Drying Rig; up to Hearing Corridor.")
+ (LDESC "Warm air from the lower doors has warped a thin bent panel outward. The Soap Vault is to the north, with the Drying Rig to the southwest. The Hearing Corridor is above.")
  (NORTH TO BH-SOAP-VAULT)
  (SW TO BH-DRYING-RIG)
  (UP TO BH-HEARING-CORRIDOR)>
 
 <ROOM BH-EXAMINATION-ANNEX
  (IN ROOMS) (DESC "Examination Annex") (FLAGS RLANDBIT ONBIT)
- (LDESC "The long examination bench has a generous window. Even so, someone fitted it with a metal hood to concentrate light. Paths: east to Hearing Corridor; south to Proof Chamber; down to Observation Deck.")
+ (LDESC "The long examination bench has a generous window. Even so, someone fitted it with a metal hood to concentrate light. The Hearing Corridor runs east, with the Proof Chamber to the south. The Observation Deck is below.")
  (EAST TO BH-HEARING-CORRIDOR)
  (SOUTH TO BH-PROOF-CHAMBER)
  (DOWN TO OBSERVATION-DECK)>
 
 <ROOM BH-HEARING-CORRIDOR
  (IN ROOMS) (DESC "Hearing Corridor") (FLAGS RLANDBIT ONBIT)
- (LDESC "The wall in this part of the corridor is covered in white plaster buttons and fitted with a speaking tube. Paths: west to Examination Annex; east to Lens Room; down to Lockers Landing.")
+ (LDESC "The wall in this part of the corridor is covered in white plaster buttons and fitted with a speaking tube. The Examination Annex is to the west, with the Lens Room to the east. The Lockers Landing is below.")
  (WEST TO BH-EXAMINATION-ANNEX)
  (EAST TO BH-LENS-ROOM)
  (DOWN TO BH-LOCKERS-LANDING)>
 
 <ROOM BH-LENS-ROOM
  (IN ROOMS) (DESC "Lens Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "A broad ruled frame holds a single glass lens that does not fit any other holder. Paths: west to Hearing Corridor; south to Film Bath.")
+ (LDESC "A broad ruled frame holds a single glass lens that does not fit any other holder. The Hearing Corridor runs west, with the Film Bath to the south.")
  (WEST TO BH-HEARING-CORRIDOR)
  (SOUTH TO BH-FILM-BATH)>
 
 <ROOM BH-PROOF-CHAMBER
  (IN ROOMS) (DESC "Proof Chamber") (FLAGS RLANDBIT ONBIT)
- (LDESC "A head clamp stands at arm's reach beside a round soft leather rest. Paths: east to Negative Store; north to Examination Annex; south to Trace Alcove.")
+ (LDESC "A head clamp stands at arm's reach beside a round soft leather rest. The Negative Store is to the east, with the Examination Annex to the north. The Trace Alcove is to the south.")
  (EAST TO BH-NEGATIVE-STORE)
  (NORTH TO BH-EXAMINATION-ANNEX)
  (SOUTH TO BH-TRACE-ALCOVE)>
 
 <ROOM BH-NEGATIVE-STORE
  (IN ROOMS) (DESC "Negative Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "The black drawer is warped where its tongue meets the light-tight case. Paths: west to Proof Chamber; east to Film Bath.")
+ (LDESC "The black drawer is warped where its tongue meets the light-tight case. The Proof Chamber is to the west, with the Film Bath to the east.")
  (WEST TO BH-PROOF-CHAMBER)
  (EAST TO BH-FILM-BATH)>
 
 <ROOM BH-FILM-BATH
  (IN ROOMS) (DESC "Film Bath") (FLAGS RLANDBIT ONBIT)
- (LDESC "Dry yellow rings circle a narrow tray on a warped granite ledge. Paths: west to Negative Store; north to Lens Room; south to Tang Landing.")
+ (LDESC "Dry yellow rings circle a narrow tray on a warped granite ledge. The Negative Store is to the west, with the Lens Room to the north. The Tang Landing is to the south.")
  (WEST TO BH-NEGATIVE-STORE)
  (NORTH TO BH-LENS-ROOM)
  (SOUTH TO BH-TANG-LANDING)>
 
 <ROOM BH-TRACE-ALCOVE
  (IN ROOMS) (DESC "Trace Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "The floor gives slightly in front of a hinged green board painted spring green. Paths: east to Still Room; north to Proof Chamber; south to Sealed Records.")
+ (LDESC "The floor gives slightly in front of a hinged green board painted spring green. The Still Room is to the east, with the Proof Chamber to the north. The Sealed Records is to the south.")
  (EAST TO BH-STILL-ROOM)
  (NORTH TO BH-PROOF-CHAMBER)
  (SOUTH TO BH-SEALED-RECORDS)>
 
 <ROOM BH-STILL-ROOM
  (IN ROOMS) (DESC "Still Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Dry air slips from the close-fitting cabinet where instruments once cooled. Someone has clipped a warm card to its handle. Paths: west to Trace Alcove; east to Tang Landing.")
+ (LDESC "Dry air slips from the close-fitting cabinet where instruments once cooled. Someone has clipped a warm card to its handle. The Trace Alcove is to the west, with the Tang Landing to the east.")
  (WEST TO BH-TRACE-ALCOVE)
  (EAST TO BH-TANG-LANDING)>
 
 <ROOM BH-TANG-LANDING
  (IN ROOMS) (DESC "Tang Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is a silence here unfamiliar after the pipework. A little clip suspends an iron wire. Paths: west to Still Room; north to Film Bath; northeast to Sealed Records.")
+ (LDESC "There is a silence here unfamiliar after the pipework. A little clip suspends an iron wire. The Still Room is to the west, with the Film Bath to the north. The Sealed Records is to the northeast.")
  (WEST TO BH-STILL-ROOM)
  (NORTH TO BH-FILM-BATH)
  (NE TO BH-SEALED-RECORDS)>
 
 <ROOM BH-SEALED-RECORDS
  (IN ROOMS) (DESC "Sealed Records") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two shelves remain. The high one carries a fat torn sleeve, crushed once across the middle. Paths: north to Trace Alcove; southwest to Tang Landing; up to Evening Room.")
+ (LDESC "Two shelves remain. The high one carries a fat torn sleeve, crushed once across the middle. The Trace Alcove is to the north, with the Tang Landing to the southwest. The Evening Room is above.")
  (NORTH TO BH-TRACE-ALCOVE)
  (SW TO BH-TANG-LANDING)
  (UP TO BH-EVENING-ROOM)>
 
 <ROOM BH-SUNDIAL-WALK
  (IN ROOMS) (DESC "Sundial Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "An ivy leaf lies dry on one wide stone. A carved sundial stands crooked beside it. Paths: east to Cloister Seat; south to Rain Court; up to Overgrown Garden.")
+ (LDESC "An ivy leaf lies dry on one wide stone. A carved sundial stands crooked beside it. The Cloister Seat is to the east, with the Rain Court to the south. The Overgrown Garden is above.")
  (EAST TO BH-CLOISTER-SEAT)
  (SOUTH TO BH-RAIN-COURT)
  (UP TO OVERGROWN-GARDEN)>
 
 <ROOM BH-CLOISTER-SEAT
  (IN ROOMS) (DESC "Cloister Seat") (FLAGS RLANDBIT ONBIT)
- (LDESC "Dark chalk shows beneath the wooden seat. The writing faces the underside, sheltered from the rain. Paths: west to Sundial Walk; east to Seed House.")
+ (LDESC "Dark chalk shows beneath the wooden seat. The writing faces the underside, sheltered from the rain. The Sundial Walk runs west, with the Seed House to the east.")
  (WEST TO BH-SUNDIAL-WALK)
  (EAST TO BH-SEED-HOUSE)>
 
 <ROOM BH-SEED-HOUSE
  (IN ROOMS) (DESC "Seed House") (FLAGS RLANDBIT ONBIT)
- (LDESC "Seed cups stand in a green tray under the last intact pane of the roof. Paths: west to Cloister Seat; south to Evening Room.")
+ (LDESC "Seed cups stand in a green tray under the last intact pane of the roof. The way forks west to the Cloister Seat and south to the Evening Room.")
  (WEST TO BH-CLOISTER-SEAT)
  (SOUTH TO BH-EVENING-ROOM)>
 
 <ROOM BH-RAIN-COURT
  (IN ROOMS) (DESC "Rain Court") (FLAGS RLANDBIT ONBIT)
- (LDESC "An iron chain hangs from the short rain pipe, its old lead collar splashed over the masonry. Paths: east to Letter Bench; north to Sundial Walk; south to Night Shelter.")
+ (LDESC "An iron chain hangs from the short rain pipe, its old lead collar splashed over the masonry. The Letter Bench is to the east, with the Sundial Walk to the north. The Night Shelter is to the south.")
  (EAST TO BH-LETTER-BENCH)
  (NORTH TO BH-SUNDIAL-WALK)
  (SOUTH TO BH-NIGHT-SHELTER)>
 
 <ROOM BH-LETTER-BENCH
  (IN ROOMS) (DESC "Letter Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Under cover of a slat, a black line of old letters crosses the back of the bench. Paths: west to Rain Court; east to Evening Room.")
+ (LDESC "Under cover of a slat, a black line of old letters crosses the back of the bench. The Rain Court is to the west, with the Evening Room to the east.")
  (WEST TO BH-RAIN-COURT)
  (EAST TO BH-EVENING-ROOM)>
 
 <ROOM BH-EVENING-ROOM
  (IN ROOMS) (DESC "Evening Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "A grate stands out from the adjacent bare walls. A white holder rests on the warm side of it. Paths: west to Letter Bench; north to Seed House; south to Tin Shed; down to Sealed Records.")
+ (LDESC "A grate stands out from the adjacent bare walls. A white holder rests on the warm side of it. The Letter Bench is to the west, with the Seed House to the north. The Tin Shed is to the south. The Sealed Records is below.")
  (WEST TO BH-LETTER-BENCH)
  (NORTH TO BH-SEED-HOUSE)
  (SOUTH TO BH-TIN-SHED)
@@ -518,27 +518,27 @@
 
 <ROOM BH-NIGHT-SHELTER
  (IN ROOMS) (DESC "Night Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "A pencil is fixed to a wooden board with string long enough for a child to reach it. Paths: east to Chapel Path; north to Rain Court; south to Back Wall.")
+ (LDESC "A pencil is fixed to a wooden board with string long enough for a child to reach it. The Chapel Path is to the east, with the Rain Court to the north. The Back Wall is to the south.")
  (EAST TO BH-CHAPEL-PATH)
  (NORTH TO BH-RAIN-COURT)
  (SOUTH TO BH-BACK-WALL)>
 
 <ROOM BH-CHAPEL-PATH
  (IN ROOMS) (DESC "Chapel Path") (FLAGS RLANDBIT ONBIT)
- (LDESC "A pool of dry bright patches interrupts a line of dark ivy. The garden hitch is easy to miss behind its post. Paths: west to Night Shelter; east to Tin Shed.")
+ (LDESC "A pool of dry bright patches interrupts a line of dark ivy. The garden hitch is easy to miss behind its post. The way forks west to the Night Shelter and east to the Tin Shed.")
  (WEST TO BH-NIGHT-SHELTER)
  (EAST TO BH-TIN-SHED)>
 
 <ROOM BH-TIN-SHED
  (IN ROOMS) (DESC "Tin Shed") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wind draws a rake handle across the rusty latch of a low door. Paths: west to Chapel Path; north to Evening Room; northeast to Back Wall.")
+ (LDESC "Wind draws a rake handle across the rusty latch of a low door. The Chapel Path is to the west, with the Evening Room to the north. The Back Wall is to the northeast.")
  (WEST TO BH-CHAPEL-PATH)
  (NORTH TO BH-EVENING-ROOM)
  (NE TO BH-BACK-WALL)>
 
 <ROOM BH-BACK-WALL
  (IN ROOMS) (DESC "Back Wall") (FLAGS RLANDBIT ONBIT)
- (LDESC "Near the ivied boundary the middle of a wooden brace has gone white from handling. Paths: north to Night Shelter; southwest to Tin Shed; up to Wood Pile.")
+ (LDESC "Near the ivied boundary the middle of a wooden brace has gone white from handling. The Night Shelter is to the north, with the Tin Shed to the southwest. The Wood Pile is above.")
  (NORTH TO BH-NIGHT-SHELTER)
  (SW TO BH-TIN-SHED)
  (UP TO BH-WOOD-PILE)>

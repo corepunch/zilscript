@@ -33,7 +33,7 @@
 
 <ROOM WT-SWITCH-BAY
  (IN ROOMS) (DESC "Switch Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "A white porcelain backboard hangs where the fresh cable ends. Paths: east to Operator Booth; south to Meter Bank; north to Pumping station.")
+ (LDESC "A white porcelain backboard hangs where the fresh cable ends. The Operator Booth is to the east, with the Meter Bank to the south. The Pumping station is to the north.")
  (EAST TO WT-OPERATOR-BOOTH)
  (SOUTH TO WT-METER-BANK)
  (NORTH TO PUMP-ROOM)>
@@ -44,7 +44,7 @@
 
 <ROOM WT-OPERATOR-BOOTH
  (IN ROOMS) (DESC "Operator Booth") (FLAGS RLANDBIT ONBIT)
- (LDESC "A padded headset rests on a folded tea towel, clear of the damp wall. Paths: west to Switch Bay; east to Clock Gallery; south to Fuse Room.")
+ (LDESC "A padded headset rests on a folded tea towel, clear of the damp wall. The Switch Bay is to the west, with the Clock Gallery to the east. The Fuse Room is to the south.")
  (WEST TO WT-SWITCH-BAY)
  (EAST TO WT-CLOCK-GALLERY)
  (SOUTH TO WT-FUSE-ROOM)>
@@ -55,7 +55,7 @@
 
 <ROOM WT-CLOCK-GALLERY
  (IN ROOMS) (DESC "Clock Gallery") (FLAGS RLANDBIT ONBIT)
- (LDESC "Three clocks share a chain, with the middle clock turned to face the wall. Paths: west to Operator Booth; south to Cable Well.")
+ (LDESC "Three clocks share a chain, with the middle clock turned to face the wall. The Operator Booth is to the west, with the Cable Well to the south.")
  (WEST TO WT-OPERATOR-BOOTH)
  (SOUTH TO WT-CABLE-WELL)>
 
@@ -65,7 +65,7 @@
 
 <ROOM WT-METER-BANK
  (IN ROOMS) (DESC "Meter Bank") (FLAGS RLANDBIT ONBIT)
- (LDESC "One meter stands a little proud of a row of square holes. Paths: east to Fuse Room; north to Switch Bay; south to Patch Balcony.")
+ (LDESC "One meter stands a little proud of a row of square holes. The Fuse Room is to the east, with the Switch Bay to the north. The Patch Balcony is to the south.")
  (EAST TO WT-FUSE-ROOM)
  (NORTH TO WT-SWITCH-BAY)
  (SOUTH TO WT-PATCH-BALCONY)>
@@ -76,7 +76,7 @@
 
 <ROOM WT-FUSE-ROOM
  (IN ROOMS) (DESC "Fuse Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "The wire has been lashed to an empty fuse frame rather than run behind it. Paths: west to Meter Bank; east to Cable Well; north to Operator Booth.")
+ (LDESC "The wire has been lashed to an empty fuse frame rather than run behind it. The Meter Bank is to the west, with the Cable Well to the east. The Operator Booth is to the north.")
  (WEST TO WT-METER-BANK)
  (EAST TO WT-CABLE-WELL)
  (NORTH TO WT-OPERATOR-BOOTH)>
@@ -87,7 +87,7 @@
 
 <ROOM WT-CABLE-WELL
  (IN ROOMS) (DESC "Cable Well") (FLAGS RLANDBIT ONBIT)
- (LDESC "The ducts bend into the floor at equal intervals, except for one that comes back up. Paths: west to Fuse Room; north to Clock Gallery; south to Telephone Walk.")
+ (LDESC "The ducts bend into the floor at equal intervals, except for one that comes back up. The Fuse Room is to the west, with the Clock Gallery to the north. The Telephone Walk runs south.")
  (WEST TO WT-FUSE-ROOM)
  (NORTH TO WT-CLOCK-GALLERY)
  (SOUTH TO WT-TELEPHONE-WALK)>
@@ -98,7 +98,7 @@
 
 <ROOM WT-PATCH-BALCONY
  (IN ROOMS) (DESC "Patch Balcony") (FLAGS RLANDBIT ONBIT)
- (LDESC "A balcony runs along the top of the switching frames, with a selector at eye height. Paths: east to Counter Relay; north to Meter Bank.")
+ (LDESC "A balcony runs along the top of the switching frames, with a selector at eye height. The Counter Relay is to the east, with the Meter Bank to the north.")
  (EAST TO WT-COUNTER-RELAY)
  (NORTH TO WT-METER-BANK)>
 
@@ -108,7 +108,7 @@
 
 <ROOM WT-COUNTER-RELAY
  (IN ROOMS) (DESC "Counter Relay") (FLAGS RLANDBIT ONBIT)
- (LDESC "The floor hums without vibrating. A Bakelite divider keeps an air gap between the rails. Paths: west to Patch Balcony; east to Telephone Walk.")
+ (LDESC "The floor hums without vibrating. A Bakelite divider keeps an air gap between the rails. The Patch Balcony is to the west, with the Telephone Walk to the east.")
  (WEST TO WT-PATCH-BALCONY)
  (EAST TO WT-TELEPHONE-WALK)>
 
@@ -118,7 +118,7 @@
 
 <ROOM WT-TELEPHONE-WALK
  (IN ROOMS) (DESC "Telephone Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "A waxed cord runs behind a hand plate the size of a postcard. Paths: west to Counter Relay; north to Cable Well; up to Billing Room.")
+ (LDESC "A waxed cord runs behind a hand plate the size of a postcard. The Counter Relay is to the west, with the Cable Well to the north. The Billing Room is above.")
  (WEST TO WT-COUNTER-RELAY)
  (NORTH TO WT-CABLE-WELL)
  (UP TO WT-BILLING-ROOM)>
@@ -131,7 +131,7 @@
 
 <ROOM WT-SURVEY-LANDING
  (IN ROOMS) (DESC "Survey Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "The stairs flatten into a passage smelling of wet chalk, with a relief plan at the rail. Paths: east to High Mark; south to Flood Door; up to Landing.")
+ (LDESC "The stairs flatten into a passage smelling of wet chalk, with a relief plan at the rail. The way forks east to the High Mark and south to the Flood Door. The Landing is above.")
  (EAST TO WT-HIGH-MARK)
  (SOUTH TO WT-FLOOD-DOOR)
  (UP TO PUMP-LANDING)>
@@ -142,7 +142,7 @@
 
 <ROOM WT-HIGH-MARK
  (IN ROOMS) (DESC "High Mark") (FLAGS RLANDBIT ONBIT)
- (LDESC "A ruled oak stave stands ankle deep in a white mineral crust. Paths: west to Survey Landing; east to Stone Gage.")
+ (LDESC "A ruled oak stave stands ankle deep in a white mineral crust. The Survey Landing is to the west, with the Stone Gage to the east.")
  (WEST TO WT-SURVEY-LANDING)
  (EAST TO WT-STONE-GAGE)>
 
@@ -152,7 +152,7 @@
 
 <ROOM WT-STONE-GAGE
  (IN ROOMS) (DESC "Stone Gage") (FLAGS RLANDBIT ONBIT)
- (LDESC "The wall is pale to waist level and black above it. A boxed measuring face sits halfway between. Paths: west to High Mark; south to Crack Room.")
+ (LDESC "The wall is pale to waist level and black above it. A boxed measuring face sits halfway between. The High Mark is to the west, with the Crack Room to the south.")
  (WEST TO WT-HIGH-MARK)
  (SOUTH TO WT-CRACK-ROOM)>
 
@@ -162,7 +162,7 @@
 
 <ROOM WT-FLOOD-DOOR
  (IN ROOMS) (DESC "Flood Door") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here the raised granite sill is big enough to stand on with both feet. Paths: east to Survey Bed; north to Survey Landing; south to Outflow Bend.")
+ (LDESC "Here the raised granite sill is big enough to stand on with both feet. The way forks east to Survey Bed and north to the Survey Landing. The Outflow Bend is to the south.")
  (EAST TO WT-SURVEY-BED)
  (NORTH TO WT-SURVEY-LANDING)
  (SOUTH TO WT-OUTFLOW-BEND)>
@@ -173,7 +173,7 @@
 
 <ROOM WT-SURVEY-BED
  (IN ROOMS) (DESC "Survey Bed") (FLAGS RLANDBIT ONBIT)
- (LDESC "Copper marks have been pressed into the mouth of a dry channel. Paths: west to Flood Door; east to Crack Room; south to Roost.")
+ (LDESC "Copper marks have been pressed into the mouth of a dry channel. The Flood Door stands to the west, with the Crack Room to the east. The Roost is to the south.")
  (WEST TO WT-FLOOD-DOOR)
  (EAST TO WT-CRACK-ROOM)
  (SOUTH TO WT-ROOST)>
@@ -184,7 +184,7 @@
 
 <ROOM WT-CRACK-ROOM
  (IN ROOMS) (DESC "Crack Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Every hairline leads to a sheet of glass clipped over one joint. Paths: west to Survey Bed; north to Stone Gage; south to Map Cabinet; up to Island Approach.")
+ (LDESC "Every hairline leads to a sheet of glass clipped over one joint. Survey Bed is to the west, with the Stone Gage to the north. The Map Cabinet is to the south. The Island Approach is above.")
  (WEST TO WT-SURVEY-BED)
  (NORTH TO WT-STONE-GAGE)
  (SOUTH TO WT-MAP-CABINET)
@@ -196,7 +196,7 @@
 
 <ROOM WT-OUTFLOW-BEND
  (IN ROOMS) (DESC "Outflow Bend") (FLAGS RLANDBIT ONBIT)
- (LDESC "The channel curves into a set of deep spoon marks. A rubber bellows is left pinned under a block. Paths: east to Roost; north to Flood Door.")
+ (LDESC "The channel curves into a set of deep spoon marks. A rubber bellows is left pinned under a block. The Roost is to the east, with the Flood Door to the north.")
  (EAST TO WT-ROOST)
  (NORTH TO WT-FLOOD-DOOR)>
 
@@ -206,7 +206,7 @@
 
 <ROOM WT-ROOST
  (IN ROOMS) (DESC "Roost") (FLAGS RLANDBIT ONBIT)
- (LDESC "High on the walkway a line of tiny white marks stops at a painted rung. Paths: west to Outflow Bend; east to Map Cabinet; north to Survey Bed.")
+ (LDESC "High on the walkway a line of tiny white marks stops at a painted rung. The Outflow Bend is to the west, with the Map Cabinet to the east. Survey Bed is to the north.")
  (WEST TO WT-OUTFLOW-BEND)
  (EAST TO WT-MAP-CABINET)
  (NORTH TO WT-SURVEY-BED)>
@@ -217,7 +217,7 @@
 
 <ROOM WT-MAP-CABINET
  (IN ROOMS) (DESC "Map Cabinet") (FLAGS RLANDBIT ONBIT)
- (LDESC "A steel map cabinet stands closed under a little enamel mushroom of light. Paths: west to Roost; north to Crack Room; south to Instruction Hall.")
+ (LDESC "A steel map cabinet stands closed under a little enamel mushroom of light. The Roost is to the west, with the Crack Room to the north. The Instruction Hall is to the south.")
  (WEST TO WT-ROOST)
  (NORTH TO WT-CRACK-ROOM)
  (SOUTH TO WT-INSTRUCTION-HALL)>
@@ -230,7 +230,7 @@
 
 <ROOM WT-INSTRUCTION-HALL
  (IN ROOMS) (DESC "Instruction Hall") (FLAGS RLANDBIT ONBIT)
- (LDESC "Rubber footprints stop at a waist-high demonstration stand. Paths: east to Hearing Bench; south to Lifeline Store; north to Map Cabinet.")
+ (LDESC "Rubber footprints stop at a waist-high demonstration stand. The Hearing Bench is to the east, with the Lifeline Store to the south. The Map Cabinet is to the north.")
  (EAST TO WT-HEARING-BENCH)
  (SOUTH TO WT-LIFELINE-STORE)
  (NORTH TO WT-MAP-CABINET)>
@@ -241,7 +241,7 @@
 
 <ROOM WT-HEARING-BENCH
  (IN ROOMS) (DESC "Hearing Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Cotton wool has gone yellow in the cups of a tabletop hearing rig. Paths: west to Instruction Hall; east to Rescue Mockup.")
+ (LDESC "Cotton wool has gone yellow in the cups of a tabletop hearing rig. The Instruction Hall is to the west, with the Rescue Mockup to the east.")
  (WEST TO WT-INSTRUCTION-HALL)
  (EAST TO WT-RESCUE-MOCKUP)>
 
@@ -251,7 +251,7 @@
 
 <ROOM WT-RESCUE-MOCKUP
  (IN ROOMS) (DESC "Rescue Mockup") (FLAGS RLANDBIT ONBIT)
- (LDESC "A dry manhole sits in a plywood floor. A harness is stretched out beside it. Paths: west to Hearing Bench; south to Breathing Rig.")
+ (LDESC "A dry manhole sits in a plywood floor. A harness is stretched out beside it. The Hearing Bench is to the west, with the Breathing Rig to the south.")
  (WEST TO WT-HEARING-BENCH)
  (SOUTH TO WT-BREATHING-RIG)>
 
@@ -261,7 +261,7 @@
 
 <ROOM WT-LIFELINE-STORE
  (IN ROOMS) (DESC "Lifeline Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "A small winding drum stands where the line could be reeled out without crossing the doorway. Paths: east to Instructor Box; north to Instruction Hall; south to Launch Gantry.")
+ (LDESC "A small winding drum stands where the line could be reeled out without crossing the doorway. The Instructor Box is to the east, with the Instruction Hall to the north. The Launch Gantry is to the south.")
  (EAST TO WT-INSTRUCTOR-BOX)
  (NORTH TO WT-INSTRUCTION-HALL)
  (SOUTH TO WT-LAUNCH-GANTRY)>
@@ -272,7 +272,7 @@
 
 <ROOM WT-INSTRUCTOR-BOX
  (IN ROOMS) (DESC "Instructor Box") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tin pointer has been pinned beside the stub of a marked-up slate. Paths: west to Lifeline Store; east to Breathing Rig.")
+ (LDESC "A tin pointer has been pinned beside the stub of a marked-up slate. The Lifeline Store is to the west, with the Breathing Rig to the east.")
  (WEST TO WT-LIFELINE-STORE)
  (EAST TO WT-BREATHING-RIG)>
 
@@ -282,7 +282,7 @@
 
 <ROOM WT-BREATHING-RIG
  (IN ROOMS) (DESC "Breathing Rig") (FLAGS RLANDBIT ONBIT)
- (LDESC "A canvas hood sags beside a gauge thick with dust. Paths: west to Instructor Box; north to Rescue Mockup; south to Assessment Desk.")
+ (LDESC "A canvas hood sags beside a gauge thick with dust. The Instructor Box is to the west, with the Rescue Mockup to the north. The Assessment Desk is to the south.")
  (WEST TO WT-INSTRUCTOR-BOX)
  (NORTH TO WT-RESCUE-MOCKUP)
  (SOUTH TO WT-ASSESSMENT-DESK)>
@@ -293,7 +293,7 @@
 
 <ROOM WT-LAUNCH-GANTRY
  (IN ROOMS) (DESC "Launch Gantry") (FLAGS RLANDBIT ONBIT)
- (LDESC "The little boat trainer hangs from a monorail painted yellow down one side. Paths: east to Washdown Rack; north to Lifeline Store.")
+ (LDESC "The little boat trainer hangs from a monorail painted yellow down one side. The Washdown Rack is to the east, with the Lifeline Store to the north.")
  (EAST TO WT-WASHDOWN-RACK)
  (NORTH TO WT-LIFELINE-STORE)>
 
@@ -303,7 +303,7 @@
 
 <ROOM WT-WASHDOWN-RACK
  (IN ROOMS) (DESC "Washdown Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "A narrow shelf under bent spray heads has a clean square between old water marks. Paths: west to Launch Gantry; east to Assessment Desk.")
+ (LDESC "A narrow shelf under bent spray heads has a clean square between old water marks. The Launch Gantry is to the west, with the Assessment Desk to the east.")
  (WEST TO WT-LAUNCH-GANTRY)
  (EAST TO WT-ASSESSMENT-DESK)>
 
@@ -313,7 +313,7 @@
 
 <ROOM WT-ASSESSMENT-DESK
  (IN ROOMS) (DESC "Assessment Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The inventory count is scratched into an iron frame that is bolted directly to the wall. Paths: west to Washdown Rack; north to Breathing Rig.")
+ (LDESC "The inventory count is scratched into an iron frame that is bolted directly to the wall. The Washdown Rack is to the west, with the Breathing Rig to the north.")
  (WEST TO WT-WASHDOWN-RACK)
  (NORTH TO WT-BREATHING-RIG)>
 
@@ -325,7 +325,7 @@
 
 <ROOM WT-ISLAND-APPROACH
  (IN ROOMS) (DESC "Island Approach") (FLAGS RLANDBIT ONBIT)
- (LDESC "The station shrinks behind you through a round hatch. A wind-split marker hangs over the short crossing. Paths: east to Rubble Slip; south to Reed Bed; down to Crack Room.")
+ (LDESC "The station shrinks behind you through a round hatch. A wind-split marker hangs over the short crossing. The Rubble Slip is to the east, with the Reed Bed to the south. The Crack Room is below.")
  (EAST TO WT-RUBBLE-SLIP)
  (SOUTH TO WT-REED-BED)
  (DOWN TO WT-CRACK-ROOM)>
@@ -336,7 +336,7 @@
 
 <ROOM WT-RUBBLE-SLIP
  (IN ROOMS) (DESC "Rubble Slip") (FLAGS RLANDBIT ONBIT)
- (LDESC "Small stones have been brushed out of the launch track by a heavy rubber shoe. Paths: west to Island Approach; east to Samplers' Nook.")
+ (LDESC "Small stones have been brushed out of the launch track by a heavy rubber shoe. The Island Approach is to the west, with the Samplers' Nook to the east.")
  (WEST TO WT-ISLAND-APPROACH)
  (EAST TO WT-SAMPLERS-NOOK)>
 
@@ -346,7 +346,7 @@
 
 <ROOM WT-SAMPLERS-NOOK
  (IN ROOMS) (DESC "Samplers' Nook") (FLAGS RLANDBIT ONBIT)
- (LDESC "A sampler with a black socket is clipped to the slate wall. Paths: west to Rubble Slip; south to Hide of Bells.")
+ (LDESC "A sampler with a black socket is clipped to the slate wall. The Rubble Slip is to the west, with the Hide of Bells to the south.")
  (WEST TO WT-RUBBLE-SLIP)
  (SOUTH TO WT-HIDE-OF-BELLS)>
 
@@ -356,7 +356,7 @@
 
 <ROOM WT-REED-BED
  (IN ROOMS) (DESC "Reed Bed") (FLAGS RLANDBIT ONBIT)
- (LDESC "The reedy edge of a gravel ledge moves from east to west without any wind. Paths: east to Span Footing; north to Island Approach; south to Rescue Slip.")
+ (LDESC "The reedy edge of a gravel ledge moves from east to west without any wind. The Span Footing is to the east, with the Island Approach to the north. The Rescue Slip is to the south.")
  (EAST TO WT-SPAN-FOOTING)
  (NORTH TO WT-ISLAND-APPROACH)
  (SOUTH TO WT-RESCUE-SLIP)>
@@ -367,7 +367,7 @@
 
 <ROOM WT-SPAN-FOOTING
  (IN ROOMS) (DESC "Span Footing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A brass bearing foot is polished by an almost invisible run of water. Paths: west to Reed Bed; east to Hide of Bells.")
+ (LDESC "A brass bearing foot is polished by an almost invisible run of water. The Reed Bed is to the west, with the Hide of Bells to the east.")
  (WEST TO WT-REED-BED)
  (EAST TO WT-HIDE-OF-BELLS)>
 
@@ -377,7 +377,7 @@
 
 <ROOM WT-HIDE-OF-BELLS
  (IN ROOMS) (DESC "Hide of Bells") (FLAGS RLANDBIT ONBIT)
- (LDESC "A child's glass jar has been set upside down over an electric bell. Paths: west to Span Footing; north to Samplers' Nook; south to Shingle Perch.")
+ (LDESC "A child's glass jar has been set upside down over an electric bell. The Span Footing is to the west, with the Samplers' Nook to the north. The Shingle Perch is to the south.")
  (WEST TO WT-SPAN-FOOTING)
  (NORTH TO WT-SAMPLERS-NOOK)
  (SOUTH TO WT-SHINGLE-PERCH)>
@@ -388,7 +388,7 @@
 
 <ROOM WT-RESCUE-SLIP
  (IN ROOMS) (DESC "Rescue Slip") (FLAGS RLANDBIT ONBIT)
- (LDESC "The floor slopes toward a narrow landing and carries a long rubber skid mark. Paths: east to Rope Loft; north to Reed Bed.")
+ (LDESC "The floor slopes toward a narrow landing and carries a long rubber skid mark. The Rope Loft is to the east, with the Reed Bed to the north.")
  (EAST TO WT-ROPE-LOFT)
  (NORTH TO WT-REED-BED)>
 
@@ -398,7 +398,7 @@
 
 <ROOM WT-ROPE-LOFT
  (IN ROOMS) (DESC "Rope Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "Up here is the first dry rope in the station. A rolled jacket sits where the slates meet. Paths: west to Rescue Slip; east to Shingle Perch; up to Fog Lookout.")
+ (LDESC "Up here is the first dry rope in the station. A rolled jacket sits where the slates meet. The Rescue Slip is to the west, with the Shingle Perch to the east. The Fog Lookout is above.")
  (WEST TO WT-RESCUE-SLIP)
  (EAST TO WT-SHINGLE-PERCH)
  (UP TO WT-FOG-LOOKOUT)>
@@ -409,7 +409,7 @@
 
 <ROOM WT-SHINGLE-PERCH
  (IN ROOMS) (DESC "Shingle Perch") (FLAGS RLANDBIT ONBIT)
- (LDESC "Pebbles click below without disappearing beneath the surface. A vane brushes the parapet. Paths: west to Rope Loft; north to Hide of Bells; east to Relay Stair.")
+ (LDESC "Pebbles click below without disappearing beneath the surface. A vane brushes the parapet. The Rope Loft is to the west, with the Hide of Bells to the north. The Relay Stair stands to the east.")
  (WEST TO WT-ROPE-LOFT)
  (NORTH TO WT-HIDE-OF-BELLS)
  (EAST TO WT-RELAY-STAIR)>
@@ -422,7 +422,7 @@
 
 <ROOM WT-RELAY-STAIR
  (IN ROOMS) (DESC "Relay Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "The stair nosing is copper all the way up. One step has a row of little black coils pinned to it. Paths: east to Message Landing; south to Interlock Cage; west to Shingle Perch.")
+ (LDESC "The stair nosing is copper all the way up. One step has a row of little black coils pinned to it. The Message Landing is to the east, with the Interlock Cage to the south. The Shingle Perch is to the west.")
  (EAST TO WT-MESSAGE-LANDING)
  (SOUTH TO WT-INTERLOCK-CAGE)
  (WEST TO WT-SHINGLE-PERCH)>
@@ -433,7 +433,7 @@
 
 <ROOM WT-MESSAGE-LANDING
  (IN ROOMS) (DESC "Message Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tin lip sticks out under a numbered window. Behind it a fresh paper strip moves slowly... or seems to. Paths: west to Relay Stair; east to Capstan Crown; south to Call Register.")
+ (LDESC "A tin lip sticks out under a numbered window. Behind it a fresh paper strip moves slowly... or seems to. The Relay Stair stands to the west, with the Capstan Crown to the east. The Call Register is to the south.")
  (WEST TO WT-RELAY-STAIR)
  (EAST TO WT-CAPSTAN-CROWN)
  (SOUTH TO WT-CALL-REGISTER)>
@@ -444,7 +444,7 @@
 
 <ROOM WT-CAPSTAN-CROWN
  (IN ROOMS) (DESC "Capstan Crown") (FLAGS RLANDBIT ONBIT)
- (LDESC "A flat roof opens just enough for a squat spindle that has rubbed against the tiles. Paths: west to Message Landing; south to Drain Loom.")
+ (LDESC "A flat roof opens just enough for a squat spindle that has rubbed against the tiles. The way forks west to the Message Landing and south to the Drain Loom.")
  (WEST TO WT-MESSAGE-LANDING)
  (SOUTH TO WT-DRAIN-LOOM)>
 
@@ -454,7 +454,7 @@
 
 <ROOM WT-INTERLOCK-CAGE
  (IN ROOMS) (DESC "Interlock Cage") (FLAGS RLANDBIT ONBIT)
- (LDESC "A network of bronze rods ends in one short catch like a crooked finger. Paths: east to Call Register; north to Relay Stair; south to Lamp Test.")
+ (LDESC "A network of bronze rods ends in one short catch like a crooked finger. The Call Register is to the east, with the Relay Stair to the north. The Lamp Test is to the south.")
  (EAST TO WT-CALL-REGISTER)
  (NORTH TO WT-RELAY-STAIR)
  (SOUTH TO WT-LAMP-TEST)>
@@ -465,7 +465,7 @@
 
 <ROOM WT-CALL-REGISTER
  (IN ROOMS) (DESC "Call Register") (FLAGS RLANDBIT ONBIT)
- (LDESC "A lit porcelain panel has a reflected line where every little screw head looks doubled. Paths: west to Interlock Cage; east to Drain Loom; north to Message Landing.")
+ (LDESC "A lit porcelain panel has a reflected line where every little screw head looks doubled. The Interlock Cage is to the west, with the Drain Loom to the east. The Message Landing is to the north.")
  (WEST TO WT-INTERLOCK-CAGE)
  (EAST TO WT-DRAIN-LOOM)
  (NORTH TO WT-MESSAGE-LANDING)>
@@ -476,7 +476,7 @@
 
 <ROOM WT-DRAIN-LOOM
  (IN ROOMS) (DESC "Drain Loom") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here the wire turns from green to brown along a set of horizontal fingers. Paths: west to Call Register; north to Capstan Crown; south to Copper Cistern.")
+ (LDESC "Here the wire turns from green to brown along a set of horizontal fingers. The Call Register is to the west, with the Capstan Crown to the north. The Copper Cistern is to the south.")
  (WEST TO WT-CALL-REGISTER)
  (NORTH TO WT-CAPSTAN-CROWN)
  (SOUTH TO WT-COPPER-CISTERN)>
@@ -487,7 +487,7 @@
 
 <ROOM WT-LAMP-TEST
  (IN ROOMS) (DESC "Lamp Test") (FLAGS RLANDBIT ONBIT)
- (LDESC "A single emergency lightbulb stands in a ruined socket box. Paths: east to Recorder Niche; north to Interlock Cage.")
+ (LDESC "A single emergency lightbulb stands in a ruined socket box. The Recorder Niche is to the east, with the Interlock Cage to the north.")
  (EAST TO WT-RECORDER-NICHE)
  (NORTH TO WT-INTERLOCK-CAGE)>
 
@@ -497,7 +497,7 @@
 
 <ROOM WT-RECORDER-NICHE
  (IN ROOMS) (DESC "Recorder Niche") (FLAGS RLANDBIT ONBIT)
- (LDESC "One guide roller sits out of line with the others. Paths: west to Lamp Test; east to Copper Cistern.")
+ (LDESC "One guide roller sits out of line with the others. The Lamp Test is to the west, with the Copper Cistern to the east.")
  (WEST TO WT-LAMP-TEST)
  (EAST TO WT-COPPER-CISTERN)>
 
@@ -507,7 +507,7 @@
 
 <ROOM WT-COPPER-CISTERN
  (IN ROOMS) (DESC "Copper Cistern") (FLAGS RLANDBIT ONBIT)
- (LDESC "A covered water basin is roofed in thin hammered copper. Paths: west to Recorder Niche; north to Drain Loom; down to Sill Corridor.")
+ (LDESC "A covered water basin is roofed in thin hammered copper. The Recorder Niche is to the west, with the Drain Loom to the north. The Sill Corridor is below.")
  (WEST TO WT-RECORDER-NICHE)
  (NORTH TO WT-DRAIN-LOOM)
  (DOWN TO WT-SILL-CORRIDOR)>
@@ -520,7 +520,7 @@
 
 <ROOM WT-SILL-CORRIDOR
  (IN ROOMS) (DESC "Sill Corridor") (FLAGS RLANDBIT ONBIT)
- (LDESC "The whitewashed passage gets perceptibly narrower toward a broad wooden disk hanging at your shoulder. Paths: east to Balancing Pit; south to Relief Channel; up to Copper Cistern.")
+ (LDESC "The whitewashed passage gets perceptibly narrower toward a broad wooden disk hanging at your shoulder. The Balancing Pit is to the east, with the Relief Channel to the south. The Copper Cistern is above.")
  (EAST TO WT-BALANCING-PIT)
  (SOUTH TO WT-RELIEF-CHANNEL)
  (UP TO WT-COPPER-CISTERN)>
@@ -531,7 +531,7 @@
 
 <ROOM WT-BALANCING-PIT
  (IN ROOMS) (DESC "Balancing Pit") (FLAGS RLANDBIT ONBIT)
- (LDESC "A counterweight hangs one step above the concrete where the shut gate should leave it. Paths: west to Sill Corridor; east to Hand Latch.")
+ (LDESC "A counterweight hangs one step above the concrete where the shut gate should leave it. The Sill Corridor runs west, with the Hand Latch to the east.")
  (WEST TO WT-SILL-CORRIDOR)
  (EAST TO WT-HAND-LATCH)>
 
@@ -541,7 +541,7 @@
 
 <ROOM WT-HAND-LATCH
  (IN ROOMS) (DESC "Hand Latch") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two rings of brass wood-screw marks surround a hand-operated latch. Paths: west to Balancing Pit; south to Bearing Walk.")
+ (LDESC "Two rings of brass wood-screw marks surround a hand-operated latch. The Balancing Pit is to the west, with the Bearing Walk to the south.")
  (WEST TO WT-BALANCING-PIT)
  (SOUTH TO WT-BEARING-WALK)>
 
@@ -551,7 +551,7 @@
 
 <ROOM WT-RELIEF-CHANNEL
  (IN ROOMS) (DESC "Relief Channel") (FLAGS RLANDBIT ONBIT)
- (LDESC "A little jet has carved a groove around a shut bypass wheel. Paths: east to Gate Tunnel; north to Sill Corridor; south to Weir Bridge.")
+ (LDESC "A little jet has carved a groove around a shut bypass wheel. The Gate Tunnel stands to the east, with the Sill Corridor to the north. The Weir Bridge runs south.")
  (EAST TO WT-GATE-TUNNEL)
  (NORTH TO WT-SILL-CORRIDOR)
  (SOUTH TO WT-WEIR-BRIDGE)>
@@ -562,7 +562,7 @@
 
 <ROOM WT-GATE-TUNNEL
  (IN ROOMS) (DESC "Gate Tunnel") (FLAGS RLANDBIT ONBIT)
- (LDESC "The smell of river mud here is sharp as a struck match. A thin bronze bush lies where a drive shaft ran. Paths: west to Relief Channel; east to Bearing Walk; south to Blind Opening.")
+ (LDESC "The smell of river mud here is sharp as a struck match. A thin bronze bush lies where a drive shaft ran. The Relief Channel is to the west, with the Bearing Walk to the east. The Blind Opening stands to the south.")
  (WEST TO WT-RELIEF-CHANNEL)
  (EAST TO WT-BEARING-WALK)
  (SOUTH TO WT-BLIND-OPENING)>
@@ -573,7 +573,7 @@
 
 <ROOM WT-BEARING-WALK
  (IN ROOMS) (DESC "Bearing Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here the grating waves just above a steel slide marked in old enamel numbers. Paths: west to Gate Tunnel; north to Hand Latch; south to Baffle Yard.")
+ (LDESC "Here the grating waves just above a steel slide marked in old enamel numbers. The Gate Tunnel stands to the west, with the Hand Latch to the north. The Baffle Yard is to the south.")
  (WEST TO WT-GATE-TUNNEL)
  (NORTH TO WT-HAND-LATCH)
  (SOUTH TO WT-BAFFLE-YARD)>
@@ -584,7 +584,7 @@
 
 <ROOM WT-WEIR-BRIDGE
  (IN ROOMS) (DESC "Weir Bridge") (FLAGS RLANDBIT ONBIT)
- (LDESC "A short trestle crosses the lost drain. A bucket hangs from a loose chain. Paths: east to Blind Opening; north to Relief Channel.")
+ (LDESC "A short trestle crosses the lost drain. A bucket hangs from a loose chain. The Blind Opening stands to the east, with the Relief Channel to the north.")
  (EAST TO WT-BLIND-OPENING)
  (NORTH TO WT-RELIEF-CHANNEL)>
 
@@ -594,7 +594,7 @@
 
 <ROOM WT-BLIND-OPENING
  (IN ROOMS) (DESC "Blind Opening") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here the original portal is almost completely walled across. A small sample brick sticks starkly out of the mortar. Paths: west to Weir Bridge; east to Baffle Yard; north to Gate Tunnel.")
+ (LDESC "Here the original portal is almost completely walled across. A small sample brick sticks starkly out of the mortar. The Weir Bridge runs west, with the Baffle Yard to the east. The Gate Tunnel stands to the north.")
  (WEST TO WT-WEIR-BRIDGE)
  (EAST TO WT-BAFFLE-YARD)
  (NORTH TO WT-GATE-TUNNEL)>
@@ -605,7 +605,7 @@
 
 <ROOM WT-BAFFLE-YARD
  (IN ROOMS) (DESC "Baffle Yard") (FLAGS RLANDBIT ONBIT)
- (LDESC "Flowing air flattens soggy leaves against a low screen, then falls completely quiet. Paths: west to Blind Opening; north to Bearing Walk; up to Bypass Stair.")
+ (LDESC "Flowing air flattens soggy leaves against a low screen, then falls completely quiet. The Blind Opening stands to the west, with the Bearing Walk to the north. The Bypass Stair continues up.")
  (WEST TO WT-BLIND-OPENING)
  (NORTH TO WT-BEARING-WALK)
  (UP TO WT-BYPASS-STAIR)>
@@ -618,7 +618,7 @@
 
 <ROOM WT-SIGNAL-SHELTER
  (IN ROOMS) (DESC "Signal Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "A frosted shelter light makes the painted numbers seem to float above the bench. Paths: east to Watch Walk; south to Ferryman's Steps; down to Landing.")
+ (LDESC "A frosted shelter light makes the painted numbers seem to float above the bench. The Watch Walk runs east, with Ferryman's Steps to the south. The Landing is below.")
  (EAST TO WT-WATCH-WALK)
  (SOUTH TO WT-FERRYMAN-S-STEPS)
  (DOWN TO PUMP-LANDING)>
@@ -629,7 +629,7 @@
 
 <ROOM WT-WATCH-WALK
  (IN ROOMS) (DESC "Watch Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Fresh wire passes above an old mechanical alarm. The two do not touch. Paths: west to Signal Shelter; east to Night Hut.")
+ (LDESC "Fresh wire passes above an old mechanical alarm. The two do not touch. The Signal Shelter is to the west, with the Night Hut to the east.")
  (WEST TO WT-SIGNAL-SHELTER)
  (EAST TO WT-NIGHT-HUT)>
 
@@ -639,7 +639,7 @@
 
 <ROOM WT-NIGHT-HUT
  (IN ROOMS) (DESC "Night Hut") (FLAGS RLANDBIT ONBIT)
- (LDESC "A railway peg hangs crookedly underneath a round dial. Paths: west to Watch Walk; south to Fog Lookout.")
+ (LDESC "A railway peg hangs crookedly underneath a round dial. The Watch Walk runs west, with the Fog Lookout to the south.")
  (WEST TO WT-WATCH-WALK)
  (SOUTH TO WT-FOG-LOOKOUT)>
 
@@ -649,7 +649,7 @@
 
 <ROOM WT-FERRYMAN-S-STEPS
  (IN ROOMS) (DESC "Ferryman's Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The bottom step is dry. A blue beam has been dragged across the upper step to keep out a vehicle. Paths: east to Boat Office; north to Signal Shelter; south to Staithe Store.")
+ (LDESC "The bottom step is dry. A blue beam has been dragged across the upper step to keep out a vehicle. The Boat Office is to the east, with the Signal Shelter to the north. The Staithe Store is to the south.")
  (EAST TO WT-BOAT-OFFICE)
  (NORTH TO WT-SIGNAL-SHELTER)
  (SOUTH TO WT-STAITHE-STORE)>
@@ -660,7 +660,7 @@
 
 <ROOM WT-BOAT-OFFICE
  (IN ROOMS) (DESC "Boat Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A clay cup dries beside a narrow hatch, the only one of the job windows left open. Paths: west to Ferryman's Steps; east to Fog Lookout; north to the tally porch.")
+ (LDESC "A clay cup dries beside a narrow hatch, the only one of the job windows left open. Ferryman's Steps are to the west, with the Fog Lookout to the east. The tally porch is to the north.")
  (WEST TO WT-FERRYMAN-S-STEPS)
  (EAST TO WT-FOG-LOOKOUT) (NORTH TO WT-TALLY-PORCH)>
 
@@ -670,7 +670,7 @@
 
 <ROOM WT-FOG-LOOKOUT
  (IN ROOMS) (DESC "Fog Lookout") (FLAGS RLANDBIT ONBIT)
- (LDESC "A shutter sticks where white paint has run down into its guide. Paths: west to Boat Office; north to Night Hut; south to Dispatch Alcove; down to Rope Loft.")
+ (LDESC "A shutter sticks where white paint has run down into its guide. The Boat Office is to the west, with the Night Hut to the north. The Dispatch Alcove is to the south. The Rope Loft is below.")
  (WEST TO WT-BOAT-OFFICE)
  (NORTH TO WT-NIGHT-HUT)
  (SOUTH TO WT-DISPATCH-ALCOVE)
@@ -682,7 +682,7 @@
 
 <ROOM WT-STAITHE-STORE
  (IN ROOMS) (DESC "Staithe Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "The roof is too low to stand straight, but the service handrail carries on at shoulder height. Paths: east to Boathouse; north to Ferryman's Steps.")
+ (LDESC "The roof is too low to stand straight, but the service handrail carries on at shoulder height. The way forks east to the Boathouse and north to Ferryman's Steps.")
  (EAST TO WT-BOATHOUSE)
  (NORTH TO WT-FERRYMAN-S-STEPS)>
 
@@ -692,7 +692,7 @@
 
 <ROOM WT-BOATHOUSE
  (IN ROOMS) (DESC "Boathouse") (FLAGS RLANDBIT ONBIT)
- (LDESC "A bench carries a tea tin with an everyday lid. Water knocks against the wall from somewhere underneath. Paths: west to Staithe Store; east to Dispatch Alcove; north to Cup Step.")
+ (LDESC "A bench carries a tea tin with an everyday lid. Water knocks against the wall from somewhere underneath. The Staithe Store is to the west, with the Dispatch Alcove to the east. The Cup Step is to the north.")
  (WEST TO WT-STAITHE-STORE)
  (EAST TO WT-DISPATCH-ALCOVE) (NORTH TO WT-CUP-STEP)>
 
@@ -702,7 +702,7 @@
 
 <ROOM WT-DISPATCH-ALCOVE
  (IN ROOMS) (DESC "Dispatch Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "The corner where a fire used to burn holds an enamel microphone housing. Paths: west to Boathouse; north to Fog Lookout; up to Public Repeater; east to Quay Turn.")
+ (LDESC "The corner where a fire used to burn holds an enamel microphone housing. The Boathouse is to the west, with the Fog Lookout to the north. The Quay Turn is to the east. The Public Repeater is above.")
  (WEST TO WT-BOATHOUSE)
  (NORTH TO WT-FOG-LOOKOUT)
  (UP TO WT-PUBLIC-REPEATER) (EAST TO WT-QUAY-TURN)>
@@ -715,7 +715,7 @@
 
 <ROOM WT-BILLING-ROOM
  (IN ROOMS) (DESC "Billing Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "An old counter divides account windows from a weather-stripped box fixed to the wall. Paths: east to Mail Cache; south to Band Chamber; down to Telephone Walk.")
+ (LDESC "An old counter divides account windows from a weather-stripped box fixed to the wall. The Mail Cache is to the east, with the Band Chamber to the south. The Telephone Walk is below.")
  (EAST TO WT-MAIL-CACHE)
  (SOUTH TO WT-BAND-CHAMBER)
  (DOWN TO WT-TELEPHONE-WALK)>
@@ -726,7 +726,7 @@
 
 <ROOM WT-MAIL-CACHE
  (IN ROOMS) (DESC "Mail Cache") (FLAGS RLANDBIT ONBIT)
- (LDESC "Old carbide scratches a black corner into the underside of a battered postal rack. Paths: west to Billing Room; east to Public Repeater.")
+ (LDESC "Old carbide scratches a black corner into the underside of a battered postal rack. The Billing Room is to the west, with the Public Repeater to the east.")
  (WEST TO WT-BILLING-ROOM)
  (EAST TO WT-PUBLIC-REPEATER)>
 
@@ -736,7 +736,7 @@
 
 <ROOM WT-PUBLIC-REPEATER
  (IN ROOMS) (DESC "Public Repeater") (FLAGS RLANDBIT ONBIT)
- (LDESC "A repeater stands in a service bracket that holds it off the damp wall. Paths: west to Mail Cache; south to Proving Room; down to Dispatch Alcove.")
+ (LDESC "A repeater stands in a service bracket that holds it off the damp wall. The Mail Cache is to the west, with the Proving Room to the south. The Dispatch Alcove is below.")
  (WEST TO WT-MAIL-CACHE)
  (SOUTH TO WT-PROVING-ROOM)
  (DOWN TO WT-DISPATCH-ALCOVE)>
@@ -747,7 +747,7 @@
 
 <ROOM WT-BAND-CHAMBER
  (IN ROOMS) (DESC "Band Chamber") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is space to stand in the middle of a thick white loop of wire laid in the wall. Paths: east to Line Shop; north to Billing Room; south to Return Vane.")
+ (LDESC "There is space to stand in the middle of a thick white loop of wire laid in the wall. The Line Shop is to the east, with the Billing Room to the north. The Return Vane is to the south.")
  (EAST TO WT-LINE-SHOP)
  (NORTH TO WT-BILLING-ROOM)
  (SOUTH TO WT-RETURN-VANE)>
@@ -758,7 +758,7 @@
 
 <ROOM WT-LINE-SHOP
  (IN ROOMS) (DESC "Line Shop") (FLAGS RLANDBIT ONBIT)
- (LDESC "A bench with an old planer's gouges now has a tall frame for cutting cable. Paths: west to Band Chamber; east to Proving Room.")
+ (LDESC "A bench with an old planer's gouges now has a tall frame for cutting cable. The Band Chamber is to the west, with the Proving Room to the east.")
  (WEST TO WT-BAND-CHAMBER)
  (EAST TO WT-PROVING-ROOM)>
 
@@ -768,7 +768,7 @@
 
 <ROOM WT-PROVING-ROOM
  (IN ROOMS) (DESC "Proving Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "A round seal can be swung down over a concrete test hole. Paths: west to Line Shop; north to Public Repeater; south to Bypass Stair.")
+ (LDESC "A round seal can be swung down over a concrete test hole. The Line Shop is to the west, with the Public Repeater to the north. The Bypass Stair stands to the south.")
  (WEST TO WT-LINE-SHOP)
  (NORTH TO WT-PUBLIC-REPEATER)
  (SOUTH TO WT-BYPASS-STAIR)>
@@ -779,7 +779,7 @@
 
 <ROOM WT-RETURN-VANE
  (IN ROOMS) (DESC "Return Vane") (FLAGS RLANDBIT ONBIT)
- (LDESC "The weather-board of the open shed has been rubbed clean by one thin reaching rod. Paths: east to Answer Bench; north to Band Chamber.")
+ (LDESC "The weather-board of the open shed has been rubbed clean by one thin reaching rod. The Answer Bench is to the east, with the Band Chamber to the north.")
  (EAST TO WT-ANSWER-BENCH)
  (NORTH TO WT-BAND-CHAMBER)>
 
@@ -789,7 +789,7 @@
 
 <ROOM WT-ANSWER-BENCH
  (IN ROOMS) (DESC "Answer Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "A spring seat dips beside a clay writing tablet covered in negatives. Paths: west to Return Vane; east to Bypass Stair.")
+ (LDESC "A spring seat dips beside a clay writing tablet covered in negatives. The Return Vane is to the west, with the Bypass Stair to the east.")
  (WEST TO WT-RETURN-VANE)
  (EAST TO WT-BYPASS-STAIR)>
 
@@ -799,7 +799,7 @@
 
 <ROOM WT-BYPASS-STAIR
  (IN ROOMS) (DESC "Bypass Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "At the edge of the platform, a young lead plate lies on an old round banister. Paths: west to Answer Bench; north to Proving Room; down to Baffle Yard.")
+ (LDESC "At the edge of the platform, a young lead plate lies on an old round banister. The way forks west to the Answer Bench and north to the Proving Room. The Baffle Yard is below.")
  (WEST TO WT-ANSWER-BENCH)
  (NORTH TO WT-PROVING-ROOM)
  (DOWN TO WT-BAFFLE-YARD)>
@@ -837,7 +837,7 @@
 
 <ROOM WT-QUAY-TURN (IN ROOMS) (DESC "Quay Turn") (FLAGS RLANDBIT ONBIT)
  (WEST TO WT-DISPATCH-ALCOVE) (SOUTH TO WT-VIEWING-SLIT)
- (LDESC "From the turn you can see where a boat would stop but not who is in it. The old wall turns here to take the weather instead of the people. Dispatch Alcove is west and the viewing slit south.")>
+ (LDESC "The wall takes the weather here. From the turn you can see where a boat would stop. Dispatch Alcove is west, and the viewing slit is south.")>
 
 <OBJECT WT-QUAY-ROPE (IN WT-TALLY-PORCH) (DESC "dry rope")
  (SYNONYM ROPE LINE) (ADJECTIVE DRY) (FLAGS NDESCBIT) (ACTION WT-QUAY-ROPE-F)>

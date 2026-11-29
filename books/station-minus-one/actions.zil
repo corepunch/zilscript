@@ -343,7 +343,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,TICKET-HALL> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "The last lift to the surface left an hour ago. You are alone on the night shift at the colony's deepest railway station, far under the ice of a frozen moon. You have locked the gates open and rinsed your cup. Then the platform bell rings. A train is asking to stop, and by the timetable it was due yesterday. It is calling in from the wrong side of midnight, and somebody has to decide whether to let it in." CR CR>
+ <TELL "The platform bell rings. A train is asking to stop. You're alone on the night shift, and the timetable says it was due yesterday." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -510,7 +510,7 @@
         <TELL "A floor grate sags a little at the middle. ">
         <COND (,SN-GRATE-LATCHED <TELL "Its metal is quiet; you can just hear a note on the other side of the east wall. ">)
               (T <TELL "It gives a low hum; the worn middle looks just loose enough to move under a boot. ">)>
-        <TELL "Ways lead west to Gauge Room and east to Bell Wire Desk." CR>
+        <TELL "The gauge room lies west. Bell wire runs east toward the desk." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-GRATE-PROP-F ()
@@ -610,9 +610,9 @@
 
 <ROUTINE SN-BUNK-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "The wall hook is low, horseshoe-shaped and polished on the inside.">
+        <TELL "A low horseshoe hook is polished on the inside.">
         <COND (<NOT <IN? ,SN-BUNK-PROP ,HERE>> <TELL " Its wider end has come clean where the sling hung.">)>
-        <TELL " Ways lead west to Crate Cage, north to Freight Office and east to Porter's Hatch. A lower stair leads south to the Service Brake Gallery." CR>
+        <TELL " The crate cage lies west, the freight office north and the porter's hatch east. A stair descends south to the brake gallery." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-BUNK-PROP-F ()
@@ -763,7 +763,7 @@
   The physical reply at the answer key is still a separate experiment."
 <ROUTINE SN-RING-F (CTX)
  <COND (<AND <EQUAL? .CTX ,M-LOOK> ,SN-CALLED>
-        <TELL "Gobbet-shaped deposits of solder sit above the old window. The signal handle points toward the tunnel. Nella's voice comes thinly through the mouthpiece. You can ask her about the cancelled stop or the passengers. Ways lead north to Double-Route Box, west to Appeals Desk and south to First Aid Wash." CR>
+        <TELL "Nella's voice comes through the mouthpiece. You can ask her about the cancelled stop or the passengers. The double-route box is north, the appeals desk west and First Aid Wash south." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-NELLA-VOICE-F ()
@@ -1428,9 +1428,8 @@
 
 <ROUTINE SN-SERVICE-LAUNCH-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "Someone bent a brass nameplate flat to make a quiet place to put a heel. A service brake lever holds the narrow supply rail.">
-        <COND (<IN? ,SN-SERVICE-SLED ,HERE> <TELL " A relief sled rests at its feet.">)
-              (T <TELL " The space at its feet is empty.">)>
+        <TELL "A service brake lever holds the narrow supply rail.">
+        <COND (<IN? ,SN-SERVICE-SLED ,HERE> <TELL " A relief sled rests at its feet.">)>
         <TELL " The warming room is west, a deep slit in the wall opens east, and the stair north runs up to Stretcher Bay." CR>
         <RTRUE>)>>
 
@@ -1589,7 +1588,7 @@
               (T <TELL "The tiny hob was made to hold the brick up clear of the pipe." CR>)>)
        (<EQUAL? ,PRSI ,SN-WARM-HOB> <RFALSE>)
        (<VERB? EXAMINE RUB>
-        <TELL "The edge is dark from years of elbows. A warmer patch in the middle is the size of the wicker feet." CR>)
+        <TELL "A warmer patch in the hob is the size of the wicker feet. A work card clipped to the pipe reads: HEAT THE BRICK FIRST. SLIP THE FLANNEL ON LAST." CR>)
        (<VERB? LOOK-UNDER>
         <TELL "The pipe comes in from the old ward and leaves for the main station. It was somebody's answer to always running out of blankets." CR>)>>
 
@@ -2228,12 +2227,12 @@
                <TELL "On the other side of the pane, Nella stops trying to take a schoolbag from a child. She props it on her knee instead, so the child can go on holding it." CR>)>
         <RFALSE>)
        (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "The low sash is transparent even where the glass goes thick at its frame. ">
+        <TELL "The low sash is clear against the frame. ">
         <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT> <TELL "A gap under it lets words through. ">)
-              (T <TELL "It is shut. A hand on either side would still be visible. ">)>
+              (T <TELL "It is shut. ">)>
         <COND (<FSET? ,SN-GOODBYE-NELLA ,INVISIBLE>
                <TELL "Your coat is the only movement in the glass. ">)>
-        <TELL "There is a little goodbye card on this side. West is Palm Gallery; a stair goes down to the Old Signal Room." CR>
+        <TELL "A goodbye card lies here. Palm Gallery is west. Stairs descend to the old signal room." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-NELLA-PANE-DESC (CONTEXT)

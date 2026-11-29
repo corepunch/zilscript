@@ -22,7 +22,7 @@ assert(walk.env.LETTER_READ and walk.env.SCORE == old_score + 3, "opening reveal
 says("read letter", "My dear Pip")
 assert(walk.env.SCORE == old_score + 3, "rereading does not score again")
 says("west", "Clock Square")
-says("south", "scrap-yard")
+says("south", "snowy scraps")
 says("close cart", "rails, but no lid")
 assert(walk.env.FSETQ(walk.env.SCRAP_CART, walk.env.OPENBIT), "the cart always has an open bed")
 says("search piles", "with painted eyes")

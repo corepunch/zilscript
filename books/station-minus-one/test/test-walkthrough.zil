@@ -22,7 +22,7 @@
  <CO-RESUME ,CO "take puck"> <CO-RESUME ,CO "west"> <CO-RESUME ,CO "north">
  <ASSERT-TEXT "ENDING: THE EXTRA STOP" <CO-RESUME ,CO "push rescue switch">>
  <ASSERT "registered rescue" <EQUAL? ,STATION-END 1>>
- <ASSERT-TEXT "wrong side of midnight" <CO-RESUME ,CO "restart">>
+ <ASSERT-TEXT "the timetable says it was due yesterday" <CO-RESUME ,CO "restart">>
  <ASSERT "restart clears observed evidence" <NOT ,LOOP-OBSERVED>>
  <ASSERT "restart clears ending" <EQUAL? ,STATION-END 0>>
  <ASSERT "restart restores calibration puck" <IN? ,TEST-PUCK ,STAFF-ROOM>>

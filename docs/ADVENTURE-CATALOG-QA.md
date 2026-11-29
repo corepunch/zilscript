@@ -25,7 +25,7 @@ coverage measurement, not an assertion that every command is interesting.
 | Book | Playable rooms reached | Objects exercised | Exercised with 2+ verbs | Player transcript | Editor's notes |
 | --- | ---: | ---: | ---: | --- | --- |
 | `bell-grew-leaves` | 84/84 | 98 | 87 | [walkthrough.txt](../books/bell-grew-leaves/walkthrough.txt) | [Notes](../books/bell-grew-leaves/FIELD-ROUTES.md) |
-| `blackout-at-meridian` | 111/111 | 194 | 117 | [walkthrough.txt](../books/blackout-at-meridian/walkthrough.txt) | [Notes](../books/blackout-at-meridian/ARTISTIC-REVIEW.md) |
+| `blackout-at-meridian` | 110/110 | 190 | 115 | [walkthrough.txt](../books/blackout-at-meridian/walkthrough.txt) | [Notes](../books/blackout-at-meridian/ARTISTIC-REVIEW.md) |
 | `blackwood-horror` | 79/79 | 115 | 65 | [walkthrough.txt](../books/blackwood-horror/walkthrough.txt) | [Notes](../books/blackwood-horror/EXPANSION.md) |
 | `borrowed-tomorrows` | 79/79 | 92 | 81 | [walkthrough.txt](../books/borrowed-tomorrows/walkthrough.txt) | [Notes](../books/borrowed-tomorrows/DESIGN.md) |
 | `house-of-the-ebb` | 80/80 | 90 | 75 | [walkthrough.txt](../books/house-of-the-ebb/walkthrough.txt) | [Notes](../books/house-of-the-ebb/ARTISTIC-REVIEW.md) |

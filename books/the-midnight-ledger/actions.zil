@@ -7,7 +7,7 @@
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T> <SETG HERE ,VESTIBULE> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "You are the examiner the harbour auction house sends for when something goes missing, and tonight it has called you out through the rain. At the midnight weigh-in, Lot 9, a brass astrolabe, turned out to be gone from its sealed transit crate. The porter, Ives, is already being told to sign for the loss. Before anyone signs anything, the hearing wants your finding: where the astrolabe was taken, when, and by whom. Ives can refuse to sign, but his wages will be held while the accusation stands. Every detail you put before the hearing may give him a way to contest it." CR CR>
+ <TELL "Lot 9 vanished from a sealed crate. The auction house blames Porter Ives. You've been called to find out who took it, when and how." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -29,30 +29,30 @@
  <COND (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "Compare the scale and the midnight ledger. One clock is untrustworthy." CR>) (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "The seal and cabinet explain how the crate can change without a dispatch mark breaking." CR>) (<NOT ,REG-READ> <TELL "Read the public shift register and compare who left with the interval of the loss." CR>) (<NOT ,CASE-READY> <TELL "Turn the evidence panel when all three columns are established." CR>) (T <TELL "Choose the named tab that matches the access and time evidence." CR>)>>
 
 <ROUTINE VESTIBULE-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are in the vestibule of the auction house, a draughty entrance hall with wet footprints all over the tiles. In the corner, a coffee urn has cooked down to mud, and nobody here has the authority to empty it. A damp notice is pinned to the wall. The hearing chamber is to the north, and from it comes a low murmur of voices. The cloakroom, where the porter is waiting, is to the east." " The ferry arcade on the public quay is west." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Wet footprints cross the vestibule past a notice and coffee urn. Voices murmur in the hearing chamber north. Ives is in the cloakroom east." " The ferry arcade on the public quay is west." CR>)>>
 
 <ROUTINE CHAMBER-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the hearing chamber. The backs of the empty chairs shine where generations of witnesses have gripped them. Clerk Venn sits at the head of the long table, her pen poised over a blank form. The hinged evidence panel is set where everyone must look at it.">
- <COND (,CASE-READY <TELL " Two paper tabs now hang from it, one for an Ives verdict and one for an Orr verdict.">)>
- <TELL " The weigh room is to the west and the records room to the east. The public registry is to the north, and the vestibule is back to the south." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In the hearing chamber, Clerk Venn waits beside the evidence panel.">
+ <COND (,CASE-READY <TELL " Tabs offer verdicts for Ives and Orr.">)>
+ <TELL " The weigh room is west and the records room east. The registry is north, the vestibule south." CR>)>>
 
 <ROUTINE CLOAKROOM-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the narrow cloakroom. The hissing radiator has steamed up the wall behind the brass pegs. Porter Ives has hung up his wet coat to stop himself searching its pockets. His hands keep returning to the place in midair where those pockets used to be. The vestibule is back to the west." " The staff drying room is through the passage to the east." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The radiator hisses behind wet coats. Porter Ives reaches for pockets that are no longer there. The vestibule is west." " A passage east reaches the staff drying room." CR>)>>
 
 <ROUTINE SCALEHOUSE-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the weigh room, where every crate is weighed into the auction and out again. Dust lies over the floor, except in clean squares where crates were standing. The big platform weigh scale has stopped swinging, and a paper strip hangs from its printer. A clock ticks on the wall above it. The hearing chamber is back to the east." " The regulator shop is west, on the other side of the pulse wire." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A clock ticks over the weigh room scale and its paper strip. The hearing chamber is east." " The pulse wire runs west to the regulator shop." CR>)>>
 
 <ROUTINE RECORDS-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the records room, shelves of old record books under a leaking ceiling. Tonight's book, the midnight ledger, lies face up under the one dry square of ceiling. A key cabinet hangs on the wall, and it smells very faintly of oranges. Beyond an open grille to the north, the transit cage is unlit. The hearing chamber is back to the west." " East is the filing lobby of the arbitration offices." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The records room leaks around an open midnight ledger. A key cabinet hangs by the open grille north to the transit cage. The hearing chamber is west." " The filing lobby is east." CR>)>>
 
 <ROUTINE CAGE-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the transit cage, where sold lots wait to go out on the morning boats. The wire walls throw a net of shadows across the boards. A syndicate seal dangles crooked from a hook above a transit crate, which">
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The transit cage throws shadows over a syndicate seal and a crate that">
        <COND (,CRATE-CLOSED <TELL " sits with its lid down.">)
              (T <TELL " has its lid resting at a slant.">)>
        <TELL " The lit records room is back to the south." " The sample bench in the packing workshop is north." CR>)>>
 
 <ROUTINE REGISTRY-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the public registry, where everyone who comes or goes on the night shift signs the book. Rain dripping from the people who leaned over to sign has softened the pages of the shift register. Across the room, Assessor Orr, a neat, narrow man in a grey suit, keeps unbuttoning and rebuttoning one cuff, a long document sleeve clamped under his other arm. The hearing chamber is back to the south." " The bidders’ tally lobby is north; the morning dispatch concourse is east." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Rain has softened the public registry's shift register. Orr keeps undoing and doing up one cuff, his document sleeve tucked under his arm. The chamber is south." " The tally lobby is north and morning dispatch east." CR>)>>
 
 <ROUTINE MNOTICE-F ()
  <COND
@@ -385,7 +385,7 @@
 <ROUTINE LDG-QUAY-4-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A furled inspection flag is kept under a wooden lip in the duty box. The way leads north to Steps to Berth Nine." CR>
   <COND (,LDG-QUAY-8-USED <TELL "The opened way runs west to Harbour Exit." CR>)
-        (T <TELL "A closed connecting way runs west toward Harbour Exit." CR>)>
+        (T <TELL "The way west to Harbour Exit is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE LDG-QUAY-5-FIX-F ()
  <COND
@@ -431,7 +431,7 @@
 <ROUTINE LDG-QUAY-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Boots have made a wet crescent around the worn turnplate. Everybody turns aside at the same spot. The way leads up to Quay Lap." CR>
   <COND (,LDG-QUAY-8-USED <TELL "The opened way runs east to Quay Duty Box." CR>)
-        (T <TELL "A closed connecting way runs east toward Quay Duty Box." CR>)>
+        (T <TELL "The way east to Quay Duty Box is shut." CR>)>
   <RTRUE>)>>
 
 ; The workers' rooms
@@ -459,9 +459,9 @@
          (T <SETG LDG-CREW-2-USED T> <TELL "“Held until signature” is stamped on the reverse. Signing to save his wages would admit exactly what Ives says he did not do." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-CREW-2-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A battered wage card stands in a slot at the relief desk; the wood behind it is a shade darker. Ways lead west to Drying Room and down to Laundry Steps." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A battered wage card stands in a relief desk slot. The drying room is west, and steps descend to the laundry." CR>
   <COND (,LDG-CREW-8-USED <TELL "The opened way runs northeast to Return Landing." CR>)
-        (T <TELL "A closed connecting way runs northeast toward Return Landing." CR>)>
+        (T <TELL "The way northeast to Return Landing is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE LDG-CREW-3-FIX-F ()
  <COND
@@ -529,7 +529,7 @@
 <ROUTINE LDG-CREW-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A wooden whistle sits on the top step, long since whittled out of true. The way leads down to Staff Postroom." CR>
   <COND (,LDG-CREW-8-USED <TELL "The opened way runs southwest to Relief Desk." CR>)
-        (T <TELL "A closed connecting way runs southwest toward Relief Desk." CR>)>
+        (T <TELL "The way southwest to Relief Desk is shut." CR>)>
   <RTRUE>)>>
 
 ; The independent clocks
@@ -574,7 +574,7 @@
 <ROUTINE LDG-PULSE-4-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "On a loose length of pipe, a wire striker stays clear of the wall by less than an inch. The way leads down to Clock Vise." CR>
   <COND (,LDG-PULSE-7-USED <TELL "The opened way runs north to Proof Window." CR>)
-        (T <TELL "A closed connecting way runs north toward Proof Window." CR>)>
+        (T <TELL "The way north to Proof Window is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE LDG-PULSE-5-FIX-F ()
  <COND
@@ -618,7 +618,7 @@
 <ROUTINE LDG-PULSE-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A calibrated slide cants toward a light out over the scale house. The way leads down to Quiet Dial." CR>
   <COND (,LDG-PULSE-7-USED <TELL "The opened way runs south to Tone Pipe." CR>)
-        (T <TELL "A closed connecting way runs south toward Tone Pipe." CR>)>
+        (T <TELL "The way south to Tone Pipe is shut." CR>)>
   <RTRUE>)>>
 
 ; Arbitration offices
@@ -646,9 +646,9 @@
          (T <SETG LDG-FILE-2-USED T> <TELL "“Assessor” is on the request side, not the proof side. Asking for the evidence could not give him a right to possess it." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-FILE-2-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The copying seat is rubbed smooth where the double carbon used to be weighted. Ways lead west to Filing Lobby and south to Mandate Landing." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The copying seat is rubbed smooth. The filing lobby is west and Mandate Landing south." CR>
   <COND (,LDG-FILE-6-USED <TELL "The opened way runs north to Arbitrator's Return." CR>)
-        (T <TELL "A closed connecting way runs north toward Arbitrator's Return." CR>)>
+        (T <TELL "The way north to Arbitrator's Return is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE LDG-FILE-3-FIX-F ()
  <COND
@@ -709,9 +709,9 @@
 <ROUTINE LDG-FILE-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The posted addendum has a small unlaced eye where an appeal can be attached. The way leads east to Faded Bench." CR>
   <COND (,LDG-FILE-6-USED <TELL "The opened way runs south to Copying Seat." CR>)
-        (T <TELL "A closed connecting way runs south toward Copying Seat." CR>)>
+        (T <TELL "The way south to Copying Seat is shut." CR>)>
   <COND (,LDG-FILE-6-USED <TELL "An open passage leads northeast to Staff Postroom." CR>)
-        (T <TELL "A closed passage runs northeast toward Staff Postroom." CR>)>
+        (T <TELL "The way northeast to Staff Postroom is shut." CR>)>
   <RTRUE>)>>
 
 ; Packing and the false seal
@@ -751,9 +751,9 @@
          (T <SETG LDG-PACK-3-USED T> <TELL "Pressure raises the assay edge but doesn't touch the far side of the form. The chalk could survive as Ives left it." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-PACK-3-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A block of wooden backing sits under a paper shape that does not quite cover it. Ways lead south to Pin Bath and west to Wax Sample Room." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A paper shape leaves a strip of its wooden backing exposed. The pin bath is south and the wax sample room west." CR>
   <COND (,LDG-PACK-6-USED <TELL "The opened way runs northeast to Release Counter." CR>)
-        (T <TELL "A closed connecting way runs northeast toward Release Counter." CR>)>
+        (T <TELL "The way northeast to Release Counter is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE LDG-PACK-4-FIX-F ()
  <COND
@@ -803,9 +803,9 @@
 <ROUTINE LDG-PACK-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The dented practice latch is the farthest bit of workshop anyone could reach from the locked cage. The way leads west to Assay Window." CR>
   <COND (,LDG-PACK-6-USED <TELL "The opened way runs southwest to Double Form." CR>)
-        (T <TELL "A closed connecting way runs southwest toward Double Form." CR>)>
+        (T <TELL "The way southwest to Double Form is shut." CR>)>
   <COND (,LDG-DAWN-8-USED <TELL "An open passage leads northwest to Departure Arch." CR>)
-        (T <TELL "A closed passage runs northwest toward Departure Arch." CR>)>
+        (T <TELL "The way northwest to Departure Arch is shut." CR>)>
   <RTRUE>)>>
 
 ; The bidders' parlours
@@ -855,9 +855,9 @@
          (T <TELL "It is already closed." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-BID-4-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A folded paper rostrum has a square of blank black velvet ready to show something round. Ways lead down to Registry Overlook and north to Inspection Landing." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Black velvet lies bare on a folded paper rostrum. The registry overlook is below and Inspection Landing north." CR>
   <COND (,LDG-BID-7-USED <TELL "The opened way runs southwest to Overlook Return." CR>)
-        (T <TELL "A closed connecting way runs southwest toward Overlook Return." CR>)>
+        (T <TELL "The way southwest to Overlook Return is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE LDG-BID-5-FIX-F ()
  <COND
@@ -904,7 +904,7 @@
 <ROUTINE LDG-BID-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A muted schedule sits in a felt strip to keep the window from rattling against the auctioneer's names. The way leads east to Parlour Sink." CR>
   <COND (,LDG-BID-7-USED <TELL "The opened way runs northeast to Auctioneer's Spare Room." CR>)
-        (T <TELL "A closed connecting way runs northeast toward Auctioneer's Spare Room." CR>)>
+        (T <TELL "The way northeast to Auctioneer's Spare Room is shut." CR>)>
   <RTRUE>)>>
 
 ; The morning launch annex
@@ -933,9 +933,9 @@
          (T <SETG LDG-DAWN-2-USED T> <TELL "The disputed cell is empty. This lot cannot be recovered by seizing the next shipment; someone must make the finding tonight." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-DAWN-2-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A divided felt tray still keeps wet documents away from dry evidence at the sorting table. Ways lead west to Dispatch Concourse and south to Sack Room." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Felt divides the sorting tray into wet and dry halves. The dispatch concourse is west and the sack room south." CR>
   <COND (,LDG-DAWN-8-USED <TELL "The opened way runs northeast to Departure Arch." CR>)
-        (T <TELL "A closed connecting way runs northeast toward Departure Arch." CR>)>
+        (T <TELL "The way northeast to Departure Arch is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE LDG-DAWN-3-FIX-F ()
  <COND
@@ -999,9 +999,9 @@
 <ROUTINE LDG-DAWN-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Cold light makes a line through the thin dawn shutter and does not yet touch the water. The way leads south to Holding Turn." CR>
   <COND (,LDG-DAWN-8-USED <TELL "The opened way runs southwest to Sorting Table." CR>)
-        (T <TELL "A closed connecting way runs southwest toward Sorting Table." CR>)>
+        (T <TELL "The way southwest to Sorting Table is shut." CR>)>
   <COND (,LDG-DAWN-8-USED <TELL "An open passage leads southeast to Release Counter." CR>)
-        (T <TELL "A closed passage runs southeast toward Release Counter." CR>)>
+        (T <TELL "The way southeast to Release Counter is shut." CR>)>
   <RTRUE>)>>
 
 <ROUTINE LDG-ANNEX-HINT ()
@@ -1254,9 +1254,9 @@
             <TELL "Venn records an independently authenticated interval beside the weight. She leaves the impression with you until someone can sign for the lot itself." CR>)>)>>
 
 <ROUTINE LDG-CREW-8-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A dull tin union tube protrudes from between two bits of dark panelling in the postroom. Ways lead north to Piecework Alcove and up to Return Landing." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A dull tin union tube protrudes from the panelling. Piecework Alcove is north and Return Landing above." CR>
   <COND (,LDG-FILE-6-USED <TELL "An open passage leads southwest to Arbitrator’s Return." CR>)
-        (T <TELL "A closed passage runs southwest toward Arbitrator’s Return." CR>)>
+        (T <TELL "The way southwest to Arbitrator’s Return is shut." CR>)>
   <RTRUE>)>>
 
 ;"Reader choices."
@@ -1693,9 +1693,9 @@
 
 <ROUTINE LDG-WITNESS-LOOKOUT-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "The sight slot is a long cut through the wall at shoulder height. The polished strip below it is just wide enough for both elbows.">
+        <TELL "Elbows have polished a strip under the sight slot.">
         <COND (<IN? ,LDG-NELL ,HERE>
-               <TELL " Nell, the junior runner, has set her draft statement beside it. She's drawn little squares around two words, leaving just enough space to draw a third.">)
+               <TELL " Nell has left her draft by the slot.">)
               (T <TELL " Nell has left the strip clear, with the old draft lying beside it.">)>
         <TELL " The witness door is south. East the wall turns, with steps leading behind it." CR>)>>
 
@@ -1731,7 +1731,7 @@
 
 <ROUTINE LDG-AIRING-BAY-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "The air coming through the wall dries the canvas sack they keep over the night staff's coats. The cover's hem has been rolled up to form a cuff. A swinging rack holds it">
+        <TELL "A canvas coat cover hangs on a swinging rack">
         <COND (<FSET? ,LDG-AIRING-ARM ,TOUCHBIT> <TELL " against the wall, clear of the slot.">)
               (T <TELL " directly behind the slot.">)>
         <TELL " The shift stair is west, and the copy hatch is north." CR>)>>

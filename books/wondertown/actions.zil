@@ -17,9 +17,9 @@
 
 <ROUTINE STORAGE-LOFT-LOOK (RARG)
 	<COND (<AND <EQUAL? .RARG ,M-LOOK> <FSET? ,TOY-BOX ,OPENBIT>>
-		<TELL "This is the storage loft, a low, dusty room tucked under the roof beams. Grey cobwebs hang from the rafters like curtains. On the wall, an old cuckoo clock ">
+		<TELL "A cuckoo clock above the open box ">
 		<COND (,OLD-TICK-HEARD <TELL "ticks steadily">) (T <TELL "sits silent">)>
-		<TELL " above the open box of broken toy parts. Pip can climb the ladder back down to the workshop floor." CR>)>>
+		<TELL ". The ladder descends to the workshop. A scrap of curtain marks the way up to the toy theater." CR>)>>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
     <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
@@ -61,9 +61,9 @@
            <ENABLE <QUEUE I-TICK 1>>
            <ENABLE <QUEUE I-DAWN-WARNING 25>>)>
     <ENABLE <QUEUE I-NUTMEG-AUTONOMY 8>>
-    <TELL "You are Pip, a teacup-sized gnome and Grandfather Tolliver's apprentice. Every night Wrenfold's toys wake, but tonight they're growing still. Snow gathers on the roofs, Grandfather hasn't come home, and the magic key is gone from its hook. Find it and wind the workshop's heart before dawn." CR CR>
+    <TELL "You are Pip, Tolliver's apprentice. The toys are going still. Find the key and wind the workshop's heart before dawn." CR CR>
     <COND (<NOT ,TIMER-ACTIVE>
-           <TELL "Dawn waits while you explore. Type EASY if you would like to race the morning." CR CR>)>
+           <TELL "Type EASY to race the dawn." CR CR>)>
     <TELL D ,HERE CR>
     <V-LOOK>
     <MAIN-LOOP>
@@ -129,30 +129,30 @@
 
 <ROUTINE WORKSHOP-FLOOR-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the floor of Grandfather Tolliver's workshop. Soft golden sawdust smells of cedar and comes halfway up Pip’s boots. The brass key hook is empty, and ">
+           <TELL "Cedar sawdust covers Grandfather's workshop. The brass key hook is empty, and ">
            <COND (,STUDY-ACCESS
-                  <TELL "the old cuckoo clock has swung away from the wall above the folding loft ladder.">)
-                 (T <TELL "an old cuckoo clock ticks on the wall above the folding loft ladder.">)>
-           <TELL " The great workbench rises over Pip's head like a house">
+                  <TELL "the cuckoo clock stands open above the loft ladder.">)
+                 (T <TELL "the cuckoo clock ticks above the loft ladder.">)>
+           <TELL " The workbench towers over Pip">
            <COND (<AND <FSET? ,OIL-CAN ,INVISIBLE> <IN? ,OIL-CAN ,WORKSHOP-FLOOR>>
                   <TELL ". Something glints in the shadows underneath it.">)
                  (<AND <IN? ,OIL-CAN ,WORKSHOP-FLOOR> <NOT <FSET? ,OIL-CAN ,TOUCHBIT>>>
                   <TELL ", and a copper oil can sits in the shadows underneath it.">)
                  (T <TELL ".">)>
-           <TELL " A pet door leads north to the snowy alley, and the tool bench is to the east.">
+           <TELL " The pet door opens north to the alley. The tool bench is east.">
            <COND (,LADDER-OILED <TELL " The oiled ladder reaches up to the storage loft.">)>
            <COND (,STUDY-ACCESS <TELL " Narrow stairs behind the open clock lead into the study.">)>
            <CRLF>)>>
 
 <ROUTINE WORKBENCH-TOP-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the top of Grandfather's workbench, a wide wooden plain scattered with curls of cedar shavings. Under the work lamp, half-finished toys cast long shadows. The unfinished duck’s shadow has both wheels.">
+           <TELL "An unfinished duck casts a shadow with both wheels.">
            <COND (,REPAIR-BOOK-OPEN
                   <TELL " Tolliver's repair book lies open, and a paper workshop rises from its pages.">)
                  (T
                   <TELL " Tolliver's big green repair book rests closed beside the work lamp.">)>
            <TELL " The workshop floor is a long way down." CR>
-        <TELL "A line of warm light leads up past the work lamp to the shelves of unfinished toys." CR>)>>
+        <TELL "Lamplight leads up to shelves of unfinished toys." CR>)>>
 
 <ROUTINE WORKBENCH-DOWN-EXIT ()
     <COND (,REPAIR-BOOK-OPEN
@@ -164,14 +164,14 @@
 <ROUTINE SCRAP-YARD-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
            <COND (<AND <FSET? ,DOLL-HEAD ,INVISIBLE> <IN? ,DOLL-HEAD ,SCRAP-YARD>>
-                  <TELL "This is the scrap-yard, where broken toys end up when nobody wants them any more. Snowy piles of tin, wood and ribbon rise on every side, and something pale shows through the nearest one.">)
+                  <TELL "Something pale shows through a pile of snowy scraps.">)
                  (<AND <IN? ,DOLL-HEAD ,SCRAP-YARD> <FSET? ,DOLL-HEAD ,NDESCBIT>>
-                  <TELL "This is the scrap-yard, where broken toys end up when nobody wants them any more. Snowy piles of tin, wood and ribbon rise on every side, and a porcelain doll head rests on top of the nearest one.">)
-                 (T <TELL "This is the scrap-yard, where broken toys end up when nobody wants them any more. Snowy piles of tin, wood and ribbon rise on every side.">)>
-           <TELL " Everything smells of rust and cold snow. Clock Square is back to the north.">
+                  <TELL "A porcelain doll head rests on the snowy scrap.">)
+                 (T <TELL "Snow covers the piles of broken toys.">)>
+           <TELL " Clock Square is north.">
            <COND (,CART-MOVED <TELL " An iron gate to the east stands open now." CR>)
                  (T <TELL " An iron gate leads east, but the way is blocked." CR>)>
-        <TELL "The bright scraps lie over a dry run beneath the yard. You can climb down to where toys' loose joints get mended. A broad stair with one small step goes west." CR>)>>
+        <TELL "A stair with one small step goes west. A dry run descends." CR>)>>
 
 "The doll head lies INVISIBLE in the scrap piles until Pip searches them."
 
@@ -204,7 +204,7 @@
                  (<NOT <IN? ,BERTRAND-KEY ,TOOL-BENCH>>
                   <TELL "A painted nutcracker stands frozen on the chair seat, right in the middle of the steps." CR>)
                  (T
-                  <TELL "A painted nutcracker stands frozen on the chair seat, right in the middle of the steps, with a little key in his back." CR>)>
+                  <TELL "A painted nutcracker blocks the steps, a little key in his back." CR>)>
            <RTRUE>)>>
 
 <ROUTINE MARZIPAN-DESC-F (RARG)
@@ -1878,11 +1878,11 @@ coat, and the pages in his handwriting."
 
 <ROUTINE WORKSHOP-HEART-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the heart chamber, deep beneath the workshop, where all of Wrenfold's magic begins.">
+           <TELL "Toys stand in a ring around the great brass machine.">
            <COND (,KEY-WOUND
-                  <TELL " Brass pipes run along the walls, humming now, and the air is growing warm. Dozens of toys stand in a ring around the great brass machine, and here and there one of them twitches.">)
+                  <TELL " The pipes hum. A toy twitches.">)
                  (T
-                  <TELL " Brass pipes run along the walls, and the air is cold and very still. Dozens of silent toys stand in a ring around a great brass machine, as if they came here hoping to be wound.">)>
+                  <TELL " The brass pipes are silent and cold.">)>
            <TELL " The narrow passage leads back up to the study." CR>)>>
 
 ;"Optional field routes."
@@ -3816,9 +3816,9 @@ coat, and the pages in his handwriting."
 
 <ROUTINE WT-PORTER-BENCH-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "A slatted bench tray pivots over a central pin. A counterweight cup hangs off the far end. South is the stair and west is the paw passage.">
+        <TELL "A counterweight cup hangs off the pivoting bench. The stair is south and the paw passage west.">
         <COND (<WT-BENCH-RAISED?> <TELL " The bench reaches the high delivery sill to the northeast. The carpet to the east is too far down.">)
-              (T <TELL " The bench lies level with the ground rest to the east. The delivery sill is high to the northeast.">)>
+              (T <TELL " The bench reaches the rest east. The delivery sill is too high to the northeast.">)>
         <CRLF>)>>
 
 <ROUTINE WT-PORTER-TRAY-F ()
@@ -3857,7 +3857,7 @@ coat, and the pages in his handwriting."
                <TELL "Purl has tucked one paper paw under the carpet. The other is still out, as though he has not quite decided to stop working." CR>)
               (<WT-BENCH-RAISED?>
                <TELL "Purl holds the high edge with one flat paw and looks at the carpet without leaning over." CR>)
-              (T <TELL "Purl stands at the end of the slats, rocking once from heel to toe as he tries the ground." CR>)>
+              (T <TELL "Purl rocks on his heels at the end of the slats." CR>)>
         <RTRUE>)>>
 
 <ROUTINE WT-PURL-F ()

@@ -2038,11 +2038,11 @@
              <NOT <FSET? ,BW-PARCEL-HATCH ,OPENBIT>>>
         <TELL "The bars are too close. Balance the hatch with the dish or head down to the return tray." CR>)
        (<EQUAL? .R ,M-LOOK>
-        <TELL "A barred parcel hatch is built into the height of the old counter. Its hinge is linked to a shallow dish on a sliding arm.">
+        <TELL "A parcel hatch is linked to a dish on a sliding arm.">
         <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT> <TELL " The hatch stands open.">)>
         <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
-               <TELL " A tin horse has rolled in far enough that one wheel still catches the light.">)>
-        <TELL " The parcel arch is west. A passage lined with claim tags is east. A short stair goes down to the return tray." CR>)>>
+               <TELL " A tin horse is inside.">)>
+        <TELL " The parcel arch is west. Claim tags line a passage east, and stairs descend to the return tray." CR>)>>
 
 <ROUTINE BW-SHORT-BENCH-F (R)
  <COND (<AND <EQUAL? .R ,M-BEG> <VERB? TAKE> <EQUAL? ,PRSO ,BW-TIN-HORSE>
@@ -2073,7 +2073,7 @@
         <COND (<VERB? PUT PUT-ON> <TELL "The shelf narrows behind the hatch. Better not send any more parcels in after the horse." CR>)>)
        (<VERB? EXAMINE LOOK-INSIDE SEARCH>
         <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
-               <TELL "The tin horse has rolled onto the sloping bed. Its near wheel is too far back to touch through the bars." CR>)
+               <TELL "The tin horse has rolled onto the sloping bed. Its near wheel catches the light, too far back to touch through the bars." CR>)
               (T <TELL "There is nothing left on the sloping bed." CR>)>
         <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT> <TELL "The weight on the dish is holding the hatch open." CR>)
               (T <TELL "The hatch is heavy. The dish's arm lifts it when a weight pulls the far end down." CR>)>)

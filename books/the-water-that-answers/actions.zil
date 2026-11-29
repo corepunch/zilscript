@@ -1370,18 +1370,18 @@
 
 <ROUTINE OPEN-CASE ()
  <SETG HERE ,PUMP-ROOM> <MOVE ,WINNER ,HERE>
- <TELL "At 02:13 Noor forwarded a call from the old pumping station. The caller asked for someone to open Gate Four. That gate was bricked up nineteen years ago." CR CR>
+ <TELL "At 02:13 Noor forwarded a call asking you to open Gate Four. It was bricked up nineteen years ago." CR CR>
  <V-LOOK>>
 
 <ROUTINE PUMP-ROOM-F (RARG)
  <COND (<==? .RARG ,M-LOOK>
-        <TELL "Silt has dried in crescents up the pump-room wall. A desk lamp still works. Beside it: a running tape machine and a relay cover bowed around one rusted screw. The passage east leads to the landing and the station telephone. You could call Noor from there, or follow the fresh cable south to the switch bay. The tape is still turning, and whatever is on it may be the only warning you get." CR>
+        <TELL "Silt marks the wall behind a running tape machine. A relay cover sits beside it. The passage east reaches the telephone, and a fresh cable runs south to the switch bay." CR>
         <COND (<AND ,HEARD-TRACK <NOT ,RESPONSE-LOGGED>>
                <TELL "The second track is still playing." CR>)> <RTRUE>)>>
 
 <ROUTINE LANDING-F (RARG)
  <COND (<==? .RARG ,M-LOOK>
-        <TELL "The landing smells of cold iron. A telephone with a waxed cord is bolted to the wall. Through the doorway to the west, the tape reels turn in their circle of yellow light. A survey stair goes down. A service ladder climbs to the signal shelter." CR>
+        <TELL "A telephone hangs on the cold wall. The tape reels turn through the doorway west. A survey stair goes down and a ladder climbs to the signal shelter." CR>
         <COND (,LOUD <TELL "From below the stairs comes a slow scrape, as if someone is locating each step with a pole." CR>)> <RTRUE>)>>
 
 <ROUTINE TAPE-F ()
@@ -1422,7 +1422,7 @@
 
 <ROUTINE COVER-F ()
  <COND (<VERB? EXAMINE SEARCH TOUCH>
-        <TELL "The bent cover will come away if you pry it. It will also ring against the pipe if you slip." CR>
+        <TELL "The cover bows around one rusted screw. It will come away if you pry it. It will also ring against the pipe if you slip." CR>
         <COND (<==? <GET ,EVIDENCE-CHECK 0> ,INV-FAILED>
                <TELL "Pry the cover; a failure will be heard downstairs." CR>)> <RTRUE>)
        (<VERB? OPEN PUSH PULL TAKE>

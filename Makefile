@@ -222,8 +222,11 @@ test-book-playtests: test-object-interactions
 		lua5.4 "$$test"; \
 	done
 
-.PHONY: test-book-walkthroughs
-test-book-walkthroughs:
+.PHONY: test-catalog-look test-book-walkthroughs
+test-catalog-look:
+	@lua5.4 tests/test_catalog_look.lua $(BOOK_DIRS)
+
+test-book-walkthroughs: test-catalog-look
 	@lua5.4 tests/test_take_indirect.lua
 	@lua5.4 tests/test_catalog_stress.lua
 	@lua5.4 tests/test_discovery_actions.lua

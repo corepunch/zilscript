@@ -730,40 +730,41 @@ Indicators:
 
 ### Room Descriptions
 
-Write rooms the way Infocom did outside Zork's terse caves: *Planetfall*,
-*The Lurking Horror*, *Spellbreaker* (see [infocom](../infocom)). A reader
-who has never seen the place must be able to picture it and know where to go
-after one reading. Neither sparse nor lush: **three to five plain sentences**,
-usually 40–90 words.
+Write the whole response the player will read after movement or `LOOK`,
+including automatically listed objects and actors. Start with a brief
+spatial anchor, what stands out at a glance, and where the routes lead. Give
+a conspicuous obstacle or immediate danger enough space to be understood.
+On an ordinary visit this fits in one short room paragraph and, where
+needed, separate short lines for objects that are actually present.
 
-1. **Say where the reader is.** Open with the place itself, in plain words:
-   "You are in the staff room of a closed station." / "This is the
-   ward, a long room of iron beds." Never open with a subordinate clause
-   ("From the broken staircase, ...") or a bare list of exits.
-2. **Give one or two concrete details a glance takes in** — what the place
-   looks like, sounds or smells like, and one detail of mood. Horror is made
-   of specific, physical things (a smell, a stain, a sound), not adjectives.
-3. **Name the notable things** (still following "Withholding What Must Be
-   Examined").
-4. **Give the exits in their own sentence or two, with a hint of what lies
-   there**: "A doorway leads west into reception, and the ward opens to the
-   east. Stone stairs go down to the basement." Every exit gets a
-   destination word; never a bare direction list.
+In [Beyond Zork's Hilltop](../infocom/beyondzork/places.zil), the room action
+sets the landscape and the oak's [own action](../infocom/beyondzork/things.zil)
+adds a line for its presence. Examining the tree gives the view at its roots.
+[The listing routine](../infocom/beyondzork/misc.zil) also gathers remaining
+visible things into a sentence. Use these layers with our shared Zork
+runtime:
 
-Give details and exits room to breathe. Compare:
+- Put geometry and navigation in the room's `LDESC` or `M-LOOK`. Name an
+  route through something the player could see. The Cove in Beyond Zork
+  puts east in the same sentence as the wharf. Show visible blockers in
+  the scene and name destinations when they are recognizable.
+- Give a conspicuous portable item, actor or stateful object a scoped
+  `OBJECT` with `DESC` and plain parser vocabulary. Give its appearance
+  one owner: a brief object `LDESC`, a first-appearance `FDESC`, a
+  state-aware `DESCFCN` handling `M-OBJDESC`, or the ordinary room
+  listing. When the object owns its line, omit it from the room paragraph.
+- Put the object's material, markings, close behavior and useful inference
+  in its `EXAMINE` action. Use `READ`, `LISTEN`, `OPEN` or `SEARCH` for
+  what those actions specifically uncover. Keep urgent facts a player
+  would see immediately in the overview.
+- For a whole-book revision, issue a literal `LOOK` in every playable
+  room and read the complete response. Revisit changed rooms after a
+  rescue, removal, discovery or gate opening. Type `EXAMINE` using the
+  nouns the overview actually prints and verify the detail appears there.
+  Check that entry, repeat `LOOK`, and object listings tell the same story.
 
-> *Too sparse:* From the broken grand staircase, reception lies
-> west, the ward east and the basement down.
->
-> *Right:* You are in the entrance hall of Blackwood Sanitarium. Half of the
-> grand staircase has fallen in, and the plaster dust on the
-> floor shows no footprints but yours. Reception is through a doorway to the
-> west and the ward lies east. A narrow flight of stairs goes
-> down to the basement, and the gates are back south.
-
-Openings and event messages follow the same rule: tell the reader who they
-are, where they are and what is wrong in two to four sentences before the
-first room.
+Keep the first choice close to the opening. Read the introduction together
+with the initial room and its object lines before adding more exposition.
 
 ### Rich Interaction
 

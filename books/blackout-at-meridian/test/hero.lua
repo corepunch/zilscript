@@ -25,7 +25,7 @@ function Hero.tier(rank, roll)
 	end
 end
 
--- Profiles as the duty board describes them.
+-- The fixed hero’s starting ranks.
 Hero.ranks = { health = 90, karma = 50, rescue = 40, fighting = 20, power = 40, reason = 20 }
 
 local Session = {}
@@ -88,9 +88,9 @@ function Session:expect(command, text)
 	return out
 end
 
--- Walks straight to the bridge.
+-- Confirms the starting location without advancing the clock.
 function Session:start()
-	self:expect("north", "Meridian Bridge")
+	assert(self.env.HERE == self.env.BRIDGE)
 	return self
 end
 

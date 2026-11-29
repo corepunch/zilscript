@@ -16,7 +16,7 @@ answer erases the work on the other side.
 
 | Beat | Opens or changes | Where the next beat reads it |
 | --- | --- | --- |
-| Dispatch → bridge | The rescue strap steadies the tram; rescuing the passengers opens the east route. | Conditional exit from `BRIDGE`; `TRAM-F`. |
+| Meridian Bridge | The rescue strap steadies the tram; rescuing the passengers opens the east route. | Conditional exit from `BRIDGE`; `TRAM-F`. |
 | Bridge → relay | Aim the inspection lamp so the drone looks away; use the lever to take control. | `MD-RELAY` opens the river stairs. This is clearance, not victory. |
 | Riverbank → Triage Junction | Raise the platform, secure the ferry line, rescue Inez, and send one signal. | `MD-CREW` chooses clinic or market; Inez physically travels before she can help. Read the quay manifest for both rescues. |
 | Clinic and market, either order | Raise the ramp and evacuate the ward; clear the loaded cart and bring down the stallholders. Each roof must report. | The clinic releases the insulated link, the market the buffer cell; the two reports open the Heights. |

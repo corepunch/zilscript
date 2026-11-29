@@ -6,7 +6,7 @@ local function expect(command, phrase)
   local output = w:command(command)
   assert(output:find(phrase, 1, true), command .. ": " .. output)
 end
-w:play({"north", "take strap", "tie strap to rails", "rescue passengers",
+w:play({"take strap", "tie strap to rails", "rescue passengers",
   "east", "turn lamp", "pull lever", "west", "west", "west", "west", "down",
   "east", "north", "north"})
 assert(e.HERE == e.MD_X_COAT_RAMP)
@@ -19,7 +19,7 @@ expect("south", "shelter's laundry well")
 expect("pull clothesline", "Its shadow lifts")
 expect("look under clothesline", "flat and blue")
 expect("take claim", "Taken.")
-expect("west", "Brass clips")
+expect("west", "Brass return clips")
 expect("put claim on clips", "Dry the claim first")
 expect("up", "drip rug")
 expect("lift rug", "warm grille")

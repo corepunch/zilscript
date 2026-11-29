@@ -1,6 +1,6 @@
 ;"People, their conversation and other actions."
 
-<OBJECT CREW (IN BRIDGE) (FLAGS NDESCBIT ACTORBIT) (ACTION CREW-F)
+<OBJECT CREW (IN BRIDGE) (FLAGS ACTORBIT) (DESCFCN CREW-F) (ACTION CREW-F)
  (DESC "rescue crew")
  (SYNONYM CREW RESCUERS NET CHIEF)
  (ADJECTIVE RESCUE)>
@@ -17,8 +17,11 @@
  (SYNONYM STALLHOLDERS VENDORS PEOPLE) (ADJECTIVE MARKET)
  (FLAGS NDESCBIT) (ACTION MD-STALLHOLDERS-F)>
 
-<ROUTINE CREW-F ()
- <COND (<VERB? EXAMINE>
+<ROUTINE CREW-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <COND (,RESCUED <TELL CTHE ,CREW " is below the bridge." CR>)
+              (T <TELL CTHE ,CREW " holds a net below." CR>)>)
+       (.CONTEXT <RFALSE>)
+       (<VERB? EXAMINE>
         <COND (,RESCUED <MSG-CREW-EXAMINE-RESCUED>)
               (T <MSG-CREW-EXAMINE>)>)
        (<VERB? TELL HELLO ANSWER YELL>
@@ -112,7 +115,7 @@
  <TELL "The crew is wrapping the passengers in foil blankets on the riverbank. The chief gives you a thumbs-up." CR>>
 
 <ROUTINE MSG-CREW-EXAMINE ()
- <TELL "Firefighters in yellow coats stand below the bridge with a net, shouting up to you through the rain." CR>>
+ <TELL "Firefighters in yellow coats hold a net over the river. Their chief looks from the overhead cable to the broken rails, then shouts up through the rain." CR>>
 
 <ROUTINE MSG-CREW-TELL-RESCUED ()
  <COND (,MD-RELAY
@@ -154,10 +157,12 @@
 
 <OBJECT MD-JUDE (IN MD-SORTING-LOFT) (DESC "Jude")
  (SYNONYM JUDE CLERK SORTER) (ADJECTIVE COAT LAUNDRY)
- (FLAGS NDESCBIT ACTORBIT ARTICLEBIT) (ACTION MD-JUDE-F)>
+ (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-JUDE-F) (ACTION MD-JUDE-F)>
 
-<ROUTINE MD-JUDE-F ()
- <COND (<VERB? EXAMINE>
+<ROUTINE MD-JUDE-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-JUDE " is sorting coats." CR>)
+       (.CONTEXT <RFALSE>)
+       (<VERB? EXAMINE>
         <TELL "Jude has a pencil behind each ear and nowhere to dry his sleeves. He is looking over the coat hooks, as if counting the gaps." CR>)
        (<VERB? TELL HELLO>
         <COND (<EQUAL? ,PRSI ,MD-COAT-CLAIM>
@@ -172,11 +177,13 @@
 
 <OBJECT MD-SALMA (IN MD-INSPECTION-CRADLE) (DESC "Salma")
  (SYNONYM SALMA OPERATOR) (ADJECTIVE HOIST CRADLE)
- (FLAGS ACTORBIT NDESCBIT ARTICLEBIT) (ACTION MD-SALMA-F)>
+ (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-SALMA-F) (ACTION MD-SALMA-F)>
 
-<ROUTINE MD-SALMA-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "A grease line runs from Salma's little finger to the seam of her sleeve. She has been counting which parts of the cradle she can hold without reaching outside." CR>)
+<ROUTINE MD-SALMA-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-SALMA " stands beside " THE ,MD-TOOL-CUP "." CR>)
+       (.CONTEXT <RFALSE>)
+       (<VERB? EXAMINE>
+        <TELL "A grease line runs from Salma's little finger to the seam of her sleeve. She keeps one boot on a loose floorboard and looks for somewhere to hold on without reaching outside." CR>)
        (<VERB? TELL HELLO>
         <COND (<EQUAL? ,PRSI ,MD-CAGE-KEEPER ,MD-CHALK-TUBE>
                <COND (<IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>
@@ -189,10 +196,12 @@
 
 <OBJECT MD-EDDA (IN MD-BELL-BENCH) (DESC "Edda")
  (SYNONYM EDDA CARPENTER) (ADJECTIVE CLINIC)
- (FLAGS ACTORBIT ARTICLEBIT) (ACTION MD-EDDA-F)>
+ (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-EDDA-F) (ACTION MD-EDDA-F)>
 
-<ROUTINE MD-EDDA-F ()
- <COND (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? EXAMINE>>
+<ROUTINE MD-EDDA-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-EDDA " is at the bell bench." CR>)
+       (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? EXAMINE>>
         <TELL "Edda uses the side of her hand to test a surface, like someone who has learned not to put splinters where she grips a tool." CR>)
        (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? TELL HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
@@ -213,10 +222,12 @@
 
 <OBJECT MD-MINA (IN MD-COMMON-LANDING) (DESC "Mina")
  (SYNONYM MINA GIRL) (ADJECTIVE PATIENT)
- (FLAGS ACTORBIT ARTICLEBIT) (ACTION MD-MINA-F)>
+ (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-MINA-F) (ACTION MD-MINA-F)>
 
-<ROUTINE MD-MINA-F ()
- <COND (<AND <EQUAL? ,PRSO ,MD-MINA> <VERB? EXAMINE>>
+<ROUTINE MD-MINA-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-MINA " waits by the green stripe." CR>)
+       (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,PRSO ,MD-MINA> <VERB? EXAMINE>>
         <TELL "Mina has put one foot on the green stripe and one off. She seems to be trying out how far apart two people ought to stand." CR>)
        (<AND <EQUAL? ,PRSO ,MD-MINA> <VERB? TELL HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
@@ -234,10 +245,12 @@
 
 <OBJECT MD-NABIL (IN MD-TURN-ARCH) (DESC "Nabil")
  (SYNONYM NABIL WARDEN) (ADJECTIVE RIVER)
- (FLAGS ACTORBIT ARTICLEBIT) (ACTION MD-NABIL-F)>
+ (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-NABIL-F) (ACTION MD-NABIL-F)>
 
-<ROUTINE MD-NABIL-F ()
- <COND (<AND <EQUAL? ,PRSO ,MD-NABIL> <VERB? EXAMINE>>
+<ROUTINE MD-NABIL-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-NABIL " watches the signal arm." CR>)
+       (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,PRSO ,MD-NABIL> <VERB? EXAMINE>>
         <TELL "There is a patch of dry dust at the knee of Nabil's trousers. Wherever the flood has reached, he has found a place to kneel and look it in the eye." CR>)
        (<AND <EQUAL? ,PRSO ,MD-NABIL> <VERB? TELL HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
@@ -270,8 +283,8 @@
 <ROUTINE MD-YELLOW-BOY-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <COND (,MD-UNDERBRIDGE-OPEN
-               <TELL "The boy in yellow keeps one foot on each side of the open doorway. He is practising offering a hand without stepping out of the way." CR>)
-              (T <TELL "The boy in yellow is trying to turn his wet sleeve back without letting go of the rail." CR>)>
+               <TELL CTHE ,MD-YELLOW-BOY " keeps one foot on each side of the open doorway. He is practising offering a hand without stepping out of the way." CR>)
+              (T <TELL CTHE ,MD-YELLOW-BOY " is trying to turn his wet sleeve back without letting go of the rail." CR>)>
         <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<AND <EQUAL? ,PRSI ,MD-YELLOW-BOY> <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? MD-SHOW>>

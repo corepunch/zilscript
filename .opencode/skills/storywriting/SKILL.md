@@ -23,6 +23,13 @@ A good first test isn't “how many verbs work?” It's “what did the reader n
 4. **Give the scene a life outside the solution.** When it fits, let a bystander's agenda or an ordinary process continue between commands. Choose what keeps changing offstage and what the player can notice, interrupt or recover. Pace output and keep it subordinate to command feedback. Missing a random line must not strand the player. A scene without NPCs or clocks can be just as good. For a worked source dissection and an original transfer, read [Living scenes](references/living-scenes.md). If the world really needs to act *between* commands, use [Event threads and ZIL turn clocks](references/event-threads.md).
 5. **Replace your imagined transcript with play.** Use the [player entry point](../../../PLAYING.md), not direct routine calls: e.g. `lua5.4 llm.lua --game station-minus-one --new-game --save /tmp/reader-1.sav`, then replace `--new-game` with `--action "look"` on the same save. This CLI takes a **slug**; `main.lua --text` takes the dotted module. Try plausible alternate wording, a wrong target/order and a repeat. If a change introduces or depends on persistent state, leave, return and restore across the pending consequence. A prose-only repair need not acquire state to meet a rubric. Check what the player can infer **from output alone**. If the interaction still reduces to pressing the fixture of the room, revise before multiplying it.
 
+## Read every room after a whole-book prose pass
+
+Issue a typed `LOOK` in each room and read what actually prints, including
+automatic object lines. Use the [content-writing split](../content-writing/SKILL.md#give-each-visible-fact-one-owner) when an overview describes an object at close range. Beyond Zork gives Hilltop and its oak separate jobs. A first glance in Meridian tells you a tram is hanging and the crew has a net. Its cable tension, the faces inside and how the strap clips on each have a corresponding `EXAMINE`. In Beyond Zork, the Cove puts east in the sentence about the wharf. Write directions into visible landmarks and let the scene show when a known route is closed. Check the result at phone width. Follow the phrases from the transcript back through the parser and revisit key rooms after their objects or exits change. For
+Meridian, `lua5.4 tests/test_meridian_scope.lua --print-looks` replays the
+routes and prints every room's baseline `LOOK` for editorial review.
+
 ## Grow the book, not the checklist
 
 Use the [book navigator](../../../docs/BOOK-NAVIGATOR.md) and the local

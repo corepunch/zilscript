@@ -2,7 +2,7 @@
 local Walk = require("tests.story_walk")
 
 local words = {
-    north = "north", east = "east",
+    east = "east",
     rescue = "rescue tram", inspect = "examine console", restore = "disable console",
     forecast = "Its eye swivels every time the inspection lamp moves.",
   }
@@ -20,7 +20,6 @@ do
     end
 
     assert(not env.RPG_EXPORT_PRESETS and env.MOVES == 0)
-    command(words.north)
     command(words.rescue) -- first roll: fail, lose five Health
     assert(env.LAST_FEAT_REQUIRED == 1)
     local moves, beforeExport = env.MOVES, rollCount

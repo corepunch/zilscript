@@ -6,7 +6,6 @@ local Walk = require("tests.story_walk")
 
 local slug = "blackout-at-meridian"
 local exclude = {
-	["DUTY-BOARD"] = true,
 	["MD-DECKHAND"] = true, ["MD-PATIENTS"] = true, ["MD-STALLHOLDERS"] = true,
 	RAIN = true, CITY = true, RIVER = true, ["DISTANT-TRAM"] = true, STATION = true,
 }
@@ -128,3 +127,27 @@ assert(roomCount >= 70, slug .. ": expected at least 70 playable rooms")
 assert(#missing == 0, slug .. ": unvisited rooms: " .. table.concat(missing, ", "))
 assert(handledCount >= 80, slug .. ": fewer than 80 distinct items responded to commands through their ZIL actions")
 assert(multi >= 80, slug .. ": fewer than 80 distinct items with multiple authored verb responses")
+
+-- The routes above prove reachability. Inspect each room's baseline in
+-- isolation from route side effects, using the same typed LOOK as a reader.
+local overview = Walk.new(story.module, 97)
+local env = overview.env
+local printLooks = arg[1] == "--print-looks"
+local roomNames = {}
+for name in pairs(rooms) do table.insert(roomNames, name) end
+table.sort(roomNames)
+local longest = 0
+for _, name in ipairs(roomNames) do
+	local room = env[name:gsub("-", "_")]
+	env.HERE = room
+	env.MOVE(env.WINNER, room)
+	local output = overview.game:resume("look")
+	assert(not output:match("\nExits[:\n]"), name .. ": directions belong in the room prose")
+	if printLooks then
+		print(env.GETP(room, env.PQDESC) .. "\n> look\n" .. output)
+	end
+	local _, words = output:gsub("%S+", "")
+	longest = math.max(longest, words)
+	assert(words >= 5 and words <= 45, name .. ": overview length " .. words .. "\n" .. output)
+end
+print(string.format("%d rooms checked with typed LOOK; longest baseline overview: %d words", roomCount, longest))

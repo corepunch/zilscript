@@ -44,32 +44,32 @@
  <SETG COMPACT-ROOM-LISTS T>
  <SETG HERE ,LENDING> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "“See you tomorrow,” the baker said this morning as she set out the first chair at the market. You promised you'd fetch tomorrow from the library for everyone. It was an easy thing to promise while the ovens were warm and people were still arriving. Now you're in the library, and when you call for a librarian, even the echo fails to come back." CR CR>
+ <TELL "You promised the baker you'd fetch tomorrow for the whole market. When you call for a librarian, nobody answers." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <ROUTINE LENDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "You are in the Lending Hall of the library, a hushed room whose shelves climb out of sight into the rafters. Someone has pushed a wooden lending cabinet right up against the big window. ">
-        <COND (,ON-LOAN <TELL "Only one stripe of sunlight falls across the floor now, today's, and beside it the boards have gone grey and still.">)
-              (T <TELL "Two stripes of sunlight fall across the floor: today's, and beside it a narrow golden stripe that must be tomorrow's.">)>
-        <TELL " An arch to the east opens into the folding room, and a passage leads north to the dry basin. West leads to Witness Porch. Down leads to Flour Stair." CR>)>>
+        <TELL "The lending cabinet stands against the window. ">
+        <COND (,ON-LOAN <TELL "Only today's stripe of sunlight falls on the boards.">)
+              (T <TELL "Today's sunlight falls beside a narrow gold stripe of tomorrow's.">)>
+        <TELL " An arch opens east into the folding room. The basin is north, Witness Porch west and Flour Stair below." CR>)>>
 <ROUTINE FOLDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "This is the Folding Room, a bright room barely wider than its long wooden folding board. Sunlight picks out the furrows in the grain. The edges shine from years of elbows; the middle looks almost untouched. The lending hall is back through the arch to the west, and a staircase climbs north to the reading terrace. East leads to Second Floor. South leads to Scrap Steps." CR>)>>
+        <TELL "The folding board almost fills the Folding Room. An arch opens west to the lending hall and stairs climb north to the reading terrace. The Second Floor is east and Scrap Steps south." CR>)>>
 <ROUTINE BASIN-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "You are in the Dry Basin, a cool stone room where a long stone trough runs along one wall and out through a gap toward the market.">
-        <COND (,ON-LOAN <TELL " The trough is empty now. Every drop has backed out of it, even the one that was falling, and the room is silent.">)
-              (T <TELL " A thin stream of water edges along the trough toward the market with a soft, busy trickle.">)>
-        <TELL " An old loan receipt has been pressed flat against the stone wall. The lending hall is back to the south, and a doorway to the east opens onto the reading terrace. North leads to Water Stair." CR>)>>
+        <TELL "A stone trough runs out through a gap toward the market.">
+        <COND (,ON-LOAN <TELL " Water has backed out of the trough.">)
+              (T <TELL " Water trickles through it.">)>
+        <TELL " A loan receipt is pressed to the wall. The lending hall is south, the reading terrace east. Water Stair climbs north." CR>)>>
 <ROUTINE TERRACE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "You are on the Reading Terrace, a stone balcony high above the town. Far below, the striped awnings in the market look like squares cut from a quilt. A brass reading frame stands at the railing, facing out over the market.">
-        <COND (<IN? ,LEAF ,FRAME> <TELL " The tomorrow leaf is clipped in the frame, lifting at both corners like a child getting ready to jump.">)
-              (,ON-LOAN <TELL " Down below, the shadows have stopped getting longer under the stalls, and a fruit seller holds a basket halfway to her cart, waiting for an evening that isn't coming.">)
-              (T <TELL " Down below, the afternoon shadows are slowly growing longer.">)>
-        <TELL " Stairs lead south down to the folding room, and a doorway to the west leads back to the dry basin. East leads to Moon Turn." CR>)>>
+        <TELL "A brass reading frame faces the market from the Reading Terrace.">
+        <COND (<IN? ,LEAF ,FRAME> <TELL " The clipped tomorrow leaf lifts at the corners.">)
+              (,ON-LOAN <TELL " The market's shadows have stopped lengthening.">)
+              (T <TELL " Market shadows lengthen below.">)>
+        <TELL " Stairs south descend to the folding room. The basin is west and Moon Turn east." CR>)>>
 
 <ROUTINE CASE-F ()
  <COND
@@ -130,7 +130,7 @@
         <TELL "It is big enough to nap on, but the library has left the board clear for readers. You keep your shoes on the floor." CR>)
        (<VERB? EXAMINE READ>
         <SETG BOARD-READ T>
-        <TELL "Words are carved into the wood of the board: LAY A LEAF ON THE BOARD, GOLD SIDE UP. TO SHARE YOUR DAY, OPEN THE OLD FOLDS. Nothing anywhere says you aren't allowed to.">
+        <TELL "The edges shine from years of elbows. Words are carved into the wood: LAY A LEAF ON THE BOARD, GOLD SIDE UP. TO SHARE YOUR DAY, OPEN THE OLD FOLDS. Nothing anywhere says you aren't allowed to.">
         <COND (<HELD? ,LEAF> <TELL " You have the tomorrow leaf in your hand.">)>
         <CRLF>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BOARD> <EQUAL? ,PRSO ,LEAF>>
@@ -411,8 +411,8 @@
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "A short stool bears two little shoe prints on its seat.">
         <COND (<IN? ,BT-IVO ,HERE>
-               <TELL " Ivo, a boy with a pencil behind one ear, traces the letters in his name on his sleeve. The last letter has turned into a small wheel.">)>
-        <TELL " North leads to Copying Alcove. South leads to Index Bridge. West leads to Page Turn." CR>
+               <TELL " Ivo, a boy, traces his name on his sleeve. Its last letter has become a small wheel.">)>
+        <TELL " The copying alcove is north. Index Bridge runs south and Page Turn is west." CR>
         <RTRUE>)>>
 
 <ROUTINE BT-NAME-RACK-F ()
@@ -1494,14 +1494,14 @@
 
 <ROUTINE BT-LAST-FITTING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "The fitting bench is just high enough to set a small boot on. Its short end is rubbed smooth as a seat.">
+        <TELL "The short end of the fitting bench is rubbed smooth.">
         <COND (<NOT <IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>>
-               <TELL " The bench rocks when a hand leans on its work end.">)>
+               <TELL " The bench rocks.">)>
         <COND (<IN? ,BT-EDDA ,HERE>
-               <TELL " Edda the cobbler bends over a red boot. Her wrist props the sole half open.">)
-              (T <TELL " A red thread is still caught in a split in the work end.">)>
+               <TELL " Edda bends over a red boot.">)
+              (T <TELL " Red thread catches on the bench.">)>
         <COND (<IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>
-               <TELL " The old waiting cushion is wedged under the short leg.">)>
+               <TELL " A cushion is wedged under the short leg.">)>
         <TELL " The step is west, the awl turn east, and the quiet end south." CR>
         <RTRUE>)>>
 

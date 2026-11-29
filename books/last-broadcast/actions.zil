@@ -662,34 +662,34 @@
 
 <ROUTINE LB-KITCHEN-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the station kitchen, the only warm room in the building. A kettle ticks on the range, and the window over the sink is black with rain. Edith Shaw, the island's doctor, sits at the scrubbed table. ">
-		<COND (<IN? ,LB-BLUE-CUP ,LB-KITCHEN> <TELL "A spoon stands in Edith's tea. ">)
-			(T <TELL "A single cup has gone cold beside a pale ring in the wood. ">)>
+		<TELL "Edith Shaw sits at the station kitchen table. ">
+		<COND (<NOT <IN? ,LB-BLUE-CUP ,LB-KITCHEN>>
+		       <TELL "The cup left a pale ring in the wood. ">)>
 		<COND (<FSET? ,LB-BAG ,OPENBIT> <TELL "Her medical bag stands open at her elbow.">)
-			(T <TELL "Her medical bag rests at her elbow, its clasp shut.">)>
-		<TELL " The hall is back to the east, and a door to the west leads to the telegraph room." CR> <RTRUE>)>>
+			(T <TELL "Her medical bag is clasped shut.">)>
+		<TELL " The hall is east, the telegraph room west." CR> <RTRUE>)>>
 
 <ROUTINE LB-ARCHIVE-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "This is the record archive, a cold, narrow room that smells of damp cardboard. Shelves of numbered discs run from floor to ceiling on three sides. A draught from under the door stirs a drift of loose papers on the reading table, where ">
+		<TELL "Shelves of numbered discs smell of damp cardboard. On the reading table, ">
 		<COND (<FSET? ,LB-SLEEVE ,OPENBIT> <TELL "an open cardboard sleeve lies apart from the rest.">)
 			(T <TELL "a single cardboard sleeve lies apart from the rest.">)>
 		<TELL " The only way out is back west into the cutting room." CR> <RTRUE>)>>
 
 <ROUTINE LB-CUTTING-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "This is where Saint Bride cuts voices into lacquer. The air is warm enough to bring out its pear-drop smell; after the rain it is almost sickly. ">
-		<COND (<FSET? ,LB-CUTTER ,OPENBIT> <TELL "The cutter stands against the wall with its inspection cover lifted, its heavy arm folded over the turntable.">)
-			(T <TELL "The cutter stands against the wall under its inspection cover, its heavy arm folded over the turntable.">)>
-		<TELL " A fine curl of lacquer lies beside it, and the register sits on a sloping stand. The control room is to the south, and a door to the east opens into the archive." CR> <RTRUE>)>>
+		<TELL "Warm lacquer smells of pear drops. ">
+		<COND (<FSET? ,LB-CUTTER ,OPENBIT> <TELL "The cutter's inspection cover stands open.">)
+			(T <TELL "The cutter stands under its inspection cover.">)>
+		<TELL " The register stands beside a curl of lacquer. The control room is south, and a door east opens into the archive." CR> <RTRUE>)>>
 
 <ROUTINE LB-CONTROL-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the control room, next to the studio. Valves glow orange in their racks, and the air smells of warm dust. A small green light burns above them. ">
+		<TELL "Orange valves warm the air. ">
 		<COND (<AND <IN? ,LB-STYLUS ,LB-PLAYER> <IN? ,LB-DISC ,LB-PLAYER>>
 			<TELL "Nearby, the gramophone is ready to play, beside the routing switch.">)
-			(T <TELL "Nearby stands a spring-driven gramophone, beside the routing switch that chooses what goes out on the air.">)>
-		<TELL " The studio is back to the west. Doors lead north to the cutting room and south to the workshop." CR> <RTRUE>)>>
+			(T <TELL "The gramophone stands beside the routing switch.">)>
+		<TELL " The studio is west. Doors lead north to the cutting room and south to the workshop." CR> <RTRUE>)>>
 
 <ROUTINE LB-STATION-CLOCK-F ()
 	<COND (<VERB? EXAMINE READ>
@@ -725,7 +725,7 @@
 	<SETG FUMBLE-PROB 0>
 	<SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER>
 	<MOVE ,WINNER ,HERE>
-	<TELL "November 1936. You are an insurance investigator, sent out to Saint Bride, a wireless station on a rock off the coast, to value its transmitter before the owner sells it. Tonight a gale has cut the island off from the mainland. The rest of the station staff are still here.|At 9:17, from the loudspeaker in the hall, you heard a gull cough twice, then Ada's appeal to save the station: “Even this old island can learn to speak.” Four minutes later Ruth called for help. By then the station's owner, Julian Vane, was dead in his office. You stepped out onto the landing to think, and wrote both times in your casebook.||">
+	<TELL "You came to value Saint Bride's transmitter. Now Vane is dead and a gale has cut off the island. You noted the last broadcast in your casebook." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP>>
 
@@ -826,7 +826,7 @@
 		(<AND <NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <HELD? ,LB-STYLUS>> <TELL "The pickup is bare. You are carrying the playback stylus; fit it to the gramophone first." CR>)
 		(<NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <TELL "The pickup is bare. Bring the stylus from the workshop and fit it to " THE ,LB-PLAYER ,PERIOD>)
 		(T <SETG LB-SOUND T>
-		<TELL "The disc turns. Ada's voice asks the mainland for help. A gull coughs twice; she says, “Even this old island can learn to speak.”|Two coughs, then that sentence: the sequence in your opening note, now turning beneath a needle. A later stutter repeats the first syllable with mechanical patience. This appeal existed in a groove before it was supposedly spoken live.|At the centre, a pencilled timing mark sets the start at 9:17. Six minutes would carry the voice past 9:22. Ruth in the studio may recognise the rehearsal; the cutting register can authenticate its origin." CR>)>
+		<TELL "The disc turns. Ada's voice asks the mainland for help. A gull coughs twice; she says, “Even this old island can learn to speak.”|Two coughs, then that sentence: the sequence you noted in your casebook, now turning beneath a needle. A later stutter repeats the first syllable with mechanical patience. This appeal existed in a groove before it was supposedly spoken live.|At the centre, a pencilled timing mark sets the start at 9:17. Six minutes would carry the voice past 9:22. Ruth in the studio may recognise the rehearsal; the cutting register can authenticate its origin." CR>)>
 	<RTRUE>>
 
 <ROUTINE LB-BOARD-F ()
@@ -1317,17 +1317,17 @@
 	<COND (<AND <EQUAL? .RARG ,M-ENTER> <VERB? WALK> <EQUAL? ,PRSO ,P?UP>>
 		<LB-RECORD-CROSSING>)
 		(<EQUAL? .RARG ,M-LOOK>
-		<TELL "This is Julian Vane's office, so narrow that the filing cabinets crowd anyone standing at the desk. The air is too warm. Under the stale cigar smoke is the smell of old pennies. Vane's body sits slumped in his chair beneath an electric office clock, his back to the door. A chained fountain pen rests on the desk. ">
-		<COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "A square service hatch in the floor stands open, and warm air rises from the passage below.">)
-			(T <TELL "A square service hatch is set flush in the floor, bolted shut over whatever lies below.">)>
+		<TELL "Vane's body slumps beneath the office clock. A chained pen rests on the desk. ">
+		<COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "Warm air rises through the open service hatch.">)
+			(T <TELL "The service hatch is bolted shut.">)>
 		<TELL " The hall is back to the south." CR> <RTRUE>)>>
 <ROUTINE LB-PASSAGE-F (RARG)
 	<COND (<AND <EQUAL? .RARG ,M-ENTER> <VERB? WALK> <EQUAL? ,PRSO ,P?DOWN>>
 		<LB-RECORD-CROSSING>)
 		(<EQUAL? .RARG ,M-LOOK>
-		<TELL "This is the cable passage, a low brick tunnel that carries the station's wiring beneath the floors. It is damp and close, and your shoulders brush cold pipes sweating with condensation. A dark stain marks the wet stone underfoot. ">
-		<COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "Overhead, lamplight falls through the open hatch from Vane's office above.">)
-			(T <TELL "Overhead, a square hatch is shut against the office above.">)>
+		<TELL "Pipes sweat over a dark stain on the floor. ">
+		<COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "Lamplight falls through the open hatch overhead.">)
+			(T <TELL "The office hatch is shut overhead.">)>
 		<TELL " The tunnel runs back south to the generator room." CR> <RTRUE>)>>
 
 <ROUTINE LB-WEIGHT-F ()
@@ -2337,15 +2337,11 @@
 
 <ROUTINE LB-RELIEF-SHELF-F ("OPTIONAL" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
-        <TELL CA ,LB-RELIEF-SHELF " divides the room at the height a barefoot child could reach.">
-        <COND (<NOT <FIRST? ,LB-RELIEF-SHELF>>
-               <TELL " A clean square in the dust shows where the wool lay.">)
-              (T <TELL " On it you see ">
-                 <PRINT-CONTENTS ,LB-RELIEF-SHELF>
-                 <TELL ".">
-                 <COND (<IN? ,LB-WOOL-PARCEL ,LB-RELIEF-SHELF>
-                        <COND (<FSET? ,LB-WOOL-PARCEL ,OPENBIT> <TELL " A loose loop trails off its edge.">)
-                              (T <TELL " A pulled loop lies flat against the wool.">)>)>)>
+        <COND (<FIRST? ,LB-RELIEF-SHELF>
+               <TELL "On " THE ,LB-RELIEF-SHELF " you see ">
+               <PRINT-CONTENTS ,LB-RELIEF-SHELF>
+               <TELL ".">)
+              (T <TELL "A clean square in the dust marks " THE ,LB-RELIEF-SHELF ".">)>
         <CRLF> <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<VERB? EXAMINE>
@@ -2406,7 +2402,7 @@
 
 <ROUTINE LB-BOAT-ROOM-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "The bow of a little rescue boat is drawn up under the roof. Len Sayer is making up loads for the cottage paths. The boat will not go out into this storm. The Sling Floor lies east." CR>
+        <TELL "A rescue boat sits under the roof. Len Sayer makes up loads for the cottage paths. The sling floor is east." CR>
         <RTRUE>)>>
 
 <ROUTINE LB-FELT-FOOTPRINTS-F ()

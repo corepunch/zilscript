@@ -1,16 +1,8 @@
 ;"Locations, exits, room descriptions and room hooks."
 
-;"Rooms and objects for Blackout at Meridian."
-
-;"Dispatch, bridge and relay station."
-<ROOM DISPATCH (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN DISTANT-TRAM) (ACTION DISPATCH-F)
- (DESC "Dispatch")
- (NORTH TO BRIDGE)
- (OUT TO BRIDGE)>
-
+;"Bridge and relay station."
 <ROOM BRIDGE (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR MD-PASSENGER-TOPIC) (ACTION BRIDGE-F)
  (DESC "Meridian Bridge")
- (SOUTH TO DISPATCH)
  (EAST TO RELAY IF RESCUED ELSE "Not while the passengers are hanging over the river. Rescue them first.")
  (DOWN TO MD-FOIL-LANDING IF RESCUED ELSE "The crew has the riverbank. The passengers need you up here.")
  (WEST TO MD-RIVER-STAIRS IF MD-RELAY ELSE "Ask the relay console to clear the river stairs first.")>
@@ -25,7 +17,7 @@
 ;"Riverbank."
 <ROOM MD-RIVER-STAIRS (IN ROOMS) (DESC "River Stairs") (FLAGS RLANDBIT ONBIT)
  (GLOBAL MD-UNDERBRIDGE-DOOR)
- (LDESC "Water carries a paper cup across the bottom step. Look at the flood gauge to see how high it has come. The bridge is east, the quay west and the floodgate yard north. Down, under the stairs, you can reach the tide arcade. A small door east of the quay steps leads southeast beneath the bridge.")
+ (ACTION MD-RIVER-STAIRS-LOOK-F)
  (EAST TO BRIDGE)
  (WEST TO MD-QUAY)
  (NORTH TO MD-FLOOD-YARD)
@@ -33,13 +25,13 @@
  (DOWN TO MD-X-TIDE-ARCADE)>
 
 <ROOM MD-FLOOD-YARD (IN ROOMS) (DESC "Floodgate Yard") (FLAGS RLANDBIT ONBIT)
- (LDESC "The yard wheel is at shoulder height above the wash. The ferry landing is north beyond the platform, the pump store west and the stairs south.")
+ (ACTION MD-FLOOD-YARD-LOOK-F)
  (SOUTH TO MD-RIVER-STAIRS)
  (WEST TO MD-PUMP-STORE)
  (NORTH TO MD-FERRY-LANDING IF MD-PLATFORM ELSE "The platform is too low. Check the flood gauge and turn the yard wheel.")>
 
 <ROOM MD-PUMP-STORE (IN ROOMS) (DESC "Pump Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "You are under the quay road. A pump chest sits where the ceiling is highest. Each passing surge makes it knock against the floor. The yard is east. The pump walk is south, beyond the maintenance gate.")
+ (ACTION MD-PUMP-STORE-LOOK-F)
  (EAST TO MD-FLOOD-YARD)
  (SOUTH TO MD-X-PUMP-WALK IF MD-X-RIVER-OPEN ELSE "The red footbolt still holds the pump walk.")>
 
@@ -49,18 +41,18 @@
  (WEST TO MD-SIGNAL-CABIN)>
 
 <ROOM MD-SIGNAL-CABIN (IN ROOMS) (DESC "Signal Cabin") (FLAGS RLANDBIT ONBIT)
- (LDESC "The signal cabin faces two dark districts. Red and white tabs on the two levers spell CLINIC and MARKET. The ferry landing is east and the quay shelter south.")
+ (ACTION MD-SIGNAL-CABIN-LOOK-F)
  (EAST TO MD-FERRY-LANDING)
  (SOUTH TO MD-QUAY)>
 
 <ROOM MD-QUAY (IN ROOMS) (DESC "Quay Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "Rain ticks on the roof of the quay shelter. A quay manifest is clipped up out of the spray. The cabin is north, the stairs east and the footway west.")
+ (ACTION MD-QUAY-LOOK-F)
  (NORTH TO MD-SIGNAL-CABIN)
  (EAST TO MD-RIVER-STAIRS)
  (WEST TO MD-FOOTWAY)>
 
 <ROOM MD-FOOTWAY (IN ROOMS) (DESC "Footway Arch") (FLAGS RLANDBIT ONBIT)
- (LDESC "The footway arch is just high enough to walk under. A detour board is propped where the paving starts to tilt. The shelter is east and the triage junction west. A stair goes down to a covered cut.")
+ (ACTION MD-FOOTWAY-LOOK-F)
  (EAST TO MD-QUAY)
  (WEST TO MD-TRIAGE)
  (DOWN TO MD-X-COVERED-CUT)>
@@ -81,18 +73,18 @@
  (EAST TO MD-X-RAIN-PORCH)>
 
 <ROOM MD-RECEIVING-RAMP (IN ROOMS) (DESC "Receiving Ramp") (FLAGS RLANDBIT ONBIT)
- (LDESC "The receiving ramp is wide enough for two stretchers to pass. The ramp rail rattles whenever someone steps on it. The switch hall is north and the bay south.")
+ (ACTION MD-RECEIVING-RAMP-LOOK-F)
  (SOUTH TO MD-AMBULANCE-BAY)
  (NORTH TO MD-SWITCH-HALL)>
 
 <ROOM MD-SWITCH-HALL (IN ROOMS) (DESC "Switch Hall") (FLAGS RLANDBIT ONBIT)
- (LDESC "Emergency light pools on a ward card pinned low on the wall. The linen store is west, the ward north and the receiving ramp south.")
+ (ACTION MD-SWITCH-HALL-LOOK-F)
  (SOUTH TO MD-RECEIVING-RAMP)
  (WEST TO MD-LINEN-STORE)
  (NORTH TO MD-CLINIC-WARD)>
 
 <ROOM MD-LINEN-STORE (IN ROOMS) (DESC "Linen Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "You are where the clinic keeps its clean linen and emergency spares. A locked supply cabinet is raised clear of the floor. The switch hall is east.")
+ (ACTION MD-LINEN-STORE-LOOK-F)
  (EAST TO MD-SWITCH-HALL)>
 
 <ROOM MD-CLINIC-WARD (IN ROOMS) (DESC "Isolation Ward") (FLAGS RLANDBIT ONBIT)
@@ -101,17 +93,17 @@
  (NORTH TO MD-CLINIC-STAIRS)>
 
 <ROOM MD-CLINIC-STAIRS (IN ROOMS) (DESC "Clinic Roof Stairs") (FLAGS RLANDBIT ONBIT)
- (LDESC "The ward repeater is halfway up the stairs, where the old pulse of the ward bell could once reach it. The clinic roof is north and the ward south.")
+ (ACTION MD-CLINIC-STAIRS-LOOK-F)
  (SOUTH TO MD-CLINIC-WARD)
  (NORTH TO MD-CLINIC-ROOF)>
 
 <ROOM MD-CLINIC-ROOF (IN ROOMS) (DESC "Clinic Roof") (FLAGS RLANDBIT ONBIT)
- (LDESC "The city drops away behind a roof plate bolted to the parapet. From here the market looks as close as the clinic's other wing. The stairs are south. The roof annex is west, beyond the crossing.")
+ (ACTION MD-CLINIC-ROOF-LOOK-F)
  (SOUTH TO MD-CLINIC-STAIRS)
  (WEST TO MD-X-ROOF-ANNEX IF MD-X-CLINIC-OPEN ELSE "The roof slider still holds the crossing shut.")>
 
 <ROOM MD-MARKET-ARCADE (IN ROOMS) (DESC "Market Arcade") (FLAGS RLANDBIT ONBIT)
- (LDESC "Each gust shakes water off the market roofs. A load board hangs near the doorway to the service court north. The junction is east. A flight runs up to the sign rail.")
+ (ACTION MD-MARKET-ARCADE-LOOK-F)
  (EAST TO MD-TRIAGE)
  (NORTH TO MD-SERVICE-COURT)
  (UP TO MD-X-SIGN-RAIL)>
@@ -123,7 +115,7 @@
  (NORTH TO MD-STOCK-PASSAGE IF MD-CART ELSE "The cart blocks the passage. Pull its brake when the crew or a chock holds the load.")>
 
 <ROOM MD-TOOL-STALL (IN ROOMS) (DESC "Tool Stall") (FLAGS RLANDBIT ONBIT)
- (LDESC "This stall used to sharpen garden tools. A wheel chock is in the one dry corner. The service court is east.")
+ (ACTION MD-TOOL-STALL-LOOK-F)
  (EAST TO MD-SERVICE-COURT)>
 
 <ROOM MD-STOCK-PASSAGE (IN ROOMS) (DESC "Stock Passage") (FLAGS RLANDBIT ONBIT)
@@ -138,23 +130,23 @@
  (NORTH TO MD-MARKET-ROOF)>
 
 <ROOM MD-COLD-STORE (IN ROOMS) (DESC "Cold Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ice has begun to soften in the corners. A battery locker gives off the faint warmth of a sleeping animal. The market hall is east. A cold gallery lies south, beyond the painted catch.")
+ (ACTION MD-COLD-STORE-LOOK-F)
  (EAST TO MD-MARKET-HALL)
  (SOUTH TO MD-X-COLD-GALLERY IF MD-X-MARKET-OPEN ELSE "The painted catch still holds the cold-store crossing.")>
 
 <ROOM MD-MARKET-ROOF (IN ROOMS) (DESC "Market Roof") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is room to crouch behind the roof beacon. Across the junction the clinic roof is at the same height. The market hall is south.")
+ (ACTION MD-MARKET-ROOF-LOOK-F)
  (SOUTH TO MD-MARKET-HALL)>
 
 ;"Meridian Heights."
 <ROOM MD-HEIGHTS-STEPS (IN ROOMS) (DESC "Heights Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The Heights steps rise through the last breath of warmer air. A circuit ledger rests on a stand at the turn. The gallery is north and the junction down. A second flight leads up to the bell shelf.")
+ (ACTION MD-HEIGHTS-STEPS-LOOK-F)
  (DOWN TO MD-TRIAGE)
  (NORTH TO MD-BOOSTER-GALLERY)
  (UP TO MD-X-BELL-SHELF)>
 
 <ROOM MD-BOOSTER-GALLERY (IN ROOMS) (DESC "Booster Gallery") (FLAGS RLANDBIT ONBIT)
- (ACTION MD-BOOSTER-LOOK-F)
+ (ACTION MD-BOOSTER-GALLERY-LOOK-F)
  (SOUTH TO MD-HEIGHTS-STEPS)
  (NORTH TO MD-ACCUMULATOR)
  (EAST TO MD-LOOKOUT)>
@@ -165,18 +157,18 @@
  (NORTH TO MD-LOOKOUT)>
 
 <ROOM MD-LOOKOUT (IN ROOMS) (DESC "Heights Lookout") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can see the two roofs from this ledge, even through the rain. A crossover horn is fixed to the wall. The accumulator hall is south, the booster gallery west and the transfer house north.")
+ (ACTION MD-LOOKOUT-LOOK-F)
  (SOUTH TO MD-ACCUMULATOR)
  (WEST TO MD-BOOSTER-GALLERY)
  (NORTH TO MD-TRANSFER-HOUSE)>
 
 <ROOM MD-TRANSFER-HOUSE (IN ROOMS) (DESC "Transfer House") (FLAGS RLANDBIT ONBIT)
- (LDESC "The transfer drum fills most of the transfer house. Before you touch it you can feel it vibrating through the floor. The lookout is south and the line walk east.")
+ (ACTION MD-TRANSFER-HOUSE-LOOK-F)
  (SOUTH TO MD-LOOKOUT)
  (EAST TO MD-LINE-WALK)>
 
 <ROOM MD-LINE-WALK (IN ROOMS) (DESC "Line Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The line walk hangs above the bridge approach. An inspection latch has a tab broad enough for a gloved hand. The transfer house is west and the feeder landing east. Above, a hatch leads to the counter landing.")
+ (ACTION MD-LINE-WALK-LOOK-F)
  (WEST TO MD-TRANSFER-HOUSE)
  (EAST TO MD-FEEDER-LANDING IF MD-LATCH ELSE "Lift the inspection latch after testing the transfer drum.")
  (UP TO MD-X-COUNTER-LANDING IF MD-X-HEIGHTS-OPEN ELSE "The gate dog still holds the line-walk shortcut shut.")>
@@ -189,54 +181,54 @@
 ;"River route."
 <ROOM MD-X-TIDE-ARCADE (IN ROOMS)
  (DESC "Tide Arcade") (FLAGS RLANDBIT ONBIT)
- (LDESC "At the bottom of the stairs, arch bricks hold the last of the day's warmth. A chain ticks against a mooring bollard every time the river lifts. Paths lead east to Net Loft; north to Drowned Reading Room; up to the river stairs.")
+ (ACTION MD-X-TIDE-ARCADE-LOOK-F)
  (EAST TO MD-X-NET-LOFT)
  (NORTH TO MD-X-DROWNED-READING-ROOM)
  (UP TO MD-RIVER-STAIRS)>
 
 <ROOM MD-X-NET-LOFT (IN ROOMS)
  (DESC "Net Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "Nets dry badly in a room full of river air. Tonight the knot frame and a salt scoop are doing their best. Paths lead west to Tide Arcade; north to Eel Steps.")
+ (ACTION MD-X-NET-LOFT-LOOK-F)
  (WEST TO MD-X-TIDE-ARCADE)
  (NORTH TO MD-X-EEL-STEPS)>
 
 <ROOM MD-X-DROWNED-READING-ROOM (IN ROOMS)
  (DESC "Drowned Reading Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "The reading room used to lend books to people waiting for the ferry. Scratches on a tide slate show what the librarian keeps track of now. Paths lead south to Tide Arcade; east to Eel Steps; north to Ropewalk.")
+ (ACTION MD-X-DROWNED-READING-ROOM-LOOK-F)
  (SOUTH TO MD-X-TIDE-ARCADE)
  (EAST TO MD-X-EEL-STEPS)
  (NORTH TO MD-X-ROPEWALK)>
 
 <ROOM MD-X-EEL-STEPS (IN ROOMS)
  (DESC "Eel Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "Black water climbs the steps in little gulps. Someone bolted a depth pointer and an iron ladder to the wall. Net Loft is south, Drowned Reading Room west and Sluice Kitchen north. A flood-rail walk branches east.")
+ (ACTION MD-X-EEL-STEPS-LOOK-F)
  (SOUTH TO MD-X-NET-LOFT)
  (WEST TO MD-X-DROWNED-READING-ROOM)
  (NORTH TO MD-X-SLUICE-KITCHEN) (EAST TO MD-FLOOD-RAIL)>
 
 <ROOM MD-X-ROPEWALK (IN ROOMS)
  (DESC "Ropewalk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Twine lies in loose curls under a bobbin cradle. Rain blows in far enough to darken one end of a tar mat. Paths lead south to Drowned Reading Room; east to Sluice Kitchen; north to Marker Balcony.")
+ (ACTION MD-X-ROPEWALK-LOOK-F)
  (SOUTH TO MD-X-DROWNED-READING-ROOM)
  (EAST TO MD-X-SLUICE-KITCHEN)
  (NORTH TO MD-X-MARKER-BALCONY)>
 
 <ROOM MD-X-SLUICE-KITCHEN (IN ROOMS)
  (DESC "Sluice Kitchen") (FLAGS RLANDBIT ONBIT)
- (LDESC "The shift ate here before the rains. The tin kettle is still warm; a biscuit tin has been pushed away from the window. Eel Steps is south, Ropewalk west, Pump Walk north. The mason’s stoop leads east on a dry step.")
+ (ACTION MD-X-SLUICE-KITCHEN-LOOK-F)
  (SOUTH TO MD-X-EEL-STEPS)
  (WEST TO MD-X-ROPEWALK)
  (NORTH TO MD-X-PUMP-WALK) (EAST TO MD-MASONS-STOOP)>
 
 <ROOM MD-X-MARKER-BALCONY (IN ROOMS)
  (DESC "Marker Balcony") (FLAGS RLANDBIT ONBIT)
- (LDESC "A painted sight vane cuts a red line through the rain. Beneath it a low clapper hangs inside a wooden sounding box. Paths lead south to Ropewalk; east to Pump Walk.")
+ (ACTION MD-X-MARKER-BALCONY-LOOK-F)
  (SOUTH TO MD-X-ROPEWALK)
  (EAST TO MD-X-PUMP-WALK)>
 
 <ROOM MD-X-PUMP-WALK (IN ROOMS)
  (DESC "Pump Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The last span springs gently under your boots. A red footbolt secures the gate toward the pump store; a wicker basket hangs above the spray. Paths lead south to Sluice Kitchen; west to Marker Balcony. The crossing north leads back to the pump store when open.")
+ (ACTION MD-X-PUMP-WALK-LOOK-F)
  (SOUTH TO MD-X-SLUICE-KITCHEN)
  (WEST TO MD-X-MARKER-BALCONY)
  (NORTH TO MD-PUMP-STORE IF MD-X-RIVER-OPEN ELSE "The red footbolt still holds the pump walk.")>
@@ -244,54 +236,54 @@
 ;"Clinic route."
 <ROOM MD-X-RAIN-PORCH (IN ROOMS)
  (DESC "Rain Porch") (FLAGS RLANDBIT ONBIT)
- (LDESC "Boot marks lead under the porch instead of into the rain. A dosing bowl and a boot scraper have both caught more water than intended. Paths lead east to Night Pharmacy; north to Children's Hall; west to the ambulance bay.")
+ (ACTION MD-X-RAIN-PORCH-LOOK-F)
  (EAST TO MD-X-NIGHT-PHARMACY)
  (NORTH TO MD-X-CHILDRENS-HALL)
  (WEST TO MD-AMBULANCE-BAY)>
 
 <ROOM MD-X-NIGHT-PHARMACY (IN ROOMS)
  (DESC "Night Pharmacy") (FLAGS RLANDBIT ONBIT)
- (LDESC "The room behind the shutters is brighter than the street. A supply stamp sits beside a box of sealed orders. Paths lead west to Rain Porch; north to Toy Repair Room.")
+ (ACTION MD-X-NIGHT-PHARMACY-LOOK-F)
  (WEST TO MD-X-RAIN-PORCH)
  (NORTH TO MD-X-TOY-REPAIR-ROOM)>
 
 <ROOM MD-X-CHILDRENS-HALL (IN ROOMS)
  (DESC "Children's Hall") (FLAGS RLANDBIT ONBIT)
- (LDESC "Someone painted the height marks low enough for children to compare. A call button sits below the shortest mark. Paths lead south to Rain Porch; east to Toy Repair Room; north to Quiet Stair.")
+ (ACTION MD-X-CHILDRENS-HALL-LOOK-F)
  (SOUTH TO MD-X-RAIN-PORCH)
  (EAST TO MD-X-TOY-REPAIR-ROOM)
  (NORTH TO MD-X-QUIET-STAIR)>
 
 <ROOM MD-X-TOY-REPAIR-ROOM (IN ROOMS)
  (DESC "Toy Repair Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Broken playthings come here instead of the bin. A wooden tram and a spring tin stand side by side on a clean patch of bench. Night Pharmacy is south, Children's Hall west, Recovery Nook north, and the peg landing east.")
+ (ACTION MD-X-TOY-REPAIR-ROOM-LOOK-F)
  (SOUTH TO MD-X-NIGHT-PHARMACY)
  (WEST TO MD-X-CHILDRENS-HALL)
  (NORTH TO MD-X-RECOVERY-NOOK) (EAST TO MD-PEG-LANDING)>
 
 <ROOM MD-X-QUIET-STAIR (IN ROOMS)
  (DESC "Quiet Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "The stair holds one long breath between the busy floors. An evacuation plan is fixed beneath a hooded lamp. Paths lead south to Children's Hall; east to Recovery Nook; north to Boiler Walk.")
+ (ACTION MD-X-QUIET-STAIR-LOOK-F)
  (SOUTH TO MD-X-CHILDRENS-HALL)
  (EAST TO MD-X-RECOVERY-NOOK)
  (NORTH TO MD-X-BOILER-WALK)>
 
 <ROOM MD-X-RECOVERY-NOOK (IN ROOMS)
  (DESC "Recovery Nook") (FLAGS RLANDBIT ONBIT)
- (LDESC "The bedroll stand is almost empty. A humming mug sits beside it with the pleasant smell of something that is not disinfectant. Toy Repair Room is south, Quiet Stair west, and the roof annex north. A short stair goes down to the rehearsal landing.")
+ (ACTION MD-X-RECOVERY-NOOK-LOOK-F)
  (SOUTH TO MD-X-TOY-REPAIR-ROOM)
  (WEST TO MD-X-QUIET-STAIR)
  (NORTH TO MD-X-ROOF-ANNEX) (DOWN TO MD-COMMON-LANDING)>
 
 <ROOM MD-X-BOILER-WALK (IN ROOMS)
  (DESC "Boiler Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Hot bricks take the chill off the narrow walk. A spill gong and a pressure ribbon hang where anybody climbing the stairs can reach them. Paths lead south to Quiet Stair; east to Roof Annex.")
+ (ACTION MD-X-BOILER-WALK-LOOK-F)
  (SOUTH TO MD-X-QUIET-STAIR)
  (EAST TO MD-X-ROOF-ANNEX)>
 
 <ROOM MD-X-ROOF-ANNEX (IN ROOMS)
  (DESC "Roof Annex") (FLAGS RLANDBIT ONBIT)
- (LDESC "The annex stands at the back of the roof where the wind is weakest. The roof slider and a folded stretcher wait by the crossing east. Paths lead south to Recovery Nook; west to Boiler Walk. The crossing east leads back to the clinic roof when open.")
+ (ACTION MD-X-ROOF-ANNEX-LOOK-F)
  (SOUTH TO MD-X-RECOVERY-NOOK)
  (WEST TO MD-X-BOILER-WALK)
  (EAST TO MD-CLINIC-ROOF IF MD-X-CLINIC-OPEN ELSE "The roof slider still holds the crossing shut.")>
@@ -299,54 +291,54 @@
 ;"Market route."
 <ROOM MD-X-SIGN-RAIL (IN ROOMS)
  (DESC "Sign Rail") (FLAGS RLANDBIT ONBIT)
- (LDESC "A narrow rail runs above the arcade. The old price wheel and a shop sign still turn when the wind leans on them. Paths lead east to Dyer's Balcony; north to Invoice Bridge; down to the market arcade.")
+ (ACTION MD-X-SIGN-RAIL-LOOK-F)
  (EAST TO MD-X-DYERS-BALCONY)
  (NORTH TO MD-X-INVOICE-BRIDGE)
  (DOWN TO MD-MARKET-ARCADE)>
 
 <ROOM MD-X-DYERS-BALCONY (IN ROOMS)
  (DESC "Dyer's Balcony") (FLAGS RLANDBIT ONBIT)
- (LDESC "The balcony smells like wet wool. Two strips of different colors hang from a dye rack above a cork tray. Paths lead west to Sign Rail; north to Pigeon Eaves.")
+ (ACTION MD-X-DYERS-BALCONY-LOOK-F)
  (WEST TO MD-X-SIGN-RAIL)
  (NORTH TO MD-X-PIGEON-EAVES)>
 
 <ROOM MD-X-INVOICE-BRIDGE (IN ROOMS)
  (DESC "Invoice Bridge") (FLAGS RLANDBIT ONBIT)
- (LDESC "The counting loft used to make people walk its length to settle a bill. A carbon book is chained to a post. Paths lead south to Sign Rail; east to Pigeon Eaves; north to Packing Nursery.")
+ (ACTION MD-X-INVOICE-BRIDGE-LOOK-F)
  (SOUTH TO MD-X-SIGN-RAIL)
  (EAST TO MD-X-PIGEON-EAVES)
  (NORTH TO MD-X-PACKING-NURSERY)>
 
 <ROOM MD-X-PIGEON-EAVES (IN ROOMS)
  (DESC "Pigeon Eaves") (FLAGS RLANDBIT ONBIT)
- (LDESC "The flue ledge has been claimed by birds. A bird bowl is braced against a funny little rain flute. Paths lead south to Dyer's Balcony; west to Invoice Bridge; north to Bakery Flue.")
+ (ACTION MD-X-PIGEON-EAVES-LOOK-F)
  (SOUTH TO MD-X-DYERS-BALCONY)
  (WEST TO MD-X-INVOICE-BRIDGE)
  (NORTH TO MD-X-BAKERY-FLUE)>
 
 <ROOM MD-X-PACKING-NURSERY (IN ROOMS)
  (DESC "Packing Nursery") (FLAGS RLANDBIT ONBIT)
- (LDESC "Small crates lined with paper are stacked where the seedlings used to grow. A seed sieve and a twine reel still have the best light. Paths lead south to Invoice Bridge; east to Bakery Flue; north to Broker's Landing.")
+ (ACTION MD-X-PACKING-NURSERY-LOOK-F)
  (SOUTH TO MD-X-INVOICE-BRIDGE)
  (EAST TO MD-X-BAKERY-FLUE)
  (NORTH TO MD-X-BROKERS-LANDING)>
 
 <ROOM MD-X-BAKERY-FLUE (IN ROOMS)
  (DESC "Bakery Flue") (FLAGS RLANDBIT ONBIT)
- (LDESC "The bakery's old heat lingers up here. A cooling peel sticks out from beneath a brick timer. Paths lead south to Pigeon Eaves; west to Packing Nursery; north to Cold Gallery.")
+ (ACTION MD-X-BAKERY-FLUE-LOOK-F)
  (SOUTH TO MD-X-PIGEON-EAVES)
  (WEST TO MD-X-PACKING-NURSERY)
  (NORTH TO MD-X-COLD-GALLERY)>
 
 <ROOM MD-X-BROKERS-LANDING (IN ROOMS)
  (DESC "Broker's Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two flights meet at the top of the counting loft. On this landing a whistle hangs over an empty fruit barrow. Paths lead south to Packing Nursery; east to Cold Gallery.")
+ (ACTION MD-X-BROKERS-LANDING-LOOK-F)
  (SOUTH TO MD-X-PACKING-NURSERY)
  (EAST TO MD-X-COLD-GALLERY)>
 
 <ROOM MD-X-COLD-GALLERY (IN ROOMS)
  (DESC "Cold Gallery") (FLAGS RLANDBIT ONBIT)
- (LDESC "The cold gallery gets its name from the door, not the wind. A painted catch beside it is reachable above the stack of frost cloth. Paths lead south to Bakery Flue; west to Broker's Landing. The crossing north leads back to the cold store when open.")
+ (ACTION MD-X-COLD-GALLERY-LOOK-F)
  (SOUTH TO MD-X-BAKERY-FLUE)
  (WEST TO MD-X-BROKERS-LANDING)
  (NORTH TO MD-COLD-STORE IF MD-X-MARKET-OPEN ELSE "The painted catch still holds the cold-store crossing.")>
@@ -354,34 +346,34 @@
 ;"Civic route."
 <ROOM MD-X-COVERED-CUT (IN ROOMS)
  (DESC "Covered Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "An old road runs under the footway. A wall chart keeps it from looking abandoned, though the drip can beneath it does its best in the other direction. Paths lead east to Notice Vault; north to Listening Post; up to the footway.")
+ (ACTION MD-X-COVERED-CUT-LOOK-F)
  (EAST TO MD-X-NOTICE-VAULT)
  (NORTH TO MD-X-LISTENING-POST)
  (UP TO MD-FOOTWAY)>
 
 <ROOM MD-X-NOTICE-VAULT (IN ROOMS)
  (DESC "Notice Vault") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water has reached only the first brick inside the vault. A pledge board and a magnifier stand above the mark. Paths lead west to Covered Cut; north to Pocket Garden.")
+ (ACTION MD-X-NOTICE-VAULT-LOOK-F)
  (WEST TO MD-X-COVERED-CUT)
  (NORTH TO MD-X-POCKET-GARDEN)>
 
 <ROOM MD-X-LISTENING-POST (IN ROOMS)
  (DESC "Listening Post") (FLAGS RLANDBIT ONBIT)
- (LDESC "The steps curve under the neighboring road. An ear trumpet and a gauge drum are clamped to opposite walls. Paths lead south to Covered Cut; east to Pocket Garden; north to Tea Corner.")
+ (ACTION MD-X-LISTENING-POST-LOOK-F)
  (SOUTH TO MD-X-COVERED-CUT)
  (EAST TO MD-X-POCKET-GARDEN)
  (NORTH TO MD-X-TEA-CORNER)>
 
 <ROOM MD-X-POCKET-GARDEN (IN ROOMS)
  (DESC "Pocket Garden") (FLAGS RLANDBIT ONBIT)
- (LDESC "Under a rectangle of sky, rain has found a small garden. The stone planter almost hides the colors on a pottery pinwheel. Paths lead south to Notice Vault; west to Listening Post; north to Coat Ramp.")
+ (ACTION MD-X-POCKET-GARDEN-LOOK-F)
  (SOUTH TO MD-X-NOTICE-VAULT)
  (WEST TO MD-X-LISTENING-POST)
  (NORTH TO MD-X-COAT-RAMP)>
 
 <ROOM MD-X-TEA-CORNER (IN ROOMS)
  (DESC "Tea Corner") (FLAGS RLANDBIT ONBIT)
- (LDESC "A dry window alcove makes a passable tea stand. A thermos and a chalk cup are set out for anyone coming off the wet route. Paths lead south to Listening Post; east to Coat Ramp; north to Junction Shelter.")
+ (ACTION MD-X-TEA-CORNER-LOOK-F)
  (SOUTH TO MD-X-LISTENING-POST)
  (EAST TO MD-X-COAT-RAMP)
  (NORTH TO MD-X-JUNCTION-SHELTER)>
@@ -400,66 +392,66 @@
 
 <ROOM MD-DRYING-BRIDGE (IN ROOMS) (DESC "Drying Bridge")
  (FLAGS RLANDBIT ONBIT)
- (LDESC "Narrow boards carry you above the shelter's laundry well. People below hang their coats with the sleeves inside out, so the water drains without running down their wrists. A clothesline sags over the rail. The loft is north; the return nook is west.")
+ (ACTION MD-DRYING-BRIDGE-LOOK-F)
  (NORTH TO MD-SORTING-LOFT)
  (WEST TO MD-RETURN-NOOK)>
 
 <ROOM MD-RETURN-NOOK (IN ROOMS) (DESC "Return Nook")
  (FLAGS RLANDBIT ONBIT)
- (LDESC "The coat hatch has been taken out of the wall so somebody can pass a bundle with both hands. Brass clips hold claims at the height of the opening. The drying bridge is east. The steps go up to the coat ramp.")
+ (ACTION MD-RETURN-NOOK-LOOK-F)
  (EAST TO MD-DRYING-BRIDGE)
  (UP TO MD-X-COAT-RAMP)>
 
 <ROOM MD-X-JUNCTION-SHELTER (IN ROOMS)
  (DESC "Junction Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "The exit bar here is painted yellow, a useful color in the dark. A tally tray stands underneath to catch people's arrival slips. Paths lead south to Tea Corner. The crossing north leads back to the triage when open.")
+ (ACTION MD-X-JUNCTION-SHELTER-LOOK-F)
  (SOUTH TO MD-X-TEA-CORNER)
  (NORTH TO MD-TRIAGE IF MD-X-CIVIC-OPEN ELSE "The shelter bar is still down.")>
 
 ;"Heights route."
 <ROOM MD-X-BELL-SHELF (IN ROOMS)
  (DESC "Bell Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "The Heights used to rely on sound to carry a warning downhill. Here a peg bell and a baffle fit closely under a roof too low for any crew to stand. Paths lead east to Survey Loft; north to Insulator Maze; down to the heights steps.")
+ (ACTION MD-X-BELL-SHELF-LOOK-F)
  (EAST TO MD-X-SURVEY-LOFT)
  (NORTH TO MD-X-INSULATOR-MAZE)
  (DOWN TO MD-HEIGHTS-STEPS)>
 
 <ROOM MD-X-SURVEY-LOFT (IN ROOMS)
  (DESC "Survey Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "Old stepladders stand in the rafters. A wind prism and a typeset survey tablet sit at the only window that will open. Paths lead west to Bell Shelf; north to Watch Alcove.")
+ (ACTION MD-X-SURVEY-LOFT-LOOK-F)
  (WEST TO MD-X-BELL-SHELF)
  (NORTH TO MD-X-WATCH-ALCOVE)>
 
 <ROOM MD-X-INSULATOR-MAZE (IN ROOMS)
  (DESC "Insulator Maze") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is not much of a maze now. The ceramic comb and spark jar are the only things left in their original places. Paths lead south to Bell Shelf; east to Watch Alcove; north to Lightning Cloister.")
+ (ACTION MD-X-INSULATOR-MAZE-LOOK-F)
  (SOUTH TO MD-X-BELL-SHELF)
  (EAST TO MD-X-WATCH-ALCOVE)
  (NORTH TO MD-X-LIGHTNING-CLOISTER)>
 
 <ROOM MD-X-WATCH-ALCOVE (IN ROOMS)
  (DESC "Watch Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "The watch alcove is deep enough to shelter two people in a squall. A rain chronometer hangs above an upside-down signal cup. Paths lead south to Survey Loft; west to Insulator Maze; north to Siren Landing.")
+ (ACTION MD-X-WATCH-ALCOVE-LOOK-F)
  (SOUTH TO MD-X-SURVEY-LOFT)
  (WEST TO MD-X-INSULATOR-MAZE)
  (NORTH TO MD-X-SIREN-LANDING)>
 
 <ROOM MD-X-LIGHTNING-CLOISTER (IN ROOMS)
  (DESC "Lightning Cloister") (FLAGS RLANDBIT ONBIT)
- (LDESC "A walkway curves deep under the Heights roof. A crack monitor stands inside an old thunder shield. Paths lead south to Insulator Maze; east to Siren Landing; north to Counter Landing.")
+ (ACTION MD-X-LIGHTNING-CLOISTER-LOOK-F)
  (SOUTH TO MD-X-INSULATOR-MAZE)
  (EAST TO MD-X-SIREN-LANDING)
  (NORTH TO MD-X-COUNTER-LANDING)>
 
 <ROOM MD-X-SIREN-LANDING (IN ROOMS)
  (DESC "Siren Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "On the landing, reflections from two roofs cross each other. The watch uses a shutter flag and a tuning reed to tell which is which. Paths lead south to Watch Alcove; west to Lightning Cloister.")
+ (ACTION MD-X-SIREN-LANDING-LOOK-F)
  (SOUTH TO MD-X-WATCH-ALCOVE)
  (WEST TO MD-X-LIGHTNING-CLOISTER)>
 
 <ROOM MD-X-COUNTER-LANDING (IN ROOMS)
  (DESC "Counter Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "This landing shares a wall with the line walk. A gate dog holds its shortcut closed; a spare capstan is stowed where it cannot move. Paths lead south to Lightning Cloister. The crossing down leads back to the line walk when open.")
+ (ACTION MD-X-COUNTER-LANDING-LOOK-F)
  (SOUTH TO MD-X-LIGHTNING-CLOISTER)
  (DOWN TO MD-LINE-WALK IF MD-X-HEIGHTS-OPEN ELSE "The gate dog still holds the line-walk shortcut shut.")>
 
@@ -469,12 +461,6 @@
               (T <MSG-LEAP-IDLE>)>)
        (<AND <VERB? SWIM> <NOT ,PRSO>> <PERFORM ,V?SWIM ,RIVER> <RTRUE>)>>
 
-<ROUTINE DISPATCH-F (RARG)
- <COND (<EQUAL? .RARG ,M-BEG> <ROOM-BEG>)
-       (<EQUAL? .RARG ,M-LOOK>
-        <MSG-DISPATCH-LOOK>
-        <CRLF>)>>
-
 <ROUTINE BRIDGE-F (RARG)
  <COND (<EQUAL? .RARG ,M-BEG> <ROOM-BEG>)
        (<EQUAL? .RARG ,M-ENTER>
@@ -482,150 +468,89 @@
                <ENABLE <QUEUE I-MD-BRIDGE-CALL 3>>)>
         <RFALSE>)
        (<EQUAL? .RARG ,M-LOOK>
-        <MSG-BRIDGE-LOOK-START>
-        <COND (,RESCUED <MSG-BRIDGE-LOOK-RESCUED>)
-              (T <MSG-BRIDGE-LOOK-HANGING>)>
-        <MSG-BRIDGE-STRAP>
-        <MSG-BRIDGE-LOOK-END>
-        <COND (,RESCUED <TELL "You can go down the crew's stair under the bridge." CR>)>
-        <RTRUE>)>>
+        <TELL "Rain lashes the bridge. ">
+        <COND (,RESCUED
+               <TELL CTHE ,STATION " lies " DIR ,P?EAST ". The crew's stair leads " DIR ,P?DOWN ".">)
+              (T <TELL "The wreck cuts off " THE ,STATION " to the " DIR ,P?EAST ". The stair " DIR ,P?DOWN " is closed.">)>
+        <COND (,MD-RELAY <TELL " The river stairs to the " DIR ,P?WEST " are clear.">)>
+        <CRLF> <RTRUE>)>>
 
 <ROUTINE RELAY-F (RARG)
  <COND (<EQUAL? .RARG ,M-BEG> <ROOM-BEG>)
        (<EQUAL? .RARG ,M-LOOK>
-        <MSG-RELAY-LOOK-START>
-        <COND (,DISABLED <MSG-RELAY-LOOK-DRONE-DOWN>)
-              (T <MSG-RELAY-LOOK-DRONE-UP>)>
-        <TELL "A hinged inspection lamp juts out beside the door. A maintenance passage leads south to the lower hoist landing. ">
-        <COND (,BOOSTED <MSG-RELAY-LOOK-KIT-EMPTY>)
-              (T <MSG-RELAY-LOOK-KIT-FULL>)>)>>
+        <TELL CA ,CONSOLE " lights the concrete hall. " CA ,MD-INSPECTION-LAMP " and " A ,SUPPLIES " flank the bridge door " DIR ,P?WEST ". A passage runs " DIR ,P?SOUTH " to the hoist.">
+        <COND (,MD-CLEAR <TELL " Stairs lead " DIR ,P?UP " to the feeder.">)
+              (T <TELL " A gate blocks the stairs " DIR ,P?UP ".">)>
+        <CRLF> <RTRUE>)>>
 
 <ROUTINE MD-FERRY-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "The river sucks at the ferry landing. The ferry line rises and falls at your feet. ">
-        <COND (,MD-FERRY <TELL "The boat is empty. Inez made it ashore. ">)
-              (,MD-LINE <TELL "The hooked line holds the boat alongside. The deckhand is within reach. ">)
-              (T <TELL "A deckhand stands on the ferry, close enough for you to hear her boots scrape. ">)>
-        <COND (,MD-PLATFORM <TELL "The platform leads south to the floodgate yard. ">)
-              (T <TELL "The platform south to the floodgate yard is still down. ">)>
-        <TELL "The signal cabin is west." CR> <RTRUE>)>>
+        <TELL CTHE ,MD-FERRY-LINE " rises and falls at your feet. ">
+        <COND (,MD-FERRY <TELL "The boat is empty. ">)
+              (,MD-LINE <TELL "The line holds " THE ,MD-DECKHAND "'s ferry alongside. ">)
+              (T <TELL CA ,MD-DECKHAND " is stranded aboard. ">)>
+        <TELL "The signal cabin is " DIR ,P?WEST ".">
+        <COND (,MD-PLATFORM <TELL " The platform leads " DIR ,P?SOUTH " to the floodgate yard.">)
+              (T <TELL " The platform " DIR ,P?SOUTH " sits too low to cross.">)>
+        <CRLF>)>>
 
 <ROUTINE MD-TRIAGE-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "Three streets meet where an ambulance used to turn. The incident board stands in the middle. The clinic is north, the market west and the footway east. ">
-        <TELL "A barred shelter entrance is south. ">
-        <COND (,MD-ROOFS <TELL "Both roofs have called in. The Heights steps are open.">)
-              (T <TELL "The steps up to the Heights are waiting for reports from both roofs.">)>
-        <CRLF> <RTRUE>)>>
+        <TELL CA ,MD-INCIDENT-BOARD " faces the clinic " DIR ,P?NORTH ". The market awnings start " DIR ,P?WEST ", opposite the footway " DIR ,P?EAST ".">
+        <COND (,MD-X-CIVIC-OPEN <TELL " The shelter opens " DIR ,P?SOUTH ".">)
+              (T <TELL " A bar shuts the shelter off to the " DIR ,P?SOUTH ".">)>
+        <COND (,MD-ROOFS <TELL " Steps run " DIR ,P?UP " to the Heights.">)
+              (T <TELL " The Heights steps " DIR ,P?UP " are closed.">)>
+        <CRLF>)>>
 
 <ROUTINE MD-BAY-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "The clinic bay has an intercom and a hand pump. ">
-        <COND (,MD-RAMP <TELL "The raised receiving ramp is open to the north. ">)
-              (<EQUAL? ,MD-CREW 1> <TELL "Inez is waiting to hear from the intercom before her crew lifts the ramp north. ">)
-              (T <TELL "The receiving ramp to the north is still down. ">)>
-        <TELL "Triage Junction is south. The rain porch is east." CR> <RTRUE>)>>
+        <TELL CA ,MD-INTERCOM " and " A ,MD-HAND-PUMP " flank the receiving ramp " DIR ,P?NORTH>
+        <COND (<NOT ,MD-RAMP> <TELL ", which hangs too low to cross">)>
+        <TELL ". A covered walk runs " DIR ,P?EAST " to Rain Porch. Triage Junction is " DIR ,P?SOUTH "." CR>)>>
 
 <ROUTINE MD-WARD-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "Water creeps across the ward floor. The trolley leaves two tracks through it. ">
-        <COND (,MD-CLINIC <TELL "From the roof stairs you hear Mara handing out blankets. ">)
-              (T <TELL "The patients are waiting beside the trolley. ">)>
-        <TELL "The roof stairs are north and the switch hall south." CR> <RTRUE>)>>
+        <COND (,MD-CLINIC <TELL "Water creeps across the empty ward. ">)
+              (T <TELL CTHE ,MD-PATIENTS " wait beside " THE ,MD-WARD-TROLLEY " as water creeps across the ward. ">)>
+        <TELL "The roof stairs are " DIR ,P?NORTH " and the switch hall " DIR ,P?SOUTH "." CR> <RTRUE>)>>
 
 <ROUTINE MD-COURT-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <COND (,MD-CART <TELL "The market cart is pulled aside and the stock passage is clear to the north. ">)
-              (<EQUAL? ,MD-CREW 2> <TELL "Inez's crew is bracing the market cart, ready for you to pull its brake. The stock passage beyond it is north. ">)
-              (T <TELL "The loaded market cart blocks the stock passage north. Its brake handle is within reach. ">)>
-        <TELL "The tool stall is west and the arcade south." CR> <RTRUE>)>>
+        <COND (,MD-CART <TELL CTHE ,MD-MARKET-CART " is clear of Stock Passage " DIR ,P?NORTH ". ">)
+              (T <TELL CTHE ,MD-MARKET-CART " blocks Stock Passage " DIR ,P?NORTH ". ">)>
+        <TELL "The tool stall is " DIR ,P?WEST " and the arcade " DIR ,P?SOUTH "." CR> <RTRUE>)>>
 
 <ROUTINE MD-MARKET-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <COND (,MD-MARKET <TELL "The high row of stalls is empty. Tomas is counting people on the roof. ">)
-              (T <TELL "The stallholders call to each other from the high row. The rescue bench is below them. ">)>
-        <TELL "The cold store is west, the market roof north and the stock passage south." CR> <RTRUE>)>>
-
-<ROUTINE MD-BOOSTER-LOOK-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "The booster mount is at eye level. ">
-        <COND (,MD-LINK <TELL "The clinic link is seated in the mount. A steady light shines around its edges. ">)
-              (T <TELL "Someone has rubbed a clean circle around the empty socket. ">)>
-        <TELL "The accumulator hall is north, the lookout east and the steps south." CR> <RTRUE>)>>
-
-<ROUTINE MD-ACCUMULATOR-LOOK-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "The buffer socket casts a pool of warm light. ">
-        <COND (,MD-BUFFER <TELL "The installed cell keeps it steady through the gusts. ">)
-              (T <TELL "It goes dark whenever a gust hits the roof. ">)>
-        <TELL "The lookout is north and the booster gallery south." CR> <RTRUE>)>>
+        <COND (,MD-MARKET <TELL "The high stalls are empty above " THE ,MD-RESCUE-BENCH ". ">)
+              (T <TELL "Stallholders call from the high stalls above " THE ,MD-RESCUE-BENCH ". ">)>
+        <TELL "The cold store is " DIR ,P?WEST ", the roof " DIR ,P?NORTH " and the stock passage " DIR ,P?SOUTH "." CR> <RTRUE>)>>
 
 <ROUTINE MD-FEEDER-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "You can see the relay station below your feet. The feeder handset is marked for the city call. The line walk is west. ">
-        <COND (,MD-CLEAR <TELL "The steps down to the relay are open.">)
-              (T <TELL "Use the handset to clear the steps down to the relay.">)>
+        <TELL CA ,MD-FEEDER-HANDSET " hangs above the relay steps. Line Walk is " DIR ,P?WEST ". ">
+        <COND (,MD-CLEAR <TELL "The steps " DIR ,P?DOWN " to the relay are open.">)
+              (T <TELL "The relay steps " DIR ,P?DOWN " are closed.">)>
         <CRLF> <RTRUE>)>>
 
 <ROUTINE MD-STOCK-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <COND (,MD-AWNING <TELL "The awning strap is tied back. The wind passes over the stock passage. ">)
-              (T <TELL "A loose awning strap snaps over the stock passage. Each slap sounds like somebody calling your name. ">)>
-        <TELL "The market hall is north and the service court south." CR> <RTRUE>)>>
-
-<ROUTINE MSG-DISPATCH-LOOK ()
- <TELL "In Meridian's emergency dispatch office, a fresh red pencil mark on the duty board circles the bridge. Every other building you can see through the window is dark. The street door leads north to Meridian Bridge.">>
-
-<ROUTINE MSG-BRIDGE-LOOK-START ()
- <TELL "You are on Meridian Bridge, in the full force of the rain. ">>
-
-<ROUTINE MSG-BRIDGE-LOOK-RESCUED ()
- <TELL "The empty tram still hangs through the broken rails from its overhead cable, but its passengers are safe with the rescue crew below. The relay station stands at the east end of the bridge, its door forced open, and the way east is clear.">>
-
-<ROUTINE MSG-BRIDGE-LOOK-HANGING ()
- <TELL "The front carriage of a tram hangs through the broken rails. ">
- <COND (<MD-STRAP-TAUT?> <TELL "The cable is no longer jerking. ">)
-       (T <TELL "Every time it swings, the overhead cable pulls a little straighter. ">)>
- <TELL "Faces crowd the high end of the tram. Far below, the rescue crew holds a net over the river. Their chief keeps looking from the overhead cable to the rails. The relay station stands at the east end of the bridge, but the passengers come first.">>
-
-<ROUTINE MSG-BRIDGE-STRAP ()
- <COND (<MD-STRAP-TAUT?>
-        <TELL " The orange strap holds the tram steady.">)
-       (<AND <NOT ,RESCUED> <IN? ,MD-RESCUE-STRAP ,BRIDGE>>
-        <TELL " A bright orange rescue strap lies by the nearest rail.">)>>
-
-<ROUTINE MSG-BRIDGE-LOOK-END ()
- <COND (,MD-RELAY <TELL " The river stairs are open to the west.">)>
- <TELL " Dispatch is back to the south." CR>>
-
-<ROUTINE MSG-RELAY-LOOK-START ()
- <TELL "You are inside the relay station, a concrete hall warm enough to fog your wet sleeves. The relay console at the far end is lit brighter than anything left on the skyline. ">>
-
-<ROUTINE MSG-RELAY-LOOK-DRONE-DOWN ()
- <TELL "The guard drone lies dark on the floor in front of it. ">>
-
-<ROUTINE MSG-RELAY-LOOK-DRONE-UP ()
- <COND (<MD-DRONE-WATCHING-WALL?>
-        <TELL "At the far wall, the guard drone sweeps its red eye across an oval of light. ">)
-       (T <TELL "A guard drone hovers in front of it, its red eye following you. ">)>>
-
-<ROUTINE MSG-RELAY-LOOK-KIT-EMPTY ()
- <TELL "The emergency kit hangs open and empty beside the door, which leads back west to the bridge." CR>>
-
-<ROUTINE MSG-RELAY-LOOK-KIT-FULL ()
- <TELL "An emergency kit is clipped to the wall beside the door, which leads back west to the bridge." CR>>
+        <COND (,MD-AWNING <TELL CTHE ,MD-AWNING-STRAP " is tied back. ">)
+              (T <TELL CA ,MD-AWNING-STRAP " snaps in the wind. ">)>
+        <TELL "The market hall is " DIR ,P?NORTH " and the service court " DIR ,P?SOUTH "." CR> <RTRUE>)>>
 
 <ROUTINE MD-COAT-RAMP-F (CTX)
  <COND (<EQUAL? .CTX ,M-ENTER> <MD-ARM-COAT-VOICES> <RFALSE>)
        (<EQUAL? .CTX ,M-LOOK>
-        <TELL "Coats hang where the ramp draws a little warm air. A tag rail and a drip rug keep things in order, more or less.">
-        <COND (,MD-DRIP-RUG-UP <TELL " The clipped-back rug leaves the warm grille clear.">)>
-        <TELL " Paths lead south to Pocket Garden; west to Tea Corner. The Sorting Loft is east, and steps lead down to the Return Nook." CR>)>>
+        <TELL "Coats hang above " A ,MD-X-TAGS " and " A ,MD-X-RUG ".">
+        <COND (,MD-DRIP-RUG-UP <TELL " " CTHE ,MD-DRYING-GRILLE " is exposed.">)>
+        <TELL " Pocket Garden is " DIR ,P?SOUTH ", Tea Corner " DIR ,P?WEST ", Sorting Loft " DIR ,P?EAST " and Return Nook " DIR ,P?DOWN "." CR>)>>
 
 <ROUTINE MD-SORTING-LOFT-F (CTX)
  <COND (<EQUAL? .CTX ,M-ENTER> <MD-ARM-COAT-VOICES> <RFALSE>)
        (<EQUAL? .CTX ,M-LOOK>
-        <TELL "A slanted sorting table would shed everything onto the floor if Jude did not keep the hooks at the bottom. He will talk while he sorts. The coat ramp is west and the drying bridge is south." CR>)>>
+        <TELL "A slanted sorting table catches the light beside " THE ,MD-SORTING-HOOKS ". Coat Ramp is " DIR ,P?WEST " and Drying Bridge " DIR ,P?SOUTH "." CR>)>>
 
 ;"The old inspection hoist is a real moving place, not a second parser."
 <ROOM MD-CRADLE-FOOT (IN ROOMS) (DESC "Lower Hoist Landing") (FLAGS RLANDBIT ONBIT)
@@ -635,15 +560,15 @@
 
 <ROOM MD-PIN-LOCKER (IN ROOMS) (DESC "Pin Locker") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-CRADLE-FOOT) (DOWN TO MD-CABLE-WELL)
- (LDESC "Three pins are painted on the backboard for apprentices to remember their sizes. One pin hangs in front of its own outline. The lower landing is west; a ladder goes down to the cable well.")>
+ (ACTION MD-PIN-LOCKER-LOOK-F)>
 
 <ROOM MD-CABLE-WELL (IN ROOMS) (DESC "Cable Well") (FLAGS RLANDBIT ONBIT)
  (UP TO MD-CRADLE-FOOT) (NE TO MD-PIN-LOCKER) (WEST TO MD-HOIST-STAIR)
- (LDESC "The floor is just wide enough for the old grease marks that lead away from the sheave. A brass sight mark is cut into its guard. The lower landing is up, the pin locker northeast, and a narrow foot stair goes west.")>
+ (ACTION MD-CABLE-WELL-LOOK-F)>
 
 <ROOM MD-HOIST-STAIR (IN ROOMS) (DESC "Counterweight Stair") (FLAGS RLANDBIT ONBIT)
  (EAST TO MD-CABLE-WELL) (UP TO MD-SIGHT-SHELF)
- (LDESC "The stairs turn around a slot deep enough to hide the counterweight. A short handrail warms under your palm where the painters have worn all the iron smooth. The cable well is east, the sight shelf up.")>
+ (ACTION MD-HOIST-STAIR-LOOK-F)>
 
 <ROOM MD-INSPECTION-CRADLE (IN ROOMS) (DESC "Inspection Cradle") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-CRADLE-FOOT IF MD-CAGE-LOW ELSE "The lower landing is not level with the cradle.")
@@ -658,37 +583,37 @@
 
 <ROOM MD-BEAM-WALK (IN ROOMS) (DESC "Beam Walk") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-CRADLE-HEAD) (NORTH TO MD-SIGNAL-BALCONY)
- (LDESC "There is just room to turn sideways and still see the river past your elbow. A loop of tarred rope holds the outer rail to the beam. The hoist is west; the signal balcony is north.")>
+ (ACTION MD-BEAM-WALK-LOOK-F)>
 
 <ROOM MD-SIGNAL-BALCONY (IN ROOMS) (DESC "Signal Balcony") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MD-BEAM-WALK) (WEST TO MD-SIGHT-SHELF)
- (LDESC "A crack in the wall takes in the wind like a swallow's nest turned inside out. A hand bell hangs above a narrow survey bench. The beam is south, the sight shelf west.")>
+ (ACTION MD-SIGNAL-BALCONY-LOOK-F)>
 
 <ROOM MD-SIGHT-SHELF (IN ROOMS) (DESC "Sight Shelf") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MD-CRADLE-HEAD) (EAST TO MD-SIGNAL-BALCONY) (DOWN TO MD-HOIST-STAIR)
- (LDESC "A low sight plate keeps your eyes level with the cradle track. At the upper landing you can see the whole cage at once. The landing is south, the signal balcony east, and a foot stair winds down around the counterweight.")>
+ (ACTION MD-SIGHT-SHELF-LOOK-F)>
 
 <ROUTINE MD-CRADLE-FOOT-F (CTX)
  <COND (<EQUAL? .CTX ,M-LOOK>
-        <TELL "A call chain curls against the brick, just above the empty line where the cradle comes down.">
-        <COND (,MD-CAGE-LOW <TELL " The cradle stands flush with the landing; you can go in.">)
-              (,MD-CAGE-PHASE <TELL " The hoist is moving somewhere above you.">)>
-        <TELL " The relay is north, the pin locker east and the cable well down." CR>)>>
+        <TELL CA ,MD-LOW-CALL " hangs beside the hoist track.">
+        <COND (,MD-CAGE-LOW <TELL " The cradle is docked; you can go " DIR ,P?IN ".">)
+              (,MD-CAGE-PHASE <TELL " The hoist is moving above you.">)>
+        <TELL " The relay is " DIR ,P?NORTH ", Pin Locker " DIR ,P?EAST " and Cable Well " DIR ,P?DOWN "." CR>)>>
 
 <ROUTINE MD-CRADLE-HEAD-F (CTX)
  <COND (<EQUAL? .CTX ,M-LOOK>
-        <TELL "The hoist track stops a boot's length beyond the return chain.">
-        <COND (,MD-CAGE-HIGH <TELL " The cradle is alongside, and the sill is clear to step in.">)
-              (T <TELL " The slot is empty; there is nothing to step into.">)>
-        <TELL " The beam walk is east and the sight shelf north." CR>)>>
+        <TELL CA ,MD-HIGH-CALL " hangs beside the hoist track.">
+        <COND (,MD-CAGE-HIGH <TELL " The cradle is docked; you can go " DIR ,P?IN ".">)
+              (T <TELL " The hoist slot is empty.">)>
+        <TELL " Beam Walk is " DIR ,P?EAST " and Sight Shelf " DIR ,P?NORTH "." CR>)>>
 
 <ROUTINE MD-CRADLE-ROOM-F (CTX)
  <COND (<EQUAL? .CTX ,M-LOOK>
-        <TELL "The cradle is barely wider than your shoulders. A brass keeper beside the tool cup is marked SECURE BEFORE MOVING. Salma keeps one boot over a loose floorboard.">
-        <COND (,MD-CAGE-LOW <TELL " The lower sill is west.">)
-              (,MD-CAGE-HIGH <TELL " The upper sill is east.">)
-              (T <TELL " Both sides are open to moving stone. Neither sill is level with your feet.">)>
-        <TELL " A travel handle is within reach." CR>)>>
+        <TELL "You can reach " THE ,MD-CAGE-KEEPER ", " D ,MD-TOOL-CUP " and " D ,MD-CAGE-CONTROL " from either side of the narrow cradle.">
+        <COND (,MD-CAGE-LOW <TELL " The lower sill is " DIR ,P?WEST ".">)
+              (,MD-CAGE-HIGH <TELL " The upper sill is " DIR ,P?EAST ".">)
+              (T <TELL " Stone slides by on both sides.">)>
+        <CRLF> <RTRUE>)>>
 
 <ROUTINE MD-CRADLE-OUT ()
  <COND (,MD-CAGE-LOW ,MD-CRADLE-FOOT)
@@ -697,42 +622,42 @@
 
 ;"The rehearsal has a quiet way through on either side of the bell bench."
 <ROOM MD-PEG-LANDING (IN ROOMS) (DESC "Peg Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "The row of peg hooks slopes down to child height. Only the lowest one has been worn smooth. The toy workshop is west and the bell bench east.")
+ (ACTION MD-PEG-LANDING-LOOK-F)
  (EAST TO MD-BELL-BENCH) (WEST TO MD-X-TOY-REPAIR-ROOM)>
 
 <ROOM MD-BELL-BENCH (IN ROOMS) (DESC "Bell Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "A vise holds an empty bell mould. Someone has stuffed the jaws with felt so the screw won't shriek. The peg landing is west, the felt cupboard north, the washing alcove east, and the ramp gallery south.")
+ (ACTION MD-BELL-BENCH-LOOK-F)
  (WEST TO MD-PEG-LANDING) (NORTH TO MD-FELT-CUPBOARD)
  (EAST TO MD-ECHO-WASH) (SOUTH TO MD-RAMP-GALLERY)>
 
 <ROOM MD-FELT-CUPBOARD (IN ROOMS) (DESC "Felt Cupboard") (FLAGS RLANDBIT ONBIT)
- (LDESC "Long rolls of grey felt lean in the corner like umbrellas in a school. A cutting board with a crescent notch stands under the smallest roll. The bell bench is south.")
+ (ACTION MD-FELT-CUPBOARD-LOOK-F)
  (SOUTH TO MD-BELL-BENCH)>
 
 <ROOM MD-ECHO-WASH (IN ROOMS) (DESC "Washing Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "The lip of a cracked enamel sink goes right through a painted fish. When water hits it the fish seems to be trying to say something. The bell bench is west and the rehearsal turn south.")
+ (ACTION MD-ECHO-WASH-LOOK-F)
  (WEST TO MD-BELL-BENCH) (SOUTH TO MD-REHEARSAL-TURN)>
 
 <ROOM MD-RAMP-GALLERY (IN ROOMS) (DESC "Ramp Gallery") (FLAGS RLANDBIT ONBIT)
- (LDESC "A ramp with no stairs and no handrail would normally be an odd place to practise leaving. Here, a broad green stripe already points your feet at the turn. The bell bench is north and the turn east.")
+ (ACTION MD-RAMP-GALLERY-LOOK-F)
  (NORTH TO MD-BELL-BENCH) (EAST TO MD-REHEARSAL-TURN)>
 
 <ROOM MD-REHEARSAL-TURN (IN ROOMS) (DESC "Rehearsal Turn") (FLAGS RLANDBIT ONBIT)
- (LDESC "The green stripe turns behind a heavy curtain. The curtain brushes your sleeve, but a chalk line keeps the route wide enough for two people side by side. The ramp gallery is west, the washing alcove north, and the rehearsal landing south.")
+ (ACTION MD-REHEARSAL-TURN-LOOK-F)
  (WEST TO MD-RAMP-GALLERY) (NORTH TO MD-ECHO-WASH) (SOUTH TO MD-COMMON-LANDING)>
 
 <ROOM MD-COMMON-LANDING (IN ROOMS) (DESC "Rehearsal Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "The handrail ends in a tin bird, just where a small hand would need to let go. A bell hook hangs low beside it. The rehearsal turn is north and the recovery nook is up.")
+ (ACTION MD-COMMON-LANDING-LOOK-F)
  (NORTH TO MD-REHEARSAL-TURN) (UP TO MD-X-RECOVERY-NOOK)>
 
 ;"The wall and drainage route are continuous even if the player follows them on foot."
 <ROOM MD-FLOOD-RAIL (IN ROOMS) (DESC "Flood-Rail Walk") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-X-EEL-STEPS) (EAST TO MD-REACH-GALLERY) (SOUTH TO MD-STICK-RACK)
- (LDESC "The last town rail goes on past the last town lamp. Someone has tied a length of red cord to the safe side, where your hand can find it. Eel Steps is west, the reach gallery east and the stick rack down a shallow step south.")>
+ (ACTION MD-FLOOD-RAIL-LOOK-F)>
 
 <ROOM MD-STICK-RACK (IN ROOMS) (DESC "Stick Rack") (FLAGS RLANDBIT ONBIT)
  (NORTH TO MD-FLOOD-RAIL) (EAST TO MD-COUNTERPOOL)
- (LDESC "The rack was made for poles taller than this ceiling. Each hole is high on one side and low on the other, so the poles can be slid in like letters. Flood-Rail Walk is north and the counterpool steps east.")>
+ (ACTION MD-STICK-RACK-LOOK-F)>
 
 <ROOM MD-REACH-GALLERY (IN ROOMS) (DESC "Reach Gallery") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-FLOOD-RAIL) (SOUTH TO MD-COUNTERPOOL) (NORTH TO MD-MASONS-STOOP)
@@ -740,34 +665,34 @@
 
 <ROOM MD-COUNTERPOOL (IN ROOMS) (DESC "Counterpool Steps") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-STICK-RACK) (NORTH TO MD-REACH-GALLERY) (SOUTH TO MD-BASKET-PIER)
- (LDESC "A backflow under the steps travels in the opposite direction from the main river. Old leaves turn the corner one by one. The gallery is north, the stick rack west, and a basket pier a little lower south.")>
+ (ACTION MD-COUNTERPOOL-LOOK-F)>
 
 <ROOM MD-BASKET-PIER (IN ROOMS) (DESC "Basket Pier") (FLAGS RLANDBIT ONBIT)
  (NORTH TO MD-COUNTERPOOL) (EAST TO MD-SILT-GARDEN)
- (LDESC "A wire basket hangs under the wall's outlet, tied by both its top corners. Its bottom is dry. Steps lead north to the counterpool and east to the silt garden.")>
+ (ACTION MD-BASKET-PIER-LOOK-F)>
 
 <ROOM MD-SILT-GARDEN (IN ROOMS) (DESC "Silt Garden") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-BASKET-PIER) (NORTH TO MD-SIGNAL-APRON)
- (LDESC "The first planters on this street were old boots. Now they hold only coarse silt and a single onion shoot. The pier is west; the ground rises a little toward the signal apron north.")>
+ (ACTION MD-SILT-GARDEN-LOOK-F)>
 
 <ROOM MD-SIGNAL-APRON (IN ROOMS) (DESC "Signal Apron") (FLAGS RLANDBIT ONBIT)
  (GLOBAL MD-TURN-GATE)
  (SOUTH TO MD-SILT-GARDEN)
  (NORTH TO MD-TURN-ARCH IF MD-LOW-WALK-OPEN ELSE "The turn gate is latched from the far side. Use the signal arm to tell the warden someone is here.")
- (LDESC "A shoulder-high signal arm bends out over a white pier stone. The silt garden is south; north, through the turn gate, you can see the old arch.")>
+ (ACTION MD-SIGNAL-APRON-LOOK-F)>
 
 <ROOM MD-TURN-ARCH (IN ROOMS) (DESC "Turn Arch") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-MASONS-STOOP)
  (SOUTH TO MD-SIGNAL-APRON IF MD-LOW-WALK-OPEN ELSE "The warden has left the gate latched for now. The mason's stoop is west.")
- (LDESC "The old arch narrows enough for one person to keep a hand on either side. On the south side a turn gate holds the higher path. The mason's stoop is west.")>
+ (ACTION MD-TURN-ARCH-LOOK-F)>
 
 <ROOM MD-MASONS-STOOP (IN ROOMS) (DESC "Mason's Stoop") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-X-SLUICE-KITCHEN) (SOUTH TO MD-REACH-GALLERY) (EAST TO MD-TURN-ARCH)
- (LDESC "The mason set his last stone thumbprint-high, right where a person rounds the corner. From here, the reach gallery is south, the old turn arch east and Sluice Kitchen west.")>
+ (ACTION MD-MASONS-STOOP-LOOK-F)>
 
 <ROUTINE MD-REACH-GALLERY-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "The outer wall cuts the rain in two: straight rain on this side, pale spray beyond it. The rail keeps you above the main current. Flood-Rail Walk is west, the counterpool south and the mason's stoop north." CR>
+        <TELL "The wall cuts the rain in two. Spray hangs beyond the reach rail. Flood-Rail Walk is " DIR ,P?WEST ", Counterpool Steps " DIR ,P?SOUTH " and Mason's Stoop " DIR ,P?NORTH "." CR>
         <RTRUE>)
        (<EQUAL? .CONTEXT ,M-ENTER>
         <MD-START-DRIFT> <RFALSE>)>>
@@ -775,12 +700,12 @@
 ;"The dry way below the bridge. It never bypasses clearing the relay."
 <ROOM MD-FOIL-LANDING (IN ROOMS) (DESC "Foil Landing") (FLAGS RLANDBIT ONBIT)
  (UP TO BRIDGE) (EAST TO MD-HANDOVER-PORCH)
- (LDESC "Here the storm is mostly a sound over your head. A used square of foil is tucked under the lowest rung so it won't blow away. The bridge is up; the handover porch is east.")>
+ (ACTION MD-FOIL-LANDING-LOOK-F)>
 
 <ROOM MD-HANDOVER-PORCH (IN ROOMS) (DESC "Handover Porch") (FLAGS RLANDBIT ONBIT)
  (GLOBAL DISTANT-TRAM)
  (WEST TO MD-FOIL-LANDING) (NORTH TO MD-COT-ROOM) (SOUTH TO MD-SILL-BALCONY)
- (LDESC "One side of the porch has been used for names, the other for wet coats. Someone has wiped the chalk clean for whoever comes after you. The cot room is north, the sill balcony south and Foil Landing west.")>
+ (ACTION MD-HANDOVER-PORCH-LOOK-F)>
 
 <ROOM MD-COT-ROOM (IN ROOMS) (DESC "Cot Room") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-WOOL-STORE) (EAST TO MD-PUMP-SHELF) (SOUTH TO MD-HANDOVER-PORCH)
@@ -788,41 +713,41 @@
 
 <ROOM MD-WOOL-STORE (IN ROOMS) (DESC "Wool Store") (FLAGS RLANDBIT ONBIT)
  (EAST TO MD-COT-ROOM) (NORTH TO MD-NARROW-STEPS)
- (LDESC "Blankets are folded with their rough edges in so a stranger can pull one out without sorting the pile. The cot room is east. Narrow steps rise toward the old knee wall north.")>
+ (ACTION MD-WOOL-STORE-LOOK-F)>
 
 <ROOM MD-NARROW-STEPS (IN ROOMS) (DESC "Narrow Steps") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MD-WOOL-STORE) (SE TO MD-PUMP-SHELF) (NORTH TO MD-TRESTLE-NOOK)
- (LDESC "In the narrowest spot, a pair of white shoeprints faces both ways. Someone has made a place to turn around. Wool Store is south, the pump shelf southeast and the trestle nook north.")>
+ (ACTION MD-NARROW-STEPS-LOOK-F)>
 
 <ROOM MD-PUMP-SHELF (IN ROOMS) (DESC "Pump Shelf") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-COT-ROOM) (NW TO MD-NARROW-STEPS)
  (NORTH TO MD-VALVE-PORCH)
- (LDESC "The pump is built into the underside of the bridge here. Beside it is half a pencil tied to a grease card. The cot room is west, the narrow steps northwest and the valve porch north.")>
+ (ACTION MD-PUMP-SHELF-LOOK-F)>
 
 <ROOM MD-SILL-BALCONY (IN ROOMS) (DESC "Sill Balcony") (FLAGS RLANDBIT ONBIT)
  (NORTH TO MD-HANDOVER-PORCH) (EAST TO MD-REFLECTION-RUN)
- (LDESC "The line of the old wall is low enough for a child to see over. A bright square has been fastened where a hand would touch first. Handover Porch is north and the reflection run east.")>
+ (ACTION MD-SILL-BALCONY-LOOK-F)>
 
 <ROOM MD-REFLECTION-RUN (IN ROOMS) (DESC "Reflection Run") (FLAGS RLANDBIT ONBIT)
  (WEST TO MD-SILL-BALCONY) (NORTH TO MD-CANVAS-WALL)
- (LDESC "Water throws bands of light onto the underside of the span. As you walk they break on a slate set flat against the wall. The sill balcony is west; the canvas wall begins north.")>
+ (ACTION MD-REFLECTION-RUN-LOOK-F)>
 
 <ROOM MD-CANVAS-WALL (IN ROOMS) (DESC "Canvas Wall") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MD-REFLECTION-RUN) (WEST TO MD-VALVE-PORCH) (NW TO MD-BOOT-END)
- (LDESC "A hanging canvas takes some of the wind out of the passage. You can see someone thought to sew a high handhold and then came back to sew a low one. The valve porch is west, the reflection run south and Boot End northwest.")>
+ (ACTION MD-CANVAS-WALL-LOOK-F)>
 
 <ROOM MD-VALVE-PORCH (IN ROOMS) (DESC "Valve Porch") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MD-PUMP-SHELF) (EAST TO MD-CANVAS-WALL) (NORTH TO MD-BOOT-END)
- (LDESC "The lower valve has spent its life in one position. Someone painted the stem white to be sure it stayed there. The pump shelf is south, the canvas wall east and Boot End north.")>
+ (ACTION MD-VALVE-PORCH-LOOK-F)>
 
 <ROOM MD-BOOT-END (IN ROOMS) (DESC "Boot End") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MD-VALVE-PORCH) (SE TO MD-CANVAS-WALL) (WEST TO MD-TRESTLE-NOOK)
  (EAST TO MD-HANDWHEEL-ARCH)
- (LDESC "Many pairs of boots have left wet outlines on the boards. A single dry print shows where someone stopped just before the low doorway. The valve porch is south, the canvas wall southeast, the trestle nook west and the handwheel arch east.")>
+ (ACTION MD-BOOT-END-LOOK-F)>
 
 <ROOM MD-TRESTLE-NOOK (IN ROOMS) (DESC "Trestle Nook") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MD-NARROW-STEPS) (EAST TO MD-BOOT-END)
- (LDESC "One of the bridge legs divides the room neatly in two; the bench has room on both sides. Here the water under the span sounds farther away than it is. Narrow Steps is south and Boot End east.")>
+ (ACTION MD-TRESTLE-NOOK-LOOK-F)>
 
 <ROOM MD-HANDWHEEL-ARCH (IN ROOMS) (DESC "Handwheel Arch") (FLAGS RLANDBIT ONBIT)
  (GLOBAL DISTANT-TRAM)
@@ -832,17 +757,391 @@
 
 <ROUTINE MD-HANDWHEEL-LOOK-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <COND (,MD-UNDERBRIDGE-OPEN
-               <TELL "The underbridge door is held open against the wall. Through it you can see the river stairs northwest. ">)
-              (T <TELL "A barred door keeps the route closed toward River Stairs northwest. ">)>
-        <TELL "A square stem comes through at knee height, in a circle someone scrubbed with a rag. Boot End is west." CR>
-        <RTRUE>)>>
+        <TELL CA ,MD-DOOR-STEM " projects from " THE ,MD-UNDERBRIDGE-DOOR ". Boot End is " DIR ,P?WEST " and River Stairs " DIR ,P?NW ".">
+        <COND (<NOT ,MD-UNDERBRIDGE-OPEN> <TELL " The door is barred.">)>
+        <CRLF> <RTRUE>)>>
 
 <ROUTINE MD-COT-LOOK-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "A rescue cot stands on old railway casters. In the floor nearby is a recessed hatch. ">
-        <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL> <TELL "The cot is parked across the recess. ">)
-              (T <TELL "The cot is out of the way and you can see all of the recessed hatch. ">)>
-        <COND (<IN? ,WINNER ,MD-RESCUE-COT>
-               <TELL "The canvas takes your weight. You are on the cot, not on the floor. ">)>
-        <TELL "Wool Store is west, the pump shelf east, and the handover porch south." CR> <RTRUE>)>>
+        <COND (<IN? ,WINNER ,MD-RESCUE-COT> <TELL "You are on " THE ,MD-RESCUE-COT ". ">)
+              (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL> <TELL CA ,MD-RESCUE-COT " stands across " A ,MD-SUPPLY-WELL ". ">)
+              (T <TELL CTHE ,MD-RESCUE-COT " stands clear of " THE ,MD-SUPPLY-WELL ". ">)>
+        <TELL "Wool Store is " DIR ,P?WEST ", Pump Shelf " DIR ,P?EAST " and Handover Porch " DIR ,P?SOUTH "." CR> <RTRUE>)>>
+
+;"Room overviews with visible landmarks and object references."
+<ROUTINE MD-RIVER-STAIRS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A paper cup drifts past the lowest step and " THE ,MD-FLOOD-GAUGE ". The bridge is " DIR ,P?EAST ", the quay " DIR ,P?WEST ", the floodgate yard " DIR ,P?NORTH " and the Tide Arcade " DIR ,P?DOWN ". " CTHE ,MD-UNDERBRIDGE-DOOR " is " DIR ,P?SE "." CR>)>>
+
+<ROUTINE MD-FLOOD-YARD-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Wash breaks below " THE ,MD-YARD-WHEEL ".">
+        <COND (,MD-PLATFORM <TELL " The platform leads " DIR ,P?NORTH " to the ferry.">)
+              (T <TELL " The platform " DIR ,P?NORTH " lies below the landing.">)>
+        <TELL " The pump store opens " DIR ,P?WEST ". The river stairs are " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-PUMP-STORE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-PUMP-CHEST " knocks under the quay road. The yard is " DIR ,P?EAST ". The maintenance gate leads " DIR ,P?SOUTH " to Pump Walk." CR>)>>
+
+<ROUTINE MD-SIGNAL-CABIN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The cabin faces two dark districts. " CTHE ,MD-CLINIC-LEVER " and " D ,MD-MARKET-LEVER " stand side by side. The ferry landing is " DIR ,P?EAST " and the quay shelter " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-QUAY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Rain ticks on the shelter roof above " THE ,MD-MANIFEST ". The signal cabin is " DIR ,P?NORTH ", the river stairs " DIR ,P?EAST " and the footway " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-FOOTWAY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The paving tilts beneath " A ,MD-DETOUR-BOARD ". The quay is " DIR ,P?EAST ", the junction " DIR ,P?WEST " and the covered cut " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-RECEIVING-RAMP-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The receiving ramp has room for two stretchers. " CTHE ,MD-RAMP-RAIL " rattles underfoot. The ramp rises " DIR ,P?NORTH " to the switch hall and slopes back " DIR ,P?SOUTH " to the bay." CR>)>>
+
+<ROUTINE MD-SWITCH-HALL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Emergency light falls on " A ,MD-WARD-CARD ". The linen store is " DIR ,P?WEST ", the ward " DIR ,P?NORTH " and the ramp " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-LINEN-STORE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-SUPPLY-CABINET " stands above the clinic linen. The switch hall is " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-CLINIC-STAIRS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-WARD-REPEATER " sits halfway up the stair. Water seeps from the ward to the " DIR ,P?SOUTH ". A draught comes down from the roof to the " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-CLINIC-ROOF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The market roof looks close across the parapet. " CA ,MD-ROOF-PLATE " is bolted to the wall. The stairs lead " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-MARKET-ARCADE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Gusts shake water off the market roofs. " CA ,MD-LOAD-BOARD " hangs at the mouth of the service court to the " DIR ,P?NORTH ". The arcade opens onto the junction to the " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-TOOL-STALL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Under the awning, the tools are dry. Rain spatters the service court to the " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-COLD-STORE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ice is softening around " THE ,MD-BATTERY-LOCKER ". The market hall is " DIR ,P?EAST " and the cold gallery is " DIR ,P?SOUTH " past a painted catch." CR>)>>
+
+<ROUTINE MD-MARKET-ROOF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CTHE ,MD-ROOF-BEACON " offers a little shelter from the wind. The market hall is " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-HEIGHTS-STEPS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The last warm air rises past " A ,MD-CIRCUIT-LEDGER ". The gallery is " DIR ,P?NORTH ", the junction " DIR ,P?DOWN " and Bell Shelf " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-BOOSTER-GALLERY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CTHE ,MD-BOOSTER-MOUNT " is at eye level. To the " DIR ,P?NORTH ", light leaks from Accumulator Hall. The lookout opens to the " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-ACCUMULATOR-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CTHE ,MD-BUFFER-SOCKET " glows in the dark hall. Wind blows in from the lookout to the " DIR ,P?NORTH ". The hall narrows " DIR ,P?SOUTH " toward the booster." CR>)>>
+
+<ROUTINE MD-LOOKOUT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Both district roofs are visible beside " THE ,MD-CROSSOVER-HORN ". Accumulator Hall is " DIR ,P?SOUTH ", Booster Gallery " DIR ,P?WEST " and Transfer House " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-TRANSFER-HOUSE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The floor vibrates beneath " A ,MD-TRANSFER-DRUM ". The lookout is " DIR ,P?SOUTH " and Line Walk " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-LINE-WALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "You are above the bridge approach. " CA ,MD-INSPECTION-LATCH " guards Feeder Landing " DIR ,P?EAST ". Transfer House is " DIR ,P?WEST " and Counter Landing is " DIR ,P?UP " through a hatch." CR>)>>
+
+<ROUTINE MD-X-TIDE-ARCADE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A chain ticks against " A ,MD-X-BOLLARD ". Net Loft is " DIR ,P?EAST ", Drowned Reading Room " DIR ,P?NORTH " and the river stairs " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-X-NET-LOFT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Nets hang above " A ,MD-X-FRAME " and " A ,MD-X-SCOOP ". Tide Arcade is " DIR ,P?WEST " and Eel Steps " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-DROWNED-READING-ROOM-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-SLATE " hangs in the old ferry library. Water laps against the Eel Steps to the " DIR ,P?EAST ". The arcade opens " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-X-EEL-STEPS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Black water climbs the steps below " A ,MD-X-POINTER " and " A ,MD-X-LADDER ". Net Loft is " DIR ,P?SOUTH ", the reading room " DIR ,P?WEST ", Sluice Kitchen " DIR ,P?NORTH " and Flood-Rail Walk " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-X-ROPEWALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Twine curls under " A ,MD-X-CRADLE " beside " A ,MD-X-MAT ". The reading room is " DIR ,P?SOUTH ", the kitchen " DIR ,P?EAST " and Marker Balcony " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-SLUICE-KITCHEN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-KETTLE " and " A ,MD-X-TIN " sit by the window. Eel Steps is " DIR ,P?SOUTH ", Ropewalk " DIR ,P?WEST ", Pump Walk " DIR ,P?NORTH " and Mason's Stoop " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-X-MARKER-BALCONY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-VANE " cuts a red line through the rain. " CA ,MD-X-CLAPPER " hangs below it. The balcony joins Pump Walk to the " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-X-PUMP-WALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The last span springs underfoot. " CA ,MD-X-FOOTBOLT " guards the pump store " DIR ,P?NORTH ". " CA ,MD-X-BASKET " hangs above the spray. The kitchen is " DIR ,P?SOUTH " and Marker Balcony " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-X-RAIN-PORCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Wet boot marks lead past " A ,MD-X-SCRAPER " and " A ,MD-X-BOWL " toward the pharmacy to the " DIR ,P?EAST ". A strip of worn paint leads " DIR ,P?NORTH " into Children's Hall." CR>)>>
+
+<ROUTINE MD-X-NIGHT-PHARMACY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-PHARMSTAMP " sits beside " A ,MD-X-ORDERS ". Rain Porch is " DIR ,P?WEST " and Toy Repair Room " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-CHILDRENS-HALL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-NURSEBUTTON " sits beneath " THE ,MD-X-HEIGHTMARKS ". Rain Porch is " DIR ,P?SOUTH ", Toy Repair Room " DIR ,P?EAST " and Quiet Stair " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-TOY-REPAIR-ROOM-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-TOYTRAM " and " A ,MD-X-SPRINGTIN " share the repair bench. A row of pegs starts " DIR ,P?EAST ". The passage to the " DIR ,P?NORTH " leads to the recovery nook." CR>)>>
+
+<ROUTINE MD-X-QUIET-STAIR-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The stair is quiet between floors. " CA ,MD-X-PLAN " hangs under " A ,MD-X-HOOD ". Children's Hall is " DIR ,P?SOUTH ", Recovery Nook " DIR ,P?EAST " and Boiler Walk " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-RECOVERY-NOOK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-HUMMINGMUG " sits beside " A ,MD-X-BEDROLL ". Toy Repair Room is " DIR ,P?SOUTH ", Quiet Stair " DIR ,P?WEST ", Roof Annex " DIR ,P?NORTH " and Rehearsal Landing " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-X-BOILER-WALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Hot bricks take the chill off the walk. " CA ,MD-X-GONG " hangs by " A ,MD-X-RIBBON ". Quiet Stair is " DIR ,P?SOUTH " and Roof Annex " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-X-ROOF-ANNEX-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The wind drops behind the annex. " CA ,MD-X-SLIDER " and " A ,MD-X-FOLDED " stand by the clinic crossing " DIR ,P?EAST ". Recovery Nook is " DIR ,P?SOUTH " and Boiler Walk " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-X-SIGN-RAIL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CTHE ,MD-X-PRICEWHEEL " and " D ,MD-X-SHOPSIGN " turn in the wind above the arcade. Dyer's Balcony is " DIR ,P?EAST ", Invoice Bridge " DIR ,P?NORTH " and the arcade " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-X-DYERS-BALCONY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Wet wool hangs over " A ,MD-X-CORKTRAY " on " THE ,MD-X-DYERACK ". Sign Rail is " DIR ,P?WEST " and Pigeon Eaves " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-INVOICE-BRIDGE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-CARBONBOOK " is chained to a post. Sign Rail is " DIR ,P?SOUTH ", Pigeon Eaves " DIR ,P?EAST " and Packing Nursery " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-PIGEON-EAVES-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-BIRDBOWL " sits beside " A ,MD-X-FLUTE ". Dyer's Balcony is " DIR ,P?SOUTH ", Invoice Bridge " DIR ,P?WEST " and Bakery Flue " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-PACKING-NURSERY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Small crates surround " A ,MD-X-SIEVE " and " D ,MD-X-REEL ". Invoice Bridge is " DIR ,P?SOUTH ", Bakery Flue " DIR ,P?EAST " and Broker's Landing " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-BAKERY-FLUE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The bakery's heat lingers by " A ,MD-X-PEEL " and " D ,MD-X-TIMER ". Pigeon Eaves is " DIR ,P?SOUTH ", Packing Nursery " DIR ,P?WEST " and Cold Gallery " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-BROKERS-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-WHISTLE " hangs over " A ,MD-X-BARROW ". Cold air spills from the gallery to the " DIR ,P?EAST ". Crates line the way " DIR ,P?SOUTH " to the packing nursery." CR>)>>
+
+<ROUTINE MD-X-COLD-GALLERY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-COLDCATCH " guards the cold store " DIR ,P?NORTH ". Frost cloth is stacked beside it. Bakery Flue is " DIR ,P?SOUTH " and Broker's Landing " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-X-COVERED-CUT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-DRIPCAN " clinks below " A ,MD-X-WALLCHART ". Notice Vault is " DIR ,P?EAST ", Listening Post " DIR ,P?NORTH " and Footway Arch " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-X-NOTICE-VAULT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-PLEDGE " and a magnifier stand above the waterline. Covered Cut is " DIR ,P?WEST " and Pocket Garden " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-LISTENING-POST-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-TRUMPET " and " A ,MD-X-GAUGEDRUM " face each other across the steps. Covered Cut is " DIR ,P?SOUTH ", Pocket Garden " DIR ,P?EAST " and Tea Corner " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-POCKET-GARDEN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Rain falls through a square of sky onto " A ,MD-X-PLANTER " and " A ,MD-X-PINWHEEL ". Notice Vault is " DIR ,P?SOUTH ", Listening Post " DIR ,P?WEST " and Coat Ramp " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-TEA-CORNER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-THERMOS " and " A ,MD-X-CUP " stand in a dry window alcove. Listening Post is " DIR ,P?SOUTH ", Coat Ramp " DIR ,P?EAST " and Junction Shelter " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-DRYING-BRIDGE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-WET-CLOTHESLINE " sags over the shelter's laundry well. Sorting Loft is " DIR ,P?NORTH " and Return Nook " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-RETURN-NOOK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Brass " D ,MD-RETURN-CLIPS " line the old coat hatch. Drying Bridge is " DIR ,P?EAST " and Coat Ramp " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-X-JUNCTION-SHELTER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A yellow " D ,MD-X-SHELTERBAR " guards Triage Junction " DIR ,P?NORTH ". " CA ,MD-X-TALLY " sits below it. Tea Corner is " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-X-BELL-SHELF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-PEGBELL " and " A ,MD-X-BAFFLE " fit under the low roof. Survey Loft is " DIR ,P?EAST ", Insulator Maze " DIR ,P?NORTH " and Heights Steps " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-X-SURVEY-LOFT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-PRISM " and " A ,MD-X-SURVEYTAB " share the window. A low passage runs " DIR ,P?WEST " under the bell shelf. Watch Alcove opens to the " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-INSULATOR-MAZE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-COMB " and " A ,MD-X-SPARKJAR " stand among empty mounts. Bell Shelf is " DIR ,P?SOUTH ", Watch Alcove " DIR ,P?EAST " and Lightning Cloister " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-WATCH-ALCOVE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-CHRONOMETER " hangs above an upside-down " D ,MD-X-SIGNALCUP ". Survey Loft is " DIR ,P?SOUTH ", Insulator Maze " DIR ,P?WEST " and Siren Landing " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-LIGHTNING-CLOISTER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-MONITOR " stands inside " A ,MD-X-SHIELD ". Insulator Maze is " DIR ,P?SOUTH ", Siren Landing " DIR ,P?EAST " and Counter Landing " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-SIREN-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Reflections cross beside " A ,MD-X-SHUTTERFLAG " and " A ,MD-X-REED ". Watch Alcove is " DIR ,P?SOUTH " and Lightning Cloister " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-X-COUNTER-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-CAPSTAN " is stowed beside " THE ,MD-X-DOG ".">
+        <COND (,MD-X-HEIGHTS-OPEN <TELL " The hatch to Line Walk stands open " DIR ,P?DOWN ".">)
+              (T <TELL " " CTHE ,MD-X-DOG " holds the hatch " DIR ,P?DOWN " shut.">)>
+        <TELL " The cloister opens to the " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-PIN-LOCKER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Chalk outlines mark three places on the backboard. The lower landing is " DIR ,P?WEST " and the cable well " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-CABLE-WELL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Old grease marks lead away from the sheave guard. The lower landing is " DIR ,P?UP ", the pin locker " DIR ,P?NE " and the counterweight stair " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-HOIST-STAIR-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A smooth handrail bends around the counterweight slot. Cable Well is " DIR ,P?EAST " and Sight Shelf " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-BEAM-WALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "There is just room to turn sideways by the rope loop. The upper hoist landing is " DIR ,P?WEST " and Signal Balcony " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-SIGNAL-BALCONY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-HOIST-BELL " hangs above a narrow " D ,MD-INSPECTION-BENCH ". Beam Walk is " DIR ,P?SOUTH " and Sight Shelf " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-SIGHT-SHELF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A low " D ,MD-HOIST-SIGHT " faces the cradle track. The upper landing is " DIR ,P?SOUTH ", Signal Balcony " DIR ,P?EAST " and the counterweight stair " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-PEG-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A row of " D ,MD-PEG-HOOKS " slopes down to child height. Toy Repair Room is " DIR ,P?WEST " and Bell Bench " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-BELL-BENCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A vise holds " A ,MD-BELL-MOULD ". Peg Landing is " DIR ,P?WEST ", Felt Cupboard " DIR ,P?NORTH ", Washing Alcove " DIR ,P?EAST " and Ramp Gallery " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-FELT-CUPBOARD-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Grey felt rolls lean above " A ,MD-FELT-CUTTER ". Bell Bench is " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-ECHO-WASH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-ENAMEL-SINK " stands under the dripping pipe. Bell Bench is " DIR ,P?WEST " and Rehearsal Turn " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-RAMP-GALLERY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-GREEN-STRIPE " leads along the ramp. Bell Bench is " DIR ,P?NORTH " and Rehearsal Turn " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-REHEARSAL-TURN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A curtain brushes your sleeve at the turn. Ramp Gallery is " DIR ,P?WEST ", Washing Alcove " DIR ,P?NORTH " and Rehearsal Landing " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-COMMON-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The handrail ends in a tin bird beside a low " D ,MD-REHEARSAL-HOOK ". Rehearsal Turn is " DIR ,P?NORTH " and Recovery Nook " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-FLOOD-RAIL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The last town rail goes past the last town lamp. Red cord marks the inside. Eel Steps is " DIR ,P?WEST ", Reach Gallery " DIR ,P?EAST " and Stick Rack " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-STICK-RACK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The ceiling almost touches the pole rack. Flood-Rail Walk is " DIR ,P?NORTH " and Counterpool Steps " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-COUNTERPOOL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A backflow carries leaves under the steps. Reach Gallery is " DIR ,P?NORTH ", Stick Rack " DIR ,P?WEST " and Basket Pier " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-BASKET-PIER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-SILT-BASKET " hangs under the outlet. Counterpool Steps is " DIR ,P?NORTH " and Silt Garden " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-SILT-GARDEN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "An onion shoot stands in " A ,MD-BOOT-PLANTER ". Basket Pier is " DIR ,P?WEST " and Signal Apron " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-SIGNAL-APRON-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-SIGNAL-ARM " bends over the pier.">
+        <COND (,MD-LOW-WALK-OPEN <TELL " The open gate leads " DIR ,P?NORTH " to Turn Arch.">)
+              (T <TELL " A latched gate cuts off Turn Arch to the " DIR ,P?NORTH ".">)>
+        <TELL " The pier narrows " DIR ,P?SOUTH " toward Silt Garden." CR>)>>
+
+<ROUTINE MD-TURN-ARCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The arch narrows to one shoulder's width. Mason's Stoop is " DIR ,P?WEST " and Signal Apron " DIR ,P?SOUTH " beyond " THE ,MD-TURN-GATE "." CR>)>>
+
+<ROUTINE MD-MASONS-STOOP-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A thumbprint stone marks the turn. Reach Gallery is " DIR ,P?SOUTH ", Turn Arch " DIR ,P?EAST " and Sluice Kitchen " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-FOIL-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "The storm is mostly a sound overhead. " CA ,MD-WARM-FOIL " catches the light. The bridge is " DIR ,P?UP " and Handover Porch " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-HANDOVER-PORCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-HANDOVER-SLATE " hangs beside the wet coats. The cot room opens " DIR ,P?NORTH ". River light spills in from the balcony to the " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-WOOL-STORE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Folded blankets keep the walk clear. Cot Room is " DIR ,P?EAST " and Narrow Steps " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-NARROW-STEPS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "White shoeprints mark the turning place. Wool Store is " DIR ,P?SOUTH ", Pump Shelf " DIR ,P?SE " and Trestle Nook " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-PUMP-SHELF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-GREASE-CARD " hangs beside the pump. The pipe runs " DIR ,P?NORTH " to the valve porch. Light from the cot room reaches you from the " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-SILL-BALCONY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-BALCONY-TILE " marks the low sill. Handover Porch is " DIR ,P?NORTH " and Reflection Run " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-REFLECTION-RUN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Bands of river light break on " A ,MD-RUN-SLATE ". Sill Balcony is " DIR ,P?WEST " and Canvas Wall " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-CANVAS-WALL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A hanging canvas breaks the wind. A " D ,MD-LOW-CANVAS " is sewn into it. Valve Porch is " DIR ,P?WEST ", Reflection Run " DIR ,P?SOUTH " and Boot End " DIR ,P?NW "." CR>)>>
+
+<ROUTINE MD-VALVE-PORCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-WHITE-VALVE " sits under the span. Pump Shelf is " DIR ,P?SOUTH ", Canvas Wall " DIR ,P?EAST " and Boot End " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-BOOT-END-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Wet boot marks surround " A ,MD-DRY-PRINT ". Valve Porch is " DIR ,P?SOUTH ", Canvas Wall " DIR ,P?SE ", Trestle Nook " DIR ,P?WEST " and Handwheel Arch " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-TRESTLE-NOOK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-ROUND-BENCH " straddles a bridge leg. Narrow Steps is " DIR ,P?SOUTH " and Boot End " DIR ,P?EAST "." CR>)>>

@@ -9,7 +9,7 @@
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T> <SETG HERE ,CAUSEWAY> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "You have come home to the tide-house, the old ferry-keeper's house out on the rocks, for the first time in nine winters. Your younger brother Kit promised he would wait for you on the causeway, and tonight he was there, just as he said, his boots ringing on the stones exactly like yours. No one has kept the house since the last ferry was lost. Yet a light is burning in its window." CR CR> <TELL D ,HERE CR>
+ <TELL "You and your brother Kit haven't been back since the last ferry was lost. That was nine winters ago." CR CR> <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <SYNTAX HINT = V-BOOK-HINT>
@@ -45,44 +45,44 @@
 
 <ROUTINE CAUSEWAY-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY>> <MOVE ,EKIT ,CAUSEWAY> <RFALSE>)
-  (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the causeway, a raised stone road across the tidal flats that the sea covers twice a day. Seaweed has dried into the mortar between the stones in little commas, and the water sucks at them on either side.">
- <COND (,LENS-READY <TELL " Only your own boots answer the stones now.">)
-       (T <TELL " Kit walks a pace behind you, close enough to touch.">)>
- <TELL " Ahead to the north stands the tide-house where you grew up, and someone has left a light burning in a house that has never had electricity." " To the west the old slipway steps are still out of the water, and east the ticket footbridge gives against the tide. Between two stones to the south, a tongue of dry pebbles reaches into the channel." CR>)>>
+  (<EQUAL? .RARG ,M-LOOK> <TELL "The sea sucks at both sides of the causeway.">
+ <COND (,LENS-READY <TELL " Only your own boots answer the stones.">)
+       (T <TELL " Kit walks a pace behind you.">)>
+ <TELL " A light burns in the tide-house north." " Dry slipway steps lie west and the footbridge shifts east. Pebbles reach into the channel south." CR>)>>
 
 <ROUTINE HALL-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY> <NOT <IN? ,EKIT ,HALL>>>
         <MOVE ,EKIT ,HALL>
         <TELL "Kit sets his bag beside the bench." CR>
         <RFALSE>)
-  (<EQUAL? .RARG ,M-LOOK> <TELL "This is the waiting hall, where ferry passengers once sat out the weather until the boat came. Rain has blown in through a broken pane and settles in the crease of a long wooden bench.">
- <COND (<IN? ,EKIT ,HALL> <TELL " Your brother Kit stands by the bench, watching rainwater creep toward his bag.">)
-       (T <TELL " Kit's bag is gone, but the bench is dry where it sat.">)>
- <TELL " Stairs lead north and up into the house, and from them comes the sound of a boot being set down very carefully. The cold kitchen is to the west, and the tally office, which smells of vinegar, is to the east. The causeway is back to the south." " The keeper’s half landing is off to the northwest. A model boat on a high bracket marks the pattern alcove to the northeast." CR>)>>
+  (<EQUAL? .RARG ,M-LOOK> <TELL "Rain pools on the waiting bench.">
+ <COND (<IN? ,EKIT ,HALL> <TELL " Kit stands by his bag, watching rainwater creep closer.">)
+       (T <TELL " Kit's bag is gone. The bench is dry where it sat.">)>
+ <TELL " A boot scrapes on the stairs north. The kitchen is west, tally office east, and causeway south." " The keeper's landing is northwest, and a model boat marks the alcove northeast." CR>)>>
 
 <ROUTINE KITCHEN-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In the kitchen, a strip of moonlight crosses the black iron range where there used to be a fire. One small white child's mug sits on the ledge, clean around the lip; the rest of the shelf is furred with dust. The hall, a little warmer, is back to the east." " The dry crock is around the pantry corner to the west." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Moonlight crosses the cold iron range. A child's mug sits on the dusty shelf. The waiting hall is east." " The pantry turns west to the dry crock." CR>)>>
 
 <ROUTINE OFFICE-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the tally office, where the keeper counted every passenger out on the ferry and every passenger back. It smells sharply of vinegar, and the damp has got into everything. An old tally sheet is pinned to a board on the wall, its corners curled with damp. The hall is back to the west." " The message arch in the wire wing is east. A step north leads to the old sight window." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Vinegar hangs in the air. An old tally sheet curls on the wall. The hall is west." " The wire wing opens east at the message arch. A step north reaches the sight window." CR>)>>
 
 <ROUTINE EBB-LANTERN-LANDING-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the landing at the top of the stairs. Drops of water are creeping UP the wall here, one bead at a time, against all sense. A brass signal plate of instructions is screwed to the wall. The stairs go back down to the hall to the south, and a short ladder climbs up to the lantern room." " The old sump steps go into the underfloor works to the east." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Beads of water creep up the wall past a brass signal plate. The stairs descend south to the hall, and a ladder climbs to the lantern room." " Sump steps descend into the works east." CR>)>>
 
 <ROUTINE LANTERN-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the lantern room at the top of the house, a small glass room built to signal the ferry. In the middle stands the great signal lens, and it turns the rain on the windows violet.">
- <COND (<FSET? ,ESHUT ,OPENBIT> <TELL " The narrow shutter in the seaward wall stands open to the wind.">)
-       (T <TELL " A narrow shutter in the seaward wall is shut tight against the sea.">)>
- <COND (,LENS-READY <TELL " The lens holds its beam on one empty place out on the water, for a boat that never came back.">)>
- <TELL " You can climb back down to the landing, and the outside gallery runs off to the east." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The signal lens turns rain on the glass violet.">
+ <COND (<FSET? ,ESHUT ,OPENBIT> <TELL " The seaward shutter stands open.">)
+       (T <TELL " The seaward shutter is shut.">)>
+ <COND (,LENS-READY <TELL " The beam holds on one empty patch of water.">)>
+ <TELL " A ladder descends to the landing. The gallery runs east." CR>)>>
 
 <ROUTINE GALLERY-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the outside gallery, a narrow walkway that runs around the top of the house under a little roof. The wind up here sounds almost homely, like someone humming to themselves in the next room. A brass witness bell hangs just within reach.">
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Wind hums under the gallery roof. A brass witness bell hangs within reach.">
  <COND (,LENS-READY
         <COND (<FSET? ,EBELL ,TOUCHBIT> <TELL " Kit stands beside the bell, his hand off the clapper brake.">)
-              (<FSET? ,EBRAKE ,TOUCHBIT> <TELL " Kit stands beside you instead of looking out to the shore. His hand lies still beside the brake.">)
-              (T <TELL " Beside it stands Kit, his thumb resting on the bell's clapper brake.">)>)>
- <TELL " The lantern room is back to the west." " Farther east, the walk goes past the low witness rail." CR>)>>
+              (<FSET? ,EBRAKE ,TOUCHBIT> <TELL " Kit stands beside you. His hand lies still beside the brake.">)
+              (T <TELL " Kit rests his thumb on the clapper brake.">)>)>
+ <TELL " The lantern room is west." " The gallery continues east past the witness rail." CR>)>>
 
 <ROUTINE EBENCH-F ()
  <COND
@@ -124,7 +124,7 @@
 
 <ROUTINE EMUG-F ()
  <COND
-  (<VERB? EXAMINE SEARCH READ LOOK-UNDER> <SETG MUG-SEEN T> <TELL "The white glaze is chipped where Kit always knocked his teeth on it. Someone has scraped his initials off the side. But under the handle, where no one else would think to look, he scratched them in again himself: K. R." CR>)
+  (<VERB? EXAMINE SEARCH READ LOOK-UNDER> <SETG MUG-SEEN T> <TELL "The white glaze is clean around the lip and chipped where Kit always knocked his teeth on it. Someone has scraped his initials off the side. But under the handle, where no one else would think to look, he scratched them in again himself: K. R." CR>)
   (<VERB? TAKE> <TELL "You lift it, and then set it back exactly on its clean ring. It belongs on that ledge." CR>)
   (<VERB? SMELL> <TELL "Faintly, impossibly, of warm cocoa." CR>)
   (<VERB? RUB> <TELL "The lip is smooth and slightly warm, as if it has only just been put down." CR>)
@@ -244,7 +244,7 @@
 
 <ROUTINE EHOUSE-F ()
  <COND
-  (<VERB? EXAMINE> <TELL "The tide-house stands on its rock at the end of the causeway, tall and narrow, with the glass lantern room on top. One window is lit, a steady yellow light, though no one has kept the house for years." CR>)
+  (<VERB? EXAMINE> <TELL "The tide-house stands on its rock at the end of the causeway, tall and narrow, with the glass lantern room on top. One window is lit, a steady yellow light. No one has kept the house for years, and it has never had electricity." CR>)
   (<VERB? LISTEN> <TELL "From here you can hear nothing but the sea. The light doesn't flicker." CR>)
   (<VERB? THROUGH> <DO-WALK ,P?NORTH> <RTRUE>)
   (<VERB? KNOCK> <TELL "You knock on the windward wall. A shutter somewhere upstairs lifts and drops." CR>)>>
@@ -324,9 +324,9 @@
          (T <SETG EBB-SLIP-1-USED T> <TELL "The drum gives up its half-turn; an empty line looks deliberate until you see how neatly somebody belayed it after the wreck." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-SLIP-1-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The steps have sea grass caught halfway up, although the last launch was in daylight. Rust flakes from the launch drum at their edge. Ways lead west to Brake Canopy and east to Drowned Causeway." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The steps have sea grass caught halfway up, beside a rusting launch drum. Brake Canopy is west, and the drowned causeway lies east." CR>
   <COND (,EBB-SLIP-8-USED <TELL "The opened way runs south to Launch Boundary." CR>)
-        (T <TELL "A closed connecting way runs south toward Launch Boundary." CR>)>
+        (T <TELL "The way south to Launch Boundary is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-SLIP-2-FIX-F ()
  <COND
@@ -384,9 +384,9 @@
          (T <SETG EBB-SLIP-8-USED T> <TELL "The grille slides into the dry wall. A scratch chart shows the launch crossed to the lost berth twice, not once as the official tally says." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-SLIP-8-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The black water is visible between the bars. A sliding grille is the only dry part of the wall. Ways lead south to Wet Chain Room and west to Return Steps." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Black water shows through a sliding grille. The chain room lies south and the return steps west." CR>
   <COND (,EBB-SLIP-8-USED <TELL "The opened way runs north to Slipway Steps." CR>)
-        (T <TELL "A closed connecting way runs north toward Slipway Steps." CR>)>
+        (T <TELL "The way north to Slipway Steps is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-SLIP-9-FIX-F ()
  <COND
@@ -457,7 +457,7 @@
 <ROUTINE EBB-FARE-6-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The wooden counter ticks in a polite, nearly exhausted voice. The way leads west to School Ferry Mooring." CR>
   <COND (,EBB-FARE-4-USED <TELL "The opened way runs north to Ledge at Low Water." CR>)
-        (T <TELL "A closed connecting way runs north toward Ledge at Low Water." CR>)>
+        (T <TELL "The way north to Ledge at Low Water is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-FARE-7-FIX-F ()
  <COND
@@ -484,7 +484,7 @@
 <ROUTINE EBB-FARE-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "From the low-water ledge you can reach a stiff corner of a fare stub pressed between two rocks. Ferry Eaves is up; a low doorstone gives onto the outer channel to the west." CR>
   <COND (,EBB-FARE-4-USED <TELL "The opened way runs south to Keeper's Turnstile." CR>)
-        (T <TELL "A closed connecting way runs south toward Keeper's Turnstile." CR>)>
+        (T <TELL "The way south to Keeper's Turnstile is shut." CR>)>
   <RTRUE>)>>
 
 ; The keeper's quarters
@@ -547,7 +547,7 @@
 <ROUTINE EBB-KEEP-5-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The round hasp gives up a pin of orange light every time it moves in the frame. The way leads down to Common Bed." CR>
   <COND (,EBB-KEEP-8-USED <TELL "The opened way runs north to Keeper's Desk." CR>)
-        (T <TELL "A closed connecting way runs north toward Keeper's Desk." CR>)>
+        (T <TELL "The way north to Keeper's Desk is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-KEEP-6-FIX-F ()
  <COND
@@ -586,7 +586,7 @@
 <ROUTINE EBB-KEEP-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The enameled nameplate catches a rectangle of grey light just past the edge of the desk. The way leads east to Narrow Fire Stair." CR>
   <COND (,EBB-KEEP-8-USED <TELL "The opened way runs south to Round Window Room." CR>)
-        (T <TELL "A closed connecting way runs south toward Round Window Room." CR>)>
+        (T <TELL "The way south to Round Window Room is shut." CR>)>
   <RTRUE>)>>
 
 ; The pantry of first aid
@@ -649,7 +649,7 @@
 <ROUTINE EBB-AID-5-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A brown wrapping lies flat against the dark wood of the cupboard. The way leads east to Towel Niche." CR>
   <COND (,EBB-AID-8-USED <TELL "The opened way runs south to Aid Washroom." CR>)
-        (T <TELL "A closed connecting way runs south toward Aid Washroom." CR>)>
+        (T <TELL "The way south to Aid Washroom is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-AID-6-FIX-F ()
  <COND
@@ -674,9 +674,9 @@
          (T <SETG EBB-AID-8-USED T> <TELL "The basin clicks upright. Under it someone chalked the help roster, and there are three ticks beyond the keeper's name." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-AID-8-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The lifting basin is the one place the house has a tap that looks well used. Ways lead east to Medicine Recess and down to Cupboard of Loans." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A well-used tap hangs over the lifting basin. The medicine recess is east and the cupboard of loans below." CR>
   <COND (,EBB-AID-8-USED <TELL "The opened way runs north to Tissue Cupboard." CR>)
-        (T <TELL "A closed connecting way runs north toward Tissue Cupboard." CR>)>
+        (T <TELL "The way north to Tissue Cupboard is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-AID-9-FIX-F ()
  <COND
@@ -736,9 +736,9 @@
 <ROUTINE EBB-WIRE-5-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A copper negative sits with its damaged side turned to the ceiling. The way leads south to Wire Bench." CR>
   <COND (,EBB-WIRE-4-USED <TELL "The opened way runs east to Repeater's Walk." CR>)
-        (T <TELL "A closed connecting way runs east toward Repeater's Walk." CR>)>
+        (T <TELL "The way east to Repeater's Walk is shut." CR>)>
   <COND (,EBB-PUMP-6-USED <TELL "An open passage leads down to Drain Slot." CR>)
-        (T <TELL "A closed passage runs down toward Drain Slot." CR>)>
+        (T <TELL "The way down to Drain Slot is shut." CR>)>
   <RTRUE>)>>
 
 <ROUTINE EBB-WIRE-6-FIX-F ()
@@ -764,9 +764,9 @@
          (T <SETG EBB-WIRE-8-USED T> <TELL "The receiver plays the unanswered repeat: “Kit has paid, Kit has paid.” The second time, the third word starts after a sharp intake of breath." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-WIRE-8-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The wax receiver is in enough shadow to see the shallow deep marks in it. Ways lead down to Apprentice's Step and north to Signal Return." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Shallow marks show on the wax receiver. Steps descend to the apprentice's step, and Signal Return is north." CR>
   <COND (,EBB-WIRE-4-USED <TELL "The opened way runs west to Copper Desk." CR>)
-        (T <TELL "A closed connecting way runs west toward Copper Desk." CR>)>
+        (T <TELL "The way west to Copper Desk is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-WIRE-9-FIX-F ()
  <COND
@@ -857,7 +857,7 @@
 <ROUTINE EBB-PUMP-8-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The long telltale is red only at the end that hangs free. The way leads south to Drain Slot." CR>
   <COND (,EBB-PUMP-6-USED <TELL "The opened way runs east to Underkeep Hatch." CR>)
-        (T <TELL "A closed connecting way runs east toward Underkeep Hatch." CR>)>
+        (T <TELL "The way east to Underkeep Hatch is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-PUMP-9-FIX-F ()
  <COND
@@ -874,7 +874,7 @@
 <ROUTINE EBB-PUMP-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The salt hatch squeaks once even though the whole underkeep is moving with the sea. The way leads up to Wall Aperture." CR>
   <COND (,EBB-PUMP-6-USED <TELL "The opened way runs west to Dry Valve Porch." CR>)
-        (T <TELL "A closed connecting way runs west toward Dry Valve Porch." CR>)>
+        (T <TELL "The way west to Dry Valve Porch is shut." CR>)>
   <RTRUE>)>>
 
 ; Shore witness walk
@@ -895,9 +895,9 @@
          (T <SETG EBB-WITNESS-1-USED T> <TELL "There is salt inside the mark, not fresh wood. Kit stood here in a storm long before he was tall enough to ring the bell." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-WITNESS-1-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "At the low witness rail there is a nick wide enough to fit a child's thumbnail. Ways lead east to Second Landing and west to Outside Gallery." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A child's thumbnail would fit the nick in the low witness rail. The outside gallery is west and the second landing east." CR>
   <COND (,EBB-WITNESS-7-USED <TELL "The opened way runs northeast to Last Walk." CR>)
-        (T <TELL "A closed connecting way runs northeast toward Last Walk." CR>)>
+        (T <TELL "The way northeast to Last Walk is shut." CR>)>
   <RTRUE>)>>
 <ROUTINE EBB-WITNESS-2-FIX-F ()
  <COND
@@ -968,7 +968,7 @@
 <ROUTINE EBB-WITNESS-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The empty peg is the only one beside the outer door at the end of the walk. The way leads north to Bell Keeper's Return." CR>
   <COND (,EBB-WITNESS-7-USED <TELL "The opened way runs southwest to Low Witness Rail." CR>)
-        (T <TELL "A closed connecting way runs southwest toward Low Witness Rail." CR>)>
+        (T <TELL "The way southwest to Low Witness Rail is shut." CR>)>
   <RTRUE>)>>
 
 <ROUTINE EBB-ANNEX-HINT ()
@@ -1240,19 +1240,19 @@
         (T <TELL " A round impression is all that is left in the socket.">)>
   <TELL " The way leads east to Launch Boundary." CR>
   <COND (,EBB-SLIP-8-USED <TELL "An open passage leads northeast to Ferry Eaves." CR>)
-        (T <TELL "A closed passage runs northeast toward Ferry Eaves." CR>)>
+        (T <TELL "The way northeast to Ferry Eaves is shut." CR>)>
   <RTRUE>)>>
 
 <ROUTINE EBB-FARE-8-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "It takes a long time for water to find the pewter raincup under the old ferry eaves. Ways lead west to Shore Run and down to Ledge at Low Water." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A pewter raincup catches slow drops under the ferry eaves. Shore Run is west, and the low-water ledge lies below." CR>
   <COND (,EBB-SLIP-8-USED <TELL "An open passage leads southwest to Return Steps." CR>)
-        (T <TELL "A closed passage runs southwest toward Return Steps." CR>)>
+        (T <TELL "The way southwest to Return Steps is shut." CR>)>
   <RTRUE>)>>
 
 <ROUTINE EBB-PUMP-7-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In the drain slot the rustling mesh makes a lighter noise than water. Ways lead east to Float Chamber and north to Dry Valve Porch." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Mesh rustles in the drain slot. The float chamber is east and the dry valve porch north." CR>
   <COND (,EBB-PUMP-6-USED <TELL "An open passage leads up to Copper Desk." CR>)
-        (T <TELL "A closed passage runs up toward Copper Desk." CR>)>
+        (T <TELL "The way up to Copper Desk is shut." CR>)>
   <RTRUE>)>>
 
 ;"Reader-facing suggestions, kept with the book rules they call."
@@ -1805,7 +1805,7 @@
         <COND (<EQUAL? ,HERE ,EBB-DRIFT-TONGUE>
                <TELL "The pebbles give a little under your boots. Beyond them the current runs too fast to step in. The causeway is north, an old boat rib east, and the hollow oar southwest.">)
               (<EQUAL? ,HERE ,EBB-DRIFT-RIB>
-               <TELL "A curved rib of a boat breaks the current, but the water under it is still too deep for a boot. An iron sweep can be lowered into the slack beside the rib. The pebbles are west, the catch grate south, and a blue thread marks the slip to the east.">)
+               <TELL "An old boat rib breaks the current beside an iron sweep. Pebbles lie west, the catch grate south. Blue thread marks the slip east.">)
               (T <TELL "You can stand on the landward lip of the catch grate. Water runs freely through its long bars. The old boat rib is north, the hollow oar west, and a dry wax bench east.">)>
         <COND (<AND <IN? ,EBB-DRIFT-FLOAT ,HERE> <FSET? ,EBB-DRIFT-FLOAT ,NDESCBIT>>
                <COND (<EQUAL? ,EBB-DRIFT-PHASE 1 2>

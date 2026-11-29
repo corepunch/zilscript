@@ -27,27 +27,27 @@
 	<SETG COMPACT-ROOM-LISTS T>
 	<SETG HERE ,DISPATCH> <SETG VERBOSE T> <SETG LIT T>
 	<SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
-	<TELL "You are the newest apprentice at the Pocket Weather Bureau, in a town so small it measures rain in a thimble. This morning your very first forecast got away from you: Nimbus, the town's only rain cloud, has slipped off to hide. The weather vane will not turn, the garden is thirsty, and the Postmaster wants the cloud brought back before the parade." CR CR>
+	<TELL "Your first forecast got away from you. Nimbus, the town's only rain cloud, is hiding. The Postmaster needs the rain sorted before the parade." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP> <AGAIN>>
 <ROUTINE DISPATCH-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are in the Dispatch Post, a round office barely wider than a garden shed. The letter pigeonholes go right up to the ceiling, and rain beads on the brass dispatch bell on the counter.">
-	 <COND (<AND ,AGREED <IN? ,MICA ,DISPATCH>> <TELL " Mica waits beside the bell for your revised forecast, her fingers still for once.">)
-	       (<IN? ,MICA ,DISPATCH> <TELL " Postmaster Mica stands beside the bell with an unfinished forecast, tapping one foot.">)
+	 <TELL "Rain beads on the Dispatch Post bell.">
+	 <COND (<AND ,AGREED <IN? ,MICA ,DISPATCH>> <TELL " Mica waits for your revised forecast.">)
+	       (<IN? ,MICA ,DISPATCH> <TELL " Mica taps one foot beside an unfinished forecast.">)
 	       (T <TELL " The Postmaster is out just now.">)>
-	 <TELL " The warm terrace is north, and the kitchen, smelling of baking, is west. The archive is down to the south, and the forecast balcony is east." CR>)>>
+	 <TELL " The terrace is north. Baking drifts in from the kitchen west. The archive steps descend south, and the forecast balcony is east." CR>)>>
 <ROUTINE TERRACE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are on the Warm Tile Terrace, a flat stretch of red roof behind the post. Warm from the morning, a row of red tiles ticks underfoot, each one answering the last.">
+	 <TELL "Red tiles tick on Warm Tile Terrace.">
 	 <COND (,PUBLISHED
-	        <COND (<IN? ,CLOUD ,TERRACE> <TELL " Nimbus the cloud hovers just above them as the revised forecast hums overhead.">)
+	        <COND (<IN? ,CLOUD ,TERRACE> <TELL " Nimbus the cloud hovers as the revised forecast hums.">)
 	              (T <TELL " The revised forecast hums overhead.">)>)
-	       (<AND ,AGREED <IN? ,CLOUD ,TERRACE>> <TELL " Nimbus the cloud hovers just above them, ready to choose the rain together.">)
-	       (,WIND-KNOWN <TELL " A steady breeze blows from the hollow toward the garden, and the vane overhead swings with it.">)
-	       (<IN? ,ROOK ,ROOKERY> <TELL " High overhead, the vane is stuck fast, though the air is moving.">)
-       (T <TELL " High overhead, the vane rocks free for the first time today. Up on the perch you could test where the wind will carry the rain.">)>
-	 <TELL " The dispatch post is back to the south, and the rain garden lies east. The whisper arch is north, and a short ladder climbs up to the vane perch." CR>)>>
+	       (<AND ,AGREED <IN? ,CLOUD ,TERRACE>> <TELL " Nimbus the cloud hovers, ready to choose the rain together.">)
+	       (,WIND-KNOWN <TELL " The breeze runs from the hollow toward the garden.">)
+	       (<IN? ,ROOK ,ROOKERY> <TELL " The vane stands still in the breeze.">)
+       (T <TELL " The vane rocks free overhead.">)>
+	 <TELL " A ladder climbs to the vane. The arch is north, the rain garden east and the post south." CR>)>>
 <ROUTINE VANE-DECK-F (RARG)
 	<COND (<AND <EQUAL? .RARG ,M-ENTER> <EQUAL? ,ROOF-SIGNAL ,ROOF-SET>>
 	       <SETG ROOF-SIGNAL ,ROOF-HEARD>
@@ -57,20 +57,20 @@
 	              <TELL "From the rookery comes Aster's voice. “If that's the roof calling, I'm not in.”" CR>)>
 	       <RFALSE>)
 	      (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are on the Weathercock Perch, a little railed ledge at the very top of the post. The weather vane stands here, a brass rooster riding a long arrow. Far below, the warm tiles of the terrace look like fish scales.">
-	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " The arrow does not move at all; something in the rookery seems to be holding its counterweight.">)
-	       (T <TELL " Aster the rook sits on the rail beside you, admiring his new treasure.">)>
-	 <TELL " The ladder leads down to the terrace, and the rookery is west. A gray flag tugs at the rail further east." CR>)>>
+	 <TELL "The brass weather vane stands on Weathercock Perch.">
+	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " The arrow is stuck.">)
+	       (T <TELL " Aster the rook admires his new treasure on the rail.">)>
+	 <TELL " The ladder descends to the terrace and the rookery is west. A gray flag tugs at the rail east." CR>)>>
 <ROUTINE ROOKERY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are in the Button Rookery, a loft lined with untidy nests. Bottle tops and thimbles are wedged into them, and warm puffs of lemony soap drift up from the laundry below.">
-	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " Aster the rook stands with one foot on the vane's counterweight, humming a weather joke he never quite finishes.">)
-	       (T <TELL " The nests are empty now, and the vane's counterweight swings free in the draught.">)>
-	 <TELL " The vane perch is east, and the laundry is below, to the south." CR>
-        <TELL "Above the nests, the roof slates catch the light. You can climb up to Gutter Crown." CR>)>>
+	 <TELL "Lemon soap drifts up through the Button Rookery.">
+	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " Aster the rook stands on the vane's counterweight.">)
+	       (T <TELL " The counterweight swings free.">)>
+	 <TELL " The vane perch is east. The laundry is below to the south." CR>
+        <TELL "Slates climb above the nests to Gutter Crown." CR>)>>
 <ROUTINE LAUNDRY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are in the Pocket Laundry, a steamy little room criss-crossed with drying lines. Clothes pegs click in the warm air, and a tub of lemon suds stands underneath. A laundry apron hangs from a hook beside it">
+	 <TELL "Pegs click in the Pocket Laundry. A laundry apron hangs beside it">
 	 <COND (<FSET? ,BUTTON ,INVISIBLE> <TELL ", its pockets bulging.">)
 	 (T <TELL ", its pockets flat">
 	    <COND (<AND <FSET? ,BUTTON ,NDESCBIT> <IN? ,BUTTON ,LAUNDRY>>
@@ -79,47 +79,47 @@
 		   <TELL " at its foot">)
 		  (<AND <FSET? ,RIBBON ,NDESCBIT> <IN? ,RIBBON ,LAUNDRY>> <TELL ", a soft ribbon at its foot">)>
 	    <TELL ".">)>
-	 <TELL " The kitchen is east, and the rookery is up to the north. Under the dripping lines, three steps lead down to a rinse mat." CR>)>>
+	 <TELL " The kitchen is east and the rookery north above you. Steps descend to a rinse mat." CR>)>>
 <ROUTINE KITCHEN-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are in the Steam Kitchen, where the Bureau's biscuits are baked. The air is warm and damp, and a fine dust of flour lies over everything. A steaming kettle puffs away on the stove, and Baker Pip ">
+	 <TELL "A kettle puffs in the Steam Kitchen. Baker Pip ">
 	 <COND (,AGREED <TELL "is planning biscuits shaped like commas: a pause you can eat.">)
 	 (,REPORT-READ <TELL "has stopped humming and is quietly thinking.">)
-	 (T <TELL "hums beside it very badly, with excellent rhythm.">)>
-	 <TELL " The laundry is west, and the dispatch post is back to the east." CR>
-        <TELL "Below the stove, warmth comes up on your shoes. There's a way down to Cinder Vestibule." CR>)>>
+	 (T <TELL "hums badly, with excellent rhythm.">)>
+	 <TELL " The laundry is west, the post east." CR>
+        <TELL "Warmth rises from steps down to Cinder Vestibule." CR>)>>
 <ROUTINE GARDEN-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are in the Thimble Rain Garden, a patch of soil no bigger than a tablecloth. In the sun the thirsty seedlings curl their leaves into spoons, with nothing to catch.">
-	 <COND (,GUTTER-READY <TELL " A freshly cleared gutter curls around their roots, waiting for rain.">)
-	 (T <TELL " A narrow gutter winds between them, but a dry crust of soil blocks it.">)>
-	 <TELL " The warm terrace is back to the west, and the seed shed stands to the east." CR>
-        <TELL "The empty channels all run downhill. You can follow them down to the Sill of Twelve Saucers. A stepping stone leads north along the new green shoots." CR>)>>
+	 <TELL "Seedlings curl their thirsty leaves into spoons.">
+	 <COND (,GUTTER-READY <TELL " A clear gutter curls around their roots.">)
+	 (T <TELL " A dry crust of soil blocks their gutter.">)>
+	 <TELL " The terrace is west, the seed shed east." CR>
+        <TELL "Channels run down to the Sill of Twelve Saucers. A stepping stone leads north." CR>)>>
 <ROUTINE SHED-F (RARG)
-	<COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are in the Seed Shed, a cramped wooden hut that smells of seed sacks and dry earth. A large rain chart is pinned to the back wall, its corners curling in the dry air. Back west is the garden. Between the pots, a low opening goes north." CR>)>>
+	<COND (<EQUAL? .RARG ,M-LOOK> <TELL "A large rain chart hangs over the seed sacks. The garden is back west, and a low opening goes north between the pots." CR>)>>
 <ROUTINE ARCH-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are beneath the Whisper Arch, a curved stone gateway draped in ivy. A wind chime of hard metal tubes hangs from its keystone.">
-	 <COND (<IN? ,RIBBON ,CHIME> <TELL " With its clapper wrapped in the soft ribbon, it makes only a soft wooden chuckle, and you can hear the breeze again.">)
-	 (T <TELL " It clangs so hard in every gust that words break against it.">)>
-	 <TELL " Through the arch to the east lies Cloud Hollow, and the path runs back south to the terrace." CR>)>>
+	 <TELL "A wind chime hangs from the ivy-covered Whisper Arch.">
+	 <COND (<IN? ,RIBBON ,CHIME> <TELL " With its clapper wrapped in the soft ribbon, the chime chuckles.">)
+	 (T <TELL " It clangs so hard that words break against it.">)>
+	 <TELL " The arch opens east to Cloud Hollow. The path runs south to the terrace." CR>)>>
 <ROUTINE HOLLOW-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are in Cloud Hollow, a round dip in the hillside carpeted with soft moss. It is cool and damp here, like the inside of a watering can.">
-	 <COND (<IN? ,CLOUD ,HOLLOW> <TELL " Nimbus the cloud hangs just above your knees, so full of rain that it trembles.">)
-	 (T <TELL " The cloud has gone, but the hollow still smells of rain that has decided where to go.">)>
-	 <TELL " The original path runs back west through the whisper arch." CR>
-        <TELL "A track of pressed moss climbs out of the hollow toward the quiet shelters. You can follow it up." CR>)>>
+	 <TELL "Moss carpets Cloud Hollow.">
+	 <COND (<IN? ,CLOUD ,HOLLOW> <TELL " Nimbus the cloud trembles with rain just above your knees.">)
+	 (T <TELL " The hollow still smells of rain.">)>
+	 <TELL " The whisper arch is back west." CR>
+        <TELL "Pressed moss marks the path up to the quiet shelters." CR>)>>
 <ROUTINE ARCHIVE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are in the Folded Yesterday Archive, a cool cellar where the Bureau keeps its old weather. It smells of old string and damp stone, and somewhere in the dark a drip keeps time.">
-	 <COND (<FSET? ,WEATHERBOX ,OPENBIT> <TELL " The brass weatherbox stands open in the middle of the floor.">)
-	       (T <TELL " In the middle of the floor sits a brass weatherbox, its corners cold and beaded with damp.">)>
-	 <TELL " Steps lead back up north to the dispatch post." CR>
-        <TELL "Light leaks from the public intake floor above. Go up if you want to see what the Bureau refused to file." CR>)>>
+	 <TELL "Water drips in the Folded Yesterday Archive.">
+	 <COND (<FSET? ,WEATHERBOX ,OPENBIT> <TELL " The brass weatherbox stands open.">)
+	       (T <TELL " A brass weatherbox beads with damp.">)>
+	 <TELL " Steps climb north to the post." CR>
+        <TELL "Light leaks from the public intake upstairs." CR>)>>
 <ROUTINE BROADCAST-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "You are on the Forecast Balcony, a narrow ledge above the town square. The parade bunting snaps below your knees, where the rows of little roofs begin.">
+	 <TELL "Bunting snaps below the forecast balcony.">
 	 <COND (<AND ,PUBLISHED <IN? ,CARD ,SLOT>> <TELL " Your card hums its forecast from the broadcast slot in the railing">)
 	       (,PUBLISHED <TELL " Your forecast hums through the broadcast slot in the railing">)
 	       (<HELD? ,CARD> <TELL " Your card grows warm as you near the humming broadcast slot in the railing">)
@@ -181,8 +181,8 @@
 <ROUTINE VANE-F ()
 	<COND (<VERB? EXAMINE READ>
 	 <COND (,WIND-KNOWN <TELL "The vane shows a steady breeze toward the garden below. A cloud can travel that way without crossing the parade." CR>)
-	 (<IN? ,ROOK ,ROOKERY> <TELL "The brass arrow is held perfectly still. Its counterweight reaches into the rookery west, where something is gripping it. Once free, the vane can be turned to test the wind." CR>)
-	 (T <TELL "The counterweight is free. Turn the vane gently and let the breeze find its own direction." CR>)>)
+	 (<IN? ,ROOK ,ROOKERY> <TELL "A brass rooster rides an arrow held perfectly still. Its counterweight reaches into the rookery west, where something is gripping it. Once free, the vane can be turned to test the wind." CR>)
+	 (T <TELL "A brass rooster rides the arrow. The counterweight is free. Turn the vane gently and let the breeze find its own direction." CR>)>)
 	 (<VERB? SPIN>
 	 <COND (<IN? ,ROOK ,ROOKERY> <TELL "It will not turn while Aster grips the counterweight in the rookery west." CR>)
 	 (T <SETG WIND-KNOWN T> <TELL "You turn the vane gently, then let it find its own answer. The breeze runs from the hollow toward the rain garden, away from the parade. You have measured a safe route." CR>)>)
@@ -1900,9 +1900,9 @@
                <ENABLE <QUEUE I-PW-HOOK-SLIPS 5>>)>
         <RFALSE>)
        (<EQUAL? .RARG ,M-LOOK>
-        <TELL "The path to the Kite Loft lies west. It is a long reach over a gap to the line, but the boards lead east around it to the low railing. The shutters are north; shallow steps lead down to the rafters.">
+        <TELL "The Kite Loft is west. Boards skirt a gap east to the low rail. The shutters are north and steps descend to the rafters.">
         <COND (<IN? ,PW-BRASS-HOOK ,PW-HOOK-RAILING>
-               <TELL " A little brass hook glints on the line, just beyond your hand.">)
+               <TELL " A brass hook glints on the line, just beyond your hand.">)
               (,PW-KITE-HOOK-IN-GRILLE <TELL " A brass glint is moving behind the far chimney grille.">)>
         <CRLF>)>>
 

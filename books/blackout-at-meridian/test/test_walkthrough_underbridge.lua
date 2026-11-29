@@ -1,7 +1,7 @@
 local Hero = require("books.blackout-at-meridian.test.hero")
 local h = Hero.new(73)
 local w,e = h.w,h.env
-w:play({"north",{"down", expect="passengers need you"},
+w:play({{"down", expect="passengers need you"},
   {"examine boy",expect="wet yellow sleeve"},
   {"ask chief about boy",expect="yellow sleeves"},
   "take rescue strap","tie strap to rails","rescue tram",
@@ -18,7 +18,7 @@ w:play({"north",{"down", expect="passengers need you"},
   {"put wheel on cot",expect="don't have the red handwheel"},
   {"push cot",expect="foot brake checks"},
   {"stand on cot",expect="canvas slowly stops"},
-  {"look",expect="you are on the cot"},
+  {"look",expect="you are on the rescue cot"},
   {"east",expect="step off the cot"},
   {"pull foot brake",expect="ready to roll"},
   {"push cot",expect="while standing on it"},

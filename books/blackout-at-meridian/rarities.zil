@@ -50,11 +50,14 @@
 
 <OBJECT MD-COAT-CLAIM (IN MD-DRYING-BRIDGE) (DESC "coat claim")
  (SYNONYM CLAIM TICKET SLIP) (ADJECTIVE COAT WET BLUE PAPER)
- (FLAGS TAKEBIT READBIT) (SIZE 1) (ACTION MD-COAT-CLAIM-F)
- (LDESC "A blue claim ticket clings by one corner to the boards beneath the clothesline.")>
+ (FLAGS TAKEBIT READBIT) (SIZE 1) (ACTION MD-COAT-CLAIM-F) (DESCFCN MD-COAT-CLAIM-F)>
 
-<ROUTINE MD-COAT-CLAIM-F ()
- <COND (<NOT <EQUAL? ,PRSO ,MD-COAT-CLAIM>> <RFALSE>)
+<ROUTINE MD-COAT-CLAIM-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<NOT <FSET? ,MD-COAT-CLAIM ,TOUCHBIT>>
+               <TELL "A blue " D ,MD-COAT-CLAIM " clings to the boards beneath " THE ,MD-WET-CLOTHESLINE "." CR>)>)
+       (.CONTEXT <RFALSE>)
+       (<NOT <EQUAL? ,PRSO ,MD-COAT-CLAIM>> <RFALSE>)
        (<VERB? READ EXAMINE>
         <COND (,MD-CLAIM-DRY
                <TELL "Blue coat, RED BUTTON. Below it, in a different hand: HE CAN WAIT INSIDE." CR>)
@@ -64,15 +67,18 @@
 
 <OBJECT MD-CAGE-PIN (IN MD-PIN-LOCKER) (DESC "retaining pin")
  (SYNONYM PIN PEG) (ADJECTIVE RETAINING STEEL)
- (FLAGS TAKEBIT) (SIZE 2) (ACTION MD-CAGE-PIN-F)
- (LDESC "A steel retaining pin hangs against a chalk outline.")>
+ (FLAGS TAKEBIT) (SIZE 2) (ACTION MD-CAGE-PIN-F) (DESCFCN MD-CAGE-PIN-F)>
 
 <OBJECT MD-CHALK-TUBE (IN MD-TOOL-CUP) (DESC "chalk tube")
  (SYNONYM TUBE CHALK CARRIER) (ADJECTIVE CHALK WHITE)
  (FLAGS TAKEBIT) (SIZE 1) (ACTION MD-CHALK-TUBE-F)>
 
-<ROUTINE MD-CAGE-PIN-F ()
- <COND (<AND <EQUAL? ,PRSO ,MD-CAGE-PIN> <VERB? EXAMINE>>
+<ROUTINE MD-CAGE-PIN-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<NOT <FSET? ,MD-CAGE-PIN ,TOUCHBIT>>
+               <TELL "A steel " D ,MD-CAGE-PIN " hangs against a chalk outline." CR>)>)
+       (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,PRSO ,MD-CAGE-PIN> <VERB? EXAMINE>>
         <TELL "The steel is polished bright along two short bands. A ring on the end is wide enough for one gloved finger." CR>)
        (<AND <EQUAL? ,PRSO ,MD-CAGE-PIN> <VERB? TAKE>
              <IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER> <NOT <0? ,MD-CAGE-PHASE>>>

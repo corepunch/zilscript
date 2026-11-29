@@ -11,7 +11,7 @@ local function quiet(walk, command)
   return out
 end
 
-local opening = {"north", "take rescue strap", "tie strap to rails", "rescue passengers",
+local opening = {"take rescue strap", "tie strap to rails", "rescue passengers",
   "east", "examine console", "turn inspection lamp", "pull lever"}
 
 for crew = 1, 2 do

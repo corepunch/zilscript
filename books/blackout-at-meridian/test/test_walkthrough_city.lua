@@ -17,7 +17,7 @@ for crew = 1, 2 do
 	hero:force(100)
 	local walk, env = hero.w, hero.env
 	rooms[env.HERE] = true
-	for _, command in ipairs({ "north", "rescue tram", "east", "disable console" }) do
+	for _, command in ipairs({ "rescue tram", "east", "disable console" }) do
 		play(walk, command)
 	end
 	assert(walk:running() and env.MD_RELAY)
@@ -88,10 +88,10 @@ for crew = 1, 2 do
 		local output = check(game, command)
 		if crew == 1 and command == "put insulated link in booster mount" then
 			includes(play(game, "take insulated link"), "Leave it seated")
-			includes(play(game, "look"), "The clinic link is seated")
+			includes(play(game, "examine booster mount"), "The clinic link is seated")
 		end
 		if crew == 1 and command == "put buffer cell in buffer socket" then
-			includes(play(game, "look"), "keeps it steady through the gusts")
+			includes(play(game, "examine buffer socket"), "keeps it steady through the gusts")
 		end
 		if crew == 1 and command == "use feeder handset" then
 			includes(play(game, "look"), "The steps down to the relay are open")
@@ -105,5 +105,5 @@ end
 
 local count = 0
 for _ in pairs(rooms) do count = count + 1 end
-assert(count == 32, string.format("visited %d of 32 main-route rooms", count))
-print("ok - Meridian visits all 32 main-route rooms across both crew decisions using the typed parser")
+assert(count == 31, string.format("visited %d of 31 main-route rooms", count))
+print("ok - Meridian visits all 31 main-route rooms across both crew decisions using the typed parser")

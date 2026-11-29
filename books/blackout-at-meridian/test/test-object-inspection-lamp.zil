@@ -3,7 +3,6 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "look" T>
- <CO-RESUME ,CO "north">
  <CO-RESUME ,CO "take rescue strap">
  <CO-RESUME ,CO "tie strap to rails">
  <ASSERT-TEXT "keeps the carriage" <CO-RESUME ,CO "examine cable">>
@@ -19,7 +18,7 @@
  <ASSERT-TEXT "not over the lever" <CO-RESUME ,CO "listen">>
  <ASSERT-NOT-TEXT "Reason check" <CO-RESUME ,CO "examine console">>
  <CO-RESUME ,CO "west"> <CO-RESUME ,CO "east">
- <ASSERT-TEXT "red eye across an oval of light" <CO-RESUME ,CO "look">>
+ <ASSERT-TEXT "guard drone watches the far wall" <CO-RESUME ,CO "look">>
  <ASSERT-TEXT "hangs in front of the lever again" <CO-RESUME ,CO "turn inspection lamp">>
  <ASSERT-TEXT "Its eye swivels" <CO-RESUME ,CO "examine console">>
  <ASSERT-TEXT "red eye follows it" <CO-RESUME ,CO "push inspection lamp">>

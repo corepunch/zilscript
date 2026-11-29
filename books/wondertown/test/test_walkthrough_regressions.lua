@@ -39,7 +39,7 @@ has(walk:command("put tiny broom in dusty box"), "Done", "The repair box holds t
 walk:play({ "take porcelain arm", "down" })
 
 local bench = walk:command("east")
-assert(count(bench, "frozen on the chair seat") == 1, "The frozen nutcracker is described once:\n" .. bench)
+assert(count(bench, "nutcracker blocks the steps") == 1, "The frozen nutcracker is described once:\n" .. bench)
 local steps = walk:command("examine makeshift steps")
 lacks(steps, "\n ", "No line starts with a stray space")
 has(steps, "nutcracker stands squarely")

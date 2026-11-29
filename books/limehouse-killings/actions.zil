@@ -1303,16 +1303,16 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE GATE-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You stand at the open iron gates of Ashworth Manor. Cold river fog drifts between the bars. The cab wheels have fallen silent, and somewhere off the riverbank a ship knocks against its mooring. A raked gravel path leads north to the dark brick house. A single lit window downstairs looks no bigger than a stamp. The low approach to the river landing lies south." CR>)>>
+           <TELL "Cold river fog threads the open iron gates. Gravel leads north to Ashworth Manor, where one window is lit. The river landing lies south." CR>)>>
 
 <ROUTINE STUDY-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in Lord Ashworth's study, a small panelled room that smells of cold ash and lamp oil. A chalk outline on the carpet shows where he fell, face down between the stone fireplace and a mahogany desk">
+           <TELL "A chalk outline lies between the fireplace and Ashworth's desk">
            <COND (<AND <FSET? ,DEAD-LETTER ,INVISIBLE> <IN? ,DEAD-LETTER ,STUDY>>
                   <TELL " heaped with papers.">)
                  (<AND <IN? ,DEAD-LETTER ,STUDY> <FSET? ,DEAD-LETTER ,NDESCBIT>>
-                  <TELL ", where a yellowed envelope lies uncovered among the papers.">)
-                 (T <TELL " whose papers lie scattered.">)>
+                  <TELL ", with a yellowed envelope among the papers.">)
+                 (T <TELL ".">)>
            <COND (,LOCKED-BOX-OPENED
                   <COND (<FSET? ,LOCKED-BOX ,OPENBIT>
                          <TELL " In the grate, the name-dial box lies open among the cold ashes">
@@ -1323,84 +1323,84 @@ player has had the lid up, a closed trunk stays closed to a glance."
            <COND (<FSET? ,WINDOW ,OPENBIT>
                   <TELL " A tall window stands open on the garden to the southwest.">)
                  (T
-                  <TELL " A tall window to the southwest looks out on the garden, its catch rusted shut.">)>
+                  <TELL " A tall window southwest has rusted shut.">)>
            <COND (,CIPHER-SOLVED
                   <TELL " A panel in the chimney breast stands open, and a hidden stair leads down.">)>
            <COND (<FSET? ,STUDY-DOOR ,OPENBIT>
-                  <TELL " The oak door to the entrance hall stands open to the south.">)
+                  <TELL " The oak door south is open.">)
                  (,STUDY-UNLOCKED
-                  <TELL " The oak door to the entrance hall, in the south wall, is closed but unlocked.">)
+                  <TELL " The oak door south is closed but unlocked.">)
                  (T
-                  <TELL " The oak door to the entrance hall, in the south wall, is still bolted on this side.">)>
+                  <TELL " The oak door south is still bolted.">)>
            <CRLF>)>>
 
 <ROUTINE LIBRARY-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in the library, a long room lined from floor to ceiling with bookshelves. Lamplight catches the gilt titles on the spines, and small coloured ribbons hang from a few of the shelves. A reading desk in the middle of the room is strewn with loose papers.">
+           <TELL "Coloured ribbons hang among the books. Loose papers cover the reading desk.">
            <COND (<IN? ,DR-MORIARTY ,LIBRARY>
-                  <TELL " Dr. Moriarty stands by the shelves, tapping one spine with a fingernail.">)>
+                  <TELL " Dr. Moriarty taps a book's spine.">)>
            <COND (,CIPHER-SOLVED
-                  <TELL " A section of shelving has swung aside, and a dark way leads east into the wall. The entrance hall is back to the west.">)
+                  <TELL " A shelf stands aside to reveal a passage east. The entrance hall is back to the west.">)
                  (T
-                  <TELL " The only way out is back to the entrance hall, to the west.">)>
+                  <TELL " The entrance hall is back to the west.">)>
            <CRLF>)>>
 
 <ROUTINE KITCHEN-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the manor kitchen, and the warmth comes as a shock after the hall. The blue enamel kettle trembles on the range beside the cold hearth. Under the tarnished copper pots, a draught makes the servant bell rope sway without ringing. The counter drawer is">
+           <TELL "A blue kettle trembles on the range. A draught sways the bell rope. The counter drawer is">
            <COND (<FSET? ,DRAWER ,OPENBIT> <TELL " pulled open.">)
                  (T <TELL " shut.">)>
            <TELL " Stairs lead up to the entrance hall, and the garden lies outside to the west." CR>)>>
 
 <ROUTINE GARDEN-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in the walled garden behind the manor. Rain drips from the overgrown hedges, and a dry stone fountain stands at the centre with a few coins in its basin.">
+           <TELL "Rain drips from hedges around a dry fountain.">
            <COND (<AND <FSET? ,BLOOD-STAINED-KNIFE ,INVISIBLE> <IN? ,BLOOD-STAINED-KNIFE ,GARDEN>>
-                  <TELL " Something glints deep in the hedges, low down near the fountain.">)
+                  <TELL " Something glints deep in the hedge.">)
                  (<AND <IN? ,BLOOD-STAINED-KNIFE ,GARDEN> <FSET? ,BLOOD-STAINED-KNIFE ,NDESCBIT>>
                   <TELL " A knife hangs where you parted the branches.">)>
            <COND (<FSET? ,WINDOW ,OPENBIT>
-                  <TELL " The tall study window stands open to the northeast, its sill low enough to step over.">)
+                  <TELL " The study window northeast stands open.">)
                  (T
-                  <TELL " To the northeast, the tall study window is shut.">)>
-           <TELL " A path leads north to a glass greenhouse and another south to the servants' quarters, and the kitchen is to the east. Steps lead down to the lower wall." CR>)>>
+                  <TELL " The study window northeast is shut.">)>
+           <TELL " The path runs north to the greenhouse and south to the servants' quarters. The kitchen is east. Steps descend to the lower wall." CR>)>>
 
 <ROUTINE DINING-ROOM-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in the dining room. A long table is laid for two, though only one of the places has been used.">
+           <TELL "The table is laid for two.">
            <COND (<EQUAL? ,CASE-ACT 3>
-                  <TELL " Lady Ashworth sits listening toward the hall, her black ribbon laid beside her plate.">)
+                  <TELL " Lady Ashworth listens toward the hall, her black ribbon by her plate.">)
                  (,LADY-CONFRONTED
-                  <TELL " Lady Ashworth sits very straight, her wedding ring off and lying on the wood beside her plate.">)
+                  <TELL " Lady Ashworth's wedding ring lies by her plate.">)
                  (T
-                  <TELL " Lady Ashworth sits alone in black before a bowl of untouched soup, turning her wedding ring on her finger.">)>
+                  <TELL " Lady Ashworth turns her wedding ring above untouched soup.">)>
            <TELL " A glass-fronted wine cabinet stands against the wall">
            <COND (,CABINET-CLUE-SEEN <TELL ", one bottle missing from its dusty shelf">)>
            <TELL ". Doors lead east to the entrance hall and north to the pantry." CR>)>>
 
 <ROUTINE GREENHOUSE-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in a small glass greenhouse at the end of the garden. Rain ticks overhead, and the air is warm and heavy with wet earth. Exotic plants crowd the wooden staging, among them a clump of tall purple flowers beside a wooden potting bench.">
+           <TELL "Rain ticks on glass above purple flowers and a potting bench.">
            <COND (,POISON-IDENTIFIED
-                  <TELL " You have already matched the bottle from the study against their curled paper labels.">)
+                  <TELL " The pot labels match the bottle from the study.">)
                  (T
-                  <TELL " Each pot carries a small curled paper label.">)>
+                  <TELL " Curled labels mark the pots.">)>
            <TELL " The door back to the garden is to the south." CR>)>>
 
 <ROUTINE SERVANTS-QUARTERS-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in the servants' quarters, a low whitewashed room at the bottom of the garden. Three narrow beds stand in a row with their blankets tucked tight, and a heavy wooden trunk sits at the foot of the last. The room smells of boot blacking and coal smoke.">
+           <TELL "A wooden trunk sits at the foot of the last bed.">
            <COND (<==? ,CASE-ACT 3>
-                  <TELL " Mr. Hudson, the butler, stands ready to leave, a packed carpetbag at his feet.">)
+                  <TELL " Mr. Hudson stands by a packed carpetbag.">)
                  (,HUDSON-CONFRONTED
-                  <TELL " Mr. Hudson, the butler, has stopped polishing at last and sits with his hands on his knees.">)
+                  <TELL " Mr. Hudson sits with his hands still.">)
                  (T
-                  <TELL " Mr. Hudson, the butler, sits on the end of a bed polishing the same silver spoon over and over.">)>
+                  <TELL " Mr. Hudson keeps polishing the same spoon.">)>
            <TELL " The garden is back to the north." CR>)>>
 
 <ROUTINE SECRET-PASSAGE-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in a narrow secret passage behind the library shelves. Damp stone walls press close on either side, grey cobwebs hang in the corners, and the air tastes of soot.">
+           <TELL "Soot hangs in the narrow passage behind the shelves.">
            <COND (<AND <IN? ,LANTERN ,WINNER> <FSET? ,LANTERN ,ONBIT>>
                   <TELL " Your lantern picks out fresh heel marks in the dust on the floor.">)
                  (T <TELL " A trail of scuffs runs through the dust on the floor.">)>
@@ -1408,29 +1408,29 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE PANTRY-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in the narrow pantry. Jars of summer preserves crowd the wooden shelves between packets of spice. Winter apples sweeten the air from their bed of straw. A smear of black charcoal dust is the one thing here no cook would have put away. The dining room is back to the south. A service stair climbs to the women’s landing." CR>)>>
+           <TELL "Winter apples sweeten the air. A smear of charcoal dust marks the shelves. The dining room is south, and the service stair climbs to the women's landing." CR>)>>
 
 <ROUTINE ENTRANCE-HALL-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in the entrance hall of Ashworth Manor. A dusty chandelier hangs over a faded Persian rug, stern family portraits hang all around, and a polished hall table stands beneath the light.">
+           <TELL "A chandelier hangs over a faded rug.">
            <COND (<EQUAL? ,CASE-ACT 2>
-                  <TELL " Beside the study door, a thin bell wire is still quivering.">)
+                  <TELL " A bell wire quivers by the study door.">)
                  (T
-                  <TELL " A thin bell wire runs up the wall beside the study door.">)>
+                  <TELL " A bell wire runs beside the study door.">)>
            <COND (<FSET? ,STUDY-DOOR ,OPENBIT>
                   <TELL " The oak study door stands open to the north.">)
                  (,STUDY-UNLOCKED
                   <TELL " The oak study door to the north is closed but unlocked.">)
                  (T
                   <TELL " The oak study door to the north is closed and locked.">)>
-           <TELL " The library is to the east and the dining room to the west; service stairs go down to the kitchen, and the way out leads south to the gate.">
+           <TELL " The library is east, the dining room west. Service stairs descend to the kitchen. The gates are south.">
            <COND (<AND ,INSPECTOR-PRESENT <IN? ,INSPECTOR ,ASHWORTH-ENTRANCE-HALL>>
-                  <TELL " Inspector Lestrade has arrived from Scotland Yard and waits under the chandelier with his notebook open">
+                  <TELL " Inspector Lestrade has arrived and waits with his notebook open">
                   <COND (<IN? ,DR-MORIARTY ,ASHWORTH-ENTRANCE-HALL>
                          <TELL ", and Dr. Moriarty stands beside him, hat in hand">)>
                   <TELL ".">)
                  (<IN? ,DR-MORIARTY ,ASHWORTH-ENTRANCE-HALL>
-                  <TELL " Dr. Moriarty waits near the way out with his hat in his hand.">)>
+                  <TELL " Dr. Moriarty waits by the door, hat in hand.">)>
            <CRLF>)>>
 
 ; --- Global Object Actions ---
@@ -2323,7 +2323,7 @@ had been pressed correctly."
 	<VOC-EXACT "MURDER" "CASE">
 	<VOC-EXACT "INVESTIGATION" "CASE">
 	<MOVE ,WINNER ,HERE>
-	<TELL "London, November 1888. Lord Ashworth was found dead in his study tonight, stabbed in the back, and the study door was still bolted on the inside. You are a private detective, and Lady Ashworth has sent for you to find out how anyone got in or out before Inspector Lestrade of Scotland Yard arrives. The cab has left you at the manor gates, and the fog off the river is thickening. Someone inside may be grieving, someone may be lying, and the same person could be doing both. Lestrade will want more than a suspicion: you will need to establish the way into the room as well as the motive." CR CR>
+	<TELL "London, November 1888. Lady Ashworth hired you to find out who killed her husband. He was stabbed in his study, with the door bolted from inside." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK>
 	<MAIN-LOOP>>
@@ -2675,9 +2675,9 @@ witness is asked about, shown or accused while they are in another room."
 
 <ROUTINE LH-PRINT-WINDOW-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "The print window has no glass in its bottom row. From this side of the court you can see ">
+        <TELL "Through a missing pane you can see ">
         <LH-COURT-VIEW>
-        <TELL " The porch is east. The Brick Arcade runs south; it reaches the waiting room without crossing the court." CR>)
+        <TELL " The porch is east. The brick arcade runs south to the waiting room." CR>)
        (T <RFALSE>)>>
 
 <ROUTINE LH-PRINT-OPENING-F ()

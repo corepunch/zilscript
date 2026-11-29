@@ -319,251 +319,251 @@
 ; === ROOF DISPATCH ===
 
 <ROOM PW-GUTTER-CROWN (IN ROOMS) (DESC "Gutter Crown") (FLAGS RLANDBIT ONBIT)
- (LDESC "At each creak of the roof, the slates rise a hair and settle again. The tin pennant has twisted itself around its pole. Paths lead north to Eaves Observatory, east to Vane Needlehouse, south to Roof Signal Desk, west to Swallow Landing, and down to Button Rookery.")
+ (LDESC "Slates lift and settle beneath a twisted tin pennant. The observatory is north and the needlehouse east. The signal desk lies south, Swallow Landing west. The rookery is below.")
  (NORTH TO PW-EAVES-OBSERVATORY) (EAST TO PW-VANE-NEEDLEHOUSE) (SOUTH TO PW-ROOF-SIGNAL-DESK) (WEST TO PW-SWALLOW-LANDING) (DOWN TO ROOKERY)>
 
 <ROOM PW-EAVES-OBSERVATORY (IN ROOMS) (DESC "Eaves Observatory") (FLAGS RLANDBIT ONBIT)
- (LDESC "Rain has polished a coin-size window in the soot. A roof spyglass rests on a thimble base, tilted toward the parade route. Paths lead south to Gutter Crown, north to Pigeon Post, and west to Apron Shelf.")
+ (LDESC "Rain has polished a coin-size window in the soot. A roof spyglass rests on a thimble base, tilted toward the parade route. The way forks south to the Gutter Crown and north to the Pigeon Post. The Apron Shelf is to the west.")
  (SOUTH TO PW-GUTTER-CROWN) (NORTH TO PW-PIGEON-POST) (WEST TO PW-APRON-SHELF)>
 
 <ROOM PW-PIGEON-POST (IN ROOMS) (DESC "Pigeon Post") (FLAGS RLANDBIT ONBIT)
- (LDESC "The plaster here is warm from the chimney. A wicker pouch hangs at one pigeon's good height, a full head above the others. Paths lead south to Eaves Observatory and east to Echo Cornice.")
+ (LDESC "The plaster here is warm from the chimney. A wicker pouch hangs at one pigeon's good height, a full head above the others. The Eaves Observatory is to the south, with the Echo Cornice to the east.")
  (SOUTH TO PW-EAVES-OBSERVATORY) (EAST TO PW-ECHO-CORNICE)>
 
 <ROOM PW-ECHO-CORNICE (IN ROOMS) (DESC "Echo Cornice") (FLAGS RLANDBIT ONBIT)
- (LDESC "A boot scuffs three houses away, sharp as a pebble in your shoe. A copper dish faces the open roofs. Paths lead west to Pigeon Post and south to Vane Needlehouse.")
+ (LDESC "A boot scuffs three houses away, sharp as a pebble in your shoe. A copper dish faces the open roofs. The Pigeon Post is to the west, with the Vane Needlehouse to the south.")
  (WEST TO PW-PIGEON-POST) (SOUTH TO PW-VANE-NEEDLEHOUSE)>
 
 <ROOM PW-VANE-NEEDLEHOUSE (IN ROOMS) (DESC "Vane Needlehouse") (FLAGS RLANDBIT ONBIT)
- (LDESC "Thin sunlight makes the floorboards warm on alternate stripes. A double pointer stands at the end of a bundle of threads. Paths lead north to Echo Cornice, west to Gutter Crown, and east to Skylight Turn.")
+ (LDESC "Thin sunlight makes the floorboards warm on alternate stripes. A double pointer stands at the end of a bundle of threads. The Echo Cornice is to the north, with the Gutter Crown to the west. The Skylight Turn is to the east.")
  (NORTH TO PW-ECHO-CORNICE) (WEST TO PW-GUTTER-CROWN) (EAST TO PW-SKYLIGHT-TURN)>
 
 <ROOM PW-SKYLIGHT-TURN (IN ROOMS) (DESC "Skylight Turn") (FLAGS RLANDBIT ONBIT)
- (LDESC "A rectangle of warm laundry light inches across the slate. Someone has put a wooden wedge beside the rattling window. Paths lead west to Vane Needlehouse and south to Kite Loft.")
+ (LDESC "A rectangle of warm laundry light inches across the slate. Someone has put a wooden wedge beside the rattling window. The Vane Needlehouse is to the west, with the Kite Loft to the south.")
  (WEST TO PW-VANE-NEEDLEHOUSE) (SOUTH TO PW-KITE-LOFT)>
 
 <ROOM PW-KITE-LOFT (IN ROOMS) (DESC "Kite Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "Frayed tails brush your neck as you pass beneath the rack. The orange bridle is the only one tied loosely enough to release in a hurry. Paths lead north to Skylight Turn, west to Roof Signal Desk, and east to the Kite Ledge. Below the rack, a folded ladder needs someone to hold its bridle open.")
+ (LDESC "Frayed tails brush your neck. An orange bridle hangs loose, and a ladder is folded under the rack. The skylight turn is north, the signal desk west and the kite ledge east.")
  (NORTH TO PW-SKYLIGHT-TURN) (WEST TO PW-ROOF-SIGNAL-DESK) (EAST TO PW-KITE-LEDGE) (DOWN PER PW-BRIDLE-DOWN) (GLOBAL PW-RACK-LADDER)>
 
 <ROOM PW-ROOF-SIGNAL-DESK (IN ROOMS) (DESC "Roof Signal Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The desk's weatherproof paper curls only at the left edge. A green stamp sits in its own shallow cup. Paths lead east to Kite Loft, north to Gutter Crown, and south to Gull Step.")
+ (LDESC "The desk's weatherproof paper curls only at the left edge. A green stamp sits in its own shallow cup. The Kite Loft is to the east, with the Gutter Crown to the north. The Gull Step is to the south.")
  (EAST TO PW-KITE-LOFT) (NORTH TO PW-GUTTER-CROWN) (SOUTH TO PW-GULL-STEP)>
 
 <ROOM PW-GULL-STEP (IN ROOMS) (DESC "Gull Step") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tail feather is plastered flat to the stone. Salt has gathered along the lower edge of a lead sill. Paths lead north to Roof Signal Desk and west to Quiet Service Walk.")
+ (LDESC "A tail feather is plastered flat to the stone. Salt has gathered along the lower edge of a lead sill. The way forks north to the Roof Signal Desk and west to the Quiet Service Walk.")
  (NORTH TO PW-ROOF-SIGNAL-DESK) (WEST TO PW-QUIET-SERVICE-WALK)>
 
 <ROOM PW-QUIET-SERVICE-WALK (IN ROOMS) (DESC "Quiet Service Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "An unused rain chain shivers at each beat from the square. One black link is thicker and heavier than the rest. Paths lead east to Gull Step and north to Swallow Landing.")
+ (LDESC "An unused rain chain shivers at each beat from the square. One black link is thicker and heavier than the rest. The Gull Step is to the east, with the Swallow Landing to the north.")
  (EAST TO PW-GULL-STEP) (NORTH TO PW-SWALLOW-LANDING)>
 
 <ROOM PW-SWALLOW-LANDING (IN ROOMS) (DESC "Swallow Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A loose hinge interrupts the flutter of wings. Beside a shortened railing, a reed mat rests under the wooden rail. Paths lead south to Quiet Service Walk, east to Gutter Crown, and north to Apron Shelf.")
+ (LDESC "A loose hinge interrupts the flutter of wings. Beside a shortened railing, a reed mat rests under the wooden rail. The way forks south to the Quiet Service Walk and east to the Gutter Crown. The Apron Shelf is to the north.")
  (SOUTH TO PW-QUIET-SERVICE-WALK) (EAST TO PW-GUTTER-CROWN) (NORTH TO PW-APRON-SHELF)>
 
 <ROOM PW-APRON-SHELF (IN ROOMS) (DESC "Apron Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "The breeze smells of warm flour; the sill is colored orange by old brick dust. A felt stop lies beneath a loose flap. Paths lead south to Swallow Landing and east to Eaves Observatory.")
+ (LDESC "The breeze smells of warm flour; the sill is colored orange by old brick dust. A felt stop lies beneath a loose flap. The way forks south to the Swallow Landing and east to the Eaves Observatory.")
  (SOUTH TO PW-SWALLOW-LANDING) (EAST TO PW-EAVES-OBSERVATORY)>
 
 ; === DOWNSTREAM GARDENS ===
 
 <ROOM PW-SILL-OF-TWELVE-SAUCERS (IN ROOMS) (DESC "Sill of Twelve Saucers") (FLAGS RLANDBIT ONBIT)
- (LDESC "Twelve wet rings stain the stepped brick. A cracked saucer rocks under the mouth of the lower channel. Paths lead north to Downpour Stair, east to Burrow Lookout, northwest to Bend Notice, and up to Thimble Rain Garden.")
+ (LDESC "Twelve wet rings stain the stepped brick. A cracked saucer rocks under the mouth of the lower channel. The Downpour Stair stands to the north, with the Burrow Lookout to the east. The Bend Notice is to the northwest. The Thimble Rain Garden is above.")
  (NORTH TO PW-DOWNPOUR-STAIR) (EAST TO PW-BURROW-LOOKOUT) (NW TO PW-BEND-NOTICE) (UP TO GARDEN)>
 
 <ROOM PW-DOWNPOUR-STAIR (IN ROOMS) (DESC "Downpour Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "Dry soil has left a tiny river delta on each wooden tread. A knotted grip is stretched beside the lowest step. Paths lead south to Sill of Twelve Saucers and up to Root Measure.")
+ (LDESC "Dry soil has left a tiny river delta on each wooden tread. A knotted grip is stretched beside the lowest step. The Sill of Twelve Saucers is to the south. The Root Measure is above.")
  (SOUTH TO PW-SILL-OF-TWELVE-SAUCERS) (UP TO PW-ROOT-MEASURE)>
 
 <ROOM PW-ROOT-MEASURE (IN ROOMS) (DESC "Root Measure") (FLAGS RLANDBIT ONBIT)
- (LDESC "The roots have pushed the bricks into a crooked grin. A white dipstick lies alongside the channel, smeared with brown to a sharp edge. Paths lead down to Downpour Stair and east to Lichen Dock.")
+ (LDESC "The roots have pushed the bricks into a crooked grin. A white dipstick lies alongside the channel, smeared with brown to a sharp edge. The Lichen Dock is to the east. The Downpour Stair continues down.")
  (DOWN TO PW-DOWNPOUR-STAIR) (EAST TO PW-LICHEN-DOCK)>
 
 <ROOM PW-LICHEN-DOCK (IN ROOMS) (DESC "Lichen Dock") (FLAGS RLANDBIT ONBIT)
- (LDESC "Moss has drawn a green line around the small landing. A wooden float is tethered through a slit in the planking. Paths lead west to Root Measure and down to Runnel Fork.")
+ (LDESC "Moss has drawn a green line around the small landing. A wooden float is tethered through a slit in the planking. The Root Measure is to the west. The Runnel Fork is below.")
  (WEST TO PW-ROOT-MEASURE) (DOWN TO PW-RUNNEL-FORK)>
 
 <ROOM PW-RUNNEL-FORK (IN ROOMS) (DESC "Runnel Fork") (FLAGS RLANDBIT ONBIT)
- (LDESC "A rusty stain splits in two across a limestone slab. A copper diverter tilts stiffly where the stripes part. Paths lead up to Lichen Dock and east to Slug Verge.")
+ (LDESC "A rusty stain splits in two across a limestone slab. A copper diverter tilts stiffly where the stripes part. The Slug Verge is to the east. The Lichen Dock is above.")
  (UP TO PW-LICHEN-DOCK) (EAST TO PW-SLUG-VERGE)>
 
 <ROOM PW-SLUG-VERGE (IN ROOMS) (DESC "Slug Verge") (FLAGS RLANDBIT ONBIT)
- (LDESC "Cooling stone pushes a damp smell out of the undergrowth. A shard footbridge holds itself just clear of a glistening trail. Paths lead west to Runnel Fork and south to Burrow Lookout.")
+ (LDESC "Cooling stone pushes a damp smell out of the undergrowth. A shard footbridge holds itself just clear of a glistening trail. The Runnel Fork is to the west, with the Burrow Lookout to the south.")
  (WEST TO PW-RUNNEL-FORK) (SOUTH TO PW-BURROW-LOOKOUT)>
 
 <ROOM PW-BURROW-LOOKOUT (IN ROOMS) (DESC "Burrow Lookout") (FLAGS RLANDBIT ONBIT)
- (LDESC "No water drops here, but a milky tide line wraps around the bole. A reed snorkel sticks out between two woody ridges. Paths lead north to Slug Verge, south to Droplet Kiln, and west to Sill of Twelve Saucers.")
+ (LDESC "No water drops here, but a milky tide line wraps around the bole. A reed snorkel sticks out between two woody ridges. The Slug Verge is to the north, with the Droplet Kiln to the south. The Sill of Twelve Saucers is to the west.")
  (NORTH TO PW-SLUG-VERGE) (SOUTH TO PW-DROPLET-KILN) (WEST TO PW-SILL-OF-TWELVE-SAUCERS)>
 
 <ROOM PW-DROPLET-KILN (IN ROOMS) (DESC "Droplet Kiln") (FLAGS RLANDBIT ONBIT)
- (LDESC "A shelf of mist pots leaves silver dots on the cold plaster. An unglazed cup is still pale enough to show through. Paths lead north to Burrow Lookout and west to Web Toll.")
+ (LDESC "A shelf of mist pots leaves silver dots on the cold plaster. An unglazed cup is still pale enough to show through. The Burrow Lookout is to the north, with the Web Toll to the west.")
  (NORTH TO PW-BURROW-LOOKOUT) (WEST TO PW-WEB-TOLL)>
 
 <ROOM PW-WEB-TOLL (IN ROOMS) (DESC "Web Toll") (FLAGS RLANDBIT ONBIT)
- (LDESC "Every board trembles when the wind hits the side. A spider ladder climbs from below to a dark knot in the railing. Paths lead east to Droplet Kiln and north to Flood Table.")
+ (LDESC "Every board trembles when the wind hits the side. A spider ladder climbs from below to a dark knot in the railing. The Droplet Kiln is to the east, with the Flood Table to the north.")
  (EAST TO PW-DROPLET-KILN) (NORTH TO PW-FLOOD-TABLE)>
 
 <ROOM PW-FLOOD-TABLE (IN ROOMS) (DESC "Flood Table") (FLAGS RLANDBIT ONBIT)
- (LDESC "A layer of sand fits neatly between rounded rims. The carved divider makes a humped line in the upper half. Paths lead south to Web Toll and west to Bend Notice.")
+ (LDESC "A layer of sand fits neatly between rounded rims. The carved divider makes a humped line in the upper half. The Web Toll is to the south, with the Bend Notice to the west.")
  (SOUTH TO PW-WEB-TOLL) (WEST TO PW-BEND-NOTICE)>
 
 <ROOM PW-BEND-NOTICE (IN ROOMS) (DESC "Bend Notice") (FLAGS RLANDBIT ONBIT)
- (LDESC "During the dry spell, mud sank and left the lowest leaf hanging well above the bank. A tin notice is pegged into the grass. Paths lead east to Flood Table, south to Sundew Basin, and southeast to Sill of Twelve Saucers.")
+ (LDESC "A tin notice sticks out above the shrunken mud. The flood table is east, the sundew basin south. The Sill of Twelve Saucers lies southeast.")
  (EAST TO PW-FLOOD-TABLE) (SOUTH TO PW-SUNDEW-BASIN) (SE TO PW-SILL-OF-TWELVE-SAUCERS)>
 
 <ROOM PW-SUNDEW-BASIN (IN ROOMS) (DESC "Sundew Basin") (FLAGS RLANDBIT ONBIT)
- (LDESC "A hooked leaf springs back when a breeze shakes the wall. Beside it, a tiny reservoir clicks between sun and shadow. Paths lead north to Bend Notice.")
+ (LDESC "A hooked leaf springs back when a breeze shakes the wall. Beside it, a tiny reservoir clicks between sun and shadow. The Bend Notice is to the north.")
  (NORTH TO PW-BEND-NOTICE)>
 
 ; === STEAM WORKS ===
 
 <ROOM PW-CINDER-VESTIBULE (IN ROOMS) (DESC "Cinder Vestibule") (FLAGS RLANDBIT ONBIT)
- (LDESC "A door-shaped square of baked clay makes the cellar warmer on one side. Beside it an ash poker leans in a thumbprint of soot. Paths lead west to Dough Ramp, north to Steam Balance, east to Kneading Ledge, and up to Steam Kitchen. A warm draft rises through a low stair south.")
+ (LDESC "An ash poker leans beside a warm clay door. Draft rises from a low stair south. The dough ramp is west, the balance north, the kneading ledge east. The kitchen is above.")
  (WEST TO PW-DOUGH-RAMP) (NORTH TO PW-STEAM-BALANCE) (EAST TO PW-KNEADING-LEDGE) (UP TO KITCHEN) (SOUTH TO PW-WARM-STEP)>
 
 <ROOM PW-DOUGH-RAMP (IN ROOMS) (DESC "Dough Ramp") (FLAGS RLANDBIT ONBIT)
- (LDESC "A scatter of flour hides the slope until a fleck begins to roll. An oiled wheel turns in a bent track beneath the railing. Paths lead east to Cinder Vestibule and west to Loaf Laboratory.")
+ (LDESC "A scatter of flour hides the slope until a fleck begins to roll. An oiled wheel turns in a bent track beneath the railing. The Cinder Vestibule is to the east, with the Loaf Laboratory to the west.")
  (EAST TO PW-CINDER-VESTIBULE) (WEST TO PW-LOAF-LABORATORY)>
 
 <ROOM PW-LOAF-LABORATORY (IN ROOMS) (DESC "Loaf Laboratory") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two loaves have risen to different heights under an old wire frame. A cooling plate has notes chalked into the baked-on flour. Paths lead east to Dough Ramp and north to Flue Fork.")
+ (LDESC "Two loaves have risen to different heights under an old wire frame. A cooling plate has notes chalked into the baked-on flour. The Dough Ramp is to the east, with the Flue Fork to the north.")
  (EAST TO PW-DOUGH-RAMP) (NORTH TO PW-FLUE-FORK)>
 
 <ROOM PW-FLUE-FORK (IN ROOMS) (DESC "Flue Fork") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water beads on one fork; the other limb dries as you watch. A bronze valve sits in the elbow, too cool to burn. Paths lead south to Loaf Laboratory and north to Butter Shelter.")
+ (LDESC "Water beads on one fork; the other limb dries as you watch. A bronze valve sits in the elbow, too cool to burn. The Loaf Laboratory is to the south, with the Butter Shelter to the north.")
  (SOUTH TO PW-LOAF-LABORATORY) (NORTH TO PW-BUTTER-SHELTER)>
 
 <ROOM PW-BUTTER-SHELTER (IN ROOMS) (DESC "Butter Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warm yellow light fills a snug recess. A linen curtain smells faintly of butter even when there is nothing behind it. Paths lead south to Flue Fork and east to Steam Balance.")
+ (LDESC "Warm yellow light fills a snug recess. A linen curtain smells faintly of butter even when there is nothing behind it. The Flue Fork is to the south, with the Steam Balance to the east.")
  (SOUTH TO PW-FLUE-FORK) (EAST TO PW-STEAM-BALANCE)>
 
 <ROOM PW-STEAM-BALANCE (IN ROOMS) (DESC "Steam Balance") (FLAGS RLANDBIT ONBIT)
- (LDESC "A whisper follows every little twitch of the balance arm. Its glass bob is fogged only on one side. Paths lead west to Butter Shelter, east to Crumb Chute, north to Kettle Listening Stop, and south to Cinder Vestibule.")
+ (LDESC "The balance whispers as its glass bob moves. The butter shelter is west, the crumb chute east, the kettle stop north and Cinder Vestibule south.")
  (WEST TO PW-BUTTER-SHELTER) (EAST TO PW-CRUMB-CHUTE) (NORTH TO PW-KETTLE-LISTENING-STOP) (SOUTH TO PW-CINDER-VESTIBULE)>
 
 <ROOM PW-CRUMB-CHUTE (IN ROOMS) (DESC "Crumb Chute") (FLAGS RLANDBIT ONBIT)
- (LDESC "Sloping boards rattle like dried rice. Two spilled seeds are held fast in a wire sieve at the bottom. Paths lead west to Steam Balance and south to Proofing Gallery.")
+ (LDESC "Sloping boards rattle like dried rice. Two spilled seeds are held fast in a wire sieve at the bottom. The Steam Balance is to the west, with the Proofing Gallery to the south.")
  (WEST TO PW-STEAM-BALANCE) (SOUTH TO PW-PROOFING-GALLERY)>
 
 <ROOM PW-PROOFING-GALLERY (IN ROOMS) (DESC "Proofing Gallery") (FLAGS RLANDBIT ONBIT)
- (LDESC "The handrail vibrates until you let it go. A rubber gasket lies partly separated from the quiet flue. Paths lead north to Crumb Chute and south to Kneading Ledge.")
+ (LDESC "The handrail vibrates until you let it go. A rubber gasket lies partly separated from the quiet flue. The Crumb Chute is to the north, with the Kneading Ledge to the south.")
  (NORTH TO PW-CRUMB-CHUTE) (SOUTH TO PW-KNEADING-LEDGE)>
 
 <ROOM PW-KNEADING-LEDGE (IN ROOMS) (DESC "Kneading Ledge") (FLAGS RLANDBIT ONBIT)
- (LDESC "The sill carries the dull shine of many clean palms. A notched paddle rests flat enough to be a bench for one person. Paths lead north to Proofing Gallery, east to Silver Coil, and west to Cinder Vestibule.")
+ (LDESC "The sill carries the dull shine of many clean palms. A notched paddle rests flat enough to be a bench for one person. The way forks north to the Proofing Gallery and east to the Silver Coil. The Cinder Vestibule is to the west.")
  (NORTH TO PW-PROOFING-GALLERY) (EAST TO PW-SILVER-COIL) (WEST TO PW-CINDER-VESTIBULE)>
 
 <ROOM PW-SILVER-COIL (IN ROOMS) (DESC "Silver Coil") (FLAGS RLANDBIT ONBIT)
- (LDESC "One pipe sounds exactly like a kettle being taken off the fire. The silver coil is cold enough to make your fingers tingle. Paths lead west to Kneading Ledge and north to Test Oven.")
+ (LDESC "One pipe sounds exactly like a kettle being taken off the fire. The silver coil is cold enough to make your fingers tingle. The Kneading Ledge is to the west, with the Test Oven to the north.")
  (WEST TO PW-KNEADING-LEDGE) (NORTH TO PW-TEST-OVEN)>
 
 <ROOM PW-TEST-OVEN (IN ROOMS) (DESC "Test Oven") (FLAGS RLANDBIT ONBIT)
- (LDESC "The front bricks still feel soft in the dark. A striped oven door has two small catches: one for baking and one for venting. Paths lead south to Silver Coil and northwest to Kettle Listening Stop.")
+ (LDESC "The front bricks still feel soft in the dark. A striped oven door has two small catches: one for baking and one for venting. The Silver Coil is to the south, with the Kettle Listening Stop to the northwest.")
  (SOUTH TO PW-SILVER-COIL) (NW TO PW-KETTLE-LISTENING-STOP)>
 
 <ROOM PW-KETTLE-LISTENING-STOP (IN ROOMS) (DESC "Kettle Listening Stop") (FLAGS RLANDBIT ONBIT)
- (LDESC "A far kettle warms the rail one inch at a time. A wooden cup, upside down over a tiny pipe, catches a rattle. Paths lead southeast to Test Oven and south to Steam Balance.")
+ (LDESC "A far kettle warms the rail one inch at a time. A wooden cup, upside down over a tiny pipe, catches a rattle. The way forks southeast to the Test Oven and south to the Steam Balance.")
  (SE TO PW-TEST-OVEN) (SOUTH TO PW-STEAM-BALANCE)>
 
 ; === WRONG FORECASTS ARCHIVE ===
 
 <ROOM PW-INTAKE-RAIL (IN ROOMS) (DESC "Intake Rail") (FLAGS RLANDBIT ONBIT)
- (LDESC "The brass rail is greasy at the height of a child's hands and sparkling anywhere higher. A folded intake form has nowhere to sign for a cloud. Paths lead east to Unmailed Tray, northwest to Quiet Index, south to Footnote Press, southwest to Proof Bench, and down to Folded Yesterday Archive.")
+ (LDESC "The brass rail is greasy at a child's height. A folded intake form lies beside it. The unmailed tray is east, the index northwest, the press south and the proof bench southwest. The archive is below.")
  (EAST TO PW-UNMAILED-TRAY) (NW TO PW-QUIET-INDEX) (SOUTH TO PW-FOOTNOTE-PRESS) (SW TO PW-PROOF-BENCH) (DOWN TO ARCHIVE)>
 
 <ROOM PW-UNMAILED-TRAY (IN ROOMS) (DESC "Unmailed Tray") (FLAGS RLANDBIT ONBIT)
- (LDESC "A rusted key has stained a ring into the wood. Three rejected slips bow around it in an unmailed tray. Paths lead west to Intake Rail and north to Carbon Stair.")
+ (LDESC "A rusted key has stained a ring into the wood. Three rejected slips bow around it in an unmailed tray. The Intake Rail is to the west, with the Carbon Stair to the north.")
  (WEST TO PW-INTAKE-RAIL) (NORTH TO PW-CARBON-STAIR)>
 
 <ROOM PW-CARBON-STAIR (IN ROOMS) (DESC "Carbon Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "Black dust comes off on the edge of your cuff. A wax carbon sheet sticks to the underboard of the stair. Paths lead south to Unmailed Tray and east to Watermark Well.")
+ (LDESC "Black dust comes off on the edge of your cuff. A wax carbon sheet sticks to the underboard of the stair. The Unmailed Tray is to the south, with the Watermark Well to the east.")
  (SOUTH TO PW-UNMAILED-TRAY) (EAST TO PW-WATERMARK-WELL)>
 
 <ROOM PW-WATERMARK-WELL (IN ROOMS) (DESC "Watermark Well") (FLAGS RLANDBIT ONBIT)
- (LDESC "A hanging lamp makes the windowsill look much closer than it is. A frosted viewing pane shines from below the sloped floor. Paths lead west to Carbon Stair and up to Weight Shelf.")
+ (LDESC "A hanging lamp makes the windowsill look much closer than it is. A frosted viewing pane shines from below the sloped floor. The Carbon Stair stands to the west. The Weight Shelf is above.")
  (WEST TO PW-CARBON-STAIR) (UP TO PW-WEIGHT-SHELF)>
 
 <ROOM PW-WEIGHT-SHELF (IN ROOMS) (DESC "Weight Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "The unsupported end of a wooden shelf pulls down like a lip. A clay paperweight is shaped like a tiny thunderhead. Paths lead down to Watermark Well and west to Typeset Cage.")
+ (LDESC "The unsupported end of a wooden shelf pulls down like a lip. A clay paperweight is shaped like a tiny thunderhead. The Typeset Cage is to the west. The Watermark Well is below.")
  (DOWN TO PW-WATERMARK-WELL) (WEST TO PW-TYPESET-CAGE)>
 
 <ROOM PW-TYPESET-CAGE (IN ROOMS) (DESC "Typeset Cage") (FLAGS RLANDBIT ONBIT)
- (LDESC "Steel letters tap the little cage each time the wind changes. A crooked letter lies face down on the inkless felt. Paths lead east to Weight Shelf and west to Unissued Shelf.")
+ (LDESC "Steel letters tap the little cage each time the wind changes. A crooked letter lies face down on the inkless felt. The Weight Shelf is to the east, with the Unissued Shelf to the west.")
  (EAST TO PW-WEIGHT-SHELF) (WEST TO PW-UNISSUED-SHELF)>
 
 <ROOM PW-UNISSUED-SHELF (IN ROOMS) (DESC "Unissued Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "The shelves are dustiest in the spaces between covers. A blank spine has no corner mark at all, not even a year. Paths lead east to Typeset Cage and down to Quiet Index.")
+ (LDESC "The shelves are dustiest in the spaces between covers. A blank spine has no corner mark at all, not even a year. The Typeset Cage is to the east. The Quiet Index is below.")
  (EAST TO PW-TYPESET-CAGE) (DOWN TO PW-QUIET-INDEX)>
 
 <ROOM PW-QUIET-INDEX (IN ROOMS) (DESC "Quiet Index") (FLAGS RLANDBIT ONBIT)
- (LDESC "Paper tabs rasp softly against one another in the dark. A fringe index card has a new notch at the top. Paths lead up to Unissued Shelf, south to High Witness Shelf, and southeast to Intake Rail.")
+ (LDESC "Paper tabs rasp softly against one another in the dark. A fringe index card has a new notch at the top. The High Witness Shelf is to the south, with the Intake Rail to the southeast. The Unissued Shelf is above.")
  (UP TO PW-UNISSUED-SHELF) (SOUTH TO PW-HIGH-WITNESS-SHELF) (SE TO PW-INTAKE-RAIL)>
 
 <ROOM PW-HIGH-WITNESS-SHELF (IN ROOMS) (DESC "High Witness Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "A box has been slid back against the far wall above eye level. A child's wool bookmark hangs just far enough to reach. Paths lead north to Quiet Index and west to Footnote Press.")
+ (LDESC "A box has been slid back against the far wall above eye level. A child's wool bookmark hangs just far enough to reach. The Quiet Index is to the north, with the Footnote Press to the west.")
  (NORTH TO PW-QUIET-INDEX) (WEST TO PW-FOOTNOTE-PRESS)>
 
 <ROOM PW-FOOTNOTE-PRESS (IN ROOMS) (DESC "Footnote Press") (FLAGS RLANDBIT ONBIT)
- (LDESC "The printing plate is colder than the table by almost a hand. A little ink roller lies across a cork rest. Paths lead east to High Witness Shelf, up to Correction Slot, and north to Intake Rail.")
+ (LDESC "The printing plate is colder than the table by almost a hand. A little ink roller lies across a cork rest. The High Witness Shelf is to the east, with the Intake Rail to the north. The Correction Slot is above.")
  (EAST TO PW-HIGH-WITNESS-SHELF) (UP TO PW-CORRECTION-SLOT) (NORTH TO PW-INTAKE-RAIL)>
 
 <ROOM PW-CORRECTION-SLOT (IN ROOMS) (DESC "Correction Slot") (FLAGS RLANDBIT ONBIT)
- (LDESC "A narrow slot breathes cool air onto the palms of anyone standing near it. Its brass catch is worn into a crescent. Paths lead down to Footnote Press and west to Proof Bench.")
+ (LDESC "A narrow slot breathes cool air onto the palms of anyone standing near it. Its brass catch is worn into a crescent. The Proof Bench is to the west. The Footnote Press is below.")
  (DOWN TO PW-FOOTNOTE-PRESS) (WEST TO PW-PROOF-BENCH)>
 
 <ROOM PW-PROOF-BENCH (IN ROOMS) (DESC "Proof Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "The edge of the seat is threaded with a comb of splinters. A damp broadsheet dries with two blank inches down the middle. Paths lead east to Correction Slot and northeast to Intake Rail.")
+ (LDESC "The edge of the seat is threaded with a comb of splinters. A damp broadsheet dries with two blank inches down the middle. The Correction Slot is to the east, with the Intake Rail to the northeast.")
  (EAST TO PW-CORRECTION-SLOT) (NE TO PW-INTAKE-RAIL)>
 
 ; === QUIET AIR GROUNDS ===
 
 <ROOM PW-HUSH-WALK (IN ROOMS) (DESC "Hush Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The air at your feet is warmer than the air above your hat. A wool line separates the shallow shelter from the path. Paths lead south to Sleeping Rail, north to Shelter Kitchenette, east to Caesura Arch, west to West Blanket Stop, and down to Cloud Hollow. One thumb-worn ladder climbs above the wool line.")
+ (LDESC "A wool line marks off a warm shelter. The sleeping rail lies south, the kitchenette north, the arch east and the blanket stop west. A ladder climbs above the line. Cloud Hollow is below.")
  (SOUTH TO PW-SLEEPING-RAIL) (NORTH TO PW-SHELTER-KITCHENETTE) (EAST TO PW-CAESURA-ARCH) (WEST TO PW-WEST-BLANKET-STOP) (DOWN TO HOLLOW) (UP TO PW-THUMB-LADDER)>
 
 <ROOM PW-SLEEPING-RAIL (IN ROOMS) (DESC "Sleeping Rail") (FLAGS RLANDBIT ONBIT)
- (LDESC "The underside of the railing is dark with old steam, but the top is dry. A shallow hush cup hanging from it has a false bottom. Paths lead north to Hush Walk and east to Cot Alcove.")
+ (LDESC "The underside of the railing is dark with old steam, but the top is dry. A shallow hush cup hanging from it has a false bottom. The Hush Walk runs north, with the Cot Alcove to the east.")
  (NORTH TO PW-HUSH-WALK) (EAST TO PW-COT-ALCOVE)>
 
 <ROOM PW-COT-ALCOVE (IN ROOMS) (DESC "Cot Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "A shape the size of a sleeve looks like a sleeping person until it turns in the breeze. A quilt tally is stitched into a low rail. Paths lead west to Sleeping Rail and up to Paper Weather Theater.")
+ (LDESC "A shape the size of a sleeve looks like a sleeping person until it turns in the breeze. A quilt tally is stitched into a low rail. The Sleeping Rail is to the west. The Paper Weather Theater is above.")
  (WEST TO PW-SLEEPING-RAIL) (UP TO PW-PAPER-WEATHER-THEATER)>
 
 <ROOM PW-PAPER-WEATHER-THEATER (IN ROOMS) (DESC "Paper Weather Theater") (FLAGS RLANDBIT ONBIT)
- (LDESC "Shadows move when the paper scenery curls, not when the sun does. A miniature drum is tied underneath a stage. Paths lead down to Cot Alcove and west to Shade Frame.")
+ (LDESC "Shadows move when the paper scenery curls, not when the sun does. A miniature drum is tied underneath a stage. The Shade Frame is to the west. The Cot Alcove is below.")
  (DOWN TO PW-COT-ALCOVE) (WEST TO PW-SHADE-FRAME)>
 
 <ROOM PW-SHADE-FRAME (IN ROOMS) (DESC "Shade Frame") (FLAGS RLANDBIT ONBIT)
- (LDESC "Leaves send a tremor across the ground. A quiet canopy folds against the square edge of its frame. Paths lead east to Paper Weather Theater and north to Soft Knock Stop.")
+ (LDESC "Leaves send a tremor across the ground. A quiet canopy folds against the square edge of its frame. The Paper Weather Theater is to the east, with the Soft Knock Stop to the north.")
  (EAST TO PW-PAPER-WEATHER-THEATER) (NORTH TO PW-SOFT-KNOCK-STOP)>
 
 <ROOM PW-SOFT-KNOCK-STOP (IN ROOMS) (DESC "Soft Knock Stop") (FLAGS RLANDBIT ONBIT)
- (LDESC "The path gives a little inward under a damp step. A cork knocker hangs where a tall child can reach it. Paths lead south to Shade Frame and east to Rain Mantel.")
+ (LDESC "The path gives a little inward under a damp step. A cork knocker hangs where a tall child can reach it. The way forks south to the Shade Frame and east to the Rain Mantel.")
  (SOUTH TO PW-SHADE-FRAME) (EAST TO PW-RAIN-MANTEL)>
 
 <ROOM PW-RAIN-MANTEL (IN ROOMS) (DESC "Rain Mantel") (FLAGS RLANDBIT ONBIT)
- (LDESC "Cool air falls from an overhanging slab as though it were liquid. A dry mirror doesn't quite reflect enough to show your face. Paths lead west to Soft Knock Stop and down to Caesura Arch.")
+ (LDESC "Cool air falls from an overhanging slab as though it were liquid. A dry mirror doesn't quite reflect enough to show your face. The Soft Knock Stop is to the west. The Caesura Arch is below.")
  (WEST TO PW-SOFT-KNOCK-STOP) (DOWN TO PW-CAESURA-ARCH)>
 
 <ROOM PW-CAESURA-ARCH (IN ROOMS) (DESC "Caesura Arch") (FLAGS RLANDBIT ONBIT)
- (LDESC "One wet step is separated from the rest by a white chalk stripe. A chalk mark rests just on the dry side. Paths lead up to Rain Mantel, north to Pairing Place, and west to Hush Walk.")
+ (LDESC "One wet step is separated from the rest by a white chalk stripe. A chalk mark rests just on the dry side. The Pairing Place is to the north, with the Hush Walk to the west. The Rain Mantel is above.")
  (UP TO PW-RAIN-MANTEL) (NORTH TO PW-PAIRING-PLACE) (WEST TO PW-HUSH-WALK)>
 
 <ROOM PW-PAIRING-PLACE (IN ROOMS) (DESC "Pairing Place") (FLAGS RLANDBIT ONBIT)
- (LDESC "Something on the hill squeals once and settles. The oak slider on a window moves with two hands, not one big hand. Paths lead south to Caesura Arch and west to Shelter Kitchenette.")
+ (LDESC "Something on the hill squeals once and settles. The oak slider on a window moves with two hands, not one big hand. The Caesura Arch is to the south, with the Shelter Kitchenette to the west.")
  (SOUTH TO PW-CAESURA-ARCH) (WEST TO PW-SHELTER-KITCHENETTE)>
 
 <ROOM PW-SHELTER-KITCHENETTE (IN ROOMS) (DESC "Shelter Kitchenette") (FLAGS RLANDBIT ONBIT)
- (LDESC "A row of empty pegs is warm against the back of your wrist. A chipped teapot rocks in a little soot-dark circle. Paths lead east to Pairing Place, west to Consent Board, and south to Hush Walk.")
+ (LDESC "A row of empty pegs is warm against the back of your wrist. A chipped teapot rocks in a little soot-dark circle. The Pairing Place is to the east, with the Consent Board to the west. The Hush Walk runs south.")
  (EAST TO PW-PAIRING-PLACE) (WEST TO PW-CONSENT-BOARD) (SOUTH TO PW-HUSH-WALK)>
 
 <ROOM PW-CONSENT-BOARD (IN ROOMS) (DESC "Consent Board") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two drawings of clouds face each other across a gap. The green name peg on the ledge has no assigned hole. Paths lead east to Shelter Kitchenette and south to West Blanket Stop.")
+ (LDESC "Two drawings of clouds face each other across a gap. The green name peg on the ledge has no assigned hole. The Shelter Kitchenette is to the east, with the West Blanket Stop to the south.")
  (EAST TO PW-SHELTER-KITCHENETTE) (SOUTH TO PW-WEST-BLANKET-STOP)>
 
 <ROOM PW-WEST-BLANKET-STOP (IN ROOMS) (DESC "West Blanket Stop") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can feel people shifting through the grass before you see where they sit. A patched blanket has a space cut to fit around a small tree. Paths lead north to Consent Board and east to Hush Walk.")
+ (LDESC "You can feel people shifting through the grass before you see where they sit. A patched blanket has a space cut to fit around a small tree. The Consent Board is to the north, with the Hush Walk to the east.")
  (NORTH TO PW-CONSENT-BOARD) (EAST TO PW-HUSH-WALK)>
 
 
@@ -587,11 +587,11 @@
  (WEST TO VANE-DECK) (EAST TO PW-SPOOL-DOCK) (SOUTH TO PW-STITCH-ROOM)>
 
 <ROOM PW-SPOOL-DOCK (IN ROOMS) (DESC "Spool Dock") (FLAGS RLANDBIT ONBIT)
- (LDESC "A fat wooden spool stands on end at the west stop of an overhead line. An orange brake peg hangs beside it. The boards end at the line, but there is a place to step in if the shade carriage is here. The cut hem is west; the stitching room is south.")
+ (LDESC "An orange brake peg hangs at the end of the overhead line. Cut Hem lies west and the stitching room south.")
  (WEST TO PW-CUT-HEM) (SOUTH TO PW-STITCH-ROOM) (IN PER PW-SHADE-BOARD)>
 
 <ROOM PW-STITCH-ROOM (IN ROOMS) (DESC "Wind Stitching Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Tansy the mender threads a needle with gray wool. At her feet is an old pattern cushion. The floor stays firmly in place here: the cut hem is north, the dock is up, and the shadow walk runs east. You can go south along a seam bridge over the warm air.")
+ (LDESC "Tansy threads grey wool above a pattern cushion. Cut Hem is north and the dock above. Shadow Walk runs east, and a seam bridge crosses the warm air south.")
  (NORTH TO PW-CUT-HEM) (UP TO PW-SPOOL-DOCK) (EAST TO PW-SHADOW-WALK) (SOUTH TO PW-SEAM-BRIDGE) (GLOBAL FORECAST)>
 
 <ROOM PW-SHADOW-WALK (IN ROOMS) (DESC "Shadow Walk") (FLAGS RLANDBIT ONBIT)
@@ -668,7 +668,7 @@
  (SOUTH TO SHED) (EAST TO PW-PEBBLE-SHELF) (WEST TO PW-PAPER-ROOT-DEN)>
 
 <ROOM PW-PEBBLE-SHELF (IN ROOMS) (DESC "Pebble Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "Pebbles barely cover a foot-wide gap between the pots; the ones with white sides are cold underneath. Potlip is west. A plank leads north to some seed coats, and the gutter crossing is south.")
+ (LDESC "Pebbles barely cover the gap between the pots. A plank runs north to the seed coats. Potlip lies west and the gutter crossing south.")
  (WEST TO PW-POTLIP) (NORTH TO PW-SEED-COAT-TABLE) (SOUTH TO PW-GUTTER-CROSSING)>
 
 <ROOM PW-SEED-COAT-TABLE (IN ROOMS) (DESC "Seed-Coat Table") (FLAGS RLANDBIT ONBIT)
@@ -703,7 +703,7 @@
  (EAST TO PW-WARM-STEP) (NORTH TO PW-COLD-CRAWL)>
 
 <ROOM PW-COLD-CRAWL (IN ROOMS) (DESC "Cold Crawl") (FLAGS RLANDBIT ONBIT)
- (LDESC "The clay pipes bend low enough to duck under. You can see where a thin branch leads to the dough, and a wide branch points at the sail above. The nook is south; the dial is east; a low opening goes north to the cloth loft.")
+ (LDESC "Clay pipes bend low over a thin branch toward the dough and a broad one toward the sail. The nook is south, the dial east. A low opening north leads to the cloth loft.")
  (SOUTH TO PW-DOUGH-NOOK) (EAST TO PW-AIR-DIAL) (NORTH TO PW-CLOTH-LOFT)>
 
 <ROOM PW-AIR-DIAL (IN ROOMS) (DESC "Air Dial") (FLAGS RLANDBIT ONBIT)

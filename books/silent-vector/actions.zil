@@ -24,10 +24,10 @@
 
 <ROUTINE RECORDS-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the Physical Archive, a cramped storeroom for the records Asterion keeps on paper and metal, where no signal can reach them. The air is dry and still, and your own footsteps sound very loud.">
-		<COND (<FSET? ,RECORDER ,OPENBIT> <TELL " The witness recorder stands open on its sprung feet beside the mass ledger, still ringing faintly with each step.">)
-			(T <TELL " Each footfall makes the sealed witness recorder ring softly on its sprung feet. Beside it, a heavy mass ledger lies open.">)>
-		<TELL " The galley is back to the west. A bore opens north into the old instrument ring." CR> <RTRUE>)>>
+		<TELL "Footsteps ring in the dry archive.">
+		<COND (<FSET? ,RECORDER ,OPENBIT> <TELL " The witness recorder is open beside the mass ledger.">)
+			(T <TELL " The sealed recorder rings on its feet beside the mass ledger.">)>
+		<TELL " The galley is west. A bore opens north into the old instrument ring." CR> <RTRUE>)>>
 
 <ROUTINE V-VERSION ()
 	<TELL "The Silent Vector|Studio Null, 2026|Release " N ,RELEASEID CR>>
@@ -41,7 +41,7 @@
 	<SETG WINNER ,ADVENTURER>
 	<SETG PLAYER ,WINNER>
 	<MOVE ,WINNER ,HERE>
-	<TELL "“Keep holding her hand.” You remember saying it, and you remember a small, cold hand in yours." CR CR "You are the engineer of Asterion, a research station far out beyond the outer relay. The crew list says four people live here, and you can name them all; yet you remember a fifth, as clearly as you remember your own voice comforting her. Now something has tripped the habitat systems. You have woken alone in your sleeping cradle, with the strap loose across your chest. Your fingers are still cold." CR CR>
+	<TELL "The crew list has four names. You're Asterion's engineer, and you remember holding a fifth person's hand. Your fingers are still cold." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK>
 	<MAIN-LOOP>
@@ -84,47 +84,47 @@
 <ROUTINE HUB-F (RARG "AUX" (STAGE 0))
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<COND (,EVAC <SET STAGE 4>) (,ISOLATED <SET STAGE 3>) (,PROOF <SET STAGE 2>) (,COOLING <SET STAGE 1>)>
-		<TELL "You are in the Habitat Junction, where the main decks meet at the centre of the station. A bare copper rail runs around the wall at hand height, polished by years of hands, and the air at the junction tastes faintly of it.">
+		<TELL "The Habitat Junction tastes faintly of its copper rail.">
 		<COND (<OR <EQUAL? .STAGE ,HUB-MILESTONE> <0? .STAGE>> T)
-		      (,EVAC <TELL " Looking up the ladder, you can see Mara is waiting in the cupola.">)
-		      (,ISOLATED <TELL " The compulsive half-heard syllable is gone from the air here.">)
-		      (,PROOF <TELL " You count four worn marks on the rail, just as the measured breath-load said.">)
-		      (T <TELL " Cool air from the spine below reaches your ankles.">)>
+		      (,EVAC <TELL " Mara is waiting in the cupola.">)
+		      (,ISOLATED <TELL " The compulsive half-heard syllable is gone.">)
+		      (,PROOF <TELL " Four marks on the rail match the measured breath-load.">)
+		      (T <TELL " Cool air reaches your ankles.">)>
 		<SETG HUB-MILESTONE .STAGE>
-		<TELL " The torque shop is to the west and the galley to the east; the clinic lies north, and your sleeping cradle is back to the south. A ladder runs down into the service spine and up to the launch cupola. The thermal lattice lies northeast." CR>
+		<TELL " The ladder climbs to the cupola and drops to the spine. The torque shop is west and the galley east. The clinic is north, the cradle south and the thermal lattice northeast." CR>
 		<RTRUE>)>>
 <ROUTINE CLINIC-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the Clinic, a small white room with a single exam bed under a bright lamp. It smells of ordinary soap, and the clinical log lies open beside it.">
+		<TELL "The clinic smells of soap. The clinical log lies by an exam bed.">
 		<COND (<IN? ,MARA ,CLINIC>
-			<COND (,ISOLATED <TELL " Mara, the station physician, holds her own wrist, counting without looking at the time.">)
-				(T <TELL " Mara, the station physician, looks up and asks whether you have eaten.">)>)
+			<COND (,ISOLATED <TELL " Mara counts at her own wrist.">)
+				(T <TELL " Mara asks whether you've eaten.">)>)
 			(T <TELL " Mara has gone to the launch cupola.">)>
-		<TELL " The junction is back to the south, and the comparison laboratory lies north. The rehearsal berths lie east. A narrow pressure-lock vestibule lies west." CR>
+		<TELL " The laboratory is north and the junction south. Rehearsal berths lie east, and a pressure lock opens west." CR>
 		<RTRUE>)>>
 <ROUTINE LAB-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "In the Comparison Laboratory, steel benches catch every reflection. Even the instruments are bolted down. The light gathers on the glass of the optical comparator,">
+		<TELL "The light gathers on the optical comparator,">
 		<COND (,PROOF <TELL " its readout holding steady.">)
 		      (T <TELL " which vibrates at the very edge of hearing.">)>
 		<TELL " The clinic is back to the south, and screened quarantine lies to the east." CR>
 		<RTRUE>)>>
 <ROUTINE COOLANT-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the Coolant Well, a round shaft where the station's cooling pipes come up through the deck. The coolant pump squats in the middle of it, its square fitting at knee height.">
-		<COND (,COOLING <TELL " Cold mist curls around it as it turns, and frost is starting to form around it.">)
-			(T <TELL " It makes a patient, unsuccessful sucking sound, like a straw at the bottom of a glass.">)>
+		<TELL "A coolant pump squats at the foot of the pipes.">
+		<COND (,COOLING <TELL " Mist freezes around the pump.">)
+			(T <TELL " It makes a thin sucking sound.">)>
 		<TELL " The service spine is back to the east." CR> <RTRUE>)>>
 <ROUTINE RELAY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the Receive Relay, a narrow bay where everything the station hears from outside comes in. The incoming bus, a thick armoured cable, runs out of a conduit to an open termination socket.">
+		<TELL "An incoming bus runs to the Receive Relay's open termination socket.">
 		<COND (,ISOLATED <TELL " It hangs severed now, and the bay is silent.">)
 			(,TERMINATED <TELL " It hums at a lower note against its fitted null spool.">)
-			(T <TELL " It sings with a thin, high note you feel through your teeth.">)>
-		<TELL " The service spine is to the west, and the receiver vault lies north. The return test booth is east." CR> <RTRUE>)>>
+			(T <TELL " It sings a thin note in your teeth.">)>
+		<TELL " The spine is west and the vault north. The return test booth is east." CR> <RTRUE>)>>
 <ROUTINE RECEPTION-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You duck into the Receiver Vault below the relay. The signal receiver almost fills it: one tall steel housing, with just enough space beside it to turn around.">
+		<TELL "The signal receiver almost fills the Receiver Vault.">
 		<COND (<FSET? ,RECEIVER ,OPENBIT> <TELL " Its housing stands open, and the machine is silent.">)
 			(,ISOLATED <TELL " It is silent now. You remember it thanking you, though it makes no sound.">)
 			(T <TELL " With each low beat it gives, your tongue tries to shape a name.">)>
@@ -132,26 +132,26 @@
 		<RTRUE>)>>
 <ROUTINE QUARANTINE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in Screened Quarantine, a bare cell hung with dull grey shielding. Senn, the reconstruction researcher, sits on its only bench.">
+		<TELL "Senn sits on the only bench, under grey shielding.">
 		<COND (,SENN-DISCLOSED <TELL " His hands are closed now, and he meets your eyes.">)
 			(,ISOLATED <TELL " He lets you finish speaking before he says, “Ask me about my daughter again.”">)
 			(,PROOF <TELL " “When the carrier is quiet,” he says, “ask me about my daughter again.”">)
 			(T <TELL " His lips shape the last word of your greeting before you say it.">)>
-		<TELL " The laboratory is back to the west. To the north, a heavy pressure interlock seals the way into the cold core." CR>
+		<TELL " The laboratory is west. A pressure interlock seals the cold core to the north." CR>
 		<RTRUE>)>>
 
 <ROUTINE CORE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the Cold Core, a vaulted chamber at the heart of the station, kept so cold that your breath hangs white.">
-		<COND (<IN? ,WAFER ,COLD-ARCHIVE> <TELL " Inside the open sleeve of the cold archive, the wafer rests in cold storage under a rim of frost.">)
-		      (T <TELL " The cold archive stands at the far end, its access sleeve open and empty.">)>
-		<TELL " Beside it, the decision console glows faintly. The only way out is south, back to quarantine." CR>
+		<TELL "Your breath hangs white in the vault.">
+		<COND (<IN? ,WAFER ,COLD-ARCHIVE> <TELL " The wafer rests in cold storage under a rim of frost.">)
+		      (T <TELL " The sleeve in the cold archive is empty.">)>
+		<TELL " The decision console glows beside it. Quarantine is back south." CR>
 		<RTRUE>)>>
 <ROUTINE LAUNCH-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the Launch Cupola, a glass dome at the very top of the station. Beyond it the stars hang hard and steady while the habitat turns slowly beneath them. Four empty evacuation seats are arranged around the mechanical beacon.">
-		<COND (,EVAC <TELL " The beacon is armed now, and Mara waits beside the seats, counting under her breath.">)>
-		<TELL " The ladder leads down to the junction. The manual signal reach is up a small extra stair." CR>
+		<TELL "Through the glass of the Launch Cupola, stars hang over four seats and a mechanical beacon.">
+		<COND (,EVAC <TELL " Mara counts beside the armed beacon.">)>
+		<TELL " The ladder descends to the junction. A short stair climbs to the manual signal reach." CR>
 		<RTRUE>)>>
 
 <ROUTINE CORE-NORTH ()
@@ -503,10 +503,10 @@
 		(T <TELL "Examine the cold-core console. Preserve console or erase console is the explicit final commitment." CR>)>>
 <ROUTINE GALLEY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the Galley, where the crew eat at a single bolted table. It smells of reheated rice and coffee gone cold. Above the table, a portrait held in clear droplets of water turns slowly in its field.">
-		<COND (,CONSENT <TELL " Ivo, the communications officer, sits beneath it, tapping once for each name he will take to the cupola.">)
-			(T <TELL " Ivo, the communications officer, sits beneath it, counting to four under his breath and starting again.">)>
-		<TELL " The junction is back to the west, and the physical archive lies to the east. The old root tray is south." CR> <RTRUE>)>>
+		<TELL "A portrait turns in droplets over a bolted table.">
+		<COND (,CONSENT <TELL " Ivo taps once for each name.">)
+			(T <TELL " Ivo keeps counting to four.">)>
+		<TELL " The junction is west, the archive east. The old root tray is south." CR> <RTRUE>)>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
 	<COND (,RESOLVED <TELL "The crew has left the station. Your decision is part of the physical record." CR>)
 		(,EVAC <TELL "Departure prepared. The cold-core decision remains yours." CR>)
@@ -516,9 +516,9 @@
 		(T <TELL "Restore habitat power." CR>)>>
 <ROUTINE CRADLE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in your restraint cradle, a padded sleeping niche at the south end of the habitat.">
-		<COND (,POWER <TELL " The padding still holds the warmth of your back, and the breaker sits quiet in its housing. Moving air brushes your face from the pressure-balanced door to the north, which now stands open onto the habitat junction.">)
-			(T <TELL " A dry click repeats somewhere inside the padding, steady as a pulse. The habitat breaker is set into the frame, within arm's reach. The pressure-balanced door to the north, which leads to the habitat junction, is sealed.">)>
+		<TELL "The restraint cradle holds the warmth of your back.">
+		<COND (,POWER <TELL " The breaker is quiet. The pressure-balanced door north stands open.">)
+			(T <TELL " A dry click comes from the habitat breaker. The pressure-balanced door north is sealed.">)>
 		<CRLF> <RTRUE>)>>
 <ROUTINE FRAME-F ()
 	<COND

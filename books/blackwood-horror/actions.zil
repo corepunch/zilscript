@@ -85,33 +85,33 @@ searched, as Zork I hides the grating under the leaves."
 
 <ROUTINE RECEPTION-ROOM-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the old reception room, cramped and smelling of wet paper. A dusty oak desk stands in front of a row of filing cabinets whose drawers hang open like mouths.">
+           <TELL "The oak desk smells of wet paper.">
            <COND (<FSET? ,BOTTOM-DRAWER ,OPENBIT>
-                  <TELL " The desk's bottom drawer stands open, and damp papers cover the floor.">)
+                  <TELL " The desk's bottom drawer stands open.">)
                  (<AND <FSET? ,BRASS-KEY ,INVISIBLE> <IN? ,BRASS-KEY ,RECEPTION-ROOM>>
-                  <TELL " Damp papers cover the floor, and something glints among them.">)
+                  <TELL " Something glints in the papers on the floor.">)
                  (T
                   <TELL " Damp papers cover the floor.">)>
-           <TELL " In the cold fireplace, a bird's nest sits on a bed of old ashes. The records annex is north, and the entrance hall is back to the east." CR>)>>
+           <TELL " A nest sits in the cold fireplace. The records annex is north and the entrance hall east." CR>)>>
 
 <ROUTINE PATIENT-WARD-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the patient ward, a long room lined with rusted bed frames. Tattered curtains hang between them, and broken glass crunches under your feet.">
+           <TELL "Broken glass crunches between rusted bed frames.">
            <COND (<IN? ,CHILD-DRAWING ,PATIENT-WARD>
                   <TELL " A child's crayon drawing is pinned to the nearest frame.">)>
            <COND (,CHAINS-CUT-FLAG
-                  <TELL " At the far end, the heavy door stands open on darkness to the north.">)
+                  <TELL " The heavy door north stands open on darkness.">)
                  (T
-                  <TELL " At the far end, a heavy door is bound shut with chains and a leather strap.">)>
+                  <TELL " Chains hold the door north shut.">)>
            <TELL " The entrance hall is back to the west. A narrow visiting passage opens east." CR>)>>
 
 <ROUTINE BASEMENT-CORRIDOR-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the basement corridor, low and dim, with rusty pipes running the length of the ceiling.">
+           <TELL "Rusty pipes run along the basement corridor, low and dim.">
            <COND (<AND ,VALVE-TURNED-FLAG ,BOILER-LIT>
-                  <TELL " Steam hisses from the pipes around a big wheel valve, and the air is warm and wet.">)
-                 (T <TELL " One pipe ends in a big wheel valve, and cold water drips from the rust.">)>
-           <TELL " Stone stairs climb up toward the hall. The smell of coal smoke comes from the boiler room to the east, and the stores lie to the west. To the north the floor slopes down out of the light, toward the sound of water dripping into something deep." CR>)>>
+                  <TELL " Steam hisses around a wheel valve.">)
+                 (T <TELL " Cold water drips past a wheel valve.">)>
+           <TELL " Stairs climb to the hall. The boiler room lies east and the stores west. Water drips down the slope north." CR>)>>
 
 <ROUTINE FLOODED-PASSAGE ()
     <COND (<CARRYING-LIGHT?> ,FLOODING-CHAMBER)
@@ -142,46 +142,46 @@ player never stands in the dark."
            <V-IGNITE>
            <RTRUE>)
           (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the boiler room, thick with the old smells of tar and sulphur. Coal dust and soot lie black over everything.">
-           <COND (,BOILER-LIT <TELL " The iron boiler is awake now, burning coal in its open firebox, and the room is warm at last.">)
-                 (<IN? ,LUMP-OF-COAL ,IRON-BOILER> <TELL " The huge iron boiler has coal in its firebox, waiting for a flame.">)
-                 (T <TELL " A huge iron boiler squats at the back of the room, stone cold.">)>
-           <TELL " A coal bin stands beside it, and a workbench stands across from it. The only way out is back west to the corridor." CR>)>>
+           <TELL "Soot blackens the room.">
+           <COND (,BOILER-LIT <TELL " The boiler is awake now, its firebox glowing.">)
+                 (<IN? ,LUMP-OF-COAL ,IRON-BOILER> <TELL " Coal sits unlit in the boiler.">)
+                 (T <TELL " An iron boiler stands cold.">)>
+           <TELL " A coal bin and workbench flank it. The corridor is back west." CR>)>>
 
 <ROUTINE HYDROTHERAPY-ROOM-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the hydrotherapy room. A row of stained porcelain tubs runs down the middle, each with a cracked rubber hose hanging above it, and the white tiles are streaked with rust.">
+           <TELL "Stained tubs stand under cracked hoses.">
            <COND (<FSET? ,MEDICINE-CABINET ,OPENBIT>
-                  <TELL " Across the room, the thawed medicine cabinet stands open.">)
+                  <TELL " The medicine cabinet is open.">)
                  (,CABINET-THAWED
-                  <TELL " Across the room, water runs down a medicine cabinet where its frost has melted.">)
+                  <TELL " Meltwater runs down the medicine cabinet.">)
                  (T
-                  <TELL " Across the room, a medicine cabinet is sealed beneath a thick skin of white frost, and the air is cold enough to sting.">)>
+                  <TELL " Frost seals the medicine cabinet.">)>
            <TELL " The linen landing is east, and the flooded chamber is west." CR>)>>
 
 <ROUTINE FLOODING-CHAMBER-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in a vast, flooded chamber. Black water covers the floor to your ankles, so cold it aches, and every sound you make comes back from the dark.">
+           <TELL "Each step echoes in the vast, flooded chamber.">
            <COND (,STEAM-DOOR-OPEN
-                  <TELL " In the east wall, a metal door stands open, steam curling from its edges, and a tiled room lies beyond it to the east.">)
+                  <TELL " Steam curls from the open door to the tiled room east.">)
                  (T
-                  <TELL " In the east wall, a metal door is corroded shut in its frame.">)>
-           <TELL " The way north narrows into the dark, and the basement corridor is back to the south." CR>)>>
+                  <TELL " Rust seals the metal door east.">)>
+           <TELL " The passage narrows north. The corridor is south." CR>)>>
 
 <ROUTINE OVERGROWN-GARDEN-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in an overgrown garden behind the sanitarium. Dead roses and waist-high weeds have swallowed the paths, and broken stone benches lie tipped among them. Over it all, a dead oak holds up its bare branches.">
+           <TELL "A dead oak stands above waist-high weeds.">
            <COND (<IN? ,PATIENT-189 ,OVERGROWN-GARDEN>
-                  <TELL " Patient 189 stands among the dead roses, perfectly still, watching you.">)>
-           <TELL " At the end of a barely visible path to the north stands a small stone chapel.">
+                  <TELL " Patient 189 stands among the dead roses.">)>
+           <TELL " A faint path runs north to the chapel.">
            <COND (,CHAPEL-UNLOCKED
-                  <TELL " Its oak door stands open on darkness.">)
+                  <TELL " Its oak door stands open.">)
                  (T
-                  <TELL " Its oak door is held shut by a heavy iron lock.">)>
+                  <TELL " Its oak door is locked.">)>
            <COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT>
                   <TELL " An open shutter leads east into the testimony room.">)
-                 (T <TELL " A closed shutter stands in the east wall.">)>
-           <TELL " The cafeteria is back to the south. Stone steps go down to the lower garden, beside a painted sundial. A rain porch is west." CR>)>>
+                 (T <TELL " A shutter blocks the way east.">)>
+           <TELL " The cafeteria is south, the rain porch west. Steps beside a sundial go down." CR>)>>
 
 <ROUTINE OAK-DESK-DESC-F (RARG)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
@@ -191,12 +191,12 @@ player never stands in the dark."
 
 <ROUTINE DIRECTORS-OFFICE-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the director's office, the only room in the building that still looks cared for. A massive dark desk stands on a worn rug, its wood polished to a shine, and the damp has not been allowed to touch it.">
-           <COND (<FSET? ,WALL-SAFE ,INVISIBLE> <TELL " Above it hangs a portrait of Dr. Mordecai, whose painted eyes seem to follow you.">)
+           <TELL "The director's desk is still polished.">
+           <COND (<FSET? ,WALL-SAFE ,INVISIBLE> <TELL " Dr. Mordecai's portrait hangs above it.">)
                  (T <TELL " Above it, the portrait hangs swung aside on its hinge, showing ">
                     <COND (<FSET? ,WALL-SAFE ,OPENBIT> <TELL "an open">) (T <TELL "a">)>
                     <TELL " wall safe hidden behind it.">)>
-           <TELL " The felt-lined door to the west leads back to the administrative wing." CR>)>>
+           <TELL " A felt-lined door leads west into the administrative wing." CR>)>>
 
 ; === ACTION HANDLERS ===
 
@@ -290,12 +290,12 @@ ajar, so examining it swings the door wide, as opening it does."
 
 <ROUTINE OPERATING-THEATER-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "You are in the old operating theater. Empty tiers of wooden benches rise in a ring around a stained operating table, which waits under a dead lamp with its instrument trays beside it. The air still smells faintly of carbolic.">
+           <TELL "Empty tiers circle a stained operating table.">
            <COND (<FSET? ,METAL-CABINET ,OPENBIT>
                   <TELL " A metal cabinet stands open beside the tiers.">)
                  (T
-                  <TELL " A metal cabinet stands beside the tiers, its door slightly ajar.">)>
-           <TELL " The reading room is north. The sagging door to the south leads back to the entrance hall." CR>)>>
+                  <TELL " A metal cabinet stands slightly ajar.">)>
+           <TELL " The reading room is north. A sagging door to the south leads back to the hall." CR>)>>
 
 <ROUTINE CABINET-DESC-F (RARG)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
@@ -400,7 +400,7 @@ ajar, so examining it swings the door wide, as opening it does."
 
 <ROUTINE MORGUE-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "This is the morgue, colder than any room above it, a cold that bites at your fingers. A steel dissection table stands in the middle of the floor, and banks of refrigerated drawers line the room on both sides.">
+           <TELL "Cold bites at your fingers. Refrigerated drawers flank a steel dissection table.">
            <COND (<AND <FSET? ,REFRIGERATED-DRAWERS ,OPENBIT> <IN? ,STRANGE-SERUM ,REFRIGERATED-DRAWERS>>
                   <TELL " A green glow spills from the one drawer pulled open.">)
                  (<FSET? ,REFRIGERATED-DRAWERS ,OPENBIT>
@@ -772,7 +772,7 @@ ajar, so examining it swings the door wide, as opening it does."
 
 <ROUTINE WALL-SCRATCHES-F ()
          <COND (<VERB? EXAMINE COUNT>
-                <TELL "The scratches are too numerous to count. They cover every inch of the cell walls. Some form words: “HELP ME” “NO MORE” “PLEASE”. One message is larger than the rest: “PATIENT 189 STILL ALIVE IN THE CHAPEL”." CR>
+                <TELL "The scratches are too numerous to count. One row stops at shoulder height. The next begins lower, as if the hand had slipped down the cell wall. Some form words: “HELP ME” “NO MORE” “PLEASE”. One message is larger than the rest: “PATIENT 189 STILL ALIVE IN THE CHAPEL”." CR>
                 <RTRUE>)
                (<VERB? RUB>
                 <TELL "You run your fingers over the scratches. They're deep—gouged by fingernails over years of desperation." CR>
@@ -1384,16 +1384,16 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
 <ROUTINE CHAPEL-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
            <COND (,GAME-WON
-                  <TELL "This is the chapel. The green candles are dark now, and the altar is bare. Grey light falls across the pews from outside, and the air smells of rain. The garden is back to the south." CR>)
+                  <TELL "The candles are dark and the altar bare. Gray light falls across the pews. The garden is south." CR>)
                  (<AND <IN? ,WOODEN-BOX ,CHAPEL> <FSET? ,WOODEN-BOX ,OPENBIT> <FSET? ,WOODEN-BOX ,NDESCBIT>>
-                  <TELL "You are inside the chapel. Rows of rotting pews face a stone altar, and green candles burn all around it with flames that give no warmth. The open box lies at the foot of the altar">
+                  <TELL "Green candles burn around the altar. An open box sits at its foot">
                   <COND (<IN? ,PATIENT-189 ,CHAPEL>
                          <SETG PATIENT-STATE 1>
                          <TELL ", beneath a motionless figure.">)
                         (T <TELL ", and the place before it stands empty.">)>
                   <TELL " The garden is back outside to the south." CR>)
                  (T
-                  <TELL "You are inside the chapel. Rows of rotting pews face a stone altar, and green candles burn all around it with flames that give no warmth. The light makes your own hands look dead." CR>
+                  <TELL "Green candlelight makes your hands look dead. Rotten pews face a stone altar." CR>
                   <COND (<NOT <IN? ,PATIENT-189 ,CHAPEL>>
                          <TELL "The place before the altar stands empty.">)
                         (<NOT ,PATIENT-STATE>
@@ -2192,7 +2192,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 	<TELL "Sanitarium|Studio Null, 2024|Release " N ,RELEASEID CR>>
 
 <ROUTINE GO ()
-	<TELL "For three weeks the same dream has woken you before dawn: a pair of iron gates, a dead oak full of silent crows, and a voice in a dark building asking you to remember. Tonight you found the place at the end of a forest road, a sanitarium that has stood empty for longer than anyone in the village can say. You told no one you were coming. The gates were already open." CR CR>
+	<TELL "For three weeks you've dreamed of these gates and a voice asking you to remember." CR CR>
 	<V-VERSION> <CRLF>
 	<SETG COMPACT-ROOM-LISTS T>
 	<SETG HERE ,SANITARIUM-GATE>

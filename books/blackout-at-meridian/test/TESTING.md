@@ -3,9 +3,9 @@
 Spoilers for the district rescues and finale.
 
 [The city walkthrough](test_walkthrough_city.lua) combines a typed clinic
-crew route with a typed market crew route. It enters 32 unique
+crew route with a typed market crew route. It enters 31 unique
 rooms, including Tool Stall on the run that needs the chock. Both runs start
-at Dispatch, rescue the tram, and take control of the relay before visiting
+on Meridian Bridge, rescue the tram, and take control of the relay before visiting
 the districts. Run it from ZILScript with
 `lua books/blackout-at-meridian/test/test_walkthrough_city.lua`.
 

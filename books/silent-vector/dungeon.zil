@@ -18,7 +18,7 @@
 	(FLAGS RLANDBIT ONBIT)>
 
 <ROOM WORKSHOP (IN ROOMS) (DESC "Torque Shop")
-	(LDESC "You are in the Torque Shop, where the station's hand tools are kept. The walls are covered in warm insulation, and shaped tool recesses are cut into it below a laminated protocol card. Everything smells faintly of machine oil. The only way out is east, back to the junction.")
+	(LDESC "A protocol card hangs above the tool recesses in warm insulation. The junction is back east.")
 	(EAST TO HUB)
 	(FLAGS RLANDBIT ONBIT)>
 
@@ -52,7 +52,7 @@
 
 <ROOM SERVICE (IN ROOMS) (DESC "Service Spine")
  (NORTH TO VX-ANTER)
-	(LDESC "You are in the Service Spine, a cramped crawlway of pipes and cable trays beneath the habitat. A steady draught rattles a ventilation grille, and the pipes tick softly overhead. To the west lies the coolant well, and the receive relay is to the east. A ladder climbs up to the junction. North lies Air Plenum Lobby.")
+	(LDESC "A draught rattles the grille in the Service Spine. A ladder climbs to the junction. The coolant well lies west, the receive relay east. A crawlway continues north to the air plenum.")
 	(WEST TO COOLANT)
 	(EAST TO RELAY)
 	(UP TO HUB)
@@ -352,7 +352,7 @@
 ;"Outside the restraint ward"
 
 <ROOM VX-LATTICE (IN ROOMS) (DESC "Thermal Lattice") (FLAGS RLANDBIT ONBIT)
- (LDESC "The warm wall stops at a row of short black braces. A joint card sits head down between the first two braces. Ways lead southwest to Habitat Junction, east to Ceramic Yard and south to Switch Dressing.")
+ (LDESC "The warm wall stops at a row of short black braces. A joint card sits head down between the first two braces. The Habitat Junction is to the southwest, with the Ceramic Yard to the east. The Switch Dressing is to the south.")
  (SW TO HUB)
  (EAST TO VX-CERAM)
  (SOUTH TO VX-MASK)>
@@ -362,7 +362,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-LATTICE-PROP-F)>
 
 <ROOM VX-CERAM (IN ROOMS) (DESC "Ceramic Yard") (FLAGS RLANDBIT ONBIT)
- (LDESC "Around the sort pan the paving is a dark net of fine cracks. A ceramic sample has been planted in its edge like a little sign. Ways lead west to Thermal Lattice and north to Jig Loft.")
+ (LDESC "Around the sort pan the paving is a dark net of fine cracks. A ceramic sample has been planted in its edge like a little sign. The Thermal Lattice is to the west, with the Jig Loft to the north.")
  (WEST TO VX-LATTICE)
  (NORTH TO VX-SPOOLTURN)>
 
@@ -371,7 +371,7 @@
  (FLAGS NDESCBIT) (ACTION VX-CERAM-PROP-F)>
 
 <ROOM VX-SPOOLTURN (IN ROOMS) (DESC "Jig Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "The ceiling is close over a tool jig. Its little adjusting fork looks too slender to survive a load. Ways lead south to Ceramic Yard, west to Tool Audit and north to Root Tray.")
+ (LDESC "The ceiling is close over a tool jig. Its little adjusting fork looks too slender to survive a load. The Ceramic Yard is to the south, with the Tool Audit to the west. The Root Tray is to the north.")
  (SOUTH TO VX-CERAM)
  (WEST TO VX-STENCIL)
  (NORTH TO VX-ROOTS)>
@@ -381,7 +381,7 @@
  (FLAGS NDESCBIT) (ACTION VX-SPOOLTURN-PROP-F)>
 
 <ROOM VX-STENCIL (IN ROOMS) (DESC "Tool Audit") (FLAGS RLANDBIT ONBIT)
- (LDESC "Someone has drawn outlines of the clinic tools on the backing board. One stencil is on top instead of underneath. Ways lead east to Jig Loft, west to Switch Dressing and south to Crop Record.")
+ (LDESC "Someone has drawn outlines of the clinic tools on the backing board. One stencil is on top instead of underneath. The Jig Loft is to the east, with the Switch Dressing to the west. The Crop Record is to the south.")
  (EAST TO VX-SPOOLTURN)
  (WEST TO VX-MASK)
  (SOUTH TO VX-CRESS)>
@@ -391,7 +391,7 @@
  (FLAGS NDESCBIT) (ACTION VX-STENCIL-PROP-F)>
 
 <ROOM VX-MASK (IN ROOMS) (DESC "Switch Dressing") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here old insulating jackets hang in a single long row. A thin orange sleeve has its cuff rolled up twice. Ways lead east to Tool Audit, south to Balance Bay and north to Thermal Lattice.")
+ (LDESC "Here old insulating jackets hang in a single long row. A thin orange sleeve has its cuff rolled up twice. The Tool Audit is to the east, with the Balance Bay to the south. The Thermal Lattice is to the north.")
  (EAST TO VX-STENCIL)
  (SOUTH TO VX-SURVEYOR)
  (NORTH TO VX-LATTICE)>
@@ -401,7 +401,7 @@
  (FLAGS NDESCBIT) (ACTION VX-MASK-PROP-F)>
 
 <ROOM VX-SURVEYOR (IN ROOMS) (DESC "Balance Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "A cage of four weights hangs just clear of the floor. A loose balance weight knocks lightly against the side strip. Ways lead north to Switch Dressing and west to Fine Fittings.")
+ (LDESC "A cage of four weights hangs just clear of the floor. A loose balance weight knocks lightly against the side strip. The Switch Dressing is to the north, with the Fine Fittings to the west.")
  (NORTH TO VX-MASK)
  (WEST TO VX-CLIPJOINT)>
 
@@ -410,7 +410,7 @@
  (FLAGS NDESCBIT) (ACTION VX-SURVEYOR-PROP-F)>
 
 <ROOM VX-CLIPJOINT (IN ROOMS) (DESC "Fine Fittings") (FLAGS RLANDBIT ONBIT)
- (LDESC "The benches are covered by little circles of clean metal. An insulating clip has lost the rubber coating in a patch exactly under its jaw. Ways lead east to Balance Bay, north to Anchor Test and west to Air Plenum Lobby.")
+ (LDESC "An insulating clip lies on the bare metal bench. The balance bay is east, the anchor test north and the air plenum west.")
  (EAST TO VX-SURVEYOR)
  (NORTH TO VX-TRIM)
  (WEST TO VX-ANTER)>
@@ -420,7 +420,7 @@
  (FLAGS NDESCBIT) (ACTION VX-CLIPJOINT-PROP-F)>
 
 <ROOM VX-TRIM (IN ROOMS) (DESC "Anchor Test") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can look along three braces all the way to the pressure wall. A motion pointer has its recording strip half twisted round. Ways lead south to Fine Fittings and north to Handwriting Booth.")
+ (LDESC "You can look along three braces all the way to the pressure wall. A motion pointer has its recording strip half twisted round. The Fine Fittings is to the south, with the Handwriting Booth to the north.")
  (SOUTH TO VX-CLIPJOINT)
  (NORTH TO VX-WRITING)>
 
@@ -432,7 +432,7 @@
 ;"The station grew around a garden"
 
 <ROOM VX-ROOTS (IN ROOMS) (DESC "Root Tray") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water trickles in a path so shallow you can hear it turn a corner. A root tray shelters a white mat of tiny living hairs. Ways lead north to Galley, west to Crop Record and south to Jig Loft.")
+ (LDESC "Water trickles in a path so shallow you can hear it turn a corner. A root tray shelters a white mat of tiny living hairs. The way forks north to the Galley and west to the Crop Record. The Jig Loft is to the south.")
  (NORTH TO GALLEY)
  (WEST TO VX-CRESS)
  (SOUTH TO VX-SPOOLTURN)>
@@ -442,7 +442,7 @@
  (FLAGS NDESCBIT) (ACTION VX-ROOTS-PROP-F)>
 
 <ROOM VX-CRESS (IN ROOMS) (DESC "Crop Record") (FLAGS RLANDBIT ONBIT)
- (LDESC "The tile smells of bruised stems. A crop card is clipped to a bundle of water readings. Ways lead east to Root Tray, south to Cradled Orchard and north to Tool Audit.")
+ (LDESC "The tile smells of bruised stems. A crop card is clipped to a bundle of water readings. The Root Tray is to the east, with the Cradled Orchard to the south. The Tool Audit is to the north.")
  (EAST TO VX-ROOTS)
  (SOUTH TO VX-SLEEVE)
  (NORTH TO VX-STENCIL)>
@@ -452,7 +452,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-CRESS-PROP-F)>
 
 <ROOM VX-SLEEVE (IN ROOMS) (DESC "Cradled Orchard") (FLAGS RLANDBIT ONBIT)
- (LDESC "A warm plastic mesh has been raised around one dwarf pear tree. Its graft sleeve is cut back from a line of rough grey bark. Ways lead north to Crop Record and east to Mist Manifold.")
+ (LDESC "A warm plastic mesh has been raised around one dwarf pear tree. Its graft sleeve is cut back from a line of rough grey bark. The Crop Record is to the north, with the Mist Manifold to the east.")
  (NORTH TO VX-CRESS)
  (EAST TO VX-MIST)>
 
@@ -461,7 +461,7 @@
  (FLAGS NDESCBIT) (ACTION VX-SLEEVE-PROP-F)>
 
 <ROOM VX-MIST (IN ROOMS) (DESC "Mist Manifold") (FLAGS RLANDBIT ONBIT)
- (LDESC "The air here makes your teeth damp. The small mist dial is set to a colder temperature than the dial in the galley. Ways lead west to Cradled Orchard, south to Dry Seed Vault and east to Plant Drain.")
+ (LDESC "The air here makes your teeth damp. The small mist dial is set to a colder temperature than the dial in the galley. The Cradled Orchard is to the west, with the Dry Seed Vault to the south. The Plant Drain is to the east.")
  (WEST TO VX-SLEEVE)
  (SOUTH TO VX-FOODTAG)
  (EAST TO VX-SOIL)>
@@ -471,7 +471,7 @@
  (FLAGS NDESCBIT) (ACTION VX-MIST-PROP-F)>
 
 <ROOM VX-FOODTAG (IN ROOMS) (DESC "Dry Seed Vault") (FLAGS RLANDBIT ONBIT)
- (LDESC "The seed case smells exactly like paper that has dried in the sun. One peeled seed seal has folded into a tiny arch. Ways lead north to Mist Manifold and east to Lunch Bench.")
+ (LDESC "The seed case smells exactly like paper that has dried in the sun. One peeled seed seal has folded into a tiny arch. The Mist Manifold is to the north, with the Lunch Bench to the east.")
  (NORTH TO VX-MIST)
  (EAST TO VX-TRAY)>
 
@@ -480,7 +480,7 @@
  (FLAGS NDESCBIT) (ACTION VX-FOODTAG-PROP-F)>
 
 <ROOM VX-TRAY (IN ROOMS) (DESC "Lunch Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "The bench has a little concavity where hot containers have been held while the station rolls. A rice tin is propped up beside it. Ways lead west to Dry Seed Vault, north to Plant Drain and east to Bored Ring.")
+ (LDESC "A rice tin stands in a shallow dip in the bench. Dry Seed Vault is west, Plant Drain north and Bored Ring east.")
  (WEST TO VX-FOODTAG)
  (NORTH TO VX-SOIL)
  (EAST TO VX-OBS)>
@@ -490,7 +490,7 @@
  (FLAGS NDESCBIT) (ACTION VX-TRAY-PROP-F)>
 
 <ROOM VX-SOIL (IN ROOMS) (DESC "Plant Drain") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water has dried dark against the rise between the walkway and the drain. A float stem sinks by a millimetre at regular intervals. Ways lead south to Lunch Bench, east to Pollination Bench and west to Mist Manifold.")
+ (LDESC "Water has dried dark against the rise between the walkway and the drain. A float stem sinks by a millimetre at regular intervals. The Lunch Bench is to the south, with the Pollination Bench to the east. The Mist Manifold is to the west.")
  (SOUTH TO VX-TRAY)
  (EAST TO VX-PERCH)
  (WEST TO VX-MIST)>
@@ -500,7 +500,7 @@
  (FLAGS NDESCBIT) (ACTION VX-SOIL-PROP-F)>
 
 <ROOM VX-PERCH (IN ROOMS) (DESC "Pollination Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Yellow dust makes a trail like a bad paint job around the level plate. A dead brush sits with its smallest bristle out from the rest. Ways lead west to Plant Drain, east to Unpowered Duct and north to First Rehearsal Berth.")
+ (LDESC "Yellow dust rings the level plate beside a dead brush. Plant Drain lies west, the unpowered duct east and the rehearsal berth north.")
  (WEST TO VX-SOIL)
  (EAST TO VX-SOUND)
  (NORTH TO VX-BED)>
@@ -513,7 +513,7 @@
 ;"Respiratory service"
 
 <ROOM VX-ANTER (IN ROOMS) (DESC "Air Plenum Lobby") (FLAGS RLANDBIT ONBIT)
- (LDESC "The warmth here comes from behind you, rather than from the ventilator grille ahead. A lint pad has an edge that stirs against the grille. Ways lead south to Service Spine, north to Unpowered Duct, east to Fine Fittings and west to Suit Service. A step drops into the Manometer Walk.")
+ (LDESC "Warm air stirs a lint pad by the grille. The duct goes north and the service spine south. Fine Fittings is east and Suit Service west. A step descends to the manometer walk.")
  (DOWN TO SV-MANOMETER)
  (SOUTH TO SERVICE)
  (NORTH TO VX-SOUND)
@@ -525,7 +525,7 @@
  (FLAGS NDESCBIT) (ACTION VX-ANTER-PROP-F)>
 
 <ROOM VX-SOUND (IN ROOMS) (DESC "Unpowered Duct") (FLAGS RLANDBIT ONBIT)
- (LDESC "At the bottom of the duct the moisture has frozen on the ribs. An unpowered vane is hanging off its seat. Ways lead south to Air Plenum Lobby, east to Suit Service and west to Pollination Bench.")
+ (LDESC "At the bottom of the duct the moisture has frozen on the ribs. An unpowered vane is hanging off its seat. The Air Plenum Lobby is to the south, with the Suit Service to the east. The Pollination Bench is to the west.")
  (SOUTH TO VX-ANTER)
  (EAST TO VX-BASTION)
  (WEST TO VX-PERCH)>
@@ -535,7 +535,7 @@
  (FLAGS NDESCBIT) (ACTION VX-SOUND-PROP-F)>
 
 <ROOM VX-BASTION (IN ROOMS) (DESC "Suit Service") (FLAGS RLANDBIT ONBIT)
- (LDESC "The suit racks curve away on either hand. An empty umbilical nozzle sticks up from the last pedestal. Ways lead west to Unpowered Duct, north to Seal Laboratory and east to Air Plenum Lobby.")
+ (LDESC "The suit racks curve away on either hand. An empty umbilical nozzle sticks up from the last pedestal. The Unpowered Duct is to the west, with the Seal Laboratory to the north. The Air Plenum Lobby is to the east.")
  (WEST TO VX-SOUND)
  (NORTH TO VX-CASE)
  (EAST TO VX-ANTER)>
@@ -545,7 +545,7 @@
  (FLAGS NDESCBIT) (ACTION VX-BASTION-PROP-F)>
 
 <ROOM VX-CASE (IN ROOMS) (DESC "Seal Laboratory") (FLAGS RLANDBIT ONBIT)
- (LDESC "Cold resin smells sharp through your gloves. A reference gasket is clamped between window glass and an open iron ring. Ways lead south to Suit Service, west to Pressure Recorder and east to Dry Manifold.")
+ (LDESC "Cold resin smells sharp through your gloves. A reference gasket is clamped between window glass and an open iron ring. The Suit Service is to the south, with the Pressure Recorder to the west. The Dry Manifold is to the east.")
  (SOUTH TO VX-BASTION)
  (WEST TO VX-COUNTER)
  (EAST TO VX-VALVE)>
@@ -555,7 +555,7 @@
  (FLAGS NDESCBIT) (ACTION VX-CASE-PROP-F)>
 
 <ROOM VX-COUNTER (IN ROOMS) (DESC "Pressure Recorder") (FLAGS RLANDBIT ONBIT)
- (LDESC "The archive is cut straight into a structural plate. A mechanical counter prints figures onto an aluminium strip. Ways lead east to Seal Laboratory, north to Dry Manifold and west to Return Test Booth.")
+ (LDESC "The archive is cut straight into a structural plate. A mechanical counter prints figures onto an aluminium strip. The Seal Laboratory is to the east, with the Dry Manifold to the north. The Return Test Booth is to the west.")
  (EAST TO VX-CASE)
  (NORTH TO VX-VALVE)
  (WEST TO VX-STUTTER)>
@@ -565,7 +565,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-COUNTER-PROP-F)>
 
 <ROOM VX-VALVE (IN ROOMS) (DESC "Dry Manifold") (FLAGS RLANDBIT ONBIT)
- (LDESC "Air comes out so dry it raises goosebumps. A drain lever is chained against opening any live circuit. Ways lead south to Pressure Recorder, east to Mask Shelf and west to Seal Laboratory.")
+ (LDESC "Air comes out so dry it raises goosebumps. A drain lever is chained against opening any live circuit. The Pressure Recorder is to the south, with the Mask Shelf to the east. The Seal Laboratory is to the west.")
  (SOUTH TO VX-COUNTER)
  (EAST TO VX-BREATH)
  (WEST TO VX-CASE)>
@@ -575,7 +575,7 @@
  (FLAGS NDESCBIT) (ACTION VX-VALVE-PROP-F)>
 
 <ROOM VX-BREATH (IN ROOMS) (DESC "Mask Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "Fine white grit has fallen onto a shelf of empty bins. A breathing mask is hung by both loops. Ways lead west to Dry Manifold, east to Pressure Hatch Step and north to Med Prep Alcove.")
+ (LDESC "Fine white grit has fallen onto a shelf of empty bins. A breathing mask is hung by both loops. The Dry Manifold is to the west, with the Pressure Hatch Step to the east. The Med Prep Alcove is to the north.")
  (WEST TO VX-VALVE)
  (EAST TO VX-TRAP)
  (NORTH TO VX-MARAWASH)>
@@ -585,7 +585,7 @@
  (FLAGS NDESCBIT) (ACTION VX-BREATH-PROP-F)>
 
 <ROOM VX-TRAP (IN ROOMS) (DESC "Pressure Hatch Step") (FLAGS RLANDBIT ONBIT)
- (LDESC "At the foot of the steps you can look into a pressure hatch without touching the viewing pane. An interlock bar sits across its access slot. Ways lead west to Mask Shelf and north to Time Base.")
+ (LDESC "At the foot of the steps you can look into a pressure hatch without touching the viewing pane. An interlock bar sits across its access slot. The Mask Shelf is to the west, with the Time Base to the north.")
  (WEST TO VX-BREATH)
  (NORTH TO VX-DIAL2 IF VX-READBACK-OPEN ELSE "The interlock bar on the Pressure Hatch Step still holds the reference cut closed.")>
 
@@ -597,7 +597,7 @@
 ;"Accommodation and acquired habits"
 
 <ROOM VX-BED (IN ROOMS) (DESC "First Rehearsal Berth") (FLAGS RLANDBIT ONBIT)
- (LDESC "The berth is the right width for someone asleep if they know not to turn over. A stitched strip holds one end of the pillow in place. Ways lead west to Clinic, east to Handwriting Booth, south to Pollination Bench and north to Sleep Chart Room.")
+ (LDESC "A stitched strip holds down the berth's pillow. The clinic is west of the berth and the handwriting booth east. Pollination Bench lies south and the sleep chart room north.")
  (WEST TO CLINIC)
  (EAST TO VX-WRITING)
  (SOUTH TO VX-PERCH)
@@ -608,7 +608,7 @@
  (FLAGS NDESCBIT) (ACTION VX-BED-PROP-F)>
 
 <ROOM VX-WRITING (IN ROOMS) (DESC "Handwriting Booth") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is room for one hand on the little writing pad. A signature plate is propped up where it catches the light at a slant. Ways lead west to First Rehearsal Berth, north to Padded Locker, south to Anchor Test and east to Loss Index.")
+ (LDESC "A signature plate catches the light beside a writing pad. The berth is west, the padded locker north, the anchor test south and the loss index east.")
  (WEST TO VX-BED)
  (NORTH TO VX-SOUNDCLOTH)
  (SOUTH TO VX-TRIM)
@@ -619,7 +619,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-WRITING-PROP-F)>
 
 <ROOM VX-SOUNDCLOTH (IN ROOMS) (DESC "Padded Locker") (FLAGS RLANDBIT ONBIT)
- (LDESC "Pinholes have appeared in the felt at the height of your face. A padded hood hangs heavily on its clip. Ways lead south to Handwriting Booth and east to Collector's Wall.")
+ (LDESC "Pinholes have appeared in the felt at the height of your face. A padded hood hangs heavily on its clip. The Handwriting Booth is to the south, with Collector's Wall to the east.")
  (SOUTH TO VX-WRITING)
  (EAST TO VX-COINS)>
 
@@ -628,7 +628,7 @@
  (FLAGS NDESCBIT) (ACTION VX-SOUNDCLOTH-PROP-F)>
 
 <ROOM VX-COINS (IN ROOMS) (DESC "Collector's Wall") (FLAGS RLANDBIT ONBIT)
- (LDESC "Something flickers from a narrow case on the handrail. A scratched coin has been glued around its edge to the retaining foam. Ways lead west to Padded Locker, south to Sleep Chart Room and east to Readback Niche.")
+ (LDESC "Something flickers from a narrow case on the handrail. A scratched coin has been glued around its edge to the retaining foam. The Padded Locker is to the west, with the Sleep Chart Room to the south. The Readback Niche is to the east.")
  (WEST TO VX-SOUNDCLOTH)
  (SOUTH TO VX-MATTRESS)
  (EAST TO VX-SHARD)>
@@ -638,7 +638,7 @@
  (FLAGS NDESCBIT) (ACTION VX-COINS-PROP-F)>
 
 <ROOM VX-MATTRESS (IN ROOMS) (DESC "Sleep Chart Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "The floor is clean except for lines from rolling wheels. A paper sleep chart has curled round its holder. Ways lead north to Collector's Wall, east to Med Prep Alcove and south to First Rehearsal Berth.")
+ (LDESC "The floor is clean except for lines from rolling wheels. A paper sleep chart has curled round its holder. Collector's Wall is to the north, with the Med Prep Alcove to the east. The First Rehearsal Berth is to the south.")
  (NORTH TO VX-COINS)
  (EAST TO VX-MARAWASH)
  (SOUTH TO VX-BED)>
@@ -648,7 +648,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-MATTRESS-PROP-F)>
 
 <ROOM VX-MARAWASH (IN ROOMS) (DESC "Med Prep Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "A white washbasin hurts to look at under the direct lamp. A dated blotter holds the edge of a packet folded into four. Ways lead west to Sleep Chart Room, north to Under the Ward and south to Mask Shelf.")
+ (LDESC "A lamp glares on the washbasin and dated blotter. The sleep chart room is west, the way under the ward north, and the mask shelf south.")
  (WEST TO VX-MATTRESS)
  (NORTH TO VX-INSOCK)
  (SOUTH TO VX-BREATH)>
@@ -658,7 +658,7 @@
  (FLAGS NDESCBIT) (ACTION VX-MARAWASH-PROP-F)>
 
 <ROOM VX-INSOCK (IN ROOMS) (DESC "Under the Ward") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two sleeves of foam leave a walking space wide enough for a crouch. A patient sock is rolled inside a stainless tray. Ways lead south to Med Prep Alcove and east to Observation Seat.")
+ (LDESC "Two sleeves of foam leave a walking space wide enough for a crouch. A patient sock is rolled inside a stainless tray. The Med Prep Alcove is to the south, with the Observation Seat to the east.")
  (SOUTH TO VX-MARAWASH)
  (EAST TO VX-OUTLINE)>
 
@@ -667,7 +667,7 @@
  (FLAGS NDESCBIT) (ACTION VX-INSOCK-PROP-F)>
 
 <ROOM VX-OUTLINE (IN ROOMS) (DESC "Observation Seat") (FLAGS RLANDBIT ONBIT)
- (LDESC "You face the cabin through two panes, with a curve of metal between them. An observation tally lies crossways on the near sill. Ways lead west to Under the Ward and south to Unpowered Ladder.")
+ (LDESC "You face the cabin through two panes, with a curve of metal between them. An observation tally lies crossways on the near sill. The way forks west to the passage under the ward and south to the Unpowered Ladder.")
  (WEST TO VX-INSOCK)
  (SOUTH TO VX-RISER IF VX-LADDER-OPEN ELSE "The safety catch on the Unpowered Ladder is still set.")>
 
@@ -679,7 +679,7 @@
 ;"Reconstruction without playback"
 
 <ROOM VX-STUTTER (IN ROOMS) (DESC "Return Test Booth") (FLAGS RLANDBIT ONBIT)
- (LDESC "A stepped insulator carries the test line across the booth. A cutback diode is brown at its soldered edge. Ways lead west to Receive Relay, north to Foil Reader and east to Pressure Recorder.")
+ (LDESC "A stepped insulator carries the test line across the booth. A cutback diode is brown at its soldered edge. The Receive Relay is to the west, with the Foil Reader to the north. The Pressure Recorder is to the east.")
  (WEST TO RELAY)
  (NORTH TO VX-EDGE)
  (EAST TO VX-COUNTER)>
@@ -689,7 +689,7 @@
  (FLAGS NDESCBIT) (ACTION VX-STUTTER-PROP-F)>
 
 <ROOM VX-EDGE (IN ROOMS) (DESC "Foil Reader") (FLAGS RLANDBIT ONBIT)
- (LDESC "The floor makes steel links sound like small glass breaking. A narrow foil cassette has been mounted with its writing outward. Ways lead south to Return Test Booth, east to Time Base and north to Manual Signal Reach.")
+ (LDESC "The floor makes steel links sound like small glass breaking. A narrow foil cassette has been mounted with its writing outward. The Return Test Booth is to the south, with the Time Base to the east. The Manual Signal Reach is to the north.")
  (SOUTH TO VX-STUTTER)
  (EAST TO VX-DIAL2)
  (NORTH TO VX-WIND)>
@@ -699,7 +699,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-EDGE-PROP-F)>
 
 <ROOM VX-DIAL2 (IN ROOMS) (DESC "Time Base") (FLAGS RLANDBIT ONBIT)
- (LDESC "A razor of light crosses a dial almost too deep to look into. A phase dial on the other side has an ordinary screw drive. Ways lead west to Foil Reader, east to Training Haul, south to Pressure Hatch Step and north to Shield Bench.")
+ (LDESC "Light slices across the phase dial. Foil Reader is west, Training Haul east, the pressure hatch south and Shield Bench north.")
  (WEST TO VX-EDGE)
  (EAST TO VX-TRIAL)
  (SOUTH TO VX-TRAP IF VX-READBACK-OPEN ELSE "The interlock bar on the Pressure Hatch Step still holds the reference cut closed.")
@@ -710,7 +710,7 @@
  (FLAGS NDESCBIT) (ACTION VX-DIAL2-PROP-F)>
 
 <ROOM VX-TRIAL (IN ROOMS) (DESC "Training Haul") (FLAGS RLANDBIT ONBIT)
- (LDESC "The leftmost cabinet leans well away from the walkway. A hinged cue card faces the wall like an ostracised thing. Ways lead west to Time Base and south to Pickup Drawer.")
+ (LDESC "The leftmost cabinet leans well away from the walkway. A hinged cue card faces the wall like an ostracised thing. The Time Base is to the west, with the Pickup Drawer to the south.")
  (WEST TO VX-DIAL2)
  (SOUTH TO VX-POCHE)>
 
@@ -719,7 +719,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-TRIAL-PROP-F)>
 
 <ROOM VX-POCHE (IN ROOMS) (DESC "Pickup Drawer") (FLAGS RLANDBIT ONBIT)
- (LDESC "The drawer is heavier at the near end. A passive pickup is bolted against one of its stops. Ways lead north to Training Haul and east to Shield Bench.")
+ (LDESC "The drawer is heavier at the near end. A passive pickup is bolted against one of its stops. The Training Haul is to the north, with the Shield Bench to the east.")
  (NORTH TO VX-TRIAL)
  (EAST TO VX-MUTE)>
 
@@ -728,7 +728,7 @@
  (FLAGS NDESCBIT) (ACTION VX-POCHE-PROP-F)>
 
 <ROOM VX-MUTE (IN ROOMS) (DESC "Shield Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "The bench is lined with copper bars set into a black soft pad. A grounding braid lies over the only exit for the old receiver line. Ways lead west to Pickup Drawer, north to Readback Niche, northeast to Bored Ring and south to Time Base.")
+ (LDESC "A grounding braid covers the old receiver line. The pickup drawer lies west, Readback Niche north, Bored Ring northeast and Time Base south.")
  (WEST TO VX-POCHE)
  (NORTH TO VX-SHARD)
  (NE TO VX-OBS)
@@ -739,7 +739,7 @@
  (FLAGS NDESCBIT) (ACTION VX-MUTE-PROP-F)>
 
 <ROOM VX-SHARD (IN ROOMS) (DESC "Readback Niche") (FLAGS RLANDBIT ONBIT)
- (LDESC "An unlit screen seems an especially polite thing to have in the dark. A readback strip lies clipped to the optical edge reader instead. Ways lead south to Shield Bench, east to Envelope Test, west to Collector's Wall and northeast to Capsule Rack.")
+ (LDESC "A readback strip is clipped to the optical reader in front of a dark screen. Shield Bench lies south, Envelope Test east, Collector's Wall west and the capsule rack northeast.")
  (SOUTH TO VX-MUTE)
  (EAST TO VX-MEMENTO)
  (WEST TO VX-COINS)
@@ -750,7 +750,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-SHARD-PROP-F)>
 
 <ROOM VX-MEMENTO (IN ROOMS) (DESC "Envelope Test") (FLAGS RLANDBIT ONBIT)
- (LDESC "In a plastic box nearly too big for the test bench a row of envelopes is still flat. A numbered envelope has its rear flap half undone. Ways lead west to Readback Niche and south to Passive Evidence Press.")
+ (LDESC "In a plastic box nearly too big for the test bench a row of envelopes is still flat. A numbered envelope has its rear flap half undone. The Readback Niche is to the west, with the Passive Evidence Press to the south.")
  (WEST TO VX-SHARD)
  (SOUTH TO VX-TRANSFER)>
 
@@ -762,7 +762,7 @@
 ;"Rendezvous preparations"
 
 <ROOM VX-WIND (IN ROOMS) (DESC "Manual Signal Reach") (FLAGS RLANDBIT ONBIT)
- (LDESC "The light at the window falls without warming your sleeve. A signal ribbon is tied round a narrow copper spindle away from the pane. Ways lead down to Launch Cupola, north to Beacon Winch and south to Foil Reader.")
+ (LDESC "The light at the window falls without warming your sleeve. A signal ribbon is tied round a narrow copper spindle away from the pane. The Beacon Winch is to the north, with the Foil Reader to the south. The Launch Cupola is below.")
  (DOWN TO LAUNCH)
  (NORTH TO VX-CRANK)
  (SOUTH TO VX-EDGE)>
@@ -772,7 +772,7 @@
  (FLAGS NDESCBIT) (ACTION VX-WIND-PROP-F)>
 
 <ROOM VX-CRANK (IN ROOMS) (DESC "Beacon Winch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A short stair coils round the beacon axle. A hand crank leans out beyond the end of the safety plate. Ways lead south to Manual Signal Reach and east to Capsule Rack.")
+ (LDESC "A short stair coils round the beacon axle. A hand crank leans out beyond the end of the safety plate. The Manual Signal Reach is to the south, with the Capsule Rack to the east.")
  (SOUTH TO VX-WIND)
  (EAST TO VX-CARGO)>
 
@@ -781,7 +781,7 @@
  (FLAGS NDESCBIT) (ACTION VX-CRANK-PROP-F)>
 
 <ROOM VX-CARGO (IN ROOMS) (DESC "Capsule Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "There are holes to stand in where a much larger cage once turned. A capsule saddle holds a spare retaining collar. Ways lead west to Beacon Winch, south to Cargo Console, southwest to Readback Niche and north to Transfer Vestibule.")
+ (LDESC "A retaining collar rests in the capsule saddle. The beacon winch is west, the cargo console south, the readback niche southwest and the vestibule north.")
  (WEST TO VX-CRANK)
  (SOUTH TO VX-LATCH)
  (SW TO VX-SHARD)
@@ -792,7 +792,7 @@
  (FLAGS NDESCBIT) (ACTION VX-CARGO-PROP-F)>
 
 <ROOM VX-LATCH (IN ROOMS) (DESC "Cargo Console") (FLAGS RLANDBIT ONBIT)
- (LDESC "The left shutter hides a label that traces its own cable run. A separate red cargo shutter is suspended above the holding tray. Ways lead north to Capsule Rack, east to Write-only Shelf and south to Isolated Storage.")
+ (LDESC "The left shutter hides a label that traces its own cable run. A separate red cargo shutter is suspended above the holding tray. The Capsule Rack is to the north, with the Write-only Shelf to the east. The Isolated Storage is to the south.")
  (NORTH TO VX-CARGO)
  (EAST TO VX-FLAG)
  (SOUTH TO VX-ASH)>
@@ -802,7 +802,7 @@
  (FLAGS NDESCBIT) (ACTION VX-LATCH-PROP-F)>
 
 <ROOM VX-FLAG (IN ROOMS) (DESC "Write-only Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is a row of compressed paper blocks with all the edges square. A hand-lettered transfer card lies between struts. Ways lead west to Cargo Console and north to Stores Flagging.")
+ (LDESC "There is a row of compressed paper blocks with all the edges square. A hand-lettered transfer card lies between struts. The Cargo Console is to the west, with the Stores Flagging to the north.")
  (WEST TO VX-LATCH)
  (NORTH TO VX-LIBRAR)>
 
@@ -811,7 +811,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-FLAG-PROP-F)>
 
 <ROOM VX-LIBRAR (IN ROOMS) (DESC "Stores Flagging") (FLAGS RLANDBIT ONBIT)
- (LDESC "Under the steel shelf you can hear each tick of the beacon mechanism. A stores punch rests behind a little stop plate. Ways lead south to Write-only Shelf and east to Unpowered Ladder.")
+ (LDESC "Under the steel shelf you can hear each tick of the beacon mechanism. A stores punch rests behind a little stop plate. The Write-only Shelf is to the south, with the Unpowered Ladder to the east.")
  (SOUTH TO VX-FLAG)
  (EAST TO VX-RISER)>
 
@@ -820,7 +820,7 @@
  (FLAGS NDESCBIT) (ACTION VX-LIBRAR-PROP-F)>
 
 <ROOM VX-RISER (IN ROOMS) (DESC "Unpowered Ladder") (FLAGS RLANDBIT ONBIT)
- (LDESC "The lower rungs are metal and the upper ones ceramic. A dry safety catch keeps a service path from shaking at its hinge. Ways lead west to Stores Flagging, south to Transfer Vestibule and north to Observation Seat.")
+ (LDESC "The lower rungs are metal and the upper ones ceramic. A dry safety catch keeps a service path from shaking at its hinge. The way forks west to the Stores Flagging and south to the Transfer Vestibule. The Observation Seat is to the north.")
  (WEST TO VX-LIBRAR)
  (SOUTH TO VX-VEST)
  (NORTH TO VX-OUTLINE IF VX-LADDER-OPEN ELSE "The safety catch on the Unpowered Ladder is still set.")>
@@ -830,7 +830,7 @@
  (FLAGS NDESCBIT) (ACTION VX-RISER-PROP-F)>
 
 <ROOM VX-VEST (IN ROOMS) (DESC "Transfer Vestibule") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warm air from the capsule circuit leaves a dry stripe across the floor. A manifest plate has room for one line after the signatures. Ways lead north to Unpowered Ladder, south to Capsule Rack and east to Passive Evidence Press.")
+ (LDESC "Warm air leaves a dry stripe beneath a manifest plate. The ladder lies north, the capsule rack south and the evidence press east.")
  (NORTH TO VX-RISER)
  (SOUTH TO VX-CARGO)
  (EAST TO VX-TRANSFER)>
@@ -843,7 +843,7 @@
 ;"Material record beneath the centre"
 
 <ROOM VX-OBS (IN ROOMS) (DESC "Bored Ring") (FLAGS RLANDBIT ONBIT)
- (LDESC "A circle of old bolt holes marks where a partition once divided the deck. A witness cylinder is kept inside the farthest hole. Ways lead south to Physical Archive, north to Loss Index, west to Lunch Bench, southwest to Shield Bench and east to Calibration Gate.")
+ (LDESC "A witness cylinder sits in a bolt hole where a partition stood. The archive is south and the loss index north. The calibration gate is east. The lunch bench and shield bench lie west and southwest.")
  (SOUTH TO RECORDS)
  (NORTH TO VX-NUMBERS)
  (WEST TO VX-TRAY)
@@ -855,7 +855,7 @@
  (FLAGS NDESCBIT) (ACTION VX-OBS-PROP-F)>
 
 <ROOM VX-NUMBERS (IN ROOMS) (DESC "Loss Index") (FLAGS RLANDBIT ONBIT)
- (LDESC "Above a black shelf a dry funnel has been turned on its side. An accession fold is propped open under the edge. Ways lead south to Bored Ring, east to Photo Dark and west to Handwriting Booth.")
+ (LDESC "Above a black shelf a dry funnel has been turned on its side. An accession fold is propped open under the edge. The Bored Ring is to the south, with the Photo Dark to the east. The Handwriting Booth is to the west.")
  (SOUTH TO VX-OBS)
  (EAST TO VX-SILVER)
  (WEST TO VX-WRITING)>
@@ -865,7 +865,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION VX-NUMBERS-PROP-F)>
 
 <ROOM VX-SILVER (IN ROOMS) (DESC "Photo Dark") (FLAGS RLANDBIT ONBIT)
- (LDESC "The dark here has a grey rather than a blue edge. A silver print leans backwards at the end of the developer frame. Ways lead west to Loss Index and south to Calibration Gate.")
+ (LDESC "The dark here has a grey rather than a blue edge. A silver print leans backwards at the end of the developer frame. The Loss Index is to the west, with the Calibration Gate to the south.")
  (WEST TO VX-NUMBERS)
  (SOUTH TO VX-STILE)>
 
@@ -874,7 +874,7 @@
  (FLAGS NDESCBIT) (ACTION VX-SILVER-PROP-F)>
 
 <ROOM VX-STILE (IN ROOMS) (DESC "Calibration Gate") (FLAGS RLANDBIT ONBIT)
- (LDESC "Your hand can reach every rail of the turnstile at once. A calibration latch stays open exactly as wide as the peg beside it. Ways lead north to Photo Dark, east to Isolated Storage and west to Bored Ring.")
+ (LDESC "Your hand can reach every rail of the turnstile at once. A calibration latch stays open exactly as wide as the peg beside it. The way forks north to the Photo Dark and east to the Isolated Storage. The Bored Ring is to the west.")
  (NORTH TO VX-SILVER)
  (EAST TO VX-ASH)
  (WEST TO VX-OBS)>
@@ -884,7 +884,7 @@
  (FLAGS NDESCBIT) (ACTION VX-STILE-PROP-F)>
 
 <ROOM VX-ASH (IN ROOMS) (DESC "Isolated Storage") (FLAGS RLANDBIT ONBIT)
- (LDESC "The cabinets bear paper labels the same colour as the air inside. A plain insulated tin sits alone in a cross of latches. Ways lead west to Calibration Gate, south to Record Cut and north to Cargo Console.")
+ (LDESC "The cabinets bear paper labels the same colour as the air inside. A plain insulated tin sits alone in a cross of latches. The Calibration Gate stands to the west, with the Record Cut to the south. The Cargo Console is to the north.")
  (WEST TO VX-STILE)
  (SOUTH TO VX-SHUTTER)
  (NORTH TO VX-LATCH)>
@@ -894,7 +894,7 @@
  (FLAGS NDESCBIT) (ACTION VX-ASH-PROP-F)>
 
 <ROOM VX-SHUTTER (IN ROOMS) (DESC "Record Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "A long stock of wood sits close to the shielding glass. Its write pin rattles when you walk under it. Ways lead north to Isolated Storage, east to Opposite Observation and west to Passive Evidence Press.")
+ (LDESC "A long stock of wood sits close to the shielding glass. Its write pin rattles when you walk under it. The way forks north to the Isolated Storage and east to the Opposite Observation. The Passive Evidence Press is to the west.")
  (NORTH TO VX-ASH)
  (EAST TO VX-GUARD)
  (WEST TO VX-TRANSFER)>
@@ -904,7 +904,7 @@
  (FLAGS NDESCBIT) (ACTION VX-SHUTTER-PROP-F)>
 
 <ROOM VX-GUARD (IN ROOMS) (DESC "Opposite Observation") (FLAGS RLANDBIT ONBIT)
- (LDESC "The conduit curves just far enough to hide the archive door. An evidence shelf takes light from one side of the curve. Ways lead west to Record Cut and north to Passive Evidence Press.")
+ (LDESC "The conduit curves just far enough to hide the archive door. An evidence shelf takes light from one side of the curve. The Record Cut is to the west, with the Passive Evidence Press to the north.")
  (WEST TO VX-SHUTTER)
  (NORTH TO VX-TRANSFER)>
 
@@ -913,7 +913,7 @@
  (FLAGS NDESCBIT) (ACTION VX-GUARD-PROP-F)>
 
 <ROOM VX-TRANSFER (IN ROOMS) (DESC "Passive Evidence Press") (FLAGS RLANDBIT ONBIT)
- (LDESC "Dry paper against steel gives this room the smell of over-sharpened pencils. A packet press sits exactly under the sentence on its backing plate. Ways lead south to Opposite Observation, north to Envelope Test, west to Transfer Vestibule and east to Record Cut.")
+ (LDESC "Dry paper smells of pencils around a packet press. The observation room is south, Envelope Test north, the vestibule west and Record Cut east.")
  (SOUTH TO VX-GUARD)
  (NORTH TO VX-MEMENTO)
  (WEST TO VX-VEST)

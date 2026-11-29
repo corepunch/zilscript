@@ -20,8 +20,8 @@ Historical references: TSR Marvel Super Heroes (1984), seven attributes, Health 
 
 ## Play
 
-Meridian has 111 playable rooms. You begin immediately in Dispatch.
-For a short co-play session, go NORTH, TAKE RESCUE STRAP, TIE STRAP TO
+Meridian has 110 playable rooms. You begin on Meridian Bridge. Room descriptions give directions through landmarks and describe any visible obstructions.
+For a short co-play session, TAKE RESCUE STRAP, TIE STRAP TO
 RAILS, then RESCUE PASSENGERS. At the relay, EXAMINE INSPECTION LAMP,
 TURN INSPECTION LAMP and PULL LEVER. This works without a fight, dice,
 or character statistics showing up in ordinary play. HELP suggests

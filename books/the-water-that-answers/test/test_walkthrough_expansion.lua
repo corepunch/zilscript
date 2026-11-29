@@ -74,7 +74,11 @@ for _, row in ipairs(config) do
   visited[walk.env.HERE] = true
   assert(walk.env.GETP(walk.env.HERE,walk.env.PQDESC) == name,name)
   local look = walk:command("look")
-  assert(look:find("Paths:",1,true),code .. " exits aren't described")
+  local bearing
+  for word in look:lower():gmatch("%a+") do
+    if opposite[word] or word == "above" or word == "below" then bearing = word; break end
+  end
+  assert(bearing, code .. " gives no bearing in its room prose: " .. look)
   say(walk,apply_card(walk,"examine "..phrase),seen)
   local prose = walk:command(apply_card(walk,operation))
   assert(prose:find(done,1,true) or (blocked ~= "" and prose:find(blocked,1,true)),

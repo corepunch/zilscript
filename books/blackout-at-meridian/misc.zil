@@ -250,12 +250,12 @@
 <ROUTINE SETUP-ROOM-LISTS () <SETG COMPACT-ROOM-LISTS T>>
 
 <ROUTINE WALK-TO-BRIDGE ()
- <COND (<EQUAL? ,HERE ,DISPATCH> <DO-WALK ,P?NORTH>) (T <DO-WALK ,P?WEST>)>>
+ <DO-WALK ,P?WEST>>
 
 <ROUTINE WALK-TO-RELAY () <DO-WALK ,P?EAST>>
 
 <ROUTINE MSG-OPENING ()
- <TELL "At nine o'clock the clocks in Meridian stopped. The only red light in the dispatch window swings over the river: a tram is hanging from one cable. Dispatch reads you two calls, one for the passengers and one for the guard drone at the relay. Start with the bridge. (Type HELP at any time for how to play.)" CR CR>
+ <TELL "Your radio crackles. “The city's dark. Get those passengers out.”" CR CR>
  <TELL D ,HERE CR>>
 
 <ROUTINE MSG-USE ()
@@ -291,9 +291,6 @@
 <ROUTINE MSG-CHECK-REASON ()
  <TELL "Reason check. ">>
 
-<ROUTINE MSG-BRIDGE-SPAN-DISPATCH ()
- <TELL "Meridian Bridge is a short run north through the rain." CR>>
-
 <ROUTINE MSG-BRIDGE-SPAN-BRIDGE ()
  <TELL "An old steel bridge with tram rails down the middle, running out over the river to the relay station." CR>>
 
@@ -303,26 +300,8 @@
 <ROUTINE MSG-BRIDGE-SPAN-THROUGH ()
  <TELL "You are standing on it." CR>>
 
-<ROUTINE MSG-DISTANT-TRAM-EXAMINE ()
- <COND (,RESCUED <TELL "The empty tram still sways, but the crew has everyone on the near bank. The bridge is north." CR>)
-       (T <TELL "From here it is only a red warning light, swinging over the river. The bridge is to the north." CR>)>>
-
-<ROUTINE MSG-DISTANT-TRAM-RESCUE ()
- <COND (,RESCUED <MSG-TRAM-RESCUE-RESCUED>)
-       (T <TELL "It is out on the bridge, to the north." CR>)>>
-
 <ROUTINE SCENE-REACTION ()
  <COND (,PRSI <RFALSE>)
-       (<AND <EQUAL? ,PRSO ,DUTY-BOARD> <VERB? SEARCH LOOK-INSIDE>>
-        <PERFORM ,V?EXAMINE ,DUTY-BOARD> <RTRUE>)
-       (<AND <EQUAL? ,PRSO ,DUTY-BOARD> <VERB? RUB>>
-        <TELL "One corner of the board is polished by years of fingertips. People have stood here before, waiting to hear where they are needed." CR>)
-       (<AND <EQUAL? ,PRSO ,WINDOW> <VERB? KNOCK>>
-        <TELL "Your knuckle gives the glass a little tick. Across the street a signal lamp flashes once as a transformer gives out; for a second it looks like an answer." CR>)
-       (<AND <EQUAL? ,PRSO ,WINDOW> <VERB? LISTEN>>
-        <TELL "Rain hits the glass in sheets. ">
-        <COND (,RESCUED <TELL "A long whistle from the bank announces the last passenger. Then you can hear the rain again." CR>)
-              (T <TELL "Between gusts you can hear the rescue crew's whistles from the bridge." CR>)>)
        (<AND <EQUAL? ,PRSO ,TRAM> <VERB? KNOCK>>
         <COND (,RESCUED <TELL "You knock once. The empty tram answers like an enormous tin drum." CR>)
               (T <TELL "A child in a yellow coat taps back twice. Then a grown-up puts a steadying hand on his shoulder." CR>)>)
@@ -331,9 +310,10 @@
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF> <SETUP-ROOM-LISTS>
- <SETG HERE ,DISPATCH> <SETG VERBOSE T> <SETG LIT T>
+ <SETG HERE ,BRIDGE> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
  <BECOME ,HERO ,HERO-RANKS>
  <SET-RESOURCE ,DRONE-STATS ,A-HEALTH 40>
+ <BRIDGE-F ,M-ENTER>
  <MSG-OPENING> <V-LOOK>
  <MAIN-LOOP> <AGAIN>>

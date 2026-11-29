@@ -17,7 +17,7 @@ do
 	h:expect("rescue passengers", "pass the passengers down")
 	assert(h.reports[1].rank == p.rescue and h.reports[1].tier == 3, "hero rescues with its rescue rank")
 	assert(h:state().karma == p.karma + 10 and h:state().health == p.health, "a rescue earns 10 Karma and costs nothing")
-	h:expect("east", "hovers in front of it")
+	h:expect("east", "hovers by the console")
 	h:expect("disable console", "console wakes")
 	assert(h.reports[1].rank == p.reason, "hero works the lever with Reason")
 	assert(h:state().karma == p.karma + 30, "the bypass earns 20 Karma")
@@ -87,7 +87,7 @@ do
 	assert(s.health == p.health and s.boosted and s.karma == p.karma, "the kit heals up to the maximum for 10 Karma")
 	h:expect("use kit", "The kit is empty.")
 	assert(h:state().karma == p.karma, "an empty kit costs nothing")
-	h:expect("look", "hangs open and empty")
+	h:expect("examine kit", "hangs open and empty")
 	local turns = 0
 	while h:running() do
 		turns = turns + 1

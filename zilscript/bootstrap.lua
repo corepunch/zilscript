@@ -426,12 +426,11 @@ local function add_items(room, carried, sealed)
 	return items
 end
 
-	local function add_exits(room)
+local function add_exits(room)
 	local exits = {}
 	for d, pp in connected_exits(room) do
 		local size = PTSIZE(pp)
-		-- Read the same declarative gate as V-WALK; never run a routine
-		-- exit or simulate a move just to decide what the reader can show.
+		-- Read the same declarative gate as V-WALK without running a routine exit.
 		local passable = size == UEXIT
 			or (size == CEXIT and ZIL_TRUE(VALUE(GETB(pp, CEXITFLAG))))
 			or (size == DEXIT and FSETQ(GETB(pp, DEXITOBJ), OPENBIT))
@@ -1323,6 +1322,18 @@ end
 function PRINTD(ptr)
 	io_write(GETP(ptr, PQDESC) or "")
 	return true
+end
+
+local DIAGONALS = { NE = "northeast", SE = "southeast", SW = "southwest", NW = "northwest" }
+
+function PRINT_DIRECTION(direction)
+	for name, property in pairs(_DIRECTIONS) do
+		if direction == property then
+			io_write(DIAGONALS[name] or name:lower())
+			return true
+		end
+	end
+	error("Invalid direction for PRINT-DIRECTION")
 end
 function PRINTR(ptr) io_write(GETP(ptr, _G["PQLDESC"])) return true end
 function PRINTB(ptr)

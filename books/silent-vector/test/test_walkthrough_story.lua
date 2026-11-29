@@ -22,7 +22,7 @@ local function prepare()
 	step(walk, "examine habitat breaker", "tripped, not broken")
 	step(walk, "push habitat breaker", "one atmosphere")
 	step(walk, "examine habitat breaker", "reset and holding", "tripped")
-	step(walk, "north", "junction tastes")
+	step(walk, "north", "tastes faintly of its copper rail")
 
 	-- Torque shop: examining the recesses reveals their contents.
 	step(walk, "west", "tool recesses")

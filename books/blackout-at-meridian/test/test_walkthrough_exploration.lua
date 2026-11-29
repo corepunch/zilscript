@@ -9,7 +9,7 @@ do
 	local early = Hero.new(97)
 	early:force(100)
 	local path, e = early.w, early.env
-	path:play({ "north", "rescue tram", "east", "disable console",
+	path:play({"rescue tram", "east", "disable console",
 		"west", "west", "down", "east", "north", "north", "north" })
 	assert(e.HERE == e.MD_X_PUMP_WALK)
 	path:play({ { "north", expect = "footbolt still holds" },
@@ -179,7 +179,7 @@ local function explore(zone)
 	for room in pairs(rooms) do assert(seen[room], "Unvisited room " .. room) end
 end
 
-for _, c in ipairs({ "north", "rescue tram", "east", "disable console" }) do play(c) end
+for _, c in ipairs({"rescue tram", "east", "disable console" }) do play(c) end
 City.river(walk, 1, base)
 City.clinic(walk, 1, base)
 City.market(walk, 1, base)
@@ -215,6 +215,6 @@ for _, result in ipairs({
 }) do includes(walk.output, result, "ending") end
 local function count(set) local n = 0; for _ in pairs(set) do n = n + 1 end; return n end
 assert(count(exercised) == 76)
-assert(count(visited) == 70, count(visited))
+assert(count(visited) == 69, count(visited))
 print(string.format("ok - Meridian exploration: %d rooms, %d distinct objects (228 authored probes), %d typed commands",
 	count(visited), count(exercised), typed))

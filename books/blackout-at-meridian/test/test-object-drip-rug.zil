@@ -3,7 +3,7 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "" T>
- <CO-RESUME ,CO "north"> <CO-RESUME ,CO "take rescue strap">
+ <CO-RESUME ,CO "take rescue strap">
  <CO-RESUME ,CO "tie rescue strap to rails"> <CO-RESUME ,CO "rescue passengers">
  <CO-RESUME ,CO "east"> <CO-RESUME ,CO "turn inspection lamp"> <CO-RESUME ,CO "pull lever">
  <CO-RESUME ,CO "west"> <CO-RESUME ,CO "west"> <CO-RESUME ,CO "west"> <CO-RESUME ,CO "west">

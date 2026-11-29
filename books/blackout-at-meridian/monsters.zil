@@ -1,6 +1,6 @@
 ;"The relay guard and its reactions."
 
-<OBJECT DRONE (IN RELAY) (FLAGS NDESCBIT ACTORBIT) (ACTION DRONE-F)
+<OBJECT DRONE (IN RELAY) (FLAGS ACTORBIT) (DESCFCN DRONE-F) (ACTION DRONE-F)
  (DESC "guard drone")
  (SYNONYM DRONE EYE)
  (ADJECTIVE GUARD RED)>
@@ -8,8 +8,14 @@
 ;"The parser dispatches an indirect object's handler first. A drone
   mentioned as an instrument is not an attack target."
 ;"A failed or answered strike lets the drone counter while it still flies."
-<ROUTINE DRONE-F ()
- <COND (<NOT <EQUAL? ,PRSO ,DRONE>> <RFALSE>)
+<ROUTINE DRONE-F ("OPT" (CONTEXT <>))
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (,DISABLED <TELL CTHE ,DRONE " lies dark on the floor.">)
+              (<MD-DRONE-WATCHING-WALL?> <TELL CTHE ,DRONE " watches the far wall.">)
+              (T <TELL CA ,DRONE " hovers by the console.">)>
+        <CRLF> <RTRUE>)
+       (.CONTEXT <RFALSE>)
+       (<NOT <EQUAL? ,PRSO ,DRONE>> <RFALSE>)
        (<VERB? EXAMINE>
         <COND (,DISABLED <MSG-DRONE-EXAMINE-DISABLED>)
               (T <MSG-DRONE-EXAMINE <STAT ,DRONE-STATS ,A-HEALTH> <MAX-STAT ,DRONE-STATS ,A-HEALTH>>)>)

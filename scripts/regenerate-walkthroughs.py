@@ -20,7 +20,7 @@ ALT_TEST = {
 }
 OPTIONAL_SCENES = {
     "blackout-at-meridian": ("Save the passengers and reach the relay without a roll",
-        ["north", "examine rescue strap", "take rescue strap",
+        ["examine rescue strap", "take rescue strap",
          "tie rescue strap to rails", "rescue passengers", "east",
          "examine inspection lamp", "turn inspection lamp", "pull lever"],
         "without a shot"),

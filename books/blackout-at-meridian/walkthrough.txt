@@ -1,60 +1,48 @@
 Blackout at Meridian
 ====================
 
-111 playable rooms; 194 objects exercised through the parser (117 with two or more verbs).
+110 playable rooms; 190 objects exercised through the parser (115 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
 
 Play: lua5.4 main.lua --text books.blackout-at-meridian.blackout-at-meridian
 
-A COMPLETE ROUTE (94 commands)
+A COMPLETE ROUTE (93 commands)
 --------------------------------
 
 Blackout at Meridian
 An original superhero adventure, AdventureArena 2026
 Release 1
 
-At nine o'clock the clocks in Meridian stopped. The only red light in the dispatch
-window swings over the river: a tram is hanging from one cable. Dispatch reads you two
-calls, one for the passengers and one for the guard drone at the relay. Start with the
-bridge. (Type HELP at any time for how to play.)
+Your radio crackles. “The city's dark. Get those passengers out.”
 
-Dispatch
-In Meridian's emergency dispatch office, a fresh red pencil mark on the duty board
-circles the bridge. Every other building you can see through the window is dark. The
-street door leads north to Meridian Bridge.
-
-> north
-You are on Meridian Bridge, in the full force of the rain. The front carriage of a
-tram hangs through the broken rails. Every time it swings, the overhead cable pulls a
-little straighter. Faces crowd the high end of the tram. Far below, the rescue crew
-holds a net over the river. Their chief keeps looking from the overhead cable to the
-rails. The relay station stands at the east end of the bridge, but the passengers come
-first. A bright orange rescue strap lies by the nearest rail. Dispatch is back to the
-south.
+Meridian Bridge
+Rain lashes the bridge. The wreck cuts off the relay station to the east. The stair
+down is closed.
+The rescue crew holds a net below.
+A tram full of passengers swings over the river.
+An orange rescue strap lies by the rail.
 
 > take rescue strap
 Taken.
 
 > tie strap to rails
-You clip one hook to the tram's grab bar and the other to a solid rail. The carriage
-stops swinging. Below you, the chief moves the net underneath the children and gives
-you a thumbs-up.
+You clip one hook to the tram's grab bar and the other around one of the rails. The
+carriage stops swinging. Below you, the chief moves the net underneath the children
+and gives you a thumbs-up.
 
 > rescue passengers
-You steady the carriage and pass the passengers down, one by one, to the crew's net.
-The last of them, a boy in a yellow raincoat, holds your hand until both his boots are
-on the ground. Then he taps your glove twice. The way east to the relay station is
-open.
+You steady the tram and pass the passengers down, one by one, to the rescue crew's
+net. The last of them, a boy in a yellow raincoat, holds your hand until both his
+boots are on the ground. Then he taps your glove twice.
+The way east to the relay station is open.
 
 > east
-You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
-The relay console at the far end is lit brighter than anything left on the skyline. A
-guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
-juts out beside the door. A maintenance passage leads south to the lower hoist
-landing. An emergency kit is clipped to the wall beside the door, which leads back
-west to the bridge.
+A relay console lights the concrete hall. An inspection lamp and an emergency kit
+flank the bridge door west. A passage runs south to the hoist. A gate blocks the
+stairs up.
+A guard drone hovers by the console.
 
 > examine console
 The ready lamp shines above a single manual bypass lever. The district screens are
@@ -73,35 +61,31 @@ clear. The crews need to clear both district feeds before the city can take powe
 rescue crew opens the river stairs west from the bridge.
 
 > west
-You are on Meridian Bridge, in the full force of the rain. The empty tram still hangs
-through the broken rails from its overhead cable, but its passengers are safe with the
-rescue crew below. The relay station stands at the east end of the bridge, its door
-forced open, and the way east is clear. The orange strap holds the tram steady. The
-river stairs are open to the west. Dispatch is back to the south.
-You can go down the crew's stair under the bridge.
+Rain lashes the bridge. The relay station lies east. The crew's stair leads down. The
+river stairs to the west are clear.
+The rescue crew is below the bridge.
+The empty tram still hangs over the river.
 
 > west
-Water carries a paper cup across the bottom step. Look at the flood gauge to see how
-high it has come. The bridge is east, the quay west and the floodgate yard north.
-Down, under the stairs, you can reach the tide arcade. A small door east of the quay
-steps leads southeast beneath the bridge.
+A paper cup drifts past the lowest step and the flood gauge. The bridge is east, the
+quay west, the floodgate yard north and the Tide Arcade down. The underbridge door is
+southeast.
 
 > read flood gauge
 Water is above the lower mark. Someone has scored SAFE beside the upper mark and drawn
 the yard wheel beside it. Bring the ferry platform up to that mark.
 
 > north
-The yard wheel is at shoulder height above the wash. The ferry landing is north beyond
-the platform, the pump store west and the stairs south.
+Wash breaks below the yard wheel. The platform north lies below the landing. The pump
+store opens west. The river stairs are south.
 
 > turn yard wheel
 The platform rises past the wash and comes level with the path north to the ferry
 landing.
 
 > west
-You are under the quay road. A pump chest sits where the ceiling is highest. Each
-passing surge makes it knock against the floor. The yard is east. The pump walk is
-south, beyond the maintenance gate.
+A pump chest knocks under the quay road. The yard is east. The maintenance gate leads
+south to Pump Walk.
 
 > open pump chest
 A ferry hook lies inside the chest.
@@ -110,13 +94,12 @@ A ferry hook lies inside the chest.
 Taken.
 
 > east
-The yard wheel is at shoulder height above the wash. The ferry landing is north beyond
-the platform, the pump store west and the stairs south.
+Wash breaks below the yard wheel. The platform leads north to the ferry. The pump
+store opens west. The river stairs are south.
 
 > north
-The river sucks at the ferry landing. The ferry line rises and falls at your feet. A
-deckhand stands on the ferry, close enough for you to hear her boots scrape. The
-platform leads south to the floodgate yard. The signal cabin is west.
+The ferry line rises and falls at your feet. A deckhand is stranded aboard. The signal
+cabin is west. The platform leads south to the floodgate yard.
 
 > put ferry hook in ferry line
 You catch the loose eye with the hook. The boat comes alongside. Now you can RESCUE
@@ -128,16 +111,16 @@ climbs. 'My crew can get one district moving. Signal from the cabin. I'll check 
 the quay shelter first.'
 
 > west
-The signal cabin faces two dark districts. Red and white tabs on the two levers spell
-CLINIC and MARKET. The ferry landing is east and the quay shelter south.
+The cabin faces two dark districts. The clinic lever and market lever stand side by
+side. The ferry landing is east and the quay shelter south.
 
 > pull clinic lever
 Inez answers from the quay. Her crew is heading to the clinic. When you get there, use
 the bay intercom to coordinate the lift.
 
 > south
-Rain ticks on the roof of the quay shelter. A quay manifest is clipped up out of the
-spray. The cabin is north, the stairs east and the footway west.
+Rain ticks on the shelter roof above the quay manifest. The signal cabin is north, the
+river stairs east and the footway west.
 Inez is wringing the river out of one mitt, waiting for a call from the cabin.
 
 The last pair of boots leaves the quay. Inez walks at the head, following the white
@@ -149,9 +132,8 @@ after the market. The clinic moved its patients to the trolley. The market needs
 something to bridge the last gap below the stalls.
 
 > west
-The footway arch is just high enough to walk under. A detour board is propped where
-the paving starts to tilt. The shelter is east and the triage junction west. A stair
-goes down to a covered cut.
+The paving tilts beneath a detour board. The quay is east, the junction west and the
+covered cut down.
 Inez walks with a hand just off the wall, close enough for the others to follow.
 
 A wet sleeve brushes the incident board. Inez checks that the last of the crew has
@@ -162,18 +144,16 @@ The sign marks a dry walk to Triage Junction west. From there the clinic is nort
 the market west. The steps to the Heights need calls from both roofs.
 
 > west
-Three streets meet where an ambulance used to turn. The incident board stands in the
-middle. The clinic is north, the market west and the footway east. A barred shelter
-entrance is south. The steps up to the Heights are waiting for reports from both
-roofs.
+An incident board faces the clinic north. The market awnings start west, opposite the
+footway east. A bar shuts the shelter off to the south. The Heights steps up are
+closed.
 
 > read incident board
 Crew: clinic. Clinic roof: unconfirmed. Market roof: unconfirmed.
 
 > north
-The clinic bay has an intercom and a hand pump. Inez is waiting to hear from the
-intercom before her crew lifts the ramp north. Triage Junction is south. The rain
-porch is east.
+A bay intercom and a hand pump flank the receiving ramp north, which hangs too low to
+cross. A covered walk runs east to Rain Porch. Triage Junction is south.
 Inez puts a shoulder beneath the ramp's lifting rail and waits for a voice on the
 intercom.
 
@@ -182,16 +162,16 @@ Inez answers through the intercom. The crew raises the ramp together. You hear M
 clearing a path for the first trolley.
 
 > north
-The receiving ramp is wide enough for two stretchers to pass. The ramp rail rattles
-whenever someone steps on it. The switch hall is north and the bay south.
+The receiving ramp has room for two stretchers. The ramp rail rattles underfoot. The
+ramp rises north to the switch hall and slopes back south to the bay.
 
 > examine ramp rail
 The guard rail is along the wall. The outer edge is exposed. The trolley's outer wheel
 needs its catch set before Mara takes it onto the ramp.
 
 > north
-Emergency light pools on a ward card pinned low on the wall. The linen store is west,
-the ward north and the receiving ramp south.
+Emergency light falls on a ward card. The linen store is west, the ward north and the
+ramp south.
 
 > read ward card
 Mara's instructions are still legible. Check the ramp rail south of here to see which
@@ -199,9 +179,8 @@ trolley wheel needs its catch. After everyone is safe upstairs, push the ward
 repeater.
 
 > north
-Water creeps across the ward floor. The trolley leaves two tracks through it. The
-patients are waiting beside the trolley. The roof stairs are north and the switch hall
-south.
+The clinic patients wait beside the ward trolley as water creeps across the ward. The
+roof stairs are north and the switch hall south.
 
 > push ward trolley
 You set the catch at the outer wheel. The trolley will turn away from the open edge.
@@ -212,12 +191,11 @@ if he can be in charge of the blankets. Mara gives him two and goes back for mor
 cabinet in the linen store can now spare its insulated link.
 
 > south
-Emergency light pools on a ward card pinned low on the wall. The linen store is west,
-the ward north and the receiving ramp south.
+Emergency light falls on a ward card. The linen store is west, the ward north and the
+ramp south.
 
 > west
-You are where the clinic keeps its clean linen and emergency spares. A locked supply
-cabinet is raised clear of the floor. The switch hall is east.
+A supply cabinet stands above the clinic linen. The switch hall is east.
 
 > open supply cabinet
 The insulated link lies inside the cabinet.
@@ -226,26 +204,24 @@ The insulated link lies inside the cabinet.
 Taken.
 
 > east
-Emergency light pools on a ward card pinned low on the wall. The linen store is west,
-the ward north and the receiving ramp south.
+Emergency light falls on a ward card. The linen store is west, the ward north and the
+ramp south.
 
 > north
-Water creeps across the ward floor. The trolley leaves two tracks through it. From the
-roof stairs you hear Mara handing out blankets. The roof stairs are north and the
-switch hall south.
+Water creeps across the empty ward. The roof stairs are north and the switch hall
+south.
 
 > north
-The ward repeater is halfway up the stairs, where the old pulse of the ward bell could
-once reach it. The clinic roof is north and the ward south.
+A ward repeater sits halfway up the stair. Water seeps from the ward to the south. A
+draught comes down from the roof to the north.
 
 > push ward repeater
 The repeater clicks twice. The roof plate can send the ward's all-clear to the Heights
 now.
 
 > north
-The city drops away behind a roof plate bolted to the parapet. From here the market
-looks as close as the clinic's other wing. The stairs are south. The roof annex is
-west, beyond the crossing.
+The market roof looks close across the parapet. A roof plate is bolted to the wall.
+The stairs lead south.
 Inez is folding the ward blankets with their dry sides in.
 
 > read roof plate
@@ -257,55 +233,52 @@ You acknowledge the raised plate. The Heights can see that the clinic patients a
 clear. The plate also names the booster mount for the clinic's insulated link.
 
 > south
-The ward repeater is halfway up the stairs, where the old pulse of the ward bell could
-once reach it. The clinic roof is north and the ward south.
+A ward repeater sits halfway up the stair. Water seeps from the ward to the south. A
+draught comes down from the roof to the north.
 
 > south
-Water creeps across the ward floor. The trolley leaves two tracks through it. From the
-roof stairs you hear Mara handing out blankets. The roof stairs are north and the
-switch hall south.
+Water creeps across the empty ward. The roof stairs are north and the switch hall
+south.
 
 > south
-Emergency light pools on a ward card pinned low on the wall. The linen store is west,
-the ward north and the receiving ramp south.
+Emergency light falls on a ward card. The linen store is west, the ward north and the
+ramp south.
 
 > south
-The receiving ramp is wide enough for two stretchers to pass. The ramp rail rattles
-whenever someone steps on it. The switch hall is north and the bay south.
+The receiving ramp has room for two stretchers. The ramp rail rattles underfoot. The
+ramp rises north to the switch hall and slopes back south to the bay.
 
 > south
-The clinic bay has an intercom and a hand pump. The raised receiving ramp is open to
-the north. Triage Junction is south. The rain porch is east.
+A bay intercom and a hand pump flank the receiving ramp north. A covered walk runs
+east to Rain Porch. Triage Junction is south.
 
 > south
-Three streets meet where an ambulance used to turn. The incident board stands in the
-middle. The clinic is north, the market west and the footway east. A barred shelter
-entrance is south. The steps up to the Heights are waiting for reports from both
-roofs.
+An incident board faces the clinic north. The market awnings start west, opposite the
+footway east. A bar shuts the shelter off to the south. The Heights steps up are
+closed.
 
 > west
-Each gust shakes water off the market roofs. A load board hangs near the doorway to
-the service court north. The junction is east. A flight runs up to the sign rail.
+Gusts shake water off the market roofs. A load board hangs at the mouth of the service
+court to the north. The arcade opens onto the junction to the east.
 
 > read load board
 Brace the cart before you pull its brake. Inez's crew can hold the load. If they are
 elsewhere, take the wheel chock from the tool stall and PUT CHOCK UNDER CART.
 
 > north
-The loaded market cart blocks the stock passage north. Its brake handle is within
-reach. The tool stall is west and the arcade south.
+The market cart blocks Stock Passage north. The tool stall is west and the arcade
+south.
 
 > west
-This stall used to sharpen garden tools. A wheel chock is in the one dry corner. The
-service court is east.
-There is a wheel chock here.
+Under the awning, the tools are dry. Rain spatters the service court to the east.
+A wheel chock lies in the dry corner.
 
 > take wheel chock
 Taken.
 
 > east
-The loaded market cart blocks the stock passage north. Its brake handle is within
-reach. The tool stall is west and the arcade south.
+The market cart blocks Stock Passage north. The tool stall is west and the arcade
+south.
 
 > put wheel chock under market cart
 You seat the chock under the loaded wheel. You can pull the cart brake safely now.
@@ -315,16 +288,16 @@ The chock takes the weight. You ease back the brake, swing the cart aside and se
 down on the chock. The stock passage is open.
 
 > north
-A loose awning strap snaps over the stock passage. Each slap sounds like somebody
-calling your name. The market hall is north and the service court south.
+An awning strap snaps in the wind. The market hall is north and the service court
+south.
 
 > pull awning strap
 You tie the loose strap back. The awning leaves a clear path through the stock
 passage.
 
 > north
-The stallholders call to each other from the high row. The rescue bench is below them.
-The cold store is west, the market roof north and the stock passage south.
+Stallholders call from the high stalls above the rescue bench. The cold store is west,
+the roof north and the stock passage south.
 
 > push rescue bench
 The bench settles on its feet, close enough for two people to steady a third as they
@@ -336,9 +309,8 @@ baker comes last with a paper bag held over her head. 'Tomorrow's starter,' she 
 'We can feed people with that.' The cold store can spare its buffer cell now.
 
 > west
-Ice has begun to soften in the corners. A battery locker gives off the faint warmth of
-a sleeping animal. The market hall is east. A cold gallery lies south, beyond the
-painted catch.
+Ice is softening around the battery locker. The market hall is east and the cold
+gallery is south past a painted catch.
 
 > open battery locker
 A charged buffer cell lies in the locker.
@@ -347,12 +319,11 @@ A charged buffer cell lies in the locker.
 Taken.
 
 > east
-The high row of stalls is empty. Tomas is counting people on the roof. The cold store
-is west, the market roof north and the stock passage south.
+The high stalls are empty above the rescue bench. The cold store is west, the roof
+north and the stock passage south.
 
 > north
-There is room to crouch behind the roof beacon. Across the junction the clinic roof is
-at the same height. The market hall is south.
+The roof beacon offers a little shelter from the wind. The market hall is south.
 
 > pull roof beacon
 The beacon flashes over the roofs. The Heights repeats the signal. Tomas says the word
@@ -360,31 +331,29 @@ The beacon flashes over the roofs. The Heights repeats the signal. Tomas says th
 Both roofs have called in. The steps up from Triage Junction are open.
 
 > south
-The high row of stalls is empty. Tomas is counting people on the roof. The cold store
-is west, the market roof north and the stock passage south.
+The high stalls are empty above the rescue bench. The cold store is west, the roof
+north and the stock passage south.
 
 > south
-The awning strap is tied back. The wind passes over the stock passage. The market hall
-is north and the service court south.
+The awning strap is tied back. The market hall is north and the service court south.
 
 > south
-The market cart is pulled aside and the stock passage is clear to the north. The tool
-stall is west and the arcade south.
-A wheel chock is in the market cart.
+The market cart is clear of Stock Passage north. The tool stall is west and the arcade
+south.
+The market cart contains:
+  A wheel chock
 
 > south
-Each gust shakes water off the market roofs. A load board hangs near the doorway to
-the service court north. The junction is east. A flight runs up to the sign rail.
+Gusts shake water off the market roofs. A load board hangs at the mouth of the service
+court to the north. The arcade opens onto the junction to the east.
 
 > east
-Three streets meet where an ambulance used to turn. The incident board stands in the
-middle. The clinic is north, the market west and the footway east. A barred shelter
-entrance is south. Both roofs have called in. The Heights steps are open.
+An incident board faces the clinic north. The market awnings start west, opposite the
+footway east. A bar shuts the shelter off to the south. Steps run up to the Heights.
 
 > up
-The Heights steps rise through the last breath of warmer air. A circuit ledger rests
-on a stand at the turn. The gallery is north and the junction down. A second flight
-leads up to the bell shelf.
+The last warm air rises past a circuit ledger. The gallery is north, the junction down
+and Bell Shelf up.
 
 > read circuit ledger
 The clinic has sent an insulated link for the booster mount. The market cell belongs
@@ -392,24 +361,23 @@ in the accumulator hall. Once both are in, listen for a reply at the lookout. Th
 reply tells you when to turn the transfer drum.
 
 > north
-The booster mount is at eye level. Someone has rubbed a clean circle around the empty
-socket. The accumulator hall is north, the lookout east and the steps south.
+The booster mount is at eye level. To the north, light leaks from Accumulator Hall.
+The lookout opens to the east.
 
 > put insulated link in booster mount
 The clinic link seats in its mount. Warm light travels out toward the clinic roof.
 
 > north
-The buffer socket casts a pool of warm light. It goes dark whenever a gust hits the
-roof. The lookout is north and the booster gallery south.
+The buffer socket glows in the dark hall. Wind blows in from the lookout to the north.
+The hall narrows south toward the booster.
 
 > put buffer cell in buffer socket
 The buffer cell drops into the socket and takes the load. The room holds its light
 through the next gust.
 
 > north
-You can see the two roofs from this ledge, even through the rain. A crossover horn is
-fixed to the wall. The accumulator hall is south, the booster gallery west and the
-transfer house north.
+Both district roofs are visible beside the crossover horn. Accumulator Hall is south,
+Booster Gallery west and Transfer House north.
 
 > listen to crossover horn
 Mara comes through first. She's holding Inez's radio. 'The clinic is clear. Wait for
@@ -417,37 +385,32 @@ Tomas.' A second voice answers from the market. Both roofs are ready.
 The two short notes are the cue to turn the transfer drum.
 
 > north
-The transfer drum fills most of the transfer house. Before you touch it you can feel
-it vibrating through the floor. The lookout is south and the line walk east.
+The floor vibrates beneath a transfer drum. The lookout is south and Line Walk east.
 
 > turn transfer drum
 The drum catches on the second note. The feeder holds under load. Head east along the
 line walk for the inspection latch.
 
 > east
-The line walk hangs above the bridge approach. An inspection latch has a tab broad
-enough for a gloved hand. The transfer house is west and the feeder landing east.
-Above, a hatch leads to the counter landing.
+You are above the bridge approach. An inspection latch guards Feeder Landing east.
+Transfer House is west and Counter Landing is up through a hatch.
 
 > pull inspection latch
 The latch lifts. The feeder path is clear all the way to the landing.
 
 > east
-You can see the relay station below your feet. The feeder handset is marked for the
-city call. The line walk is west. Use the handset to clear the steps down to the
-relay.
+A feeder handset hangs above the relay steps. Line Walk is west. The relay steps down
+are closed.
 
 > use feeder handset
 'Both districts safe, feeder steady,' you tell dispatch. The steps down to the relay
 open. At the console you can bring the city back onto the line.
 
 > down
-You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
-The relay console at the far end is lit brighter than anything left on the skyline.
-The guard drone lies dark on the floor in front of it. A hinged inspection lamp juts
-out beside the door. A maintenance passage leads south to the lower hoist landing. An
-emergency kit is clipped to the wall beside the door, which leads back west to the
-bridge.
+A relay console lights the concrete hall. An inspection lamp and an emergency kit
+flank the bridge door west. A passage runs south to the hoist. Stairs lead up to the
+feeder.
+The guard drone lies dark on the floor.
 
 > disable console
 You throw the bypass lever. The relay takes the load.
@@ -467,40 +430,29 @@ OPTIONAL SCENE: Save the passengers and reach the relay without a roll
 ----------------------------------------------------------------------
 Start a new game for this separate route.
 
-> north
-You are on Meridian Bridge, in the full force of the rain. The front carriage of a
-tram hangs through the broken rails. Every time it swings, the overhead cable pulls a
-little straighter. Faces crowd the high end of the tram. Far below, the rescue crew
-holds a net over the river. Their chief keeps looking from the overhead cable to the
-rails. The relay station stands at the east end of the bridge, but the passengers come
-first. A bright orange rescue strap lies by the nearest rail. Dispatch is back to the
-south.
-
 > examine rescue strap
-A bright orange strap with a hook at each end. One fits the tram's grab bar; the other
-could clip around an unbroken rail.
+The rescue strap has a hook at each end. One fits the tram's grab bar. The other could
+clip around one of the unbroken rails.
 
 > take rescue strap
 Taken.
 
 > tie rescue strap to rails
-You clip one hook to the tram's grab bar and the other to a solid rail. The carriage
-stops swinging. Below you, the chief moves the net underneath the children and gives
-you a thumbs-up.
+You clip one hook to the tram's grab bar and the other around one of the rails. The
+carriage stops swinging. Below you, the chief moves the net underneath the children
+and gives you a thumbs-up.
 
 > rescue passengers
-You steady the carriage and pass the passengers down, one by one, to the crew's net.
-The last of them, a boy in a yellow raincoat, holds your hand until both his boots are
-on the ground. Then he taps your glove twice. The way east to the relay station is
-open.
+You steady the tram and pass the passengers down, one by one, to the rescue crew's
+net. The last of them, a boy in a yellow raincoat, holds your hand until both his
+boots are on the ground. Then he taps your glove twice.
+The way east to the relay station is open.
 
 > east
-You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
-The relay console at the far end is lit brighter than anything left on the skyline. A
-guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
-juts out beside the door. A maintenance passage leads south to the lower hoist
-landing. An emergency kit is clipped to the wall beside the door, which leads back
-west to the bridge.
+A relay console lights the concrete hall. An inspection lamp and an emergency kit
+flank the bridge door west. A passage runs south to the hoist. A gate blocks the
+stairs up.
+A guard drone hovers by the console.
 
 > examine inspection lamp
 It throws a sharp oval across the threshold. The drone's red eye flicks to the beam
@@ -543,9 +495,7 @@ The nearest wheel tries to turn and the foot brake checks it.
 You put one foot on the rail and step on. The canvas slowly stops shaking.
 
 > look
-A rescue cot stands on old railway casters. In the floor nearby is a recessed hatch.
-The cot is parked across the recess. The canvas takes your weight. You are on the cot,
-not on the floor. Wool Store is west, the pump shelf east, and the handover porch
+You are on the rescue cot. Wool Store is west, Pump Shelf east and Handover Porch
 south.
 
 > east
@@ -568,37 +518,21 @@ ROOM SAMPLER
 These are separate visits recorded by the playtests, not one command sequence.
 Each excerpt shows arrival and, where captured, one object interaction.
 
-Dispatch
-~~~~~~~~
+Meridian Bridge
+~~~~~~~~~~~~~~~
 > opening
 Blackout at Meridian
 An original superhero adventure, AdventureArena 2026
 Release 1
 
-At nine o'clock the clocks in Meridian stopped. The only red light in the dispatch
-window swings over the river: a tram is hanging from one cable. Dispatch reads you two
-calls, one for the passengers and one for the guard drone at the relay. Start with the
-bridge. (Type HELP at any time for how to play.)
-
-Dispatch
-In Meridian's emergency dispatch office, a fresh red pencil mark on the duty board
-circles the bridge. Every other building you can see through the window is dark. The
-street door leads north to Meridian Bridge.
-
-> examine street door
-A steel street door, bowed inward a little by the wind. Through the narrow pane you
-can see Meridian Bridge. The release is on this side.
+Your radio crackles. “The city's dark. Get those passengers out.”
 
 Meridian Bridge
-~~~~~~~~~~~~~~~
-> north
-You are on Meridian Bridge, in the full force of the rain. The front carriage of a
-tram hangs through the broken rails. Every time it swings, the overhead cable pulls a
-little straighter. Faces crowd the high end of the tram. Far below, the rescue crew
-holds a net over the river. Their chief keeps looking from the overhead cable to the
-rails. The relay station stands at the east end of the bridge, but the passengers come
-first. A bright orange rescue strap lies by the nearest rail. Dispatch is back to the
-south.
+Rain lashes the bridge. The wreck cuts off the relay station to the east. The stair
+down is closed.
+The rescue crew holds a net below.
+A tram full of passengers swings over the river.
+An orange rescue strap lies by the rail.
 
 > listen to rescue crew
 Two knocks climb the rail from below. The boy in the yellow raincoat has his knuckles
@@ -607,12 +541,10 @@ on a rail post. He waits, looking up at you.
 Relay Station
 ~~~~~~~~~~~~~
 > east
-You are inside the relay station, a concrete hall warm enough to fog your wet sleeves.
-The relay console at the far end is lit brighter than anything left on the skyline. A
-guard drone hovers in front of it, its red eye following you. A hinged inspection lamp
-juts out beside the door. A maintenance passage leads south to the lower hoist
-landing. An emergency kit is clipped to the wall beside the door, which leads back
-west to the bridge.
+A relay console lights the concrete hall. An inspection lamp and an emergency kit
+flank the bridge door west. A passage runs south to the hoist. A gate blocks the
+stairs up.
+A guard drone hovers by the console.
 
 > examine console
 The ready lamp shines above a single manual bypass lever. The district screens are
@@ -622,10 +554,9 @@ need to stand. Its eye swivels every time the inspection lamp moves.
 River Stairs
 ~~~~~~~~~~~~
 > west
-Water carries a paper cup across the bottom step. Look at the flood gauge to see how
-high it has come. The bridge is east, the quay west and the floodgate yard north.
-Down, under the stairs, you can reach the tide arcade. A small door east of the quay
-steps leads southeast beneath the bridge.
+A paper cup drifts past the lowest step and the flood gauge. The bridge is east, the
+quay west, the floodgate yard north and the Tide Arcade down. The underbridge door is
+southeast.
 
 > read flood gauge
 Water is above the lower mark. Someone has scored SAFE beside the upper mark and drawn
@@ -634,34 +565,32 @@ the yard wheel beside it. Bring the ferry platform up to that mark.
 Floodgate Yard
 ~~~~~~~~~~~~~~
 > north
-The yard wheel is at shoulder height above the wash. The ferry landing is north beyond
-the platform, the pump store west and the stairs south.
+Wash breaks below the yard wheel. The platform north lies below the landing. The pump
+store opens west. The river stairs are south.
 
 Pump Store
 ~~~~~~~~~~
 > west
-You are under the quay road. A pump chest sits where the ceiling is highest. Each
-passing surge makes it knock against the floor. The yard is east. The pump walk is
-south, beyond the maintenance gate.
+A pump chest knocks under the quay road. The yard is east. The maintenance gate leads
+south to Pump Walk.
 
 Ferry Landing
 ~~~~~~~~~~~~~
 > north
-The river sucks at the ferry landing. The ferry line rises and falls at your feet. A
-deckhand stands on the ferry, close enough for you to hear her boots scrape. The
-platform leads south to the floodgate yard. The signal cabin is west.
+The ferry line rises and falls at your feet. A deckhand is stranded aboard. The signal
+cabin is west. The platform leads south to the floodgate yard.
 
 Signal Cabin
 ~~~~~~~~~~~~
 > west
-The signal cabin faces two dark districts. Red and white tabs on the two levers spell
-CLINIC and MARKET. The ferry landing is east and the quay shelter south.
+The cabin faces two dark districts. The clinic lever and market lever stand side by
+side. The ferry landing is east and the quay shelter south.
 
 Quay Shelter
 ~~~~~~~~~~~~
 > south
-Rain ticks on the roof of the quay shelter. A quay manifest is clipped up out of the
-spray. The cabin is north, the stairs east and the footway west.
+Rain ticks on the shelter roof above the quay manifest. The signal cabin is north, the
+river stairs east and the footway west.
 Inez is wringing the river out of one mitt, waiting for a call from the cabin.
 
 The last pair of boots leaves the quay. Inez walks at the head, following the white
@@ -675,9 +604,8 @@ something to bridge the last gap below the stalls.
 Footway Arch
 ~~~~~~~~~~~~
 > west
-The footway arch is just high enough to walk under. A detour board is propped where
-the paving starts to tilt. The shelter is east and the triage junction west. A stair
-goes down to a covered cut.
+The paving tilts beneath a detour board. The quay is east, the junction west and the
+covered cut down.
 Inez walks with a hand just off the wall, close enough for the others to follow.
 
 A wet sleeve brushes the incident board. Inez checks that the last of the crew has
@@ -690,10 +618,9 @@ the market west. The steps to the Heights need calls from both roofs.
 Triage Junction
 ~~~~~~~~~~~~~~~
 > west
-Three streets meet where an ambulance used to turn. The incident board stands in the
-middle. The clinic is north, the market west and the footway east. A barred shelter
-entrance is south. The steps up to the Heights are waiting for reports from both
-roofs.
+An incident board faces the clinic north. The market awnings start west, opposite the
+footway east. A bar shuts the shelter off to the south. The Heights steps up are
+closed.
 
 > read incident board
 Crew: clinic. Clinic roof: unconfirmed. Market roof: unconfirmed.
@@ -701,17 +628,16 @@ Crew: clinic. Clinic roof: unconfirmed. Market roof: unconfirmed.
 Ambulance Bay
 ~~~~~~~~~~~~~
 > north
-The clinic bay has an intercom and a hand pump. Inez is waiting to hear from the
-intercom before her crew lifts the ramp north. Triage Junction is south. The rain
-porch is east.
+A bay intercom and a hand pump flank the receiving ramp north, which hangs too low to
+cross. A covered walk runs east to Rain Porch. Triage Junction is south.
 Inez puts a shoulder beneath the ramp's lifting rail and waits for a voice on the
 intercom.
 
 Receiving Ramp
 ~~~~~~~~~~~~~~
 > north
-The receiving ramp is wide enough for two stretchers to pass. The ramp rail rattles
-whenever someone steps on it. The switch hall is north and the bay south.
+The receiving ramp has room for two stretchers. The ramp rail rattles underfoot. The
+ramp rises north to the switch hall and slopes back south to the bay.
 
 > examine ramp rail
 The guard rail is along the wall. The outer edge is exposed. The trolley's outer wheel
@@ -720,8 +646,8 @@ needs its catch set before Mara takes it onto the ramp.
 Switch Hall
 ~~~~~~~~~~~
 > north
-Emergency light pools on a ward card pinned low on the wall. The linen store is west,
-the ward north and the receiving ramp south.
+Emergency light falls on a ward card. The linen store is west, the ward north and the
+ramp south.
 
 > read ward card
 Mara's instructions are still legible. Check the ramp rail south of here to see which
@@ -731,28 +657,25 @@ repeater.
 Isolation Ward
 ~~~~~~~~~~~~~~
 > north
-Water creeps across the ward floor. The trolley leaves two tracks through it. The
-patients are waiting beside the trolley. The roof stairs are north and the switch hall
-south.
+The clinic patients wait beside the ward trolley as water creeps across the ward. The
+roof stairs are north and the switch hall south.
 
 Linen Store
 ~~~~~~~~~~~
 > west
-You are where the clinic keeps its clean linen and emergency spares. A locked supply
-cabinet is raised clear of the floor. The switch hall is east.
+A supply cabinet stands above the clinic linen. The switch hall is east.
 
 Clinic Roof Stairs
 ~~~~~~~~~~~~~~~~~~
 > north
-The ward repeater is halfway up the stairs, where the old pulse of the ward bell could
-once reach it. The clinic roof is north and the ward south.
+A ward repeater sits halfway up the stair. Water seeps from the ward to the south. A
+draught comes down from the roof to the north.
 
 Clinic Roof
 ~~~~~~~~~~~
 > north
-The city drops away behind a roof plate bolted to the parapet. From here the market
-looks as close as the clinic's other wing. The stairs are south. The roof annex is
-west, beyond the crossing.
+The market roof looks close across the parapet. A roof plate is bolted to the wall.
+The stairs lead south.
 Inez is folding the ward blankets with their dry sides in.
 
 > read roof plate
@@ -762,8 +685,8 @@ indicator forwards the all-clear. Use the roof plate to press it.
 Market Arcade
 ~~~~~~~~~~~~~
 > west
-Each gust shakes water off the market roofs. A load board hangs near the doorway to
-the service court north. The junction is east. A flight runs up to the sign rail.
+Gusts shake water off the market roofs. A load board hangs at the mouth of the service
+court to the north. The arcade opens onto the junction to the east.
 
 > read load board
 Brace the cart before you pull its brake. Inez's crew can hold the load. If they are
@@ -772,47 +695,43 @@ elsewhere, take the wheel chock from the tool stall and PUT CHOCK UNDER CART.
 Service Court
 ~~~~~~~~~~~~~
 > north
-The loaded market cart blocks the stock passage north. Its brake handle is within
-reach. The tool stall is west and the arcade south.
+The market cart blocks Stock Passage north. The tool stall is west and the arcade
+south.
 
 Tool Stall
 ~~~~~~~~~~
 > west
-This stall used to sharpen garden tools. A wheel chock is in the one dry corner. The
-service court is east.
-There is a wheel chock here.
+Under the awning, the tools are dry. Rain spatters the service court to the east.
+A wheel chock lies in the dry corner.
 
 Stock Passage
 ~~~~~~~~~~~~~
 > north
-A loose awning strap snaps over the stock passage. Each slap sounds like somebody
-calling your name. The market hall is north and the service court south.
+An awning strap snaps in the wind. The market hall is north and the service court
+south.
 
 Market Hall
 ~~~~~~~~~~~
 > north
-The stallholders call to each other from the high row. The rescue bench is below them.
-The cold store is west, the market roof north and the stock passage south.
+Stallholders call from the high stalls above the rescue bench. The cold store is west,
+the roof north and the stock passage south.
 
 Cold Store
 ~~~~~~~~~~
 > west
-Ice has begun to soften in the corners. A battery locker gives off the faint warmth of
-a sleeping animal. The market hall is east. A cold gallery lies south, beyond the
-painted catch.
+Ice is softening around the battery locker. The market hall is east and the cold
+gallery is south past a painted catch.
 
 Market Roof
 ~~~~~~~~~~~
 > north
-There is room to crouch behind the roof beacon. Across the junction the clinic roof is
-at the same height. The market hall is south.
+The roof beacon offers a little shelter from the wind. The market hall is south.
 
 Heights Steps
 ~~~~~~~~~~~~~
 > up
-The Heights steps rise through the last breath of warmer air. A circuit ledger rests
-on a stand at the turn. The gallery is north and the junction down. A second flight
-leads up to the bell shelf.
+The last warm air rises past a circuit ledger. The gallery is north, the junction down
+and Bell Shelf up.
 
 > read circuit ledger
 The clinic has sent an insulated link for the booster mount. The market cell belongs
@@ -822,21 +741,26 @@ reply tells you when to turn the transfer drum.
 Booster Gallery
 ~~~~~~~~~~~~~~~
 > north
-The booster mount is at eye level. Someone has rubbed a clean circle around the empty
-socket. The accumulator hall is north, the lookout east and the steps south.
+The booster mount is at eye level. To the north, light leaks from Accumulator Hall.
+The lookout opens to the east.
+
+> examine booster mount
+The clinic link is seated. A steady light rims the mount.
 
 Accumulator Hall
 ~~~~~~~~~~~~~~~~
 > north
-The buffer socket casts a pool of warm light. It goes dark whenever a gust hits the
-roof. The lookout is north and the booster gallery south.
+The buffer socket glows in the dark hall. Wind blows in from the lookout to the north.
+The hall narrows south toward the booster.
+
+> examine buffer socket
+The market's buffer cell keeps it steady through the gusts.
 
 Heights Lookout
 ~~~~~~~~~~~~~~~
 > north
-You can see the two roofs from this ledge, even through the rain. A crossover horn is
-fixed to the wall. The accumulator hall is south, the booster gallery west and the
-transfer house north.
+Both district roofs are visible beside the crossover horn. Accumulator Hall is south,
+Booster Gallery west and Transfer House north.
 
 > listen to crossover horn
 Mara comes through first. She's holding Inez's radio. 'The clinic is clear. Wait for
@@ -846,29 +770,25 @@ The two short notes are the cue to turn the transfer drum.
 Transfer House
 ~~~~~~~~~~~~~~
 > north
-The transfer drum fills most of the transfer house. Before you touch it you can feel
-it vibrating through the floor. The lookout is south and the line walk east.
+The floor vibrates beneath a transfer drum. The lookout is south and Line Walk east.
 
 Line Walk
 ~~~~~~~~~
 > east
-The line walk hangs above the bridge approach. An inspection latch has a tab broad
-enough for a gloved hand. The transfer house is west and the feeder landing east.
-Above, a hatch leads to the counter landing.
+You are above the bridge approach. An inspection latch guards Feeder Landing east.
+Transfer House is west and Counter Landing is up through a hatch.
 
 Feeder Landing
 ~~~~~~~~~~~~~~
 > east
-You can see the relay station below your feet. The feeder handset is marked for the
-city call. The line walk is west. Use the handset to clear the steps down to the
-relay.
+A feeder handset hangs above the relay steps. Line Walk is west. The relay steps down
+are closed.
 
 Covered Cut
 ~~~~~~~~~~~
 > down
-An old road runs under the footway. A wall chart keeps it from looking abandoned,
-though the drip can beneath it does its best in the other direction. Paths lead east
-to Notice Vault; north to Listening Post; up to the footway.
+A drip can clinks below a wall chart. Notice Vault is east, Listening Post north and
+Footway Arch up.
 
 > examine wall chart
 The chart shows three shelter colors and a turn marked in chalk.
@@ -876,9 +796,8 @@ The chart shows three shelter colors and a turn marked in chalk.
 Notice Vault
 ~~~~~~~~~~~~
 > east
-Water has reached only the first brick inside the vault. A pledge board and a
-magnifier stand above the mark. Paths lead west to Covered Cut; north to Pocket
-Garden.
+A pledge board and a magnifier stand above the waterline. Covered Cut is west and
+Pocket Garden north.
 
 > examine pledge board
 The board asks every person leaving shelter to leave one promise.
@@ -886,9 +805,8 @@ The board asks every person leaving shelter to leave one promise.
 Pocket Garden
 ~~~~~~~~~~~~~
 > north
-Under a rectangle of sky, rain has found a small garden. The stone planter almost
-hides the colors on a pottery pinwheel. Paths lead south to Notice Vault; west to
-Listening Post; north to Coat Ramp.
+Rain falls through a square of sky onto a stone planter and a pottery pinwheel. Notice
+Vault is south, Listening Post west and Coat Ramp north.
 
 > examine stone planter
 Even the lowest leaves are upright. Something is just breaking the soil by the rim.
@@ -896,9 +814,8 @@ Even the lowest leaves are upright. Something is just breaking the soil by the r
 Coat Ramp
 ~~~~~~~~~
 > north
-Coats hang where the ramp draws a little warm air. A tag rail and a drip rug keep
-things in order, more or less. Paths lead south to Pocket Garden; west to Tea Corner.
-The Sorting Loft is east, and steps lead down to the Return Nook.
+Coats hang above a tag rail and a drip rug. Pocket Garden is south, Tea Corner west,
+Sorting Loft east and Return Nook down.
 
 > look under rug
 The edge lifts just enough to show a slotted grille. The rug drops back before you can
@@ -907,28 +824,26 @@ fit a hand under it.
 Sorting Loft
 ~~~~~~~~~~~~
 > east
-A slanted sorting table would shed everything onto the floor if Jude did not keep the
-hooks at the bottom. He will talk while he sorts. The coat ramp is west and the drying
-bridge is south.
+A slanted sorting table catches the light beside the coat hooks. Coat Ramp is west and
+Drying Bridge south.
+Jude is sorting coats.
 
 Drying Bridge
 ~~~~~~~~~~~~~
 > south
-Narrow boards carry you above the shelter's laundry well. People below hang their
-coats with the sleeves inside out, so the water drains without running down their
-wrists. A clothesline sags over the rail. The loft is north; the return nook is west.
-A blue claim ticket clings by one corner to the boards beneath the clothesline.
+A clothesline sags over the shelter's laundry well. Sorting Loft is north and Return
+Nook west.
+A blue coat claim clings to the boards beneath the clothesline.
 
 > look under clothesline
-The line slopes to this end so the drips all land on the same plank. Something flat
-and blue is stuck to the boards underneath.
+The coats hang with their sleeves inside out, so the water drains clear of the cuffs.
+The line slopes toward a single wet plank. Something flat and blue is stuck to the
+boards underneath.
 
 Return Nook
 ~~~~~~~~~~~
 > west
-The coat hatch has been taken out of the wall so somebody can pass a bundle with both
-hands. Brass clips hold claims at the height of the opening. The drying bridge is
-east. The steps go up to the coat ramp.
+Brass return clips line the old coat hatch. Drying Bridge is east and Coat Ramp up.
 
 > examine return clips
 Only the dry blue claim is here. Its red-button mark faces the queue.
@@ -936,9 +851,8 @@ Only the dry blue claim is here. Its red-button mark faces the queue.
 Tide Arcade
 ~~~~~~~~~~~
 > down
-At the bottom of the stairs, arch bricks hold the last of the day's warmth. A chain
-ticks against a mooring bollard every time the river lifts. Paths lead east to Net
-Loft; north to Drowned Reading Room; up to the river stairs.
+A chain ticks against a mooring bollard. Net Loft is east, Drowned Reading Room north
+and the river stairs up.
 
 > examine mooring bollard
 A bronze cap protects an old timber post with a hollow side.
@@ -946,8 +860,8 @@ A bronze cap protects an old timber post with a hollow side.
 Net Loft
 ~~~~~~~~
 > east
-Nets dry badly in a room full of river air. Tonight the knot frame and a salt scoop
-are doing their best. Paths lead west to Tide Arcade; north to Eel Steps.
+Nets hang above a knot frame and a salt scoop. Tide Arcade is west and Eel Steps
+north.
 
 > examine knot frame
 The line on the frame is worked into one knot and left loose at the other end.
@@ -955,9 +869,8 @@ The line on the frame is worked into one knot and left loose at the other end.
 Eel Steps
 ~~~~~~~~~
 > north
-Black water climbs the steps in little gulps. Someone bolted a depth pointer and an
-iron ladder to the wall. Net Loft is south, Drowned Reading Room west and Sluice
-Kitchen north. A flood-rail walk branches east.
+Black water climbs the steps below a depth pointer and an iron ladder. Net Loft is
+south, the reading room west, Sluice Kitchen north and Flood-Rail Walk east.
 
 > examine depth pointer
 The pointer floats at the end of a sealed arm. Its yellow tip follows the water.
@@ -965,20 +878,18 @@ The pointer floats at the end of a sealed arm. Its yellow tip follows the water.
 Sluice Kitchen
 ~~~~~~~~~~~~~~
 > north
-The shift ate here before the rains. The tin kettle is still warm; a biscuit tin has
-been pushed away from the window. Eel Steps is south, Ropewalk west, Pump Walk north.
-The mason’s stoop leads east on a dry step.
+A tin kettle and a biscuit tin sit by the window. Eel Steps is south, Ropewalk west,
+Pump Walk north and Mason's Stoop east.
 
 > examine tin kettle
-The kettle's bent spout points inland. A dry circle shows it was filled a while ago.
+The kettle's bent spout points inland. It is still warm. A dry circle shows it was
+filled a while ago.
 
 Pump Walk
 ~~~~~~~~~
 > north
-The last span springs gently under your boots. A red footbolt secures the gate toward
-the pump store; a wicker basket hangs above the spray. Paths lead south to Sluice
-Kitchen; west to Marker Balcony. The crossing north leads back to the pump store when
-open.
+The last span springs underfoot. A red footbolt guards the pump store north. A wicker
+basket hangs above the spray. The kitchen is south and Marker Balcony west.
 
 > examine red footbolt
 The footbolt holds the pump gate closed. The tide slate in the reading room records
@@ -987,8 +898,8 @@ when it is safe to lift.
 Marker Balcony
 ~~~~~~~~~~~~~~
 > west
-A painted sight vane cuts a red line through the rain. Beneath it a low clapper hangs
-inside a wooden sounding box. Paths lead south to Ropewalk; east to Pump Walk.
+A sight vane cuts a red line through the rain. A wooden clapper hangs below it. The
+balcony joins Pump Walk to the east.
 
 > examine sight vane
 The red fin was made to be seen from the pump store.
@@ -996,9 +907,8 @@ The red fin was made to be seen from the pump store.
 Ropewalk
 ~~~~~~~~
 > south
-Twine lies in loose curls under a bobbin cradle. Rain blows in far enough to darken
-one end of a tar mat. Paths lead south to Drowned Reading Room; east to Sluice
-Kitchen; north to Marker Balcony.
+Twine curls under a bobbin cradle beside a tar mat. The reading room is south, the
+kitchen east and Marker Balcony north.
 
 > examine bobbin cradle
 The cradle is an old frame for winding straight lengths of rope.
@@ -1006,9 +916,8 @@ The cradle is an old frame for winding straight lengths of rope.
 Drowned Reading Room
 ~~~~~~~~~~~~~~~~~~~~
 > south
-The reading room used to lend books to people waiting for the ferry. Scratches on a
-tide slate show what the librarian keeps track of now. Paths lead south to Tide
-Arcade; east to Eel Steps; north to Ropewalk.
+A tide slate hangs in the old ferry library. Water laps against the Eel Steps to the
+east. The arcade opens south.
 There is a return stamp here.
 
 > read tide slate
@@ -1018,9 +927,8 @@ platform is up.
 Listening Post
 ~~~~~~~~~~~~~~
 > west
-The steps curve under the neighboring road. An ear trumpet and a gauge drum are
-clamped to opposite walls. Paths lead south to Covered Cut; east to Pocket Garden;
-north to Tea Corner.
+An ear trumpet and a gauge drum face each other across the steps. Covered Cut is
+south, Pocket Garden east and Tea Corner north.
 
 > examine ear trumpet
 The copper mouth is aimed at the lower ramp instead of upward.
@@ -1028,9 +936,8 @@ The copper mouth is aimed at the lower ramp instead of upward.
 Tea Corner
 ~~~~~~~~~~
 > north
-A dry window alcove makes a passable tea stand. A thermos and a chalk cup are set out
-for anyone coming off the wet route. Paths lead south to Listening Post; east to Coat
-Ramp; north to Junction Shelter.
+A tea thermos and a chalk cup stand in a dry window alcove. Listening Post is south,
+Coat Ramp east and Junction Shelter north.
 
 > examine tea thermos
 The thermos is upright in a cutout lest a hurried hand tip the whole thing.
@@ -1038,9 +945,8 @@ The thermos is upright in a cutout lest a hurried hand tip the whole thing.
 Junction Shelter
 ~~~~~~~~~~~~~~~~
 > north
-The exit bar here is painted yellow, a useful color in the dark. A tally tray stands
-underneath to catch people's arrival slips. Paths lead south to Tea Corner. The
-crossing north leads back to the triage when open.
+A yellow shelter bar guards Triage Junction north. A tally tray sits below it. Tea
+Corner is south.
 
 > examine shelter bar
 The bar holds the junction shortcut shut. There is a wall chart at the Covered Cut.
@@ -1048,9 +954,8 @@ The bar holds the junction shortcut shut. There is a wall chart at the Covered C
 Rain Porch
 ~~~~~~~~~~
 > east
-Boot marks lead under the porch instead of into the rain. A dosing bowl and a boot
-scraper have both caught more water than intended. Paths lead east to Night Pharmacy;
-north to Children's Hall; west to the ambulance bay.
+Wet boot marks lead past a boot scraper and a dosing bowl toward the pharmacy to the
+east. A strip of worn paint leads north into Children's Hall.
 
 > examine dosing bowl
 The bowl is marked in spoonfuls. None of the marks says 'rain'.
@@ -1058,8 +963,7 @@ The bowl is marked in spoonfuls. None of the marks says 'rain'.
 Night Pharmacy
 ~~~~~~~~~~~~~~
 > east
-The room behind the shutters is brighter than the street. A supply stamp sits beside a
-box of sealed orders. Paths lead west to Rain Porch; north to Toy Repair Room.
+A supply stamp sits beside an order box. Rain Porch is west and Toy Repair Room north.
 
 > examine supply stamp
 The stamp is worn where people press on it with their thumbs.
@@ -1067,9 +971,8 @@ The stamp is worn where people press on it with their thumbs.
 Toy Repair Room
 ~~~~~~~~~~~~~~~
 > north
-Broken playthings come here instead of the bin. A wooden tram and a spring tin stand
-side by side on a clean patch of bench. Night Pharmacy is south, Children's Hall west,
-Recovery Nook north, and the peg landing east.
+A wooden tram and a spring tin share the repair bench. A row of pegs starts east. The
+passage to the north leads to the recovery nook.
 
 > examine wooden tram
 The tram has crooked wheels and its driver is a painted egg.
@@ -1077,9 +980,8 @@ The tram has crooked wheels and its driver is a painted egg.
 Children's Hall
 ~~~~~~~~~~~~~~~
 > west
-Someone painted the height marks low enough for children to compare. A call button
-sits below the shortest mark. Paths lead south to Rain Porch; east to Toy Repair Room;
-north to Quiet Stair.
+A call button sits beneath the height marks. Rain Porch is south, Toy Repair Room east
+and Quiet Stair north.
 
 > examine height marks
 Years of little pencil lines climb the inside wall.
@@ -1087,9 +989,8 @@ Years of little pencil lines climb the inside wall.
 Quiet Stair
 ~~~~~~~~~~~
 > north
-The stair holds one long breath between the busy floors. An evacuation plan is fixed
-beneath a hooded lamp. Paths lead south to Children's Hall; east to Recovery Nook;
-north to Boiler Walk.
+The stair is quiet between floors. An evacuation plan hangs under a hooded lamp.
+Children's Hall is south, Recovery Nook east and Boiler Walk north.
 
 > examine evacuation plan
 The plan follows a dry landing to a second route onto the roof.
@@ -1097,9 +998,8 @@ The plan follows a dry landing to a second route onto the roof.
 Recovery Nook
 ~~~~~~~~~~~~~
 > east
-The bedroll stand is almost empty. A humming mug sits beside it with the pleasant
-smell of something that is not disinfectant. Toy Repair Room is south, Quiet Stair
-west, and the roof annex north. A short stair goes down to the rehearsal landing.
+A humming mug sits beside a bedroll stand. Toy Repair Room is south, Quiet Stair west,
+Roof Annex north and Rehearsal Landing down.
 
 > examine bedroll stand
 There are two brackets but only one tightly rolled blanket.
@@ -1107,9 +1007,8 @@ There are two brackets but only one tightly rolled blanket.
 Boiler Walk
 ~~~~~~~~~~~
 > north
-Hot bricks take the chill off the narrow walk. A spill gong and a pressure ribbon hang
-where anybody climbing the stairs can reach them. Paths lead south to Quiet Stair;
-east to Roof Annex.
+Hot bricks take the chill off the walk. A spill gong hangs by a pressure ribbon. Quiet
+Stair is south and Roof Annex east.
 
 > examine spill gong
 A felt pad behind the gong keeps it from ringing through the wards.
@@ -1117,9 +1016,8 @@ A felt pad behind the gong keeps it from ringing through the wards.
 Roof Annex
 ~~~~~~~~~~
 > north
-The annex stands at the back of the roof where the wind is weakest. The roof slider
-and a folded stretcher wait by the crossing east. Paths lead south to Recovery Nook;
-west to Boiler Walk. The crossing east leads back to the clinic roof when open.
+The wind drops behind the annex. A roof slider and a folded stretcher stand by the
+clinic crossing east. Recovery Nook is south and Boiler Walk west.
 
 > examine roof slider
 The slider opens a crossing to the roof. The evacuation plan explains when the ward
@@ -1128,9 +1026,8 @@ can give it up.
 Sign Rail
 ~~~~~~~~~
 > up
-A narrow rail runs above the arcade. The old price wheel and a shop sign still turn
-when the wind leans on them. Paths lead east to Dyer's Balcony; north to Invoice
-Bridge; down to the market arcade.
+The price wheel and painted sign turn in the wind above the arcade. Dyer's Balcony is
+east, Invoice Bridge north and the arcade down.
 
 > examine price wheel
 Six prices remain on the wheel. Only the one for pears is still legible.
@@ -1138,8 +1035,8 @@ Six prices remain on the wheel. Only the one for pears is still legible.
 Dyer's Balcony
 ~~~~~~~~~~~~~~
 > east
-The balcony smells like wet wool. Two strips of different colors hang from a dye rack
-above a cork tray. Paths lead west to Sign Rail; north to Pigeon Eaves.
+Wet wool hangs over a cork tray on the dye rack. Sign Rail is west and Pigeon Eaves
+north.
 
 > examine dye rack
 The rack carries one stubborn red strip and one blue strip that has given up.
@@ -1147,9 +1044,8 @@ The rack carries one stubborn red strip and one blue strip that has given up.
 Pigeon Eaves
 ~~~~~~~~~~~~
 > north
-The flue ledge has been claimed by birds. A bird bowl is braced against a funny little
-rain flute. Paths lead south to Dyer's Balcony; west to Invoice Bridge; north to
-Bakery Flue.
+A bird bowl sits beside a rain flute. Dyer's Balcony is south, Invoice Bridge west and
+Bakery Flue north.
 
 > examine bird bowl
 The bowl is heavy only because the rain got there first.
@@ -1157,9 +1053,8 @@ The bowl is heavy only because the rain got there first.
 Invoice Bridge
 ~~~~~~~~~~~~~~
 > west
-The counting loft used to make people walk its length to settle a bill. A carbon book
-is chained to a post. Paths lead south to Sign Rail; east to Pigeon Eaves; north to
-Packing Nursery.
+A carbon book is chained to a post. Sign Rail is south, Pigeon Eaves east and Packing
+Nursery north.
 There is a brass paperweight here.
 
 > examine carbon book
@@ -1168,9 +1063,8 @@ The last carbon leaves the goods unsigned but the cold gallery clearly marked.
 Packing Nursery
 ~~~~~~~~~~~~~~~
 > north
-Small crates lined with paper are stacked where the seedlings used to grow. A seed
-sieve and a twine reel still have the best light. Paths lead south to Invoice Bridge;
-east to Bakery Flue; north to Broker's Landing.
+Small crates surround a seed sieve and twine reel. Invoice Bridge is south, Bakery
+Flue east and Broker's Landing north.
 
 > examine seed sieve
 A square of mesh was pressed into an old shallow frame.
@@ -1178,9 +1072,8 @@ A square of mesh was pressed into an old shallow frame.
 Bakery Flue
 ~~~~~~~~~~~
 > east
-The bakery's old heat lingers up here. A cooling peel sticks out from beneath a brick
-timer. Paths lead south to Pigeon Eaves; west to Packing Nursery; north to Cold
-Gallery.
+The bakery's heat lingers by a cooling peel and brick timer. Pigeon Eaves is south,
+Packing Nursery west and Cold Gallery north.
 
 > examine cooling peel
 A broad wooden blade keeps the last trays away from the cooling wall.
@@ -1188,8 +1081,8 @@ A broad wooden blade keeps the last trays away from the cooling wall.
 Broker's Landing
 ~~~~~~~~~~~~~~~~
 > north
-Two flights meet at the top of the counting loft. On this landing a whistle hangs over
-an empty fruit barrow. Paths lead south to Packing Nursery; east to Cold Gallery.
+A trade whistle hangs over a fruit barrow. Cold air spills from the gallery to the
+east. Crates line the way south to the packing nursery.
 
 > examine trade whistle
 The dark wooden whistle is marked with an old guild symbol.
@@ -1197,9 +1090,8 @@ The dark wooden whistle is marked with an old guild symbol.
 Cold Gallery
 ~~~~~~~~~~~~
 > north
-The cold gallery gets its name from the door, not the wind. A painted catch beside it
-is reachable above the stack of frost cloth. Paths lead south to Bakery Flue; west to
-Broker's Landing. The crossing north leads back to the cold store when open.
+A painted catch guards the cold store north. Frost cloth is stacked beside it. Bakery
+Flue is south and Broker's Landing west.
 
 > examine painted catch
 The catch opens the cold store from this side. There is an instruction in the carbon
@@ -1208,9 +1100,8 @@ book at Invoice Bridge.
 Bell Shelf
 ~~~~~~~~~~
 > up
-The Heights used to rely on sound to carry a warning downhill. Here a peg bell and a
-baffle fit closely under a roof too low for any crew to stand. Paths lead east to
-Survey Loft; north to Insulator Maze; down to the heights steps.
+A peg bell and a felt baffle fit under the low roof. Survey Loft is east, Insulator
+Maze north and Heights Steps down.
 
 > examine peg bell
 Six iron pegs let this bell ring down the slope but not into the circuit rooms.
@@ -1218,8 +1109,8 @@ Six iron pegs let this bell ring down the slope but not into the circuit rooms.
 Survey Loft
 ~~~~~~~~~~~
 > east
-Old stepladders stand in the rafters. A wind prism and a typeset survey tablet sit at
-the only window that will open. Paths lead west to Bell Shelf; north to Watch Alcove.
+A wind prism and a survey tablet share the window. A low passage runs west under the
+bell shelf. Watch Alcove opens to the north.
 
 > examine survey tablet
 The tablet's last line is darker than the rest. Someone reprinted it by hand.
@@ -1227,9 +1118,8 @@ The tablet's last line is darker than the rest. Someone reprinted it by hand.
 Watch Alcove
 ~~~~~~~~~~~~
 > north
-The watch alcove is deep enough to shelter two people in a squall. A rain chronometer
-hangs above an upside-down signal cup. Paths lead south to Survey Loft; west to
-Insulator Maze; north to Siren Landing.
+A rain chronometer hangs above an upside-down signal cup. Survey Loft is south,
+Insulator Maze west and Siren Landing north.
 
 > examine rain chronometer
 A chain drives both hands off a gutter. Time here has very little to do with minutes.
@@ -1237,9 +1127,8 @@ A chain drives both hands off a gutter. Time here has very little to do with min
 Insulator Maze
 ~~~~~~~~~~~~~~
 > west
-There is not much of a maze now. The ceramic comb and spark jar are the only things
-left in their original places. Paths lead south to Bell Shelf; east to Watch Alcove;
-north to Lightning Cloister.
+A ceramic comb and a spark jar stand among empty mounts. Bell Shelf is south, Watch
+Alcove east and Lightning Cloister north.
 
 > examine ceramic comb
 The white teeth were put here to keep signal runs apart.
@@ -1247,9 +1136,8 @@ The white teeth were put here to keep signal runs apart.
 Lightning Cloister
 ~~~~~~~~~~~~~~~~~~
 > north
-A walkway curves deep under the Heights roof. A crack monitor stands inside an old
-thunder shield. Paths lead south to Insulator Maze; east to Siren Landing; north to
-Counter Landing.
+A crack monitor stands inside a thunder shield. Insulator Maze is south, Siren Landing
+east and Counter Landing north.
 
 > examine crack monitor
 One hairline splits the paint. Three squares record when to check it again.
@@ -1257,9 +1145,8 @@ One hairline splits the paint. Three squares record when to check it again.
 Siren Landing
 ~~~~~~~~~~~~~
 > east
-On the landing, reflections from two roofs cross each other. The watch uses a shutter
-flag and a tuning reed to tell which is which. Paths lead south to Watch Alcove; west
-to Lightning Cloister.
+Reflections cross beside a shutter flag and a tuning reed. Watch Alcove is south and
+Lightning Cloister west.
 
 > examine shutter flag
 The patchwork flag flashes a different color depending on which side faces the wind.
@@ -1267,9 +1154,8 @@ The patchwork flag flashes a different color depending on which side faces the w
 Counter Landing
 ~~~~~~~~~~~~~~~
 > north
-This landing shares a wall with the line walk. A gate dog holds its shortcut closed; a
-spare capstan is stowed where it cannot move. Paths lead south to Lightning Cloister.
-The crossing down leads back to the line walk when open.
+A spare capstan is stowed beside the gate dog. The gate dog holds the hatch down shut.
+The cloister opens to the south.
 
 > examine gate dog
 The dog is a little pivot that closes the link to the line walk. The survey tablet
@@ -1278,16 +1164,14 @@ explains when to open the link.
 Lower Hoist Landing
 ~~~~~~~~~~~~~~~~~~~
 > south
-A call chain curls against the brick, just above the empty line where the cradle comes
-down. The cradle stands flush with the landing; you can go in. The relay is north, the
-pin locker east and the cable well down.
+A call chain hangs beside the hoist track. The cradle is docked; you can go in. The
+relay is north, Pin Locker east and Cable Well down.
 
 Pin Locker
 ~~~~~~~~~~
 > east
-Three pins are painted on the backboard for apprentices to remember their sizes. One
-pin hangs in front of its own outline. The lower landing is west; a ladder goes down
-to the cable well.
+Chalk outlines mark three places on the backboard. The lower landing is west and the
+cable well down.
 A steel retaining pin hangs against a chalk outline.
 
 > examine pin
@@ -1297,9 +1181,8 @@ for one gloved finger.
 Cable Well
 ~~~~~~~~~~
 > down
-The floor is just wide enough for the old grease marks that lead away from the sheave.
-A brass sight mark is cut into its guard. The lower landing is up, the pin locker
-northeast, and a narrow foot stair goes west.
+Old grease marks lead away from the sheave guard. The lower landing is up, the pin
+locker northeast and the counterweight stair west.
 
 > examine sheave
 The rotating seam meets the brass mark. The hoist is resting level with the lower
@@ -1308,9 +1191,9 @@ landing.
 Inspection Cradle
 ~~~~~~~~~~~~~~~~~
 > in
-The cradle is barely wider than your shoulders. A brass keeper beside the tool cup is
-marked SECURE BEFORE MOVING. Salma keeps one boot over a loose floorboard. The lower
-sill is west. A travel handle is within reach.
+You can reach the brass keeper, tool cup and travel handle from either side of the
+narrow cradle. The lower sill is west.
+Salma stands beside the tool cup.
 A chalk tube is in the tool cup.
 
 > examine tool cup
@@ -1320,9 +1203,8 @@ keeper holds it.
 Upper Hoist Landing
 ~~~~~~~~~~~~~~~~~~~
 > out
-The hoist track stops a boot's length beyond the return chain. The cradle is
-alongside, and the sill is clear to step in. The beam walk is east and the sight shelf
-north.
+A return chain hangs beside the hoist track. The cradle is docked; you can go in. Beam
+Walk is east and Sight Shelf north.
 
 > examine return chain
 The chain connects to the latch, not the motor. One pull requests this landing when
@@ -1331,28 +1213,25 @@ the cradle is stopped.
 Beam Walk
 ~~~~~~~~~
 > east
-There is just room to turn sideways and still see the river past your elbow. A loop of
-tarred rope holds the outer rail to the beam. The hoist is west; the signal balcony is
-north.
-The safety net hangs loose from the beam. Wind lifts the bottom, an empty pocket in
-the mesh.
+There is just room to turn sideways by the rope loop. The upper hoist landing is west
+and Signal Balcony north.
+The safety net hangs loose from the beam.
 
 > examine safety net
-One knot makes a little cup where the lowest part of the net has sagged. Nothing is in
+The wind lifts the mesh. In its lowest corner a knot forms a little cup. Nothing is in
 it now.
 
 Signal Balcony
 ~~~~~~~~~~~~~~
 > north
-A crack in the wall takes in the wind like a swallow's nest turned inside out. A hand
-bell hangs above a narrow survey bench. The beam is south, the sight shelf west.
+A hand bell hangs above a narrow survey bench. Beam Walk is south and Sight Shelf
+west.
 
 Sight Shelf
 ~~~~~~~~~~~
 > west
-A low sight plate keeps your eyes level with the cradle track. At the upper landing
-you can see the whole cage at once. The landing is south, the signal balcony east, and
-a foot stair winds down around the counterweight.
+A low sight plate faces the cradle track. The upper landing is south, Signal Balcony
+east and the counterweight stair down.
 
 > read sight plate
 The two painted lines meet: the sill and cage are level.
@@ -1360,23 +1239,21 @@ The two painted lines meet: the sill and cage are level.
 Counterweight Stair
 ~~~~~~~~~~~~~~~~~~~
 > down
-The stairs turn around a slot deep enough to hide the counterweight. A short handrail
-warms under your palm where the painters have worn all the iron smooth. The cable well
-is east, the sight shelf up.
+A smooth handrail bends around the counterweight slot. Cable Well is east and Sight
+Shelf up.
 
 Peg Landing
 ~~~~~~~~~~~
 > east
-The row of peg hooks slopes down to child height. Only the lowest one has been worn
-smooth. The toy workshop is west and the bell bench east.
+A row of peg hooks slopes down to child height. Toy Repair Room is west and Bell Bench
+east.
 
 Bell Bench
 ~~~~~~~~~~
 > east
-A vise holds an empty bell mould. Someone has stuffed the jaws with felt so the screw
-won't shriek. The peg landing is west, the felt cupboard north, the washing alcove
-east, and the ramp gallery south.
-There is Edda here.
+A vise holds a bell mould. Peg Landing is west, Felt Cupboard north, Washing Alcove
+east and Ramp Gallery south.
+Edda is at the bell bench.
 There is a practice bell here.
 
 > examine bell mould
@@ -1386,24 +1263,21 @@ way. Only one crescent would fit under its rim.
 Felt Cupboard
 ~~~~~~~~~~~~~
 > north
-Long rolls of grey felt lean in the corner like umbrellas in a school. A cutting board
-with a crescent notch stands under the smallest roll. The bell bench is south.
+Grey felt rolls lean above a cutting board. Bell Bench is south.
 There is a felt pad here.
 
 Washing Alcove
 ~~~~~~~~~~~~~~
 > east
-The lip of a cracked enamel sink goes right through a painted fish. When water hits it
-the fish seems to be trying to say something. The bell bench is west and the rehearsal
-turn south.
+An enamel sink stands under the dripping pipe. Bell Bench is west and Rehearsal Turn
+south.
 
 Rehearsal Turn
 ~~~~~~~~~~~~~~
 > south
-The green stripe turns behind a heavy curtain. The curtain brushes your sleeve, but a
-chalk line keeps the route wide enough for two people side by side. The ramp gallery
-is west, the washing alcove north, and the rehearsal landing south.
-There is Edda here.
+A curtain brushes your sleeve at the turn. Ramp Gallery is west, Washing Alcove north
+and Rehearsal Landing south.
+Edda is at the bell bench.
 
 > listen to curtain
 On this side of the curtain you can just make out the creak from the drain. The sound
@@ -1412,9 +1286,9 @@ doesn't follow you.
 Rehearsal Landing
 ~~~~~~~~~~~~~~~~~
 > south
-The handrail ends in a tin bird, just where a small hand would need to let go. A bell
-hook hangs low beside it. The rehearsal turn is north and the recovery nook is up.
-There is Mina here.
+The handrail ends in a tin bird beside a low bell hook. Rehearsal Turn is north and
+Recovery Nook up.
+Mina waits by the green stripe.
 
 > examine bell hook
 The practice bell hangs just within Mina's reach. The hook leaves room for her
@@ -1423,23 +1297,19 @@ knuckles.
 Ramp Gallery
 ~~~~~~~~~~~~
 > west
-A ramp with no stairs and no handrail would normally be an odd place to practise
-leaving. Here, a broad green stripe already points your feet at the turn. The bell
-bench is north and the turn east.
+A green stripe leads along the ramp. Bell Bench is north and Rehearsal Turn east.
 
 Flood-Rail Walk
 ~~~~~~~~~~~~~~~
 > east
-The last town rail goes on past the last town lamp. Someone has tied a length of red
-cord to the safe side, where your hand can find it. Eel Steps is west, the reach
-gallery east and the stick rack down a shallow step south.
+The last town rail goes past the last town lamp. Red cord marks the inside. Eel Steps
+is west, Reach Gallery east and Stick Rack south.
 
 Stick Rack
 ~~~~~~~~~~
 > south
-The rack was made for poles taller than this ceiling. Each hole is high on one side
-and low on the other, so the poles can be slid in like letters. Flood-Rail Walk is
-north and the counterpool steps east.
+The ceiling almost touches the pole rack. Flood-Rail Walk is north and Counterpool
+Steps east.
 There is a willow crook here.
 
 > examine slanting rack
@@ -1449,9 +1319,8 @@ Someone has chalked the word CLOTH near its slot.
 Reach Gallery
 ~~~~~~~~~~~~~
 > east
-The outer wall cuts the rain in two: straight rain on this side, pale spray beyond it.
-The rail keeps you above the main current. Flood-Rail Walk is west, the counterpool
-south and the mason's stoop north.
+The wall cuts the rain in two. Spray hangs beyond the reach rail. Flood-Rail Walk is
+west, Counterpool Steps south and Mason's Stoop north.
 A white pennant is in the main current.
 
 > examine main current
@@ -1461,22 +1330,21 @@ is below the last place you could put a foot or reach a hand.
 Mason's Stoop
 ~~~~~~~~~~~~~
 > north
-The mason set his last stone thumbprint-high, right where a person rounds the corner.
-From here, the reach gallery is south, the old turn arch east and Sluice Kitchen west.
+A thumbprint stone marks the turn. Reach Gallery is south, Turn Arch east and Sluice
+Kitchen west.
 
 Turn Arch
 ~~~~~~~~~
 > east
-The old arch narrows enough for one person to keep a hand on either side. On the south
-side a turn gate holds the higher path. The mason's stoop is west.
-There is Nabil here.
+The arch narrows to one shoulder's width. Mason's Stoop is west and Signal Apron south
+beyond the turn gate.
+Nabil watches the signal arm.
 
 Counterpool Steps
 ~~~~~~~~~~~~~~~~~
 > south
-A backflow under the steps travels in the opposite direction from the main river. Old
-leaves turn the corner one by one. The gallery is north, the stick rack west, and a
-basket pier a little lower south.
+A backflow carries leaves under the steps. Reach Gallery is north, Stick Rack west and
+Basket Pier south.
 
 > examine backflow pool
 A leaf circles once and sinks into the outlet. Anything wide enough will come to rest
@@ -1488,8 +1356,7 @@ counterpool.
 Basket Pier
 ~~~~~~~~~~~
 > south
-A wire basket hangs under the wall's outlet, tied by both its top corners. Its bottom
-is dry. Steps lead north to the counterpool and east to the silt garden.
+A wire basket hangs under the outlet. Counterpool Steps is north and Silt Garden east.
 
 > examine wire basket
 The bottom has stopped dripping. The pennant has folded itself between two loops but
@@ -1498,9 +1365,7 @@ is easy to lift out by hand.
 Silt Garden
 ~~~~~~~~~~~
 > east
-The first planters on this street were old boots. Now they hold only coarse silt and a
-single onion shoot. The pier is west; the ground rises a little toward the signal
-apron north.
+An onion shoot stands in a boot planter. Basket Pier is west and Signal Apron north.
 
 > examine boot planter
 The shoot has come up through an eyelet, not through the top, where the silt is
@@ -1509,8 +1374,8 @@ thickest. It is the only green thing level with your boots.
 Signal Apron
 ~~~~~~~~~~~~
 > north
-A shoulder-high signal arm bends out over a white pier stone. The silt garden is
-south; north, through the turn gate, you can see the old arch.
+A signal arm bends over the pier. A latched gate cuts off Turn Arch to the north. The
+pier narrows south toward Silt Garden.
 
 > examine turn gate
 The gate stays latched until the warden can confirm the low step is clear. The signal
@@ -1519,8 +1384,8 @@ arm is where he can see it from this side.
 Foil Landing
 ~~~~~~~~~~~~
 > down
-Here the storm is mostly a sound over your head. A used square of foil is tucked under
-the lowest rung so it won't blow away. The bridge is up; the handover porch is east.
+The storm is mostly a sound overhead. A foil square catches the light. The bridge is
+up and Handover Porch east.
 
 > examine foil
 The foil has held the shape of one little shoulder. The lowest rung has just enough
@@ -1529,11 +1394,10 @@ weight on it to keep the square in place.
 Handover Porch
 ~~~~~~~~~~~~~~
 > east
-One side of the porch has been used for names, the other for wet coats. Someone has
-wiped the chalk clean for whoever comes after you. The cot room is north, the sill
-balcony south and Foil Landing west.
-The boy in yellow is trying to turn his wet sleeve back without letting go of the
-rail.
+A handover slate hangs beside the wet coats. The cot room opens north. River light
+spills in from the balcony to the south.
+The boy in the yellow raincoat is trying to turn his wet sleeve back without letting
+go of the rail.
 
 > read handover slate
 Under the erased names someone wrote: COT STOPS ON THE HATCH TO KEEP IT DRY. RELEASE
@@ -1542,9 +1406,8 @@ FOOT BRAKE TO MOVE IT. PUT HANDWHEEL BACK AFTER USE.
 Cot Room
 ~~~~~~~~
 > north
-A rescue cot stands on old railway casters. In the floor nearby is a recessed hatch.
-The cot is parked across the recess. Wool Store is west, the pump shelf east, and the
-handover porch south.
+A rescue cot stands across a recessed hatch. Wool Store is west, Pump Shelf east and
+Handover Porch south.
 
 > look under cot
 From this side, you can see one red spoke through the frame. The cot is flush with the
@@ -1553,23 +1416,19 @@ hatch and your hand won't fit.
 Wool Store
 ~~~~~~~~~~
 > west
-Blankets are folded with their rough edges in so a stranger can pull one out without
-sorting the pile. The cot room is east. Narrow steps rise toward the old knee wall
-north.
+Folded blankets keep the walk clear. Cot Room is east and Narrow Steps north.
 
 Narrow Steps
 ~~~~~~~~~~~~
 > north
-In the narrowest spot, a pair of white shoeprints faces both ways. Someone has made a
-place to turn around. Wool Store is south, the pump shelf southeast and the trestle
-nook north.
+White shoeprints mark the turning place. Wool Store is south, Pump Shelf southeast and
+Trestle Nook north.
 
 Pump Shelf
 ~~~~~~~~~~
 > southeast
-The pump is built into the underside of the bridge here. Beside it is half a pencil
-tied to a grease card. The cot room is west, the narrow steps northwest and the valve
-porch north.
+A grease card hangs beside the pump. The pipe runs north to the valve porch. Light
+from the cot room reaches you from the west.
 
 > read grease card
 Someone has written in thick pencil: IF THE TOP RELAY IS STILL RED, KEEP THE
@@ -1578,37 +1437,31 @@ UNDERBRIDGE DOOR SHUT. THEY'LL BE WORKING IN THE DARK AT THE QUAY.
 Valve Porch
 ~~~~~~~~~~~
 > north
-The lower valve has spent its life in one position. Someone painted the stem white to
-be sure it stayed there. The pump shelf is south, the canvas wall east and Boot End
+A white valve sits under the span. Pump Shelf is south, Canvas Wall east and Boot End
 north.
 
 Canvas Wall
 ~~~~~~~~~~~
 > east
-A hanging canvas takes some of the wind out of the passage. You can see someone
-thought to sew a high handhold and then came back to sew a low one. The valve porch is
-west, the reflection run south and Boot End northwest.
+A hanging canvas breaks the wind. A low canvas handhold is sewn into it. Valve Porch
+is west, Reflection Run south and Boot End northwest.
 
 Reflection Run
 ~~~~~~~~~~~~~~
 > south
-Water throws bands of light onto the underside of the span. As you walk they break on
-a slate set flat against the wall. The sill balcony is west; the canvas wall begins
+Bands of river light break on a flat slate. Sill Balcony is west and Canvas Wall
 north.
 
 Sill Balcony
 ~~~~~~~~~~~~
 > west
-The line of the old wall is low enough for a child to see over. A bright square has
-been fastened where a hand would touch first. Handover Porch is north and the
-reflection run east.
+A bright square tile marks the low sill. Handover Porch is north and Reflection Run
+east.
 
 Trestle Nook
 ~~~~~~~~~~~~
 > north
-One of the bridge legs divides the room neatly in two; the bench has room on both
-sides. Here the water under the span sounds farther away than it is. Narrow Steps is
-south and Boot End east.
+A round bench straddles a bridge leg. Narrow Steps is south and Boot End east.
 
 > examine round bench
 All of the space below the bench is open. It is the first place under the bridge where
@@ -1617,20 +1470,18 @@ you could sit and see both ends of the room.
 Boot End
 ~~~~~~~~
 > east
-Many pairs of boots have left wet outlines on the boards. A single dry print shows
-where someone stopped just before the low doorway. The valve porch is south, the
-canvas wall southeast, the trestle nook west and the handwheel arch east.
+Wet boot marks surround a dry boot print. Valve Porch is south, Canvas Wall southeast,
+Trestle Nook west and Handwheel Arch east.
 
 Handwheel Arch
 ~~~~~~~~~~~~~~
 > east
-A barred door keeps the route closed toward River Stairs northwest. A square stem
-comes through at knee height, in a circle someone scrubbed with a rag. Boot End is
-west.
+A square stem projects from the underbridge door. Boot End is west and River Stairs
+northwest. The door is barred.
 
 > read square stem
-Four flat faces, no usable grip. Fit the red handwheel on the stem and turn it to
-release the escape bar.
+Someone scrubbed a clean circle around four flat faces with no usable grip. Fit the
+red handwheel on the stem and turn it to release the escape bar.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_anonymous_rescue.lua
