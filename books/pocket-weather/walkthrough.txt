@@ -395,6 +395,48 @@ Put the husk down where the cover comes low.
 It is a bead with one pair of feelers showing. The feelers turn toward the entrance;
 the rest of Curl is still choosing not to come out.
 
+PLAYTEST EXCERPT: Make one stripe of shade
+------------------------------------------
+This excerpt starts in Bean-Thread Screen, not at the start of a new game.
+
+> examine bug
+It walks with more feet than you can count at once. Every few steps, it stops to feel
+the shade in front of it.
+
+> turn screen
+You fold the shade back against the wall. The saucer fills with sunlight again.
+Curl abandons its meal and squeezes through the seam of the paper roof.
+
+> turn screen
+You pull the screen low until it lays one stripe of shade across the saucer.
+
+> wait
+Time passes...
+
+A gray bead stops at the saucer's edge. It unfolds one leg at a time. While you keep
+your feet still, Curl pulls a flake off the husk.
+
+> east
+Someone left the wrappers from planting in a seed sieve. The plank back to the pebble
+shelf is south; a string of bean thread leads west.
+
+> south
+Pebbles barely cover a foot-wide gap between the pots; the ones with white sides are
+cold underneath. Potlip is west. A plank leads north to some seed coats, and the
+gutter crossing is south.
+
+> south
+A long stepping stone keeps your feet away from the roots along the shallow run. The
+garden is south; the pebble shelf is north.
+
+> examine stepping stone
+One end bridges the soil without knocking it into the gutter. You could cross without
+putting a foot on any of the roots.
+
+> walk across stone
+You go across without scattering the loose earth. Under the far end there are enough
+small spaces for a bug to go the same way.
+
 ROOM SAMPLER
 ------------
 These are separate visits recorded by the playtests, not one command sequence.

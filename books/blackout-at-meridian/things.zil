@@ -2205,6 +2205,10 @@
                <MOVE ,PRSO ,PRSI>
                <TELL "The handwheel settles into its three old marks. It will be here when someone else needs it." CR>)
               (T <TELL "That's a narrow tool recess, not a place to leave loose gear." CR>)>)
+       (<VERB? OPEN CLOSE>
+        <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
+               <TELL "There is no lid to lift or lower. The cot is the only thing covering the recess." CR>)
+              (T <TELL "There's no lid on the recess. Park the cot over it if you want it covered." CR>)>)
        (<VERB? EXAMINE LOOK-INSIDE SEARCH>
         <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
@@ -2227,6 +2231,8 @@
         <COND (<EQUAL? ,PRSO ,ADVENTURER>
                <TELL "You can stand on the cot directly." CR>)
               (T <RFALSE>)>)
+       (<VERB? OPEN CLOSE>
+        <TELL "This cot rolls as it is. Try the foot brake rather than folding it." CR>)
        (<VERB? EXAMINE>
         <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                <TELL "The folded edge of the canvas reaches over the sharp lip of the hatch. A foot brake holds the nearest wheel." CR>)
@@ -2275,10 +2281,16 @@
  <COND (<VERB? EXAMINE>
         <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT> <TELL "The pedal is up. The wheel is free." CR>)
               (T <TELL "The pedal is down. When you pull it up, the cot can roll." CR>)>)
-       (<VERB? PULL MOVE PUSH USE>
+       (<VERB? PUSH>
         <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT>
-               <FCLEAR ,MD-COT-BRAKE ,OPENBIT> <TELL "The pedal clicks down onto the wheel." CR>)
-              (T <FSET ,MD-COT-BRAKE ,OPENBIT> <TELL "The pedal comes up with a hard click. The cot is ready to roll." CR>)>)>>
+               <FCLEAR ,MD-COT-BRAKE ,OPENBIT>
+               <TELL "The pedal clicks down onto the wheel." CR>)
+              (T <TELL "The pedal is already down; the wheel cannot turn." CR>)>)
+       (<VERB? PULL MOVE RAISE USE>
+        <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT>
+               <TELL "The pedal is already up. The cot is free to roll." CR>)
+              (T <FSET ,MD-COT-BRAKE ,OPENBIT>
+                 <TELL "The pedal comes up with a hard click. The cot is ready to roll." CR>)>)>>
 
 <OBJECT MD-FOLDED-BLANKETS (IN MD-WOOL-STORE) (DESC "folded blankets")
  (SYNONYM BLANKETS WOOL PILE) (ADJECTIVE FOLDED WOOLLEN)

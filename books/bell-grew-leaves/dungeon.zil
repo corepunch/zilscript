@@ -90,8 +90,8 @@
  (NORTH TO BL-ASH-BAKEHOUSE) (EAST TO BL-SHADED-JEWELER) (SOUTH TO BL-ELBOW-WALL) (WEST TO BL-HAND-LAMP-BRIDGE) (UP TO COURT)>
 
 <ROOM BL-ASH-BAKEHOUSE (IN ROOMS) (DESC "Ash Bakehouse") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warm ash smells sweeter than the bread that was baked in it. An iron peel leans across the oven opening, holding up a little brick. Paths lead south to Lower Gate and north to Notches in the Stair.")
- (SOUTH TO BL-LOWER-GATE) (NORTH TO BL-NOTCHES-IN-THE-STAIR)>
+ (LDESC "Warm ash smells sweeter than the bread that was baked in it. An iron peel leans across the oven opening, holding up a little brick. To the west your mother is working at the kneading table. Paths lead south to Lower Gate and north to Notches in the Stair.")
+ (SOUTH TO BL-LOWER-GATE) (NORTH TO BL-NOTCHES-IN-THE-STAIR) (WEST TO BL-KNEADING-ROOM)>
 
 <ROOM BL-NOTCHES-IN-THE-STAIR (IN ROOMS) (DESC "Notches in the Stair") (FLAGS RLANDBIT ONBIT)
  (LDESC "The stone has been rubbed shiny in three separate places near the base. A white boundary tablet stands flush with the last step. Paths lead south to Ash Bakehouse and east to First Lamp Step.")
@@ -126,8 +126,8 @@
  (EAST TO BL-REST-SEAT) (NORTH TO BL-HAND-LAMP-BRIDGE)>
 
 <ROOM BL-HAND-LAMP-BRIDGE (IN ROOMS) (DESC "Hand Lamp Bridge") (FLAGS RLANDBIT ONBIT)
- (LDESC "The bridge rail is mottled green where everyone has crossed with a wet sleeve. A three-window cover rests on the lit near lamp. Paths lead south to Watchman's Nook and east to Lower Gate.")
- (SOUTH TO BL-WATCHMAN-S-NOOK) (EAST TO BL-LOWER-GATE)>
+ (LDESC "The bridge rail is mottled green where everyone has crossed with a wet sleeve. A three-window cover rests on the lit near lamp. A little ramp goes north under the rail. Paths lead south to Watchman's Nook and east to Lower Gate.")
+ (SOUTH TO BL-WATCHMAN-S-NOOK) (EAST TO BL-LOWER-GATE) (NORTH TO BL-SLOPING-RAMP)>
 
 ; === ROOF GARDENS ===
 
@@ -734,3 +734,48 @@
 <OBJECT BL-SOUNDING-BOWL (IN BL-WAITERS-LEDGE) (DESC "sounding bowl")
  (SYNONYM BOWL DISH) (ADJECTIVE SOUNDING LITTLE)
  (FLAGS NDESCBIT) (ACTION BL-SOUNDING-BOWL-F)>
+
+;"The corner where bread cools slowly."
+
+<ROOM BL-KNEADING-ROOM (IN ROOMS) (DESC "Kneading Room") (FLAGS RLANDBIT ONBIT)
+ (EAST TO BL-ASH-BAKEHOUSE) (WEST TO BL-FLOUR-THRESHOLD)
+ (LDESC "Your mother is rubbing the flour off the kneading table with the flat of her hand. The loaves used to reach the table's little scar. Today's made a floury outline barely bigger than a saucer. East is the bakehouse. A threshold white with flour leads west.")>
+
+<ROOM BL-FLOUR-THRESHOLD (IN ROOMS) (DESC "Flour Threshold") (FLAGS RLANDBIT ONBIT)
+ (EAST TO BL-KNEADING-ROOM) (WEST TO BL-PANTRY-WINDOW) (DOWN TO BL-LOW-BENCH)
+ (LDESC "Small footprints in the flour go halfway towards the sill and then turn back to the warm boards. The kneading room is east. A window niche is west, or you can take the two shallow steps down to a bench.")>
+
+<ROOM BL-PANTRY-WINDOW (IN ROOMS) (DESC "Pantry Window") (FLAGS RLANDBIT ONBIT)
+ (EAST TO BL-FLOUR-THRESHOLD) (GLOBAL BL-GRAN) (ACTION BL-GRAN-VIEW-F)>
+
+<ROOM BL-LOW-BENCH (IN ROOMS) (DESC "Low Bench") (FLAGS RLANDBIT ONBIT)
+ (UP TO BL-FLOUR-THRESHOLD) (SOUTH TO BL-SLOPING-RAMP) (ACTION BL-GRAN-VIEW-F)>
+
+<ROOM BL-SLOPING-RAMP (IN ROOMS) (DESC "Sloping Ramp") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BL-LOW-BENCH) (SOUTH TO BL-HAND-LAMP-BRIDGE)
+ (LDESC "Two of the floorboards have been laid rough side up, so wet boots can get a hold without anyone having to ask for a hand. The low bench is north. Hand Lamp Bridge is down the slope to the south.")>
+
+<OBJECT BL-MOTHER (IN BL-KNEADING-ROOM) (DESC "Mother")
+ (SYNONYM MOTHER MUM BAKER) (FLAGS ACTORBIT NDESCBIT) (ACTION BL-MOTHER-F)>
+
+<OBJECT BL-GRAN (IN BL-LOW-BENCH) (DESC "Gran")
+ (SYNONYM GRAN GRANDMA GRANDMOTHER)
+ (FLAGS ACTORBIT NDESCBIT) (INTERACTIONS "GIVE:BL-SUPPER-LOAF,BL-LOAF-HEEL,BL-LOAF-HEART")
+ (ACTION BL-GRAN-F)>
+
+<OBJECT BL-SILL-WICKET (IN BL-PANTRY-WINDOW) (DESC "open wicket")
+ (SYNONYM WICKET SILL) (ADJECTIVE OPEN LITTLE PANTRY)
+ (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 30) (ACTION BL-SILL-WICKET-F)>
+
+<OBJECT BL-SUPPER-LOAF (IN BL-KNEADING-ROOM) (DESC "little loaf")
+ (SYNONYM LOAF BREAD) (ADJECTIVE LITTLE WARM SUPPER)
+ (FDESC "A little loaf is cooling near the scar.")
+ (FLAGS TAKEBIT FOODBIT) (ACTION BL-SUPPER-LOAF-F)>
+
+<OBJECT BL-LOAF-HEEL (DESC "crusty heel")
+ (SYNONYM CRUST HEEL END) (ADJECTIVE HARD CRUSTY)
+ (FLAGS TAKEBIT FOODBIT) (ACTION BL-LOAF-HEEL-F)>
+
+<OBJECT BL-LOAF-HEART (DESC "soft middle")
+ (SYNONYM MIDDLE CRUMB CENTER CENTRE) (ADJECTIVE SOFT FLUFFY)
+ (FLAGS TAKEBIT FOODBIT) (ACTION BL-LOAF-HEART-F)>

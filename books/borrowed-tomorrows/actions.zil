@@ -266,6 +266,12 @@
 
 <ROUTINE LEAF-F ()
  <COND
+       (<AND <VERB? GIVE> <EQUAL? ,PRSO ,LEAF> <EQUAL? ,PRSI ,BT-EDDA>>
+        <COND (<IN? ,BT-EDDA ,BT-AWL-TURN>
+               <TELL "Edda shakes her head. “No. There is light enough for the walk now.” You keep the leaf." CR>)
+              (T
+               <TELL "Edda lifts her fingers, but not to take the page. “I asked for an afternoon, not for everybody else's supper. Can you stop the bench moving instead?” You keep the leaf." CR>)>
+        <RTRUE>)
        (<AND <VERB? GIVE> <EQUAL? ,PRSO ,LEAF> <EQUAL? ,PRSI ,BT-IVO>>
         <COND (,WIDE-LOAN
                <TELL "Ivo steadies a corner when you hold it out. “I can help you carry it,” he says, “but don't put my name over yours.” He lets the corner go. You keep the page." CR>)
@@ -384,7 +390,9 @@
  <COND (,BT-WINDOW-ANSWERED
         <TELL "One window leaves the page open while somebody across the alley finishes the last line." CR>)>
  <COND (<IN? ,BT-OPEN-TAG ,BT-NAME-RACK>
-        <TELL "In the low rack, Ivo leaves the maple tag the way he found it, ready for another hand." CR>)>>
+        <TELL "In the low rack, Ivo leaves the maple tag the way he found it, ready for another hand." CR>)>
+ <COND (<IN? ,BT-EDDA ,BT-AWL-TURN>
+        <TELL "A child in mismatched boots takes the stairs two at a time. Every other step lands without a flap." CR>)>>
 
 <ROUTINE BT-WITNESS-PORCH-F (R)
  <COND (<AND <EQUAL? .R ,M-END> <IN? ,BT-IVO ,HERE>
@@ -501,10 +509,22 @@
        (<VERB? LOWER> <TELL "You lower the leafrest to the wide stop. It does not need a bolt there: the weight of many elbows will hold it." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-HINGED-LEAFREST>> <TELL "You leave the hinged leafrest in its place. The narrow stop is polished. The wide stop has pencil marks where a group of hands would steady a page." CR>)>>
 
+<ROUTINE BT-APPEALS-SEAT-F (R)
+ <COND (<AND <EQUAL? .R ,M-END> <IN? ,BT-WAITING-CUSHION ,HERE>>
+        <FSET ,BT-WAITING-CUSHION ,NDESCBIT> <RFALSE>)
+       (<EQUAL? .R ,M-LOOK>
+        <COND (<IN? ,BT-WAITING-CUSHION ,HERE>
+               <TELL "A waiting cushion has been sewn from pieces of different coats.">)
+              (T <TELL "A clean square covers the wood where the waiting cushion used to be.">)>
+        <TELL " East leads to Index Bridge. North leads to Page Turn. South, a shallow step leads to the fitting passage." CR>
+        <RTRUE>)>>
+
 <ROUTINE BT-WAITING-CUSHION-F ()
- <COND (<VERB? EXAMINE> <TELL "One piece has a knee patch. Another has a stitched letter which is no longer anybody's initial." CR>)
+ <COND (<VERB? EXAMINE> <TELL "One piece has a knee patch. Another has a stitched letter which is no longer anybody's initial. The folded coats underneath make it firm enough to wedge under something." CR>)
        (<VERB? RUB> <TELL "You pat the cushion flat. Something that feels like a knucklebone is only a knot that somebody tied from the inside." CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WAITING-CUSHION>> <TELL "You leave the waiting cushion in its place. One piece has a knee patch. Another has a stitched letter which is no longer anybody's initial." CR>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WAITING-CUSHION>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "You pick up the waiting cushion. None of its patches has a name sewn on it." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE BT-UNCUT-DIE-F ()
  <COND (<VERB? EXAMINE>
@@ -945,8 +965,9 @@
         <CHOICE "bt.annex.1.7.south" "Go south to Appeals Seat" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "bt.annex.1.7.west" "Go west to Seal Landing" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,BT-APPEALS-SEAT>
-        <CHOICE "bt.annex.1.8.inspect" "Examine the waiting cushion" "examine waiting cushion" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "bt.annex.1.8.try" "Pat the waiting cushion" "pat waiting cushion" ,CHOICE-INTERACT 73>
+        <COND (<OR <IN? ,BT-WAITING-CUSHION ,HERE> <HELD? ,BT-WAITING-CUSHION>>
+               <CHOICE "bt.annex.1.8.inspect" "Examine the waiting cushion" "examine waiting cushion" ,CHOICE-INVESTIGATE 76>
+               <CHOICE "bt.annex.1.8.try" "Pat the waiting cushion" "pat waiting cushion" ,CHOICE-INTERACT 73>)>
         <CHOICE "bt.annex.1.8.east" "Go east to Index Bridge" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "bt.annex.1.8.north" "Go north to Page Turn" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,BT-SEAL-PASSAGE>
@@ -1464,3 +1485,134 @@
         <TELL "The two written lines don't stay between the rules: “Finished the page. Thank you for keeping it there.” Then underneath, in a much smaller hand: “Can we do the next one tomorrow?”" CR>)
        (<VERB? RUB>
         <TELL "The paper is warm on only one side. Someone was still holding it when the basket began to move." CR>)>>
+
+<ROUTINE BT-FITTING-SLATE-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "In chalk: AN AFTERNOON FOR EDDA. Under the chalk the same hand has scratched: OR LONG ENOUGH TO WALK HIM HOME. A little arrow below both points east to the fitting bench." CR>)
+       (<VERB? RUB>
+        <TELL "You rub a little chalk away. The shorter request is cut too deep to come off on your sleeve." CR>)>>
+
+<ROUTINE BT-LAST-FITTING-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <TELL "The fitting bench is just high enough to set a small boot on. Its short end is rubbed smooth as a seat.">
+        <COND (<NOT <IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>>
+               <TELL " The bench rocks when a hand leans on its work end.">)>
+        <COND (<IN? ,BT-EDDA ,HERE>
+               <TELL " Edda the cobbler bends over a red boot. Her wrist props the sole half open.">)
+              (T <TELL " A red thread is still caught in a split in the work end.">)>
+        <COND (<IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>
+               <TELL " The old waiting cushion is wedged under the short leg.">)>
+        <TELL " The step is west, the awl turn east, and the quiet end south." CR>
+        <RTRUE>)>>
+
+<ROUTINE BT-FIT-BENCH-F ()
+ <COND (<EQUAL? ,PRSI ,BT-FIT-BENCH>
+        <COND (<VERB? PUT-UNDER> <BT-CUSHION-UNDER> <RTRUE>)
+              (<AND <VERB? PUT-ON PUT> <EQUAL? ,PRSO ,BT-WAITING-CUSHION>>
+               <TELL "The seat is smooth already. On top the cushion won't stop the rocking; try under the short leg. You keep hold of it." CR>
+               <RTRUE>)
+              (T <RFALSE>)>)
+       (<VERB? EXAMINE SEARCH LOOK-UNDER>
+        <TELL "The long end holds a boot steady for work if the short end is held down.">
+        <COND (<IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>
+               <TELL " The cushion keeps the short leg from moving.">)
+              (T <TELL " Sit on the short end or wedge something firm under its leg, and there would be a spare pair of hands.">)>
+        <CRLF> <RTRUE>)
+       (<VERB? BT-SIT CLIMB-ON>
+        <COND (<IN? ,BT-EDDA ,BT-LAST-FITTING>
+               <TELL "You sit on the end that has been polished by knees. The bench stops rocking. Edda tries the other end with her thumb; it holds." CR>
+               <BT-EDDA-STITCH>)
+              (T <TELL "The short end settles under your weight. There is room to sit here without putting a foot on anyone's work." CR>)>
+        <RTRUE>)
+       (<VERB? MOVE PUSH>
+        <TELL "The work end rocks because the leg opposite is short. Pushing on this end just sends the other one back up." CR>)
+       (<VERB? TAKE>
+        <TELL "That would carry off the place people wait as well as the place Edda works." CR>)>>
+
+<ROUTINE BT-CUSHION-UNDER ()
+ <COND (<NOT <EQUAL? ,PRSO ,BT-WAITING-CUSHION>>
+        <TELL "The short leg has a splinter at the edge. The old coat cushion over by the appeals seat could take it without tearing; try that, or sit at the short end." CR>)
+       (<IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>
+        <TELL "The cushion is already under the short leg." CR>)
+       (<NOT <HELD? ,BT-WAITING-CUSHION>>
+        <TELL "You need the cushion in your hands to push it snugly in." CR>)
+       (T <MOVE ,BT-WAITING-CUSHION ,BT-FIT-FOOT>
+          <TELL "You push the cushion under the short leg. Old coat cloth gives a little, then holds; nobody has to stay on the seat." CR>
+          <COND (<IN? ,BT-EDDA ,BT-LAST-FITTING> <BT-EDDA-STITCH>)>)>
+ <RTRUE>>
+
+<ROUTINE BT-FIT-FOOT-F ()
+ <COND (<EQUAL? ,PRSI ,BT-FIT-FOOT>
+        <COND (<VERB? PUT-UNDER PUT> <BT-CUSHION-UNDER> <RTRUE>)
+              (T <RFALSE>)>)
+       (<VERB? EXAMINE SEARCH LOOK-UNDER>
+        <COND (<IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>
+               <TELL "A corner of the cushion is still outside the leg. You can take it back by that corner." CR>)
+              (T <TELL "There's daylight under the shortest leg. A fold of thick cloth would fit in the gap." CR>)>)
+       (<VERB? OPEN CLOSE> <TELL "It is a piece of wood, not a drawer you could close." CR>)>>
+
+<ROUTINE BT-EDDA-STITCH ()
+ <COND (<IN? ,BT-EDDA ,BT-LAST-FITTING>
+        <MOVE ,BT-RED-BOOT ,BT-EDDA>
+        <MOVE ,BT-EDDA ,BT-AWL-TURN>
+        <TELL "Edda slides the boot to the work end and pulls two quick stitches through where the glue was meant to go. “That'll hold as far as his door.” She tries the sole once. “I was going to borrow the afternoon. What I wanted was to walk home with him while it was still light.” She takes the boot with her round the awl stand to the east." CR>)>
+ <RTRUE>>
+
+<ROUTINE BT-EDDA-F ()
+ <COND (<VERB? EXAMINE TELL>
+        <COND (<IN? ,BT-EDDA ,BT-AWL-TURN>
+               <TELL "Edda folds the boot against her coat as if to see how much space it will take on the walk. “If he wants it to look prettier, he can come back while he's got two shoes on.”" CR>)
+              (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>>
+               <TELL "“If I take your whole afternoon, somebody else can't finish theirs,” Edda says. She pushes one wet curl off the boot's heel. “Can you spare a hand instead?”" CR>)
+              (T <TELL "“I put my name down for more afternoon,” Edda says. She traps the red sole with the bend of her thumb. “This wants two hands for stitching and another to keep the bench still. Sitting at the short end would do it, if you've time to sit.”" CR>)>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <RTRUE>)
+       (<VERB? HELLO>
+        <TELL "“Hello,” says Edda. She doesn't put the boot down to say it." CR>)>>
+
+<ROUTINE BT-RED-BOOT-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<IN? ,BT-RED-BOOT ,BT-EDDA>
+               <TELL "Two stitches cross the split side. One is a little bent, but a heel can't reach the bend from the inside." CR>)
+              (T <TELL "The sole peels away at the toe. Scraped round the inside are the marks of a small foot that was always in a rush to get out the door." CR>)>)
+       (<VERB? RUB>
+        <TELL "The red leather wrinkles under your thumb, from years of somebody squatting down rather than bending over." CR>)
+       (<VERB? TAKE>
+        <TELL "The boot isn't waiting for a borrower. Someone will want to wear it home." CR>)>>
+
+<ROUTINE BT-FIT-GLUE-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE>
+        <TELL "A strand of glue hangs from the spoon and does not fall. It could dry there by evening; a stitch wouldn't need to." CR>)
+       (<VERB? SMELL>
+        <TELL "It smells of the little paper boat you made forgetting you had glued it to the table." CR>)
+       (<VERB? TAKE>
+        <TELL "The pot fits its saucer so closely you would have to carry both with both hands. If Edda wants glue, it's safer here." CR>)>>
+
+<ROUTINE BT-FIT-FELT-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A line of pale lint across the felt is exactly shoulder-high on someone waiting without wanting to knock." CR>)
+       (<VERB? RUB>
+        <TELL "It catches the dry skin on the back of your hand. It's soft only if you handle it softly." CR>)
+       (<VERB? LISTEN>
+        <COND (<IN? ,BT-EDDA ,BT-LAST-FITTING>
+               <TELL "You hear Edda push against the bench, and then the bench push back." CR>)
+              (T <TELL "It is quiet enough to hear your own sleeve pull away from the felt. The bench has stopped talking back." CR>)>)>>
+
+<ROUTINE BT-FIT-BRUSH-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The bristles bend away from the bakery. Customers stop here to clean their boots before walking inside." CR>)
+       (<VERB? RUB KICK>
+        <TELL "Some old flour comes away first, then a line of honest brown dirt. Two trades share the same brush." CR>)>>
+
+<ROUTINE BT-AWL-TURN-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <TELL "Three little holes give the awl a place to stand, point down. The smallest hole is worn deepest.">
+        <COND (<IN? ,BT-EDDA ,HERE> <TELL " Edda waits by the opening with the red boot in her hand, watching for its owner rather than the clock.">)>
+        <TELL " The last fitting is west, the brush rail south, and the warm ember shelf east." CR>
+        <RTRUE>)>>
+
+<ROUTINE BT-FIT-AWL-STAND-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "The large holes are for large work. The little one is where an awl can be put down quickly without worrying who'll step on it." CR>)
+       (<VERB? TAKE>
+        <TELL "The stand is nailed down so the smallest awl can't pull it over." CR>)>>

@@ -39,7 +39,7 @@ its particular effect at the original ending.
 
 The six wings have eleven real rooms each and link to the four original
 rooms, with three earned shortcuts between districts. The original six optional wings brought the book to 70 rooms and 78 authored
-objects. With the Low Loan Window and the Ivo scene the book has **73 rooms and 87 objects**;
+objects. With the Low Loan Window, Ivo and the fitting passage the book has **79 rooms and 96 objects**;
 the original annexes include two carryable implements. Those implements can be dropped, picked back up, reused and
 cannot replace or consume the tomorrow leaf. Wrong instrument, wrong order
 and premature exits explain a physical obstruction. The dry basin still
@@ -135,3 +135,22 @@ up but cannot read a page tipped down in your hands. Once both clips
 hold it, reading the leaf or frame gives the original ending. Unclip it
 and nothing has been published. The short route and ordinary READ
 commands still work without visiting Ivo.
+
+## The last fitting
+
+Six optional places link the old Appeals Seat to Ember Shelf. Edda has
+put her name down for an afternoon, but the scratched line under her
+appointment asks for something smaller: enough light to walk a child
+home with a repaired boot. Giving her the private loan would leave
+everybody else without it. She asks for a hand instead.
+
+At Last Fitting the short end of the bench is a seat. The other end is
+a work surface, and a hand pushing there tips it. Sitting at the short
+end holds the bench steady. The old waiting cushion from Appeals Seat
+can also go under the short leg; on top it's merely comfortable. You can
+take it out again and put it back at Appeals Seat. Edda chooses two
+working stitches over waiting for glue, then physically moves east
+with the boot. Both approaches work without holding the tomorrow leaf,
+and completing the repair neither publishes the page nor changes the
+conditions for publication. The repaired sole is heard only as a small
+detail at the old ending.
