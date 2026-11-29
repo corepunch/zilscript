@@ -150,8 +150,8 @@
 
 
 <ROOM MS-ACCESSION-WALK (IN ROOMS) (DESC "Accession Walk") (FLAGS RLANDBIT ONBIT)
- (EAST TO MS-PACKING-BENCH)  (SOUTH TO MS-LACQUER-ROOM)  (WEST TO DEAD-LETTERS)
- (LDESC "A transfer wrapper sits neatly folded, with the town's newest museum stamp on its oldest crease. East leads to Packing Bench. South leads to Lacquer Room. West leads to Dead Letters.")>
+ (EAST TO MS-PACKING-BENCH)  (SOUTH TO MS-LACQUER-ROOM)  (WEST TO DEAD-LETTERS) (NORTH TO MS-RECEIVING-TABLE)
+ (LDESC "A transfer wrapper sits neatly folded, with the town's newest museum stamp on its oldest crease. East leads to Packing Bench. South leads to Lacquer Room. West leads to Dead Letters. North, a hand-painted RETURN sign points to the Receiving Table.")>
 
 <OBJECT MS-TRANSFER-WRAPPER (IN MS-ACCESSION-WALK) (DESC "transfer wrapper") (SYNONYM WRAPPER) (ADJECTIVE TRANSFER)
  (FLAGS NDESCBIT READBIT) (ACTION MS-TRANSFER-WRAPPER-F)>
@@ -549,3 +549,55 @@
 
 <OBJECT MS-PAINTED-BASELINE (IN MS-SKY-COURT) (DESC "painted baseline") (SYNONYM BASELINE) (ADJECTIVE PAINTED)
  (FLAGS NDESCBIT) (ACTION MS-PAINTED-BASELINE-F)>
+
+;"Loan returns. The drawer and the public label describe custody, not content."
+
+<ROOM MS-RECEIVING-TABLE (IN ROOMS) (DESC "Receiving Table") (FLAGS RLANDBIT ONBIT)
+ (LDESC "The conservator, Mira Dace, is rubbing old tape off a wooden table. It comes away in rolls the size of pencil shavings. A return slip is clipped in front of her. The Accession Walk is south, the Fitting Bay east, and the Return Lock north.")
+ (SOUTH TO MS-ACCESSION-WALK) (EAST TO MS-FITTING-BAY) (NORTH TO MS-RETURN-LOCK)
+ (GLOBAL MS-LOAN-TOPIC)>
+
+<OBJECT MS-MIRA (IN MS-RECEIVING-TABLE) (DESC "Mira Dace")
+ (SYNONYM MIRA DACE CONSERVATOR WOMAN) (ADJECTIVE MIRA MUSEUM)
+ (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
+ (INTERACTIONS "TELL:MS-LOAN-TOPIC,MS-RETURN-SLIP") (ACTION MS-MIRA-F)>
+
+<OBJECT MS-RETURN-SLIP (IN MS-RECEIVING-TABLE) (DESC "return slip")
+ (SYNONYM SLIP RECEIPT FORM INSTRUCTIONS) (ADJECTIVE RETURN CLIPPED)
+ (FLAGS NDESCBIT READBIT) (ACTION MS-RETURN-SLIP-F)>
+
+<OBJECT MS-LOAN-TOPIC (IN LOCAL-GLOBALS) (DESC "loan")
+ (SYNONYM LOAN LOANER) (ADJECTIVE BORROWED LOAN)
+ (FLAGS NDESCBIT)>
+
+<ROOM MS-FITTING-BAY (IN ROOMS) (DESC "Fitting Bay") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A wool-lined bench catches anything with a tendency to roll. Small circles in the wool show where loan pieces were wrapped. At the far end, hooks for borrowed listening caps are down to one bare peg. The Receiving Table is west; the Public Niche is north.")
+ (WEST TO MS-RECEIVING-TABLE) (NORTH TO MS-PUBLIC-NICHE)>
+
+<OBJECT MS-LOAN-CASE (IN MS-FITTING-BAY) (DESC "hinged loan case")
+ (SYNONYM CASE BOX LID COVER) (ADJECTIVE HINGED LOAN WOOL-LINED)
+ (FLAGS TAKEBIT CONTBIT OPENBIT SEARCHBIT) (SIZE 2) (CAPACITY 8)
+ (FDESC "A hinged loan case sits propped open on the wool.")
+ (LDESC "A hinged loan case is here.")
+ (INTERACTIONS "PUT:MS-CUSTODY-DRAWER") (ACTION MS-LOAN-CASE-F)>
+
+<OBJECT MS-EARCAP (IN MS-LOAN-CASE) (DESC "porcelain earcap")
+ (SYNONYM EARCAP CAP TIES STRAPS PORCELAIN) (ADJECTIVE PORCELAIN BLUE TIED)
+ (FLAGS NDESCBIT) (ACTION MS-EARCAP-F)>
+
+<ROOM MS-RETURN-LOCK (IN ROOMS) (DESC "Return Lock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Behind this wall is the back of the last public display. A low custody drawer is the only thing that passes through it. You can go south to the Receiving Table or east around the wall to the Public Niche.")
+ (SOUTH TO MS-RECEIVING-TABLE) (EAST TO MS-PUBLIC-NICHE)>
+
+<OBJECT MS-CUSTODY-DRAWER (IN MS-RETURN-LOCK) (DESC "custody drawer")
+ (SYNONYM DRAWER TRAY SLOT CRADLE HANDLE) (ADJECTIVE CUSTODY RETURN LOW)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (CAPACITY 16)
+ (INTERACTIONS "PUT:MS-LOAN-CASE") (CONTFCN MS-CUSTODY-CONT) (ACTION MS-CUSTODY-DRAWER-F)>
+
+<ROOM MS-PUBLIC-NICHE (IN ROOMS) (DESC "Public Niche") (FLAGS RLANDBIT ONBIT)
+ (ACTION MS-PUBLIC-NICHE-F)
+ (WEST TO MS-RETURN-LOCK) (SOUTH TO MS-FITTING-BAY)>
+
+<OBJECT MS-CUSTODY-LABEL (IN MS-PUBLIC-NICHE) (DESC "enamel label")
+ (SYNONYM LABEL PLATE TAG NOTICE SIGN) (ADJECTIVE ENAMEL PUBLIC REVERSIBLE)
+ (FLAGS NDESCBIT READBIT) (ACTION MS-CUSTODY-LABEL-F)>

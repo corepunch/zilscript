@@ -1167,3 +1167,97 @@
     <CHOICE "museum.memorial" "Share the recorded minute of silence, without the voice" "push memorial key" ,CHOICE-PROGRESS 99>)>
    <CHOICE "museum.booth-back" "Return to admissions" "south" ,CHOICE-RETURN 60>
    <CHOICE-DETAILS "group" "move">)>>
+
+;"Loan return. No electrical link and no effect on either booth key."
+
+<ROUTINE MS-LOAN-IN-CUSTODY? ()
+ <IN? ,MS-LOAN-CASE ,MS-CUSTODY-DRAWER>>
+
+<ROUTINE MS-MIRA-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Mira draws her thumbnail along the tape until it curls. She can explain the loan or the slip without putting the tape down." CR>)
+       (<VERB? HELLO>
+        <TELL "“Evening.” She pulls the last bit of tape up with both thumbs. “Sorry. It had forty years to get good at sticking.”" CR>)
+       (<VERB? TELL>
+        <COND (<EQUAL? ,PRSI ,MS-LOAN-TOPIC ,MS-LOAN-CASE ,MS-EARCAP>
+               <COND (<MS-LOAN-IN-CUSTODY?>
+                      <TELL "Mira brushes the last grey crumbs into her palm. “It's home, then. Put a date by that, not a name.” She leaves a clear space on the table for the morning packers." CR>)
+                     (T <TELL "Mira turns a scrap of tape so the sticky side won't catch your cuff. “The last loan's in the Fitting Bay. Close the case before you put it in the custody drawer. The gallery only needs to know it came back.”" CR>)>)
+              (<EQUAL? ,PRSI ,MS-RETURN-SLIP>
+               <TELL "“A tick for the thing. A blank for the borrower.” Mira taps the unprinted edge with a knuckle. “An empty line can be work done properly.”" CR>)
+              (T <TELL "“Was it the loan you wanted, or the slip? I can tell you about either one.”" CR>)>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE MS-RETURN-SLIP-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "CUSTODY DRAWER: FIT ONE CLOSED LOAN CASE. The drawer's weight turns the public label. The borrower has no field. The small print says not to force the lid against the wall." CR>
+        <RTRUE>)>>
+
+<ROUTINE MS-LOAN-CASE-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
+        <COND (<FSET? ,MS-LOAN-CASE ,OPENBIT>
+               <TELL "Blue ties hold a porcelain earcap in its wool. Close the hinged lid before sliding the case into the custody drawer." CR>)
+              (T <TELL "The lid is shut. A single brass stud on the underside will bear against the drawer. Nothing on the outside names the borrower." CR>)>)
+       (<AND <EQUAL? ,PRSI ,MS-LOAN-CASE> <VERB? PUT PUT-ON>>
+        <TELL "The wool is already cut for one earcap. There is no room to tuck another exhibit in without pulling its ties." CR>)
+       (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? TAKE> <MS-LOAN-IN-CUSTODY?>>
+        <COND (<ITAKE>
+               <TELL "You lift the loan case clear. Behind the wall a light spring ticks as the public label turns back." CR>)
+              (T <RTRUE>)>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE MS-EARCAP-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The rim has a shallow crescent where it was held against an ear. The porcelain underneath is still cold enough to take the mark of your breath." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "The blue ties are soft at the folds. Someone has taken this apart often enough to know exactly how to put it back." CR>)
+       (<VERB? TAKE>
+        <TELL "The ties won't come away without cutting them. You can take the whole case without disturbing what somebody entrusted to it." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE MS-CUSTODY-CONT ()
+ <COND (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? OPEN>>
+        <TELL "The wall leaves no room to open the lid here. Lift the case out first; it has no lock." CR>
+        <RTRUE>)>>
+
+<ROUTINE MS-CUSTODY-DRAWER-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MS-CUSTODY-DRAWER> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,MS-LOAN-CASE>>
+               <TELL "The shaped rest will seat only the loan case. You keep hold of what you brought." CR>)
+              (<MS-LOAN-IN-CUSTODY?>
+               <TELL "The case is already in the drawer." CR>)
+              (<NOT <HELD? ,MS-LOAN-CASE>>
+               <TELL "First take the loan case in both hands; it cannot go there on its own." CR>)
+              (<FSET? ,MS-LOAN-CASE ,OPENBIT>
+               <TELL "The open lid hits the wall. Shut the case before pushing it home." CR>)
+              (T <MOVE ,MS-LOAN-CASE ,MS-CUSTODY-DRAWER>
+                 <TELL "The stud settles on the narrow rest. The little spring leaves its stop; you hear a plate turn on the other side of the wall." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MS-CUSTODY-DRAWER> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
+        <COND (<MS-LOAN-IN-CUSTODY?>
+               <TELL "The closed case sits in the drawer. Its brass stud bears down on the rest, and its handle is still within reach." CR>)
+              (T <TELL "The rest is empty. It has a notch for the stud on the hinged loan case. Its linkage disappears through the wall toward the Public Niche." CR>)>)
+       (<VERB? OPEN CLOSE PUSH MOVE>
+        <TELL "The drawer doesn't slide. Its narrow rest tips under the right case and springs back when you lift the case out." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>
+
+<ROUTINE MS-PUBLIC-NICHE-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL "A pale oval on the display felt shows where an earcap used to sit. The exhibition is ending; that oval will not be filled. The enamel label underneath reads ">
+        <COND (<MS-LOAN-IN-CUSTODY?> <TELL "RETURNED.">)
+              (T <TELL "DUE BACK.">)>
+        <TELL " West is the back of the wall at the Return Lock; the Fitting Bay is south." CR>
+        <RTRUE>)>>
+
+<ROUTINE MS-CUSTODY-LABEL-F ()
+ <COND (<VERB? EXAMINE READ>
+        <COND (<MS-LOAN-IN-CUSTODY?>
+               <TELL "RETURNED. You can tell the loan came back without knowing whose hand brought it. The display is deliberately empty." CR>)
+              (T <TELL "DUE BACK. No name and no address. Even without its loan the old display has exactly one job to do." CR>)>)
+       (<VERB? PUSH MOVE SPIN>
+        <TELL "The plate is captive on its spring. It won't be made to say RETURNED by someone on this side of the wall." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>

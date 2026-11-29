@@ -1,7 +1,7 @@
 The Library of Borrowed Tomorrows
 =================================
 
-70 playable rooms; 74 objects exercised through the parser (71 with two or more verbs).
+73 playable rooms; 80 objects exercised through the parser (75 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -803,10 +803,12 @@ Story Wall
 > south
 The wall mirror is hinged so somebody in a lower window can see what the roof reader
 sees. West leads to Star Shelf. North leads to Bell Walk. South leads to Last Ledge.
+Three little steps go down to Paper-Cut Landing.
 
 > examine wall mirror
 No name has been engraved on its trim. There is one deep thumbprint in the solder
 where somebody held it still.
+There is a shallower notch below the one it rests in.
 
 Whole-Sky Court
 ~~~~~~~~~~~~~~~
@@ -832,14 +834,49 @@ Last Ledge
 > south
 The night list ends at the fold of the last page, where a new line could still fit.
 North leads to Story Wall. A service way down leads toward Cabinet Ledge, though it
-may not be open.
+may not be open. A little book bridge runs east.
 
 > examine night list
 Two entirely different hands labelled the list WHAT A WINDOW CAN SEE.
+
+Paper-Cut Landing
+~~~~~~~~~~~~~~~~~
+> down
+Two wooden drying pegs hang as low as your nose. Paper cuts catch in their teeth,
+mistakes somebody thought too nice to throw away. The steps lead up to Story Wall; the
+low loan window is east.
+A stiff card with two crescent holes sits on the step.
+
+> look under pegs
+Little shapes chipped from card have gathered underneath: a horse with no nose and
+somebody's first attempt at a moon.
+
+Low Loan Window
+~~~~~~~~~~~~~~~
+> east
+A low pane looks straight into another room, across an alley no wider than a bed. The
+green blind is down. A window slot takes something flat. West is Paper-Cut Landing;
+south is the Little Book Bridge.
+
+> look in slot
+Only the top edge of the two-moon stencil sticks out. You can still lift it by a
+corner.
+
+Little Book Bridge
+~~~~~~~~~~~~~~~~~~
+> south
+The bridge is just wide enough for two people to pass, if neither insists on the
+middle. Across the alley a line runs from one window to another. A return basket hangs
+on its low end. The way is north to the Low Loan Window and west to Last Ledge.
+
+> look inside basket
+A shallow basket rides the wire. The lining is folded up at one corner, but there is
+no reply.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/borrowed-tomorrows/test/test_walkthrough_adversarial.lua
   books/borrowed-tomorrows/test/test_walkthrough_companion.lua
   books/borrowed-tomorrows/test/test_walkthrough_districts.lua
+  books/borrowed-tomorrows/test/test_walkthrough_low_window.lua
   books/borrowed-tomorrows/test/test_walkthrough_qa.lua
   books/borrowed-tomorrows/test/test_walkthrough_story.lua

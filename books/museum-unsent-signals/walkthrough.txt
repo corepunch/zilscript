@@ -1,7 +1,7 @@
 The Museum of Unsent Signals
 ============================
 
-70 playable rooms; 76 objects exercised through the parser (69 with two or more verbs).
+74 playable rooms; 82 objects exercised through the parser (75 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -277,7 +277,7 @@ Accession Walk
 > east
 A transfer wrapper sits neatly folded, with the town's newest museum stamp on its
 oldest crease. East leads to Packing Bench. South leads to Lacquer Room. West leads to
-Dead Letters.
+Dead Letters. North, a hand-painted RETURN sign points to the Receiving Table.
 
 > examine transfer wrapper
 Three previous labels have been carefully lifted without peeling the paper underneath.
@@ -821,7 +821,53 @@ be open.
 > examine painted baseline
 The paint stops where it would have met a little peg for a flag.
 
+Receiving Table
+~~~~~~~~~~~~~~~
+> north
+The conservator, Mira Dace, is rubbing old tape off a wooden table. It comes away in
+rolls the size of pencil shavings. A return slip is clipped in front of her. The
+Accession Walk is south, the Fitting Bay east, and the Return Lock north.
+
+> examine mira
+Mira draws her thumbnail along the tape until it curls. She can explain the loan or
+the slip without putting the tape down.
+
+Fitting Bay
+~~~~~~~~~~~
+> east
+A wool-lined bench catches anything with a tendency to roll. Small circles in the wool
+show where loan pieces were wrapped. At the far end, hooks for borrowed listening caps
+are down to one bare peg. The Receiving Table is west; the Public Niche is north.
+A hinged loan case sits propped open on the wool.
+
+> examine case
+Blue ties hold a porcelain earcap in its wool. Close the hinged lid before sliding the
+case into the custody drawer.
+
+Public Niche
+~~~~~~~~~~~~
+> north
+A pale oval on the display felt shows where an earcap used to sit. The exhibition is
+ending; that oval will not be filled. The enamel label underneath reads DUE BACK. West
+is the back of the wall at the Return Lock; the Fitting Bay is south.
+
+> examine label
+DUE BACK. No name and no address. Even without its loan the old display has exactly
+one job to do.
+
+Return Lock
+~~~~~~~~~~~
+> west
+Behind this wall is the back of the last public display. A low custody drawer is the
+only thing that passes through it. You can go south to the Receiving Table or east
+around the wall to the Public Niche.
+
+> examine drawer
+The rest is empty. It has a notch for the stud on the hinged loan case. Its linkage
+disappears through the wall toward the Public Niche.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/museum-unsent-signals/test/test_walkthrough_companion.lua
   books/museum-unsent-signals/test/test_walkthrough_districts.lua
+  books/museum-unsent-signals/test/test_walkthrough_loan_custody.lua
   books/museum-unsent-signals/test/test_walkthrough_reader.lua

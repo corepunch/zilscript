@@ -1,3 +1,5 @@
+<SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-EBB-SHOW>
+
 <ROUTINE V-VERSION ()
  <TELL "House of the Ebb|Studio Null, 2026|Release " N ,RELEASEID CR>>
 
@@ -56,13 +58,13 @@
   (<EQUAL? .RARG ,M-LOOK> <TELL "This is the waiting hall, where ferry passengers once sat out the weather until the boat came. Rain has blown in through a broken pane and settles in the crease of a long wooden bench.">
  <COND (<IN? ,EKIT ,HALL> <TELL " Your brother Kit stands by the bench, watching rainwater creep toward his bag.">)
        (T <TELL " Kit's bag is gone, but the bench is dry where it sat.">)>
- <TELL " Stairs lead north and up into the house, and from them comes the sound of a boot being set down very carefully. The cold kitchen is to the west, and the tally office, which smells of vinegar, is to the east. The causeway is back to the south." " The keeper’s half landing is off to the northwest." CR>)>>
+ <TELL " Stairs lead north and up into the house, and from them comes the sound of a boot being set down very carefully. The cold kitchen is to the west, and the tally office, which smells of vinegar, is to the east. The causeway is back to the south." " The keeper’s half landing is off to the northwest. A model boat on a high bracket marks the pattern alcove to the northeast." CR>)>>
 
 <ROUTINE KITCHEN-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In the kitchen, a strip of moonlight crosses the black iron range where there used to be a fire. One small white child's mug sits on the ledge, clean around the lip; the rest of the shelf is furred with dust. The hall, a little warmer, is back to the east." " The dry crock is around the pantry corner to the west." CR>)>>
 
 <ROUTINE OFFICE-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the tally office, where the keeper counted every passenger out on the ferry and every passenger back. It smells sharply of vinegar, and the damp has got into everything. An old tally sheet is pinned to a board on the wall, its corners curled with damp. The hall is back to the west." " The message arch in the wire wing is east." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "This is the tally office, where the keeper counted every passenger out on the ferry and every passenger back. It smells sharply of vinegar, and the damp has got into everything. An old tally sheet is pinned to a board on the wall, its corners curled with damp. The hall is back to the west." " The message arch in the wire wing is east. A step north leads to the old sight window." CR>)>>
 
 <ROUTINE EBB-LANTERN-LANDING-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "You are on the landing at the top of the stairs. Drops of water are creeping UP the wall here, one bead at a time, against all sense. A brass signal plate of instructions is screwed to the wall. The stairs go back down to the hall to the south, and a short ladder climbs up to the lantern room." " The old sump steps go into the underfloor works to the east." CR>)>>
@@ -90,6 +92,11 @@
 
 <ROUTINE EKIT-F ()
  <COND
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-SIGHT-CARD>>
+   <COND (,EBB-SIGHT-SHARED
+          <TELL "Kit puts a finger against the crease on the old card. “One light. You can be sure about that without being sure about everything else.”" CR>)
+         (T <TELL "“There was a second light,” Kit says. He turns the card halfway round and stops. “I couldn't tell if it was mine. Try it in the sight hood, the way we used to.”" CR>)>
+   <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<VERB? EXAMINE TELL> <COND (,LENS-READY <TELL "Kit's coat is soaked through, though the gallery has a roof. “You don't have to make it pretty,” he says. “You only have to say what happened.” You cannot remember him coming up the stairs." CR>)
     (,TALLY-READ <TELL "Kit still looks nineteen, in his old oilskin coat. “They don't erase everyone's name,” he says. “Just the ones they think nobody will ask for.”" CR>)
     (T <TELL "Kit still looks nineteen, in his old oilskin coat, rain beaded on the collar. “You promised you wouldn't disappear on me again,” he says. Strange: you had always remembered that promise as one he made to you." CR>)>)
@@ -177,7 +184,7 @@
   (<VERB? EXAMINE> <TELL "A brass bell bolted to its bracket, with a long clapper worn bright where hands have reached for it. The keeper rang it to call people from the shore to come and witness a search." CR>)
   (<VERB? TAKE> <TELL "It is bolted to the house. You could ring it here." CR>)
   (<VERB? RING> <COND (<NOT ,LENS-READY> <TELL "Not into a dark sea. Light the missing berth with the lens first; the lantern room is back to the west." CR>)
-    (T <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
+    (T <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
   (<VERB? RUB> <TELL "The brass is wet and cold, and it hums under your hand with the wind." CR>)
   (<VERB? LISTEN> <TELL "Even unrung, the bell gives off a faint, high note as the wind crosses its mouth." CR>)
   (<VERB? KNOCK> <TELL "You tap it with a knuckle. It answers with a small sound, too small to carry, that dies away into the rain." CR>)>>
@@ -186,7 +193,7 @@
  <COND
   (<VERB? EXAMINE> <TELL "A brass brake that draws the clapper back from the bell and holds it there. With the bell silenced, no one ashore would hear anything, but no one here would have to wait for an answer either. It is a way to keep watch in private." CR>)
   (<VERB? MOVE PULL> <COND (,LENS-READY <SETG EBB-ENDING T>
-   <EBB-RETURN-DETAIL> <TELL "You draw the clapper back and hold it. In the silence where the bell would have rung, you say his name, once. The lens holds its light on the empty berth until morning. You will carry his name back over the causeway yourself, without asking the shore to witness it. To take his memory home is not to leave him here." CR CR "THE END: THE LIGHT STAYS" CR> <FINISH>) (T <TELL "The light must be ready first." CR>)>)
+   <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <TELL "You draw the clapper back and hold it. In the silence where the bell would have rung, you say his name, once. The lens holds its light on the empty berth until morning. You will carry his name back over the causeway yourself, without asking the shore to witness it. To take his memory home is not to leave him here." CR CR "THE END: THE LIGHT STAYS" CR> <FINISH>) (T <TELL "The light must be ready first." CR>)>)
   (<VERB? RUB> <TELL "Kit's thumb is already on it. His hand is as cold as the brass, and it does not move away." CR>)
   (<VERB? LISTEN> <TELL "The clapper just brushes the brake in the wind. There is a sound of teeth almost closing." CR>)>>
 
@@ -1636,3 +1643,95 @@
    <CHOICE "ebb-pump-7.through" "Take the up passage to Copper Desk" "up" ,CHOICE-RETURN 84>)  (<AND <EQUAL? ,HERE ,EBB-WIRE-5> ,EBB-PUMP-6-USED>
    <CHOICE "ebb-wire-5.through" "Take the down passage to Drain Slot" "down" ,CHOICE-RETURN 84>)
 >>
+
+;"Sight rehearsal. Nothing here takes the place of the official evidence."
+<GLOBAL EBB-SIGHT-INWARD <>>
+<GLOBAL EBB-SIGHT-COVERED <>>
+<GLOBAL EBB-SIGHT-SAW-NORMAL <>>
+<GLOBAL EBB-SIGHT-SAW-REFLECTION <>>
+<GLOBAL EBB-SIGHT-SHARED <>>
+
+<ROUTINE EBB-MODEL-FERRY-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "One light is painted on the bow. The white dot beside it is where someone wore the varnish off, not a second lamp." CR>)
+       (<VERB? LOOK-UNDER>
+        <TELL "Two pencil marks on the shelf say TURN and LOOK AGAIN. A nail holds the model over the marks so the children could not take the lesson to pieces." CR>)
+       (<VERB? RUB TOUCH>
+        <TELL "Your thumb finds the bare spot. Kit used to put it exactly there while he waited for his turn." CR>)
+       (<VERB? TAKE>
+        <TELL "The ferry is screwed to the shelf, from the underside of the sea." CR>)>>
+
+<ROUTINE EBB-SIGHT-CARD-F ()
+ <COND (<AND <VERB? EBB-SHOW> <EQUAL? ,PRSI ,EKIT>>
+        <COND (,EBB-SIGHT-SHARED
+               <TELL "Kit hands the card back, taking care not to fold it on the old crease." CR>)
+              (<AND ,EBB-SIGHT-SAW-NORMAL ,EBB-SIGHT-SAW-REFLECTION>
+               <SETG EBB-SIGHT-SHARED T>
+               <TELL "You hold the card so Kit can see the one little hole. He turns half away, then looks back. “I thought the spare light meant they had sent another boat. I kept a place for it.” He moves his hand a little way along the bench, leaving the space between you." CR>)
+              (T <TELL "“I used to think there were two holes.” Kit catches the card by its edge, then lets it go. “Put it in the hood and look with the flap both ways. I want you to see why.”" CR>)>)
+       (<AND <EQUAL? ,PRSO ,EBB-SIGHT-CARD> <VERB? EXAMINE READ>>
+        <TELL "A white ticket with a single pinhole and a dark crease. Pencilled across the top: WHITE EDGE FIRST. DO NOT COUNT A LIGHT UNTIL YOU KNOW WHERE IT IS." CR>)
+       (<AND <EQUAL? ,PRSO ,EBB-SIGHT-CARD> <VERB? RUB>>
+        <TELL "The crease will never come out. The edges of the hole, on the other hand, are still sharp." CR>)>>
+
+<ROUTINE EBB-SIGHT-HOOD-F ()
+ <COND (<EQUAL? ,PRSI ,EBB-SIGHT-HOOD>
+        <COND (<VERB? PUT PUT-ON>
+               <COND (<NOT <EQUAL? ,PRSO ,EBB-SIGHT-CARD>>
+                      <TELL "Only a stiff card would fit the grooves." CR>)
+                     (<NOT <HELD? ,EBB-SIGHT-CARD>>
+                      <TELL "Take the practice card first so you can feed its white edge in." CR>)
+                     (T <MOVE ,EBB-SIGHT-CARD ,EBB-SIGHT-HOOD>
+                        <TELL "The white edge slides into the two grooves. The card sits upright with its pinhole centered on the flap." CR>)>)>)
+       (<NOT <EQUAL? ,PRSO ,EBB-SIGHT-HOOD>> <RFALSE>)
+       (<VERB? LOOK-INSIDE SEARCH>
+        <COND (<NOT <IN? ,EBB-SIGHT-CARD ,EBB-SIGHT-HOOD>>
+               <TELL "You see one of your own lashes, out of focus. The empty grooves need a card before the view means anything." CR>)
+              (,EBB-SIGHT-COVERED
+               <TELL "You see only the weaving of the canvas screen from inside the hood; the window needs to be uncovered for the test." CR>)
+              (,EBB-SIGHT-INWARD
+               <SETG EBB-SIGHT-SAW-REFLECTION T>
+               <TELL "A second light hangs a hand's width behind the first. If you shift your head, it slides past the pinhole. It moves with this pane, not with the water." CR>)
+              (T <SETG EBB-SIGHT-SAW-NORMAL T>
+                 <TELL "One bright point fills the pinhole, right above the black water. When you shift your head, the far point stays where it was." CR>)>)
+       (<VERB? EXAMINE>
+        <TELL "Two grooves face a single pin of light from the window. To look, put your face into the hood; to change the view, turn the pivot flap." CR>)>>
+
+<ROUTINE EBB-SIGHT-FLAP-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "The flap's hinge gives it two stops: out toward the water, or back across its own pane. It is ">
+        <COND (,EBB-SIGHT-INWARD <TELL "across the pane">)
+              (T <TELL "pointed out">)>
+        <TELL ,PERIOD>)
+       (<VERB? SPIN TURN MOVE PUSH>
+        <SETG EBB-SIGHT-INWARD <NOT ,EBB-SIGHT-INWARD>>
+        <COND (,EBB-SIGHT-INWARD
+               <TELL "You turn the flap back across the pane. From the edge you can see the silver turn once inside its own reflection." CR>)
+              (T <TELL "You turn the flap out toward the water. Only the front edge gleams now." CR>)>)>>
+
+<ROUTINE EBB-SIGHT-WINDOW-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE LISTEN>
+        <COND (,EBB-SIGHT-COVERED
+               <TELL "The screen is drawn across the view. It is holding back light, not the wind." CR>)
+              (T <TELL "On this side of the glass you can see one lamp out on the water and the practice pane above, quite separate." CR>)>)
+       (<VERB? RUB>
+        <TELL "A fogged oval clears under your sleeve. It fills again from both sides at once." CR>)>>
+
+<ROUTINE EBB-SIGHT-SCREEN-F ()
+ <COND (<VERB? EXAMINE LOOK-BEHIND>
+        <COND (,EBB-SIGHT-COVERED
+               <TELL "The screen lies flat against the window. It can be drawn back to let light into the sight box." CR>)
+              (T <TELL "The screen hangs in folds beside the window. Pull it across to check what the sight hood sees without light." CR>)>)
+       (<VERB? MOVE PULL PUSH OPEN CLOSE>
+        <SETG EBB-SIGHT-COVERED
+              <COND (<VERB? OPEN> <>) (<VERB? CLOSE> T) (T <NOT ,EBB-SIGHT-COVERED>)>>
+        <COND (,EBB-SIGHT-COVERED
+               <TELL "The canvas settles against the glass, cutting the light to the sight hood without moving the flap." CR>)
+              (T <TELL "You draw the canvas back. The real lamp is still there, across the water." CR>)>)>>
+
+<ROUTINE EBB-SIGHT-CODA ()
+ <COND (,EBB-SIGHT-SHARED
+        <TELL "For a moment you both look for the other light. Then you remember, at the same time, why there was only one." CR CR>)>>
+
+<ROUTINE V-EBB-SHOW ()
+ <TELL CTHE ,PRSI " looks, but has nothing to add." CR>>

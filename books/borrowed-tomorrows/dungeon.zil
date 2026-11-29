@@ -533,14 +533,53 @@
 
 <ROOM BT-STORY-WALL (IN ROOMS) (DESC "Story Wall") (FLAGS RLANDBIT ONBIT)
  (WEST TO BT-STAR-SHELF)  (NORTH TO BT-BELL-WALK)  (SOUTH TO BT-LAST-LEDGE)
- (LDESC "The wall mirror is hinged so somebody in a lower window can see what the roof reader sees. West leads to Star Shelf. North leads to Bell Walk. South leads to Last Ledge.")>
+ (DOWN TO BT-PAPER-CUT)
+ (LDESC "The wall mirror is hinged so somebody in a lower window can see what the roof reader sees. West leads to Star Shelf. North leads to Bell Walk. South leads to Last Ledge. Three little steps go down to Paper-Cut Landing.")>
 
 <OBJECT BT-WALL-MIRROR (IN BT-STORY-WALL) (DESC "wall mirror") (SYNONYM MIRROR) (ADJECTIVE WALL)
  (FLAGS NDESCBIT TURNBIT) (ACTION BT-WALL-MIRROR-F)>
 
 <ROOM BT-LAST-LEDGE (IN ROOMS) (DESC "Last Ledge") (FLAGS RLANDBIT ONBIT)
- (NORTH TO BT-STORY-WALL)  (DOWN TO BT-CABINET-LEDGE IF BT-MEND-DONE ELSE "The binding seam must be mended before visitors can use the hatch.")
- (LDESC "The night list ends at the fold of the last page, where a new line could still fit. North leads to Story Wall. A service way down leads toward Cabinet Ledge, though it may not be open.")>
+ (NORTH TO BT-STORY-WALL)  (EAST TO BT-BOOK-BRIDGE)
+ (DOWN TO BT-CABINET-LEDGE IF BT-MEND-DONE ELSE "The binding seam must be mended before visitors can use the hatch.")
+ (LDESC "The night list ends at the fold of the last page, where a new line could still fit. North leads to Story Wall. A service way down leads toward Cabinet Ledge, though it may not be open. A little book bridge runs east.")>
 
 <OBJECT BT-NIGHT-LIST (IN BT-LAST-LEDGE) (DESC "night list") (SYNONYM LIST) (ADJECTIVE NIGHT)
  (FLAGS NDESCBIT READBIT) (ACTION BT-NIGHT-LIST-F)>
+
+;"A signal for keeping a page open across the alley."
+
+<ROOM BT-PAPER-CUT (IN ROOMS) (DESC "Paper-Cut Landing") (FLAGS RLANDBIT ONBIT)
+ (UP TO BT-STORY-WALL) (EAST TO BT-LOAN-WINDOW)
+ (LDESC "Two wooden drying pegs hang as low as your nose. Paper cuts catch in their teeth, mistakes somebody thought too nice to throw away. The steps lead up to Story Wall; the low loan window is east.")>
+
+<OBJECT BT-DRYING-PEGS (IN BT-PAPER-CUT) (DESC "drying pegs")
+ (SYNONYM PEGS CLIPS) (ADJECTIVE WOODEN DRYING) (FLAGS NDESCBIT PLURALBIT) (ACTION BT-DRYING-PEGS-F)>
+
+<OBJECT BT-WAIT-MASK (IN BT-PAPER-CUT) (DESC "two-moon stencil")
+ (SYNONYM STENCIL MASK CARD) (ADJECTIVE TWO-MOON PAPER TWO MOON)
+ (FLAGS TAKEBIT READBIT) (FDESC "A stiff card with two crescent holes sits on the step.")
+ (ACTION BT-WAIT-MASK-F)>
+
+<ROOM BT-LOAN-WINDOW (IN ROOMS) (DESC "Low Loan Window") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BT-PAPER-CUT) (SOUTH TO BT-BOOK-BRIDGE)
+ (ACTION BT-LOAN-WINDOW-F)>
+
+<OBJECT BT-LOW-BLIND (IN BT-LOAN-WINDOW) (DESC "green blind")
+ (SYNONYM BLIND SHADE) (ADJECTIVE GREEN) (FLAGS NDESCBIT DOORBIT) (ACTION BT-LOW-BLIND-F)>
+
+<OBJECT BT-MASK-SLOT (IN BT-LOAN-WINDOW) (DESC "window slot")
+ (SYNONYM SLOT FRAME GROOVE) (ADJECTIVE WINDOW LITTLE)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION BT-MASK-SLOT-F)>
+
+<ROOM BT-BOOK-BRIDGE (IN ROOMS) (DESC "Little Book Bridge") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BT-LOAN-WINDOW) (WEST TO BT-LAST-LEDGE)
+ (LDESC "The bridge is just wide enough for two people to pass, if neither insists on the middle. Across the alley a line runs from one window to another. A return basket hangs on its low end. The way is north to the Low Loan Window and west to Last Ledge.")>
+
+<OBJECT BT-RETURN-BASKET (IN BT-BOOK-BRIDGE) (DESC "return basket")
+ (SYNONYM BASKET WIRE) (ADJECTIVE RETURN WICKER)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION BT-RETURN-BASKET-F)>
+
+<OBJECT BT-LOW-REPLY (IN BT-RETURN-BASKET) (DESC "little reply slip")
+ (SYNONYM SLIP REPLY NOTE) (ADJECTIVE LITTLE REPLY PENCIL)
+ (FLAGS TAKEBIT READBIT INVISIBLE) (ACTION BT-LOW-REPLY-F)>

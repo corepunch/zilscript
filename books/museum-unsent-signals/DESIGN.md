@@ -30,7 +30,7 @@ its address, and neither original ending requires leaving the public rooms.
 | Transit galleries | South from Admissions | The waiting row in the timetable is deliberately blank. Set the arrival dial, then open the dispatch shutter. The time is displayed and the empty cell is not filled in. |
 | Roof and final watch | West from Quiet Hall | Open the sight shutter and close the lamp hood before lowering the watch flag. Reopening the lamp relights the stairs and prevents the quiet closing until it is dimmed again. |
 
-The **70 playable rooms and 83 authored object IDs** use native Zork exits
+The original service districts and the loan-return wing together have **74 playable rooms and 90 authored object IDs** use native Zork exits
 and parser actions. Three bidirectional shortcuts appear after tests
 succeed. The two training implements stay recoverable, and their
 calibration never accepts the message spool. The circuit diagrams, damaged
@@ -59,3 +59,23 @@ abstract morality meter.
 - The longer route adds references in the last scene without creating
   another broadcast. The CLI rejects an out-of-date raw VM dump; readers
   that store and replay commands retain both endings.
+
+### The last loan
+
+Follow the return sign north from Accession Walk. Mira Dace is removing
+yesterday's tape from the receiving table before the packers arrive.
+Her slip distinguishes two things a museum can preserve: accountability
+for an object, and a person's right not to become part of its exhibit.
+
+A closed loan case physically bears on a rest in the custody drawer.
+The display label turns behind the wall, but the public outline stays
+empty. A visitor cannot turn the label from the gallery; taking the
+case out at the lock makes it read DUE BACK again. The tied earcap
+and case are real objects, so touching, closing, looking into the drawer
+and inspecting the public side all offer different evidence. Closing the
+case while it is still in hand is required, and an unsuccessful insertion
+does not confiscate either object. Ask Mira about the loan before and
+after the return. The board and her interview never supply a name.
+
+This area is optional and mechanical. Neither sending key changes, and
+the public label never tells the player what the private signal contains.

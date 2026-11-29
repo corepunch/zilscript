@@ -357,7 +357,9 @@
         <COND (,BT-SEED-DONE <TELL "Below the terrace you hear the two seed channels answering each other." CR>)>
         <COND (,BT-CLOCK-DONE <TELL "The street clock leaves a big enough pause for the shyest voice." CR>)>
         <COND (,BT-MEND-DONE <TELL "The menders’ wide seam catches the light without closing up." CR>)>
-        <COND (,BT-ROOF-DONE <TELL "From the narrowest alley a bright window sends back its own square of light." CR>)>)>>
+        <COND (,BT-ROOF-DONE <TELL "From the narrowest alley a bright window sends back its own square of light." CR>)>)>
+ <COND (,BT-WINDOW-ANSWERED
+        <TELL "One window leaves the page open while somebody across the alley finishes the last line." CR>)>>
 
 <ROUTINE BT-NAME-RACK-F ()
  <COND (<VERB? EXAMINE> <TELL "Name tags fill the rack except at the bottom, where the rail is rubbed bare." CR>)
@@ -725,12 +727,23 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-NIGHT-RAIL>> <TELL "You leave the night rail in its place. The bend is older than the straight bronze installed on top of it." CR>)>>
 
 <ROUTINE BT-SKY-SHUTTER-F ()
- <COND (<VERB? EXAMINE> <TELL "It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)
+ <COND (<VERB? EXAMINE>
+        <TELL "It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)
        (<VERB? OPEN>
         <COND (<NOT <AND ,BT-ROOF-HEARD ,BT-ROOF-GUARD>> <TELL "The shutter cannot swing out quietly until the louver bell has sounded and the felt bell guard has been lowered." CR>)
-              (,BT-ROOF-DONE <TELL "You open the shutter and a broad patch of light slides down the wall. People waiting in narrow alleys can follow it, too." CR>)
-              (T <SETG BT-ROOF-DONE T> <TELL "You open the shutter and a broad patch of light slides down the wall. People waiting in narrow alleys can follow it, too." CR>)>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SKY-SHUTTER>> <TELL "You leave the sky shutter in its place. It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)>>
+              (<FSET? ,BT-SKY-SHUTTER ,OPENBIT>
+               <TELL "The broad patch of light is still sliding down to the narrow alleys." CR>)
+              (T <SETG BT-ROOF-DONE T> <FSET ,BT-SKY-SHUTTER ,OPENBIT>
+                 <TELL "You open the shutter and a broad patch of light slides down the wall. People waiting in narrow alleys can follow it, too." CR>
+                 <BT-UPDATE-WINDOW>)>)
+       (<VERB? CLOSE>
+        <COND (<FSET? ,BT-SKY-SHUTTER ,OPENBIT>
+               <FCLEAR ,BT-SKY-SHUTTER ,OPENBIT>
+               <TELL "The shutter folds in. Its shadow covers the last bit of light." CR>
+               <BT-UPDATE-WINDOW>)
+              (T <TELL "The shutter is already shut." CR>)>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SKY-SHUTTER>>
+        <TELL "You leave the sky shutter in its place. It swings toward the market. Wait for the louver bell's two knocks before opening it, or the light will surprise the people below." CR>)>>
 
 <ROUTINE BT-CLEAR-SLATE-F ()
  <COND (<VERB? EXAMINE> <TELL "The scratches mark one bright star and everything that is possible to see around it." CR>)
@@ -738,8 +751,19 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-CLEAR-SLATE>> <TELL "You leave the clear slate in its place. The scratches mark one bright star and everything that is possible to see around it." CR>)>>
 
 <ROUTINE BT-WALL-MIRROR-F ()
- <COND (<VERB? EXAMINE> <COND (,BT-ROOF-DONE <TELL "The roof mirror carries the light almost horizontally now, toward the people in the deepest windows." CR>) (T <TELL "No name has been engraved on its trim. There is one deep thumbprint in the solder where somebody held it still." CR>)>)
-       (<VERB? TURN SPIN> <TELL "You set it at a shallower angle. The farthest windows are still small, but they are no longer behind you." CR>)
+ <COND (<VERB? EXAMINE>
+        <COND (<FSET? ,BT-SKY-SHUTTER ,OPENBIT> <TELL "The roof mirror carries the light almost horizontally now, toward the people in the deepest windows." CR>)
+              (T <TELL "No name has been engraved on its trim. There is one deep thumbprint in the solder where somebody held it still." CR>)>
+        <COND (,BT-MIRROR-DOWN <TELL "The polished foot is lined up with a notch marked LOW LOAN WINDOW." CR>)
+              (T <TELL "There is a shallower notch below the one it rests in." CR>)>)
+       (<VERB? TURN SPIN>
+        <COND (,BT-MIRROR-DOWN
+               <SETG BT-MIRROR-DOWN <>>
+               <TELL "You turn the mirror back to the old high mark. The lower pane goes dim again." CR>)
+              (T <SETG BT-MIRROR-DOWN T>
+                 <TELL "You set it at a shallower angle. The farthest windows are still small, but they are no longer behind you." CR>
+                 <TELL "A pale line leads down the little steps." CR>)>
+        <BT-UPDATE-WINDOW>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WALL-MIRROR>> <TELL "You leave the wall mirror in its place. No name has been engraved on its trim. There is one deep thumbprint in the solder where somebody held it still." CR>)>>
 
 <ROUTINE BT-NIGHT-LIST-F ()
@@ -1181,3 +1205,133 @@
         <CHOICE "recover.leaf" "Pick the page back up" "take tomorrow leaf" ,CHOICE-PROGRESS 91>)
        (<HELD? ,LEAF>
         <CHOICE "leaf.inspect" "Look at the page you are carrying" "examine tomorrow leaf" ,CHOICE-INVESTIGATE 44>)>>
+
+;"Two moons mean wait for the other reader, not hurry.
+  The moving page and the reply have physical addresses; no scene menu."
+<GLOBAL BT-MIRROR-DOWN <>>
+<GLOBAL BT-LOW-WINDOW-PHASE 0>
+<GLOBAL BT-WINDOW-ANSWERED <>>
+
+<ROUTINE BT-DOWN-LIGHT? ()
+ <AND ,BT-MIRROR-DOWN <FSET? ,BT-SKY-SHUTTER ,OPENBIT>
+      <FSET? ,BT-LOW-BLIND ,OPENBIT>>>
+
+<ROUTINE BT-SHARED-SIGNAL? ()
+ <AND <BT-DOWN-LIGHT?> <IN? ,BT-WAIT-MASK ,BT-MASK-SLOT>>>
+
+<ROUTINE BT-WINDOW-WITHIN-EARSHOT? ()
+ <EQUAL? ,HERE ,BT-LOAN-WINDOW ,BT-BOOK-BRIDGE ,BT-PAPER-CUT>>
+
+<ROUTINE BT-UPDATE-WINDOW ()
+ <COND (,BT-WINDOW-ANSWERED <RFALSE>)
+       (<BT-SHARED-SIGNAL?>
+        <COND (<EQUAL? ,BT-LOW-WINDOW-PHASE 0>
+               <SETG BT-LOW-WINDOW-PHASE 1>
+               <ENABLE <QUEUE I-BT-LOW-WINDOW 3>>)>)
+       (<NOT <EQUAL? ,BT-LOW-WINDOW-PHASE 0>>
+        <SETG BT-LOW-WINDOW-PHASE 0>
+        <DISABLE <INT I-BT-LOW-WINDOW>>)>
+ <RFALSE>>
+
+<ROUTINE I-BT-LOW-WINDOW ()
+ <COND (<NOT <BT-SHARED-SIGNAL?>> <BT-UPDATE-WINDOW> <RFALSE>)
+       (<EQUAL? ,BT-LOW-WINDOW-PHASE 1>
+        <SETG BT-LOW-WINDOW-PHASE 2>
+        <QUEUE I-BT-LOW-WINDOW 3>
+        <COND (<BT-WINDOW-WITHIN-EARSHOT?>
+               <TELL CR "A page rasps across the alley. “Two more lines,” someone says. Farther back in the house, a grown-up stops winding a clock." CR>
+               <RTRUE>)>)
+       (<EQUAL? ,BT-LOW-WINDOW-PHASE 2>
+        <SETG BT-LOW-WINDOW-PHASE 0> <SETG BT-WINDOW-ANSWERED T>
+        <FCLEAR ,BT-LOW-REPLY ,INVISIBLE>
+        <DISABLE <INT I-BT-LOW-WINDOW>>
+        <COND (<BT-WINDOW-WITHIN-EARSHOT?>
+               <TELL CR "Two little shapes blink from the far pane. A reply skims down the wire into the return basket." CR>
+               <RTRUE>)>)>
+ <RFALSE>>
+
+<ROUTINE BT-LOAN-WINDOW-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "A low pane looks straight into another room, across an alley no wider than a bed. The green blind is ">
+        <COND (<FSET? ,BT-LOW-BLIND ,OPENBIT> <TELL "open.">)
+              (T <TELL "down.">)>
+        <TELL " A window slot takes something flat.">
+        <COND (<BT-SHARED-SIGNAL?> <TELL " Two pale moons reach across the alley.">)
+              (<BT-DOWN-LIGHT?> <TELL " A blank rectangle of light reaches the far sill.">)>
+        <TELL " West is Paper-Cut Landing; south is the Little Book Bridge." CR>
+        <RTRUE>)>>
+
+<ROUTINE BT-DRYING-PEGS-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "Little shapes chipped from card have gathered underneath: a horse with no nose and somebody's first attempt at a moon." CR>)
+       (<VERB? KNOCK>
+        <TELL "One peg says clack. The other is all teeth and no patience." CR>)
+       (<VERB? RUB>
+        <TELL "The peg jaws feel like tiny stairs, each step holding a scrap of somebody's work." CR>)>>
+
+<ROUTINE BT-WAIT-MASK-F ()
+ <COND (<EQUAL? ,PRSI ,BT-WAIT-MASK> <RFALSE>)
+       (<VERB? READ>
+        <TELL "A pencil note around the two crescent holes reads: TWO MOONS. LEAVE THE PAGE OPEN. NOT EVERYONE IS FINISHED." CR>)
+       (<VERB? EXAMINE>
+        <TELL "The two holes are cut where someone drew around the same thumbnail twice. It is just wide enough for the low window slot." CR>)
+       (<AND <VERB? TAKE> <IN? ,BT-WAIT-MASK ,BT-MASK-SLOT>>
+        <COND (<ITAKE>
+               <TELL "You slide the card back into your hand. Whatever reaches the far sill now will be only light." CR>
+               <BT-UPDATE-WINDOW>)>
+        <RTRUE>)>>
+
+<ROUTINE BT-LOW-BLIND-F ()
+ <COND (<VERB? EXAMINE RUB>
+        <TELL "One lace repair was tied from your side. One was tied from the side a person can only reach by opening it." CR>)
+       (<VERB? OPEN RAISE>
+        <COND (<FSET? ,BT-LOW-BLIND ,OPENBIT> <TELL "The blind is already held open by its little lead knot." CR>)
+              (T <FSET ,BT-LOW-BLIND ,OPENBIT>
+                 <TELL "You lift the blind.">
+                 <COND (<BT-SHARED-SIGNAL?> <TELL " Two small moons slide up the opposite pane.">)
+                       (<BT-DOWN-LIGHT?> <TELL " Every line of the far sill shows in the light.">)
+                       (T <TELL " Nobody has sent light down from the roof yet.">)>
+                 <CRLF> <BT-UPDATE-WINDOW>)>)
+       (<VERB? CLOSE LOWER>
+        <COND (<FSET? ,BT-LOW-BLIND ,OPENBIT>
+               <FCLEAR ,BT-LOW-BLIND ,OPENBIT>
+               <TELL "You drop the blind gently. Its seam cuts the light before it reaches the alley." CR>
+               <BT-UPDATE-WINDOW>)
+              (T <TELL "The blind is already down." CR>)>)>>
+
+<ROUTINE BT-MASK-SLOT-F ()
+ <COND (<AND <EQUAL? ,PRSI ,BT-MASK-SLOT> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,BT-WAIT-MASK>>
+               <TELL "A stiff card with a hole can send light through this slot. " CTHE ,PRSO " would only stop it." CR>)
+              (<NOT <HELD? ,PRSO>> <TELL "Take the stencil in hand before fitting it to the slot." CR>)
+              (T <MOVE ,PRSO ,BT-MASK-SLOT>
+                 <TELL "You slip the stencil between the grooves.">
+                 <COND (<BT-SHARED-SIGNAL?> <TELL " Two shapes like the ends of white fingernails appear on the far pane.">)
+                       (T <TELL " Without light it is just an ordinary piece of card.">)>
+                 <CRLF> <BT-UPDATE-WINDOW>)>)
+       (<EQUAL? ,PRSI ,BT-MASK-SLOT> <RFALSE>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <COND (<IN? ,BT-WAIT-MASK ,BT-MASK-SLOT>
+               <TELL "Only the top edge of the two-moon stencil sticks out. You can still lift it by a corner." CR>)
+              (T <TELL "Two parallel grooves hold a stencil straight, so its holes throw shapes on the opposite pane instead of the floor." CR>)>)
+       (<VERB? OPEN CLOSE> <TELL "The slot has no lid. It holds the card, not the light." CR>)
+       (<VERB? LOOK-UNDER>
+        <TELL "Spilled ink stains the stone underneath. The people who used to write signals there probably went downstairs with very black knees." CR>)>>
+
+<ROUTINE BT-RETURN-BASKET-F ()
+ <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+        <TELL "A shallow basket rides the wire.">
+        <COND (<AND ,BT-WINDOW-ANSWERED <IN? ,BT-LOW-REPLY ,BT-RETURN-BASKET>>
+               <TELL " The little reply slip has caught in its wicker.">)
+              (,BT-WINDOW-ANSWERED <TELL " A fresh pencil mark follows the most recent fold in its lining.">)
+              (T <TELL " The lining is folded up at one corner, but there is no reply.">)>
+        <CRLF>)
+       (<VERB? OPEN CLOSE> <TELL "The shallow basket has no lid. You can feel the fold in its lining." CR>)
+       (<VERB? KNOCK LISTEN>
+        <TELL "The wire gives a low note. Somebody has tied wool below the hook so the note won't carry into a house with its lights off." CR>)>>
+
+<ROUTINE BT-LOW-REPLY-F ()
+ <COND (<VERB? READ EXAMINE>
+        <TELL "The two written lines don't stay between the rules: “Finished the page. Thank you for keeping it there.” Then underneath, in a much smaller hand: “Can we do the next one tomorrow?”" CR>)
+       (<VERB? RUB>
+        <TELL "The paper is warm on only one side. Someone was still holding it when the basket began to move." CR>)>>

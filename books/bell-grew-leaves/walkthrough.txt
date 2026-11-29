@@ -1,7 +1,7 @@
 The Bell That Grew Leaves
 =========================
 
-70 playable rooms; 76 objects exercised through the parser (72 with two or more verbs).
+73 playable rooms; 81 objects exercised through the parser (77 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -409,7 +409,8 @@ Practice Leaf Rail
 ~~~~~~~~~~~~~~~~~~
 > north
 The rail is just damp enough to darken a sleeve. A folded test leaf rests under the
-thinnest of three clips. Paths lead west to Walled Pots and south to Garden Sink.
+thinnest of three clips. Paths lead west to Walled Pots and south to Garden Sink. The
+rail extends east through a roof slit.
 
 > examine folded test leaf
 Turn it pale-side-up as the green tile showed. The leaf must travel on the wind toward
@@ -430,11 +431,13 @@ Leaf Catcher
 ~~~~~~~~~~~~
 > west
 The air goes still between two low banks of pots. A knit landing net wears one white
-strand across the top. Paths lead east to Pale Leeward and north to Dew Watch.
+strand across the top. Paths lead east to Pale Leeward and north to Dew Watch. A
+narrow stair descends behind the net.
 
 > examine knit landing net
 Windblown leaves tumble over the net. Pale-side-up answers stick in the white strand
-if you raise it after the practice leaf behaves.
+if you raise it after the practice leaf behaves. The strand is folded down. Anything
+coming through now would drop to the snag shelf.
 
 Dew Watch
 ~~~~~~~~~
@@ -913,8 +916,46 @@ Rail.
 After aiming the horn, turn the baffle against the abrupt side gusts. The far side
 should stay open for the late tap.
 
+Wind Slot
+~~~~~~~~~
+> east
+The roof slit is closed to birds but open to wind. Below it, a launch board carries
+three fingernail dents where children once held their practice leaves down. A curved
+wooden catch sticks out from the board. The rail steps back west. Across the roof
+south is a knitter’s stair.
+A russet practice leaf is on the launch board.
+
+> examine launch board
+There is room under the thumb catch for a leaf and no more. On the top edge, the
+varnish is rubbed to bare wood by fingers holding leaves in the draft. The russet
+practice leaf is clipped down here.
+
+Knitter’s Step
+~~~~~~~~~~~~~~
+> south
+Two cords run through a split ring here. The white cord climbs west and up to the
+landing net. The dun one hangs down to a snarl of twigs on the snag shelf. You can
+climb up to the net, go down to the shelf, or return north to the wind slot.
+
+> examine split ring
+The white cord droops through the ring. If the net misses, the dun cord on the shelf
+will hold what drops.
+
+Snag Shelf
+~~~~~~~~~~
+> down
+You are below the lip of the pots. From here the roof looks less like a garden than a
+shelf of muddy bottoms. Knitting cord is loosely wound beside the lower step, where
+windblown leaves snag. The knitter’s step is up.
+A russet practice leaf is in the dun snag cord.
+
+> search snag cord
+A triangular corner sticks out between two loops. It is the russet practice leaf. Its
+stitches have held again.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/bell-grew-leaves/test/test_walkthrough_companion.lua
   books/bell-grew-leaves/test/test_walkthrough_field_routes.lua
+  books/bell-grew-leaves/test/test_walkthrough_practice_leaf.lua
   books/bell-grew-leaves/test/test_walkthrough_qa.lua
   books/bell-grew-leaves/test/test_walkthrough_story.lua
