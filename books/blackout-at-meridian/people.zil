@@ -113,3 +113,21 @@
  <COND (,RESCUED
         <TELL "The chief calls the roll from below. One voice is so small she waits for it twice before reading the next name." CR>)
        (T <TELL "Radios crackle and somebody counts down the strands left on the cable." CR>)>>
+
+<OBJECT MD-JUDE (IN MD-SORTING-LOFT) (DESC "Jude")
+ (SYNONYM JUDE CLERK SORTER) (ADJECTIVE COAT LAUNDRY)
+ (FLAGS NDESCBIT ACTORBIT ARTICLEBIT) (ACTION MD-JUDE-F)>
+
+<ROUTINE MD-JUDE-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Jude has a pencil behind each ear and nowhere to dry his sleeves. He is looking over the coat hooks, as if counting the gaps." CR>)
+       (<VERB? TELL HELLO>
+        <COND (<EQUAL? ,PRSI ,MD-COAT-CLAIM>
+               <COND (,MD-CLAIM-DRY
+                      <TELL "Jude presses his pencil down until the point breaks. “Red button. I know whose that is. Leave the ticket on the return clips; someone should get to say the coat is theirs.”" CR>)
+                     (T <TELL "Jude catches the soggy corner before it tears. “Not over the kettle. There's dry heat under the drip rug. Give the paper time before you pick it up again.”" CR>)>)
+              (<EQUAL? ,PRSI ,MD-SORTING-HOOKS>
+               <TELL "Jude runs his finger along the empty hooks. “The tags count coats going in. The claims tell me who came back for them.”" CR>)
+              (T
+               <TELL "Jude pulls his sleeve out from under a hanger. “Try the hooks, or the wet claim on the bridge. I'll keep the empty hook for them.”" CR>)>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>

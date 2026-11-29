@@ -1,7 +1,7 @@
 The Station at Minus One
 ========================
 
-78 playable rooms; 86 objects exercised through the parser (77 with two or more verbs).
+82 playable rooms; 97 objects exercised through the parser (88 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -497,7 +497,7 @@ Stretcher Bay
 > east
 The wall hook is low, horseshoe-shaped and polished on the inside. A leather sling
 hangs from it, off-center. Ways lead west to Crate Cage, north to Freight Office and
-east to Porter's Hatch.
+east to Porter's Hatch. A lower stair leads south to the Service Brake Gallery.
 
 > examine leather sling
 Wide enough to support a person's knees. Someone added short wide ties so a porter
@@ -551,7 +551,7 @@ Porter's Hatch
 > south
 A wide tray catches things handed through the hatch. Its edge has one worn notch
 exactly at the middle of the opening. Ways lead north to Freight Return, west to
-Stretcher Bay and east to Appeals Desk.
+Stretcher Bay, east to Appeals Desk and south to the Warm Receiving Bay.
 
 > examine hand-off tray
 The upper face has no destination marks. The only writing is a line of notches beneath
@@ -1012,6 +1012,55 @@ east to Double-Route Box and west to Relief Desk.
 The catch is an old screen control, not a window lock. Someone has set it so a person
 can speak without lifting anything up.
 
+Service Brake Gallery
+~~~~~~~~~~~~~~~~~~~~~
+> south
+Someone bent a brass nameplate flat to make a quiet place to put a heel. A service
+brake lever holds the narrow supply rail. A relief sled rests at its feet. The warming
+room is west, a deep slit in the wall opens east, and the stair north runs up to
+Stretcher Bay.
+
+> look under sled
+A second rail runs just below the first. That is how the sled can go past the
+receiving bay and still come back.
+
+Linen and Warming Room
+~~~~~~~~~~~~~~~~~~~~~~
+> west
+A steam pipe widens here into a cast-iron warming hob. In the folds of the shelf liner
+someone has left a blue thread. An old work card reads: HEAT THE BRICK FIRST. SLIP THE
+FLANNEL ON LAST. The gallery is east.
+A brick with wicker feet sits on the shelf liner.
+A red flannel sleeve hangs from a nail.
+
+> look under hob
+The pipe comes in from the old ward and leaves for the main station. It was somebody's
+answer to always running out of blankets.
+
+Echo Trench
+~~~~~~~~~~~
+> east
+The low rail passes a slit in the wall, so straight that you could draw the other room
+on the end of a pencil. A spring drags a pointer across a travel board. The gallery is
+west and the Warm Receiving Bay is east.
+
+> read board
+Marks on the travel board: LOAD, OUT, CATCH, and RETURN. The pointer reads LOAD. The
+chalk smudge under RETURN did not rub off when the sled came home.
+
+Warm Receiving Bay
+~~~~~~~~~~~~~~~~~~
+> east
+There is a receiving bench at the height of a child's knee. The leather buffer is
+pulled clear of the rail, beside the return chain. Light leaks down from Porter's
+Hatch to the north; the Echo Trench is west.
+
+The wheels clatter past the open catch and drop onto the lower return rail.
+
+> look in sled
+Not much more than two cleats and four wheels; the near rim is bent. Between the
+cleats: the flannel sleeve.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_companion.lua
   books/station-minus-one/test/test_walkthrough_districts.lua
@@ -1019,4 +1068,5 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/station-minus-one/test/test_walkthrough_nella.lua
   books/station-minus-one/test/test_walkthrough_overheard.lua
   books/station-minus-one/test/test_walkthrough_reader.lua
+  books/station-minus-one/test/test_walkthrough_relief_line.lua
   books/station-minus-one/test/test_walkthrough_ticket_record.lua

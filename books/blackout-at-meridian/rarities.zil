@@ -47,3 +47,17 @@
        (<VERB? EXAMINE> <TELL "A pear-shaped weight keeps the blank pages from turning. It looks heavy enough to hold down the frost cloth in the cold gallery." CR>)
        (<VERB? PUSH> <TELL "It rolls half a revolution and stays there. The new pages do not move." CR>)
        (<VERB? RUB> <TELL "You polish one thumb-sized patch. The pear looks almost ripe again." CR>)>>
+
+<OBJECT MD-COAT-CLAIM (IN MD-DRYING-BRIDGE) (DESC "coat claim")
+ (SYNONYM CLAIM TICKET SLIP) (ADJECTIVE COAT WET BLUE PAPER)
+ (FLAGS TAKEBIT READBIT) (SIZE 1) (ACTION MD-COAT-CLAIM-F)
+ (LDESC "A blue claim ticket clings by one corner to the boards beneath the clothesline.")>
+
+<ROUTINE MD-COAT-CLAIM-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,MD-COAT-CLAIM>> <RFALSE>)
+       (<VERB? READ EXAMINE>
+        <COND (,MD-CLAIM-DRY
+               <TELL "Blue coat, RED BUTTON. Below it, in a different hand: HE CAN WAIT INSIDE." CR>)
+              (T <TELL "The blue paper is wet enough to take your fingerprint. You can read 'coat', but the identifying words have sunk into the dark patch." CR>)>)
+       (<AND <VERB? RUB> <NOT ,MD-CLAIM-DRY>>
+        <TELL "The paper rolls into a soft bead at the edge. You stop before you rub out anybody's claim." CR>)>>

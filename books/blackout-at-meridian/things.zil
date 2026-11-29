@@ -435,7 +435,7 @@
 
 <OBJECT MD-X-RUG (IN MD-X-COAT-RAMP) (DESC "drip rug")
  (SYNONYM RUG RUNNER) (ADJECTIVE DRIP)
- (FLAGS NDESCBIT) (ACTION MD-X-RUG-F)>
+ (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 10) (ACTION MD-X-RUG-F)>
 
 <OBJECT MD-X-SHELTERBAR (IN MD-X-JUNCTION-SHELTER) (DESC "shelter bar")
  (SYNONYM BAR LEVER) (ADJECTIVE SHELTER)
@@ -1603,9 +1603,37 @@
        (<VERB? MOVE PULL> <TELL "The tags run along their rail in a long uneven line. None has fallen between the boards." CR>)>>
 
 <ROUTINE MD-X-RUG-F ()
- <COND (<NOT <EQUAL? ,PRSO ,MD-X-RUG>> <RFALSE>)
-       (<VERB? EXAMINE> <TELL "The rug has been cut to fit the curve of the ramp." CR>)
-       (<VERB? MOVE PULL> <TELL "You put the corner back under its clip. No one else needs to trip on the way to a warm room." CR>)
+ <COND (<EQUAL? ,PRSI ,MD-X-RUG>
+        <COND (<AND <VERB? PUT PUT-ON> ,MD-DRIP-RUG-UP>
+               <TELL "The rug is folded against the rail. There is no level part to put anything on." CR>)
+              (<VERB? PUT-UNDER>
+               <TELL "The warm grille takes up the space under the rug. Raise the rug if you want to get at it." CR>)>)
+       (<NOT <EQUAL? ,PRSO ,MD-X-RUG>> <RFALSE>)
+       (<VERB? EXAMINE>
+        <TELL "The rug has been cut to fit the curve of the ramp.">
+        <COND (,MD-DRIP-RUG-UP <TELL " It is clipped upright, clear of the warm grille.">)
+              (T <TELL " One corner lifts against a clip each time a warm draught pushes it.">)>
+        <CRLF>)
+       (<VERB? SEARCH LOOK-UNDER>
+        <COND (,MD-DRIP-RUG-UP
+               <TELL CTHE ,MD-DRYING-GRILLE " is in full view, with warm air rising through the slots." CR>)
+              (T <TELL "The edge lifts just enough to show a slotted grille. The rug drops back before you can fit a hand under it." CR>)>)
+       (<VERB? RAISE UNTIE>
+        <COND (,MD-DRIP-RUG-UP <TELL "The corner is already clipped upright." CR>)
+              (<FIRST? ,MD-X-RUG>
+               <TELL "Take " THE <FIRST? ,MD-X-RUG> " off first, or it will slide straight into the wet." CR>)
+              (T
+               <SETG MD-DRIP-RUG-UP T> <FCLEAR ,MD-DRYING-GRILLE ,INVISIBLE>
+               <TELL "You fold the corner back against the rail. Warm air lifts the loose ends of your sleeves. Beneath is " A ,MD-DRYING-GRILLE ,PERIOD>)>)
+       (<VERB? MOVE PULL>
+        <COND (<AND ,MD-DRIP-RUG-UP <FIRST? ,MD-DRYING-GRILLE>>
+               <TELL "The rug would cover " THE <FIRST? ,MD-DRYING-GRILLE> ". Take it off the grille first." CR>)
+              (T <SETG MD-DRIP-RUG-UP <>> <FSET ,MD-DRYING-GRILLE ,INVISIBLE>
+                 <TELL "You put the corner back under its clip. No one else needs to trip on the way to a warm room." CR>)>)
+       (<VERB? CROSS CLIMB-ON>
+        <COND (,MD-DRIP-RUG-UP <TELL "You step around the folded rug. A draught climbs through the stitches of your boots." CR>)
+              (T <TELL "The rug drinks the water from your boots one foot at a time. After the last step, the wet prints start to fade." CR>)>)
+       (<VERB? TOUCH RUB> <TELL "The wool is cold above and warm below. You can feel the draught in the gaps between the stitches." CR>)
        (<VERB? SMELL> <TELL "Wool, rain, and just a trace of lemon from the tea stand." CR>)>>
 
 <ROUTINE MD-X-SHELTERBAR-F ()
@@ -1724,3 +1752,77 @@
  <COND (<IN? ,MD-X-PAPERWEIGHT ,MD-X-CLOTH>
         <TELL "The baker leaves a paper star on the brass pear in the cold gallery." CR>)>
  <COND (,MD-X-HEIGHTS-OPEN <TELL "The Signal Watch answers from the enclosed line walk; they never had to cross the open span." CR>)>>
+
+<OBJECT MD-DRYING-GRILLE (IN MD-X-COAT-RAMP) (DESC "warm grille")
+ (SYNONYM GRILLE GRATE VENT) (ADJECTIVE DRYING WARM SLOTTED)
+ (FLAGS NDESCBIT INVISIBLE SURFACEBIT CONTBIT OPENBIT)
+ (CAPACITY 5) (ACTION MD-DRYING-GRILLE-F)>
+
+<OBJECT MD-SORTING-HOOKS (IN MD-SORTING-LOFT) (DESC "coat hooks")
+ (SYNONYM HOOK HOOKS PEGS) (ADJECTIVE COAT SORTING)
+ (FLAGS PLURALBIT NDESCBIT) (ACTION MD-SORTING-HOOKS-F)>
+
+<OBJECT MD-WET-CLOTHESLINE (IN MD-DRYING-BRIDGE) (DESC "clothesline")
+ (SYNONYM LINE CLOTHESLINE CORD) (ADJECTIVE WET LAUNDRY)
+ (FLAGS NDESCBIT) (ACTION MD-WET-CLOTHESLINE-F)>
+
+<OBJECT MD-RETURN-CLIPS (IN MD-RETURN-NOOK) (DESC "return clips")
+ (SYNONYM CLIP CLIPS) (ADJECTIVE BRASS RETURN CLAIM)
+ (FLAGS PLURALBIT NDESCBIT SURFACEBIT CONTBIT OPENBIT)
+ (CAPACITY 6) (ACTION MD-RETURN-CLIPS-F)>
+
+<ROUTINE MD-DRYING-GRILLE-F ()
+ <COND (<EQUAL? ,PRSI ,MD-DRYING-GRILLE>
+        <COND (<VERB? PUT PUT-ON>
+               <COND (<EQUAL? ,PRSO ,MD-COAT-CLAIM>
+                      <COND (<NOT <HELD? ,PRSO>> <TELL "Pick up the claim first; its edge is too soft to drag." CR>)
+                            (T <MOVE ,PRSO ,PRSI>
+                               <TELL "The claim settles flat across the slots.">
+                               <COND (<NOT ,MD-CLAIM-DRY>
+                                      <TELL " A ring of damp still hides the ink. It will take a little time.">
+                                      <MD-ARM-CLAIM-DRY>)>
+                               <CRLF>)>)
+                     (T <TELL "The slots are safe for a scrap of paper, not a place to leave your things." CR>)>)>)
+       (<NOT <EQUAL? ,PRSO ,MD-DRYING-GRILLE>> <RFALSE>)
+       (<VERB? EXAMINE LISTEN LOOK-ON>
+        <TELL "Dry air hums through the slots.">
+        <COND (<IN? ,MD-COAT-CLAIM ,MD-DRYING-GRILLE>
+               <TELL " The coat claim rests on top.">
+               <COND (,MD-CLAIM-DRY <TELL " Its corners have curled, and the ink is clear.">)>)>
+        <CRLF>)
+       (<VERB? TAKE PUSH>
+        <TELL "The grille is let into the boards so a heel cannot catch it." CR>)>>
+
+<ROUTINE MD-SORTING-HOOKS-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <TELL "Each hook has two slips: a number for the coat and a name for the person. One empty hook still has a blue thread round its neck." CR>)
+       (<VERB? PULL MOVE>
+        <TELL "The empty hook shakes, and Jude catches it without looking. He has done that all night." CR>)>>
+
+<ROUTINE MD-WET-CLOTHESLINE-F ()
+ <COND (<VERB? EXAMINE LOOK-UNDER>
+        <TELL "The line slopes to this end so the drips all land on the same plank.">
+        <COND (<IN? ,MD-COAT-CLAIM ,HERE> <TELL " Something flat and blue is stuck to the boards underneath.">)
+              (T <TELL " The damp outline of a rectangular slip is still there.">)>
+        <CRLF>)
+       (<VERB? PULL MOVE>
+        <COND (<IN? ,MD-COAT-CLAIM ,HERE>
+               <TELL "The line shivers. Its shadow lifts from " THE ,MD-COAT-CLAIM " for an instant." CR>)
+              (T <TELL "The line shivers and flings a single drop up your sleeve." CR>)>)>>
+
+<ROUTINE MD-RETURN-CLIPS-F ()
+ <COND (<EQUAL? ,PRSI ,MD-RETURN-CLIPS>
+        <COND (<VERB? PUT PUT-ON>
+               <COND (<NOT <EQUAL? ,PRSO ,MD-COAT-CLAIM>>
+                      <TELL "Only paper claims are kept here; everything else would fall through." CR>)
+                     (<NOT ,MD-CLAIM-DRY>
+                      <TELL "The clip would tear straight through the wet paper. Dry the claim first." CR>)
+                     (<NOT <HELD? ,MD-COAT-CLAIM>>
+                      <TELL "Pick up the claim before putting it on the clips." CR>)
+                     (T <MOVE ,MD-COAT-CLAIM ,MD-RETURN-CLIPS>
+                        <TELL "You clip the old claim beside the gap in the wall, with RED BUTTON facing the queue. The next person needn't speak above the rain to be understood." CR>)>)>)
+       (<NOT <EQUAL? ,PRSO ,MD-RETURN-CLIPS>> <RFALSE>)
+       (<VERB? EXAMINE SEARCH LOOK-ON>
+        <COND (<IN? ,MD-COAT-CLAIM ,MD-RETURN-CLIPS>
+               <TELL "Only the dry blue claim is here. Its red-button mark faces the queue." CR>)
+              (T <TELL "Each clip holds a dry claim where someone on either side of the hatch can read it. The last clip is empty." CR>)>)>>

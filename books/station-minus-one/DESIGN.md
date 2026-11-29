@@ -96,3 +96,66 @@ This is a voice on a working link, not another source of proof, a change to
 the emergency controls, or a read-out of the evidence log. The offstage
 child does not take commands. The opening line is only played on the first
 successful call; the replies remain available on a return visit.
+
+## The relief line
+
+The stair south of Stretcher Bay goes to a supply line that was never in the
+official timetable. Four interconnected rooms let a player find out who
+used the low sled by feeling the wear, hearing its uneven wheels and trying
+to leave one small parcel for someone else. The bench is low for a reason.
+Traction, heating and the decision at the main platform are independent.
+
+A wicker-footed brick warms on the hob, cools when carried bare and keeps
+its heat much longer in the flannel sleeve. It can always be reheated. The warming room's work card, a hand on the
+cloth and the first bead of condensation support the experiment. A player
+can carry the parcel straight to the receiving bench or put it aboard the
+relief sled. The two paths have the same result: only the warm parcel
+actually on the bench affects the rescue ending, not a score or a flag
+awarded for having tried the mechanism.
+
+The sled's clock moves the load independently of the player; the heater's
+clock tracks a different object. Raising the brake sends the sled past the
+trench to the receiving bay. If the leather buffer isn't set, it rolls back
+to its start without breaking anything or losing the parcel. Its passage
+can be missed entirely; the physical position and travel board still tell
+the truth. With the buffer set, leave the sled there or pull the chain to
+return it. The callbacks are finite, have distinct triggers and print
+only where their sounds or effects could be noticed.
+
+A trial at the far end before putting any parcel aboard proves there is no
+need to race the sled. Arrive with it another way to compare what the rooms
+say before and after. The new district has no dialogue menu or extra
+ending requirements. It borrows the relationship between travel, audience
+and late arrival in Beyond Zork's gondola, not its route or dialogue.
+
+### A parser transcript (excerpt)
+
+In the Warming Room, after picking up the brick and sleeve:
+
+> **put brick on hob**
+>
+> You slide the brick onto the hob. A thin line of moisture appears at its feet.
+
+> **feel brick**
+>
+> The brick is cold all the way through. The wicker feet once kept it from
+> burning somebody's knees.
+>
+> Condensation dries in a pale ring around the brick. The hob has warmed it
+> through.
+
+Take the brick, put it in the sleeve, go east, load the sleeve, and pull the
+brake. With the buffer still folded away, follow the rail east and east:
+
+> **read travel board**
+>
+> Marks on the travel board: LOAD, OUT, CATCH, and RETURN. The pointer reads OUT.
+
+> **east**
+>
+> […] The wheels clatter past the open catch and drop onto the lower return rail.
+
+It comes home with the same parcel. Set the leather buffer (`push buffer`),
+go back for the sled, and release it again. At the far end, the wheels go
+quiet against leather. Leave the sleeve on the receiving bench; the end of
+the story notices only heat the player actually brought there.

@@ -20,7 +20,7 @@ Historical references: TSR Marvel Super Heroes (1984), seven attributes, Health 
 
 ## Play
 
-Meridian has 70 playable rooms. The first call runs from Dispatch to the
+Meridian has 73 playable rooms. The first call runs from Dispatch to the
 bridge and relay station. The first scene begins immediately in Dispatch.
 For a short co-play session, go NORTH, TAKE RESCUE STRAP, TIE STRAP TO RAILS,
 then RESCUE PASSENGERS. This secures the tram first and skips the risky check.
@@ -46,7 +46,7 @@ investigate or use. Follow local signs from the river stairs, ambulance bay,
 market arcade, footway, and Heights steps. The wings loop back to existing
 districts rather than branching away into dead ends. Read their instructions,
 look for things you can carry, and listen to what the city has to say when the
-lights come back. You can still take the direct rescue route.
+lights come back. The Coat Ramp also opens onto three optional rooms for the shelter's coat return. You can still take the direct rescue route.
 [Story design](DESIGN.md)
 
 Use `DIAGNOSE` to see Health and Karma without spending a turn.

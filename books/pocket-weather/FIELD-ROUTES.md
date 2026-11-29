@@ -1,6 +1,6 @@
 # Bureau Field Routes
 
-60 new playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
+63 optional playable places. Each district is an optional loop around a local problem. Repairs influence the epilogue; the original short route and endings remain available. The added work is voluntary unless the reader explicitly chooses to repair the district.
 
 The map uses short loops and distinct physical cues as in Zork’s front-of-house and forest area. Beyond Zork’s Wharves supplied the example of a small local puzzle whose obstacle teaches what to try elsewhere. No Infocom prose or quest was reused.
 
@@ -39,6 +39,20 @@ moving even if you take the upper route. `Look in cracked saucer` shows either a
 water mark or a moth drinking, so missing the arrival is harmless. A spilled
 drop can be sent again; the safe diverter setting never changes. At the Verge
 try `walk across shard footbridge` before and after `touch shard footbridge`.
+
+### Laundry Rinse
+
+Enter from Pocket Laundry by `down`. The dry route runs west along Sleeve
+Walk and north to the Second-Rinse Tray; both rooms can be visited before you
+solve anything. The tray’s dry sewing gives one fragment of the old rule.
+
+At the landing, try `walk across mat` before you have pinned the corner.
+`Look under mat` exposes a loose tile with a notch for the hem.
+`Take tile`, `put tile on mat`, and `look on mat` verify the new position.
+Standing still will not squeeze all the stripes. Walk across, then go west,
+listen to the sleeve wire, and go north to see the drop reach the tray.
+It runs by itself; the darkened tag remains legible if you leave and miss it.
+This is the laundry’s old rain-sharing practice, not a new gate for Nimbus.
 
 ### Steam Works
 

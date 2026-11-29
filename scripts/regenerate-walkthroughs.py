@@ -18,7 +18,7 @@ ALT_TEST = {
     "the-water-that-answers": "test_walkthrough_investigation.lua",
 }
 OPTIONAL_SCENES = {
-    "blackout-at-meridian": ("Steady the carriage and save the passengers and reaches the relay without a roll",
+    "blackout-at-meridian": ("Save the passengers and reach the relay without a roll",
         ["north", "examine rescue strap", "take rescue strap",
          "tie rescue strap to rails", "rescue passengers", "east",
          "examine inspection lamp", "turn inspection lamp", "pull lever"],

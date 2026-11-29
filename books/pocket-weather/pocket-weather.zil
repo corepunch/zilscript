@@ -19,7 +19,7 @@
 <INSERT-FILE "zork.extra-syntax">
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
-<GLOBAL SNAPSHOT-LAYOUT "pocket-weather:zork-layout-1">
+<GLOBAL SNAPSHOT-LAYOUT "pocket-weather:rinse-loop-1">
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

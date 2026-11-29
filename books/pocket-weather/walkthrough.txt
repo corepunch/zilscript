@@ -1,7 +1,7 @@
 The Pocket Weather Bureau
 =========================
 
-72 playable rooms; 87 objects exercised through the parser (76 with two or more verbs).
+75 playable rooms; 93 objects exercised through the parser (80 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 
@@ -125,7 +125,8 @@ shouldn't feel that way.”
 You are in the Pocket Laundry, a steamy little room criss-crossed with drying lines.
 Clothes pegs click in the warm air, and a tub of lemon suds stands underneath. A
 laundry apron hangs from a hook beside it, its pockets bulging. The kitchen is east,
-and the rookery is up to the north.
+and the rookery is up to the north. Under the dripping lines, three steps lead down to
+a rinse mat.
 
 > examine laundry apron
 The cloth is stiff with dried soap. You turn out the pockets. A brass button and a
@@ -439,7 +440,8 @@ Pocket Laundry
 You are in the Pocket Laundry, a steamy little room criss-crossed with drying lines.
 Clothes pegs click in the warm air, and a tub of lemon suds stands underneath. A
 laundry apron hangs from a hook beside it, its pockets bulging. The kitchen is east,
-and the rookery is up to the north.
+and the rookery is up to the north. Under the dripping lines, three steps lead down to
+a rinse mat.
 
 > examine laundry apron
 The cloth is stiff with dried soap. You turn out the pockets. A brass button and a
@@ -1182,10 +1184,42 @@ The chart shows rain passing downwind into a winding garden channel. One picture
 no words at all: a small hand raised, and rain stopping. The vane agrees with the
 picture: today's wind runs toward the garden.
 
+Rinse Landing
+~~~~~~~~~~~~~
+> down
+A striped rinse mat lies across a crack in the bricks. Its loose corner rolls up like
+a dog's ear. The stair leads up to the laundry; the dry rail runs west to Sleeve Walk,
+and the receiving tray is north.
+
+> look under mat
+You turn up a corner. A notched tile falls out; it has left a pale square in the wet
+wool. Underneath, a copper groove leads off toward the tray.
+
+Second-Rinse Tray
+~~~~~~~~~~~~~~~~~
+> north
+A shallow rinse tray sits beneath the wire. A stitched linen tag lies in its bottom;
+each raised letter catches a little light. The dry walk is west. South, you can see
+the edges of the striped mat.
+
+> search shallow tray
+The tray is dry. Its wide lip gives water room to spread without flooding the cloth.
+
+Sleeve Walk
+~~~~~~~~~~~
+> west
+Old lines hang low enough to brush your ears here. A sloping sleeve wire has been
+strung beneath them, dipping north toward the tray. The rinse landing is east.
+
+> examine sleeve wire
+The rinse climbs onto the wire from the brick groove, then runs north and lets go at
+the last bend.
+
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/pocket-weather/test/test_walkthrough_field_routes.lua
   books/pocket-weather/test/test_walkthrough_object_play.lua
   books/pocket-weather/test/test_walkthrough_regressions.lua
   books/pocket-weather/test/test_walkthrough_roof_signal.lua
+  books/pocket-weather/test/test_walkthrough_second_rinse.lua
   books/pocket-weather/test/test_walkthrough_story.lua
   books/pocket-weather/test/test_walkthrough_water_save.lua

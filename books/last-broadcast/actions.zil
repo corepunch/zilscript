@@ -624,6 +624,7 @@
 		(<HERE? LB-CONTROL>
 		<TELL "The racks give off a thin electrical hum. Nothing is coming from the gramophone speaker." CR>)
 		(<HERE? LB-OFFICE LB-PASSAGE> <LB-HATCH-AUDIO>)
+		(<HERE? LB-RECEIVER-HOOD> <LB-PROOF-LISTEN>)
 		(<HERE? LB-GENERATOR>
 		<TELL "The diesel thumps steadily. A loose collar on the cable conduit rattles as the governor takes up the load. The sound runs north along the passage." CR>)
 		(T <TELL "You hold still for a moment. Nothing rises above the ordinary sounds of the station." CR>)>
@@ -692,7 +693,7 @@
 	<SETG FUMBLE-PROB 0>
 	<SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER>
 	<MOVE ,WINNER ,HERE>
-	<TELL "November 1936. You are an insurance investigator, sent out to Saint Bride, a wireless station on a rock off the coast, to value its transmitter before the owner sells it. Tonight a gale has cut the island off from the mainland, with five people in the station besides yourself.|At 9:17, from the loudspeaker in the hall, you heard a gull cough twice, then Ada's appeal to save the station: “Even this old island can learn to speak.” Four minutes later Ruth called for help. By then the station's owner, Julian Vane, was dead in his office. You stepped out onto the landing to think, and wrote both times in your casebook.||">
+	<TELL "November 1936. You are an insurance investigator, sent out to Saint Bride, a wireless station on a rock off the coast, to value its transmitter before the owner sells it. Tonight a gale has cut the island off from the mainland. The rest of the station staff are still here.|At 9:17, from the loudspeaker in the hall, you heard a gull cough twice, then Ada's appeal to save the station: “Even this old island can learn to speak.” Four minutes later Ruth called for help. By then the station's owner, Julian Vane, was dead in his office. You stepped out onto the landing to think, and wrote both times in your casebook.||">
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP>>
 
@@ -1479,3 +1480,106 @@
 
 
 <ROUTINE SUGGEST-ACTIONS () <LX-ANNEX-CHOICES>>
+
+;"Isolated return-line demonstration. None of this writes case evidence."
+<GLOBAL LB-RETURN-COUPLED <>>
+<GLOBAL LB-RETURN-PENDING <>>
+<GLOBAL LB-RETURN-MARK 0>
+<GLOBAL LB-RETURN-OPEN-SEEN <>>
+<GLOBAL LB-RETURN-CLOSED-SEEN <>>
+
+<ROUTINE LB-JOB-BOARD-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "Pike's pencilled job: PROVE RETURN WITH CUTOUT OPEN AND SHUT. Crank bell should strike either way. Never accept a clean ring without its matching mark. No connection to the aerial." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-PIKE-F ()
+ <COND (<LB-MANNERS ,LB-PIKE> <RTRUE>)
+       (<VERB? EXAMINE>
+        <TELL "Pike pulls a scrap of paper through the contacts until the grey streak stops. She watches the paper, not you. She could tell you about the spring crank or the broadcast." CR>
+        <RTRUE>)
+       (<VERB? TELL>
+        <COND (<EQUAL? ,PRSI ,LB-PROVING-CRANK>
+               <COND (<AND ,LB-RETURN-OPEN-SEEN ,LB-RETURN-CLOSED-SEEN>
+                      <TELL "Pike shuts the lid of her oil tin. “Two marks with it shut. One with it open. The first was just our own bell being loud. Write the difference down before someone promotes it to a voice.”" CR>)
+                     (T <TELL "Pike reels a greasy thread off the spindle. “Wind the crank. There's time to get next door before it runs down. Leave the cutout open first. I want to know what reaches the far end with nothing connected.”" CR>)>)
+              (<EQUAL? ,PRSI ,LB-BROADCAST>
+               <TELL "Pike holds a contact up to the light. “I heard the appeal same as you. From the landing, clear as a church bell. If you want someone who saw her, don't put my name under it.”" CR>)
+              (T <TELL "“The crank? The broadcast?” Pike wipes her fingers on the underside of the bench. “Go on. I've two hands; one can keep working.”" CR>)>
+        <RTRUE>)
+       (<VERB? ACCUSE>
+        <TELL "Pike sets down the contact. “If you've a time and a place, start with those.” You have nothing placing her near the office; the investigation remains open." CR>
+        <RTRUE>)
+       (<VERB? LISTEN>
+        <COND (,LB-RETURN-PENDING
+               <TELL "“Don't count it in your head,” Pike says. She bends her ear towards the slowing spring. “Our clocks aren't in this circuit.”" CR>)
+              (T <TELL "Pike counts the contacts as she cleans them, always stopping at two." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-PROVING-CRANK-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,LB-RETURN-PENDING <TELL "The spring is running down. It has not struck the test yet." CR>)
+              (T <TELL "The clock spring leaves time to reach the receiver after you wind it. Its shaft also strikes the local bell mechanically, with no wire at all." CR>)>
+        <RTRUE>)
+       (<VERB? SPIN WIND PUSH MOVE>
+        <COND (,LB-RETURN-PENDING
+               <TELL "The catch is already falling. Winding it again won't make it arrive any sooner." CR>)
+              (T <SETG LB-RETURN-PENDING T>
+                 <TELL "You wind the spring and feel the ratchet take. Pike gets the thread clear of the teeth. “Go on, then. Crank bell first. It's the other one we're paying for.”" CR>
+                 <ENABLE <QUEUE I-LB-RETURN-STRIKE 4>>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-RETURN-CUTOUT-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,LB-RETURN-COUPLED <TELL "The lever is shut, bridging the contacts. The receiver can now answer a pulse, but nothing can reach the aerial." CR>)
+              (T <TELL "The raised lever leaves a gap between the contacts. The local bell will still strike, but the return wire cannot carry a pulse." CR>)>
+        <RTRUE>)
+       (<VERB? CLOSE PUSH>
+        <COND (,LB-RETURN-COUPLED <TELL "The lever is already shut." CR>)
+              (T <SETG LB-RETURN-COUPLED T> <TELL "You shut the lever. Both copper ends now touch the same blade." CR>)>
+        <RTRUE>)
+       (<VERB? OPEN MOVE RAISE>
+        <COND (,LB-RETURN-COUPLED
+               <SETG LB-RETURN-COUPLED <>>
+               <TELL "You lift the blade clear. The local bell is still tied to the spring; the return wire is not." CR>)
+              (T <TELL "The lever is already open." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE LB-PROOF-BELLS-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A rod from the spring reaches the CRANK bell through the wall. The RETURN bell has no rod; an electromagnet carries its little hammer." CR>
+        <RTRUE>)
+       (<VERB? LISTEN> <LB-PROOF-LISTEN>)
+       (<VERB? KNOCK>
+        <TELL "A fingernail gives the brass a high tick. It sounds surprisingly official; it is still only your fingernail." CR>
+        <RTRUE>)>>
+
+<ROUTINE LB-PROOF-LISTEN ()
+ <COND (,LB-RETURN-PENDING <TELL "The hammers have not fallen yet. Wait here; they're close enough to tell apart by ear." CR>)
+       (T <TELL "The bells are still. The paper strip can tell you what passed while you were away." CR>)>
+ <RTRUE>>
+
+<ROUTINE LB-PROOF-STRIP-F ()
+ <COND (<VERB? EXAMINE READ>
+        <COND (<EQUAL? ,LB-RETURN-MARK 0>
+               <TELL "The paper is blank. Each hammer stamps its lane when it falls, even when nobody is here to listen." CR>)
+              (<EQUAL? ,LB-RETURN-MARK 1>
+               <SETG LB-RETURN-OPEN-SEEN T>
+               <TELL "The latest row has one dot under CRANK. The RETURN lane is untouched. Something rang all right; nothing came back down the wire." CR>)
+              (T <SETG LB-RETURN-CLOSED-SEEN T>
+                 <TELL "The latest row has two dots, one under CRANK and one under RETURN. The second hammer answered a pulse; the first would have fallen without one." CR>)>
+        <RTRUE>)>>
+
+<ROUTINE I-LB-RETURN-STRIKE ()
+ <SETG LB-RETURN-PENDING <>>
+ <SETG LB-RETURN-MARK <COND (,LB-RETURN-COUPLED 2) (T 1)>>
+ <COND (<HERE? LB-RECEIVER-HOOD>
+        <TELL CR "The left bell gives one hard note. ">
+        <COND (,LB-RETURN-COUPLED
+               <TELL "A second, thinner note comes from the right. Something has answered through the wire." CR>)
+              (T <TELL "You wait for the right bell. Its hammer never lifts." CR>)>
+        <RTRUE>)
+       (<HERE? LB-RETURN-BENCH>
+        <TELL CR "Pike catches the crank as the spring lets go. “Don't ask me which bell. Ask the strip.” The felt partition gives back nothing you could swear to." CR>
+        <RTRUE>)>
+ <RFALSE>>

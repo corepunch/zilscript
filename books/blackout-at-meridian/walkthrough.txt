@@ -1,7 +1,7 @@
 Blackout at Meridian
 ====================
 
-70 playable rooms; 134 objects exercised through the parser (102 with two or more verbs).
+73 playable rooms; 138 objects exercised through the parser (103 with two or more verbs).
 
 SPOILERS: a solved route and separate room samples follow.
 The transcript uses test dice where the story has checks; live rolls can differ.
@@ -456,8 +456,8 @@ THE END: THE LIGHTS OF MERIDIAN
 
 Health 85 of 90, Karma 80.
 
-OPTIONAL SCENE: Steady the carriage and save the passengers and reaches the relay without a roll
-------------------------------------------------------------------------------------------------
+OPTIONAL SCENE: Save the passengers and reach the relay without a roll
+----------------------------------------------------------------------
 Start a new game for this separate route.
 
 > north
@@ -798,6 +798,76 @@ You can see the relay station below your feet. The feeder handset is marked for 
 city call. The line walk is west. Use the handset to clear the steps down to the
 relay.
 
+Covered Cut
+~~~~~~~~~~~
+> down
+An old road runs under the footway. A wall chart keeps it from looking abandoned,
+though the drip can beneath it does its best in the other direction. Paths lead east
+to Notice Vault; north to Listening Post; up to the footway.
+
+> examine wall chart
+The chart shows three shelter colors and a turn marked in chalk.
+
+Notice Vault
+~~~~~~~~~~~~
+> east
+Water has reached only the first brick inside the vault. A pledge board and a
+magnifier stand above the mark. Paths lead west to Covered Cut; north to Pocket
+Garden.
+
+> examine pledge board
+The board asks every person leaving shelter to leave one promise.
+
+Pocket Garden
+~~~~~~~~~~~~~
+> north
+Under a rectangle of sky, rain has found a small garden. The stone planter almost
+hides the colors on a pottery pinwheel. Paths lead south to Notice Vault; west to
+Listening Post; north to Coat Ramp.
+
+> examine stone planter
+Even the lowest leaves are upright. Something is just breaking the soil by the rim.
+
+Coat Ramp
+~~~~~~~~~
+> north
+Coats hang where the ramp draws a little warm air. A tag rail and a drip rug keep
+things in order, more or less. Paths lead south to Pocket Garden; west to Tea Corner.
+The Sorting Loft is east, and steps lead down to the Return Nook.
+
+> look under rug
+The edge lifts just enough to show a slotted grille. The rug drops back before you can
+fit a hand under it.
+
+Sorting Loft
+~~~~~~~~~~~~
+> east
+A slanted sorting table would shed everything onto the floor if Jude did not keep the
+hooks at the bottom. He will talk while he sorts. The coat ramp is west and the drying
+bridge is south.
+
+Drying Bridge
+~~~~~~~~~~~~~
+> south
+Narrow boards carry you above the shelter's laundry well. People below hang their
+coats with the sleeves inside out, so the water drains without running down their
+wrists. A clothesline sags over the rail. The loft is north; the return nook is west.
+A blue claim ticket clings by one corner to the boards beneath the clothesline.
+
+> look under clothesline
+The line slopes to this end so the drips all land on the same plank. Something flat
+and blue is stuck to the boards underneath.
+
+Return Nook
+~~~~~~~~~~~
+> west
+The coat hatch has been taken out of the wall so somebody can pass a bundle with both
+hands. Brass clips hold claims at the height of the opening. The drying bridge is
+east. The steps go up to the coat ramp.
+
+> examine return clips
+Only the dry blue claim is here. Its red-button mark faces the queue.
+
 Tide Arcade
 ~~~~~~~~~~~
 > down
@@ -880,36 +950,6 @@ There is a return stamp here.
 The last entry is for a rising tide: lift the red footbolt only after the ferry
 platform is up.
 
-Covered Cut
-~~~~~~~~~~~
-> down
-An old road runs under the footway. A wall chart keeps it from looking abandoned,
-though the drip can beneath it does its best in the other direction. Paths lead east
-to Notice Vault; north to Listening Post; up to the footway.
-
-> examine wall chart
-The chart shows three shelter colors and a turn marked in chalk.
-
-Notice Vault
-~~~~~~~~~~~~
-> east
-Water has reached only the first brick inside the vault. A pledge board and a
-magnifier stand above the mark. Paths lead west to Covered Cut; north to Pocket
-Garden.
-
-> examine pledge board
-The board asks every person leaving shelter to leave one promise.
-
-Pocket Garden
-~~~~~~~~~~~~~
-> north
-Under a rectangle of sky, rain has found a small garden. The stone planter almost
-hides the colors on a pottery pinwheel. Paths lead south to Notice Vault; west to
-Listening Post; north to Coat Ramp.
-
-> examine stone planter
-Even the lowest leaves are upright. Something is just breaking the soil by the rim.
-
 Listening Post
 ~~~~~~~~~~~~~~
 > west
@@ -929,15 +969,6 @@ Ramp; north to Junction Shelter.
 
 > examine tea thermos
 The thermos is upright in a cutout lest a hurried hand tip the whole thing.
-
-Coat Ramp
-~~~~~~~~~
-> east
-Coats hang where the ramp draws a little warm air. A tag rail and a drip rug keep
-things in order, more or less. Paths lead south to Pocket Garden; west to Tea Corner.
-
-> examine tag rail
-The two ends of the rail are painted to distinguish dry things from wet.
 
 Junction Shelter
 ~~~~~~~~~~~~~~~~
@@ -1181,6 +1212,7 @@ explains when to open the link.
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_city.lua
+  books/blackout-at-meridian/test/test_walkthrough_coat_ramp.lua
   books/blackout-at-meridian/test/test_walkthrough_endings.lua
   books/blackout-at-meridian/test/test_walkthrough_exploration.lua
   books/blackout-at-meridian/test/test_walkthrough_faserip.lua
