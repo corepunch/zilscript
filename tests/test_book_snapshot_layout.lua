@@ -1,9 +1,10 @@
 local Walk = require("tests.story_walk")
 local meridian = "books.blackout-at-meridian.blackout-at-meridian"
 local battleworld = "books.last-door-of-battleworld.last-door-of-battleworld"
+local blackwood = "books.blackwood-horror.blackwood-horror"
 local w = Walk.new(meridian)
 local e = w.env
-local path, old_path = os.tmpname(), os.tmpname()
+local path, old_path, pre_dungeon_path = os.tmpname(), os.tmpname(), os.tmpname()
 local ok, failure = pcall(function()
 	w:play({"choose bulwark", "north"})
 	local room, layout = e.HERE, assert(e.SNAPSHOT_LAYOUT)
@@ -11,18 +12,39 @@ local ok, failure = pcall(function()
 	-- Legacy raw snapshots have no layout tag. Rejection must be atomic.
 	e.SNAPSHOT_LAYOUT = nil
 	assert(e.SAVE(old_path))
+	-- Merging partial declarations changes VM addresses. The previous tagged
+	-- layout must also be rejected before any game state is replaced.
+	e.SNAPSHOT_LAYOUT = "blackout-at-meridian:zork-1"
+	assert(e.SAVE(pre_dungeon_path))
 	e.SNAPSHOT_LAYOUT = layout
 	w:command("south")
 	local current, moves = e.HERE, e.MOVES
 	assert(current ~= room and not e.RESTORE(old_path))
 	assert(e.HERE == current and e.MOVES == moves and e.SNAPSHOT_LAYOUT == layout)
+	assert(not e.RESTORE(pre_dungeon_path))
+	assert(e.HERE == current and e.MOVES == moves and e.SNAPSHOT_LAYOUT == layout)
 	local other = Walk.new(battleworld)
 	local otherRoom = other.env.HERE
+	local otherLayout = other.env.SNAPSHOT_LAYOUT
+	other.env.SNAPSHOT_LAYOUT = "last-door-of-battleworld:zork-1"
+	assert(other.env.SAVE(pre_dungeon_path))
+	other.env.SNAPSHOT_LAYOUT = otherLayout
+	assert(not other.env.RESTORE(pre_dungeon_path))
+	assert(other.env.HERE == otherRoom and other.env.SNAPSHOT_LAYOUT == otherLayout)
 	assert(not other.env.RESTORE(path) and other.env.HERE == otherRoom)
 	assert(e.RESTORE(path) and e.HERE == room and e.RPG_PRESET_INDEX == 1)
 	assert(w:command("look"):find("carriage", 1, true))
+	local horror = Walk.new(blackwood).env
+	local horrorRoom, horrorLayout = horror.HERE, assert(horror.SNAPSHOT_LAYOUT)
+	horror.SNAPSHOT_LAYOUT = nil
+	assert(horror.SAVE(old_path))
+	horror.SNAPSHOT_LAYOUT = horrorLayout
+	assert(not horror.RESTORE(old_path))
+	assert(horror.HERE == horrorRoom and horror.SNAPSHOT_LAYOUT == horrorLayout)
+	assert(horror.SAVE(path) and horror.RESTORE(path))
 end)
 os.remove(path)
 os.remove(old_path)
+os.remove(pre_dungeon_path)
 assert(ok, failure)
 print("ok - raw snapshots restore the current layout and reject old/foreign layouts without mutating state")

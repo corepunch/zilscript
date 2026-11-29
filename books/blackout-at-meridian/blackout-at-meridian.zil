@@ -7,7 +7,7 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<GLOBAL SNAPSHOT-LAYOUT "blackout-at-meridian:zork-1">
+<GLOBAL SNAPSHOT-LAYOUT "blackout-at-meridian:single-dungeon-1">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">
@@ -26,15 +26,8 @@
 <INSERT-FILE "books.blackout-at-meridian.logic">
 <INSERT-FILE "books.blackout-at-meridian.city">
 <INSERT-FILE "books.blackout-at-meridian.city-choices">
-<INSERT-FILE "books.blackout-at-meridian.dungeon">
-<INSERT-FILE "books.blackout-at-meridian.dungeon-riverbank">
-<INSERT-FILE "books.blackout-at-meridian.dungeon-districts">
-<INSERT-FILE "books.blackout-at-meridian.dungeon-heights">
+<INSERT-FILE "descriptions">
 <INSERT-FILE "books.blackout-at-meridian.rules">
 <INSERT-FILE "books.blackout-at-meridian.explore-actions">
 <INSERT-FILE "books.blackout-at-meridian.explore-choices">
-<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-river">
-<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-clinic">
-<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-market">
-<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-civic">
-<INSERT-FILE "books.blackout-at-meridian.dungeon-explore-heights">
+<INSERT-FILE "dungeon">

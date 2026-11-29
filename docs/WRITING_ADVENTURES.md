@@ -264,7 +264,7 @@ books/<name>/
 
 ```
 
-This mirrors the Zork I source split: `dungeon.zil` holds static world data (rooms and objects), `actions.zil` holds all code (routines, clock daemons, globals, and the `GO` entry point). Keep the split clean — no routines in `dungeon.zil`, no room/object definitions in `actions.zil`.
+Follow Zork I: keep the book’s map and objects in one `dungeon.zil`, with comment headings for regions instead of one file per region. Keep routines, syntax and the `GO` entry point in code files such as `actions.zil`; those files should not declare rooms or objects. Character mechanics and long descriptions or choice routines may have their own code files.
 
 ### Entry file (walkthrough + dev runner)
 
