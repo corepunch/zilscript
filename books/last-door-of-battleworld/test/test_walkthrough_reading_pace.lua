@@ -5,7 +5,7 @@ local cases = {
 		choose = "choose spider-man", limit = 68, help = "cries for help", coil = "copper coil",
 		lore = "Beyonder", magneto = "talk to magneto", wreck = "examine wreck", origin = "Galactus",
 		take = "take coil", north = "north", ridgeBlock = "Fix the shield relay",
-		repair = "put coil in relay", spanBlock = "rescue boat", handle = "pull handle",
+		repair = "put coil in relay", spanBlock = "boat blocks the bridge", handle = "pull handle",
 		tags = "read tags", joke = "LEFT SOCK", doom = "talk to doctor doom", doomText = "nobody gets lost",
 		door = "examine last door", home = "kitchen table",
 		sign = "read sign", terms = "always obey me", lever = "turn lever", plans = "read plans",

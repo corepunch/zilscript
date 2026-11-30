@@ -90,7 +90,7 @@ do
 	local bargain = reachMarket(c)
 	play(bargain, c.north)
 	local earlyOffer = play(bargain, c.accept)
-	assert(bargain:running() and earlyOffer:find("READ INSCRIPTION", 1, true))
+	assert(bargain:running() and earlyOffer:find("inscription glows", 1, true))
 	assert(play(bargain, c.offer):find(c.offerText, 1, true))
 	local surrender = play(bargain, c.accept)
 	assert(bargain.env.BW_WON == 4 and not bargain:running() and bargain.finishes == 1)

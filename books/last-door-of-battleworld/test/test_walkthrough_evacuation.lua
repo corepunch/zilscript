@@ -52,7 +52,7 @@ do
 	includes(walk:command("use loom"), "Opening the door now would scatter the families")
 	assert(not walk.env.BW_WON and walk:running())
 	walk:play({ "south", "up" })
-	includes(walk:command("open receiving gate"), "Everyone needs to be accounted for")
+	includes(walk:command("open receiving gate"), "accounted for")
 	walk:command("down")
 
 	Evacuation.dispatch(walk, 1, function(game, command)

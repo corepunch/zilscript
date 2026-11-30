@@ -14,7 +14,7 @@
 
 <ROUTINE LX-HEAR-MONITOR ()
  <COND (<NOT ,LX-MONITOR-OFF>
-        <TELL "All you hear is the live hum. Select REPLAY RETURN in the Line Selector Room; this cup is nothing but a monitor." CR>)
+        <TELL "All you hear is the live hum. This cup is nothing but a monitor." CR>)
        (,LX-MONITOR-HEARD <TELL "The cough is still there, then the same thump a revolution later." CR>)
        (T <SETG LX-MONITOR-HEARD T>
         <TELL "An old test disc turns on the line stand. A cough and a small toe-tap repeat exactly one turn apart, audible with the live microphone cut off. You mark how a perfect witness to the sound can give a worthless witness to the room." CR>)>>

@@ -34,7 +34,7 @@
  <ASSERT "native close works" <NOT <FSET? ,WEATHERBOX ,OPENBIT>>>
  <CO-RESUME ,CO "open weatherbox"> <CO-RESUME ,CO "take report">
  <CO-RESUME ,CO "north"> <CO-RESUME ,CO "west">
- <ASSERT-TEXT "other objects" <CO-RESUME ,CO "steam report over spoon">>
+ <ASSERT-TEXT "don't combine well" <CO-RESUME ,CO "steam report over spoon">>
  <ASSERT "wrong steam target cannot borrow kettle" <NOT ,REPORT-SOFT>>
  <CO-RESUME ,CO "steam report over kettle"> <CO-RESUME ,CO "read report">
  <CO-RESUME ,CO "close report"> <ASSERT "report native close works" <NOT <FSET? ,REPORT ,OPENBIT>>>
