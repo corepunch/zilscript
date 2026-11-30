@@ -512,7 +512,7 @@
               (T <MOVE ,MD-RESCUE-STRAP ,RAILS>
                  <FSET ,MD-RESCUE-STRAP ,NDESCBIT>
                  <TELL "You clip one hook to " THE ,TRAM "'s grab bar and the other around one of " THE ,RAILS ". The carriage stops swinging. Below you, the chief moves the net underneath the children and gives you a thumbs-up" ,PERIOD>)>)
-       (<VERB? USE> <TELL "The strap has a spring hook at each end" ,PERIOD>)>>
+       (<VERB? USE> <TELL "The strap has two hooks. The carriage swings on its cable" ,PERIOD>)>>
 
 <ROUTINE TRAM-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
@@ -538,7 +538,7 @@
               (<MD-STRAP-TAUT?>
                <SETG RESCUED T>
                <MSG-TRAM-RESCUED-NOW>)
-              (T <TELL "The tram swings too wildly to reach the passengers. Each swing pulls the cable tighter." CR>)>
+              (T <TELL "The tram swings too wildly to reach the passengers. Each gust carries the carriage further from the net." CR>)>
         <RTRUE>)>>
 
 <ROUTINE RAILS-F ()
@@ -607,14 +607,13 @@
                <MSG-CONSOLE-WIN>
                <FINISH>)
               (,MD-RELAY
-               <TELL "The relay is waiting for the city's clearance. The river stairs are west from the bridge." CR>
-               <MD-CITY-HELP>)
+               <TELL "The relay is waiting for the city's clearance. Two district feeds still show red on the board." CR>)
               (<OR ,DISABLED <SET DISTRACTED <MD-DRONE-WATCHING-WALL?>>>
                <COND (.DISTRACTED
                       <TELL "You reach the lever while the drone searches the wall. As the bypass takes over, it folds its rotors and settles to the floor without a shot" ,PERIOD>)>
                <SETG DISABLED T>
                <SETG MD-RELAY T>
-               <TELL "The console wakes. The guard's last order was to hold the relay until the streets were clear. The crews need to clear both district feeds before the city can take power. The rescue crew opens the river stairs west from the bridge." CR>
+               <TELL "The console wakes. The guard's last order was to hold the relay until the streets were clear. Two district feeds still show red on the board." CR>
                <RTRUE>)
               (T <TELL "The drone blocks your hand. Its stun beam flares and you stagger back." CR>
                  <WALK-TO-BRIDGE>)>
@@ -694,15 +693,15 @@
 <ROUTINE MD-FLOOD-GAUGE-F ()
  <COND (<VERB? READ EXAMINE>
         <SETG MD-GAUGE T>
-        <TELL "Water is above the lower mark. Someone has scored SAFE beside the upper mark and drawn a small wheel beside it." CR>)>>
+        <TELL "Water is above the lower mark. Someone has scored SAFE beside the upper mark and drawn a yard wheel beside it." CR>)>>
 
 <ROUTINE MD-YARD-WHEEL-F ()
  <COND (<VERB? EXAMINE>
         <COND (,MD-PLATFORM <TELL "The wheel is stopped at the upper mark. The ferry platform is level with the landing." CR>)
-              (T <TELL "The platform is below the ferry landing. The river stairs have a flood gauge scored with two marks." CR>)>)
+              (T <TELL "The platform is too low to reach the ferry. The water line sits well below the landing." CR>)>)
        (<VERB? MOVE PUSH PULL TURN USE>
         <COND (,MD-PLATFORM <TELL "The platform is already level." CR>)
-              (<NOT ,MD-GAUGE> <TELL "There are two stops. The gauge at the river stairs shows the current level." CR>)
+              (<NOT ,MD-GAUGE> <TELL "There are two stops. Without knowing the water level, either mark could be right." CR>)
               (T <SETG MD-PLATFORM T>
                  <TELL "The platform rises past the wash and comes level with the path north to the ferry landing." CR>)>)>>
 
@@ -812,15 +811,15 @@
 <ROUTINE MD-SUPPLY-CABINET-F ()
  <COND (<VERB? EXAMINE> <TELL "The cabinet holds the clinic's spare link. Mara has asked people to leave it here until the patients are upstairs." CR>)
        (<VERB? OPEN>
-        <COND (<NOT ,MD-CLINIC> <TELL "Mara is still using the emergency spares." CR>)
+        <COND (<NOT ,MD-CLINIC> <TELL "Mara is still using the emergency spares. Help with the ward rescue first." CR>)
               (T <FSET ,MD-SUPPLY-CABINET ,OPENBIT>
                  <COND (<IN? ,MD-INSULATED-LINK ,MD-SUPPLY-CABINET> <TELL "The insulated link lies inside the cabinet." CR>)
                        (T <TELL "The slot for the link is empty." CR>)>)>)>>
 
 <ROUTINE MD-WARD-REPEATER-F ()
- <COND (<VERB? EXAMINE> <TELL "The ward repeater sends the ward's all-clear to the roof plate." CR>)
+ <COND (<VERB? EXAMINE> <TELL "The ward repeater sends the ward's all-clear to the roof plate. Push it once Mara's patients are safe." CR>)
        (<VERB? PUSH MOVE USE TURN>
-        <COND (<NOT ,MD-CLINIC> <TELL "The ward is still occupied." CR>)
+        <COND (<NOT ,MD-CLINIC> <TELL "The ward is still occupied. Help the patients downstairs before sending an all-clear." CR>)
               (,MD-WARD-CALL <TELL "The repeater has already sent the all-clear up to the roof." CR>)
               (T <SETG MD-WARD-CALL T>
                  <TELL "The repeater clicks twice. The roof plate can send the ward's all-clear to the Heights now." CR>)>)>>
@@ -835,10 +834,10 @@
  <COND (<VERB? READ EXAMINE>
         <TELL "The roof plate lists an insulated link for the Heights booster. ">
         <COND (,MD-CLINIC-REPORT <TELL "The indicator shows that the Heights received your report." CR>)
-              (T <TELL "A stud beside the indicator is dark. It could carry the all-clear to the Heights." CR>)>)
+              (T <TELL "A stud beside the indicator forwards the all-clear. Use the roof plate to press it." CR>)>)
        (<VERB? USE PUSH>
         <COND (,MD-CLINIC-REPORT <TELL "The clinic report is already on the line. The Heights booster takes the clinic's insulated link." CR>)
-              (<NOT ,MD-WARD-CALL> <TELL "The plate is dark. The ward repeater on the roof stairs has not sent an all-clear." CR>)
+              (<NOT ,MD-WARD-CALL> <TELL "The plate is waiting for the ward repeater on the roof stairs. It can forward the all-clear once the patients are safe." CR>)
               (T <SETG MD-CLINIC-REPORT T>
                  <TELL "You acknowledge the raised plate. The Heights can see that the clinic patients are clear. The plate also names the booster mount for the clinic's insulated link." CR>
                  <MD-CHECK-ROOFS>)>)>>
@@ -846,7 +845,7 @@
 <ROUTINE MD-LOAD-BOARD-F ()
  <COND (<VERB? READ EXAMINE>
         <SETG MD-LOAD T>
-        <TELL "The board lists the market cart's weight and brake. The load needs bracing before the brake comes off." CR>)>>
+        <TELL "A chalked diagram shows the loaded cart braced at the wheel before the brake is released. Without something under the wheel, the full weight rolls free." CR>)>>
 
 <ROUTINE MD-WHEEL-CHOCK-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
@@ -864,10 +863,10 @@
                  <TELL "You seat the chock under the loaded wheel. You can pull the cart brake safely now." CR>)>)
        (<VERB? EXAMINE>
         <COND (,MD-CART <TELL "The cart is clear of the stock passage." CR>)
-              (T <TELL "The brake is holding a loaded cart. The load board in the arcade explains how to brace it." CR>)>)
+              (T <TELL "The brake is holding a loaded cart. The wheels are under full weight." CR>)>)
        (<VERB? MOVE PULL PUSH TURN UNTIE USE>
         <COND (,MD-CART <TELL "The cart is already clear of the passage." CR>)
-              (<NOT ,MD-LOAD> <TELL "The cart could roll toward you. Something about the load needs checking first." CR>)
+              (<NOT ,MD-LOAD> <TELL "The cart could roll toward you. The full weight is on the wheels and nothing braces them." CR>)
               (<AND <EQUAL? ,MD-CREW 2> <G=? ,MD-CREW-PHASE 3>>
                <SETG MD-CART T>
                <TELL "Inez's crew takes the weight. You pull the brake and they walk the cart aside, opening the stock passage north." CR>)
@@ -878,7 +877,7 @@
 
 <ROUTINE MD-AWNING-STRAP-F ()
  <COND (<VERB? EXAMINE> <COND (,MD-AWNING <TELL "The awning strap is tied back, leaving the walkway clear.">)
-              (T <TELL "The loose strap slaps the walkway like somebody calling your name. Pull it back to clear the way for the stallholders.">)>
+              (T <TELL "The loose strap slaps the walkway like somebody calling your name. Each gust snaps it across the passage.">)>
         <CRLF>)
        (<VERB? MOVE PULL PUSH USE>
         <COND (,MD-AWNING <TELL "The strap is tied back." CR>)
@@ -901,10 +900,10 @@
                        (T <TELL "The recess for the buffer cell is empty." CR>)>)>)>>
 
 <ROUTINE MD-ROOF-BEACON-F ()
- <COND (<VERB? EXAMINE> <TELL "The beacon is the market's way to call the Heights. Its handle is cold." CR>)
+ <COND (<VERB? EXAMINE> <TELL "The beacon is the market's way to call the Heights. Its handle is cold and stiff." CR>)
        (<VERB? MOVE PULL PUSH TURN USE>
         <COND (,MD-MARKET-REPORT <TELL "The beacon is reporting the market clear." CR>)
-              (<NOT ,MD-MARKET> <TELL "Tomas is still counting people down in the hall. Not everyone is out yet." CR>)
+              (<NOT ,MD-MARKET> <TELL "Tomas is still counting people down in the hall. The beacon would signal an empty market." CR>)
               (T <SETG MD-MARKET-REPORT T>
                  <TELL "The beacon flashes over the roofs. The Heights repeats the signal. Tomas says the word 'everyone' quietly, as if he has just counted to it." CR>
                  <MD-CHECK-ROOFS>)>)>>
@@ -967,31 +966,12 @@
                  <TELL "The latch lifts. The feeder path is clear all the way to the landing." CR>)>)>>
 
 <ROUTINE MD-FEEDER-HANDSET-F ()
- <COND (<VERB? EXAMINE LISTEN> <TELL "The handset connects to the relay dispatch desk. A label reads FEEDER CLEAR — CALL WHEN READY." CR>)
+ <COND (<VERB? EXAMINE LISTEN> <TELL "Use the handset to tell the relay you have checked the feeder. The relay crew will open the steps down." CR>)
        (<VERB? USE TALK PUSH>
         <COND (,MD-CLEAR <TELL "The relay is ready for you. The steps are open down to the console." CR>)
               (T <SETG MD-CLEAR T>
                  <TELL "'Both districts safe, feeder steady,' you tell dispatch. The steps down to the relay open. At the console you can bring the city back onto the line." CR>)>)>>
 
-<ROUTINE MD-CITY-HELP ()
- <COND (,MD-CLEAR <TELL "The feeder is steady and both districts have reported in. The relay console is below." CR>)
-       (,MD-ROOFS
-        <COND (<NOT <AND ,MD-LINK ,MD-BUFFER>>
-               <TELL "The circuit ledger above Triage Junction is still waiting for components from the clinic and the market." CR>)
-              (<NOT ,MD-HORN> <TELL "The crossover horn at the Heights lookout has not sounded. Both crews need to hear it." CR>)
-              (<NOT ,MD-TRANSFER> <TELL "The transfer drum in the house north of the lookout is still locked." CR>)
-              (<NOT ,MD-LATCH> <TELL "The inspection latch on the line walk is still shut. The feeder landing is beyond it." CR>)
-              (T <TELL "The feeder landing handset is live. Relay dispatch is waiting for a clearance call." CR>)>)
-       (<NOT ,MD-GAUGE> <TELL "The river is high. The flood gauge at the river stairs west of the bridge shows two marks." CR>)
-       (<NOT ,MD-PLATFORM> <TELL "The ferry platform sits below the landing. The yard wheel in the floodgate yard north of the stairs controls its height." CR>)
-       (<NOT ,MD-LINE>
-        <COND (<IN? ,MD-FERRY-HOOK ,WINNER> <TELL "The ferry line is slack at the landing. It needs a hook to hold fast." CR>)
-              (T <TELL "The ferry line drifts without a hook. The pump store west of the yard has a heavy chest." CR>)>)
-       (<NOT ,MD-FERRY> <TELL "The ferry is alongside but the deckhand cannot reach the landing alone." CR>)
-       (<NOT ,MD-CREW> <TELL "The signal cabin has two levers — one for the clinic, one for the market. Inez's crew can answer one call." CR>)
-       (<NOT ,MD-MANIFEST-READ> <TELL "The quay manifest south of the signal cabin has the names Inez needs." CR>)
-       (<NOT ,MD-CLINIC-REPORT> <TELL "The clinic north of Triage Junction is still dark. Patients are waiting inside." CR>)
-       (T <TELL "The market west of Triage Junction is flooded. Stallholders are stranded above the water." CR>)>>
 
 <ROUTINE MSG-TRAM-EXAMINE-RESCUED ()
  <TELL "The empty carriage creaks on its cable. Nobody is inside now." CR>>
@@ -1017,7 +997,7 @@
        (T <TELL "There are people inside it." CR>)>>
 
 <ROUTINE MSG-TRAM-TRY-RESCUE ()
- <TELL "The whole carriage would lurch. The crew below has a net stretched under the cable." CR>>
+ <TELL "The whole carriage would lurch. RESCUE THE PASSENGERS and hand them down to the crew one at a time." CR>>
 
 <ROUTINE MSG-TRAM-RESCUE-RESCUED ()
  <TELL "Everyone is already safe." CR>>
@@ -1064,9 +1044,9 @@
 
 <ROUTINE MSG-CONSOLE-EXAMINE ()
  <COND (,MD-CLEAR
-        <TELL "The clinic and market lights are both green. The feeder has called in. The manual bypass lever hums, ready.">)
+        <TELL "The clinic and market lights are both green. The feeder has called in. The manual bypass lever hums.">)
        (,MD-RELAY
-        <TELL "The manual bypass lever is live. The clinic and market screens are still dark.">)
+        <TELL "The manual bypass lever is live. The clinic and market screens still show red.">)
        (T <TELL "The ready lamp shines above a single manual bypass lever. The district screens are dark.">)>>
 
 <ROUTINE MSG-CONSOLE-EXAMINE-NOT-DISABLED ()
@@ -1079,7 +1059,7 @@
  <TELL "It is bolted into the concrete." CR>>
 
 <ROUTINE MSG-CONSOLE-ATTACK ()
- <TELL "Smash the console and the city stays dark for weeks." CR>>
+ <TELL "Smash the console and the city stays dark for weeks. The lever will do." CR>>
 
 <ROUTINE MSG-KIT-EXAMINE-BOOSTED ()
  <TELL "The kit hangs open and empty." CR>>
@@ -1669,10 +1649,10 @@
 
 <ROUTINE MD-X-DOG-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-X-DOG>> <RFALSE>)
-       (<VERB? EXAMINE> <COND (,MD-X-HEIGHTS-OPEN <TELL "The crossing is open and holding." CR>) (T <TELL "The dog is a little pivot that closes the link to the line walk. The survey tablet explains when to open the link." CR>)>)
+       (<VERB? EXAMINE> <COND (,MD-X-HEIGHTS-OPEN <TELL "The crossing is open and holding." CR>) (T <TELL "The dog is a little pivot that closes the link to the line walk. A survey mark is scratched beside it." CR>)>)
        (<VERB? TURN MOVE USE>
         <COND (,MD-X-HEIGHTS-OPEN <TELL "The crossing is already open." CR>)
-              (<NOT ,MD-X-HEIGHTS-READY> <TELL "Read the survey tablet in the survey loft first." CR>)
+              (<NOT ,MD-X-HEIGHTS-READY> <TELL "The pivot won't budge. Something about the survey marks needs checking." CR>)
               (<NOT ,MD-TRANSFER> <TELL "The transfer has not passed its test. Wait for clearance before opening the shortcut." CR>)
               (T <SETG MD-X-HEIGHTS-OPEN T> <TELL "The gate dog swings clear. The line-walk shortcut is open. The Watch can now walk an enclosed route to the line." CR>)>)
        (<VERB? LISTEN> <TELL "The dog knocks in its socket on each gust; it is not locked by power." CR>)>>
@@ -2163,7 +2143,7 @@
                <TELL "You can stand on the cot directly." CR>)
               (T <RFALSE>)>)
        (<VERB? OPEN CLOSE>
-        <TELL "This cot rolls as it is. A foot brake holds it steady." CR>)
+        <TELL "This cot rolls as it is. A foot brake holds the nearest caster to the rail." CR>)
        (<VERB? EXAMINE>
         <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                <TELL "The folded edge of the canvas reaches over the sharp lip of the hatch. A foot brake holds the nearest of the old railway casters." CR>)
@@ -2315,7 +2295,7 @@
                <TELL "The red handwheel fits all four faces of the square stem." CR>)
               (T <TELL "The square stem needs the separate handwheel, not " THE ,PRSO ,PERIOD>)>)
        (<VERB? EXAMINE READ>
-        <TELL "Someone scrubbed a clean circle around four flat faces with no usable grip. Fit the red handwheel on the stem and turn it to release the escape bar." CR>)
+        <TELL "Someone scrubbed a clean circle around four flat faces with no usable grip. The square stem is bare." CR>)
        (<VERB? TURN MOVE USE>
         <MD-TURN-ESCAPE-STEM>)>>
 
@@ -2323,7 +2303,7 @@
  <COND (,MD-UNDERBRIDGE-OPEN
         <TELL "The bar is already clipped open; it can't fall back across the doorway." CR>)
        (<NOT <IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM>>
-        <TELL "The bare shaft won't turn by hand. Fit the red handwheel onto it first." CR>)
+        <TELL "The bare shaft won't turn by hand. The square faces need something to grip." CR>)
        (<NOT ,MD-RELAY>
         <TELL "You feel the bar move. The grease card warned the emergency stairs must be clear first; let the relay crew give the all-clear." CR>)
        (T

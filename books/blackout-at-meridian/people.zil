@@ -40,7 +40,7 @@
        (<AND <VERB? RPG-RESCUE PULL MOVE> <EQUAL? ,PRSO ,MD-DECKHAND>>
         <COND (,MD-FERRY <TELL "Inez is already ashore. Her crew can answer one of the signals in the cabin." CR>)
               (<NOT ,MD-PLATFORM> <TELL "The boat is still below the landing. Raise the platform with the yard wheel first." CR>)
-              (<NOT ,MD-LINE> <TELL "The ferry slips out of reach each time the deckhand grabs for the landing." CR>)
+              (<NOT ,MD-LINE> <TELL "The ferry slips out of reach. Secure its line with the hook from the pump store first." CR>)
               (T <SETG MD-FERRY T>
                  <FCLEAR ,MD-DECKHAND ,NDESCBIT>
                  <MOVE ,MD-DECKHAND ,MD-QUAY>
@@ -56,11 +56,11 @@
               (<EQUAL? ,MD-CREW 1>
                <COND (,MD-CLINIC <TELL "Inez shakes water out of the ward blankets and folds the dry sides in. “Mara counted everyone. I'm waiting to hear Tomas do the same.”" CR>)
                      (,MD-RAMP <TELL "Inez braces a hand on the raised ramp. “It'll hold. Mara will need you inside, where the cuts in the handrail are.”" CR>)
-                     (T <TELL "Inez is on the clinic call. The bay intercom crackles with her crew's voices." CR>)>)
+                     (T <TELL "Inez is on the clinic call. Her crew is spread across the ward." CR>)>)
               (<EQUAL? ,MD-CREW 2>
                <COND (,MD-MARKET <TELL "Inez puts the baker's paper bag inside her jacket. “I'm only keeping the starter warm until Tomas gets the stoves going.”" CR>)
                      (,MD-CART <TELL "Inez's crew has opened the stock passage. Tomas is waiting for you in the market hall." CR>)
-                     (T <TELL "Inez's crew has the cart braced. The brake handle is exposed and " THE ,MD-LOAD-BOARD " hangs on its chain" ,PERIOD>)>)
+                     (T <TELL "Inez's crew has the cart braced. Pull its brake when you've checked " THE ,MD-LOAD-BOARD ,PERIOD>)>)
               (,MD-FERRY <TELL "Inez is safe. Her crew can take one call from the signal cabin." CR>)
               (,MD-LINE <TELL "'The line's holding,' the deckhand says. 'Can you help me onto the landing?'" CR>)
               (T <TELL "The deckhand keeps one foot braced against the ferry rail. The boat slides out each time she reaches for the landing." CR>)>)>>
@@ -105,8 +105,8 @@
        (<VERB? RPG-RESCUE PULL MOVE>
         <COND (,MD-MARKET <TELL "The stallholders are upstairs and dry." CR>)
               (<NOT ,MD-MANIFEST-READ> <TELL "Tomas wants to check his names against Inez's manifest at the quay shelter." CR>)
-              (<NOT ,MD-AWNING> <TELL "The gusts keep snapping the stock passage shut. An awning strap flaps in the wind." CR>)
-              (<NOT ,MD-BENCH> <TELL "The stallholders are too high to step down. A rescue bench sits against the far wall." CR>)
+              (<NOT ,MD-AWNING> <TELL "Pull the awning strap back in the stock passage first. The gusts keep closing the way out." CR>)
+              (<NOT ,MD-BENCH> <TELL "The stallholders need a step down. The rescue bench sits a few feet back along the passage." CR>)
               (T <SETG MD-MARKET T>
                  <COND (<EQUAL? ,MD-CREW 2> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
                  <TELL "You steady the bench while Tomas calls the first name. People come down in pairs. A baker comes last with a paper bag held over her head. 'Tomorrow's starter,' she says. 'We can feed people with that.' The cold store can spare its buffer cell now." CR>)>)>>
@@ -275,7 +275,7 @@
         <COND (,RESCUED <TELL "The boy has gone down with the crew. You can't see under the bridge from up here." CR>)
               (T <TELL "A wet yellow sleeve is folded over the tram's high window. Now and then, you see the hand move." CR>)>)
        (<VERB? TELL HELLO YELL>
-        <TELL "The wind carries your voice away. Below, the chief cups a hand behind one ear." CR>)>>
+        <TELL "The wind carries a speaking voice away up here. The chief beside the net cups a hand to one ear." CR>)>>
 
 <OBJECT MD-YELLOW-BOY (IN MD-HANDOVER-PORCH) (DESC "boy in the yellow raincoat")
  (SYNONYM BOY CHILD PASSENGER) (ADJECTIVE YELLOW SMALL)
