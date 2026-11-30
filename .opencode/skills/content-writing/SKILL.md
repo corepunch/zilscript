@@ -3,6 +3,10 @@ name: content-writing
 description: Write and revise ZIL room, object, character and hint prose whose concrete promises work through the parser.
 ---
 
+## Prose targets from Zork source
+
+Before writing or revising any prose, read the [Zork prose metrics](../storywriting/references/zork-prose-metrics.md). Key limits: standard room 20–35 words, transit 10–20, vista 40–70 max. Navigation must be 35–45% of room text. Every sensory detail must serve gameplay (the Chekhov's Detail rule). No decorative adjectives. Objects describe themselves via FDESC/LDESC; rooms describe architecture and exits.
+
 ## Put something at stake in the sentence
 
 Start where the reader stands. Give them a spatial anchor, something specific enough to act on and honest information about where the exits lead. Withhold what's hidden until they look under, search, read, listen or otherwise earn it. A detail needn't be a clue; it can distinguish a place, register a consequence or make an NPC worth visiting again.

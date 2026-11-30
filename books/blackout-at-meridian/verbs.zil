@@ -9,17 +9,16 @@
 
 <ROUTINE V-RPG-DISABLE () <SAY-NO-CONTROL>>
 
-<ROUTINE V-RPG-STATUS () <PRINT-STATUS ,HERO> <CRLF>>
+<ROUTINE V-RPG-STATUS ()
+ <COND (,RESCUED <TELL "The passengers are safe.">)
+       (T <TELL "The tram still hangs over the river.">)>
+ <COND (,DISABLED <TELL " The relay drone is down.">)
+       (,MD-RELAY <TELL " The relay is active.">)>
+ <CRLF>>
 
-;"Use the clock's one-shot bypass only from parser verbs. V-RPG-STATUS
-  itself is also called by SCORE in some books; SCORE already bypasses the
-  clock and would otherwise carry the flag over to the next real action."
 <ROUTINE V-RPG-DIAGNOSE ()
  <COND (<NOT ,CLOCK-PAUSED> <SETG CLOCK-WAIT T>)>
  <V-RPG-STATUS>>
-
-;"An on-demand sheet, not a new turn. Read from the same tables as combat
-  and sheet export; never derive the stats again from the chosen preset."
 
 <ROUTINE SAY-NO-TARGET () <TELL "That is not a target." CR>>
 
@@ -69,8 +68,7 @@
  <TELL "The deep hum of the console and the high whine of the drone's rotors." CR>>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
- <COND (<AND ,MD-CLEAR <0? ,LAST-ROLL> <NOT <VERB? SCORE>>> <RTRUE>)
-       (T <V-RPG-STATUS>)>>
+ <V-RPG-STATUS>>
 
 <ROUTINE V-USE () <MSG-USE>>
 

@@ -106,6 +106,20 @@ And the pragmatic reason underneath the artistic one: a compiled, engine-agnosti
 - Decide *deliberately* what your medium is asking the player to supply with their own imagination, and lean into it rather than fighting it.
 - Separate your "content"/story format from your "runtime"/interpreter the same way Infocom separated compiled Z-code from the per-platform interpreter. AdventureArena inherits this: your `.zil` is portable content; the Lua interpreter is the runtime. You can extend or fix the runtime without touching every story.
 
+## Zork Prose Discipline
+
+The [Zork prose metrics reference](../.opencode/skills/storywriting/references/zork-prose-metrics.md) contains measured word counts from Zork I/II/III and Beyond Zork source, with side-by-side examples. Every book description must pass these tests:
+
+**Room descriptions:** 20–35 words standard, 10–20 transit, 40–70 vista max. Zork I median is 25 words. Never exceed 70.
+
+**The Chekhov's Detail rule:** if you mention a damp wall, the dampness must serve gameplay. If you describe a smell, the source must be interactable. Atmosphere without gameplay purpose is filler — cut it.
+
+**Navigation is 35–45% of room text.** Exits described through the world ("a path leads north"), not compass listings. Every passable exit mentioned. Blocked exits get reasons.
+
+**Objects describe themselves.** Room text covers architecture and exits. Objects carry FDESC/LDESC. Every adjective hints at function.
+
+**No stats, no dice, no RANDOM for puzzles.** Single-character games need no character sheet. Rescue someone by solving a puzzle — find the tool, secure the mechanism — never by rolling dice. Stats insert a layer between player and world; dice make outcomes arbitrary.
+
 ## Suggested build order
 
 1. **Premise** — one paragraph: world, what's wrong, what the player wants.

@@ -15,6 +15,33 @@ A good first test isn't “how many verbs work?” It's “what did the reader n
 | **Expand or polish** | Play the existing opening/affected district first. Capture one promising command the current story wastes, and a good moment the change must preserve. | A before/after transcript demonstrates a new inference, changed possibility or earned reaction. Old routes, choices and nearby defaults still work. Don't generate a new design dossier. |
 | **Independent review** | Give an unspoiled player only the build, invocation and intended audience. Freeze their commands, interpretation and stalls **before** showing intent or solutions. | Distinguish what worked unaided, what required a hint, and what wasn't reached. A source-informed replay is useful but isn't blind. Use [quality-assurance](../quality-assurance/SKILL.md) for a release. |
 
+## Prose discipline: Zork-scale descriptions, not walls of text
+
+Read and enforce [Zork prose metrics](references/zork-prose-metrics.md) on every room, object and NPC description. The core rules:
+
+1. **Room descriptions: 20–35 words for a standard room.** Transit rooms can be 10–20. Only a deliberate vista gets 40–70. Never exceed 70.
+2. **The Chekhov's Detail rule.** If you mention a damp wall, the dampness must serve gameplay — a puzzle, a warning, a navigation hint. Atmosphere that serves no purpose is filler. Cut it.
+3. **Navigation is 35–45% of every room description.** Exits are described through the world ("a path leads north"), never as compass listings. Every passable exit must be mentioned. Blocked exits get reasons.
+4. **Objects describe themselves.** Room text covers architecture and exits. Portable and focal objects carry their own FDESC/LDESC. This prevents stale descriptions after the object moves.
+5. **Every adjective in an item description hints at function.** "Flaming" means it's a light source. "Fragile" means don't drop it. "Heavy" means it affects carry capacity. No decorative adjectives.
+6. **NPCs are described by action and equipment, not appearance.** What are they doing? What are they holding? What's their threat? 12–25 words.
+
+### No stats. No dice. No exceptions.
+
+- **No stats:** No FASERIP, no STR/DEX, no HP/Karma, no character sheet. We have one character and the player knows what they can do. If the player tries to lift a tram, write "it barely moves" — no numbers.
+- **No dice:** No RANDOM for puzzle outcomes, no d100, no skill checks. Rescue a person by solving a puzzle — find the right tool, secure the mechanism. Never roll dice. Dice make outcomes arbitrary; puzzles make outcomes satisfying.
+- **No stat display:** No status-line stats, no character sheet view. Score and location are enough.
+
+**Why:** Stats insert a layer between player and world. The player should think "can I pry this open with the crowbar?" not "is my STR high enough?" Zork never had stats. Beyond Zork's stats were its most criticized feature. Dice turn player reasoning into luck — a puzzle failed by bad luck is infuriating, a puzzle solved by luck is forgettable.
+
+### Navigation depth
+
+Rooms must offer spatial exploration, not just cardinal-direction exits. A bridge should let you walk along it, look behind the tram, go under the span, access the embankment. A building has multiple sides. A clearing has paths into the woods. If a room has only one exit and nothing interesting to do, it's a dead end without purpose — merge it or give it a reason to exist.
+
+Opening scenes especially must be multi-directional. Zork I opens at a house you can walk around (West → North → East → South → West). A Meridian opening should let you explore the bridge, not just interact with the tram.
+
+Target: **2–4 exits for most rooms, up to 6 for hubs.** A single-exit room needs a strong reason (treasure vault, final puzzle, dramatic dead end).
+
 ## Build one connected moment
 
 1. **Make a promise in the room.** An oddly worn latch suggests a hand; a person keeping a hand on it suggests a motive. Name the places a player can go and the objects they can actually address. Leave the discovery for the action that earns it. Listen to the verbs the scene suggests, including to someone who hasn't learned your vocabulary.
@@ -72,7 +99,7 @@ after a visible consequence. Read the [conductor and conversation audit](../../.
 before turning every memorable speaker into a menu. Try the player's exact
 question, a different topic, an irrelevant topic and a return visit.
 
-Honor explicit room/object targets as scope floors, never as an artistic score. Walk the required map; sample its side streets as a curious non-completionist. Repeated layouts, interchangeable clue pedestals or renamed four-step switches are reasons to revise, not to add more. Identify what would be lost if a district were cut. Borrow **relationships**, not Infocom prose, puzzles, or compulsory systems. No automatic stats, combat, random maps, NPC timers or new rulesets. Use the shared Zork runtime and keep mechanics inside the book. Use the
+Honor explicit room/object targets as scope floors, never as an artistic score. Walk the required map; sample its side streets as a curious non-completionist. Repeated layouts, interchangeable clue pedestals or renamed four-step switches are reasons to revise, not to add more. Identify what would be lost if a district were cut. Borrow **relationships**, not Infocom prose, puzzles, or compulsory systems. **No stats, no dice, no RANDOM for puzzle outcomes** — see the [prose discipline rules](#prose-discipline-zork-scale-descriptions-not-walls-of-text) and [Zork prose metrics](references/zork-prose-metrics.md). Use the shared Zork runtime and keep mechanics inside the book. Use the
 Zork I layout for ordinary books: title entry, `dungeon.zil` (rooms and
 objects), `actions.zil` (state and routines). Meridian uses the Beyond
 Zork roles: `places.zil`, `things.zil`, `rarities.zil`, `people.zil`,

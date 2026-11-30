@@ -36,7 +36,6 @@
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
  <TELL "You steady " THE ,TRAM " and pass the passengers down, one by one, to " THE ,CREW "'s net. The last of them, a boy in a yellow raincoat, holds your hand until both his boots are on the ground. Then he taps your glove twice." CR>
  <TELL "The way " DIR ,P?EAST " to " THE ,STATION " is open." CR>
- <COND (<NOT <0? ,LAST-ROLL>> <TELL "(Karma +10.)" CR>)>
  <RTRUE>>
 
 <ROUTINE MSG-CONSOLE-WIN ()

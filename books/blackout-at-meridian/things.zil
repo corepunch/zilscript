@@ -535,10 +535,10 @@
               (T <MSG-TRAM-TRY-RESCUE>)>)
        (<VERB? RPG-RESCUE PULL MOVE RAISE>
         <COND (,RESCUED <MSG-TRAM-RESCUE-RESCUED>)
-              (<OR <MD-STRAP-TAUT?> <HERO-RESCUE-CHECK>>
-               <SETG RESCUED T> <GAIN ,HERO ,A-KARMA 10>
+              (<MD-STRAP-TAUT?>
+               <SETG RESCUED T>
                <MSG-TRAM-RESCUED-NOW>)
-              (T <MSG-TRAM-RESCUE-FAILED> <HERO-HURT 5>)>
+              (T <TELL "The tram swings too wildly to reach the passengers. Secure it to the rails first." CR>)>
         <RTRUE>)>>
 
 <ROUTINE RAILS-F ()
@@ -609,15 +609,15 @@
               (,MD-RELAY
                <TELL "The relay is waiting for the city's clearance. The river stairs are west from the bridge." CR>
                <MD-CITY-HELP>)
-              (<OR ,DISABLED <SET DISTRACTED <MD-DRONE-WATCHING-WALL?>> <HERO-CHECK-REASON>>
+              (<OR ,DISABLED <SET DISTRACTED <MD-DRONE-WATCHING-WALL?>>>
                <COND (.DISTRACTED
                       <TELL "You reach the lever while the drone searches the wall. As the bypass takes over, it folds its rotors and settles to the floor without a shot" ,PERIOD>)>
-               <SETG DISABLED T> <SET-STAT ,DRONE-STATS ,A-HEALTH 0> <GAIN ,HERO ,A-KARMA 20>
+               <SETG DISABLED T>
                <SETG MD-RELAY T>
                <TELL "The console wakes. The guard's last order was to hold the relay until the streets were clear. The crews need to clear both district feeds before the city can take power. The rescue crew opens the river stairs west from the bridge." CR>
-               <COND (<NOT <0? ,LAST-ROLL>> <TELL "(Karma +20.)" CR>)>
                <RTRUE>)
-              (T <MSG-CONSOLE-COUNTER> <HERO-HURT 10>)>
+              (T <TELL "The drone blocks your hand. Its stun beam flares and you stagger back." CR>
+                 <WALK-TO-BRIDGE>)>
         <RTRUE>)>>
 
 <ROUTINE KIT-F ()
@@ -632,11 +632,8 @@
        (<VERB? RPG-ATTACK> <MSG-KIT-ATTACK>)
        (<VERB? RPG-POWER USE>
         <COND (,BOOSTED <MSG-KIT-POWER-BOOSTED>)
-              (<NOT <L? <STAT ,HERO ,A-HEALTH> <MAX-STAT ,HERO ,A-HEALTH>>> <MSG-KIT-UNHURT>)
-              (<SPEND ,HERO ,A-KARMA 10>
-               <SETG BOOSTED T>
-               <MSG-KIT-USED <GAIN ,HERO ,A-HEALTH 20> <STAT ,HERO ,A-HEALTH> <MAX-STAT ,HERO ,A-HEALTH> <STAT ,HERO ,A-KARMA>>)
-              (T <MSG-KIT-NO-KARMA <STAT ,HERO ,A-KARMA>>)>
+              (T <SETG BOOSTED T>
+                 <TELL "You crack the kit open and press the patch to your ribs. The sting fades and your hands stop shaking." CR>)>
         <RTRUE>)>>
 
 <ROUTINE RAIN-F ()
@@ -1025,9 +1022,6 @@
 <ROUTINE MSG-TRAM-RESCUE-RESCUED ()
  <TELL "Everyone is already safe." CR>>
 
-<ROUTINE MSG-TRAM-RESCUE-FAILED ()
- <TELL "The cable slips and the carriage lurches. A passenger cries out; you take a hit, but the crew braces its net below. You can try again, or steady the tram with the orange strap first.">>
-
 <ROUTINE MSG-RAILS-EXAMINE ()
  <TELL "The steel rails are bent outward where the carriage went through. Beyond the gap there is only rain and the river." CR>>
 
@@ -1087,9 +1081,6 @@
 <ROUTINE MSG-CONSOLE-ATTACK ()
  <TELL "Smash the console and the city stays dark for weeks. The lever will do." CR>>
 
-<ROUTINE MSG-CONSOLE-COUNTER ()
- <TELL "The drone's beam catches you before you reach the lever.">>
-
 <ROUTINE MSG-KIT-EXAMINE-BOOSTED ()
  <TELL "The kit hangs open and empty." CR>>
 
@@ -1110,12 +1101,6 @@
 
 <ROUTINE MSG-KIT-UNHURT ()
  <TELL "You are unhurt. Keep the kit for when you need it." CR>>
-
-<ROUTINE MSG-KIT-USED (GAINED HEALTH MAX KARMA)
- <TELL "You crack the kit open and press the patch to your ribs. You recover " N .GAINED " Health. (Health " N .HEALTH " of " N .MAX ", Karma " N .KARMA ".)" CR>>
-
-<ROUTINE MSG-KIT-NO-KARMA (KARMA)
- <TELL "Activating the kit takes 10 Karma, and you have " N .KARMA "." CR>>
 
 <ROUTINE MSG-RAIN-BRIDGE ()
  <TELL "The rain comes sideways across the bridge, cold enough to sting." CR>>
