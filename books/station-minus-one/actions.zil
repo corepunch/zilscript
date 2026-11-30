@@ -2,6 +2,47 @@
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX LISTEN = V-STATION-LISTEN>
 <SYNTAX SMELL = V-STATION-SMELL>
+<SYNTAX HINT = V-HINTS>
+<SYNONYM HINT HINTS HELP>
+
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
+
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+    <COND (<EQUAL? ,HINT-KEY .KEY>
+           <COND (<L? ,HINT-LEVEL 4>
+                  <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
+          (T
+           <SETG HINT-KEY .KEY>
+           <SETG HINT-LEVEL 1>)>
+    <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
+          (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
+          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
+          (T <TELL .COMMAND CR>)>
+    <RTRUE>>
+
+<ROUTINE V-HINTS ()
+ <COND (<NOT ,LOOP-OBSERVED>
+        <COND (<NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>
+               <SHOW-HINT 1
+                "The gauge has no reference weight. It cannot measure what is on the track."
+                "The staff room was used for routine checks before the station closed."
+                "Find the ceramic test puck and seat it in the receiver cradle."
+                "PUT PUCK IN CRADLE">)
+              (T
+               <SHOW-HINT 2
+                "The cradle holds a reference weight. The gauge is ready."
+                "The calibration stud beside the cradle runs the comparison."
+                "Press the stud to weigh whatever is on the track."
+                "PUSH STUD">)>)
+       (<EQUAL? ,STATION-END 0>
+        <SHOW-HINT 3
+         "The gauge has proved something real is on the track. The platform controls are live."
+         "One switch brings the train in. The other holds it where it is."
+         "Choose the rescue switch or the quarantine latch on the platform post."
+         "PUSH RESCUE SWITCH or PUSH QUARANTINE LATCH">)
+       (T <TELL "The station has made its decision." CR>)>>
+
 <GLOBAL LOOP-OBSERVED <>>
 
 <ROUTINE V-STATION-LISTEN ()
@@ -169,7 +210,7 @@
         (T <TELL " The needle rests at zero." CR>)>)
        (<VERB? PUSH>
         <COND (<NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>
-               <TELL "EMPTY REFERENCE, says the little window over the stud. The gauge has nothing to measure against; you need to seat a ceramic puck in the cradle first." CR>)
+               <TELL "EMPTY REFERENCE, says the little window over the stud. The gauge has nothing to measure against; the cradle is empty." CR>)
               (,LOOP-OBSERVED
                <TELL "Again the needle climbs to a train's weight, and again it wavers as someone aboard shifts from one foot to the other." CR>)
               (T <SETG LOOP-OBSERVED T>
@@ -281,7 +322,7 @@
   <COND (,LOOP-OBSERVED
          <TELL "You still can't see it. But the gauge has weighed it: a whole train, with someone aboard, standing just beyond the edge of the platform, waiting for a signal." CR>)
         (T
-         <TELL "There is no train in sight, only the warmth on the track and the bell's call. An echo on the rail would look just the same. The instruments in the gauge room could tell you whether anything is really there." CR>)>)
+         <TELL "There is no train in sight, only the warmth on the track and the bell's call. An echo on the rail would look just the same." CR>)>)
        (<VERB? LISTEN>
   <PERFORM ,V?LISTEN ,PLATFORM-TRACK>
   <RTRUE>)
@@ -299,7 +340,7 @@
 
 <ROUTINE STATION-END-POSSIBLE ()
  <COND (,LOOP-OBSERVED <RTRUE>)
-       (T <TELL "Your hand stops short. An empty reflection on the rail would look exactly like a train arriving. Run the comparison in the gauge room before you decide what to do with this train." CR> <RFALSE>)>>
+       (T <TELL "Your hand stops short. An empty reflection on the rail would look exactly like a train arriving. Nothing has told you yet whether this train is real." CR> <RFALSE>)>>
 
 <ROUTINE RESCUE-SWITCH-F ()
  <COND (<VERB? EXAMINE>
@@ -376,7 +417,7 @@
 
 <ROUTINE SN-DO-BYPASS ()
  <COND (<NOT ,SN-DRAINED>
-        <TELL "Water pins it against the frame. The sump on the suspended rail walk must be drained first." CR>)
+        <TELL "Water pins it against the frame. The sump on the rail walk is still full." CR>)
        (,SN-BYPASS-OPEN <TELL "The bypass hatch is already open; the dry cut is safe on either side." CR>)
        (T <SETG SN-BYPASS-OPEN T>
         <TELL "You lift the hatch until its tongue catches. That opens a short path northwest to the Freight Ramp without crossing the ice bridge." CR>)>>
@@ -387,7 +428,7 @@
         <TELL "You slip the tie and lift the louver. The waiting room begins to warm without a cloud over the track. If anyone comes through tonight, the first thing they feel need not be more cold." CR>)>>
 
 <ROUTINE SN-DO-NAMES ()
- <COND (<NOT ,SN-NELLA-READ> <TELL "A named report needs a witness record, not just a voice across the rail. The exhibit tag in the archive identifies her." CR>)
+ <COND (<NOT ,SN-NELLA-READ> <TELL "A named report needs a witness record, not just a voice across the rail." CR>)
        (,SN-NAMED <TELL "The name already shows in both copies. Turning it farther would call her a mechanical copy." CR>)
        (T <SETG SN-NAMED T>
         <TELL "You turn the wheel to NAMED PASSENGER REPORT. The two current entries are clipped together instead of the first being laid across the second. Whatever happens at the berth, the station will carry Nella Vale's name." CR>)>>
@@ -396,7 +437,7 @@
  <COND (<NOT ,LOOP-OBSERVED>
         <TELL "The handle is weighted to stay still until the gauge verifies a real train. Otherwise the old circuit could let an echo call itself." CR>)
        (<NOT ,SN-ISOLATED>
-        <TELL "The outer pickup would bounce the call straight back. Turn the contact screw at Signal Valve first." CR>)
+        <TELL "The outer pickup would bounce the call straight back. The old line is not isolated." CR>)
        (,SN-CALLED <TELL "The old call is out. If someone is there, you can answer independently at the far end of the signal walk." CR>)
        (T <SETG SN-CALLED T> <FCLEAR ,SN-NELLA-VOICE ,INVISIBLE>
         <TELL "The handle swings all the way to the tunnel. A low note goes away. It comes back at a different strength, followed by the sound a child makes into cupped hands." CR CR
@@ -651,7 +692,7 @@
                <TELL "The two clips are for the two ends of one call ticket, not for loose exhibits." CR>)
               (<NOT <HELD? ,PRSO>> <TELL "You need the ticket in hand to feed both ends under the clips." CR>)
               (<NOT ,SN-TICKET-DATED>
-               <TELL "The departure clip says YESTERDAY. The receipt clip says TODAY. Neither grips an unmarked flap. The date press is west of here." CR>)
+               <TELL "The departure clip says YESTERDAY. The receipt clip says TODAY. Neither grips an unmarked flap." CR>)
               (T <MOVE ,PRSO ,SN-LEDGER-PROP>
                  <TELL "You slide one end under each clip. On the left the stop was refused yesterday. On the right the request arrived today. You can read both without having to cross either out." CR>)>)
        (<EQUAL? ,PRSI ,SN-LEDGER-PROP> <RFALSE>)
@@ -1581,7 +1622,7 @@
                <ENABLE <QUEUE I-SN-BRICK-TEMPERATURE 2>>
                <TELL "You slide the brick onto the hob. A thin line of moisture appears at its feet." CR>)
               (<EQUAL? ,PRSO ,SN-WARM-SLEEVE>
-               <TELL "The pipe is hot enough to singe flannel. Heat the brick first, then slip the cloth over it." CR>)
+               <TELL "The pipe is hot enough to singe flannel. The cloth would only scorch on the bare hob." CR>)
               (T <TELL "The tiny hob was made to hold the brick up clear of the pipe." CR>)>)
        (<EQUAL? ,PRSI ,SN-WARM-HOB> <RFALSE>)
        (<VERB? EXAMINE RUB>
@@ -2182,7 +2223,7 @@
               (T <TELL "Beneath the grey surface the plate wavers like a wrist in poor light. There is no safe place to put your weight yet." CR>)>)
        (<VERB? CROSS>
         <COND (,SN-CISTERN-DRAINED <DO-WALK ,P?UP> <RTRUE>)
-              (T <TELL "The plate goes under the water before your foot reaches its next rib. Try letting the drain run first." CR>)>)>>
+              (T <TELL "The plate goes under the water before your foot reaches its next rib. The sump is still full." CR>)>)>>
 
 <ROUTINE SN-CISTERN-PEGS-F ()
  <COND (<VERB? EXAMINE RUB>
@@ -2422,7 +2463,7 @@
                <TELL "Close enough to see the weave, not close enough to put a hand on it. The drawbar is in the way." CR>)
               (<VERB? LISTEN SMELL>
                <TELL "Nothing from the cloth itself. The iron above it smells of old rain." CR>)
-              (T <TELL "You would have to put your wrist under the drawbar. Take its weight from the outside first." CR>)>)>>
+              (T <TELL "You would have to put your wrist under the drawbar. The weight is too much to hold from inside." CR>)>)>>
 
 <ROUTINE SN-BOGIE-LIFT ()
  <COND (,SN-BOGIE-HIGH <TELL "The pawl already has it." CR>)

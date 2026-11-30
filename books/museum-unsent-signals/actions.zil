@@ -8,6 +8,51 @@
 <SYNTAX PLAY OBJECT = V-MUSEUM-PLAY>
 <SYNTAX SHOW OBJECT (HELD HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
 <SYNTAX LISTEN = V-MUSEUM-LISTEN>
+<SYNTAX HINT = V-HINTS>
+<SYNONYM HINT HINTS HELP>
+
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
+
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+    <COND (<EQUAL? ,HINT-KEY .KEY>
+           <COND (<L? ,HINT-LEVEL 4>
+                  <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
+          (T
+           <SETG HINT-KEY .KEY>
+           <SETG HINT-LEVEL 1>)>
+    <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
+          (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
+          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
+          (T <TELL .COMMAND CR>)>
+    <RTRUE>>
+
+<ROUTINE V-HINTS ()
+ <COND (<NOT ,LENS-READ>
+        <SHOW-HINT 1
+         "Something in Dead Letters catches the light only at a certain angle."
+         "The inspection lens has never been tilted toward the ceiling."
+         "Tilt the brass lens to read the scratched instruction on its glass."
+         "TILT LENS">)
+       (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
+        <SHOW-HINT 2
+         "The wooden spool has a private address. It needs to speak."
+         "The signal booth has a reading basin for playback."
+         "Set the spool into the basin to prepare it."
+         "PUT SPOOL IN BASIN">)
+       (<NOT ,SIGNAL-HEARD>
+        <SHOW-HINT 3
+         "Someone's voice is waiting on this tape."
+         "The audition stud beside the basin controls playback."
+         "Press the stud to hear the recorded message."
+         "PRESS STUD">)
+       (<ROUTE-ARMED?>
+        <SHOW-HINT 4
+         "Two sending keys are lit. Neither will send her voice."
+         "The return key answers one person. The memorial key shares silence with the room."
+         "Press whichever key matches what you believe she intended."
+         "PRESS RETURN KEY or PRESS MEMORIAL KEY">)
+       (T <TELL "The museum has told you everything it can tonight." CR>)>>
 
 <GLOBAL LENS-READ <>>
 <GLOBAL SIGNAL-HEARD <>>
@@ -189,7 +234,7 @@
   <TELL "A round brass button beside the basin. Pressing it plays whatever is in the basin through a small speaker here in the booth. Nothing you hear this way leaves the room." CR>)
        (<VERB? PUSH>
         <COND (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
-               <TELL "The speaker clicks once and goes quiet. Load the wooden spool into the basin first." CR>)
+               <TELL "The speaker clicks once and goes quiet. The basin is empty." CR>)
               (<NOT ,LENS-READ>
                <TELL "A woman's voice says, “I made it.” Then comes a long silence, and the spool runs out. The small address indicator on the desk blinks and asks for the kind of address: public or private? You can't tell yet. The relay staff must have marked their spools somehow; the inspection lens in Dead Letters might show more if you tilt it toward the light." CR>)
               (,SIGNAL-HEARD
@@ -219,7 +264,7 @@
 
 <ROUTINE ROUTING-READY ()
  <COND (<ROUTE-ARMED?> <RTRUE>)
-       (T <TELL "The keys stay dark. The booth won't send anything until you know who this message was for. Find out what the cut marks on the spool mean, then play the loaded spool here with " THE ,AUDITION-STUD ,PERIOD> <RFALSE>)>>
+       (T <TELL "The keys stay dark. The address register has nothing to route." CR> <RFALSE>)>>
 
 <ROUTINE RETURN-KEY-F ()
  <COND (<VERB? EXAMINE READ>
@@ -390,7 +435,7 @@
 <ROUTINE MS-VERIFICATION-BELL-F ()
  <COND (<VERB? EXAMINE> <TELL "Instead of a clapper, a magnetic pin holds a narrow gap above its inner edge." CR>)
        (<VERB? KNOCK>
-        <COND (<NOT ,MS-RETURN-LOOP> <TELL "The bell gives one flat note. Fit the practice lead into the return socket in Circuit Bay; the test requires a return path." CR>)
+        <COND (<NOT ,MS-RETURN-LOOP> <TELL "The bell gives one flat note. There is no return path in the circuit." CR>)
               (,MS-RETURN-DONE <TELL "One note goes out. The note that comes back is shorter. The bell confirms a reply need not copy the message." CR>)
               (T <SETG MS-RETURN-DONE T> <TELL "One note goes out. The note that comes back is shorter. The bell confirms a reply need not copy the message." CR>)>)
        (<VERB? LISTEN> <TELL "A knock might make this bell speak, but only a working return loop can make the tone repeat at a distance." CR>)
@@ -446,12 +491,12 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-MASK-FRAME>> <TELL "You leave the mask frame in its place. The frame sits upside down so its face can drop into place without pushing the paper aside." CR>)>>
 
 <ROUTINE MS-EXPIRY-LEVER-F ()
- <COND (<VERB? EXAMINE> <COND (,MS-STORE-DONE <TELL "The clear cover holds the practice slip. Its catalogue column is still blank." CR>) (T <TELL "The lever will set the slip aside without destroying it, provided you have read the distinction on " THE ,MS-DISPOSAL-LIST ,PERIOD>)>)
+ <COND (<VERB? EXAMINE> <COND (,MS-STORE-DONE <TELL "The clear cover holds the practice slip. Its catalogue column is still blank." CR>) (T <TELL "The lever is stiff. The slip still lies on the open tray." CR>)>)
        (<VERB? MOVE>
-        <COND (<NOT <AND ,MS-STORE-CHECK ,MS-STORE-MASK>> <TELL "You leave the slip where it is. Read the disposal list and lower the mask frame before you pull " THE ,MS-EXPIRY-LEVER ,PERIOD>)
+        <COND (<NOT <AND ,MS-STORE-CHECK ,MS-STORE-MASK>> <TELL "You leave the slip where it is. The tray is not ready." CR>)
               (,MS-STORE-DONE <TELL "The clear cover holds the practice slip. Its catalogue column is still blank." CR>)
               (T <SETG MS-STORE-DONE T> <TELL "The lever drops. The unnumbered slip lies under a transparent cover: still present, no longer a public entry." CR>)>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-EXPIRY-LEVER>> <TELL "You leave the expiry lever in its place. The lever will set the slip aside without destroying it, provided you have read the distinction on " THE ,MS-DISPOSAL-LIST ,PERIOD>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-EXPIRY-LEVER>> <TELL "You leave the expiry lever in its place. The lever is stiff. The slip still lies on the open tray." CR>)>>
 
 <ROUTINE MS-TWO-WAY-SHELF-F ()
  <COND (<VERB? EXAMINE> <TELL "One edge is rubbed by hands taking things off. The other is rubbed by hands putting them back." CR>)
@@ -481,7 +526,7 @@
 <ROUTINE MS-DRY-REED-F ()
  <COND (<VERB? EXAMINE> <TELL "It can measure a one-second dry interval without sending speech. Its lower pin only swings free with the public feed isolated." CR>)
        (<VERB? KNOCK>
-        <COND (<NOT ,MS-DOME-FEED> <TELL "The reed’s lower pin is stuck while the public feed is live. First lower the feed switch on the Wire Stair." CR>)
+        <COND (<NOT ,MS-DOME-FEED> <TELL "The reed’s lower pin is stuck while the public feed is live." CR>)
               (,MS-DOME-REED <TELL "Your knock sets the reed swinging; it ends without making the cone speak. That counts as a test, not as a message." CR>)
               (T <SETG MS-DOME-REED T> <TELL "Your knock sets the reed swinging; it ends without making the cone speak. That counts as a test, not as a message." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-DRY-REED>> <TELL "You leave the dry reed in its place. It can measure a one-second dry interval without sending speech. Its lower pin only swings free with the public feed isolated." CR>)>>
@@ -510,12 +555,12 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-THICK-STRAP>> <TELL "You leave the thick strap in its place. It is cut from a strip originally used to hold a door open for a line of people." CR>)>>
 
 <ROUTINE MS-ISOLATION-STUD-F ()
- <COND (<VERB? EXAMINE> <COND (,MS-DOME-DONE <TELL "One pale circle records a proven interval. The city heard no test." CR>) (T <TELL "It marks an interval without broadcasting it. Lower the feed switch and test the reed before you press it." CR>)>)
+ <COND (<VERB? EXAMINE> <COND (,MS-DOME-DONE <TELL "One pale circle records a proven interval. The city heard no test." CR>) (T <TELL "It marks an interval without broadcasting it. The stud is dark." CR>)>)
        (<VERB? PUSH>
-        <COND (<NOT <AND ,MS-DOME-FEED ,MS-DOME-REED>> <TELL "The stud doesn’t register: isolate the feed at Wire Stair and then knock on the dry reed in the Sound Cage." CR>)
+        <COND (<NOT <AND ,MS-DOME-FEED ,MS-DOME-REED>> <TELL "The stud does not register. The feed is still live and the reed has not been tested." CR>)
               (,MS-DOME-DONE <TELL "One pale circle records a proven interval. The city heard no test." CR>)
               (T <SETG MS-DOME-DONE T> <TELL "One white circle expands and contracts without being heard. Nobody out in the city had to be woken to prove this circuit works." CR>)>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-ISOLATION-STUD>> <TELL "You leave the isolation stud in its place. It marks an interval without broadcasting it. Lower the feed switch and test the reed before you press it." CR>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-ISOLATION-STUD>> <TELL "You leave the isolation stud in its place. It marks an interval without broadcasting it. The stud is dark." CR>)>>
 
 <ROUTINE MS-SILENCE-COUNTER-F ()
  <COND (<VERB? EXAMINE> <TELL "The scale runs from ONE PERSON to ROOMFUL. There is no setting for everyone." CR>)
@@ -588,7 +633,7 @@
 <ROUTINE MS-RELEASE-CATCH-F ()
  <COND (<VERB? EXAMINE> <TELL "With the hand prism in the holder, the catch releases the screen to project the training difference and no address." CR>)
        (<VERB? MOVE>
-        <COND (<NOT ,MS-SHOP-GLASS> <TELL "The shutter goes up and only shows a square of blank brass. Set the hand prism into its holder in Pattern Well first." CR>)
+        <COND (<NOT ,MS-SHOP-GLASS> <TELL "The shutter goes up and only shows a square of blank brass. The holder in Pattern Well is empty." CR>)
               (,MS-SHOP-DONE <TELL "The lamp throws two small spots onto the work surface. One is a little lower than the other. A hand could cover either one without changing its mate." CR>)
               (T <SETG MS-SHOP-DONE T> <TELL "The lamp throws two small spots onto the work surface. One is a little lower than the other. A hand could cover either one without changing its mate." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-RELEASE-CATCH>> <TELL "You leave the release catch in its place. With the hand prism in the holder, the catch releases the screen to project the training difference and no address." CR>)>>
@@ -656,7 +701,7 @@
 <ROUTINE MS-DISPATCH-SHUTTER-F ()
  <COND (<VERB? EXAMINE> <COND (,MS-TRANSIT-DONE <TELL "There is an arrival reading and an empty seat beside it. The display does not flash an error." CR>) (T <TELL "The note on the back says not to approve a name. It asks for the dial to be set to the recorded arrival instead." CR>)>)
        (<VERB? OPEN>
-        <COND (<NOT ,MS-TRANSIT-DIAL> <TELL "The display has no arrival to show. Read the timetable and set the arrival dial on the Transit Clock before opening the shutter." CR>)
+        <COND (<NOT ,MS-TRANSIT-DIAL> <TELL "The display has no arrival to show. The dial on the Transit Clock stands at its rest position." CR>)
               (,MS-TRANSIT-DONE <TELL "There is an arrival reading and an empty seat beside it. The display does not flash an error." CR>)
               (T <FSET ,MS-DISPATCH-SHUTTER ,OPENBIT> <SETG MS-TRANSIT-DONE T> <TELL "The open shutter shows the arrival time and a narrow blank beside it. For once the blank is not treated as an error." CR>)>)
        (<VERB? CLOSE>
@@ -680,7 +725,7 @@
        (<VERB? CLOSE>
         <COND (,MS-ROOF-DIM <TELL "You close it down to a slit. The steps stay legible, but the light stops looking out for someone." CR>)
               (T <SETG MS-ROOF-DIM T> <FCLEAR ,MS-LAMP-HOOD ,OPENBIT> <TELL "You close it down to a slit. The steps stay legible, but the light stops looking out for someone." CR>)>)
-       (<VERB? OPEN> <FSET ,MS-LAMP-HOOD ,OPENBIT> <SETG MS-ROOF-DIM <>> <TELL "The broad beam lights the opposite stairs. Leave the hood down if you want to end the watch quietly." CR>)
+       (<VERB? OPEN> <FSET ,MS-LAMP-HOOD ,OPENBIT> <SETG MS-ROOF-DIM <>> <TELL "The broad beam lights the opposite stairs and the rooms below." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-LAMP-HOOD>> <TELL "You leave the lamp hood in its place. It spreads just enough light for a single visitor without asking people in other rooms to look over." CR>)>>
 
 <ROUTINE MS-WEATHER-GLASS-F ()
@@ -722,12 +767,12 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-SLOTTED-JOURNAL>> <TELL "You leave the slotted journal in its place. Its last pages offer one column for what was checked and no column for whom it was checked on." CR>)>>
 
 <ROUTINE MS-WATCH-FLAG-F ()
- <COND (<VERB? EXAMINE> <COND (,MS-ROOF-DONE <TELL "On the dim side of the roof, the old sight line stays open. A person can wait without being watched." CR>) (T <TELL "Lowering it ends the watch without drawing attention, but the sideline must be visible and the lamp must be dimmed first." CR>)>)
+ <COND (<VERB? EXAMINE> <COND (,MS-ROOF-DONE <TELL "On the dim side of the roof, the old sight line stays open. A person can wait without being watched." CR>) (T <TELL "Lowering it ends the watch without drawing attention. The sideline is not yet visible and the lamp is still bright." CR>)>)
        (<VERB? LOWER>
-        <COND (<NOT <AND ,MS-ROOF-DIM ,MS-ROOF-SIGHT>> <TELL "The flag stays raised: see the sideline through the sight shutter and close the lamp hood until the steps are dim." CR>)
+        <COND (<NOT <AND ,MS-ROOF-DIM ,MS-ROOF-SIGHT>> <TELL "The flag stays raised. The sideline is hidden and the light from the hood still reaches the far stairs." CR>)
               (,MS-ROOF-DONE <TELL "On the dim side of the roof, the old sight line stays open. A person can wait without being watched." CR>)
               (T <SETG MS-ROOF-DONE T> <TELL "The watch flag slips out of sight. Anybody who was waiting without wanting the city to know can stay a little longer." CR>)>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-WATCH-FLAG>> <TELL "You leave the watch flag in its place. Lowering it ends the watch without drawing attention, but the sideline must be visible and the lamp must be dimmed first." CR>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-WATCH-FLAG>> <TELL "You leave the watch flag in its place. Lowering it ends the watch without drawing attention. The sideline is not yet visible and the lamp is still bright." CR>)>>
 
 <ROUTINE MS-PAINTED-BASELINE-F ()
  <COND (<VERB? EXAMINE> <TELL "The paint stops where it would have met a little peg for a flag." CR>)
@@ -1225,7 +1270,7 @@
 <ROUTINE MS-LOAN-CASE-F ()
  <COND (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
         <COND (<FSET? ,MS-LOAN-CASE ,OPENBIT>
-               <TELL "Blue ties hold a porcelain earcap in its wool. Close the hinged lid before sliding the case into the custody drawer." CR>)
+               <TELL "Blue ties hold a porcelain earcap in its wool. The lid stands open." CR>)
               (T <TELL "The lid is shut. A single brass stud on the underside will bear against the drawer. Nothing on the outside names the borrower." CR>)>)
        (<AND <EQUAL? ,PRSI ,MS-LOAN-CASE> <VERB? PUT PUT-ON>>
         <TELL "The wool is already cut for one earcap. There is no room to tuck another exhibit in without pulling its ties." CR>)
@@ -1248,7 +1293,7 @@
 
 <ROUTINE MS-CUSTODY-CONT ()
  <COND (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? OPEN>>
-        <TELL "The wall leaves no room to open the lid here. Lift the case out first; it has no lock." CR>
+        <TELL "The wall leaves no room for the lid to swing." CR>
         <RTRUE>)>>
 
 <ROUTINE MS-CUSTODY-DRAWER-F ()
@@ -1256,9 +1301,9 @@
         <COND (<NOT <EQUAL? ,PRSO ,MS-LOAN-CASE>>
                <TELL "The shaped rest will seat only the loan case. You keep hold of what you brought." CR>)
               (<NOT <HELD? ,MS-LOAN-CASE>>
-               <TELL "First take the loan case in both hands; it cannot go there on its own." CR>)
+               <TELL "The shaped rest is empty. The loan case is not in your hands." CR>)
               (<FSET? ,MS-LOAN-CASE ,OPENBIT>
-               <TELL "The open lid hits the wall. Shut the case before pushing it home." CR>)
+               <TELL "The open lid catches against the wall." CR>)
               (T <MOVE ,MS-LOAN-CASE ,MS-CUSTODY-DRAWER>
                  <TELL "The stud settles on the narrow rest. The little spring leaves its stop; you hear a plate turn on the other side of the wall." CR>)>)
        (<AND <EQUAL? ,PRSO ,MS-CUSTODY-DRAWER> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
@@ -1307,7 +1352,7 @@
  <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
         <TELL "The bars are close enough to catch the thick part of a thumb. Along the far wall a shaft leads east to the hand winch." CR> <RTRUE>)
        (<VERB? OPEN MOVE PUSH>
-        <TELL "The iron is fixed to the wall. You need to lower the ledge from the winch side, not prise the grille open." CR> <RTRUE>)
+        <TELL "The iron is fixed to the wall. The ledge drops from the other side of the shaft." CR> <RTRUE>)
        (<VERB? LISTEN>
         <COND (,MS-RUN-IN-FLIGHT <TELL "A soft ticking goes away from you, down the rails." CR>)
               (T <TELL "You can hear your own breathing between the bars." CR>)>
