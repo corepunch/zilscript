@@ -292,12 +292,12 @@
            <COND (<NOT ,KEY-FOUND>
                   <TELL "The heart mechanism is silent. Its keyhole is dark and empty. The workshop key is needed to bring it back to life." CR>)
                  (,KEY-WOUND
-                  <TELL "The heart is already turning. Its gears are moving -- but too slowly. Place companions beside the heart. Try PLACE TIN SOLDIER BESIDE HEART with a toy Pip is carrying." CR>)
+                  <TELL "The heart is already turning. Its gears are moving -- but too slowly. Something is missing." CR>)
                  (<NOT <IN? ,WORKSHOP-KEY ,WINNER>>
                   <TELL "Pip must be holding the workshop key to wind the heart." CR>)
                  (T
                   <TELL "Pip inserts the workshop key into the brass keyhole. It fits perfectly -- a click, then a deep shudder runs through the chamber. Gears begin to turn, slowly at first, then faster. The heart is beating." CR>
-                   <TELL "But something is still missing. The heart is turning, but it needs more than mechanical power to truly beat. It needs the love the toys carry -- the companions you have made along your journey. Each friend you have helped can lend their strength. Place each toy you are carrying beside the heart, for example PLACE TIN SOLDIER BESIDE HEART.">
+                   <TELL "But something is still missing. The heart is turning, but it needs more than mechanical power to truly beat. It needs the love the toys carry -- the companions Pip has made along the journey.">
                    ;"Name what Pip carries that can stand by the heart, so the
                      next step is in the prose and not only in the inventory."
                    <COND (<IN? ,TIN-SOLDIER ,WINNER>
@@ -2125,9 +2125,9 @@ coat, and the pages in his handwriting."
         <TELL "Pip pushes the loose end. It settles only after both bottom shoes are down." CR> <RTRUE>)>>
 
 <ROUTINE WT-CAST-SOCKET-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CAST-SOCKET> <TELL "Turn the slot sideways for the mule from the ledger. Its new leg will carry weight without crowding the old legs." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CAST-SOCKET> <TELL "The slot can be turned. A sideways opening would fit a different shape of leg." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-CAST-SOCKET>
-        <COND (<NOT ,WT-CHECKED-LEDGER-DONE> <TELL "Read the checked ledger. The measurements are in pencil beside the box, not stamped on the socket." CR> <RTRUE>)>
+        <COND (<NOT ,WT-CHECKED-LEDGER-DONE> <TELL "The measurements you need aren't stamped on the socket." CR> <RTRUE>)>
         <COND (,WT-CAST-SOCKET-DONE <TELL "It is already set. ">) (T <SETG WT-CAST-SOCKET-DONE T>)>
         <TELL "The socket turns just until it has a sideways slit bright enough to see through." CR> <RTRUE>)>>
 
@@ -2147,9 +2147,9 @@ coat, and the pages in his handwriting."
         <TELL "Pip feels a thick seam and runs a thumb around the free hinge space." CR> <RTRUE>)>>
 
 <ROUTINE WT-SHORT-JACK-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SHORT-JACK> <TELL "Use the sideways socket before lowering the jack. This isn't a crash test." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SHORT-JACK> <TELL "The jack lowers a heavy frame. One wrong step and the whole thing tips." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-SHORT-JACK>
-        <COND (<NOT ,WT-CAST-SOCKET-DONE> <TELL "Turn the socket to the sideways shape first, or the first step will be a fall." CR> <RTRUE>)>
+        <COND (<NOT ,WT-CAST-SOCKET-DONE> <TELL "The socket isn't ready for the weight. The jack would tip." CR> <RTRUE>)>
         <COND (,WT-SHORT-JACK-DONE <TELL "It is already set. ">) (T <SETG WT-SHORT-JACK-DONE T>)>
         <TELL "Pip eases the weight onto the replacement. The short hoof touches before the back of the jack touches the boards." CR> <RTRUE>)>>
 
@@ -2201,9 +2201,9 @@ coat, and the pages in his handwriting."
         <TELL "Pip rubs the square smooth enough that one loose strand comes off on his sleeve." CR> <RTRUE>)>>
 
 <ROUTINE WT-HIDDEN-PULLEY-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-HIDDEN-PULLEY> <TELL "Turn the curtain out of full light. The cast list says why the fox always needed this cue." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-HIDDEN-PULLEY> <TELL "The curtain runs on a hidden pulley. The old cast list mentions the fox needing a special cue." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-HIDDEN-PULLEY>
-        <COND (<NOT ,WT-NOTCHED-CAST-LIST-DONE> <TELL "Read the old cast list before changing the curtain. It explains which entrance the fox used." CR> <RTRUE>)>
+        <COND (<NOT ,WT-NOTCHED-CAST-LIST-DONE> <TELL "The curtain could move, but you don't know which entrance matters." CR> <RTRUE>)>
         <COND (,WT-HIDDEN-PULLEY-DONE <TELL "It is already set. ">) (T <SETG WT-HIDDEN-PULLEY-DONE T>)>
         <TELL "The red cloth runs across but leaves a little darkness backstage." CR> <RTRUE>)>>
 
@@ -2597,7 +2597,7 @@ coat, and the pages in his handwriting."
         <RTRUE>)
        (<VERB? PUSH>
         <COND (,WT-SPRING-CATCH-DONE <TELL "Pip gives the tin duck a fingertip's push. It follows the track and comes back by itself, still upright." CR>)
-              (T <TELL "The closed catch gives it a safe place to wait. Use the wheel mould before trying the track." CR>)>
+              (T <TELL "The closed catch gives it a safe place to wait. The duck has a missing wheel." CR>)>
         <RTRUE>)
        (<VERB? KNOCK> <TELL "A small hollow clonk. A wooden duck would answer more softly." CR> <RTRUE>)>>
 
@@ -3801,7 +3801,7 @@ coat, and the pages in his handwriting."
 
 <ROUTINE WT-WINDOW-TO-BENCH ()
  <COND (<WT-BENCH-RAISED?> <RETURN ,WT-PORTER-BENCH>)
-       (T <TELL "The near edge of the bench is well below the sill. Use the spare apron and the side door." CR> <RFALSE>)>>
+       (T <TELL "The near edge of the bench is well below the sill. There must be another way around." CR> <RFALSE>)>>
 
 <ROUTINE WT-BENCH-TO-REST ()
  <COND (<NOT <WT-BENCH-RAISED?>> <RETURN ,WT-GROUND-REST>)

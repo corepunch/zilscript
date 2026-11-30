@@ -796,7 +796,7 @@
 <ROUTINE BT-EMPTY-BINDING-F ()
  <COND (<VERB? EXAMINE> <COND (,BT-MEND-DONE <TELL "The loose stitch is braced with cloth and still makes room for a new sheet." CR>) (T <TELL "The bottom stitch is missing on purpose. A binding like this can still make room for one more sheet." CR>)>)
        (<VERB? OPEN>
-        <COND (<NOT ,BT-MEND-CLOTH> <TELL "The unstitched edge opens and slips. Fit the linen ribbon on the mending comb before you try again." CR>)
+        <COND (<NOT ,BT-MEND-CLOTH> <TELL "The unstitched edge opens and slips. The mending comb sits empty." CR>)
               (,BT-MEND-DONE <TELL "The loose stitch is braced with cloth and still makes room for a new sheet." CR>)
               (T <SETG BT-MEND-DONE T> <TELL "The empty binding opens as wide as your arms without wrinkling at the seam. It still closes if you want it to." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-EMPTY-BINDING>> <TELL "You leave the empty binding in its place. The bottom stitch is missing on purpose. A binding like this can still make room for one more sheet." CR>)>>

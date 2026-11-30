@@ -114,6 +114,51 @@ NPCs are described by what they're **doing** and what they **have**, not what th
 3. **Blocked exits get reasons.** "The door is boarded shut." "Storm-tossed trees block your way." "The hillside is too steep."
 4. **Rooms offer spatial depth.** A bridge should let you go behind, under, across, back. A building should have multiple sides. A single exit from an open area is boring and unrealistic.
 
+## No hand-holding — EXAMINE describes state, HINT gives guidance
+
+### The rule
+
+EXAMINE and TEXT responses describe what the player sees. They never tell the player what to do. The player types HINT when stuck — the game never volunteers solutions.
+
+**Wrong:** `"The ready lamp shines above the bypass lever. Pull the lever to restore power."`
+**Right:** `"The ready lamp shines above a single manual bypass lever. The district screens are dark."`
+
+**Wrong:** `"Read the boundary tablet before lifting the mask."`
+**Right:** `"The mask is heavier than it seems. The carved faces give no hint which end is meant to open."`
+
+### What Zork does
+
+Zork describes objects by physical state. The sword is "of great antiquity" — it doesn't say "take the sword to fight the troll." The dam has "a large wheel" and "a sluice gate" — it doesn't say "turn the wheel to open the gate." Failed actions describe what goes wrong ("The door is locked."), never prescribe solutions ("Find the key in the cellar.").
+
+### Categories
+
+| Text type | Rule | Example |
+| --- | --- | --- |
+| EXAMINE / TEXT | Describe state only | "A single manual bypass lever. The screens are dark." |
+| Failed action | Describe what goes wrong | "The tram swings too wildly to hold." |
+| Prerequisite gate | Describe the problem, not the solution | "The mask won't budge — something about the stone marks matters." |
+| NPC speech (in quotes) | Characters may give contextual hints | "Try the hooks," Jude says. |
+| Parser guidance | OK to tell player what they need | "You need to hold it first." |
+| In-world text (signs, notes) | OK — these are diegetic objects | A plaque reads: "Turn valve before opening." |
+
+### The HINT command
+
+Every book has a HINT command using the progressive 4-level SHOW-HINT pattern:
+
+1. **Attention** — what to notice ("The chained door is meant to be opened.")
+2. **Direction** — where to look ("The operating theater contains a cutting instrument.")
+3. **Action** — what to do in natural language ("Take the scalpel and use it on the chains.")
+4. **Command** — exact parser input ("ATTACK CHAINS WITH SCALPEL")
+
+Typing HINT repeatedly for the same puzzle advances through the levels. Moving to a new puzzle resets to level 1. The V-HINTS routine checks game state flags to determine which puzzle the player is currently stuck on.
+
+### Verification
+
+For each EXAMINE / TEXT response:
+- [ ] Does it describe state without giving instructions?
+- [ ] No "do X to Y", "try X", "use X to", "read X before" patterns?
+- [ ] If the player needs guidance, is it available through HINT?
+
 ## What must NOT be in an Elsewhere book
 
 ### No stats

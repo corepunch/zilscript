@@ -2592,7 +2592,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 
 <ROUTINE BLACKWOOD-SHOW-STATEMENT ()
 	<COND (<NOT <EQUAL? ,HERE ,CHAPEL>>
-		<TELL "Patient 189 looks past the statement toward the chapel. Try showing it at the altar, where Vale saw the patient." CR>)
+		<TELL "Patient 189 looks past the statement toward the chapel. Something about that place holds the patient's attention." CR>)
 	      (,BLACKWOOD-STATEMENT-SHOWN
 		<TELL "Patient 189 keeps one finger under the words 'go home'." CR>)
 	      (T
@@ -2851,7 +2851,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 <ROUTINE BH-SEALED-RECORDS-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "A proof is filed loose without its carrier. The slanted tear would match an old photograph." CR> <RTRUE>)
        (<VERB? SEARCH>
-        <COND (,BH-CORROBORATED <TELL "The film and vellum match. You have a second record of the return doorway." CR>) (<NOT ,BH-NEGATIVE> <TELL "The torn edge is only half an image. Open the negative drawer in the film stores to find the other half." CR>) (T <SETG BH-CORROBORATED T> <TELL "You bring the film proof up into the opening. The shadow in the return doorway belongs to the man who claimed to be on the discharge van." CR>)> <RTRUE>)>>
+        <COND (,BH-CORROBORATED <TELL "The film and vellum match. You have a second record of the return doorway." CR>) (<NOT ,BH-NEGATIVE> <TELL "The torn edge is only half an image. The other half must be filed somewhere." CR>) (T <SETG BH-CORROBORATED T> <TELL "You bring the film proof up into the opening. The shadow in the return doorway belongs to the man who claimed to be on the discharge van." CR>)> <RTRUE>)>>
 
 <ROUTINE BH-SUNDIAL-WALK-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The dial plate rotates on a small brass pin. There are no graduated hours." CR> <RTRUE>)
@@ -2886,7 +2886,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 <ROUTINE BH-NIGHT-SHELTER-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Most entries are only first names. The holes in the lower margin are meant for a release copy." CR> <RTRUE>)
        (<VERB? READ>
-        <COND (,BH-PUBLIC <TELL "Your copy is lodged where a visitor will see it before signing." CR>) (<NOT <AND ,BH-COPY ,BH-CORROBORATED>> <TELL "Vale wanted two independent records kept together. Use the tracing press with the departure tag and compare the film against the vellum sleeve before leaving a copy." CR>) (T <SETG BH-PUBLIC T> <TELL "After the last date the other names stop, but somebody has fitted two blank pages. You put the marked copy where people will see it, not behind a locked door." CR>)> <RTRUE>)>>
+        <COND (,BH-PUBLIC <TELL "Your copy is lodged where a visitor will see it before signing." CR>) (<NOT <AND ,BH-COPY ,BH-CORROBORATED>> <TELL "Vale wanted two independent records kept together. You don't have both yet." CR>) (T <SETG BH-PUBLIC T> <TELL "After the last date the other names stop, but somebody has fitted two blank pages. You put the marked copy where people will see it, not behind a locked door." CR>)> <RTRUE>)>>
 
 <ROUTINE BH-CHAPEL-PATH-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The knot is split so that one side can be opened without disturbing the other." CR> <RTRUE>)

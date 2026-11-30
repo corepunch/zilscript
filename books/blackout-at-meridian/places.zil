@@ -3,9 +3,9 @@
 ;"Bridge and relay station."
 <ROOM BRIDGE (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR MD-PASSENGER-TOPIC) (ACTION BRIDGE-F)
  (DESC "Meridian Bridge")
- (EAST TO RELAY IF RESCUED ELSE "Not while the passengers are hanging over the river. Rescue them first.")
+ (EAST TO RELAY IF RESCUED ELSE "The passengers are still hanging over the river.")
  (DOWN TO MD-FOIL-LANDING)
- (WEST TO MD-RIVER-STAIRS IF MD-RELAY ELSE "Ask the relay console to clear the river stairs first.")>
+ (WEST TO MD-RIVER-STAIRS IF MD-RELAY ELSE "The river stairs are sealed behind the relay lock.")>
 
 <ROOM RELAY (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR) (ACTION RELAY-F)
  (DESC "Relay Station")
@@ -28,7 +28,7 @@
  (ACTION MD-FLOOD-YARD-LOOK-F)
  (SOUTH TO MD-RIVER-STAIRS)
  (WEST TO MD-PUMP-STORE)
- (NORTH TO MD-FERRY-LANDING IF MD-PLATFORM ELSE "The platform is too low. Check the flood gauge and turn the yard wheel.")>
+ (NORTH TO MD-FERRY-LANDING IF MD-PLATFORM ELSE "The platform is too low to reach the ferry landing.")>
 
 <ROOM MD-PUMP-STORE (IN ROOMS) (DESC "Pump Store") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-PUMP-STORE-LOOK-F)
@@ -69,7 +69,7 @@
 <ROOM MD-AMBULANCE-BAY (IN ROOMS) (DESC "Ambulance Bay") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-BAY-LOOK-F)
  (SOUTH TO MD-TRIAGE)
- (NORTH TO MD-RECEIVING-RAMP IF MD-RAMP ELSE "The receiving ramp is down. Try the intercom or the hand pump.")
+ (NORTH TO MD-RECEIVING-RAMP IF MD-RAMP ELSE "The receiving ramp is down.")
  (EAST TO MD-X-RAIN-PORCH)>
 
 <ROOM MD-RECEIVING-RAMP (IN ROOMS) (DESC "Receiving Ramp") (FLAGS RLANDBIT ONBIT)
@@ -112,7 +112,7 @@
  (ACTION MD-COURT-LOOK-F)
  (SOUTH TO MD-MARKET-ARCADE)
  (WEST TO MD-TOOL-STALL)
- (NORTH TO MD-STOCK-PASSAGE IF MD-CART ELSE "The cart blocks the passage. Pull its brake when the crew or a chock holds the load.")>
+ (NORTH TO MD-STOCK-PASSAGE IF MD-CART ELSE "The cart blocks the passage.")>
 
 <ROOM MD-TOOL-STALL (IN ROOMS) (DESC "Tool Stall") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-TOOL-STALL-LOOK-F)
@@ -170,13 +170,13 @@
 <ROOM MD-LINE-WALK (IN ROOMS) (DESC "Line Walk") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-LINE-WALK-LOOK-F)
  (WEST TO MD-TRANSFER-HOUSE)
- (EAST TO MD-FEEDER-LANDING IF MD-LATCH ELSE "Lift the inspection latch after testing the transfer drum.")
+ (EAST TO MD-FEEDER-LANDING IF MD-LATCH ELSE "The inspection latch holds the feeder path shut.")
  (UP TO MD-X-COUNTER-LANDING IF MD-X-HEIGHTS-OPEN ELSE "The gate dog still holds the line-walk shortcut shut.")>
 
 <ROOM MD-FEEDER-LANDING (IN ROOMS) (DESC "Feeder Landing") (FLAGS RLANDBIT ONBIT)
  (ACTION MD-FEEDER-LOOK-F)
  (WEST TO MD-LINE-WALK)
- (DOWN TO RELAY IF MD-CLEAR ELSE "Send your clearance on the feeder handset to open the relay steps.")>
+ (DOWN TO RELAY IF MD-CLEAR ELSE "The relay steps are locked. The handset light blinks.")>
 
 ;"River route."
 <ROOM MD-X-TIDE-ARCADE (IN ROOMS)

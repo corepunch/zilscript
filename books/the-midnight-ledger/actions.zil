@@ -501,7 +501,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "It is not a clock. It indexes the wage-card faces for a wall tally; you need to know which face is current." CR>)
   (<VERB? TURN SPIN>
    <COND (,LDG-CREW-7-USED <TELL "Six hours are still showing on the wheel." CR>)
-         (<NOT ,LDG-CREW-2-USED> <TELL "The wheel indexes the active face of the wage card. Turn the card at the relief desk first." CR>)
+         (<NOT ,LDG-CREW-2-USED> <TELL "The wheel indexes the active face of the wage card, but the wrong face is showing." CR>)
          (T <SETG LDG-CREW-7-USED T> <TELL "The wheel brings up six withheld hours. The rule docks the whole shift, including the time the porter is held to give evidence." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-CREW-8-FIX-F ()
@@ -678,7 +678,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "A public copy is made with the day stamp while the original stays untarnished. There is a narrow setting for an acknowledged amendment." CR>)
   (<VERB? PUSH>
    <COND (,LDG-FILE-6-USED <TELL "The marks stand beside each other without hiding either." CR>)
-         (<NOT ,LDG-FILE-5-USED> <TELL "Tie the correction to the proper copy in the red thread room before stamping it." CR>)
+         (<NOT ,LDG-FILE-5-USED> <TELL "The correction has no reference to the proper copy yet." CR>)
          (T <SETG LDG-FILE-6-USED T> <TELL "You stamp the correction separately. Anyone reading it tomorrow can see both dates and whichever version gave rise to the accusation." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-FILE-7-FIX-F ()
@@ -700,7 +700,7 @@
   (<VERB? EXAMINE> <TELL "The addendum records who filed a correction and whether it came from proper custody. The original finding still has to be signed at the hearing." CR>)
   (<VERB? READ>
    <COND (,LDG-FILE-9-USED <TELL "The extra matter will not be confused with the finding of theft." CR>)
-         (<NOT ,LDG-FILE-6-USED> <TELL "A legitimate correction needs an authenticated entry, not just a thread. Press the clasp die in the binder's room." CR>)
+         (<NOT ,LDG-FILE-6-USED> <TELL "A legitimate correction needs an authenticated entry, not just a thread." CR>)
          (T <SETG LDG-FILE-9-USED T> <TELL "There is room to report that someone pressured a worker to accept the loss before the evidence was complete. Venn will enter it as a separate matter." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-FILE-9-LOOK (RARG)

@@ -128,7 +128,7 @@
                     <IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>>
                <TELL "Mina waits through the soft note. “Now we can go,” she says, and you hear every word." CR>)
               (T
-               <TELL "One low note, without the sharp aftersound. Try the bell by the curtain if you want Mina to hear it." CR>)>)
+               <TELL "One low note, without the sharp aftersound. Through the curtain, Mina tilts her head." CR>)>)
        (<AND <EQUAL? ,PRSO ,MD-PRACTICE-BELL> <VERB? LISTEN>>
         <TELL "Held still, the bell makes no sound. Ringing it will tell you what the rim does to the note." CR>)>>
 
@@ -137,7 +137,7 @@
  (FLAGS TAKEBIT) (SIZE 4) (ACTION MD-WILLOW-CROOK-F)>
 <ROUTINE MD-WILLOW-CROOK-F ()
  <COND (<AND <EQUAL? ,PRSO ,MD-WILLOW-CROOK> <VERB? EXAMINE TOUCH RUB>>
-        <TELL "The end is bent, but not sharp. You could pull cloth out of the current without tearing it: SNAG PENNANT WITH CROOK." CR>)>>
+        <TELL "The end is bent, but not sharp — good for hooking cloth out of a current without tearing it." CR>)>>
 
 <OBJECT MD-RIVER-PENNANT (IN MD-RIVER-CHANNEL) (DESC "white pennant")
  (SYNONYM PENNANT FLAG CLOTH BUNTING) (ADJECTIVE WHITE BLUE RIVER WET)

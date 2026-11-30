@@ -120,6 +120,8 @@ The [Zork prose metrics reference](../.opencode/skills/storywriting/references/z
 
 **No stats, no dice, no RANDOM for puzzles.** Single-character games need no character sheet. Rescue someone by solving a puzzle — find the tool, secure the mechanism — never by rolling dice. Stats insert a layer between player and world; dice make outcomes arbitrary.
 
+**No hand-holding in descriptions.** EXAMINE and TEXT responses describe what the player sees — they never say "do X to Y" or "try X." Zork's dam has "a large wheel" and "a sluice gate" but never says "turn the wheel to open the gate." Failed actions describe what goes wrong ("The door is locked."), not the solution ("Find the key in the cellar."). Every book has a HINT command using progressive 4-level hints (attention → direction → action → command). The game never volunteers solutions inline.
+
 ## Suggested build order
 
 1. **Premise** — one paragraph: world, what's wrong, what the player wants.

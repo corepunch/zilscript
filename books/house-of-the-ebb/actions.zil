@@ -330,7 +330,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The pawl holds a line that has already paid out. There is a spare notch just above the rust tide." CR>)
   (<VERB? MOVE>
    <COND (,EBB-SLIP-2-USED <TELL "The pawl is out of the old notch." CR>)
-         (<NOT ,EBB-SLIP-1-USED> <TELL "The pawl is under load. Try taking the strain off with the launch drum at the slipway." CR>)
+         (<NOT ,EBB-SLIP-1-USED> <TELL "The pawl is under load. Something needs to take the strain off first." CR>)
          (T <SETG EBB-SLIP-2-USED T> <TELL "You pull the pawl into the spare notch. One rust-red strand falls away, exposing the clean rope they sent down that night." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-SLIP-3-FIX-F ()
@@ -569,7 +569,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "It once sent kitchen heat all the way up the hollow wall. To send anything through, there would have to be warmth somewhere below." CR>)
   (<VERB? MOVE>
    <COND (,EBB-KEEP-8-USED <TELL "The damper stays open into the cooling wall." CR>)
-         (<NOT ,EBB-KEEP-2-USED> <TELL "The wall is cold. Open the stone warmer in the evening room before you try to draw heat through it." CR>)
+         (<NOT ,EBB-KEEP-2-USED> <TELL "The wall is cold. No heat is rising from below." CR>)
          (T <SETG EBB-KEEP-8-USED T> <TELL "Heat from the evening-room stone rises once through the wall. A line comes clear on the soot: the keeper intended both children to come home that day." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-KEEP-9-FIX-F ()
@@ -1748,8 +1748,8 @@
 <ROUTINE EBB-SIGHT-SCREEN-F ()
  <COND (<VERB? EXAMINE LOOK-BEHIND>
         <COND (,EBB-SIGHT-COVERED
-               <TELL "The screen lies flat against the window. Open the screen to let light into the sight box." CR>)
-              (T <TELL "The screen hangs in folds beside the window. Close the screen to check what the sight hood sees without light." CR>)>)
+               <TELL "The screen lies flat against the window, blocking the light." CR>)
+              (T <TELL "The screen hangs in folds beside the window. Light fills the sight box." CR>)>)
        (<VERB? MOVE PULL PUSH OPEN CLOSE>
         <SETG EBB-SIGHT-COVERED
               <COND (<VERB? OPEN> <>) (<VERB? CLOSE> T) (T <NOT ,EBB-SIGHT-COVERED>)>>

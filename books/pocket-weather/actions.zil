@@ -321,7 +321,7 @@
 	 <TELL "A pressed flower slips free inside the opened report. Someone has flattened each blue petal with care." CR>)
 	 (T <TELL "The report still remembers a small voice asking for a pause." CR>)>)>)>>
 <ROUTINE STEAM-REPORT ()
-	<COND (<NOT <AND <EQUAL? ,PRSO ,REPORT> <EQUAL? ,PRSI ,KETTLE>>> <TELL "Use the report and the kettle together; other objects would not gently relax that fold." CR>)
+	<COND (<NOT <AND <EQUAL? ,PRSO ,REPORT> <EQUAL? ,PRSI ,KETTLE>>> <TELL "These don't combine well. The fold needs gentle, sustained warmth." CR>)
 	 (<NOT <EQUAL? ,HERE ,KITCHEN>> <TELL "The kettle is in Pip's kitchen." CR>)
 	 (<NOT <AND <HELD? ,REPORT> <ACCESSIBLE? ,REPORT>>> <TELL "You need to hold the report where you can reach it." CR>)
 	 (,REPORT-SOFT <TELL "The report is already soft enough to read." CR>)
@@ -1014,9 +1014,9 @@
         <TELL "You bring up the last word, pause. Its descender is deeper than the rest of the letters." CR> <RTRUE>)>>
 
 <ROUTINE PW-FROSTED-VIEWING-PANE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-FROSTED-VIEWING-PANE> <TELL "Use the child's witness wording to locate the misfiled report. The archive once sorted by size of voice, not subject." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-FROSTED-VIEWING-PANE> <TELL "The glass is frosted around a clear oval. The archive once sorted by size of voice, not subject." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-FROSTED-VIEWING-PANE>
-        <COND (<NOT ,PW-WOOL-BOOKMARK-DONE> <TELL "Find a child's own account on the high witness shelf before trying to identify the copy by its watermark." CR> <RTRUE>)>
+        <COND (<NOT ,PW-WOOL-BOOKMARK-DONE> <TELL "The pane shows nothing you recognise. A child's own account might narrow the search." CR> <RTRUE>)>
         <COND (,PW-FROSTED-VIEWING-PANE-DONE <TELL "It is already set. ">) (T <SETG PW-FROSTED-VIEWING-PANE-DONE T>)>
         <TELL "The pane slides across the sheet. Behind the word DELAY is its real heading, REQUEST TO PAUSE." CR> <RTRUE>)>>
 

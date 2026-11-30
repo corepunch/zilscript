@@ -132,7 +132,7 @@
 <ROUTINE LH-BOND-CELL-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Unfilled orders are crossed in green, charged samples in black. The uncancelled duplicate has no name." CR> <RTRUE>)
        (<VERB? READ>
-        <COND (,LH-DRUG-PROVED <TELL "You have already matched and noted the duplicate order." CR>) (<NOT <AND ,LH-DUPLICATE-READ <IN? ,LH-COLE-S-OFFICE-PROP ,WINNER>>> <TELL "Use the printed instructions in the dosage room and compare the order stub from Cole’s office." CR>) (T <SETG LH-DRUG-PROVED T> <TELL "The order stub pins down a reweighing after closing. The balance was operated by the doctor himself, and the original counter order was left intact." CR>)> <RTRUE>)>>
+        <COND (,LH-DRUG-PROVED <TELL "You have already matched and noted the duplicate order." CR>) (<NOT <AND ,LH-DUPLICATE-READ <IN? ,LH-COLE-S-OFFICE-PROP ,WINNER>>> <TELL "The duplicate has no matching proof yet. Something in the dosage room might confirm it." CR>) (T <SETG LH-DRUG-PROVED T> <TELL "The order stub pins down a reweighing after closing. The balance was operated by the doctor himself, and the original counter order was left intact." CR>)> <RTRUE>)>>
 
 <ROUTINE LH-RATES-VESTIBULE-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Three properties were listed under private street addresses rather than one manor account." CR> <RTRUE>)

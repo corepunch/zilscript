@@ -186,7 +186,7 @@
         <COND (,FLOWING <SETG FLOWING <>> <TELL "You turn the spout away. The water splashes off into the rocks again, and the bowl drains through a hairline crack." CR>)
               (T <SETG FLOWING T> <TELL "You turn the spout with a squeak. Water gushes into the soaking bowl, and the bowl fills faster than the crack leaks." CR>)>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSO ,WICK> <EQUAL? ,PRSI ,SPOUT>>
-        <TELL "The jet would snatch the wick from your fingers. Turn the spout toward the soaking bowl, where you can give the reed a proper drink." CR>)
+        <TELL "The jet would snatch the wick from your fingers. The soaking bowl sits just below the spout." CR>)
        (<VERB? MOVE PUSH>
         <TELL "The spout wobbles on its pin. It's made for turning, not pushing." CR>)
        (<VERB? RUB>
@@ -396,7 +396,7 @@
 <ROUTINE BL-THREE-WINDOW-COVER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-THREE-WINDOW-COVER> <TELL "Lift when the narrow hood lets the bridge reflect the safe path. The three windows each show one of the low lights." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,BL-THREE-WINDOW-COVER>
-        <COND (<NOT ,BL-TIN-LANTERN-HOOD-DONE> <TELL "Turn the lantern hood at the jeweler before opening the windows. Count from the boundary tablet, not from the top of the span." CR> <RTRUE>)>
+        <COND (<NOT ,BL-TIN-LANTERN-HOOD-DONE> <TELL "The windows won't hold without the right light angle. Something about the lantern hood feels unfinished." CR> <RTRUE>)>
         <COND (,BL-THREE-WINDOW-COVER-DONE <TELL "It is already set. ">) (T <SETG BL-THREE-WINDOW-COVER-DONE T>)>
         <TELL "Three light squares slide open at floor level. They keep the people crossing low and visible until their feet are back on stone." CR> <RTRUE>)>>
 <GLOBAL BL-GREEN-TILE-DONE <>>
@@ -474,7 +474,7 @@
               (<FIRST? ,BL-KNIT-LANDING-NET> <RFALSE>)
               (T <TELL "The white strand is empty." CR> <RTRUE>)>)
        (<VERB? RAISE> <THIS-IS-IT ,BL-KNIT-LANDING-NET>
-        <COND (<NOT ,BL-FOLDED-TEST-LEAF-DONE> <TELL "Turn the folded test leaf at the practice rail first. Don't raise the catcher until you know which side is meant to show." CR> <RTRUE>)>
+        <COND (<NOT ,BL-FOLDED-TEST-LEAF-DONE> <TELL "The catcher would catch blind. You don't yet know which side is meant to show." CR> <RTRUE>)>
         <COND (,BL-KNIT-LANDING-NET-DONE
                <TELL "It is already set. The white strand stays taut." CR> <RTRUE>)>
         <SETG BL-KNIT-LANDING-NET-DONE T>
@@ -669,7 +669,7 @@
 <ROUTINE BL-GROOVED-LEVER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GROOVED-LEVER> <TELL "Once set at the gauge, move this lever to hold a thin flow. The high stream and the low stream should each have a way onward." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,BL-GROOVED-LEVER>
-        <COND (<NOT ,BL-TWO-WAY-SCREW-DONE> <TELL "Turn the low route at Roundhouse Gauge before drawing the lever." CR> <RTRUE>)>
+        <COND (<NOT ,BL-TWO-WAY-SCREW-DONE> <TELL "The lever has nowhere to send the low stream yet." CR> <RTRUE>)>
         <COND (,BL-GROOVED-LEVER-DONE <TELL "It is already set. ">) (T <SETG BL-GROOVED-LEVER-DONE T>)>
         <TELL "The water thickens just until a narrow bead will hold. Both small channels remain alive." CR> <RTRUE>)>>
 
@@ -1212,7 +1212,7 @@
  <COND (<VERB? EXAMINE>
         <TELL "The broad end is polished by thumbs much smaller than yours. Pressing it lifts a narrow tooth at the other end." CR> <RTRUE>)
        (<VERB? MOVE>
-        <TELL "Pulling seats the tooth deeper. Press the broad end with your thumb to lift it." CR> <RTRUE>)
+        <TELL "Pulling seats the tooth deeper. The broad end is polished where thumbs have pressed." CR> <RTRUE>)
        (<VERB? PUSH>
         <COND (,BL-TEST-LEAF-IN-FLIGHT <TELL "It clicks against the empty board. The leaf is still in the air." CR>)
               (<NOT <IN? ,BL-RUSSET-LEAF ,BL-LAUNCH-BOARD>>

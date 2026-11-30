@@ -13,7 +13,7 @@ h:expect("use kit", "You can't see")
 
 h:expect("knock on tram", "taps back twice")
 assert(not h:state().rescued, "a reassuring knock is not a rescue attempt")
-h:expect("help", "RESCUE the PASSENGERS")
+h:expect("help", "orange strap")
 for _, step in ipairs({
 	{ "examine crew", "yellow coats" }, { "talk to crew", "won't hold for long" }, { "ask crew about tram", "won't hold for long" },
 	{ "examine rails", "bent outward" }, { "climb rails", "long way down" }, { "take rails", "bolted" },
@@ -24,8 +24,8 @@ for _, step in ipairs({
 	{ "examine rain", "sideways" }, { "examine city", "dark from the river" }, { "examine bridge", "old steel bridge" },
 	{ "examine station", "squat concrete" }, { "examine door", "torn off its lock" }, { "close door", "will not close" },
 	{ "listen", "cable creaking" }, { "jump", "think better of it" }, { "swim", "current would take you" },
-	{ "east", "Rescue them first." }, { "enter station", "Rescue them first." },
-	{ "north", "You can't go that way." }, { "west", "Ask the relay console to clear the river stairs first." },
+	{ "east", "passengers are still hanging" }, { "enter station", "passengers are still hanging" },
+	{ "north", "You can't go that way." }, { "west", "sealed behind the relay lock" },
 }) do h:expect(step[1], step[2]) end
 assert(h:running(), "no scenery verb ends the story")
 h:send("take rescue strap")
@@ -43,7 +43,7 @@ h:expect("strike tram", "No one is aboard now")
 h:expect("rescue tram", "Everyone is already safe")
 h:expect("look", "empty tram still hangs")
 assert(h:state().rescued, "rescue state unchanged after post-rescue scenery")
-h:expect("help", "Examine the inspection lamp")
+h:expect("help", "inspection lamp wherever")
 h:expect("enter door", "concrete hall")
 h:expect("search kit", "a single dose")
 h:expect("smell kit", "disinfectant and wet concrete")
@@ -55,7 +55,7 @@ for _, step in ipairs({
 	{ "examine bridge", "runs west into the rain" }, { "examine drone", "red eye tracks every move" }, { "examine eye", "red eye tracks every move" },
 	{ "talk to drone", "RESTRICTED AREA" }, { "take drone", "distract it first" }, { "listen to drone", "rotors whine" },
 	{ "examine console", "manual bypass lever" }, { "examine lever", "manual bypass lever" }, { "take console", "bolted" },
-	{ "strike console", "The lever will do." }, { "examine kit", "It works once" }, { "take kit", "Use it where it hangs." },
+	{ "strike console", "city stays dark" }, { "examine kit", "It works once" }, { "take kit", "Use it where it hangs." },
 	{ "listen", "whine of the drone" }, { "jump", "ready for anything" }, { "rescue drone", "Nobody needs rescuing there." },
 	{ "focus drone", "That does not help." }, { "east", "You can't go that way." },
 }) do h:expect(step[1], step[2]) end

@@ -459,7 +459,7 @@
 
 <ROUTINE BWX-WATER-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "The waterwheel feeds the canal. Turn it to raise the waiting ferry to its landing." CR>)
+        <TELL "The waterwheel feeds the canal. Its gate is shut, holding back the cistern." CR>)
        (<VERB? MOVE PUSH TURN BW-TURN USE>
         <COND (,BW-CISTERN-SET <TELL "The wheel is latched open. Water is still flowing toward the canal." CR>)
               (T <SETG BW-CISTERN-SET T>
@@ -468,7 +468,7 @@
 <ROUTINE BWX-PLANK-F ()
  <COND (<VERB? EXAMINE>
         <COND (,BW-PLANK-DOWN <TELL "The gangplank lies level across the gap." CR>)
-              (T <TELL "Push the gangplank over its balance point to reach the survey station." CR>)>)
+              (T <TELL "The gangplank tilts on a stone fulcrum, its far end above the gap." CR>)>)
        (<VERB? PUSH MOVE BW-PULL BW-TURN USE>
         <COND (,BW-PLANK-DOWN <TELL "The gangplank is already down." CR>)
               (T <SETG BW-PLANK-DOWN T>
@@ -515,13 +515,13 @@
  <SET ROUTE <COND (<EQUAL? ,PRSO ,BWX-RIDGE-LEVER> 1) (T 2)>>
  <COND (<VERB? EXAMINE>
         <COND (<EQUAL? .ROUTE 1>
-               <TELL "Pull the ridge lever to send the crew to Mill Walk. The walkers will use the wind screen." CR>)
-              (T <TELL "Pull the canal lever to send the crew to Reed Path. The ferry needs water from the cistern." CR>)>)
+               <TELL "The ridge lever is labelled MILL WALK. A blue flag is painted on its handle." CR>)
+              (T <TELL "The canal lever is labelled REED PATH. An amber flag is painted on its handle." CR>)>)
        (<VERB? MOVE PUSH BW-PULL BW-TURN USE>
         <COND (,BW-EVAC-ROUTE <TELL "The receiving gate is open. People are already on the route they agreed to." CR>)
-              (<NOT ,BW-SURVEY-READ> <TELL "The lever sends a crew to a path below. Read the survey chart so you know whom that path will serve." CR>)
-              (<NOT ,BW-PASSENGERS-READ> <TELL "The crew needs to know who is coming. Read the passenger board in the dispatch yard after rescuing the skiff." CR>)
-              (<NOT ,BW-SIGNAL-PINNED> <TELL "The lever tugs an empty line. Fit the flag to the mast in the signal loft." CR>)
+              (<NOT ,BW-SURVEY-READ> <TELL "The lever sends a crew to a path below. You have no idea which path serves whom." CR>)
+              (<NOT ,BW-PASSENGERS-READ> <TELL "The crew needs to know who is coming. Nobody has counted the passengers yet." CR>)
+              (<NOT ,BW-SIGNAL-PINNED> <TELL "The lever tugs an empty line. Something should be on the mast above." CR>)
               (<EQUAL? .ROUTE ,BW-SIGNAL-ROUTE> <TELL "That route is already showing." CR>)
               (T <SETG BW-SIGNAL-ROUTE .ROUTE>
                  <COND (<EQUAL? .ROUTE 1>
@@ -556,13 +556,13 @@
  <COND (<VERB? EXAMINE> <TELL "The ferry chain can bring the ferry to the landing, once the cistern has raised the water." CR>)
        (<VERB? PUSH MOVE BW-PULL USE>
         <COND (<NOT ,BW-CISTERN-SET>
-               <TELL "The ferry digs into the mud. Turn the waterwheel at the rain cistern to lift it." CR>)
+               <TELL "The ferry digs into the mud. The water is too low to float it." CR>)
               (,BW-FERRY-SET <TELL "The ferry is already tied to the landing." CR>)
               (T <SETG BW-FERRY-SET T>
                  <TELL "The ferry noses up against the landing. Ren's grandfather sits down in the bow and holds a place at his side." CR>)>)>>
 
 <ROUTINE BWX-GRAIN-F ()
- <COND (<VERB? EXAMINE> <TELL "There is enough dry grain for the walk or the boat. Pull the scoop through it and fill the meal sacks." CR>)
+ <COND (<VERB? EXAMINE> <TELL "There is enough dry grain for the walk or the boat. A wooden scoop rests in the bin." CR>)
        (<VERB? MOVE PUSH BW-PULL USE>
         <COND (,BW-GRAIN-READY <TELL "The sacks for the journey are already full." CR>)
               (T <SETG BW-GRAIN-READY T>
@@ -571,8 +571,8 @@
 <ROUTINE BWX-RATIONS-F ()
  <COND (<VERB? EXAMINE> <TELL "The ration chest has separate bundles for families traveling together." CR>)
        (<VERB? OPEN USE>
-        <COND (<NOT ,BW-GRAIN-READY> <TELL "The chest is empty. Fill the meal sacks with the grain scoop in the granary." CR>)
-              (<NOT ,BW-FAMILIES-MATCHED> <TELL "The grain is here. Check the family board in the commons so each bundle goes to the right people." CR>)
+        <COND (<NOT ,BW-GRAIN-READY> <TELL "The chest is empty. The granary would have grain." CR>)
+              (<NOT ,BW-FAMILIES-MATCHED> <TELL "The grain is here, but the bundles are not sorted by household." CR>)
               (,BW-RATIONS-READY <TELL "The bundles have already gone to the families." CR>)
               (T <SETG BW-RATIONS-READY T>
                  <FSET ,BWX-RATION-CHEST ,OPENBIT>
@@ -580,7 +580,7 @@
 
 <ROUTINE BWX-MUSTER-F ()
  <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,BW-RATIONS-READY> <TELL "The roll has names, but the travelers still need their bundles from " THE ,BWX-RATION-CHEST ,PERIOD>)
+        <COND (<NOT ,BW-RATIONS-READY> <TELL "The roll has names. Some travelers are still waiting for their bundles." CR>)
               (<EQUAL? ,BW-SIGNAL-ROUTE 1>
                <COND (,BW-SCREEN-SET <SETG BW-MUSTER-ROUTE 1>
                       <TELL "Everyone is accounted for on the ridge list. The receiving gate can open." CR>)
@@ -592,20 +592,20 @@
               (T <TELL "The muster room is waiting for the gatehouse signal." CR>)>)>>
 
 <ROUTINE BWX-RECEIVE-F ()
- <COND (<VERB? EXAMINE> <TELL "Open this gate after the muster roll confirms everybody is here." CR>)
+ <COND (<VERB? EXAMINE> <TELL "The gate is shut. A clipboard beside it lists names not yet checked." CR>)
        (<VERB? CLOSE>
         <COND (,BW-EVAC-ROUTE <TELL "A catch holds it open for the families." CR>)
               (T <TELL "The receiving gate is already closed." CR>)>)
        (<VERB? OPEN MOVE PUSH USE>
         <COND (,BW-EVAC-ROUTE <TELL "The receiving gate is open. The families are waiting under cover." CR>)
               (<OR <NOT ,BW-MUSTER-ROUTE> <NOT <EQUAL? ,BW-MUSTER-ROUTE ,BW-SIGNAL-ROUTE>>>
-               <TELL "Check the muster roll for the route currently showing. Everyone needs to be accounted for before the gate opens." CR>)
+               <TELL "The gate is locked until every name is accounted for." CR>)
               (T <SETG BW-EVAC-ROUTE ,BW-MUSTER-ROUTE>
                  <FSET ,BWX-RECEIVING-GATE ,OPENBIT>
                  <COND (<EQUAL? ,BW-EVAC-ROUTE 1>
                         <TELL "The ridge crew brings the last walkers under cover. Ren taps her grandfather's boot to show him they made it." CR>)
                        (T <TELL "The ferry crew brings its passengers under cover. Ren makes her grandfather laugh by calling him captain." CR>)>
-                 <TELL "The people are ready for a way home. Take the stair down to the market for the Loom or the Worldship." CR>)>)>>
+                 <TELL "The people are ready for a way home. The stair leads down to the market." CR>)>)>>
 
 <ROUTINE BWX-DOCK-F ()
  <COND (<VERB? READ EXAMINE>
@@ -613,9 +613,9 @@
         <TELL "The slate warns that the converter rocks the deck once each cycle. Push the bridge brake when the deck dips on your side. A return chart in the map vault shows where power can go." CR>)>>
 
 <ROUTINE BWX-BRAKE-F ()
- <COND (<VERB? EXAMINE> <TELL "The bridge brake has a tooth that must take the deck's weight. Check the dock slate for when to push it." CR>)
+ <COND (<VERB? EXAMINE> <TELL "The bridge brake has a tooth that sits above the deck plate." CR>)
        (<VERB? PUSH MOVE BW-TURN USE>
-        <COND (<NOT ,BW-DOCK-READ> <TELL "The deck is rising under the brake. Read the dock slate so you know when to set it." CR>)
+        <COND (<NOT ,BW-DOCK-READ> <TELL "The deck is rising under the brake. The timing feels wrong." CR>)
               (,BW-BRAKE-SET <TELL "The brake is holding the deck level." CR>)
               (T <SETG BW-BRAKE-SET T>
                  <TELL "You wait for the dip. The brake takes the deck's weight, and the way north to the cargo hold comes level." CR>)>)>>
@@ -671,8 +671,8 @@
 
 <ROUTINE MSG-BW-EVACUATION-BLOCK ()
  <COND (<NOT ,BW-SIGNAL-ROUTE>
-        <TELL "Opening the door now would scatter the families. Start with the passenger board north of the repair shop and send a route from the gatehouse." CR>)
-       (T <TELL "The dispatch crew is working, but the families are still out on the paths. Go north from the village and open the receiving gate after the muster." CR>)>>
+        <TELL "Opening the door now would scatter the families. They need a route first." CR>)
+       (T <TELL "The dispatch crew is working, but the families are still out on the paths." CR>)>>
 
 <ROUTINE MSG-BW-EVACUATION-END ()
  <COND (<EQUAL? ,BW-EVAC-ROUTE 1>
@@ -865,7 +865,7 @@
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
 <ROUTINE BWD-DRAIN-F ()
- <COND (<VERB? EXAMINE> <TELL "A bent tube leads to a channel farther down the slope. Push the piston to send water out of the shelter." CR>)
+ <COND (<VERB? EXAMINE> <TELL "A bent tube leads to a channel farther down the slope. The piston is stiff but free." CR>)
        (<VERB? PUSH MOVE USE RPG-POWER>
         <COND (,BWD-DRAIN-LOW <TELL "Only a trickle remains in the drain." CR>)
               (T <SETG BWD-DRAIN-LOW T>
@@ -997,10 +997,10 @@
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
 <ROUTINE BWD-RIVER-F ()
- <COND (<VERB? EXAMINE> <TELL "Pull the hook to tell the bedding crew that the packets are ready. They should stay where there is shelter until the blankets are identified and tied." CR>)
+ <COND (<VERB? EXAMINE> <TELL "A signal hook connects to the shelter downriver. The crew there would see it move." CR>)
        (<VERB? PULL BW-PULL MOVE USE>
         <COND (,BWD-BEDDING-SENT <TELL "You hear the carriers on the sheltered path. They have what they came for." CR>)
-              (<NOT ,BWD-WRAPPED> <TELL "No one should come out in this rain for loose blankets. Draw the quilt frame tight first." CR>)
+              (<NOT ,BWD-WRAPPED> <TELL "No one should come out in this rain for loose blankets. The quilt frame is still slack." CR>)
               (T <SETG BWD-BEDDING-SENT T>
                  <TELL "A hook answers yours from downriver. Someone takes up the bedding. Ren holds the smaller corner while her grandfather takes the weight." CR>)>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
@@ -1392,7 +1392,7 @@
 <SYNTAX USE OBJECT ON OBJECT = V-BW-FIT>
 <SYNTAX FIT OBJECT IN OBJECT = V-BW-FIT>
 <SYNONYM FIT INSERT>
-<ROUTINE V-BW-FIT () <TELL "Those pieces don't fit together. Try examining them for a mark or a matching shape." CR>>
+<ROUTINE V-BW-FIT () <TELL "Those pieces don't fit together." CR>>
 <SYNTAX ALIGN OBJECT = V-BW-TURN>
 <SYNTAX TURN OBJECT = V-MOVE>
 
@@ -1418,9 +1418,7 @@
  <TELL "A small boat hangs below the broken bridge. Its passengers sit very still. A hand winch grips the rope. The boat blocks the way north to market. Camp is south." CR>>
 
 <ROUTINE MSG-SPAN-BLOCK ()
- <TELL "The boat blocks the bridge. Try ">
- <COND (<NOT ,BW-RESCUE-TRIED> <TELL "'rescue boat' or ">)>
- <TELL "'pull winch'." CR>>
+ <TELL "The boat blocks the bridge. Its rope runs to a hand winch on the rail." CR>>
 
 <ROUTINE MSG-SPAN-CLEAR ()
  <TELL "The empty boat taps against the bridge. A red mitten hangs from the rail. The market is now open to the north. Camp is south." CR>>
@@ -1444,8 +1442,7 @@
 <ROUTINE MSG-HELPER ()
  <COND (,EVACUATED
         <TELL "Ms. Marvel pours soup for the passengers. 'Doom ran a cable from the repair shop to the tower. Before you open the door, read the passenger board north of the shop and let the village know who's coming.'" CR>)
-       (T <TELL "'The rope is holding for now,' says Ms. Marvel. 'Use your power to rescue the boat, or pull the winch. I'll get the soup ready.'" CR>
-          <TELL "At the bridge, try 'rescue boat' or 'pull winch'." CR>)>>
+       (T <TELL "'The rope is holding for now,' says Ms. Marvel. 'I'll get the soup ready.'" CR>)>>
 
 <ROUTINE MSG-BEACON ()
  <TELL "Someone has penciled RESCUE ONLY on the brass. The speaker hisses. 'This is Doom. I offer one simple choice: agree now or agree later.' You turn the volume down to a much more useful crackle." CR>>
@@ -1453,7 +1450,7 @@
 <ROUTINE MSG-SKIFF ()
  <COND (,EVACUATED
         <TELL "The passengers are safe. Someone tied a red mitten to the empty boat's rail." CR>)
-       (T <TELL "The boat tips when anyone moves. 'Boats can't be afraid of heights,' says a girl. 'They don't have knees.' Try 'rescue boat' or 'pull winch'." CR>)>>
+       (T <TELL "The boat tips when anyone moves. 'Boats can't be afraid of heights,' says a girl. 'They don't have knees.'" CR>)>>
 
 <ROUTINE MSG-RESCUE-SUCCESS ()
  <COND (<==? ,RPG-PRESET-INDEX 1>
@@ -1463,7 +1460,7 @@
        (T <TELL "You match the skiff's swing and take its weight on both gauntlets. A little sideways thrust sets it down at the edge of the road. 'Arrival at Platform One,' you tell the passengers. One of them claps the way people do when a plane lands." CR>)>>
 
 <ROUTINE MSG-RESCUE-FAIL ()
- <TELL "The boat tips. The rope hits your shoulder, but everyone stays aboard. Try 'pull winch'." CR>>
+ <TELL "The boat tips. The rope hits your shoulder, but everyone stays aboard." CR>>
 
 <ROUTINE MSG-RESCUE-WINCH ()
  <TELL "You lean into the handle. It gives an indignant squeak, then winds the skiff up to the road. The girl puts both boots on the stone. 'It didn't even scream.' Behind her the winch squeaks louder, as if it objects to the record." CR>>
@@ -1474,13 +1471,14 @@
 <ROUTINE MSG-WINCH ()
  <COND (,EVACUATED
         <TELL "The winch holds the empty boat in place." CR>)
-       (T <TELL "The winch reels in the boat's rope. Try 'pull winch' or 'pull handle'." CR>)>>
+       (T <TELL "The winch holds the boat's rope taut. A crank handle juts from the drum." CR>)>>
+
 
 <ROUTINE MSG-MIRROR ()
- <TELL "A sun and a tower are painted on the frame. Turn the mirror to line them up and send daylight into the tower." CR>>
+ <TELL "A sun and a tower are painted on the frame. The swivel turns freely between two marks." CR>>
 
 <ROUTINE MSG-MIRROR-CLUE ()
- <TELL "The swivel turns, but you have no idea where to aim it. Two painted marks are almost hidden under its lip. Examine the mirror first." CR>>
+ <TELL "The swivel turns, but you have no idea where to aim it. Two painted marks are almost hidden under its lip." CR>>
 
 <ROUTINE MSG-MIRROR-SET ()
  <TELL "Sun meets tower with a little click. A bar of yellow light springs across the square and holds steady on the teeth at the top of the tower. Way up above, something gives a bright and very definite chime." CR>>
@@ -1488,7 +1486,7 @@
 <ROUTINE MSG-CACHE ()
  <TELL "One corner of the chest is stenciled EMERGENCY POWER. ">
  <COND (<NOT <FSET? ,CACHE ,OPENBIT>>
-        <TELL "Open its lid for a better look." CR>)
+        <TELL "The lid is shut." CR>)
        (<IN? ,CELL ,CACHE>
         <TELL "A power cell about the size of a lunchbox fits snugly in its padding." CR>)
        (T <TELL "The padding inside still has a lunchbox-sized dent." CR>)>>
@@ -1512,11 +1510,11 @@
  <TELL "Your blow cuts across Doom's cape and hits nothing. Green light knits back together, button by button. 'If I intended to be punched, I would have attended in person.' The real work is still happening at the Loom." CR>>
 
 <ROUTINE MSG-LOOM ()
- <TELL "Two drawings show how to free the door:" CR "• Turn the market mirror to send sunlight into the tower." CR "• Put a battery in the repair shop socket." CR>
+ <TELL "The Loom's frame carries two drawings: a mirror catching daylight, and a battery seated in a socket." CR>
  <COND (<NOT ,BW-EVAC-ROUTE> <MSG-BW-EVACUATION-BLOCK>)>>
 
 <ROUTINE MSG-LOOM-BLOCK ()
- <TELL "The thread is too tight. Try the mirror at the market or the power socket in the repair shop. The stairs south are clear." CR>>
+ <TELL "The thread is too tight. The Loom needs an outside force to loosen it." CR>>
 
 <ROUTINE MSG-WIN-MIRROR ()
  <TELL "You feed the bar of daylight into the Loom's eye. Its needles start walking backward. The last stitch slips loose, then the next, and the doorway swings wide without tearing a single edge. On the far side, a kettle begins to whistle. Doom reaches to mute it, but his green fingers go straight through." CR CR
@@ -1636,7 +1634,7 @@
  <COND (<EQUAL? ,RPG-PRESET-INDEX 1> <TELL "You spin a web canopy between the rocks, catching the incoming shots before they can reach the path." CR>)
        (<EQUAL? ,RPG-PRESET-INDEX 2> <TELL "You summon a circling wind that bends the shots harmlessly into the sky and shelters the path." CR>)
        (T <TELL "You redirect your armor's field into a broad barrier; Kang's shots flare against it and fade." CR>)>>
-<ROUTINE MSG-SHIELD-FAIL () <TELL "Kang's shots break through. Try fitting the copper coil from the plain into the relay. There's time." CR>>
+<ROUTINE MSG-SHIELD-FAIL () <TELL "Kang's shots break through. The relay coil is burnt out." CR>>
 
 ;"Village."
 <ROUTINE MSG-MARKET-SCALES ()
@@ -1686,9 +1684,9 @@
  <COND (,BW-OFFER-REFUSED <TELL "Doom's rejected offer still glows." CR>)
        (T <TELL "Doom's offer glows on a sign." CR>)>>
 <ROUTINE MSG-BW-OFFER ()
- <TELL "'I can send you all home,' says Doom. 'In return, you must always obey me.'" CR "Type 'accept offer' to take the deal and end the story, or 'refuse offer' to keep looking for your own way." CR>>
+ <TELL "'I can send you all home,' says Doom. 'In return, you must always obey me.'" CR>>
 <ROUTINE MSG-BW-OFFER-FIRST ()
- <TELL "Read Doom's offer before you decide. Try READ INSCRIPTION." CR>>
+ <TELL "Doom's inscription glows on the wall. Its letters are large enough to read from here." CR>>
 <ROUTINE MSG-BW-ALREADY-REFUSED () <TELL "You have already refused to surrender your freedom. Doom has heard your answer." CR>>
 <ROUTINE MSG-BW-REFUSED () <TELL "'Home isn't a gift if you own the people who live there,' you tell him. Doom's image stiffens. 'Then find your own way.' You intend to do just that." CR>>
 <ROUTINE MSG-BW-ACCEPT-END ()
@@ -1705,17 +1703,17 @@
        (T <TELL "Klaw is made of sound. In the prism he can barely squeak. 'Doom locked me in. Please open the catch!'" CR>)>>
 <ROUTINE MSG-BW-KLAW-STRIKE () <TELL "The prism rings like a struck glass. 'Please don't do that again,' says Klaw. There is a catch on the prism." CR>>
 <ROUTINE MSG-BW-PRISM ()
- <TELL "The prism traps every sound Klaw makes. Push the catch marked RELEASE to open it." CR>>
+ <TELL "The prism traps every sound Klaw makes. A catch is marked RELEASE." CR>>
 <ROUTINE MSG-BW-PRISM-OPEN () <TELL "The catch is open and Klaw is free. The empty prism gives a tiny, satisfied ping." CR>>
 <ROUTINE MSG-BW-FREE ()
  <TELL "The prism opens like a flower. Klaw steps out and plays a thank-you tune. 'Read Doom's plans in the next room. You can give the power back to Battleworld.'" CR>>
 <ROUTINE MSG-BW-PLANS ()
- <TELL "Doom planned to steal the power that Galactus drained from Battleworld. The drawing shows a way to send it back: turn the lever to RETURN." CR>>
+ <TELL "Doom planned to steal the power that Galactus drained from Battleworld. The diagram marks one lever position: RETURN." CR>>
 <ROUTINE MSG-BW-PLANS-HINT () <TELL "The plans are fixed under glass. You can read the diagram without taking them." CR>>
 <ROUTINE MSG-BW-REVERSE ()
- <TELL "One marking points toward the planet, the other away. Read Doom's plans to find the right setting." CR>>
+ <TELL "One marking points toward the planet, the other away." CR>>
 <ROUTINE MSG-BW-REVERSE-BLOCK ()
- <TELL "The lever could send the power either way. Read Doom's plans first." CR>>
+ <TELL "The lever could send the power either way. The markings are unclear without reference." CR>>
 <ROUTINE MSG-BW-REVERSE-END ()
  <TELL "You turn the control to RETURN. The pipes sing in reverse; the Loom releases its thread and the last door swings open. Across Battleworld, dark windows glow again as the stolen energy returns to homes and shelters." CR CR>
  <COND (,BW-OFFER-REFUSED <TELL "You kept your answer to Doom, and found a way to help without giving up your freedom. ">)>

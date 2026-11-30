@@ -21,7 +21,7 @@ for crew = 1, 2 do
 	end
 	assert(walk:running() and env.MD_RELAY)
 	if crew == 1 then
-		includes(play(walk, "examine console"), "still need to clear their feeds")
+		includes(play(walk, "examine console"), "still dark")
 		includes(play(walk, "disable console"), "waiting for the city's clearance")
 	end
 	assert(walk:running() and not env.MD_CLEAR)
@@ -39,7 +39,7 @@ for crew = 1, 2 do
 		end
 		if command == "read roof plate" then
 			assert(not env.MD_CLINIC_REPORT)
-			includes(output, "Use the roof plate to press it.")
+			includes(output, "stud beside the indicator")
 		end
 		if command == "use roof plate" then
 			assert(env.MD_CLINIC_REPORT and not output:find("nothing special", 1, true), output)
@@ -49,7 +49,7 @@ for crew = 1, 2 do
 		end
 		if crew == 1 and command == "put ferry hook in ferry line" then
 			includes(play(game, "talk to deckhand"), "The line's holding")
-			includes(play(game, "help"), "RESCUE DECKHAND")
+			includes(play(game, "help"), "deckhand cannot reach")
 		end
 		if crew == 1 and command == "pull awning strap" then
 			includes(play(game, "look"), "The awning strap is tied back")

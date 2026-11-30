@@ -53,10 +53,10 @@
  <TELL "Start with LOOK. Examine anything in the room that seems useful and talk to people who are there. NORTH, EAST, SOUTH and WEST are enough to get around most of the city." CR>>
 
 <ROUTINE MSG-HELP-RESCUE ()
- <TELL "Take the orange rescue strap and tie it to the rails. Once the tram stops swinging, RESCUE the PASSENGERS." CR>>
+ <TELL "The tram is swinging. The orange strap by the rail has hooks at both ends." CR>>
 
 <ROUTINE MSG-HELP-RELAY ()
- <TELL "Examine the inspection lamp in the relay station. Turn the light away from the lever so the drone follows it, then pull the lever." CR>>
+ <TELL "The drone's eye follows the inspection lamp wherever it moves." CR>>
 
 <ROUTINE MSG-LISTEN-BRIDGE ()
  <TELL "Rain, wind, and the cable creaking over the river." CR>>

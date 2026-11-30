@@ -42,6 +42,12 @@ Opening scenes especially must be multi-directional. Zork I opens at a house you
 
 Target: **2–4 exits for most rooms, up to 6 for hubs.** A single-exit room needs a strong reason (treasure vault, final puzzle, dramatic dead end).
 
+### No hand-holding in descriptions
+
+EXAMINE and TEXT responses describe what the player sees — they never tell the player what to do. Zork's dam has "a large wheel" and "a sluice gate"; it never says "turn the wheel to open the gate." Failed actions describe what goes wrong ("The door is locked."), never prescribe solutions.
+
+Every book has a **HINT** command with progressive 4-level hints (attention → direction → action → command). The game never volunteers solutions inline — players type HINT when stuck. See the [no-hand-holding rules](references/zork-prose-metrics.md#no-hand-holding--examine-describes-state-hint-gives-guidance) for the full verification checklist.
+
 ## Build one connected moment
 
 1. **Make a promise in the room.** An oddly worn latch suggests a hand; a person keeping a hand on it suggests a motive. Name the places a player can go and the objects they can actually address. Leave the discovery for the action that earns it. Listen to the verbs the scene suggests, including to someone who hasn't learned your vocabulary.
