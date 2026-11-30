@@ -49,11 +49,11 @@
 	<CO-RESUME ,CO "east" T>
 	<CO-RESUME ,CO "east" T>
 	<ASSERT-TEXT "wrong tool" <CO-RESUME ,CO "cut bus with wrench">>
-	<ASSERT-TEXT "Fit the null spool" <CO-RESUME ,CO "cut bus with shears">>
+	<ASSERT-TEXT "stored energy" <CO-RESUME ,CO "cut bus with shears">>
 	<ASSERT "cut cannot bypass termination" <NOT ,ISOLATED>>
 	<ASSERT-TEXT "Only the null spool" <CO-RESUME ,CO "fit wrench to bus">>
 	<ASSERT "wrong part cannot terminate" <NOT ,TERMINATED>>
-	<ASSERT-TEXT "Fit the spool to the bus" <CO-RESUME ,CO "put spool in bus">>
+	<ASSERT-TEXT "Loose storage does not terminate" <CO-RESUME ,CO "put spool in bus">>
 	<ASSERT "loose storage cannot strand spool" <IN? ,SPOOL ,ADVENTURER>>
 	<CO-RESUME ,CO "north" T>
 	<ASSERT-TEXT "live housing" <CO-RESUME ,CO "open receiver">>

@@ -6,7 +6,7 @@ local env = walk.env
 
 local caseRoute = {
 	{ "examine casebook", expect = "Reconstructing the casebook" },
-	{ "hint casebook", expect = "voltage chart" },
+	{ "hint", expect = "clock you have not read" },
 	"north",
 	{ "examine appeal board", expect = "9:21 Ruth discovers Vane" },
 	"north",
@@ -104,7 +104,7 @@ local caseRoute = {
 	{ "compare passage stain with leather boots", expect = "diamond interruption exactly" },
 	{ "examine passage stain", expect = "fills it exactly" },
 	"inventory",
-	{ "hint casebook", expect = "Reconstruct the casebook" },
+	{ "hint", expect = "evidence is complete" },
 	{ "reconstruct casebook", expect = "SOUND and PERSON" },
 	"up",
 	"south",

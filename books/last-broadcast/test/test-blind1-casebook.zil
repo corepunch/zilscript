@@ -4,5 +4,5 @@
 	<ASSERT-NOT-TEXT "generator room" <CO-RESUME ,CO "read casebook">>
 	<ASSERT-NOT-TEXT "compare" <CO-RESUME ,CO "examine casebook">>
 	<ASSERT "Ordinary reading never completes an investigation" <NOT ,LB-RECONSTRUCTED>>
-	<ASSERT-TEXT "generator room" <CO-RESUME ,CO "hint casebook">>
+	<ASSERT-TEXT "clock" <CO-RESUME ,CO "hint">>
 >

@@ -321,7 +321,7 @@
 	 <TELL "A pressed flower slips free inside the opened report. Someone has flattened each blue petal with care." CR>)
 	 (T <TELL "The report still remembers a small voice asking for a pause." CR>)>)>)>>
 <ROUTINE STEAM-REPORT ()
-	<COND (<NOT <AND <EQUAL? ,PRSO ,REPORT> <EQUAL? ,PRSI ,KETTLE>>> <TELL "Use the report and the kettle together; other objects would not gently relax that fold." CR>)
+	<COND (<NOT <AND <EQUAL? ,PRSO ,REPORT> <EQUAL? ,PRSI ,KETTLE>>> <TELL "These don't combine well. The fold needs gentle, sustained warmth." CR>)
 	 (<NOT <EQUAL? ,HERE ,KITCHEN>> <TELL "The kettle is in Pip's kitchen." CR>)
 	 (<NOT <AND <HELD? ,REPORT> <ACCESSIBLE? ,REPORT>>> <TELL "You need to hold the report where you can reach it." CR>)
 	 (,REPORT-SOFT <TELL "The report is already soft enough to read." CR>)

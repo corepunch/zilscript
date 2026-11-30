@@ -169,7 +169,7 @@ parser.env.HERE = parser.env.RELAY
 parser.env.MOVE(parser.env.WINNER, parser.env.RELAY)
 parser.env.MOVE(parser.env.SPOOL, parser.env.WINNER)
 reply = parser.game:resume("put spool in bus")
-assert(reply:find("Fit the spool to the bus", 1, true) and not reply:find("FIT SPOOL TO BUS", 1, true),
+assert(reply:find("Loose storage does not terminate", 1, true) and not reply:find("FIT SPOOL TO BUS", 1, true),
 	"Putting the spool in the bus is answered in prose:\n" .. reply)
 
 print(string.format("ok - silent-vector walkthrough: %d steps to each ending, regressions pass", preserveSteps))
