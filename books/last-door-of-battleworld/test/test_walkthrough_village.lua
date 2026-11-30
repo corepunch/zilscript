@@ -9,7 +9,6 @@ local words = {
 do
 	local w = Walk.new("books.last-door-of-battleworld.last-door-of-battleworld")
 	local e = w.env
-	e.math.random = function() return 1 end
 	local function play(command)
 		local output = w.game:resume(command)
 		assert(type(output) == "string" and output:find("%S"), command)
@@ -26,22 +25,20 @@ do
 		error("Missing " .. id .. " in " .. w:room())
 	end
 	choice("profile.storm")
-	local health = e.STAT(e.HERO, e.A_HEALTH)
 	choice("landing.coil")
 	choice("landing.ridge")
 	choice("ridge.fix")
 	choice("ridge.camp")
 	choice("camp.span")
 	play(words.wound)
-	choice("span.winch")
+	assert(e.EVACUATED, "rescue always succeeds")
 	choice("span.market")
 	choice("market.village")
-	assert(e.HERE == e.VILLAGE and e.STAT(e.HERO, e.A_HEALTH) == health - 5)
+	assert(e.HERE == e.VILLAGE)
 	play(words.pull)
 	assert(not e.BW_BELL_RUNG)
 	choice("village.healer")
 	choice("village.healer")
-	assert(e.STAT(e.HERO, e.A_HEALTH) == health)
 	choice("village.market")
 	choice("market.scales")
 	choice("clapper.take")
@@ -52,10 +49,9 @@ do
 	choice("clapper.take")
 	choice("village.fit")
 	assert(e.INQ(e.CLAPPER, e.BELL), words.fit)
-	local karma = e.STAT(e.HERO, e.A_KARMA)
 	choice("village.ring")
 	play(words.pull)
-	assert(e.BW_BELL_RUNG and e.STAT(e.HERO, e.A_KARMA) == karma + 5)
+	assert(e.BW_BELL_RUNG)
 	choice("village.market")
 	play(words.scale)
 	assert(e.INQ(e.CLAPPER, e.BELL), "Searching again must not duplicate the clapper")
@@ -66,4 +62,4 @@ do
 	assert(e.BW_CHARGED and not e.INQ(e.CELL, e.WINNER), words.cell)
 end
 
-print("ok - Battleworld guides a wounded hero through healing and the village bell rescue")
+print("ok - Battleworld village bell puzzle and battery installation")

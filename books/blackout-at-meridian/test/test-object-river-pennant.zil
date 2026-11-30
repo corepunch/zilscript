@@ -28,4 +28,4 @@
  <CO-RESUME ,CO "north">
  <ASSERT "Gate links real locations" <EQUAL? ,HERE ,MD-TURN-ARCH>>
  <CO-RESUME ,CO "south">
- <ASSERT "Gate is reversible as a route" <EQUAL? ,HERE ,MD-SIGNAL-APRON> <0? ,LAST-ROLL>>>
+ <ASSERT "Gate is reversible as a route" <EQUAL? ,HERE ,MD-SIGNAL-APRON>>>

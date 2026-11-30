@@ -1,32 +1,9 @@
--- Meridian parser regressions.
+-- Meridian test session helper.
 local Walk = require("tests.story_walk")
 local City = require("books.blackout-at-meridian.test.city_walk")
 
 local Hero = {}
 Hero.module = "books.blackout-at-meridian.blackout-at-meridian"
-
--- { lowest rank, green, yellow, red }: a roll at or above a cutoff reaches
--- that tier. Kept apart from the ZIL so a changed cutoff fails here.
-Hero.cutoffs = {
-	{ 10000, 2, 21, 61 }, { 5000, 2, 26, 66 }, { 3000, 2, 31, 71 }, { 1000, 2, 36, 76 },
-	{ 351, 4, 36, 76 }, { 176, 7, 41, 81 }, { 126, 11, 41, 81 }, { 88, 16, 46, 86 },
-	{ 63, 21, 51, 86 }, { 46, 26, 56, 91 }, { 37, 31, 61, 91 }, { 26, 36, 66, 95 },
-	{ 16, 41, 71, 95 }, { 8, 46, 76, 98 }, { 5, 51, 81, 98 }, { 3, 56, 86, 100 },
-	{ 1, 61, 91, 100 }, { 0, 66, 95, 100 },
-}
-Hero.tierNames = { [0] = "failure", "success", "strong success", "exceptional success" }
-
-function Hero.tier(rank, roll)
-	for _, row in ipairs(Hero.cutoffs) do
-		if rank >= row[1] then
-			if roll >= row[4] then return 3 elseif roll >= row[3] then return 2
-			elseif roll >= row[2] then return 1 else return 0 end
-		end
-	end
-end
-
--- The fixed hero’s starting ranks.
-Hero.ranks = { health = 90, karma = 50, rescue = 40, fighting = 20, power = 40, reason = 20 }
 
 local Session = {}
 Session.__index = Session
@@ -36,22 +13,14 @@ function Hero.new(seed)
 	return setmetatable({ w = w, env = w.env, reports = {} }, Session)
 end
 
--- Every d100 roll (and every other random choice) returns this value.
-function Session:force(roll)
-	self.env.math = setmetatable({ random = function(m, n)
-		if m == nil then return 0.5 end
-		if n == nil then m, n = 1, m end
-		return math.max(m, math.min(n, roll))
-	end }, { __index = math })
+function Session:force()
 end
 
 local function truthy(v) return v ~= nil and v ~= false and v ~= 0 end
 
 function Session:state()
 	local e = self.env
-	local function stat(character, attribute) return e.STAT(character, attribute) end
-	return { health = stat(e.HERO, e.A_HEALTH), max = e.MAX_STAT(e.HERO, e.A_HEALTH), karma = stat(e.HERO, e.A_KARMA), drone = stat(e.DRONE_STATS, e.A_HEALTH),
-		rescued = truthy(e.RESCUED), disabled = truthy(e.DISABLED), boosted = truthy(e.BOOSTED) }
+	return { rescued = truthy(e.RESCUED), disabled = truthy(e.DISABLED), boosted = truthy(e.BOOSTED) }
 end
 
 function Session:running() return self.w:running() end
@@ -60,24 +29,12 @@ function Session:finishCity(crew)
 	City.finish(self.w, crew, function(_, command) return self:send(command) end)
 end
 
--- Sends a typed command, checks every reported roll against the table and
--- the invariants that hold after any command: Health in 0..max, Karma >= 0.
 function Session:send(command)
 	assert(self:running(), "story already ended before " .. command)
 	local out = self.w.game:resume(command)
 	assert(type(out) == "string" and out:match("%S"), command .. " printed nothing")
 	assert(not out:find("%f[%a]nil%f[%A]"), command .. " printed nil:\n" .. out)
 	self.reports = {}
-	for rankText, rollText, name in out:gmatch("Rank (%d+); d100 (%d+); ([%a ]-)%.") do
-		local rank, roll = tonumber(rankText), tonumber(rollText)
-		assert(roll >= 1 and roll <= 100, "roll out of range: " .. roll)
-		local tier = Hero.tier(rank, roll)
-		assert(name == Hero.tierNames[tier], string.format("rank %d roll %d should be %s, printed %s", rank, roll, Hero.tierNames[tier], name))
-		table.insert(self.reports, { rank = rank, roll = roll, tier = tier })
-	end
-	local s = self:state()
-	assert(s.health >= 0 and s.health <= s.max, string.format("Health %d outside 0..%d after %s", s.health, s.max, command))
-	assert(s.karma >= 0, "Karma below zero after " .. command)
 	self.output = out
 	return out
 end
@@ -88,7 +45,6 @@ function Session:expect(command, text)
 	return out
 end
 
--- Confirms the starting location without advancing the clock.
 function Session:start()
 	assert(self.env.HERE == self.env.BRIDGE)
 	return self

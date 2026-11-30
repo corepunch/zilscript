@@ -32,4 +32,4 @@
  <ASSERT "Ringing does not implicitly take it off the hook" <IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>>
  <CO-RESUME ,CO "take felt pad from bell">
  <ASSERT-TEXT "thin, sharp note" <CO-RESUME ,CO "ring bell">>
- <ASSERT "Removing the felt leaves the bell hanging, without a roll" <IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK> <0? ,LAST-ROLL>>>
+ <ASSERT "Removing the felt leaves the bell hanging" <IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>>>

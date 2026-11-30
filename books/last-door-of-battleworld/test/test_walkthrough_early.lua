@@ -38,26 +38,15 @@ print("ok - Battleworld landing and shield repair")
 local spec = {heroes={"spider-man","storm","iron man"}, choose="choose ", north="north", south="south", power="focus relay", coil="take coil", install="put coil in relay"}
 do
   for hero=1,3 do
-    for _, success in ipairs({true,false}) do
-      local w=Walk.new("books.last-door-of-battleworld.last-door-of-battleworld",97)
-      local e=w.env
-      e.math.random=function() return success and 100 or 1 end
-      local function play(s) local out=w.game:resume(s); assert(type(out)=="string" and out:find("%S"),s); return out end
-      play(spec.choose..spec.heroes[hero]); play(spec.north)
-      local health=e.STAT(e.HERO,e.A_HEALTH)
-      local karma=e.STAT(e.HERO,e.A_KARMA)
-      play(spec.power)
-      assert(e.BW_SHIELD_POWER_TRIED and not not e.BW_SHIELD==success, "power outcome "..hero)
-      assert(e.STAT(e.HERO,e.A_HEALTH)==health and e.STAT(e.HERO,e.A_KARMA)==karma)
-      e.math.random=function() return success and 1 or 100 end
-      play(spec.power)
-      assert(not not e.BW_SHIELD==success, "power must not reroll")
-      if not success then
-        play(spec.south); play(spec.coil); play(spec.north); play(spec.install)
-        assert(e.BW_SHIELD, "repair remains available after failure")
-      end
-      play(spec.north); assert(e.HERE==e.CAMP)
-    end
+    local w=Walk.new("books.last-door-of-battleworld.last-door-of-battleworld",97)
+    local e=w.env
+    local function play(s) local out=w.game:resume(s); assert(type(out)=="string" and out:find("%S"),s); return out end
+    play(spec.choose..spec.heroes[hero]); play(spec.north)
+    play(spec.power)
+    assert(e.BW_SHIELD_POWER_TRIED and e.BW_SHIELD, "power always works: hero "..hero)
+    play(spec.power)
+    assert(e.BW_SHIELD, "repeated power is stable")
+    play(spec.north); assert(e.HERE==e.CAMP)
   end
 end
-print("ok - all heroes can protect the ridge or recover from a failed attempt")
+print("ok - all heroes can protect the ridge with power")

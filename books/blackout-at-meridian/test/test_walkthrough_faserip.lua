@@ -1,46 +1,38 @@
--- Meridian parser regressions.
+-- Meridian puzzle-only rescue and relay.
 local Walk = require("tests.story_walk")
 
 local words = {
-    east = "east",
-    rescue = "rescue tram", inspect = "examine console", restore = "disable console",
-    forecast = "Its eye swivels every time the inspection lamp moves.",
+    east = "east", west = "west",
+    rescue = "rescue tram", strap = "tie strap to rails",
+    inspect = "examine console", restore = "disable console",
+    lamp = "aim lamp at wall",
+    forecast = "The console lever is unguarded",
   }
-local ranks = { required = 2, cutoff = 71, health = 90, karma = 50 }
 
 do
     local walk = Walk.new("books.blackout-at-meridian.blackout-at-meridian", 97)
     local env = walk.env
-    local roll, rollCount = 1, 0
-    env.math = setmetatable({ random = function() rollCount = rollCount + 1; return roll end }, { __index = math })
     local function command(value)
       local output = walk.game:resume(value)
       assert(type(output) == "string" and output:match("%S"), value)
       return output
     end
 
-    assert(not env.RPG_EXPORT_PRESETS and env.MOVES == 0)
-    command(words.rescue) -- first roll: fail, lose five Health
-    assert(env.LAST_FEAT_REQUIRED == 1)
-    local moves, beforeExport = env.MOVES, rollCount
-    assert(command("diagnose"):find("Health 85 of 90, Karma 50.", 1, true))
-    assert(env.MOVES == moves and rollCount == beforeExport, "status changed the game")
-
-    roll = 100
+    assert(env.MOVES == 0)
     command(words.rescue)
-    assert(env.ZIL_TRUE(env.RESCUED))
+    assert(not env.ZIL_TRUE(env.RESCUED), "rescue should fail without strap")
+    command(words.strap)
+    command(words.rescue)
+    assert(env.ZIL_TRUE(env.RESCUED), "rescue succeeds with strap")
     command(words.east)
-    local beforeInspect = rollCount
+    command(words.restore)
+    assert(not env.ZIL_TRUE(env.DISABLED), "console blocked by drone")
+    assert(env.HERE == env.BRIDGE, "drone pushes player back to bridge")
+    command(words.east)
+    command(words.lamp)
     local preview = command(words.inspect)
     assert(preview:find(words.forecast, 1, true), preview)
-    assert(rollCount == beforeInspect, "inspection rolled a die")
-    roll = ranks.cutoff - 1
-    command(words.restore)
-    assert(not env.ZIL_TRUE(env.DISABLED) and env.LAST_FEAT_REQUIRED == ranks.required)
-    assert(env.STAT(env.HERO, env.A_HEALTH) == ranks.health - 15)
-    roll = ranks.cutoff
     command(words.restore)
     assert(env.ZIL_TRUE(env.DISABLED) and env.ZIL_TRUE(env.MD_RELAY) and walk:running())
-    assert(env.STAT(env.HERO, env.A_KARMA) == ranks.karma + 30)
 end
-print("ok - FASERIP thresholds and read-only live status for the anonymous hero")
+print("ok - puzzle-only rescue (strap) and relay (lamp distraction)")
