@@ -47,8 +47,6 @@ winch grips the rope. The boat blocks the way north to market. Camp is south.
 The boat blocks the bridge. Try 'rescue boat' or 'pull winch'.
 
 > rescue boat
-Rank 40; d100 100; exceptional success.
-Challenge 30; needs success.
 Two web lines catch the bow. You stretch a third into a handrail, and the passengers
 cross one by one. 'Please keep your arms inside the ride until it has come to a
 complete stop.' The girl steps off and asks if she can go again.
@@ -266,7 +264,6 @@ wants you to keep it in case you have to rescue a cold hand.' Beyond her the ski
 passengers are already finding their way home.
 
 THE END: THE LAST DOOR STAYS OPEN
-Health 120 of 120, Karma 100.
 
 PLAYTEST EXCERPT: The parcel shelf from above
 ---------------------------------------------
@@ -442,7 +439,7 @@ A blue flag is up. People are gathering for Mill Walk.
 
 > examine zsaji
 Zsaji sees you rubbing the bruise from the skiff line. She offers her hand. Warmth
-slips under your sleeve and the ache eases. You regain 5 Health.
+slips under your sleeve and the ache eases.
 Zsaji draws two shepherds in the dust. A faint whistle comes from the hill. She points
 to the bell: they're lost and need a sound to follow.
 
