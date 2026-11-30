@@ -1,4 +1,9 @@
-<ROUTINE V-SCORE ("OPTIONAL" (ASK? T)) <TELL "There is no score and no deadline." CR>>
+<ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
+    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+    <CRLF>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 16> 1>> "." CR>
+    ,SCORE>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
@@ -161,7 +166,7 @@
 
 <ROUTINE MSCALE-F ()
  <COND
-  (<VERB? EXAMINE READ SEARCH> <SETG SCALE-SEEN T> <TELL "The scale prints a paper strip for every weighing. Tonight's strip shows the same crate weighed twice, six minutes apart. The second time it was exactly eleven pounds lighter: the weight of the astrolabe and its felt tray. The times on the strip are stamped by a separate pulse sent down the speaking tube, not taken from the wall clock." CR>)
+  (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,SCALE-SEEN> <SCORE-UPD 3>)> <SETG SCALE-SEEN T> <TELL "The scale prints a paper strip for every weighing. Tonight's strip shows the same crate weighed twice, six minutes apart. The second time it was exactly eleven pounds lighter: the weight of the astrolabe and its felt tray. The times on the strip are stamped by a separate pulse sent down the speaking tube, not taken from the wall clock." CR>)
   (<VERB? TAKE> <TELL "The strip stays on the printer until the clerk tears it off for the record." CR>)
   (<VERB? CLIMB-ON CLIMB-FOO> <TELL "You step onto the platform. The needle swings round to your weight, and you step off again before the printer can make a record of you." CR>)
   (<VERB? PUSH MOVE> <TELL "The platform rocks under your hand; the needle twitches and settles back to zero." CR>)
@@ -173,7 +178,7 @@
 
 <ROUTINE MCLOCK-F ()
  <COND
-  (<VERB? EXAMINE READ> <SETG CLOCK-SEEN T> <TELL "The second hand still sweeps round, but the minute hand is missing; someone took it off for repairs. Only the hour hand is left, pointing at twelve, so for a whole hour this clock says twelve, whatever the minute. Nobody could tell the time to the minute by it." CR>)
+  (<VERB? EXAMINE READ> <COND (<NOT ,CLOCK-SEEN> <SCORE-UPD 3>)> <SETG CLOCK-SEEN T> <TELL "The second hand still sweeps round, but the minute hand is missing; someone took it off for repairs. Only the hour hand is left, pointing at twelve, so for a whole hour this clock says twelve, whatever the minute. Nobody could tell the time to the minute by it." CR>)
   (<VERB? LISTEN> <TELL "It ticks loudly and steadily, as if nothing were wrong with it at all." CR>)
   (<VERB? SPIN TURN> <TELL "There is no dial you can turn from the floor. Setting the hour hand would still leave the minute hand missing." CR>)
   (<VERB? WIND> <TELL "It is wound tight. The trouble isn't the spring; it's the missing hand." CR>)
@@ -181,7 +186,7 @@
 
 <ROUTINE MLEDGER-F ()
  <COND
-  (<VERB? EXAMINE READ SEARCH> <SETG LEDGER-READ T> <TELL "Tonight's entries, in the scale clerk's neat hand. He copied both time stamps from the scale strip: at 11:57 the crate weighed eleven pounds more; at 12:03, the same crate weighed eleven pounds less. In the margin a bracket joins the two lines, and Ives has signed it. The bracket records two WEIGHINGS of the crate, not two visits to the cage." CR>)
+  (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,LEDGER-READ> <SCORE-UPD 3>)> <SETG LEDGER-READ T> <TELL "Tonight's entries, in the scale clerk's neat hand. He copied both time stamps from the scale strip: at 11:57 the crate weighed eleven pounds more; at 12:03, the same crate weighed eleven pounds less. In the margin a bracket joins the two lines, and Ives has signed it. The bracket records two WEIGHINGS of the crate, not two visits to the cage." CR>)
   (<VERB? RUB> <TELL "Ives's signature is pressed in hard, with a little chalk dust caught in the letters." CR>)
   (<VERB? SMELL> <TELL "Damp paper and ink. This one, at least, has stayed dry." CR>)
   (<VERB? TAKE> <TELL "The ledger is evidence, and it stays in the records room where the clerk can vouch for it." CR>)
@@ -190,7 +195,7 @@
 
 <ROUTINE MCAB-F ()
  <COND
-  (<VERB? EXAMINE SEARCH LOOK-INSIDE> <SETG CAB-SEEN T> <TELL "Every cage key hangs on its own brass tag. Ives's key is still chained to the wall, under a printed rule that a porter must stay beside the scale during a weigh-in. The assessor's tag, Orr's, is back on its hook now, and it is smeared with the orange-scented oil used on fresh hinge pins." CR>)
+  (<VERB? EXAMINE SEARCH LOOK-INSIDE> <COND (<NOT ,CAB-SEEN> <SCORE-UPD 3>)> <SETG CAB-SEEN T> <TELL "Every cage key hangs on its own brass tag. Ives's key is still chained to the wall, under a printed rule that a porter must stay beside the scale during a weigh-in. The assessor's tag, Orr's, is back on its hook now, and it is smeared with the orange-scented oil used on fresh hinge pins." CR>)
   (<VERB? OPEN> <TELL "It isn't locked. The keys inside clink on their hooks as the door swings." CR>)
   (<VERB? CLOSE> <TELL "You push the door to. It swings open again an inch; the catch has long since worn smooth." CR>)
   (<VERB? SMELL> <TELL "Oranges, sharpest close to one of the hooks." CR>)
@@ -199,7 +204,7 @@
 
 <ROUTINE MKEYS-F ()
  <COND
-  (<VERB? EXAMINE SEARCH READ> <SETG CAB-SEEN T> <TELL "Each cage key hangs from its own brass tag inside the cabinet. Ives's key is chained to the wall, under a printed rule that a porter must stay beside the scale during a weigh-in. Orr's tag hangs back on its hook, smeared with the orange-scented oil used on fresh hinge pins." CR>)
+  (<VERB? EXAMINE SEARCH READ> <COND (<NOT ,CAB-SEEN> <SCORE-UPD 3>)> <SETG CAB-SEEN T> <TELL "Each cage key hangs from its own brass tag inside the cabinet. Ives's key is chained to the wall, under a printed rule that a porter must stay beside the scale during a weigh-in. Orr's tag hangs back on its hook, smeared with the orange-scented oil used on fresh hinge pins." CR>)
   (<VERB? SMELL> <TELL "Oranges, strongest on Orr's tag." CR>)
   (<VERB? RUB> <TELL "Your fingertips come away slightly oily from Orr's tag. The others are dry." CR>)
   (<VERB? TAKE MOVE PULL> <TELL "The keys stay on their hooks. Orr's tag is evidence now, and so is the oil on it." CR>)>>
@@ -256,7 +261,7 @@
 
 <ROUTINE MSEAL-F ()
  <COND
-  (<VERB? EXAMINE> <SETG SEAL-SEEN T> <TELL "A wax seal on a signed paper tag. But it is the ASSAY seal, the one fixed through the crate's inside hinge, not the dispatch seal. Ives's chalked dispatch mark is on the lid, somewhere else entirely. So the lid could be lifted from the hinge side without disturbing Ives's chalk, but not without an assessor's key." CR>)
+  (<VERB? EXAMINE> <COND (<NOT ,SEAL-SEEN> <SCORE-UPD 3>)> <SETG SEAL-SEEN T> <TELL "A wax seal on a signed paper tag. But it is the ASSAY seal, the one fixed through the crate's inside hinge, not the dispatch seal. Ives's chalked dispatch mark is on the lid, somewhere else entirely. So the lid could be lifted from the hinge side without disturbing Ives's chalk, but not without an assessor's key." CR>)
   (<VERB? RUB> <TELL "The wax is cracked clean through, the way wax cracks when a hinge is swung, not when it is cut." CR>)
   (<VERB? SMELL> <TELL "Sealing wax, and a faint smell of oranges." CR>)
   (<VERB? TAKE> <TELL "It is evidence. You leave it hanging where it was found." CR>)>>
@@ -292,7 +297,7 @@
 
 <ROUTINE MREG-F ()
  <COND
-  (<VERB? EXAMINE READ OPEN LOOK-INSIDE SEARCH> <SETG REG-READ T> <TELL "The night's signatures. At 11:55, Orr signs out of the registry; at 12:06, he signs back in. Beside those lines, the crossing guard has initialled Ives as present in the weigh room the whole time. And the assessor's cage key is marked OUT for that same interval. It was not a key the porter could have borrowed." CR>)
+  (<VERB? EXAMINE READ OPEN LOOK-INSIDE SEARCH> <COND (<NOT ,REG-READ> <SCORE-UPD 5>)> <SETG REG-READ T> <TELL "The night's signatures. At 11:55, Orr signs out of the registry; at 12:06, he signs back in. Beside those lines, the crossing guard has initialled Ives as present in the weigh room the whole time. And the assessor's cage key is marked OUT for that same interval. It was not a key the porter could have borrowed." CR>)
   (<VERB? RUB> <TELL "The ink has blurred where wet sleeves dragged across it, but the times can still be read." CR>)
   (<VERB? CLOSE> <TELL "You hold the covers together for a moment. The wet pages begin to stick, so you leave the signatures open to the air." CR>)
   (<VERB? TAKE> <TELL "The register is chained to its desk, as public registers are." CR>)>>
@@ -304,7 +309,7 @@
      (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "WHEN is blank. The crate lost weight, but you have no interval to show." CR>)
      (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WHERE is incomplete. Something opened the crate without breaking its seal." CR>)
      (<NOT ,REG-READ> <TELL "WHO is blank. The hearing needs a name and a time." CR>)
-     (T <SETG CASE-READY T> <FCLEAR ,MIVES-TAB ,INVISIBLE> <FCLEAR ,MORR-TAB ,INVISIBLE>
+     (T <SETG CASE-READY T> <SCORE-UPD 5> <FCLEAR ,MIVES-TAB ,INVISIBLE> <FCLEAR ,MORR-TAB ,INVISIBLE>
       <TELL "You lay the three columns together. WHEN: the crate got eleven pounds lighter between 11:57 and 12:03. WHERE: it was opened through the assay hinge, which needn't disturb a dispatch mark. WHO: that latch needed the assessor's key, and the key was out for the whole interval. Venn slides down two paper tabs, an Ives tab and an Orr tab, each with a mark for your thumb. Turn the tab you think the evidence supports." CR>)>)
   (<VERB? RUB> <TELL "The hinge is stiff, and the board is warm from the lamp above it." CR>)
   (<VERB? TAKE> <TELL "Venn steadies the board. “The record stays here. If you have enough to make a finding, turn it where we can all see.”" CR>)
@@ -319,7 +324,7 @@
 <ROUTINE MORR-TAB-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Turning this tab would record that Orr removed the astrolabe. Venn waits for you to turn it, if that is your finding. The mark would put the loss on Orr and make him answer for it." CR>)
-  (<VERB? TURN SPIN> <COND (,CASE-READY <SETG CASE-DONE T>
+  (<VERB? TURN SPIN> <COND (,CASE-READY <SETG CASE-DONE T> <SCORE-UPD 5>
     <TELL "Orr signing out of the registry proved nothing on its own. The key, the unbroken dispatch mark and the missing eleven pounds prove enough. Without a word, Orr draws the long brass instrument out of his document sleeve and lays it on the table, as neatly as if he were entering it in a column. Ives takes his coat down from the wall at last. He does not thank you until you are both out under the same rain." CR CR> <LDG-RETURN-DETAIL>
     <COND (,LDG-IVES-HEARD-COPY
            <COND (<HELD? ,LDG-NELL-COPY>
@@ -468,7 +473,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The plate governs public exit; the quay behind it can never establish who used the cage latch." CR>)
   (<VERB? TURN SPIN>
    <COND (,LDG-QUAY-9-USED <TELL "The plate closes under its own light spring." CR>)
-         (T <SETG LDG-QUAY-9-USED T> <TELL "You follow the crescent with your toe. A clean account can place an opportunity on the quay without making a suspect out of every person who passed." CR>)>)
+         (T <SETG LDG-QUAY-9-USED T> <SCORE-UPD 4> <TELL "You follow the crescent with your toe. A clean account can place an opportunity on the quay without making a suspect out of every person who passed." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-QUAY-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Boots have made a wet crescent around the worn turnplate. Everybody turns aside at the same spot. The way leads up to Quay Lap." CR>
@@ -566,7 +571,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "It cannot call a ship; it calls people on a shared shift down for tea. The mouthpiece was worn smooth by more than one person." CR>)
   (<VERB? LISTEN>
    <COND (,LDG-CREW-9-USED <TELL "You hear it again when you turn back down." CR>)
-         (T <SETG LDG-CREW-9-USED T> <TELL "The rain across the mouthpiece makes a faint note. This was a routine people could be late to without losing their names." CR>)>)
+         (T <SETG LDG-CREW-9-USED T> <SCORE-UPD 4> <TELL "The rain across the mouthpiece makes a faint note. This was a routine people could be late to without losing their names." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-CREW-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A wooden whistle sits on the top step, long since whittled out of true. The way leads down to Staff Postroom." CR>
@@ -655,7 +660,7 @@
   (<VERB? PUSH>
    <COND (,LDG-PULSE-9-USED <TELL "The comparison remains in the proof window where Venn can inspect it." CR>)
          (<NOT ,LDG-PULSE-7-USED> <TELL "Line up the punched tape against the tested printer mark first." CR>)
-         (T <SETG LDG-PULSE-9-USED T> <TELL "You set the pulse test beside both recorded weights. The resulting report clears the weigh clerk without treating a faulty wall clock as evidence of forgery." CR>)>)
+         (T <SETG LDG-PULSE-9-USED T> <SCORE-UPD 4> <TELL "You set the pulse test beside both recorded weights. The resulting report clears the weigh clerk without treating a faulty wall clock as evidence of forgery." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-PULSE-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A calibrated slide cants toward a light out over the scale house. The way leads down to Quiet Dial." CR>
@@ -746,7 +751,7 @@
   (<VERB? READ>
    <COND (,LDG-FILE-9-USED <TELL "The extra matter will not be confused with the finding of theft." CR>)
          (<NOT ,LDG-FILE-6-USED> <TELL "A legitimate correction needs an authenticated entry, not just a thread. Press the clasp die in the binder's room." CR>)
-         (T <SETG LDG-FILE-9-USED T> <TELL "There is room to report that someone pressured a worker to accept the loss before the evidence was complete. Venn will enter it as a separate matter." CR>)>)
+         (T <SETG LDG-FILE-9-USED T> <SCORE-UPD 4> <TELL "There is room to report that someone pressured a worker to accept the loss before the evidence was complete. Venn will enter it as a separate matter." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-FILE-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The posted addendum has a small unlaced eye where an appeal can be attached. The way leads east to Faded Bench." CR>
@@ -840,7 +845,7 @@
   (<VERB? MOVE>
    <COND (,LDG-PACK-9-USED <TELL "The free latch has proved the possible method, not a name." CR>)
          (<NOT ,LDG-PACK-6-USED> <TELL "Do the chalk trial before treating a click from a practice latch as a reconstruction." CR>)
-         (T <SETG LDG-PACK-9-USED T> <TELL "With the trial board laid out in your memory, the catch behaves plainly: a dispatched crate and an opened crate can look identical from two steps away." CR>)>)
+         (T <SETG LDG-PACK-9-USED T> <SCORE-UPD 4> <TELL "With the trial board laid out in your memory, the catch behaves plainly: a dispatched crate and an opened crate can look identical from two steps away." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-PACK-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The dented practice latch is the farthest bit of workshop anyone could reach from the locked cage. The way leads west to Assay Window." CR>
@@ -941,7 +946,7 @@
   (<VERB? READ>
    <COND (,LDG-BID-9-USED <TELL "The question of motive now has its own line, outside the evidentiary columns." CR>)
          (<NOT ,LDG-BID-7-USED> <TELL "Read both contract copies first. An advantageous motive is not enough to know what each bidder expected." CR>)
-         (T <SETG LDG-BID-9-USED T> <TELL "You separate motive from custody in the margin. The contract explains why someone might want the brass; only the whereabouts of the key can put it in his hand." CR>)>)
+         (T <SETG LDG-BID-9-USED T> <SCORE-UPD 4> <TELL "You separate motive from custody in the margin. The contract explains why someone might want the brass; only the whereabouts of the key can put it in his hand." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-BID-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A muted schedule sits in a felt strip to keep the window from rattling against the auctioneer's names. The way leads east to Parlour Sink." CR>
@@ -1032,7 +1037,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The shutter separates the waiting hall from the morning run; boat hands can see an accepted lot when it is ready." CR>)
   (<VERB? OPEN>
    <COND (,LDG-DAWN-9-USED <FSET ,LDG-DAWN-9-FIX ,OPENBIT> <TELL "The shutter holds half-open without putting anyone to sea." CR>)
-         (T <SETG LDG-DAWN-9-USED T> <FSET ,LDG-DAWN-9-FIX ,OPENBIT> <TELL "Nobody calls for the lot. You return to the hearing knowing the building can wait for a better answer than the easiest one." CR>)>)
+         (T <SETG LDG-DAWN-9-USED T> <SCORE-UPD 4> <FSET ,LDG-DAWN-9-FIX ,OPENBIT> <TELL "Nobody calls for the lot. You return to the hearing knowing the building can wait for a better answer than the easiest one." CR>)>)
   (<VERB? CLOSE>
    <COND (<FSET? ,LDG-DAWN-9-FIX ,OPENBIT> <FCLEAR ,LDG-DAWN-9-FIX ,OPENBIT>
           <TELL "You close " THE ,LDG-DAWN-9-FIX "." CR>)
@@ -1283,7 +1288,7 @@
   (<NOT <EQUAL? ,PRSO ,LDG-PULSE-IMPRESSION>> <TELL "Those two things give you no comparable marks." CR>)
   (<NOT <EQUAL? ,PRSI ,MSCALE>> <TELL "An impression from the clock shop should be checked at the scale printer, not copied into any ledger you happen to find." CR>)
   (,LDG-IMPRESSION-MATCHED <TELL "The two pulse marks still match the scale printer's double notch." CR>)
-  (T <SETG LDG-IMPRESSION-MATCHED T>
+  (T <SETG LDG-IMPRESSION-MATCHED T> <SCORE-UPD 3>
    <TELL "The double notch on the impression fits the scale printer's own mark. This corroborates the time without depending on the wall clock or Ives's word." CR>)>>
 
 <ROUTINE LDG-PULSE-IMPRESSION-F ()
@@ -1292,7 +1297,7 @@
   (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MVENN>>
    <COND (,LDG-IMPRESSION-FILED <TELL "Venn finishes her comparison note and slides the impression back into your hand." CR>)
          (<NOT ,LDG-IMPRESSION-MATCHED> <TELL "“Compare it with the scale printer,” Venn says. “I won't put in another untested clock.”" CR>)
-         (T <SETG LDG-IMPRESSION-FILED T>
+         (T <SETG LDG-IMPRESSION-FILED T> <SCORE-UPD 3>
             <TELL "Venn records an independently authenticated interval beside the weight. She leaves the impression with you until someone can sign for the lot itself." CR>)>)>>
 
 <ROUTINE LDG-CREW-8-LOOK (RARG)
@@ -1853,5 +1858,5 @@
         <TELL "Bring him her own words, not another version of them." CR>)
        (,LDG-IVES-HEARD-COPY
         <TELL "“I've read it.” Ives looks at the folded page. “Read that last line twice.” You still have the copy." CR>)
-       (T <SETG LDG-IVES-HEARD-COPY T>
+       (T <SETG LDG-IVES-HEARD-COPY T> <SCORE-UPD 1>
           <TELL "Ives puts one thumb on the paper to stop it curling. “She left my name out of the right sentence and put it in the right one.” He waits until you can read both lines too, then slides the copy back." CR>)>>

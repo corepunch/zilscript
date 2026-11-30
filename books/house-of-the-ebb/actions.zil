@@ -1,6 +1,11 @@
 <SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-EBB-SHOW>
 
-<ROUTINE V-SCORE ("OPTIONAL" (ASK? T)) <TELL "There is no score and no deadline." CR>>
+<ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
+    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+    <CRLF>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 15> 1>> "." CR>
+    ,SCORE>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
@@ -169,7 +174,7 @@
 
 <ROUTINE EMUG-F ()
  <COND
-  (<VERB? EXAMINE SEARCH READ LOOK-UNDER> <SETG MUG-SEEN T> <TELL "The white glaze is clean around the lip and chipped where Kit always knocked his teeth on it. Someone has scraped his initials off the side. But under the handle, where no one else would think to look, he scratched them in again himself: K. R." CR>)
+  (<VERB? EXAMINE SEARCH READ LOOK-UNDER> <COND (<NOT ,MUG-SEEN> <SCORE-UPD 3>)> <SETG MUG-SEEN T> <TELL "The white glaze is clean around the lip and chipped where Kit always knocked his teeth on it. Someone has scraped his initials off the side. But under the handle, where no one else would think to look, he scratched them in again himself: K. R." CR>)
   (<VERB? TAKE> <TELL "You lift it, and then set it back exactly on its clean ring. It belongs on that ledge." CR>)
   (<VERB? SMELL> <TELL "Faintly, impossibly, of warm cocoa." CR>)
   (<VERB? RUB> <TELL "The lip is smooth and slightly warm, as if it has only just been put down." CR>)
@@ -188,9 +193,9 @@
 
 <ROUTINE ETALLY-F ()
  <COND
-  (<VERB? EXAMINE READ SEARCH> <SETG TALLY-READ T> <TELL "The sheet records the ferry's last crossing. Three names went out on the boat, and only two were counted back. The keeper did not count the third; he struck the line out instead. In the margin, in your own handwriting, are the words “I said the third was never there.” Under the struck line, the initials K. R. can still be made out." CR>)
+  (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,TALLY-READ> <SCORE-UPD 3>)> <SETG TALLY-READ T> <TELL "The sheet records the ferry's last crossing. Three names went out on the boat, and only two were counted back. The keeper did not count the third; he struck the line out instead. In the margin, in your own handwriting, are the words “I said the third was never there.” Under the struck line, the initials K. R. can still be made out." CR>)
   (<VERB? LOOK-BEHIND LOOK-UNDER>
-   <SETG TALLY-READ T>
+   <COND (<NOT ,TALLY-READ> <SCORE-UPD 3>)> <SETG TALLY-READ T>
    <TELL "You lift a loose corner without pulling out the pins. On the back the keeper's first two entries stand out like seams. Under the hard stroke through the third you feel the two small letters he wrote first: K. R. The margin has the marks of a different hand. You know its first looping I; you were old enough to write it and old enough to know what you meant: “I said the third was never there.”" CR>)
   (<VERB? RUB> <TELL "Under your fingertip the struck-out line is rough, where someone scrubbed at it with vinegar to lift the ink." CR>)
   (<VERB? SMELL> <TELL "Vinegar, strongest of all on the third line." CR>)
@@ -199,7 +204,7 @@
 
 <ROUTINE EPLATE-F ()
  <COND
-  (<VERB? EXAMINE READ> <SETG PLATE-READ T> <TELL "Instructions for a search at sea, stamped in brass. OPEN the seaward shutter. TURN the lens until it holds the missing berth, the place where the lost boat should be, in its light. Then, on the gallery, RING the bell to call the shore as witnesses, or PULL the brake to keep a private vigil instead. NEVER sound the bell into an unlit sea." CR>)
+  (<VERB? EXAMINE READ> <COND (<NOT ,PLATE-READ> <SCORE-UPD 3>)> <SETG PLATE-READ T> <TELL "Instructions for a search at sea, stamped in brass. OPEN the seaward shutter. TURN the lens until it holds the missing berth, the place where the lost boat should be, in its light. Then, on the gallery, RING the bell to call the shore as witnesses, or PULL the brake to keep a private vigil instead. NEVER sound the bell into an unlit sea." CR>)
   (<VERB? RUB> <TELL "The letters are worn smooth beside TURN, as if many fingers rested there before doing it." CR>)
   (<VERB? SMELL> <TELL "Brass polish. Someone has been keeping it bright." CR>)
   (<VERB? TAKE MOVE> <TELL "It is screwed firmly to the wall." CR>)>>
@@ -233,7 +238,7 @@
     (<NOT <FSET? ,ESHUT ,OPENBIT>> <TELL "The beam breaks on the closed shutter. The glass trembles with trapped light." CR>)
     (<OR <NOT ,MUG-SEEN> <NOT ,TALLY-READ> <NOT ,PLATE-READ>>
      <TELL "You turn it a notch, then stop. Which berth was left empty? You don't know yet. The signal instructions on the landing, and the records and keepsakes in the rooms below, would tell you; a lucky turn won't." CR>)
-    (T <SETG LENS-READY T> <FCLEAR ,EBRAKE ,INVISIBLE> <MOVE ,EKIT ,GALLERY> <REMOVE ,EBAG>
+    (T <SETG LENS-READY T> <SCORE-UPD 10> <FCLEAR ,EBRAKE ,INVISIBLE> <MOVE ,EKIT ,GALLERY> <REMOVE ,EBAG>
      <TELL "You turn the glass to the extra notch at the end of the rim. The beam swings out over the water and settles on an empty berth, where no boat is. On the stair below you hear the boot buckle you heard on the causeway, and you realize Kit is no longer with you. Out on the gallery to the east, someone is calling his name in your voice." CR>)>)
   (<VERB? RUB> <TELL "The glass is warm, as if a light were already burning inside it." CR>)
   (<VERB? LISTEN> <TELL "Your ear catches a sustained note from the glass. It is the note the ferryman used to hum while he wound the lamp." CR>)
@@ -245,7 +250,7 @@
   (<VERB? EXAMINE> <TELL "A brass bell bolted to its bracket, with a long clapper worn bright where hands have reached for it. The keeper rang it to call people from the shore to come and witness a search." CR>)
   (<VERB? TAKE> <TELL "It is bolted to the house. You could ring it here." CR>)
   (<VERB? RING> <COND (<NOT ,LENS-READY> <TELL "Not into a dark sea. Light the missing berth with the lens first; the lantern room is back to the west." CR>)
-    (T <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <EBB-DRIFT-CODA>
+    (T <COND (<NOT ,EBB-ENDING> <SCORE-UPD 6>)> <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <EBB-DRIFT-CODA>
        <COND (<FSET? ,EBELL ,TOUCHBIT> <TELL "You leave out the words you used to make a frightened boy sound like a different boy." CR CR>)>
        <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
   (<VERB? RUB> <TELL "The brass is wet and cold, and it hums under your hand with the wind." CR>)
@@ -260,7 +265,7 @@
 <ROUTINE EBRAKE-F ()
  <COND
   (<VERB? EXAMINE> <TELL "A brass brake that draws the clapper back from the bell and holds it there. With the bell silenced, no one ashore would hear anything, but no one here would have to wait for an answer either. It is a way to keep watch in private." CR>)
-  (<VERB? MOVE PULL> <COND (,LENS-READY <SETG EBB-ENDING T>
+  (<VERB? MOVE PULL> <COND (,LENS-READY <COND (<NOT ,EBB-ENDING> <SCORE-UPD 6>)> <SETG EBB-ENDING T>
    <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <EBB-DRIFT-CODA>
    <COND (<FSET? ,EBRAKE ,TOUCHBIT> <TELL "You turn toward Kit, not toward the dark windows on the shore." CR CR>)>
    <TELL "You draw the clapper back and hold it. In the silence where the bell would have rung, you say his name, once. The lens holds its light on the empty berth until morning. You will carry his name back over the causeway yourself, without asking the shore to witness it. To take his memory home is not to leave him here." CR CR "THE END: THE LIGHT STAYS" CR> <FINISH>) (T <TELL "The light must be ready first." CR>)>)
@@ -446,7 +451,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The button is too small for a keeper's coat and has navy thread on the underside." CR>)
   (<VERB? RUB>
    <COND (,EBB-SLIP-9-USED <TELL "There is room beside it for a second button; you leave the space." CR>)
-         (T <SETG EBB-SLIP-9-USED T> <TELL "You lay a finger across the thread. The rescuers found someone small enough to wear this, even if no one ever named him on the shore." CR>)>)
+         (T <SETG EBB-SLIP-9-USED T> <SCORE-UPD 5> <TELL "You lay a finger across the thread. The rescuers found someone small enough to wear this, even if no one ever named him on the shore." CR>)>)
   (T <RFALSE>)>>
 
 ; The ticket shore
@@ -527,7 +532,7 @@
   (<VERB? MOVE>
    <COND (,EBB-FARE-9-USED <TELL "The proof is in your memory; you tuck the fragile paper back behind the rock." CR>)
          (<NOT ,EBB-FARE-4-USED> <TELL "You could ruin it pulling blind. Study the tallyhook at the landing beam to see the angle at which a short fare hangs." CR>)
-         (T <SETG EBB-FARE-9-USED T> <TELL "The stub slides out dry on the innermost side. A crescent, and next to it the collector's mark for a fare paid in full." CR>)>)
+         (T <SETG EBB-FARE-9-USED T> <SCORE-UPD 5> <TELL "The stub slides out dry on the innermost side. A crescent, and next to it the collector's mark for a fare paid in full." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-FARE-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "From the low-water ledge you can reach a stiff corner of a fare stub pressed between two rocks. Ferry Eaves is up; a low doorstone gives onto the outer channel to the west." CR>
@@ -629,7 +634,7 @@
   (<VERB? RUB>
    <COND (,EBB-KEEP-9-USED <TELL "The second space remains clear on the nameplate." CR>)
          (<NOT ,EBB-KEEP-8-USED> <TELL "The salt is stuck hard. Even your nails cannot scratch it loose." CR>)
-         (T <SETG EBB-KEEP-9-USED T> <TELL "You wipe away the room's salt. The second name was written by a different hand but not a less careful one." CR>)>)
+         (T <SETG EBB-KEEP-9-USED T> <SCORE-UPD 5> <TELL "You wipe away the room's salt. The second name was written by a different hand but not a less careful one." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-KEEP-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The enameled nameplate catches a rectangle of grey light just past the edge of the desk. The way leads east to Narrow Fire Stair." CR>
@@ -732,7 +737,7 @@
   (<VERB? SEARCH LOOK-INSIDE>
    <COND (,EBB-AID-9-USED <TELL "You can still read the little loan instruction." CR>)
          (<NOT ,EBB-AID-8-USED> <TELL "Check who had the clean shift at the aid washroom before guessing who left this canteen." CR>)
-         (T <SETG EBB-AID-9-USED T> <TELL "You turn the sleeve far enough to read the keeper's note: lend it without asking the name first. Two hands took the same canteen out that night." CR>)>)
+         (T <SETG EBB-AID-9-USED T> <SCORE-UPD 5> <TELL "You turn the sleeve far enough to read the keeper's note: lend it without asking the name first. Two hands took the same canteen out that night." CR>)>)
   (T <RFALSE>)>>
 
 ; The station wire
@@ -822,7 +827,7 @@
   (<VERB? OPEN>
    <COND (,EBB-WIRE-9-USED <FSET ,EBB-WIRE-9-FIX ,OPENBIT> <TELL "The old answer is still caught safely under its clip." CR>)
          (<NOT ,EBB-WIRE-8-USED> <TELL "The clip holds tight. Something answered this call, but you have not heard it yet." CR>)
-         (T <SETG EBB-WIRE-9-USED T> <FSET ,EBB-WIRE-9-FIX ,OPENBIT> <TELL "You lift the clip to see the original answer: it was crossed out because it proved someone under age had paid and gone on board unsupervised." CR>)>)
+         (T <SETG EBB-WIRE-9-USED T> <SCORE-UPD 5> <FSET ,EBB-WIRE-9-FIX ,OPENBIT> <TELL "You lift the clip to see the original answer: it was crossed out because it proved someone under age had paid and gone on board unsupervised." CR>)>)
   (<VERB? CLOSE>
    <COND (<FSET? ,EBB-WIRE-9-FIX ,OPENBIT> <FCLEAR ,EBB-WIRE-9-FIX ,OPENBIT>
           <TELL "You close " THE ,EBB-WIRE-9-FIX "." CR>)
@@ -913,7 +918,7 @@
   (<VERB? OPEN>
    <COND (,EBB-PUMP-9-USED <FSET ,EBB-PUMP-9-FIX ,OPENBIT> <TELL "The hatch covers no new secrets; the third lamp remains." CR>)
          (<NOT ,EBB-PUMP-6-USED> <TELL "The wall blind still cuts off the air behind the seal. Raise it at the wall aperture." CR>)
-         (T <SETG EBB-PUMP-9-USED T> <FSET ,EBB-PUMP-9-FIX ,OPENBIT> <TELL "The hatch lets you look all the way along the dry relief conduit. The keeper left three lamps out: someone expected three people to come this way and two did not." CR>)>)
+         (T <SETG EBB-PUMP-9-USED T> <SCORE-UPD 5> <FSET ,EBB-PUMP-9-FIX ,OPENBIT> <TELL "The hatch lets you look all the way along the dry relief conduit. The keeper left three lamps out: someone expected three people to come this way and two did not." CR>)>)
   (<VERB? CLOSE>
    <COND (<FSET? ,EBB-PUMP-9-FIX ,OPENBIT> <FCLEAR ,EBB-PUMP-9-FIX ,OPENBIT>
           <TELL "You close " THE ,EBB-PUMP-9-FIX "." CR>)
@@ -1011,7 +1016,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "There was a place for either kind of witness here. Anyone could hang their coat and stay while a name was said, or leave the peg empty." CR>)
   (<VERB? RUB>
    <COND (,EBB-WITNESS-9-USED <TELL "You leave it waiting for the morning." CR>)
-         (T <SETG EBB-WITNESS-9-USED T> <TELL "It is warmer than the wall. You have carried what you know this far without deciding what the shore is owed. That choice still belongs to you." CR>)>)
+         (T <SETG EBB-WITNESS-9-USED T> <SCORE-UPD 5> <TELL "It is warmer than the wall. You have carried what you know this far without deciding what the shore is owed. That choice still belongs to you." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-WITNESS-9-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The empty peg is the only one beside the outer door at the end of the walk. The way leads north to Bell Keeper's Return." CR>

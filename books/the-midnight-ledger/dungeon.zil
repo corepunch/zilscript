@@ -20,6 +20,14 @@
 
 <GLOBAL CRATE-CLOSED <>>
 
+<GLOBAL SCORE-MAX 65>
+<GLOBAL RANKINGS
+    <LTABLE "Curious Bystander"
+         "Night Clerk"
+         "Scale Examiner"
+         "Auction Investigator"
+         "Weighmaster">>
+
 <ROOM VESTIBULE (DESC "Auction Vestibule") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (NORTH TO CHAMBER) (EAST TO CLOAKROOM) (WEST TO LDG-QUAY-1) (ACTION VESTIBULE-F)>
 

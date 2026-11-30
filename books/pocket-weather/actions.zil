@@ -182,7 +182,7 @@
 	 (T <TELL "A brass rooster rides the arrow. The counterweight is free. Turn the vane gently and let the breeze find its own direction." CR>)>)
 	 (<VERB? SPIN>
 	 <COND (<IN? ,ROOK ,ROOKERY> <TELL "It will not turn while Aster grips the counterweight in the rookery west." CR>)
-	 (T <SETG WIND-KNOWN T> <TELL "You turn the vane gently, then let it find its own answer. The breeze runs from the hollow toward the rain garden, away from the parade. You have measured a safe route." CR>)>)
+	 (T <COND (<NOT ,WIND-KNOWN> <SCORE-UPD 3>)> <SETG WIND-KNOWN T> <TELL "You turn the vane gently, then let it find its own answer. The breeze runs from the hollow toward the rain garden, away from the parade. You have measured a safe route." CR>)>)
 	 (<VERB? LISTEN> <COND (<NOT <EQUAL? ,ROOF-SIGNAL ,ROOF-QUIET>>
 	        <TELL "A thin buzz stops when you lean close, then starts again. The spring catch at the foot of the vane is caught on a tooth; a light touch would let it go." CR>)
 	       (<IN? ,ROOK ,ROOKERY> <TELL "Not a creak. The vane is held so still that even its pole is silent." CR>) (T <TELL "The pole gives a soft, thinking squeak, like a door that might open." CR>)>)
@@ -264,7 +264,7 @@
 	 <COND (<AND <HELD? ,SPOON> <ACCESSIBLE? ,SPOON>> <TELL "Dig with the narrow spoon you are carrying." CR>)
 	 (T <TELL "A narrow baking spoon would work. Bring it into reach and hold it before digging." CR>)>)
 	 (<NOT <AND <HELD? ,SPOON> <ACCESSIBLE? ,SPOON>>> <TELL "You need to hold the spoon where you can reach it." CR>)
-	 (T <SETG GUTTER-READY T> <TELL "You scoop the dry soil with the spoon, making a winding gutter around the seedlings. No roots break. A very small amount of rain will now reach them all." CR>
+	 (T <COND (<NOT ,GUTTER-READY> <SCORE-UPD 3>)> <SETG GUTTER-READY T> <TELL "You scoop the dry soil with the spoon, making a winding gutter around the seedlings. No roots break. A very small amount of rain will now reach them all." CR>
          <PW-CURL-HOME>)> <RTRUE>)>>
 <ROUTINE SEEDLINGS-F ()
 	<COND (<VERB? EXAMINE>
@@ -315,7 +315,7 @@
 	 (<VERB? RUB> <COND (,REPORT-SOFT <TELL "The paper is soft and a little warm now, like a page left in the sun." CR>) (T <TELL "The folds are stiff and sharp. The paper crackles a warning under your thumb." CR>)>)
 	 (<VERB? READ OPEN LOOK-INSIDE>
 	 <COND (<NOT ,REPORT-SOFT> <TELL "The fold resists. Warm steam would relax it; dry pulling would tear the old paper." CR>)
-	 (T <SETG REPORT-READ T> <FSET ,REPORT ,OPENBIT>
+	 (T <COND (<NOT ,REPORT-READ> <SCORE-UPD 3>)> <SETG REPORT-READ T> <FSET ,REPORT ,OPENBIT>
 	 <TELL "The report says: “Yesterday: continuous rain, as ordered. Ludo asked Nimbus to stop. Nimbus said stopping would mean failing the Bureau. The parade went home. Ludo left this to say he wasn't cross with the cloud.”" CR>
 	 <COND (<FSET? ,FLOWER ,INVISIBLE> <FCLEAR ,FLOWER ,INVISIBLE> <THIS-IS-IT ,FLOWER>
 	 <TELL "A pressed flower slips free inside the opened report. Someone has flattened each blue petal with care." CR>)
@@ -397,18 +397,18 @@
 	 (<VERB? LISTEN>
 	 <COND (<AND <EQUAL? ,HERE ,HOLLOW> <NOT <IN? ,RIBBON ,CHIME>>> <TELL "The chime beyond the hollow shatters Nimbus's words. Soften it before trying to listen." CR>)
 	 (,AGREED <TELL "“I can stop,” Nimbus whispers, trying the words without making them smaller. “I can stop, and still be good at rain.”" CR>)
-	 (T <SETG LISTENED T> <TELL "You let Nimbus finish. “I didn't stop yesterday. They told me not to stop. Then everyone was unhappy. If I stay here, I can't do it wrong again.” The cloud waits. You do not fill the quiet with instructions." CR>)>)
+	 (T <COND (<NOT ,LISTENED> <SCORE-UPD 5>)> <SETG LISTENED T> <TELL "You let Nimbus finish. “I didn't stop yesterday. They told me not to stop. Then everyone was unhappy. If I stay here, I can't do it wrong again.” The cloud waits. You do not fill the quiet with instructions." CR>)>)
 	 (<AND <VERB? SHOW> <EQUAL? ,PRSI ,CLOUD>>
 	 <COND (<AND <EQUAL? ,HERE ,HOLLOW> <NOT <IN? ,RIBBON ,CHIME>>> <TELL "Nimbus looks at what you hold, but the chime breaks every word. Make room for words first." CR>)
 	 (<EQUAL? ,PRSO ,REPORT>
 	 <COND (<NOT ,REPORT-READ> <TELL "Read the report first. Nimbus needs you to understand it, not merely hold it up." CR>)
 	 (<NOT ,LISTENED> <TELL "Nimbus draws back. Listen before asking it to look at yesterday." CR>)
-	 (T <SETG APOLOGY T> <TELL "Nimbus reads the report. “Ludo wasn't cross with me?” The rain inside loosens. You say the Bureau should have listened when Ludo asked. For the first time, Nimbus stops apologizing. “Then we need a different promise. One with a pause.”" CR>)>)
+	 (T <COND (<NOT ,APOLOGY> <SCORE-UPD 5>)> <SETG APOLOGY T> <TELL "Nimbus reads the report. “Ludo wasn't cross with me?” The rain inside loosens. You say the Bureau should have listened when Ludo asked. For the first time, Nimbus stops apologizing. “Then we need a different promise. One with a pause.”" CR>)>)
 	 (<EQUAL? ,PRSO ,FLOWER> <TELL "Nimbus touches the flower with a cool edge. “Ludo kept the blue one for me.” A little of yesterday becomes something worth keeping." CR>)
 	 (T <TELL "Nimbus looks, but it needs understanding rather than equipment. The old report might explain yesterday." CR>)>)
 	 (<VERB? TELL>
 	 <COND (<AND <EQUAL? ,HERE ,HOLLOW> <NOT <IN? ,RIBBON ,CHIME>>> <TELL "The chime breaks every sentence. Soften it before a conversation." CR>)
-	 (<EQUAL? ,PRSI ,PAUSE> <SETG PAUSE-KNOWN T>
+	 (<EQUAL? ,PRSI ,PAUSE> <COND (<NOT ,PAUSE-KNOWN> <SCORE-UPD 3>)> <SETG PAUSE-KNOWN T>
 	 <TELL "“If anyone says pause, I stop,” Nimbus says. “Including me. We listen, then decide together whether to continue.">
 	 <COND (,AGREED <TELL " That is our promise now.”" CR>)
 	 (T <TELL " Could that be part of the promise?”" CR>)>)
@@ -445,7 +445,7 @@
 	 (<NOT ,PAUSE-KNOWN> <TELL "Ask Nimbus about the pause. You both need to know what stopping means." CR>)
 	 (<NOT ,WIND-KNOWN> <TELL "Where will the rain go? Free and turn the vane above the terrace to measure a safe route." CR>)
 	 (<NOT ,GUTTER-READY> <TELL "How will the roots receive it? Clear the garden's tiny gutter before promising rain." CR>)
-	 (T <SETG AGREED T> <FCLEAR ,COMMA-BISCUITS ,INVISIBLE> <MOVE ,CLOUD ,TERRACE> <FCLEAR ,HOLLOW-SCENT ,INVISIBLE>
+	 (T <COND (<NOT ,AGREED> <SCORE-UPD 5>)> <SETG AGREED T> <FCLEAR ,COMMA-BISCUITS ,INVISIBLE> <MOVE ,CLOUD ,TERRACE> <FCLEAR ,HOLLOW-SCENT ,INVISIBLE>
 	 <TELL "You promise rain for the garden, a clear gutter for the roots, and a pause whenever anyone asks. Including Nimbus. The cloud unfolds. “Then I would like to come back.” It slips west and south to the warm terrace, keeping pace with no one but itself." CR>)> <RTRUE>>
 <ROUTINE CARD-F ()
 	<COND (<VERB? EXAMINE READ>
@@ -458,7 +458,7 @@
 	 <COND (<NOT <AND <HELD? ,CARD> <ACCESSIBLE? ,CARD>>> <TELL "Hold the card before writing on it." CR>)
 	 (<NOT ,AGREED> <TELL "You have no agreement to write yet. Listen to Nimbus and make a promise together." CR>)
 	 (,CARD-WRITTEN <TELL "The card already says what you and Nimbus promised. Let Mica read it." CR>)
-	 (T <SETG CARD-WRITTEN T> <TELL "You write the wind route you measured and the gutter you cleared, then the part in the largest letters: PAUSE WHEN ANYONE ASKS. INCLUDING THE CLOUD. Mica should read this card before it goes out." CR>)>)
+	 (T <COND (<NOT ,CARD-WRITTEN> <SCORE-UPD 3>)> <SETG CARD-WRITTEN T> <TELL "You write the wind route you measured and the gutter you cleared, then the part in the largest letters: PAUSE WHEN ANYONE ASKS. INCLUDING THE CLOUD. Mica should read this card before it goes out." CR>)>)
 	 (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,SLOT>> <PUBLISH-CARD>)>>
 <ROUTINE MICA-F ()
 	<COND (<VERB? PLAY> <TELL "Mica almost starts a game of I-spy, then remembers the parade. “Later,” she says, and very nearly smiles." CR>)
@@ -486,7 +486,7 @@
 	 (<NOT <AND <HELD? ,CARD> <ACCESSIBLE? ,CARD>>> <TELL "Bring the card where you can hand it to Mica." CR>)
 	 (<NOT ,CARD-WRITTEN> <TELL "“It is still blank,” says Mica. “Make the promise with Nimbus, then write it on the card.”" CR>)
 	 (,CARD-APPROVED <TELL "“Already approved,” says Mica. “The broadcast slot is east of the post.”" CR>)
-	 (T <MOVE ,CARD ,MICA> <SETG CARD-APPROVED T> <MOVE ,CARD ,WINNER>
+	 (T <MOVE ,CARD ,MICA> <COND (<NOT ,CARD-APPROVED> <SCORE-UPD 3>)> <SETG CARD-APPROVED T> <MOVE ,CARD ,WINNER>
 	 <TELL "Mica reads every line, approves the card, and hands it back. “I am sorry about yesterday. An instruction should never be louder than someone asking to stop. Put this in the broadcast slot east of the post.”" CR>)>)>>
 <ROUTINE SLOT-F ()
 	<COND (<VERB? EXAMINE LOOK-INSIDE>
@@ -503,7 +503,7 @@
 	 (,PUBLISHED <TELL "The town has already heard the promise. Nimbus is waiting for your choice of rain." CR>)
 	 (<NOT <AND <HELD? ,CARD> <ACCESSIBLE? ,CARD>>> <TELL "You need to be holding the card." CR>)
 	 (<NOT ,CARD-APPROVED> <TELL "The slot gives the card back untouched. Mica must approve the written promise first." CR>)
-	 (T <MOVE ,CARD ,SLOT> <FSET ,CARD ,NDESCBIT> <SETG PUBLISHED T> <MOVE ,MICA ,BROADCAST>
+	 (T <MOVE ,CARD ,SLOT> <FSET ,CARD ,NDESCBIT> <SCORE-UPD 7> <SETG PUBLISHED T> <MOVE ,MICA ,BROADCAST>
           <MOVE ,LIGHT-DRIZZLE ,TERRACE> <MOVE ,PUDDLE-SHOWER ,TERRACE>
 	 <TELL "You place the card in the slot. Its quiet hum carries the garden route and the pause rule through town. Mica comes to listen beside you. “Now,” she says, “let the weather have the last word.” Nimbus waits on the terrace north of the post." CR>)> <RTRUE>>
 <ROUTINE RAIN-NEXT-STEP ()
@@ -525,10 +525,11 @@
 	<TELL "THE END -- A FORECAST YOU CAN KEEP" CR>
 	<FINISH> <RTRUE>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
-	<TELL "Bureau record: ">
-	<COND (,PUBLISHED <TELL "a promise published.">) (,AGREED <TELL "a promise made together.">)
-	 (,APOLOGY <TELL "yesterday understood.">) (T <TELL "observations in progress.">)>
-	<TELL " No deadline. Good weather work takes listening." CR>>
+    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+    <CRLF>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 20> 1>> "." CR>
+    ,SCORE>
 <ROUTINE V-WEATHER-HINT ("AUX" STAGE)
 	<SET STAGE <COND (<NOT ,WIND-KNOWN> 1) (<NOT ,GUTTER-READY> 2) (<NOT ,REPORT-READ> 3) (<AND <NOT ,AGREED> <NOT <IN? ,RIBBON ,CHIME>>> 4) (<NOT ,LISTENED> 5) (<NOT ,APOLOGY> 6) (<NOT ,PAUSE-KNOWN> 7) (<NOT ,AGREED> 8) (<NOT ,CARD-WRITTEN> 9) (<NOT ,CARD-APPROVED> 10) (<NOT ,PUBLISHED> 11) (T 12)>>
 	<COND (<NOT <EQUAL? .STAGE ,HINT-STAGE>> <SETG HINT-STAGE .STAGE> <SETG HINT-LEVEL 0>)>
@@ -709,7 +710,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-ROOF-SPYGLASS> <TELL "Through the glass you can see a child cover both ears when the drummer practices. The needlehouse lets you send a warning the drummer can see." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-ROOF-SPYGLASS>
         <COND (<NOT ,PW-DOUBLE-POINTER-DONE> <TELL "Set the needlehouse's double pointer toward the roofs after listening to the echo dish. Then the spyglass can tell you who the signal reaches." CR> <RTRUE>)>
-        <COND (,PW-ROOF-SPYGLASS-DONE <TELL "It is already set. ">) (T <SETG PW-ROOF-SPYGLASS-DONE T>)>
+        <COND (,PW-ROOF-SPYGLASS-DONE <TELL "It is already set. ">) (T <SETG PW-ROOF-SPYGLASS-DONE T> <SCORE-UPD 2>)>
         <TELL "You turn the glass down until the drummer is out of it and the child is still there." CR> <RTRUE>)>>
 
 <ROUTINE PW-WICKER-POUCH-F ()
@@ -720,14 +721,14 @@
 <ROUTINE PW-COPPER-DISH-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-COPPER-DISH> <TELL "Aster fitted the dish so signals could be heard across the roofs. The brass label asks for one quiet signal, not a louder one." CR> <RTRUE>)
        (<VERB? LISTEN> <THIS-IS-IT ,PW-COPPER-DISH>
-        <COND (,PW-COPPER-DISH-DONE <TELL "It is already set. ">) (T <SETG PW-COPPER-DISH-DONE T>)>
+        <COND (,PW-COPPER-DISH-DONE <TELL "It is already set. ">) (T <SETG PW-COPPER-DISH-DONE T> <SCORE-UPD 2>)>
         <TELL "The dish throws back one knock, then two. The second pair is someone answering, not your echo." CR> <RTRUE>)>>
 
 <ROUTINE PW-DOUBLE-POINTER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-DOUBLE-POINTER> <TELL "One arm marks wind; the other faces the people who must see STOP. The echo dish tells you whether the second line reaches them." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-DOUBLE-POINTER>
         <COND (<NOT ,PW-COPPER-DISH-DONE> <TELL "You need the roof acoustics first. Listen to the copper dish on the echo cornice if you cannot tell which way the stop arm should point." CR> <RTRUE>)>
-        <COND (,PW-DOUBLE-POINTER-DONE <TELL "It is already set. ">) (T <SETG PW-DOUBLE-POINTER-DONE T>)>
+        <COND (,PW-DOUBLE-POINTER-DONE <TELL "It is already set. ">) (T <SETG PW-DOUBLE-POINTER-DONE T> <SCORE-UPD 2>)>
         <TELL "You set the STOP arm to cross the rooftops instead of the sky." CR> <RTRUE>)>>
 
 <ROUTINE PW-WOODEN-WEDGE-F ()
@@ -758,7 +759,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-GREEN-STAMP> <TELL "This is the roof crew's copy of the stop signal. The needlehouse pointer and the witness in the spyglass need to agree before you stamp it." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,PW-GREEN-STAMP>
         <COND (<NOT ,PW-ROOF-SPYGLASS-DONE> <TELL "Find out who needs the stop, where to point it, and whether the signal can be heard first." CR> <RTRUE>)>
-        <COND (,PW-GREEN-STAMP-DONE <TELL "It is already set. ">) (T <SETG PW-GREEN-STAMP-DONE T>)>
+        <COND (,PW-GREEN-STAMP-DONE <TELL "It is already set. ">) (T <SETG PW-GREEN-STAMP-DONE T> <SCORE-UPD 2>)>
         <TELL "A bright green stop square appears on the paper. Aster studies it upside down, then carries the copy to the square." CR> <RTRUE>)>>
 
 <ROUTINE PW-LEAD-SILL-F ()
@@ -847,7 +848,7 @@
 <ROUTINE PW-WHITE-DIPSTICK-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-WHITE-DIPSTICK> <TELL "The low notch marks slow watering for roots. The high one is where burrow mouths flood." CR> <RTRUE>)
        (<VERB? READ> <THIS-IS-IT ,PW-WHITE-DIPSTICK>
-        <COND (,PW-WHITE-DIPSTICK-DONE <TELL "It is already set. ">) (T <SETG PW-WHITE-DIPSTICK-DONE T>)>
+        <COND (,PW-WHITE-DIPSTICK-DONE <TELL "It is already set. ">) (T <SETG PW-WHITE-DIPSTICK-DONE T> <SCORE-UPD 2>)>
         <TELL "You rub off just enough dirt to read both names. The high notch actually says MICE, not MAX." CR> <RTRUE>)>>
 
 <ROUTINE PW-WOODEN-FLOAT-F ()
@@ -863,7 +864,7 @@
                <TELL "It is already set at the low notch. You can see the test bead heading east, under the footbridge. It needs a little time." CR>)
               (,PW-SAUCER-WATER
                <TELL "The diverter is already low. One bead is enough; sending another would spill the saucer." CR>)
-              (T <SETG PW-COPPER-DIVERTER-DONE T>
+              (T <SETG PW-COPPER-DIVERTER-DONE T> <SCORE-UPD 2>
                  <SETG PW-TEST-WATER-ON-WAY T>
                  <ENABLE <QUEUE I-PW-TEST-WATER 4>>
                  <TELL "The diverter settles at the low notch. Only a bead of test water reaches each branch. The larger bead slips east under the footbridge, on its way to the saucers." CR>)>
@@ -907,7 +908,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CARVED-DIVIDER> <TELL "The last cloud's drop went over the low bend in the foreground. The nursery should have been marked there." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,PW-CARVED-DIVIDER>
         <COND (<NOT ,PW-WHITE-DIPSTICK-DONE> <TELL "The marble rolls off the edge. Something about the way the channels line up is not right yet." CR> <RTRUE>)>
-        <COND (,PW-CARVED-DIVIDER-DONE <TELL "It is already set. ">) (T <SETG PW-CARVED-DIVIDER-DONE T>)>
+        <COND (,PW-CARVED-DIVIDER-DONE <TELL "It is already set. ">) (T <SETG PW-CARVED-DIVIDER-DONE T> <SCORE-UPD 2>)>
         <TELL "One marble follows the left channel and stops short of a row of seed husks. That is the safe route." CR> <RTRUE>)>>
 
 <ROUTINE PW-TIN-NOTICE-F ()
@@ -915,7 +916,7 @@
        (<VERB? RAISE> <THIS-IS-IT ,PW-TIN-NOTICE>
         <COND (<NOT ,PW-COPPER-DIVERTER-DONE> <TELL "The notice rolls up, but the stream above is still heading for the high channel. A safe sign over an unsafe stream means nothing." CR> <RTRUE>)>
         <COND (,PW-TIN-NOTICE-DONE <TELL "It is already set. The tin notice still points to the low route." CR> <RTRUE>)>
-        <SETG PW-TIN-NOTICE-DONE T>
+        <SETG PW-TIN-NOTICE-DONE T> <SCORE-UPD 2>
         <TELL "The notice rolls upright. At the lower bend a mouse waves with both paws, then ducks back in." CR> <RTRUE>)>>
 
 <ROUTINE PW-TINY-RESERVOIR-F ()
@@ -940,7 +941,7 @@
 <ROUTINE PW-COOLING-PLATE-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-COOLING-PLATE> <TELL "LOUD makes a hard crust. A steady leak makes a warm loaf. Underneath that: stop and listen before adding heat." CR> <RTRUE>)
        (<VERB? READ> <THIS-IS-IT ,PW-COOLING-PLATE>
-        <COND (,PW-COOLING-PLATE-DONE <TELL "It is already set. ">) (T <SETG PW-COOLING-PLATE-DONE T>)>
+        <COND (,PW-COOLING-PLATE-DONE <TELL "It is already set. ">) (T <SETG PW-COOLING-PLATE-DONE T> <SCORE-UPD 2>)>
         <TELL "The letters appear in the flour as you wet a fingertip and draw it across the plate." CR> <RTRUE>)>>
 
 <ROUTINE PW-BRONZE-VALVE-F ()
@@ -957,7 +958,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-GLASS-BOB> <TELL "The bob rotates until steam leaks quietly along the edge. Pip's plate explains why the loud setting is never better." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-GLASS-BOB>
         <COND (<NOT ,PW-COOLING-PLATE-DONE> <TELL "Read the cooling plate. It explains what a loaf needs from its first breath of steam." CR> <RTRUE>)>
-        <COND (,PW-GLASS-BOB-DONE <TELL "It is already set. ">) (T <SETG PW-GLASS-BOB-DONE T>)>
+        <COND (,PW-GLASS-BOB-DONE <TELL "It is already set. ">) (T <SETG PW-GLASS-BOB-DONE T> <SCORE-UPD 2>)>
         <TELL "You slide the glass toward the quiet edge. Air slips through the gap without a whistle." CR> <RTRUE>)>>
 
 <ROUTINE PW-WIRE-SIEVE-F ()
@@ -969,7 +970,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-RUBBER-GASKET> <TELL "The gasket holds only once the steam balance is set low. Fitting it sooner would trap the pressure." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,PW-RUBBER-GASKET>
         <COND (<NOT ,PW-GLASS-BOB-DONE> <TELL "Set the glass bob at the steam balance before you press this into place." CR> <RTRUE>)>
-        <COND (,PW-RUBBER-GASKET-DONE <TELL "It is already set. ">) (T <SETG PW-RUBBER-GASKET-DONE T>)>
+        <COND (,PW-RUBBER-GASKET-DONE <TELL "It is already set. ">) (T <SETG PW-RUBBER-GASKET-DONE T> <SCORE-UPD 2>)>
         <TELL "You seat it evenly. Two tiny gusts become a steady breath that doesn't shake the rail." CR> <RTRUE>)>>
 
 <ROUTINE PW-NOTCHED-PADDLE-F ()
@@ -986,7 +987,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-STRIPED-OVEN-DOOR> <TELL "Open the shallow vent only after the gasket holds. A vigorous blast would spoil the tender biscuit that proves the setting." CR> <RTRUE>)
        (<VERB? OPEN> <THIS-IS-IT ,PW-STRIPED-OVEN-DOOR>
         <COND (<NOT ,PW-RUBBER-GASKET-DONE> <TELL "Set the bob and seat the gasket before trying the test oven." CR> <RTRUE>)>
-        <COND (,PW-STRIPED-OVEN-DOOR-DONE <TELL "It is already set. ">) (T <SETG PW-STRIPED-OVEN-DOOR-DONE T>)>
+        <COND (,PW-STRIPED-OVEN-DOOR-DONE <TELL "It is already set. ">) (T <SETG PW-STRIPED-OVEN-DOOR-DONE T> <SCORE-UPD 2>)>
         <TELL "The vent gives one sigh, and a biscuit the shape of a comma slides onto the cooling shelf." CR> <RTRUE>)>>
 
 <ROUTINE PW-WOODEN-CUP-F ()
@@ -1017,7 +1018,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-FROSTED-VIEWING-PANE> <TELL "A frosted glass pane slides over the filed pages. The archive once sorted by size of voice, not subject." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-FROSTED-VIEWING-PANE>
         <COND (<NOT ,PW-WOOL-BOOKMARK-DONE> <TELL "The pane slides, but nothing behind the frost looks distinct enough to compare." CR> <RTRUE>)>
-        <COND (,PW-FROSTED-VIEWING-PANE-DONE <TELL "It is already set. ">) (T <SETG PW-FROSTED-VIEWING-PANE-DONE T>)>
+        <COND (,PW-FROSTED-VIEWING-PANE-DONE <TELL "It is already set. ">) (T <SETG PW-FROSTED-VIEWING-PANE-DONE T> <SCORE-UPD 2>)>
         <TELL "The pane slides across the sheet. Behind the word DELAY is its real heading, REQUEST TO PAUSE." CR> <RTRUE>)>>
 
 <ROUTINE PW-CLAY-PAPERWEIGHT-F ()
@@ -1029,7 +1030,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CROOKED-LETTER> <TELL "There is an empty space to read from left to right. A reversed date should not be printed as though it were public memory." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,PW-CROOKED-LETTER>
         <COND (<NOT ,PW-FROSTED-VIEWING-PANE-DONE> <TELL "The ink and date are wrong on the original. See what the viewing pane reveals before setting it as public record." CR> <RTRUE>)>
-        <COND (,PW-CROOKED-LETTER-DONE <TELL "It is already set. ">) (T <SETG PW-CROOKED-LETTER-DONE T>)>
+        <COND (,PW-CROOKED-LETTER-DONE <TELL "It is already set. ">) (T <SETG PW-CROOKED-LETTER-DONE T> <SCORE-UPD 2>)>
         <TELL "You put the Q down the right way. The reverse impression on the felt looks like a small ear." CR> <RTRUE>)>>
 
 <ROUTINE PW-BLANK-SPINE-F ()
@@ -1045,7 +1046,7 @@
 <ROUTINE PW-WOOL-BOOKMARK-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-WOOL-BOOKMARK> <TELL "The attached sheet is light. It takes less courage to move it around the archive than to write it in the first place." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,PW-WOOL-BOOKMARK>
-        <COND (,PW-WOOL-BOOKMARK-DONE <TELL "It is already set. ">) (T <SETG PW-WOOL-BOOKMARK-DONE T>)>
+        <COND (,PW-WOOL-BOOKMARK-DONE <TELL "It is already set. ">) (T <SETG PW-WOOL-BOOKMARK-DONE T> <SCORE-UPD 2>)>
         <TELL "The bookmark brings down the child's penciled account: I ASKED FOR THE RAIN TO WAIT. NO ONE WROTE ME DOWN." CR> <RTRUE>)>>
 
 <ROUTINE PW-INK-ROLLER-F ()
@@ -1057,7 +1058,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-BRASS-CATCH> <TELL "The archive accepts full corrections, not scraps of embarrassing history. Send the reversed heading and a correctly placed witness to the public file." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,PW-BRASS-CATCH>
         <COND (<NOT ,PW-CROOKED-LETTER-DONE> <TELL "Read the witness, expose the original heading and set the type first. This slot publishes whatever it receives." CR> <RTRUE>)>
-        <COND (,PW-BRASS-CATCH-DONE <TELL "It is already set. ">) (T <SETG PW-BRASS-CATCH-DONE T>)>
+        <COND (,PW-BRASS-CATCH-DONE <TELL "It is already set. ">) (T <SETG PW-BRASS-CATCH-DONE T> <SCORE-UPD 2>)>
         <TELL "The catch clicks shut on the correction. It carries the small voice in the top line, not the bottom margin." CR> <RTRUE>)>>
 
 <ROUTINE PW-DAMP-BROADSHEET-F ()
@@ -1082,7 +1083,7 @@
 <ROUTINE PW-QUILT-TALLY-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-QUILT-TALLY> <TELL "The shelter counts visitors with bright stitches. The last bright stitch has a note: ask before thunder, even an imitation." CR> <RTRUE>)
        (<VERB? READ> <THIS-IS-IT ,PW-QUILT-TALLY>
-        <COND (,PW-QUILT-TALLY-DONE <TELL "It is already set. ">) (T <SETG PW-QUILT-TALLY-DONE T>)>
+        <COND (,PW-QUILT-TALLY-DONE <TELL "It is already set. ">) (T <SETG PW-QUILT-TALLY-DONE T> <SCORE-UPD 2>)>
         <TELL "You trace the final stitch. Someone wrote PLEASE ASK before making their thumbprint." CR> <RTRUE>)>>
 
 <ROUTINE PW-MINIATURE-DRUM-F ()
@@ -1099,7 +1100,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CORK-KNOCKER> <TELL "The instruction under the knocker says quiet does not mean silence. Three taps if you'd like to be heard." CR> <RTRUE>)
        (<VERB? KNOCK> <THIS-IS-IT ,PW-CORK-KNOCKER>
         <COND (<NOT ,PW-QUILT-TALLY-DONE> <TELL "The last mark on the quilt tells you whether to knock. Read it at the cot alcove." CR> <RTRUE>)>
-        <COND (,PW-CORK-KNOCKER-DONE <TELL "It is already set. ">) (T <SETG PW-CORK-KNOCKER-DONE T>)>
+        <COND (,PW-CORK-KNOCKER-DONE <TELL "It is already set. ">) (T <SETG PW-CORK-KNOCKER-DONE T> <SCORE-UPD 2>)>
         <TELL "The cork rings three soft knocks; a hand slides the inside hush bolt with no sudden noise." CR> <RTRUE>)>>
 
 <ROUTINE PW-DRY-MIRROR-F ()
@@ -1116,7 +1117,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-OAK-SLIDER> <TELL "A quiet visitor slides this after the approved knock. It makes a private cue visible outside without turning it into a public announcement." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,PW-OAK-SLIDER>
         <COND (<NOT ,PW-CORK-KNOCKER-DONE> <TELL "Knock at the soft stop first. Don't open the quiet side on a person who has not asked for company." CR> <RTRUE>)>
-        <COND (,PW-OAK-SLIDER-DONE <TELL "It is already set. ">) (T <SETG PW-OAK-SLIDER-DONE T>)>
+        <COND (,PW-OAK-SLIDER-DONE <TELL "It is already set. ">) (T <SETG PW-OAK-SLIDER-DONE T> <SCORE-UPD 2>)>
         <TELL "The oak bars separate. A bright patch reaches the child shelter slowly enough that no one turns away." CR> <RTRUE>)>>
 
 <ROUTINE PW-CHIPPED-TEAPOT-F ()
@@ -1128,7 +1129,7 @@
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-GREEN-NAME-PEG> <TELL "Fitted after the shelter agrees, this means wait for a question and leave room for a no. It does not mean that quiet visitors want no visitors." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-GREEN-NAME-PEG>
         <COND (<NOT ,PW-OAK-SLIDER-DONE> <TELL "Collect the quiet visitor's answer at Pairing Place before fitting their peg." CR> <RTRUE>)>
-        <COND (,PW-GREEN-NAME-PEG-DONE <TELL "It is already set. ">) (T <SETG PW-GREEN-NAME-PEG-DONE T>)>
+        <COND (,PW-GREEN-NAME-PEG-DONE <TELL "It is already set. ">) (T <SETG PW-GREEN-NAME-PEG-DONE T> <SCORE-UPD 2>)>
         <TELL "You turn it into the open space between the drawings. No one puts it under YES or NO." CR> <RTRUE>)>>
 
 <ROUTINE PW-PATCHED-BLANKET-F ()
@@ -1474,6 +1475,14 @@
 <ROUTINE SUGGEST-ACTIONS () <PW-ROUNDS-CHOICES>>
 
 ;"Book state."
+
+<GLOBAL SCORE-MAX 80>
+<GLOBAL RANKINGS
+    <LTABLE "Fair Weather Friend"
+         "Rain Watcher"
+         "Cloud Whisperer"
+         "Storm Apprentice"
+         "Bureau Forecaster">>
 
 <GLOBAL HINT-STAGE 0>
 <GLOBAL HINT-LEVEL 0>

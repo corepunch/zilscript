@@ -10,6 +10,14 @@
 
 <GLOBAL EBB-ENDING <>>
 
+<GLOBAL SCORE-MAX 60>
+<GLOBAL RANKINGS
+    <LTABLE "Stranger on the Causeway"
+         "Keeper's Guest"
+         "Tide Watcher"
+         "Shore Witness"
+         "Rook of the Ebb">>
+
 <ROOM CAUSEWAY (DESC "Drowned Causeway") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (NORTH TO HALL) (SOUTH TO EBB-DRIFT-TONGUE) (WEST TO EBB-SLIP-1) (EAST TO EBB-FARE-1) (ACTION CAUSEWAY-F)>
 

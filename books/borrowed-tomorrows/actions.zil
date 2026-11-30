@@ -179,13 +179,14 @@
        (<VERB? CLIMB-ON>
         <TELL "It is big enough to nap on, but the library has left the board clear for readers. You keep your shoes on the floor." CR>)
        (<VERB? EXAMINE READ>
+        <COND (<NOT ,BOARD-READ> <SCORE-UPD 3>)>
         <SETG BOARD-READ T>
         <TELL "The edges shine from years of elbows. Words are carved into the wood: LAY A LEAF ON THE BOARD, GOLD SIDE UP. TO SHARE YOUR DAY, OPEN THE OLD FOLDS. Nothing anywhere says you aren't allowed to.">
         <COND (<HELD? ,LEAF> <TELL " You have the tomorrow leaf in your hand.">)>
         <CRLF>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BOARD> <EQUAL? ,PRSO ,LEAF>>
         <COND (,WIDE-LOAN <TELL "You've already opened every fold." CR>)
-              (T <SETG WIDE-LOAN T>
+              (T <COND (<NOT ,BT-WIDE-SCORED> <SETG BT-WIDE-SCORED T> <SCORE-UPD 5>)> <SETG WIDE-LOAN T>
                  <TELL "You lay the tomorrow leaf on the board, gold side up, and smooth the old folds open with your palm. Fold after fold lets go, and the little square opens out to the width of your arms. Your name is still there in its corner, with plenty of room alongside it now. You lift it back up carefully." CR>)>)
        (<VERB? RUB>
         <TELL "The edges are worn smooth by a thousand hands, but the middle still feels rough and new. People have folded things here for years. Hardly anyone has unfolded anything." CR>)
@@ -199,6 +200,7 @@
         <TELL "The board is as long as a bed and bolted to the floor. It's meant to stay where people can use it." CR>)>>
 <ROUTINE RECEIPT-F ()
  <COND (<VERB? EXAMINE READ>
+        <COND (<NOT ,RECEIPT-READ> <SCORE-UPD 3>)>
         <SETG RECEIPT-READ T>
         <TELL "It's an old library receipt, written in careful letters: SUN ON A PRIVATE LOAN IS SUN THE VILLAGE CAN'T USE. FOR EVERYONE, FIT AN UNFOLDED PAGE IN THE FRAME AND READ FROM THE FRAME. Underneath, in a different, scratchier hand, someone has added: I was here first." CR>)
        (<VERB? TAKE MOVE>
@@ -338,7 +340,7 @@
         <RTRUE>)
        (<AND <VERB? TAKE> <IN? ,LEAF ,CASE>>
         <COND (<FSET? ,CASE ,OPENBIT>
-               <MOVE ,LEAF ,WINNER> <SETG ON-LOAN T>
+               <MOVE ,LEAF ,WINNER> <COND (<NOT ,BT-LOAN-SCORED> <SETG BT-LOAN-SCORED T> <SCORE-UPD 6>)> <SETG ON-LOAN T>
                <TELL "As you lift it out, the leaf records your name: it appears in the little box in gold. At the same moment the narrow stripe of tomorrow's sunlight on the floor goes out, so neatly that for a moment you think you blinked. Tomorrow is on loan now, to you, and only to you." CR>)>)
        (<VERB? EXAMINE>
         <COND (,WIDE-LOAN <TELL "The gold page is opened out now, as wide as your arms. Your name sits in one corner, and all the rest is blank, waiting." CR>)
@@ -368,15 +370,17 @@
               (T <TELL "The tight little square doesn't flutter at all. It's folded much too firmly for that." CR>)>)>>
 <ROUTINE PUBLISH-LOAN ()
  <SETG PUBLISHED-LOAN T>
+ <SCORE-UPD 12>
  <BT-DISTRICT-CODA>
  <TELL "Standing at the frame, you read the one word on the page out loud, as clearly as you can: TOMORROW. The wide page glows, and down in the market a hundred names call back, one after another, until all the empty space beside yours is full. A cart wheel finishes a turn. The shadows lengthen. The baker sets her chair down among the stalls. “See you tomorrow,” she calls again, and this time the answer comes from every side of the square." CR CR
        "THE END -- ROOM FOR EVERY NAME" CR>
  <FINISH> <RTRUE>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
- <COND (,PUBLISHED-LOAN <TELL "Library record: a day shared." CR>)
-       (<IN? ,LEAF ,FRAME> <TELL "Library record: one day ready to share. Read from the frame to publish it." CR>)
-       (,ON-LOAN <TELL "Library record: one day on loan." CR>)
-       (T <TELL "Library record: no loans outstanding." CR>)>>
+    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+    <CRLF>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 10> 1>> "." CR>
+    ,SCORE>
 
 ;"District actions."
 
@@ -388,6 +392,18 @@
 <SYNTAX SIT ON OBJECT = V-BT-SIT>
 
 <ROUTINE V-BT-SIT () <TELL "There is nowhere to sit there." CR>>
+
+<GLOBAL SCORE-MAX 50>
+<GLOBAL RANKINGS
+    <LTABLE "Casual Browser"
+         "Quiet Reader"
+         "Careful Scholar"
+         "Lending Clerk"
+         "Librarian"
+         "Head Librarian">>
+
+<GLOBAL BT-WIDE-SCORED <>>
+<GLOBAL BT-LOAN-SCORED <>>
 
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
@@ -586,7 +602,7 @@
               (T <TELL "The bail rests on a stop. You could lift it without disturbing the face." CR>)>)
        (<VERB? RAISE>
         <COND (,BT-WITNESS-LIFT <TELL "The bail is already up. The uncut die hangs clear." CR>)
-              (T <SETG BT-WITNESS-LIFT T> <TELL "You lift the bail. Above it the uncut die rises without having to be pulled out." CR>)>)
+              (T <SETG BT-WITNESS-LIFT T> <SCORE-UPD 3> <TELL "You lift the bail. Above it the uncut die rises without having to be pulled out." CR>)>)
        (<VERB? LISTEN> <TELL "A tiny rattle comes from under it. The bail can rise; the die itself does not need to come out." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-UNCUT-DIE>> <TELL "You leave the uncut die in its place. Someone prepared this die for a name, then carefully left its face blank." CR>)>>
 
@@ -595,7 +611,7 @@
        (<VERB? PUSH>
         <COND (<NOT ,BT-WITNESS-LIFT> <TELL "The stamp stops short of the paper. The die cannot reach without more tension from below." CR>)
               (,BT-WITNESS-DONE <TELL "The stamp makes a circle without a name; somebody could sign inside it or leave it as it is. The stamp does not demand either." CR>)
-              (T <SETG BT-WITNESS-DONE T> <TELL "The stamp makes a circle without a name; somebody could sign inside it or leave it as it is. The stamp does not demand either." CR>)>)
+              (T <SETG BT-WITNESS-DONE T> <SCORE-UPD 3> <TELL "The stamp makes a circle without a name; somebody could sign inside it or leave it as it is. The stamp does not demand either." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BLANK-STAMP>> <TELL "You leave the blank stamp in its place. No letters remain in its face. The die stands slack in its track, unable to reach the paper." CR>)>>
 
 <ROUTINE BT-RETURN-PLACARD-F ()
@@ -652,7 +668,7 @@
        (<AND <VERB? PUT-ON> <EQUAL? ,PRSI ,BT-COMMUNAL-TRIVET>>
         <COND (<NOT <EQUAL? ,PRSO ,BT-PROOF-TILE>> <TELL "The square recess is made for " THE ,BT-PROOF-TILE ,PERIOD>)
               (,BT-HEAT-DONE <TELL "You settle the proof tile into the communal trivet. Its pale rim spreads evenly around all four edges. When you lift it out again, the shelf stays warm on both sides." CR>)
-              (T <SETG BT-HEAT-DONE T> <TELL "You settle the proof tile into the communal trivet. Its pale rim spreads evenly around all four edges. When you lift it out again, the shelf stays warm on both sides." CR>)>)
+              (T <SETG BT-HEAT-DONE T> <SCORE-UPD 3> <TELL "You settle the proof tile into the communal trivet. Its pale rim spreads evenly around all four edges. When you lift it out again, the shelf stays warm on both sides." CR>)>)
        (<VERB? RUB> <TELL "It is nearly as warm at either edge as in the middle. Heat was never meant to belong to whoever reached the oven first." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-COMMUNAL-TRIVET>> <TELL "You leave the communal trivet in its place. The shallow square in it is shaped for the proof tile, and worn marks show the edge where neighbours set their loaves." CR>)>>
 
@@ -723,7 +739,7 @@
        (<VERB? MOVE>
         <COND (<NOT ,BT-SEED-OPEN> <TELL "You stop before pulling hard: a blocked tailrace would flood the smaller beds. The water has nowhere to go." CR>)
               (,BT-SEED-DONE <TELL "The louvers tip and water reaches both channels. A dry seam on the far wall darkens from below instead of dripping from above." CR>)
-              (T <SETG BT-SEED-DONE T> <TELL "The louvers tip and water reaches both channels. A dry seam on the far wall darkens from below instead of dripping from above." CR>)>)
+              (T <SETG BT-SEED-DONE T> <SCORE-UPD 3> <TELL "The louvers tip and water reaches both channels. A dry seam on the far wall darkens from below instead of dripping from above." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-LOUVER-CORD>> <TELL "You leave the louver cord in its place. Its pulley connects the roof louvers to the seed rill. With a blocked tailrace, pulling it could make a flood." CR>)>>
 
 <ROUTINE BT-COPPER-SPOUT-F ()
@@ -783,7 +799,7 @@
        (<VERB? WIND>
         <COND (<NOT ,BT-CLOCK-RETURN> <TELL "The spring slips loose. At Weight Stair, turn the shadow crank back past noon before winding " THE ,BT-RETURN-SPRING ,PERIOD>)
               (,BT-CLOCK-DONE <TELL "You wind until the two clocks agree to leave a space after each stroke. A hand that is late now has time to catch up." CR>)
-              (T <SETG BT-CLOCK-DONE T> <TELL "You wind until the two clocks agree to leave a space after each stroke. A hand that is late now has time to catch up." CR>)>)
+              (T <SETG BT-CLOCK-DONE T> <SCORE-UPD 3> <TELL "You wind until the two clocks agree to leave a space after each stroke. A hand that is late now has time to catch up." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-RETURN-SPRING>> <TELL "You leave the return spring in its place. The spring winds the instruction cog, but only after the shadow crank has lifted the return weight." CR>)>>
 
 <ROUTINE BT-DOUBLE-DIAL-F ()
@@ -854,7 +870,7 @@
        (<VERB? OPEN>
         <COND (<NOT ,BT-MEND-CLOTH> <TELL "The unstitched edge opens and slips. The cloth has nothing to grip." CR>)
               (,BT-MEND-DONE <TELL "The loose stitch is braced with cloth and still makes room for a new sheet." CR>)
-              (T <SETG BT-MEND-DONE T> <TELL "The empty binding opens as wide as your arms without wrinkling at the seam. It still closes if you want it to." CR>)>)
+              (T <SETG BT-MEND-DONE T> <SCORE-UPD 3> <TELL "The empty binding opens as wide as your arms without wrinkling at the seam. It still closes if you want it to." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-EMPTY-BINDING>> <TELL "You leave the empty binding in its place. The bottom stitch is missing on purpose. A binding like this can still make room for one more sheet." CR>)>>
 
 <ROUTINE BT-REPAIR-TALLY-F ()
@@ -915,7 +931,7 @@
         <COND (<NOT <AND ,BT-ROOF-HEARD ,BT-ROOF-GUARD>> <TELL "The shutter cannot swing out quietly until the louver bell has sounded and the felt bell guard has been lowered." CR>)
               (<FSET? ,BT-SKY-SHUTTER ,OPENBIT>
                <TELL "The broad patch of light is still sliding down to the narrow alleys." CR>)
-              (T <SETG BT-ROOF-DONE T> <FSET ,BT-SKY-SHUTTER ,OPENBIT>
+              (T <SETG BT-ROOF-DONE T> <SCORE-UPD 3> <FSET ,BT-SKY-SHUTTER ,OPENBIT>
                  <TELL "You open the shutter and a broad patch of light slides down the wall. People waiting in narrow alleys can follow it, too." CR>
                  <BT-UPDATE-WINDOW> <RTRUE>)>)
        (<VERB? CLOSE>

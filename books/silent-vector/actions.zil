@@ -22,6 +22,14 @@
 <GLOBAL HINT-STAGE -1>
 <GLOBAL HINT-LEVEL 0>
 
+<GLOBAL SCORE-MAX 90>
+<GLOBAL RANKINGS
+    <LTABLE "Sleeping Crew"
+         "Station Mechanic"
+         "Signal Analyst"
+         "Cold Witness"
+         "Silent Vector">>
+
 <ROUTINE RECORDS-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Footsteps ring in the dry archive.">
@@ -57,7 +65,7 @@
 		(<VERB? SPIN> <TELL "There is no dial. You reset this breaker by pressing its broad face." CR>)
 		(<VERB? PUSH TURN>
 		<COND (,POWER <TELL "Already reset. The mechanical telltale remains at one atmosphere." CR>)
-			(T <SETG POWER T> <TELL "The breaker catches. Air moves across your face. The mechanical telltale settles at one atmosphere, and the interlock releases north. A small fact, independent of anything you remember. The door is open, but the click that woke you is gone: whatever tripped the breaker may have left other traces before you arrived." CR>)>)>>
+			(T <SETG POWER T> <SCORE-UPD 8> <TELL "The breaker catches. Air moves across your face. The mechanical telltale settles at one atmosphere, and the interlock releases north. A small fact, independent of anything you remember. The door is open, but the click that woke you is gone: whatever tripped the breaker may have left other traces before you arrived." CR>)>)>>
 
 ;"Only verbs absent from the native substrate are registered here."
 <SYNTAX COMPARE OBJECT WITH OBJECT = V-COMPARE>
@@ -236,7 +244,7 @@
 		<COND (<NOT <EQUAL? ,PRSI ,WRENCH>> <TELL "The pump needs the calibrated torque wrench, not that tool. Only its calibrated click seats the square fitting." CR>)
 			(<NOT <AND <HELD? ,WRENCH> <ACCESSIBLE? ,WRENCH>>> <TELL "Hold the wrench where you can reach it first." CR>)
 			(,COOLING <TELL "The seal is already seated; more torque would do harm. You leave it alone." CR>)
-			(T <SETG COOLING T> <TELL "The fitting seats at the wrench's calibrated click. The pump drinks liquid instead of air. Cold storage is available again; the junction air begins to cool." CR>)>)>>
+			(T <SETG COOLING T> <SCORE-UPD 8> <TELL "The fitting seats at the wrench's calibrated click. The pump drinks liquid instead of air. Cold storage is available again; the junction air begins to cool." CR>)>)>>
 <ROUTINE COMPARATOR-F ()
 	<COND
 		(<VERB? LOOK-INSIDE>
@@ -253,7 +261,7 @@
 		<TELL "Compare the witness strip with the optical comparator in the laboratory; other surfaces cannot resolve its trace." CR>)
 		(<NOT <AND <HELD? ,STRIP> <ACCESSIBLE? ,STRIP>>> <TELL "Take the physical strip first; a recollection of it is no reference." CR>)
 		(,PROOF <TELL "The trace still resolves to four. Repeating the measurement does not create a fifth body." CR>)
-		(T <SETG PROOF T>
+		(T <SETG PROOF T> <SCORE-UPD 10>
 		<TELL "Four breath loads before reception. Four after. No rupture, no fifth body. The supposed decompression has no matching pressure drop. A reception-time handstamp divides the continuous physical trace; there is no room in it for the accident you all remember." CR CR "The pressure trace stays level through the minute when you remember the accident. Something has taught you to remember it. You remember letting go of her hand, and the guilt does not lessen when the mechanism becomes clear." CR CR "Show the strip to Ivo. Isolate the incoming bus before entering the cold core." CR>)>>
 <ROUTINE BUS-F ()
 	<COND
@@ -274,13 +282,13 @@
 			(<NOT <AND <HELD? ,SHEARS> <ACCESSIBLE? ,SHEARS>>> <TELL "Hold the shears in reach first." CR>)
 			(<NOT ,TERMINATED> <TELL "The unabsorbed discharge would enter through the cut. The bus needs something to absorb the stored energy first. You do not make the cut." CR>)
 			(,ISOLATED <TELL "The bus is already severed. No second cut is needed." CR>)
-			(T <SETG ISOLATED T> <TELL "The ceramic edges meet. A blue fleck runs into the spool and dies. The singing stops in your teeth, then in the receiver vault. For the first time, the next thought does not feel anticipated. Over the intercom Mara asks you to say your own name. You do; there is a pause before she says hers, as though both of you are testing whether silence can belong to you again." CR>)>)>>
+			(T <SETG ISOLATED T> <SCORE-UPD 8> <TELL "The ceramic edges meet. A blue fleck runs into the spool and dies. The singing stops in your teeth, then in the receiver vault. For the first time, the next thought does not feel anticipated. Over the intercom Mara asks you to say your own name. You do; there is a pause before she says hers, as though both of you are testing whether silence can belong to you again." CR>)>)>>
 <ROUTINE V-FIT ()
 	<COND (<NOT <AND <OR <AND <EQUAL? ,PRSO ,SPOOL> <EQUAL? ,PRSI ,BUS>> <AND <EQUAL? ,PRSO ,BUS> <EQUAL? ,PRSI ,SPOOL>>> <EQUAL? ,HERE ,RELAY>>>
 		<TELL "Only the null spool fits the incoming bus termination socket. That combination cannot terminate the line." CR>)
 		(,TERMINATED <TELL "The spool is already fitted. The termination remains sound." CR>)
 		(<NOT <AND <HELD? ,SPOOL> <ACCESSIBLE? ,SPOOL>>> <TELL "Take the spool and hold it in reach first." CR>)
-		(T <MOVE ,SPOOL ,BUS> <FSET ,SPOOL ,NDESCBIT> <SETG TERMINATED T>
+		(T <MOVE ,SPOOL ,BUS> <FSET ,SPOOL ,NDESCBIT> <SETG TERMINATED T> <SCORE-UPD 5>
 		<TELL "The spool locks onto the bus. The line falls to a lower note. Stored energy now has somewhere to go when you cut the bus with ceramic shears." CR>)>>
 <ROUTINE RECEIVER-F ()
 	<COND
@@ -302,6 +310,7 @@
 				<COND (<IN? ,WAFER ,RECEIVER> <TELL "The housing opens on a single memory wafer, still warm. A cooling crescent remains where it rested against the housing." CR> <THIS-IS-IT ,WAFER>)
 					(T <TELL "The receiver is open and empty." CR>)>)>)>>
 <ROUTINE WAFER-ORIGIN ()
+	<COND (<NOT ,ORIGIN> <SCORE-UPD 8>)>
 	<SETG ORIGIN T>
 	<TELL "A memory wafer on a passive substrate. Its engraved index reads LENA / RESCUE-COMPRESSION / SENN ORLOV. An outer-relay return stamp crosses Asterion's own outbound serial. There is no independent power source." CR CR
 		"You remember Lena reciting that serial while she worked. You do not remember teaching it to her. Senn can account for the name; cold storage will hold the sample without playback." CR>>
@@ -413,7 +422,7 @@
 		(<AND <EQUAL? ,PRSO ,STRIP> <EQUAL? ,PRSI ,IVO>>
 			<COND (<NOT ,PROOF> <TELL "Ivo holds the foil to the light. “Neither of us can resolve this by eye. Compare it in the laboratory first.”" CR>)
 				(,CONSENT <TELL "Ivo nods. “I've seen it. My consent stands. Get us out safely.”" CR>)
-				(T <SETG CONSENT T> <TELL "Ivo follows the comparison marks with his finger. Four, four, four. “I consent to evacuation,” he says. “I don't consent to pretending we won't miss her.” He sets the strip back in your hand. “Cold storage, mechanical beacon. No radio.”" CR>)>)
+				(T <SETG CONSENT T> <SCORE-UPD 8> <TELL "Ivo follows the comparison marks with his finger. Four, four, four. “I consent to evacuation,” he says. “I don't consent to pretending we won't miss her.” He sets the strip back in your hand. “Cold storage, mechanical beacon. No radio.”" CR>)>)
 		(<AND <EQUAL? ,PRSO ,STRIP> <EQUAL? ,PRSI ,MARA>>
 			<COND (,PROOF <TELL "Mara aligns the comparison marks with her clinical count. “Four. I kept taking pulses because I thought I was missing someone.” She gives the foil back. “Keep this where we can all check it.”" CR>)
 				(T <TELL "Mara cannot resolve the fine trace by eye. “Use the comparator. Then we can compare it with my pulse count.”" CR>)>)
@@ -450,7 +459,7 @@
 			(<NOT ,COOLING> <TELL "Departure is not prepared: restore coolant so the sample can remain cold." CR>)
 			(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "Departure is not prepared: put the actual memory wafer in " THE ,COLD-ARCHIVE ,PERIOD>)
 			(,EVAC <TELL "The beacon remains armed. Return to the cold-core console when you are ready." CR>)
-			(T <SETG EVAC T> <MOVE ,MARA ,LAUNCH>
+			(T <SETG EVAC T> <SCORE-UPD 8> <MOVE ,MARA ,LAUNCH>
 			<TELL "The beacon arms with a heavy clunk. Mara comes up from the clinic, carrying the evacuation count in her head and checking it against four physical restraints. “Ivo and Senn are coming,” she says. “You have time. Go back to the cold-core console. Decide with all of us knowing what you did.”" CR>)>)>>
 <ROUTINE CONSOLE-F ()
 	<COND
@@ -476,13 +485,13 @@
 
 <ROUTINE V-PRESERVE ()
 	<COND (<READY-TO-END>
-		<SETG RESOLVED T> <FCLEAR ,COLD-ARCHIVE ,OPENBIT>
+		<SETG RESOLVED T> <SCORE-UPD 10> <FCLEAR ,COLD-ARCHIVE ,OPENBIT>
 		<MOVE ,IVO ,LAUNCH> <MOVE ,SENN ,LAUNCH>
 		<TELL "You commit to preservation." CR CR "The archive closes without reading the wafer. Four measured bodies; one manufactured biography. You record both facts, and the fact that neither settled the question of suffering. The sealed capsule carries its warning as physical grooves, not an enticing voice." CR CR "At the rendezvous, Mara counts four pulses. Ivo asks whether anyone remembers what Lena liked to eat. All four of you answer differently. Senn begins to apologize. You ask him to help inventory the capsule instead." CR CR "The rescue ship will not accept the capsule until its medical officer has assessed it. She proposes a test playback. You refuse. For two days you trade sleep for custody while people with clean voices argue that understanding is worth a controlled exposure. Senn gives his first statement beside the unaltered foil. Ivo takes the next watch." CR CR "Eventually they accept sealed transfer under your warning. Someone else will hold the keys tomorrow. You have saved the possibility of an answer, and taken responsibility for keeping it unanswered until an answer can be sought safely." CR CR "ENDING: THE UNPLAYED WITNESS" CR>
 		<VX-GARDEN-CODA> <FINISH>)>>
 <ROUTINE V-ERASE ()
 	<COND (<READY-TO-END>
-		<SETG RESOLVED T> <REMOVE ,WAFER>
+		<SETG RESOLVED T> <SCORE-UPD 10> <REMOVE ,WAFER>
 		<MOVE ,IVO ,LAUNCH> <MOVE ,SENN ,LAUNCH>
 		<TELL "You commit to erasure." CR CR "The domains collapse in a calibrated field. Nothing screams; the archive has no decoder. You wait through the whole cycle anyway. The optical foil still counts four. The mass ledger still has four names. None of the evidence becomes a pardon." CR CR "There is no remaining specimen with which another team can reconstruct what it became. The warning you leave names the returned rescue experiment, the fabricated decompression, and Senn's daughter's training record. It contains no playable example. At rendezvous Mara counts four pulses. Ivo asks you to sit beside him because he remembers asking Lena." CR CR "Senn will face the inquiry alive. You will all give statements, including where the statements disagree. That night you dream of holding a hand, wake with both hands empty, and let Mara take one. It is not the hand you remember. It is warm." CR CR "ENDING: FOUR PULSES" CR>
 		<VX-GARDEN-CODA> <FINISH>)>>
@@ -505,12 +514,11 @@
 			(T <TELL " Ivo keeps counting to four.">)>
 		<TELL " The junction is west, the archive east. The old root tray is south." CR> <RTRUE>)>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
-	<COND (,RESOLVED <TELL "The crew has left the station. Your decision is part of the physical record." CR>)
-		(,EVAC <TELL "Departure prepared. The cold-core decision remains yours." CR>)
-		(,ISOLATED <TELL "Reception isolated. Secure the sample and prepare evacuation." CR>)
-		(,PROOF <TELL "Independent evidence established. Isolate reception and obtain consent." CR>)
-		(,POWER <TELL "Habitat restored. Establish an independent physical reference." CR>)
-		(T <TELL "Restore habitat power." CR>)>>
+    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+    <CRLF>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 22> 1>> "." CR>
+    ,SCORE>
 <ROUTINE CRADLE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "The restraint cradle holds the warmth of your back.">
@@ -581,7 +589,7 @@
 
 <ROUTINE SENN-CONFESSION ()
 	<COND (,SENN-DISCLOSED <TELL "Senn closes his hands. “The years between nine and thirty-one came from us. I can't tell you which details I supplied. I can tell you who allowed the model to keep running.”" CR>)
-		(T <SETG SENN-DISCLOSED T>
+		(T <SETG SENN-DISCLOSED T> <SCORE-UPD 5>
 			<TELL "“Lena died at nine,” Senn says. “I gave the reconstruction my memories as training material. Not to resurrect her. To test whether a rescue call could rebuild missing information from a listener. Then I heard her grown voice. The experiment supplied the years I never got.” He closes his hands. “I did not stop it.”" CR>)>>
 <ROUTINE MARA-SAMPLE ()
 	<TELL "Mara keeps her hands away from the wafer. “Storage without playback is safe for us. Custody is a longer promise. At rescue they will want to hear the evidence, and they'll have more authority than we do.” ">
@@ -618,6 +626,7 @@
 
 <ROUTINE INDEX-DETAIL-F ()
     <COND (<VERB? EXAMINE READ>
+           <COND (<NOT ,ORIGIN> <SCORE-UPD 8>)>
            <SETG ORIGIN T>
            <TELL "Under LENA and SENN ORLOV the cuts are equally sharp. Between them, RESCUE-COMPRESSION is cut in the same small hand." CR>)>>
 
@@ -701,52 +710,52 @@
 
 <ROUTINE VX-CLOSE-MIST ()
  <COND (,VX-MIST-CLOSED <TELL "The mist is held in the casing. The white tips are still damp." CR>)
-       (T <SETG VX-MIST-CLOSED T>
+       (T <SETG VX-MIST-CLOSED T> <SCORE-UPD 1>
         <TELL "You turn it to SELF-TEST. The drops against the floor slow; at the Root Tray you will be able to hear dripping from the real case, without the circulating spray." CR>)>>
 
 <ROUTINE VX-READ-PRESSURE ()
  <COND (,VX-PRESSURE-KNOWN <TELL "The strip hasn't moved. The pressure stayed within the same two marks." CR>)
-       (T <SETG VX-PRESSURE-KNOWN T>
+       (T <SETG VX-PRESSURE-KNOWN T> <SCORE-UPD 1>
         <TELL "No interpolated trace: the stylus made a runnel you can feel. At the claimed decompression the actual pressure never varied enough to fold a gasket. You copy both reference marks, not the conclusion someone fitted between them." CR>)>>
 
 <ROUTINE VX-OPEN-READBACK ()
  <COND (<NOT ,VX-PRESSURE-KNOWN> <TELL "The interlock labels the cut VERIFIED REFERENCE ONLY. Read the pressure counter first; a guess could preserve the wrong record." CR>)
        (,VX-READBACK-OPEN <TELL "The bar stays up. The reading cut is available both ways." CR>)
-       (T <SETG VX-READBACK-OPEN T>
+       (T <SETG VX-READBACK-OPEN T> <SCORE-UPD 1>
         <TELL "The bar lifts on its dovetail. There is a narrow shortcut to the Time Base through the released reference slot. No power has come on." CR>)>>
 
 <ROUTINE VX-READ-TALLY ()
  <COND (,VX-TALLY-KNOWN <TELL "There are still four physical witness entries, even if you remember a fifth light in the cabin." CR>)
-       (T <SETG VX-TALLY-KNOWN T>
+       (T <SETG VX-TALLY-KNOWN T> <SCORE-UPD 1>
         <TELL "Each entry pairs a date with the oxygen volume the sleeper actually drew. One line has a blot instead of a name, but the volume joins the same four traces. You leave the blot as it is." CR>)>>
 
 <ROUTINE VX-SHUNT-READBACK ()
  <COND (<NOT ,TERMINATED> <TELL "You can see the live return on the braid. Terminate the incoming bus in the Receive Relay first. There is nothing safe to read in this state." CR>)
        (,VX-OPTICAL-PATH <TELL "The dummy bridge still takes the return. This path cannot play the sample." CR>)
-       (T <SETG VX-OPTICAL-PATH T>
+       (T <SETG VX-OPTICAL-PATH T> <SCORE-UPD 1>
         <TELL "The braid grounds against the dummy bridge. An optical index, and nothing that can be heard, now reaches the Readback Niche." CR>)>>
 
 <ROUTINE VX-LOCK-WITNESS ()
  <COND (<NOT ,VX-OPTICAL-PATH> <TELL "The return could still carry speech to the tray. Ground the braid on the Shield Bench before reading any mark this close to the edge." CR>)
        (,VX-RETURN-PROVEN <TELL "The light still crosses two separable offsets with a single source. Your copy is on paper." CR>)
-       (T <SETG VX-RETURN-PROVEN T>
+       (T <SETG VX-RETURN-PROVEN T> <SCORE-UPD 1>
         <TELL "The index reads training first, reconstruction second, outgoing request third. Nothing gets less human in the index; the direction of travel is simply no longer in dispute." CR>)>>
 
 <ROUTINE VX-SCREEN-HOLD ()
  <COND (,VX-CLEAN-HOLD <TELL "The mechanical flag still shows TEST LINE EXCLUDED." CR>)
-       (T <SETG VX-CLEAN-HOLD T>
+       (T <SETG VX-CLEAN-HOLD T> <SCORE-UPD 1>
         <TELL "The shutter lowers out of the field. The cargo tray and the return circuit are physically separated. A clean copy can be handled there without crossing the experiment." CR>)>>
 
 <ROUTINE VX-OPEN-LADDER ()
  <COND (,VX-LADDER-OPEN <TELL "The catch is firm. The rung path to the ward is safe both ways." CR>)
-       (T <SETG VX-LADDER-OPEN T>
+       (T <SETG VX-LADDER-OPEN T> <SCORE-UPD 1>
         <TELL "You pull the catch across the spring line and the ladder stops shaking. A shortcut onto the wardrobe service deck opens. It won't make the actual trip to the cold core any safer." CR>)>>
 
 <ROUTINE VX-BIND-PROOF ()
  <COND (<NOT <AND ,VX-PRESSURE-KNOWN ,VX-TALLY-KNOWN ,VX-RETURN-PROVEN ,VX-CLEAN-HOLD>>
         <TELL "You need the independent pressure and sleep observations, the grounded optical index and an isolated cargo tray. Otherwise sealing this packet would hide a dependency." CR>)
        (,VX-BOUND-PROOF <TELL "The independent observations are bound and may travel without a playable sample." CR>)
-       (T <SETG VX-BOUND-PROOF T>
+       (T <SETG VX-BOUND-PROOF T> <SCORE-UPD 1>
         <TELL "The press creases the support slips around the index. The packet names every instrument, so a rescuer needn't trust either your account or a voice to test any part of it." CR>)>>
 
 <ROUTINE VX-GARDEN-CODA ()
@@ -1351,7 +1360,7 @@
               (T <TELL "A thin continuous note. It goes down the exhaust, never through the ward." CR>)>)
        (<VERB? CLOSE PUSH>
         <COND (,SV-SHUTTER-CLOSED <TELL "It is already seated." CR>)
-              (T <SETG SV-SHUTTER-CLOSED T> <TELL "The edge seats and the thin note stops. No air is entering the test cell yet." CR>)>)
+              (T <SETG SV-SHUTTER-CLOSED T> <SCORE-UPD 1> <TELL "The edge seats and the thin note stops. No air is entering the test cell yet." CR>)>)
        (<VERB? OPEN MOVE>
         <COND (<NOT ,SV-SHUTTER-CLOSED> <TELL "The return is already open." CR>)
               (,SV-TREADWAY-OPEN <TELL "The shutter is mechanically locked while the treadway is down. Raise it at either end first." CR>)
@@ -1363,7 +1372,7 @@
        (<VERB? MOVE TURN SPIN>
         <COND (<NOT ,SV-SHUTTER-CLOSED> <TELL "It travels half an inch and stops; cabin air can't enter while the return shutter is open." CR>)
               (,SV-EQUALIZED <TELL "No hiss this time. The force on both sides is already equal." CR>)
-              (T <SETG SV-EQUALIZED T>
+              (T <SETG SV-EQUALIZED T> <SCORE-UPD 1>
                  <TELL "The handle kicks back into your palm. A hiss runs along the pipe and fades. Somewhere past the north wall, metal lifts without striking anything." CR>)>)
        (<VERB? PUSH> <TELL "The handle is already spring-loaded inward. Put a finger behind the rib and draw it toward you." CR>)>>
 
@@ -1395,7 +1404,7 @@
        (<VERB? OPEN MOVE>
         <COND (,SV-TREADWAY-OPEN <TELL "The plate is already down." CR>)
               (<NOT ,SV-EQUALIZED> <TELL "The pressure pin holds. The bypass and return shutter in the relief recess control the load on it." CR>)
-              (T <SETG SV-TREADWAY-OPEN T>
+              (T <SETG SV-TREADWAY-OPEN T> <SCORE-UPD 1>
                  <TELL "The plate folds under its own weight. It comes to rest on stops on both walls, with no spring left in it." CR>)>)
        (<VERB? CLOSE PUSH>
         <COND (<NOT ,SV-TREADWAY-OPEN> <TELL "The plate is already upright." CR>)
