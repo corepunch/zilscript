@@ -36,9 +36,57 @@
  <RTRUE>>
 <SYNTAX TURN OBJECT = V-SPIN>
 
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+    <COND (<EQUAL? ,HINT-KEY .KEY>
+           <COND (<L? ,HINT-LEVEL 4>
+                  <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
+          (T
+           <SETG HINT-KEY .KEY>
+           <SETG HINT-LEVEL 1>)>
+    <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
+          (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
+          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
+          (T <TELL .COMMAND CR>)>
+    <RTRUE>>
+
 <ROUTINE V-BOOK-HINT ()
  <COND (<EBB-ANNEX-HINT> <RTRUE>)>
- <COND (<NOT ,MUG-SEEN> <TELL "Look at the mug in the kitchen." CR>) (<NOT ,TALLY-READ> <TELL "Read the tally sheet in the office." CR>) (<NOT ,PLATE-READ> <TELL "Read the signal plate on the landing." CR>) (<NOT <FSET? ,ESHUT ,OPENBIT>> <TELL "Open the shutter in the lantern room." CR>) (<NOT ,LENS-READY> <TELL "Turn the lens in the lantern room." CR>) (T <TELL "On the gallery, ring the bell or pull the brake." CR>)>>
+ <COND (<NOT ,MUG-SEEN>
+        <SHOW-HINT 1
+           "Kit has a story, but something in the kitchen was part of it."
+           "The mug stands where someone left it."
+           "Look at the mug — the ferryman's habits tell more than Kit does."
+           "EXAMINE MUG in the kitchen.">)
+       (<NOT ,TALLY-READ>
+        <SHOW-HINT 2
+           "Every ferry kept a count."
+           "The office holds the official record."
+           "Read the tally sheet to see who was counted and who was not."
+           "READ TALLY in the office.">)
+       (<NOT ,PLATE-READ>
+        <SHOW-HINT 3
+           "The light was aimed at a berth."
+           "The landing instructions explain the positions."
+           "Read the signal plate to learn which berth mattered."
+           "READ PLATE on the landing.">)
+       (<NOT <FSET? ,ESHUT ,OPENBIT>>
+        <SHOW-HINT 4
+           "The beam has nowhere to shine."
+           "The lantern room has a window."
+           "Open the shutter to give the signal a path."
+           "OPEN SHUTTER in the lantern room.">)
+       (<NOT ,LENS-READY>
+        <SHOW-HINT 5
+           "The glass can turn."
+           "Each notch matches a berth from the ferry's history."
+           "Turn the lens to the berth no boat returned to."
+           "TURN LENS.">)
+       (T
+        <SHOW-HINT 6
+           "Someone is waiting outside."
+           "The gallery is east of the lantern room."
+           "Ring the bell or pull the brake to answer what you have learned."
+           "RING BELL or PULL BRAKE on the gallery.">)>>
 
 <ROUTINE CAUSEWAY-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY>> <MOVE ,EKIT ,CAUSEWAY> <RFALSE>)
@@ -182,7 +230,7 @@
  <COND
   (<VERB? EXAMINE> <TELL "The signal lens is a great ring of violet glass, turned by hand by a finger-shaped hollow in its rim. Instead of compass points, the rim is marked with the ferry's berths, the places out on the water where each boat should be. The maker cut one extra notch at the very end." CR>)
   (<VERB? TURN SPIN> <COND (,LENS-READY <TELL "You won't turn it away now. That would erase his name a second time." CR>)
-    (<NOT <FSET? ,ESHUT ,OPENBIT>> <TELL "The beam breaks on the closed shutter. The light needs somewhere to go first." CR>)
+    (<NOT <FSET? ,ESHUT ,OPENBIT>> <TELL "The beam breaks on the closed shutter. The glass trembles with trapped light." CR>)
     (<OR <NOT ,MUG-SEEN> <NOT ,TALLY-READ> <NOT ,PLATE-READ>>
      <TELL "You turn it a notch, then stop. Which berth was left empty? You don't know yet. The signal instructions on the landing, and the records and keepsakes in the rooms below, would tell you; a lucky turn won't." CR>)
     (T <SETG LENS-READY T> <FCLEAR ,EBRAKE ,INVISIBLE> <MOVE ,EKIT ,GALLERY> <REMOVE ,EBAG>
@@ -304,6 +352,9 @@
 <VOC-EXACT-FIRST "unroll" "open">
 
 ; The rescue shore
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
+
 <GLOBAL EBB-SLIP-1-USED <>>
 <GLOBAL EBB-SLIP-2-USED <>>
 <GLOBAL EBB-SLIP-3-USED <>>
@@ -330,7 +381,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The pawl holds a line that has already paid out. There is a spare notch just above the rust tide." CR>)
   (<VERB? MOVE>
    <COND (,EBB-SLIP-2-USED <TELL "The pawl is out of the old notch." CR>)
-         (<NOT ,EBB-SLIP-1-USED> <TELL "The pawl is under load. Something needs to take the strain off first." CR>)
+         (<NOT ,EBB-SLIP-1-USED> <TELL "The pawl is under load. Try taking the strain off with the launch drum at the slipway." CR>)
          (T <SETG EBB-SLIP-2-USED T> <TELL "You pull the pawl into the spare notch. One rust-red strand falls away, exposing the clean rope they sent down that night." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-SLIP-3-FIX-F ()
@@ -377,7 +428,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The grille is not the sea gate. It protects a landward emergency release; the release was held by the pawl upstream." CR>)
   (<VERB? PUSH>
    <COND (,EBB-SLIP-8-USED <TELL "The emergency chart is still in the dry wall." CR>)
-         (<NOT ,EBB-SLIP-2-USED> <TELL "The return line holds the grille shut; free its pawl under the brake canopy first." CR>)
+         (<NOT ,EBB-SLIP-2-USED> <TELL "The return line holds the grille shut. Something upstream is keeping the tension." CR>)
          (T <SETG EBB-SLIP-8-USED T> <TELL "The grille slides into the dry wall. A scratch chart shows the launch crossed to the lost berth twice, not once as the official tally says." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-SLIP-8-LOOK (RARG)
@@ -434,7 +485,7 @@
   (<VERB? EXAMINE> <TELL "Each fare was once hung here by its hole; the hook kept them in the order they came aboard." CR>)
   (<VERB? SEARCH LOOK-INSIDE>
    <COND (,EBB-FARE-4-USED <TELL "The short-fare impression remains between the two longer ones." CR>)
-         (<NOT ,EBB-FARE-2-USED> <TELL "The tiny crescent is hard to distinguish from damage. Test the horn punch in the booth and see its shape first." CR>)
+         (<NOT ,EBB-FARE-2-USED> <TELL "The tiny crescent is hard to distinguish from damage. Without a known impression to compare, the mark could be anything." CR>)
          (T <SETG EBB-FARE-4-USED T> <TELL "One short fare was hung between two adult ones. The tear on it matches the horn punch, crescent for child, not a rip in the paper." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-FARE-5-FIX-F ()
@@ -569,7 +620,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "It once sent kitchen heat all the way up the hollow wall. To send anything through, there would have to be warmth somewhere below." CR>)
   (<VERB? MOVE>
    <COND (,EBB-KEEP-8-USED <TELL "The damper stays open into the cooling wall." CR>)
-         (<NOT ,EBB-KEEP-2-USED> <TELL "The wall is cold. No heat is rising from below." CR>)
+         (<NOT ,EBB-KEEP-2-USED> <TELL "The wall is cold. Nothing has warmed these stones in a long time." CR>)
          (T <SETG EBB-KEEP-8-USED T> <TELL "Heat from the evening-room stone rises once through the wall. A line comes clear on the soot: the keeper intended both children to come home that day." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-KEEP-9-FIX-F ()
@@ -577,7 +628,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "Its screws were painted over more than once. There is room for two names if you count the gap between the screws." CR>)
   (<VERB? RUB>
    <COND (,EBB-KEEP-9-USED <TELL "The second space remains clear on the nameplate." CR>)
-         (<NOT ,EBB-KEEP-8-USED> <TELL "The salt is stuck hard. The warmth from that old damper might help loosen it." CR>)
+         (<NOT ,EBB-KEEP-8-USED> <TELL "The salt is stuck hard. Even your nails cannot scratch it loose." CR>)
          (T <SETG EBB-KEEP-9-USED T> <TELL "You wipe away the room's salt. The second name was written by a different hand but not a less careful one." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-KEEP-9-LOOK (RARG)
@@ -770,7 +821,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The clip holds a blind strip under its jaw. Wind or accident could never open it from this side." CR>)
   (<VERB? OPEN>
    <COND (,EBB-WIRE-9-USED <FSET ,EBB-WIRE-9-FIX ,OPENBIT> <TELL "The old answer is still caught safely under its clip." CR>)
-         (<NOT ,EBB-WIRE-8-USED> <TELL "Listen for what the repeater was trying to answer before you trust the anonymous crossed-out slip." CR>)
+         (<NOT ,EBB-WIRE-8-USED> <TELL "The clip holds tight. Something answered this call, but you have not heard it yet." CR>)
          (T <SETG EBB-WIRE-9-USED T> <FSET ,EBB-WIRE-9-FIX ,OPENBIT> <TELL "You lift the clip to see the original answer: it was crossed out because it proved someone under age had paid and gone on board unsupervised." CR>)>)
   (<VERB? CLOSE>
    <COND (<FSET? ,EBB-WIRE-9-FIX ,OPENBIT> <FCLEAR ,EBB-WIRE-9-FIX ,OPENBIT>
@@ -944,7 +995,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The flap can be set toward land instead of sea. The unnamed neighbours would have heard better this way." CR>)
   (<VERB? TURN SPIN>
    <COND (,EBB-WITNESS-7-USED <TELL "The flap points toward the two unnamed neighbours." CR>)
-         (<NOT ,EBB-WITNESS-2-USED> <TELL "Read who was asked to listen before turning the flap to a shore that may not be empty." CR>)
+         (<NOT ,EBB-WITNESS-2-USED> <TELL "The flap turns stiffly toward land. You do not yet know who was asked to listen." CR>)
          (T <SETG EBB-WITNESS-7-USED T> <TELL "The ear settles in the landward notch. Someone along the shore coughs, then is very quiet to let you go on." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE EBB-WITNESS-8-FIX-F ()
@@ -1748,8 +1799,8 @@
 <ROUTINE EBB-SIGHT-SCREEN-F ()
  <COND (<VERB? EXAMINE LOOK-BEHIND>
         <COND (,EBB-SIGHT-COVERED
-               <TELL "The screen lies flat against the window, blocking the light." CR>)
-              (T <TELL "The screen hangs in folds beside the window. Light fills the sight box." CR>)>)
+               <TELL "The screen lies flat against the window. No light reaches the sight box." CR>)
+              (T <TELL "The screen hangs in folds beside the window. Close the screen to check what the sight hood sees without light." CR>)>)
        (<VERB? MOVE PULL PUSH OPEN CLOSE>
         <SETG EBB-SIGHT-COVERED
               <COND (<VERB? OPEN> <>) (<VERB? CLOSE> T) (T <NOT ,EBB-SIGHT-COVERED>)>>

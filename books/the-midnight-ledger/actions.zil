@@ -21,9 +21,51 @@
  <COND (<EQUAL? ,HERE ,CHAMBER> <PERFORM ,V?CLIMB-ON ,MTABLE> <RTRUE>)
        (T <TELL "There is nothing here to sit on or climb, and the hearing is waiting." CR>)>>
 
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+    <COND (<EQUAL? ,HINT-KEY .KEY>
+           <COND (<L? ,HINT-LEVEL 4>
+                  <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
+          (T
+           <SETG HINT-KEY .KEY>
+           <SETG HINT-LEVEL 1>)>
+    <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
+          (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
+          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
+          (T <TELL .COMMAND CR>)>
+    <RTRUE>>
+
 <ROUTINE V-BOOK-HINT ()
  <COND (<LDG-ANNEX-HINT> <RTRUE>)>
- <COND (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "Compare the scale and the midnight ledger. One clock is untrustworthy." CR>) (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "The seal and cabinet explain how the crate can change without a dispatch mark breaking." CR>) (<NOT ,REG-READ> <TELL "Read the public shift register and compare who left with the interval of the loss." CR>) (<NOT ,CASE-READY> <TELL "Turn the evidence panel when all three columns are established." CR>) (T <TELL "Choose the named tab that matches the access and time evidence." CR>)>>
+ <COND (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>>
+        <SHOW-HINT 1
+           "The crate lost weight at a specific time."
+           "The weigh room and records room each have a clock of sorts."
+           "Compare the scale strip in the weigh room with the midnight ledger in the records room."
+           "EXAMINE SCALE in the weigh room; READ LEDGER in the records room.">)
+       (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>>
+        <SHOW-HINT 2
+           "Something opened the crate without leaving a mark."
+           "The transit cage and its records explain how."
+           "Examine the seal and the key cabinet to learn how the crate could change undisturbed."
+           "EXAMINE SEAL and EXAMINE CABINET in the transit cage.">)
+       (<NOT ,REG-READ>
+        <SHOW-HINT 3
+           "The hearing needs a name and a time."
+           "The public registry records who signed in and out."
+           "Read the shift register to see who left during the interval of the loss."
+           "READ REGISTER in the registry.">)
+       (<NOT ,CASE-READY>
+        <SHOW-HINT 4
+           "The evidence panel has three columns."
+           "Every column must be filled before you can present a finding."
+           "Turn the evidence panel when WHERE, WHEN and WHO are all established."
+           "TURN PANEL in the hearing chamber.">)
+       (T
+        <SHOW-HINT 5
+           "The finding is yours to make."
+           "Two tabs hang from the panel."
+           "Choose the tab whose name the evidence supports."
+           "TURN IVES TAB or TURN ORR TAB.">)>>
 
 <ROUTINE VESTIBULE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Wet footprints cross the vestibule past a notice and coffee urn. Voices murmur in the hearing chamber north. Ives is in the cloakroom east." " The ferry arcade on the public quay is west." CR>)>>
@@ -259,9 +301,9 @@
  <COND
   (<VERB? EXAMINE> <TELL "The panel is a hinged board with three columns, headed WHERE, WHEN and WHO. When all three can be filled in, turning it lays out a reconstruction of the theft for the whole room to see, before anyone signs a finding." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <TELL "The Ives tab and Orr tab already hang from it. The choice is still yours." CR>)
-     (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "WHEN is blank. You need to know when the crate lost its weight: compare the scale in the weigh room with the original record." CR>)
-     (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WHERE is incomplete. Find out how the crate could be opened, and why nothing that should have broken did. The records room and the cage beyond it are the place to start." CR>)
-     (<NOT ,REG-READ> <TELL "WHO is blank. Find out who signed out, and when, at the registry." CR>)
+     (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "WHEN is blank. The crate lost weight, but you have no interval to show." CR>)
+     (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WHERE is incomplete. Something opened the crate without breaking its seal." CR>)
+     (<NOT ,REG-READ> <TELL "WHO is blank. The hearing needs a name and a time." CR>)
      (T <SETG CASE-READY T> <FCLEAR ,MIVES-TAB ,INVISIBLE> <FCLEAR ,MORR-TAB ,INVISIBLE>
       <TELL "You lay the three columns together. WHEN: the crate got eleven pounds lighter between 11:57 and 12:03. WHERE: it was opened through the assay hinge, which needn't disturb a dispatch mark. WHO: that latch needed the assessor's key, and the key was out for the whole interval. Venn slides down two paper tabs, an Ives tab and an Orr tab, each with a mark for your thumb. Turn the tab you think the evidence supports." CR>)>)
   (<VERB? RUB> <TELL "The hinge is stiff, and the board is warm from the lamp above it." CR>)
@@ -336,6 +378,9 @@
 <VOC-EXACT-FIRST "lift" "open">
 
 ; Public quay and delivery
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
+
 <GLOBAL LDG-QUAY-1-USED <>>
 <GLOBAL LDG-QUAY-2-USED <>>
 <GLOBAL LDG-QUAY-3-USED <>>
@@ -501,7 +546,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "It is not a clock. It indexes the wage-card faces for a wall tally; you need to know which face is current." CR>)
   (<VERB? TURN SPIN>
    <COND (,LDG-CREW-7-USED <TELL "Six hours are still showing on the wheel." CR>)
-         (<NOT ,LDG-CREW-2-USED> <TELL "The wheel indexes the active face of the wage card, but the wrong face is showing." CR>)
+         (<NOT ,LDG-CREW-2-USED> <TELL "The wheel indexes the active face of the wage card. Turn the card at the relief desk first." CR>)
          (T <SETG LDG-CREW-7-USED T> <TELL "The wheel brings up six withheld hours. The rule docks the whole shift, including the time the porter is held to give evidence." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-CREW-8-FIX-F ()
@@ -678,7 +723,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "A public copy is made with the day stamp while the original stays untarnished. There is a narrow setting for an acknowledged amendment." CR>)
   (<VERB? PUSH>
    <COND (,LDG-FILE-6-USED <TELL "The marks stand beside each other without hiding either." CR>)
-         (<NOT ,LDG-FILE-5-USED> <TELL "The correction has no reference to the proper copy yet." CR>)
+         (<NOT ,LDG-FILE-5-USED> <TELL "The stamp has nothing to authenticate. A correction without a source is worthless." CR>)
          (T <SETG LDG-FILE-6-USED T> <TELL "You stamp the correction separately. Anyone reading it tomorrow can see both dates and whichever version gave rise to the accusation." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-FILE-7-FIX-F ()
@@ -700,7 +745,7 @@
   (<VERB? EXAMINE> <TELL "The addendum records who filed a correction and whether it came from proper custody. The original finding still has to be signed at the hearing." CR>)
   (<VERB? READ>
    <COND (,LDG-FILE-9-USED <TELL "The extra matter will not be confused with the finding of theft." CR>)
-         (<NOT ,LDG-FILE-6-USED> <TELL "A legitimate correction needs an authenticated entry, not just a thread." CR>)
+         (<NOT ,LDG-FILE-6-USED> <TELL "A legitimate correction needs an authenticated entry, not just a thread. Press the clasp die in the binder's room." CR>)
          (T <SETG LDG-FILE-9-USED T> <TELL "There is room to report that someone pressured a worker to accept the loss before the evidence was complete. Venn will enter it as a separate matter." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-FILE-9-LOOK (RARG)
@@ -861,7 +906,7 @@
   (<VERB? EXAMINE> <TELL "A guarantee names the people who owe if payment fails, not the person who can claim the goods before payment clears." CR>)
   (<VERB? READ>
    <COND (,LDG-BID-5-USED <TELL "You keep the words “after payment” in sight." CR>)
-         (<NOT ,LDG-BID-1-USED> <TELL "Read the reservation tag before treating a guarantee as proof of a finished auction." CR>)
+         (<NOT ,LDG-BID-1-USED> <TELL "The guarantee promises payment, but payment is not the same as possession." CR>)
          (T <SETG LDG-BID-5-USED T> <TELL "The receiving party was entitled to inspect Lot 9, not to take it. The temptation was to manufacture a loss before a second reading of this slip." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-BID-6-FIX-F ()
@@ -876,7 +921,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The clasp opens from the lower end. The guarantee has a date; it might tell you which of two different copies could be genuine." CR>)
   (<VERB? OPEN>
    <COND (,LDG-BID-7-USED <FSET ,LDG-BID-7-FIX ,OPENBIT> <TELL "The two clauses can both be read without resealing the contract." CR>)
-         (<NOT ,LDG-BID-5-USED> <TELL "Check the date on the blue guarantee before you try to decide which copy came first." CR>)
+         (<NOT ,LDG-BID-5-USED> <TELL "Two copies exist. Without a date, there is no way to tell which came first." CR>)
          (T <SETG LDG-BID-7-USED T> <FSET ,LDG-BID-7-FIX ,OPENBIT> <TELL "The earlier copy affords no early possession. An uninitialled addition on the upper one could have emboldened somebody who mistook a promise for a receipt." CR>)>)
   (<VERB? CLOSE>
    <COND (<FSET? ,LDG-BID-7-FIX ,OPENBIT> <FCLEAR ,LDG-BID-7-FIX ,OPENBIT>

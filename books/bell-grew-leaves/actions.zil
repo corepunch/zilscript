@@ -24,15 +24,68 @@
        (<EQUAL? ,HERE ,SPRING> <PERFORM ,V?PUT ,WICK ,TROUGH> <RTRUE>)
        (T <TELL "There's no water here. The spring walk is the place for soaking things." CR>)>>
 
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+    <COND (<EQUAL? ,HINT-KEY .KEY>
+           <COND (<L? ,HINT-LEVEL 4>
+                  <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
+          (T
+           <SETG HINT-KEY .KEY>
+           <SETG HINT-LEVEL 1>)>
+    <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
+          (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
+          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
+          (T <TELL .COMMAND CR>)>
+    <RTRUE>>
+
 <ROUTINE V-BOOK-HINT ()
- <COND (<NOT ,PATTERN-KNOWN> <TELL "The painted signal tile in the reed store shows what to do. Go and look at it." CR>)
-       (<AND <NOT ,WET-WICK> <IN? ,WICK ,BELL>> <TELL "The wick in the bell is still dry. Pull it out and give it a drink at the spring first." CR>)
-       (<AND <NOT ,WET-WICK> <NOT <HELD? ,WICK>>> <TELL "Pick up the reed wick. It's the first picture on the tile." CR>)
-       (<AND <NOT ,WET-WICK> <NOT ,FLOWING>> <TELL "On the spring walk, look at where the brass spout points." CR>)
-       (<NOT ,WET-WICK> <TELL "Put the wick in the soaking bowl while the water runs into it." CR>)
-       (<NOT <FSET? ,SHUTTER ,OPENBIT>> <TELL "The leaves will need a way out to the hollow. Open the frost shutter on the shutter landing." CR>)
-       (<NOT <IN? ,WICK ,BELL>> <TELL "Put the wet wick in " THE ,BELL ,PERIOD>)
-       (T <TELL "Everything is ready. Ring " THE ,BELL ,PERIOD>)>>
+ <COND (<NOT ,PATTERN-KNOWN>
+        <SHOW-HINT 1
+           "The bell has been silent a long time."
+           "Something in the reed store explains its care."
+           "Look for a painted tile near the supplies."
+           "EXAMINE TILE in the reed store.">)
+       (<AND <NOT ,WET-WICK> <IN? ,WICK ,BELL>>
+        <SHOW-HINT 2
+           "The wick does not sound right in its place."
+           "Water changes what a reed can do."
+           "Take the wick out and soak it at the spring."
+           "TAKE WICK; go to Spring Walk; SOAK WICK.">)
+       (<AND <NOT ,WET-WICK> <NOT <HELD? ,WICK>>>
+        <SHOW-HINT 3
+           "The first step of the tile picture shows something to hold."
+           "The wick is waiting nearby."
+           "Pick up the reed wick."
+           "TAKE WICK.">)
+       (<AND <NOT ,WET-WICK> <NOT ,FLOWING>>
+        <SHOW-HINT 4
+           "The wick needs water, but the water is not running."
+           "The spring walk has a brass spout."
+           "Look at where the spout points and turn the tap."
+           "EXAMINE SPOUT; TURN TAP at the spring walk.">)
+       (<NOT ,WET-WICK>
+        <SHOW-HINT 5
+           "The wick is dry and the water is running."
+           "The soaking bowl catches the stream."
+           "Put the wick in the soaking bowl while the water runs."
+           "PUT WICK IN BOWL.">)
+       (<NOT <FSET? ,SHUTTER ,OPENBIT>>
+        <SHOW-HINT 6
+           "The leaves need somewhere to go."
+           "The shutter landing has a frost shutter."
+           "Open the shutter to give the hollow an exit."
+           "OPEN SHUTTER.">)
+       (<NOT <IN? ,WICK ,BELL>>
+        <SHOW-HINT 7
+           "The bell is empty."
+           "The wick is wet and ready."
+           "Put the wet wick back in the bell."
+           "PUT WICK IN BELL.">)
+       (T
+        <SHOW-HINT 8
+           "Everything is in place."
+           "The bell is ready."
+           "Ring the bell."
+           "RING BELL.">)>>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
@@ -186,7 +239,7 @@
         <COND (,FLOWING <SETG FLOWING <>> <TELL "You turn the spout away. The water splashes off into the rocks again, and the bowl drains through a hairline crack." CR>)
               (T <SETG FLOWING T> <TELL "You turn the spout with a squeak. Water gushes into the soaking bowl, and the bowl fills faster than the crack leaks." CR>)>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSO ,WICK> <EQUAL? ,PRSI ,SPOUT>>
-        <TELL "The jet would snatch the wick from your fingers. The soaking bowl sits just below the spout." CR>)
+        <TELL "The jet would snatch the wick from your fingers. Turn the spout toward the soaking bowl, where you can give the reed a proper drink." CR>)
        (<VERB? MOVE PUSH>
         <TELL "The spout wobbles on its pin. It's made for turning, not pushing." CR>)
        (<VERB? RUB>
@@ -333,6 +386,9 @@
 ;"Optional field routes."
 
 ;"Adventure-specific optional routes. Each repair is monotone and cannot make the original route unwinnable."
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
+
 <GLOBAL BL-WHITE-BOUNDARY-TABLET-DONE <>>
 <GLOBAL BL-SQUARE-MASK-DONE <>>
 <GLOBAL BL-TIN-LANTERN-HOOD-DONE <>>
@@ -374,7 +430,7 @@
 <ROUTINE BL-SQUARE-MASK-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-SQUARE-MASK> <TELL "The shorter slit shows a footstep without showing a face. The instruction on the riser calls this the second light." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,BL-SQUARE-MASK>
-        <COND (<NOT ,BL-WHITE-BOUNDARY-TABLET-DONE> <TELL "Read the boundary tablet before lifting the mask. The low marks explain which end narrows." CR> <RTRUE>)>
+        <COND (<NOT ,BL-WHITE-BOUNDARY-TABLET-DONE> <TELL "The mask is heavier than it looks, and the carved faces give no hint which end is meant to stay." CR> <RTRUE>)>
         <COND (,BL-SQUARE-MASK-DONE <TELL "It is already set. ">) (T <SETG BL-SQUARE-MASK-DONE T>)>
         <TELL "Behind the mask is a slit, narrow side down. You carry its shape in your mind back to the hood." CR> <RTRUE>)>>
 
@@ -394,9 +450,9 @@
         <TELL "Three taps, the last half the size of the first. The rattle was made to sound only to one person at once." CR> <RTRUE>)>>
 
 <ROUTINE BL-THREE-WINDOW-COVER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-THREE-WINDOW-COVER> <TELL "Lift when the narrow hood lets the bridge reflect the safe path. The three windows each show one of the low lights." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-THREE-WINDOW-COVER> <TELL "Three glass panels sit level with the floor. Each holds a small reflection of the bridge." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,BL-THREE-WINDOW-COVER>
-        <COND (<NOT ,BL-TIN-LANTERN-HOOD-DONE> <TELL "The windows won't hold without the right light angle. Something about the lantern hood feels unfinished." CR> <RTRUE>)>
+        <COND (<NOT ,BL-TIN-LANTERN-HOOD-DONE> <TELL "The glass lies dark. Without the right light, the bridge path stays hidden." CR> <RTRUE>)>
         <COND (,BL-THREE-WINDOW-COVER-DONE <TELL "It is already set. ">) (T <SETG BL-THREE-WINDOW-COVER-DONE T>)>
         <TELL "Three light squares slide open at floor level. They keep the people crossing low and visible until their feet are back on stone." CR> <RTRUE>)>>
 <GLOBAL BL-GREEN-TILE-DONE <>>
@@ -439,9 +495,9 @@
         <TELL "The rail is pegged into the tiles. Only the clips can move along it." CR> <RTRUE>)>>
 
 <ROUTINE BL-FOLDED-TEST-LEAF-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-FOLDED-TEST-LEAF> <TELL "Turn it pale-side-up as the green tile showed. The leaf must travel on the wind toward the hollow, not slap its face into the court." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-FOLDED-TEST-LEAF> <TELL "One side is pale, the other dark. A crease keeps the leaf curled against the wind." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,BL-FOLDED-TEST-LEAF>
-        <COND (<NOT ,BL-GREEN-TILE-DONE> <TELL "Read the green tile on the shelf before testing. Otherwise you won't know an answer leaf from a falling one." CR> <RTRUE>)>
+        <COND (<NOT ,BL-GREEN-TILE-DONE> <TELL "You turn it, but it falls wrong. Without knowing which side to show, one guess looks like another." CR> <RTRUE>)>
         <COND (,BL-FOLDED-TEST-LEAF-DONE <TELL "It is already set. ">) (T <SETG BL-FOLDED-TEST-LEAF-DONE T>)>
         <TELL "The folded leaf turns once, pale-side-up, and travels half a rail's length before dropping softly." CR> <RTRUE>)>>
 
@@ -474,7 +530,7 @@
               (<FIRST? ,BL-KNIT-LANDING-NET> <RFALSE>)
               (T <TELL "The white strand is empty." CR> <RTRUE>)>)
        (<VERB? RAISE> <THIS-IS-IT ,BL-KNIT-LANDING-NET>
-        <COND (<NOT ,BL-FOLDED-TEST-LEAF-DONE> <TELL "The catcher would catch blind. You don't yet know which side is meant to show." CR> <RTRUE>)>
+        <COND (<NOT ,BL-FOLDED-TEST-LEAF-DONE> <TELL "The strand lies slack. Something needs to prove what the wind can carry before the catcher is worth raising." CR> <RTRUE>)>
         <COND (,BL-KNIT-LANDING-NET-DONE
                <TELL "It is already set. The white strand stays taut." CR> <RTRUE>)>
         <SETG BL-KNIT-LANDING-NET-DONE T>
@@ -486,9 +542,9 @@
         <TELL "The note arrives from below rather than behind the cloud." CR> <RTRUE>)>>
 
 <ROUTINE BL-WOVEN-MARKER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-WOVEN-MARKER> <TELL "Set pale on purpose once the rail and catcher agree. This will answer the gardener's question without blowing too far down the hollow." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-WOVEN-MARKER> <TELL "A woven marker on a pivot. Its pale side catches the light differently from its dark side." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,BL-WOVEN-MARKER>
-        <COND (<NOT ,BL-KNIT-LANDING-NET-DONE> <TELL "Test the folded leaf, then raise the landing net, before sending a roof answer." CR> <RTRUE>)>
+        <COND (<NOT ,BL-KNIT-LANDING-NET-DONE> <TELL "The marker spins loosely. Without the catcher ready below, a signal from the roof would scatter." CR> <RTRUE>)>
         <COND (,BL-WOVEN-MARKER-DONE <TELL "It is already set. ">) (T <SETG BL-WOVEN-MARKER-DONE T>)>
         <TELL "The pale turn catches the small breeze. Someone behind a wall sets down a pair of shears to watch." CR> <RTRUE>)>>
 <GLOBAL BL-PLANK-LEDGER-DONE <>>
@@ -518,14 +574,14 @@
         <TELL "One low tap. It must be shallower on the side facing you." CR> <RTRUE>)>>
 
 <ROUTINE BL-BONE-SEPARATOR-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BONE-SEPARATOR> <TELL "Hold it low and the reed can curve with its own ribs. A short wedging motion hurts the skin but leaves the stem whole." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BONE-SEPARATOR> <TELL "A thin blade with a beveled edge. The handle is shaped to keep the grip low, following the curve of a reed." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,BL-BONE-SEPARATOR>
         <TELL "You raise it slowly. The first curl you pull clear has three intact ribs." CR> <RTRUE>)>>
 
 <ROUTINE BL-BROWN-BINDING-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BROWN-BINDING> <TELL "Draw this over the hard upright the way the ledger picture showed. Tying it below the bend will crack the wet stalk." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BROWN-BINDING> <TELL "A soft sleeve of brown cloth, loose enough to slip over a wet stalk without pinching." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,BL-BROWN-BINDING>
-        <COND (<NOT ,BL-PLANK-LEDGER-DONE> <TELL "Read the reed ledger first. A second hard reed is not a repair for the first one." CR> <RTRUE>)>
+        <COND (<NOT ,BL-PLANK-LEDGER-DONE> <TELL "The sleeve resists. Without knowing which reed bends and which breaks, you would only crack the stalk." CR> <RTRUE>)>
         <COND (,BL-BROWN-BINDING-DONE <TELL "It is already set. ">) (T <SETG BL-BROWN-BINDING-DONE T>)>
         <TELL "You pull the sleeve over the raised end. The stalk bends and goes straight again without a click." CR> <RTRUE>)>>
 
@@ -540,9 +596,9 @@
         <TELL "Your finger finds the chewed edge of the old words. The boat breaks straight across them." CR> <RTRUE>)>>
 
 <ROUTINE BL-BEECH-TREADLE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BEECH-TREADLE> <TELL "Only press after the sleeve bends without splitting. It lets the mounting bone grip the pole without biting through the new sleeve." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BEECH-TREADLE> <TELL "A broad beech pedal on a single pivot. The bone beneath it is shaped to press and hold." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,BL-BEECH-TREADLE>
-        <COND (<NOT ,BL-BROWN-BINDING-DONE> <TELL "Fit the soft binding at the sleeve rack first." CR> <RTRUE>)>
+        <COND (<NOT ,BL-BROWN-BINDING-DONE> <TELL "The treadle presses into nothing. The bone has no sleeve to grip." CR> <RTRUE>)>
         <COND (,BL-BEECH-TREADLE-DONE <TELL "It is already set. ">) (T <SETG BL-BEECH-TREADLE-DONE T>)>
         <TELL "One quiet crease ripples up the sleeve. You press no further when it stops." CR> <RTRUE>)>>
 
@@ -552,9 +608,9 @@
         <TELL "You let the cradle turn around one notch, feeling it try to follow your finger." CR> <RTRUE>)>>
 
 <ROUTINE BL-HEEL-LATCH-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-HEEL-LATCH> <TELL "Lift this only when the binding has taken the load on the bend pedal. Otherwise the signal won't survive the first bow wave." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-HEEL-LATCH> <TELL "A latch holds the signal pole level. The hinge is stiff from salt." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,BL-HEEL-LATCH>
-        <COND (<NOT ,BL-BEECH-TREADLE-DONE> <TELL "Test the binding with the treadle at the bend before raising the pole." CR> <RTRUE>)>
+        <COND (<NOT ,BL-BEECH-TREADLE-DONE> <TELL "The pole wobbles. The signal would not survive a bow wave without something to brace the bend." CR> <RTRUE>)>
         <COND (,BL-HEEL-LATCH-DONE <TELL "It is already set. ">) (T <SETG BL-HEEL-LATCH-DONE T>)>
         <TELL "The sleeve takes the bend without splitting. A little flag tilts toward the waiting boat and she answers with a low wave." CR> <RTRUE>)>>
 <GLOBAL BL-DOVE-GREY-TAG-DONE <>>
@@ -573,7 +629,7 @@
         <TELL "It warms under your fingers and springs back from the soft edge when you let go." CR> <RTRUE>)>>
 
 <ROUTINE BL-DOVE-GREY-TAG-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-DOVE-GREY-TAG> <TELL "Set three reeds out together and roll their tips down under their own weight; a broken tip can't tell waiting from leaving." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-DOVE-GREY-TAG> <TELL "A dove-grey tag with faded marks. The bottom line names reeds by their softness." CR> <RTRUE>)
        (<VERB? READ> <THIS-IS-IT ,BL-DOVE-GREY-TAG>
         <COND (,BL-DOVE-GREY-TAG-DONE <TELL "It is already set. ">) (T <SETG BL-DOVE-GREY-TAG-DONE T>)>
         <TELL "The bottom line names the shelter reeds as the only ones soft enough to make a bow." CR> <RTRUE>)>>
@@ -584,26 +640,26 @@
         <TELL "You move it far enough to keep the soft end from rocking." CR> <RTRUE>)>>
 
 <ROUTINE BL-GROOVED-RIB-BED-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GROOVED-RIB-BED> <TELL "The tag distinguishes shelter stock from signal stock. Line the gentle groove with reeds from the shelter bundle." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GROOVED-RIB-BED> <TELL "Three shallow grooves run side by side, each slightly different in width. A faded mark sorts them by stock." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,BL-GROOVED-RIB-BED>
-        <COND (<NOT ,BL-DOVE-GREY-TAG-DONE> <TELL "Read the dove tag at the lot marks. The grooves are not all for the same kind of reed." CR> <RTRUE>)>
+        <COND (<NOT ,BL-DOVE-GREY-TAG-DONE> <TELL "The grooves accept different stocks. Without the tag, you cannot tell which reeds belong here." CR> <RTRUE>)>
         <COND (,BL-GROOVED-RIB-BED-DONE <TELL "It is already set. ">) (T <SETG BL-GROOVED-RIB-BED-DONE T>)>
         <TELL "The grooves slide together into one quiet shape. Water peeps up between three bent strips." CR> <RTRUE>)>>
 
 <ROUTINE BL-SEWN-BELLOWS-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-SEWN-BELLOWS> <TELL "Push gradually. A quick puff spins out the damp fibres and makes the reeds look rotten when they aren't." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-SEWN-BELLOWS> <TELL "A broad leather bellows stitched with waxed thread. The nozzle is narrower than your thumb." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,BL-SEWN-BELLOWS>
         <TELL "Air runs along the felt with a faint percussive sound, then leaves the good fibre where it is." CR> <RTRUE>)>>
 
 <ROUTINE BL-HEM-WEIGHT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-HEM-WEIGHT> <TELL "The weight follows the wind until the water can fall behind it. Pull it off all the way and the wet side will fly inward." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-HEM-WEIGHT> <TELL "A lead hem weight on a cord. The wind presses it outward, holding the wet canvas away from the frame." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,BL-HEM-WEIGHT>
         <TELL "You raise it half an inch, and the drips fall outside the line of worn footprints." CR> <RTRUE>)>>
 
 <ROUTINE BL-NOTCHED-REED-COMB-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-NOTCHED-REED-COMB> <TELL "Once the soft grooves bend together, draw the comb past the top to keep them even. The three smallest teeth go last." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-NOTCHED-REED-COMB> <TELL "A wooden comb with notched teeth of different sizes. The three smallest teeth are at one end." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,BL-NOTCHED-REED-COMB>
-        <COND (<NOT ,BL-GROOVED-RIB-BED-DONE> <TELL "Set the rib bed to the shelter reeds first. Comb around sharp dry stalks and they'd split." CR> <RTRUE>)>
+        <COND (<NOT ,BL-GROOVED-RIB-BED-DONE> <TELL "The stalks are sharp and dry. Combing without the right bed would split them." CR> <RTRUE>)>
         <COND (,BL-NOTCHED-REED-COMB-DONE <TELL "It is already set. ">) (T <SETG BL-NOTCHED-REED-COMB-DONE T>)>
         <TELL "The shelter reeds bend together and throw an arch wide enough to hide a crouching child." CR> <RTRUE>)>>
 
@@ -618,9 +674,9 @@
         <TELL "You rub the back and feel the two unused points without cutting a finger." CR> <RTRUE>)>>
 
 <ROUTINE BL-SOFT-ARMATURE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-SOFT-ARMATURE> <TELL "Shape the shelter once the comb has made its arch. Leave three gaps so the people beneath can see an answer without having to stand." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-SOFT-ARMATURE> <TELL "A flexible frame of bent wire. Three gaps between the ribs let light pass through." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,BL-SOFT-ARMATURE>
-        <COND (<NOT ,BL-NOTCHED-REED-COMB-DONE> <TELL "Draw the reed comb at the shelter table before finishing the armature." CR> <RTRUE>)>
+        <COND (<NOT ,BL-NOTCHED-REED-COMB-DONE> <TELL "The armature has nothing to grip. The reeds are still straight." CR> <RTRUE>)>
         <COND (,BL-SOFT-ARMATURE-DONE <TELL "It is already set. ">) (T <SETG BL-SOFT-ARMATURE-DONE T>)>
         <TELL "You ease the reed arch into place. Three pearly pieces of the hollow show through it." CR> <RTRUE>)>>
 <GLOBAL BL-FLUTED-PIPE-DONE <>>
@@ -652,7 +708,7 @@
 <ROUTINE BL-TWO-WAY-SCREW-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-TWO-WAY-SCREW> <TELL "The low-note route gets a quarter turn only. More would send all the water away from the bowl in the court." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,BL-TWO-WAY-SCREW>
-        <COND (<NOT ,BL-FLUTED-PIPE-DONE> <TELL "Listen to the fluted pipe in Spring Secret first. This is not the main tap." CR> <RTRUE>)>
+        <COND (<NOT ,BL-FLUTED-PIPE-DONE> <TELL "This is not the main tap. The water finds its own route without guidance." CR> <RTRUE>)>
         <COND (,BL-TWO-WAY-SCREW-DONE <TELL "It is already set. ">) (T <SETG BL-TWO-WAY-SCREW-DONE T>)>
         <TELL "A deeper low note moves along the flutes without changing the hurried top sound." CR> <RTRUE>)>>
 
@@ -667,9 +723,9 @@
         <TELL "You pull a finger-width and see a little water take the dry edge of the downhill cut." CR> <RTRUE>)>>
 
 <ROUTINE BL-GROOVED-LEVER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GROOVED-LEVER> <TELL "Once set at the gauge, move this lever to hold a thin flow. The high stream and the low stream should each have a way onward." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GROOVED-LEVER> <TELL "A grooved lever at the junction. Two channels lead onward, the high stream and the low." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,BL-GROOVED-LEVER>
-        <COND (<NOT ,BL-TWO-WAY-SCREW-DONE> <TELL "The lever has nowhere to send the low stream yet." CR> <RTRUE>)>
+        <COND (<NOT ,BL-TWO-WAY-SCREW-DONE> <TELL "The lever moves, but the low route has nothing to hold. Both channels run dry." CR> <RTRUE>)>
         <COND (,BL-GROOVED-LEVER-DONE <TELL "It is already set. ">) (T <SETG BL-GROOVED-LEVER-DONE T>)>
         <TELL "The water thickens just until a narrow bead will hold. Both small channels remain alive." CR> <RTRUE>)>>
 
@@ -684,9 +740,9 @@
         <TELL "You press on the uninked side; one mark on your palm says exactly enough." CR> <RTRUE>)>>
 
 <ROUTINE BL-FINAL-BALANCE-VALVE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-FINAL-BALANCE-VALVE> <TELL "Release once the cottage thread is steady. A shared supply should be small but not broken." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-FINAL-BALANCE-VALVE> <TELL "A brass balance valve on a shared pipe. The position is delicate — the smallest turn changes the split." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,BL-FINAL-BALANCE-VALVE>
-        <COND (<NOT ,BL-GROOVED-LEVER-DONE> <TELL "Hold the flow at Cottage Thread before balancing the two sources." CR> <RTRUE>)>
+        <COND (<NOT ,BL-GROOVED-LEVER-DONE> <TELL "The valve turns freely but the flow is unsteady. The sources are not feeding equally." CR> <RTRUE>)>
         <COND (,BL-FINAL-BALANCE-VALVE-DONE <TELL "It is already set. ">) (T <SETG BL-FINAL-BALANCE-VALVE-DONE T>)>
         <TELL "The valve settles level. Water threads down to the far cottages without taking a drop from the bowl in the court." CR> <RTRUE>)>>
 <GLOBAL BL-COPPER-SOUNDING-PLATE-DONE <>>
@@ -716,9 +772,9 @@
         <TELL "You trace the worn part in the middle and leave the dark grease where it is." CR> <RTRUE>)>>
 
 <ROUTINE BL-HORN-PIVOT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-HORN-PIVOT> <TELL "Point it for the delayed answer, away from the quick echo of your own bell. Lower and a little left." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-HORN-PIVOT> <TELL "The horn sits on a pivot and can turn to face any part of the hollow." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,BL-HORN-PIVOT>
-        <COND (<NOT ,BL-COPPER-SOUNDING-PLATE-DONE> <TELL "Listen to the sounding plate first. It separates the prompt echo from the answer." CR> <RTRUE>)>
+        <COND (<NOT ,BL-COPPER-SOUNDING-PLATE-DONE> <TELL "The horn turns, but you are aiming blind. The echoes all blend together." CR> <RTRUE>)>
         <COND (,BL-HORN-PIVOT-DONE <TELL "It is already set. ">) (T <SETG BL-HORN-PIVOT-DONE T>)>
         <TELL "The echo falls away. A little uneven tap still comes up out of the hollow." CR> <RTRUE>)>>
 
@@ -728,14 +784,14 @@
         <TELL "You count one early mark and three late ones. Whoever waited scratched the deeper lines." CR> <RTRUE>)>>
 
 <ROUTINE BL-BLACK-GASKET-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BLACK-GASKET> <TELL "Push it onto the quiet edge without shutting all the wind out. A little air needs to reach the horn to carry its sound." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BLACK-GASKET> <TELL "A thick rubber gasket with one edge trimmed to leave a narrow gap." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,BL-BLACK-GASKET>
         <TELL "You flatten a rough corner and hear the sleeve breathe without a tick." CR> <RTRUE>)>>
 
 <ROUTINE BL-WILLOW-BAFFLE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-WILLOW-BAFFLE> <TELL "After aiming the horn, turn the baffle against the abrupt side gusts. The far side should stay open for the late tap." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-WILLOW-BAFFLE> <TELL "A curved willow screen on a swivel. One side blocks the wind; the other stays open." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,BL-WILLOW-BAFFLE>
-        <COND (<NOT ,BL-HORN-PIVOT-DONE> <TELL "Aim the horn at Second-Sound Frame before turning the baffle. Do not protect the echo and cut off the answer." CR> <RTRUE>)>
+        <COND (<NOT ,BL-HORN-PIVOT-DONE> <TELL "The baffle turns, but you are only guessing which gusts to block. The horn is not aimed yet." CR> <RTRUE>)>
         <COND (,BL-WILLOW-BAFFLE-DONE <TELL "It is already set. ">) (T <SETG BL-WILLOW-BAFFLE-DONE T>)>
         <TELL "The willow curves just until your own footsteps stop bouncing off the wall. The other village still reaches you." CR> <RTRUE>)>>
 
@@ -750,9 +806,9 @@
         <TELL "You lift the dry end and for a moment stand in a little space of still air." CR> <RTRUE>)>>
 
 <ROUTINE BL-GROOVED-LISTENING-REED-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GROOVED-LISTENING-REED> <TELL "The horn and baffle can send the late note here. Wait for it instead of answering your own quick tap." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GROOVED-LISTENING-REED> <TELL "A grooved reed set in the wall, angled to catch sound from the hollow. The grain is polished from listening." CR> <RTRUE>)
        (<VERB? LISTEN> <THIS-IS-IT ,BL-GROOVED-LISTENING-REED>
-        <COND (<NOT ,BL-WILLOW-BAFFLE-DONE> <TELL "Set the baffle at the watcher seat first. You can still hear the ridge's echo too clearly." CR> <RTRUE>)>
+        <COND (<NOT ,BL-WILLOW-BAFFLE-DONE> <TELL "You hear your own ridge echo too clearly. The late note is lost in it." CR> <RTRUE>)>
         <COND (,BL-GROOVED-LISTENING-REED-DONE <TELL "It is already set. ">) (T <SETG BL-GROOVED-LISTENING-REED-DONE T>)>
         <TELL "You wait beyond the easy first tap. Three irregular taps reach the rail. Somebody over there knows when you've stopped making your own noise." CR> <RTRUE>)>>
 
@@ -1212,7 +1268,7 @@
  <COND (<VERB? EXAMINE>
         <TELL "The broad end is polished by thumbs much smaller than yours. Pressing it lifts a narrow tooth at the other end." CR> <RTRUE>)
        (<VERB? MOVE>
-        <TELL "Pulling seats the tooth deeper. The broad end is polished where thumbs have pressed." CR> <RTRUE>)
+        <TELL "Pulling seats the tooth deeper. Press the broad end with your thumb to lift it." CR> <RTRUE>)
        (<VERB? PUSH>
         <COND (,BL-TEST-LEAF-IN-FLIGHT <TELL "It clicks against the empty board. The leaf is still in the air." CR>)
               (<NOT <IN? ,BL-RUSSET-LEAF ,BL-LAUNCH-BOARD>>

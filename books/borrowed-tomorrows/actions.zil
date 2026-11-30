@@ -24,17 +24,70 @@
         <PERFORM ,V?TAKE ,LEAF> <RTRUE>)
        (T <TELL "There's nothing clipped in there to take out." CR>)>>
 
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+    <COND (<EQUAL? ,HINT-KEY .KEY>
+           <COND (<L? ,HINT-LEVEL 4>
+                  <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
+          (T
+           <SETG HINT-KEY .KEY>
+           <SETG HINT-LEVEL 1>)>
+    <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
+          (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
+          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
+          (T <TELL .COMMAND CR>)>
+    <RTRUE>>
+
 <ROUTINE V-BOOK-HINT ()
  <COND (<NOT <EQUAL? ,HERE ,LENDING ,FOLDING ,BASIN ,TERRACE>>
         <BT-ANNEX-HINT>)
-       (<AND <IN? ,LEAF ,CASE> <NOT <FSET? ,CASE ,OPENBIT>>> <TELL "The lending cabinet in the hall has a little door. Try opening it." CR>)
-       (<IN? ,LEAF ,CASE> <TELL "Take the tomorrow leaf out of " THE ,CASE ,PERIOD>)
-       (<IN? ,LEAF ,FRAME> <TELL "Read from the reading frame, out loud, for the whole market." CR>)
-       (<AND <NOT ,WIDE-LOAN> <NOT ,RECEIPT-READ>> <TELL "Read the old loan receipt in the dry basin. It explains what went wrong." CR>)
-       (<NOT <HELD? ,LEAF>> <TELL "Pick up the tomorrow leaf again. You left it somewhere along the way." CR>)
-       (<AND <NOT ,WIDE-LOAN> <NOT ,BOARD-READ>> <TELL "Read the words carved on the folding board in the folding room." CR>)
-       (<NOT ,WIDE-LOAN> <TELL "Lay the tomorrow leaf on the folding board to open its old folds." CR>)
-       (T <TELL "Take the wide page up to the reading terrace and put it in " THE ,FRAME ,PERIOD>)>>
+       (<AND <IN? ,LEAF ,CASE> <NOT <FSET? ,CASE ,OPENBIT>>>
+        <SHOW-HINT 1
+           "The lending hall keeps something for the market."
+           "The cabinet has a little door."
+           "Open the cabinet to find tomorrow's page."
+           "OPEN CABINET.">)
+       (<IN? ,LEAF ,CASE>
+        <SHOW-HINT 2
+           "The page is waiting."
+           "It is inside the cabinet."
+           "Take the tomorrow leaf and carry it into the library."
+           "TAKE LEAF.">)
+       (<IN? ,LEAF ,FRAME>
+        <SHOW-HINT 8
+           "The page is spread for the whole market."
+           "The reading terrace faces the street."
+           "Read the page aloud from the reading frame."
+           "READ LEAF.">)
+       (<AND <NOT ,WIDE-LOAN> <NOT ,RECEIPT-READ>>
+        <SHOW-HINT 3
+           "The tomorrow leaf is old and stiff."
+           "The dry basin holds a record of what happened to this page."
+           "Read the old loan receipt to learn what went wrong."
+           "READ RECEIPT in the basin.">)
+       (<NOT <HELD? ,LEAF>>
+        <SHOW-HINT 4
+           "You set the leaf down somewhere."
+           "Retrace your steps through the library."
+           "Find the tomorrow leaf and pick it up."
+           "TAKE LEAF.">)
+       (<AND <NOT ,WIDE-LOAN> <NOT ,BOARD-READ>>
+        <SHOW-HINT 5
+           "The folds are stubborn."
+           "The folding room has something built for paper."
+           "Read the words on the folding board to understand its purpose."
+           "READ BOARD in the folding room.">)
+       (<NOT ,WIDE-LOAN>
+        <SHOW-HINT 6
+           "The page needs a flat, steady surface."
+           "The folding board is built for exactly this."
+           "Lay the tomorrow leaf on the folding board to open its folds."
+           "PUT LEAF ON BOARD.">)
+       (T
+        <SHOW-HINT 7
+           "The page is open and wide."
+           "The reading terrace faces the market."
+           "Carry the wide page to the terrace and clip it into the reading frame."
+           "PUT LEAF IN FRAME on the reading terrace.">)>>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
@@ -336,6 +389,9 @@
 
 <ROUTINE V-BT-SIT () <TELL "There is nowhere to sit there." CR>>
 
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
+
 <GLOBAL BT-CLOCK-DONE <>>
 
 <GLOBAL BT-CLOCK-RETURN <>>
@@ -535,12 +591,12 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-UNCUT-DIE>> <TELL "You leave the uncut die in its place. Someone prepared this die for a name, then carefully left its face blank." CR>)>>
 
 <ROUTINE BT-BLANK-STAMP-F ()
- <COND (<VERB? EXAMINE> <TELL "No letters remain in its face. A slack bail beneath the die must be lifted before the stamp can travel. The uncut die is in the seal passage." CR>)
+ <COND (<VERB? EXAMINE> <TELL "No letters remain in its face. The die stands slack in its track, unable to reach the paper." CR>)
        (<VERB? PUSH>
-        <COND (<NOT ,BT-WITNESS-LIFT> <TELL "The stamp stops short of the paper. Lift the bail on the uncut die in the Seal Passage first." CR>)
+        <COND (<NOT ,BT-WITNESS-LIFT> <TELL "The stamp stops short of the paper. The die cannot reach without more tension from below." CR>)
               (,BT-WITNESS-DONE <TELL "The stamp makes a circle without a name; somebody could sign inside it or leave it as it is. The stamp does not demand either." CR>)
               (T <SETG BT-WITNESS-DONE T> <TELL "The stamp makes a circle without a name; somebody could sign inside it or leave it as it is. The stamp does not demand either." CR>)>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BLANK-STAMP>> <TELL "You leave the blank stamp in its place. No letters remain in its face. A slack bail beneath the die must be lifted before the stamp can travel. The uncut die is in the seal passage." CR>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BLANK-STAMP>> <TELL "You leave the blank stamp in its place. No letters remain in its face. The die stands slack in its track, unable to reach the paper." CR>)>>
 
 <ROUTINE BT-RETURN-PLACARD-F ()
  <COND (<VERB? EXAMINE> <TELL "Its painted arrow has been rubbed off and redrawn to point back toward the hall." CR>)
@@ -665,7 +721,7 @@
 <ROUTINE BT-LOUVER-CORD-F ()
  <COND (<VERB? EXAMINE> <TELL "Its pulley connects the roof louvers to the seed rill. With a blocked tailrace, pulling it could make a flood." CR>)
        (<VERB? MOVE>
-        <COND (<NOT ,BT-SEED-OPEN> <TELL "You stop before pulling hard: a blocked tailrace would flood the smaller beds. Clear the wax cork in the Tailrace first." CR>)
+        <COND (<NOT ,BT-SEED-OPEN> <TELL "You stop before pulling hard: a blocked tailrace would flood the smaller beds. The water has nowhere to go." CR>)
               (,BT-SEED-DONE <TELL "The louvers tip and water reaches both channels. A dry seam on the far wall darkens from below instead of dripping from above." CR>)
               (T <SETG BT-SEED-DONE T> <TELL "The louvers tip and water reaches both channels. A dry seam on the far wall darkens from below instead of dripping from above." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-LOUVER-CORD>> <TELL "You leave the louver cord in its place. Its pulley connects the roof louvers to the seed rill. With a blocked tailrace, pulling it could make a flood." CR>)>>
@@ -796,7 +852,7 @@
 <ROUTINE BT-EMPTY-BINDING-F ()
  <COND (<VERB? EXAMINE> <COND (,BT-MEND-DONE <TELL "The loose stitch is braced with cloth and still makes room for a new sheet." CR>) (T <TELL "The bottom stitch is missing on purpose. A binding like this can still make room for one more sheet." CR>)>)
        (<VERB? OPEN>
-        <COND (<NOT ,BT-MEND-CLOTH> <TELL "The unstitched edge opens and slips. The mending comb sits empty." CR>)
+        <COND (<NOT ,BT-MEND-CLOTH> <TELL "The unstitched edge opens and slips. The cloth has nothing to grip." CR>)
               (,BT-MEND-DONE <TELL "The loose stitch is braced with cloth and still makes room for a new sheet." CR>)
               (T <SETG BT-MEND-DONE T> <TELL "The empty binding opens as wide as your arms without wrinkling at the seam. It still closes if you want it to." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-EMPTY-BINDING>> <TELL "You leave the empty binding in its place. The bottom stitch is missing on purpose. A binding like this can still make room for one more sheet." CR>)>>
@@ -838,7 +894,7 @@
         <COND (,BT-ROOF-GUARD <TELL "The felt rests against the rim now. It takes the edge off the ringing." CR>)
               (T <TELL "It is high enough to let sound out but can be lowered without touching the bell." CR>)>)
        (<VERB? LOWER>
-        <COND (<NOT ,BT-ROOF-HEARD> <TELL "You could lower it, but the people below would miss the two knocks. Knock on the louver bell on Bell Walk first." CR>)
+        <COND (<NOT ,BT-ROOF-HEARD> <TELL "You could lower it, but the people below have not heard the two knocks yet." CR>)
               (,BT-ROOF-GUARD <TELL "The felt is already resting against the rim." CR>)
               (T <SETG BT-ROOF-GUARD T> <TELL "You lower it until the ringing goes soft. It travels down the street without waking the houses that have already gone dark." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BELL-GUARD>> <TELL "The guard is hinged beside the bell; you could lower it, but you cannot take it." CR>)>>

@@ -14,7 +14,7 @@
 
 <ROUTINE LX-HEAR-MONITOR ()
  <COND (<NOT ,LX-MONITOR-OFF>
-        <TELL "All you hear is the live hum. This cup is nothing but a monitor." CR>)
+        <TELL "All you hear is the live hum. Select REPLAY RETURN in the Line Selector Room; this cup is nothing but a monitor." CR>)
        (,LX-MONITOR-HEARD <TELL "The cough is still there, then the same thump a revolution later." CR>)
        (T <SETG LX-MONITOR-HEARD T>
         <TELL "An old test disc turns on the line stand. A cough and a small toe-tap repeat exactly one turn apart, audible with the live microphone cut off. You mark how a perfect witness to the sound can give a worthless witness to the room." CR>)>>
@@ -712,8 +712,7 @@
 		<COND (,LB-EDITH-CLEARED <TELL "Tested: the doctor's bloodied dressing and her patient's interval agree." CR>)>
 		<COND (,LB-TOMAS-CLEARED <TELL "Tested: mainland challenges place the operator at his key." CR>)>
 		<COND (,LB-MOTIVE <TELL "Read and answered: wages, unissued shares, and a threatened destruction of the accounts." CR>)>
-		<TELL "Notes record observations, not verdicts. Reconstructing the casebook organizes established facts. Its hint gives optional, explicit next-step guidance." CR> <RTRUE>)
-		(<VERB? HINT> <LB-NEXT> <RTRUE>)
+		<TELL "Notes record observations, not verdicts. Reconstructing the casebook organizes established facts." CR> <RTRUE>)
 		(<VERB? RECONSTRUCT> <LB-RECONSTRUCT>)>>
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
@@ -730,14 +729,98 @@
 <SYNTAX USE OBJECT WITH OBJECT = V-USE-WITH>
 <SYNTAX COMPARE OBJECT WITH OBJECT = V-COMPARE>
 <SYNTAX RECONSTRUCT OBJECT = V-RECONSTRUCT>
-<SYNTAX HINT OBJECT = V-HINT>
+<SYNTAX HINT = V-HINTS>
+<SYNONYM HINT HINTS HELP>
 <SYNTAX ACCUSE OBJECT (FIND ACTORBIT) (IN-ROOM) = V-ACCUSE>
 <SYNTAX SHOW OBJECT TO OBJECT (FIND ACTORBIT) = V-SHOW>
 
 <ROUTINE V-USE-WITH () <TELL "That tool does not fit this mechanism." CR>>
 <ROUTINE V-USE-ON () <TELL "That is not the right tool for this job." CR>>
 <ROUTINE V-COMPARE () <LB-COMPARE>>
-<ROUTINE V-HINT () <TELL "For optional next-step guidance, HINT CASEBOOK." CR>>
+
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
+
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+    <COND (<EQUAL? ,HINT-KEY .KEY>
+           <COND (<L? ,HINT-LEVEL 4>
+                  <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
+          (T
+           <SETG HINT-KEY .KEY>
+           <SETG HINT-LEVEL 1>)>
+    <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
+          (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
+          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
+          (T <TELL .COMMAND CR>)>
+    <RTRUE>>
+
+<ROUTINE V-HINTS ()
+ <COND (<NOT ,LB-CLOCK>
+        <SHOW-HINT 1
+           "The office has a clock you have not read yet."
+           "The generator room has a voltage chart."
+           "Compare the chart with the office clock to date the power fault."
+           "EXAMINE CHART in the generator room; COMPARE CHART WITH CLOCK in the office.">)
+       (<NOT ,LB-SOUND>
+        <SHOW-HINT 2
+           "The appeal is six minutes you heard but have not examined."
+           "The archive above the studio holds a recording sleeve."
+           "Find the disc and a playback stylus, then play the disc on the control-room gramophone."
+           "OPEN SLEEVE; TAKE DISC; TAKE STYLUS in workshop; FIT STYLUS; PUT DISC IN GRAMOPHONE; PLAY DISC.">)
+       (<NOT ,LB-PROVENANCE>
+        <SHOW-HINT 3
+           "Anyone could have cut a disc. Whose voice is on this one?"
+           "The cutting room logs every recording."
+           "Take the disc to the cutting register and compare them."
+           "COMPARE DISC WITH REGISTER in the cutting room.">)
+       (<NOT ,LB-ROUTE>
+        <SHOW-HINT 4
+           "Someone reached the office without passing through the studio."
+           "A hatch connects two rooms, but it is bolted."
+           "Use the workshop spanner on the office hatch, then go through it."
+           "USE SPANNER ON HATCH in the office; go through HATCH.">)
+       (<NOT ,LB-WEAPON>
+        <SHOW-HINT 5
+           "Vane was struck with something heavy and round."
+           "The cutting room has a machine with moving parts."
+           "Examine the disc cutter; take its loose counterweight to the body and compare the rim with the wound."
+           "EXAMINE CUTTER; TAKE WEIGHT; COMPARE WEIGHT WITH WOUND.">)
+       (<NOT ,LB-TRACE>
+        <SHOW-HINT 6
+           "Blood marks the service passage."
+           "One witness has repaired boots."
+           "Bring the boots to the passage and compare the heel repair with the print."
+           "TAKE BOOTS; COMPARE BOOTS WITH STAIN in the passage.">)
+       (<NOT ,LB-RUTH-CLEARED>
+        <SHOW-HINT 7
+           "Ruth was near a microphone. She was not the voice."
+           "Show her what you heard."
+           "Show the disc to Ruth and test her account of the red lamp."
+           "SHOW DISC TO RUTH.">)
+       (<NOT ,LB-EDITH-CLEARED>
+        <SHOW-HINT 8
+           "Edith treated a cut. Whose blood is on that dressing?"
+           "Open her medical bag."
+           "Examine the dressing inside and show it to Edith."
+           "OPEN BAG; EXAMINE DRESSING; SHOW DRESSING TO EDITH.">)
+       (<NOT ,LB-TOMAS-CLEARED>
+        <SHOW-HINT 9
+           "Tomas was at the telegraph. Someone was at the other end."
+           "A receipt names a mainland correspondent."
+           "Read the telegraph receipt and show it to Tomas."
+           "READ RECEIPT; SHOW RECEIPT TO TOMAS.">)
+       (<NOT ,LB-MOTIVE>
+        <SHOW-HINT 10
+           "Ada has a reason, but a reason is not a proof."
+           "The archive wage ledger tells a history."
+           "Read the wage ledger and show it to Ada."
+           "READ LEDGER; SHOW LEDGER TO ADA.">)
+       (T
+        <SHOW-HINT 11
+           "The evidence is complete."
+           "The casebook can be reconstructed."
+           "Reconstruct the casebook, then confront a suspect in person."
+           "RECONSTRUCT CASEBOOK; then ACCUSE a suspect.">)>>
 <ROUTINE V-RECONSTRUCT () <TELL "Reconstruct the evidence in your casebook." CR>>
 <ROUTINE V-SHOW () <TELL "That exhibit does not answer this person's difficulty." CR>>
 <ROUTINE V-ACCUSE () <LB-ACCUSE>>
@@ -748,7 +831,7 @@
 		<COND (<FSET? ,LB-SLEEVE ,OPENBIT>
 			<TELL "Its flap is open. ">
 			<COND (<IN? ,LB-DISC ,LB-SLEEVE> <TELL "A lacquer disc is inside.">) (T <TELL "It is empty.">)>)
-			(T <TELL "Its flap is folded tight. Open it to inspect the contents.">)>
+			(T <TELL "Its flap is folded tight.">)>
 		<COND (<AND <IN? ,LB-LEDGER ,LB-ARCHIVE> <NOT <FSET? ,LB-LEDGER ,TOUCHBIT>>>
 		       <TELL " Beneath the sleeve, the corner of a wage ledger pokes out.">)>
 		<CRLF> <RTRUE>)
@@ -1247,13 +1330,13 @@
 		<COND (<NOT ,LB-SOUND> <TELL "“It is a disc,” says Ruth. “We have dozens. Hear it first; tell me whether it is the one you heard tonight.”" CR>)
 			(T <SETG LB-RUTH-CLEARED T> <TELL "Ruth puts her thumbnail just shy of the timing mark and makes the gull’s two dry coughs. “The rehearsal. I was in the cutting room at 8:40. Ada recorded all six minutes. She told me to leave the microphone heater on tonight, and I thought that meant she was live.” She takes her hand off the disc. “At 9:16 I reached the kitchen, cut my hand on a glass, and stayed with Edith until 9:21. Ada did not need me to lie. She needed me to misunderstand.”|The tiny glass cut is still visible. You have both a recording witness and a medical witness to test." CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-DRESSING> <EQUAL? ,PRSI ,LB-EDITH>>
-		<COND (<NOT ,LB-DRESSING-SEEN> <TELL "Read the dressing before asking Edith to identify the evidence." CR>)
+		<COND (<NOT ,LB-DRESSING-SEEN> <TELL "Edith looks at your hands. She cannot identify what she has not examined." CR>)
 			(T <SETG LB-EDITH-CLEARED T> <TELL "“Ruth Bell. Three fragments of glass, here, here and here.” Edith points without touching. “She entered at 9:16; I dated the dressing 9:17 while the appeal began. She sat with me until 9:21. We can account for one another throughout the interval. I concealed a patient's name, not Vane's death.”|The matching little cut on Ruth's hand explains the blood. It does not match the blunt head wound." CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-RECEIPT> <EQUAL? ,PRSI ,LB-TOMAS>>
-		<COND (<NOT ,LB-RECEIPT-SEEN> <TELL "Read the mainland stamps on the receipt before presenting it." CR>)
+		<COND (<NOT ,LB-RECEIPT-SEEN> <TELL "Tomas glances at the receipt. Without reading the stamps, you cannot say what it proves." CR>)
 			(T <SETG LB-TOMAS-CLEARED T> <TELL "Tomas turns the receipt over. “A bookmaker. Forty-seven pounds. Vane was going to tell my mother; you may think that funny if you have not met her.”|The mainland's unpredictable challenges required his hand at the key every minute, 9:16 to 9:22. No interval remains for the office journey. He has hidden a debt, not a departure." CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-LEDGER> <EQUAL? ,PRSI ,LB-ADA>>
-		<COND (<NOT ,LB-LEDGER-SEEN> <TELL "Read the ledger before asking Ada to explain it." CR>)
+		<COND (<NOT ,LB-LEDGER-SEEN> <TELL "Ada waits. You have not read what you are asking her to answer." CR>)
 			(T <SETG LB-MOTIVE T> <TELL "Ada touches her father's name. “He promised shares instead of wages. Then sold the station as though none of us had paid for it. Tomorrow he meant to burn the accounts. He told me so at nine-fifteen.”|Her anger is unmistakable; its existence proves no murder. But the ledger explains why a prepared recording might become more than insurance against a failed microphone. “Do not let them call him a generous man,” she says." CR>)>)
 		(T <TELL "That exhibit does not resolve this witness's contradiction. Each survivor has something specific to explain." CR>)>
 	<RTRUE>>
