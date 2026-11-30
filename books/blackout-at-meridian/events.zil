@@ -164,6 +164,7 @@
  <DISABLE <INT I-MD-LOW-WALK>>
  <COND (<OR ,MD-LOW-WALK-OPEN <NOT <IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM>>> <RFALSE>)>
  <SETG MD-LOW-WALK-OPEN T>
+ <SCORE-UPD 2>
  <MOVE ,MD-NABIL ,MD-SIGNAL-APRON>
  <COND (<EQUAL? ,HERE ,MD-SIGNAL-APRON ,MD-TURN-ARCH>
         <TELL CR "Nabil sees the white pennant clear the pier stone. The latch knocks against the arch. He comes through the turn gate, walks it once and leaves it open." CR> <RTRUE>)

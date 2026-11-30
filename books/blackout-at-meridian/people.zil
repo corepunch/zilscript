@@ -42,6 +42,7 @@
               (<NOT ,MD-PLATFORM> <TELL "The boat is still below the landing. Raise the platform with the yard wheel first." CR>)
               (<NOT ,MD-LINE> <TELL "The ferry slips out of reach. Secure its line with the hook from the pump store first." CR>)
               (T <SETG MD-FERRY T>
+                 <SCORE-UPD 5>
                  <FCLEAR ,MD-DECKHAND ,NDESCBIT>
                  <MOVE ,MD-DECKHAND ,MD-QUAY>
                  <TELL "You bring the deckhand over the last strip of moving water. 'Inez,' she says as she climbs. 'My crew can get one district moving. Signal from the cabin. I'll check in at the quay shelter first.'" CR>)>)
@@ -95,6 +96,7 @@
               (<NOT ,MD-WARD-CARD-READ> <TELL "Check the ward card in the switch hall. Mara marked the evacuation procedure there." CR>)
               (<NOT ,MD-TROLLEY> <TELL "The trolley could skid. Set its catch before moving anybody." CR>)
               (T <SETG MD-CLINIC T>
+                 <SCORE-UPD 5>
                  <COND (<EQUAL? ,MD-CREW 1> <MOVE ,MD-DECKHAND ,MD-CLINIC-ROOF>)>
                  <TELL "Mara calls each name as you help the patients upstairs. At the last landing a boy asks if he can be in charge of the blankets. Mara gives him two and goes back for more. The cabinet in the linen store can now spare its insulated link." CR>)>)>>
 
@@ -108,6 +110,7 @@
               (<NOT ,MD-AWNING> <TELL "Pull the awning strap back in the stock passage first. The gusts keep closing the way out." CR>)
               (<NOT ,MD-BENCH> <TELL "The stallholders need a step down. The rescue bench sits a few feet back along the passage." CR>)
               (T <SETG MD-MARKET T>
+                 <SCORE-UPD 5>
                  <COND (<EQUAL? ,MD-CREW 2> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
                  <TELL "You steady the bench while Tomas calls the first name. People come down in pairs. A baker comes last with a paper bag held over her head. 'Tomorrow's starter,' she says. 'We can feed people with that.' The cold store can spare its buffer cell now." CR>)>)>>
 

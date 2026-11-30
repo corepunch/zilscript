@@ -49,7 +49,7 @@
  <COND (<NOT <AND ,LX-AUDITED ,LX-MONITOR-HEARD>>
         <TELL "The two slots wait for independent work. Test replay at Witness Playback and compare the two pay copies in the Duplicating Room before sealing them." CR>)
        (,LX-SEALED <TELL "Both covers hold. You could open them again when a witness is here, but you don't need to." CR>)
-       (T <SETG LX-SEALED T>
+       (T <SETG LX-SEALED T> <SCORE-UPD 3>
         <TELL "One cover takes the monitor finding; the other takes the workers' duplicate. Neither needs to hide behind the other. They can leave Saint Bride in different hands." CR>)>>
 
 <ROUTINE LX-CODA ()
@@ -905,7 +905,7 @@
 		(<NOT <IN? ,LB-DISC ,LB-PLAYER>> <TELL "Put the archive disc in the gramophone first." CR>)
 		(<AND <NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <HELD? ,LB-STYLUS>> <TELL "The pickup is bare. You are carrying the playback stylus; fit it to the gramophone first." CR>)
 		(<NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <TELL "The pickup is bare. Bring the stylus from the workshop and fit it to " THE ,LB-PLAYER ,PERIOD>)
-		(T <SETG LB-SOUND T>
+		(T <COND (<NOT ,LB-SOUND> <SCORE-UPD 3>)> <SETG LB-SOUND T>
 		<TELL "The disc turns. Ada's voice asks the mainland for help. A gull coughs twice; she says, “Even this old island can learn to speak.”|Two coughs, then that sentence: the sequence you noted in your casebook, now turning beneath a needle. A later stutter repeats the first syllable with mechanical patience. This appeal existed in a groove before it was supposedly spoken live.|At the centre, a pencilled timing mark sets the start at 9:17. Six minutes would carry the voice past 9:22. Ruth in the studio may recognise the rehearsal; the cutting register can authenticate its origin." CR>)>
 	<RTRUE>>
 
@@ -1008,7 +1008,7 @@
 
 <ROUTINE LB-STAIN-F ()
 	<COND (<VERB? EXAMINE SEARCH>
-		<SETG LB-STAIN-SEEN T> <TELL "Up close the damp stone smells of hot rubber. The stain is a heel print in diluted blood, pointing away from the office hatch. One square repair has been fixed diagonally across its edge, making a distinctive diamond interruption. ">
+		<COND (<NOT ,LB-STAIN-SEEN> <SCORE-UPD 2>)> <SETG LB-STAIN-SEEN T> <TELL "Up close the damp stone smells of hot rubber. The stain is a heel print in diluted blood, pointing away from the office hatch. One square repair has been fixed diagonally across its edge, making a distinctive diamond interruption. ">
 		<COND (,LB-TRACE <TELL "The repaired heel of Ada's boots fills it exactly." CR>)
 			(T <TELL "It is precise enough to test against a real heel, not merely imagine a similar shape." CR>)>
 		<RTRUE>)
@@ -1045,7 +1045,7 @@
 		(<VERB? RUB> <TELL "Good leather, much mended. The clasp is worn smooth with use." CR> <RTRUE>)>>
 <ROUTINE LB-DRESSING-F ()
 	<COND (<VERB? EXAMINE READ>
-		<SETG LB-DRESSING-SEEN T> <TELL "The bloodied dressing bears the time 9:17 and initials R.B. in Edith's tidy hand. Three tiny glass fragments adhere to it. A surface cut, not a head wound. ">
+		<COND (<NOT ,LB-DRESSING-SEEN> <SCORE-UPD 2>)> <SETG LB-DRESSING-SEEN T> <TELL "The bloodied dressing bears the time 9:17 and initials R.B. in Edith's tidy hand. Three tiny glass fragments adhere to it. A surface cut, not a head wound. ">
 		<COND (,LB-EDITH-CLEARED <TELL "Edith has named the patient: Ruth Bell." CR>)
 			(T <TELL "Show it to Edith and ask whose blood required the discretion." CR>)>
 		<RTRUE>)
@@ -1060,7 +1060,7 @@
 
 <ROUTINE LB-RECEIPT-F ()
 	<COND (<VERB? EXAMINE READ>
-		<SETG LB-RECEIPT-SEEN T> <TELL "The telegraph receipt carries mainland challenges and Tomas's correct returns at every minute from 9:16 through 9:22. The far-end stamps are intact. Between them, an outgoing message asks a bookmaker for another week. ">
+		<COND (<NOT ,LB-RECEIPT-SEEN> <SCORE-UPD 2>)> <SETG LB-RECEIPT-SEEN T> <TELL "The telegraph receipt carries mainland challenges and Tomas's correct returns at every minute from 9:16 through 9:22. The far-end stamps are intact. Between them, an outgoing message asks a bookmaker for another week. ">
 		<COND (,LB-TOMAS-CLEARED <TELL "Tomas has owned to both sides of the strip." CR>)
 			(T <TELL "Show it to Tomas; the shame and the alibi are on the same strip." CR>)>
 		<RTRUE>)
@@ -1099,7 +1099,7 @@
 
 <ROUTINE LB-LEDGER-F ()
 	<COND (<VERB? EXAMINE READ>
-		<SETG LB-LEDGER-SEEN T> <TELL "The wage ledger records eleven years of deductions for transmitter shares that were never issued. Mercer, H.: deceased; balance carried forward. Ada's father died still paying for a station he did not own. Vane has marked the accounts for destruction after tomorrow's sale. Ada is the surviving Mercer. These figures have left her something to answer for her father." CR> <RTRUE>)
+		<COND (<NOT ,LB-LEDGER-SEEN> <SCORE-UPD 3>)> <SETG LB-LEDGER-SEEN T> <TELL "The wage ledger records eleven years of deductions for transmitter shares that were never issued. Mercer, H.: deceased; balance carried forward. Ada's father died still paying for a station he did not own. Vane has marked the accounts for destruction after tomorrow's sale. Ada is the surviving Mercer. These figures have left her something to answer for her father." CR> <RTRUE>)
 		(<VERB? SHOW> <LB-SHOW>)
 		(<VERB? SMELL> <TELL "Mildew and old ink. It has been kept somewhere damp for years." CR> <RTRUE>)
 		(<VERB? SHAKE> <TELL "Nothing falls from between the pages." CR> <RTRUE>)
@@ -1207,17 +1207,17 @@
 		<ACCESSIBLE? .A> <ACCESSIBLE? .B>>>
 <ROUTINE LB-COMPARE ()
 	<COND (<LB-PAIR? ,LB-WEIGHT ,LB-BODY>
-		<SETG LB-WEAPON T>
+		<COND (<NOT ,LB-WEAPON> <SCORE-UPD 5>)> <SETG LB-WEAPON T>
 		<TELL "The crescent on the brass rim fits the wound. A tiny broken notch matches the missing interruption in the bruise; blood remains behind the weight's retaining lug. This is the weapon, carried from the cutting room and put back after the blow. You preserve it in the casebook as a measurement, not a flourish." CR>)
 		(<LB-PAIR? ,LB-CHART ,LB-OFFICE-CLOCK>
-		<SETG LB-CLOCK T>
+		<COND (<NOT ,LB-CLOCK> <SCORE-UPD 3>)> <SETG LB-CLOCK T>
 		<TELL "9:12 aligns exactly: voltage fell, the synchronous office clock stalled, and nobody restarted it. The stopped hands date an electrical fault, not a killing. The murder belongs between Ruth leaving Vane alive at 9:16 and finding him at 9:21. You rule a new interval in the casebook." CR>)
 		(<LB-PAIR? ,LB-DISC ,LB-REGISTER>
 		<COND (<NOT ,LB-SOUND> <TELL "Matching the number is not enough: hear what this disc actually contains before identifying it as the transmitted appeal." CR>)
-			(T <SETG LB-PROVENANCE T> <TELL "A17, six minutes, Ada Mercer, 8:40. Number, duration and the gull cough all agree. Ruth's two-minute test cannot be this disc. The entry attributes this complete appeal to Ada before the scheduled broadcast. The register proves advance preparation; it cannot establish who started playback or where anyone went." CR>)>)
+			(T <COND (<NOT ,LB-PROVENANCE> <SCORE-UPD 5>)> <SETG LB-PROVENANCE T> <TELL "A17, six minutes, Ada Mercer, 8:40. Number, duration and the gull cough all agree. Ruth's two-minute test cannot be this disc. The entry attributes this complete appeal to Ada before the scheduled broadcast. The register proves advance preparation; it cannot establish who started playback or where anyone went." CR>)>)
 		(<LB-PAIR? ,LB-BOOTS ,LB-STAIN>
 		<COND (<NOT ,LB-STAIN-SEEN> <TELL "Examine the stain closely before choosing what to compare." CR>)
-			(T <SETG LB-TRACE T> <TELL "The square heel repair fills the diamond interruption exactly. Blood is caught inside the repair stitching, not painted on the sole: these boots walked through wet blood away from Vane's office. The matching smear on the hatch is above them. The measurements describe a journey; they do not supply its explanation." CR>)>)
+			(T <COND (<NOT ,LB-TRACE> <SCORE-UPD 5>)> <SETG LB-TRACE T> <TELL "The square heel repair fills the diamond interruption exactly. Blood is caught inside the repair stitching, not painted on the sole: these boots walked through wet blood away from Vane's office. The matching smear on the hatch is above them. The measurements describe a journey; they do not supply its explanation." CR>)>)
 		(T <TELL "These do not share a useful measurement. A comparison needs matching times, dimensions or distinctive marks, with both physical exhibits within reach." CR>)>
 	<RTRUE>>
 
@@ -1328,16 +1328,16 @@
 			<LB-ADA-EXHIBIT ,PRSO>)
 		(<AND <EQUAL? ,PRSO ,LB-DISC> <EQUAL? ,PRSI ,LB-RUTH>>
 		<COND (<NOT ,LB-SOUND> <TELL "“It is a disc,” says Ruth. “We have dozens. Hear it first; tell me whether it is the one you heard tonight.”" CR>)
-			(T <SETG LB-RUTH-CLEARED T> <TELL "Ruth puts her thumbnail just shy of the timing mark and makes the gull’s two dry coughs. “The rehearsal. I was in the cutting room at 8:40. Ada recorded all six minutes. She told me to leave the microphone heater on tonight, and I thought that meant she was live.” She takes her hand off the disc. “At 9:16 I reached the kitchen, cut my hand on a glass, and stayed with Edith until 9:21. Ada did not need me to lie. She needed me to misunderstand.”|The tiny glass cut is still visible. You have both a recording witness and a medical witness to test." CR>)>)
+			(T <COND (<NOT ,LB-RUTH-CLEARED> <SCORE-UPD 5>)> <SETG LB-RUTH-CLEARED T> <TELL "Ruth puts her thumbnail just shy of the timing mark and makes the gull’s two dry coughs. “The rehearsal. I was in the cutting room at 8:40. Ada recorded all six minutes. She told me to leave the microphone heater on tonight, and I thought that meant she was live.” She takes her hand off the disc. “At 9:16 I reached the kitchen, cut my hand on a glass, and stayed with Edith until 9:21. Ada did not need me to lie. She needed me to misunderstand.”|The tiny glass cut is still visible. You have both a recording witness and a medical witness to test." CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-DRESSING> <EQUAL? ,PRSI ,LB-EDITH>>
-		<COND (<NOT ,LB-DRESSING-SEEN> <TELL "Edith looks at your hands. She cannot identify what she has not examined." CR>)
-			(T <SETG LB-EDITH-CLEARED T> <TELL "“Ruth Bell. Three fragments of glass, here, here and here.” Edith points without touching. “She entered at 9:16; I dated the dressing 9:17 while the appeal began. She sat with me until 9:21. We can account for one another throughout the interval. I concealed a patient's name, not Vane's death.”|The matching little cut on Ruth's hand explains the blood. It does not match the blunt head wound." CR>)>)
+		<COND (<NOT ,LB-DRESSING-SEEN> <TELL “Edith looks at your hands. She cannot identify what she has not examined.” CR>)
+			(T <COND (<NOT ,LB-EDITH-CLEARED> <SCORE-UPD 5>)> <SETG LB-EDITH-CLEARED T> <TELL “”Ruth Bell. Three fragments of glass, here, here and here.” Edith points without touching. “She entered at 9:16; I dated the dressing 9:17 while the appeal began. She sat with me until 9:21. We can account for one another throughout the interval. I concealed a patient's name, not Vane's death.”|The matching little cut on Ruth's hand explains the blood. It does not match the blunt head wound.” CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-RECEIPT> <EQUAL? ,PRSI ,LB-TOMAS>>
-		<COND (<NOT ,LB-RECEIPT-SEEN> <TELL "Tomas glances at the receipt. Without reading the stamps, you cannot say what it proves." CR>)
-			(T <SETG LB-TOMAS-CLEARED T> <TELL "Tomas turns the receipt over. “A bookmaker. Forty-seven pounds. Vane was going to tell my mother; you may think that funny if you have not met her.”|The mainland's unpredictable challenges required his hand at the key every minute, 9:16 to 9:22. No interval remains for the office journey. He has hidden a debt, not a departure." CR>)>)
+		<COND (<NOT ,LB-RECEIPT-SEEN> <TELL “Tomas glances at the receipt. Without reading the stamps, you cannot say what it proves.” CR>)
+			(T <COND (<NOT ,LB-TOMAS-CLEARED> <SCORE-UPD 5>)> <SETG LB-TOMAS-CLEARED T> <TELL “Tomas turns the receipt over. “A bookmaker. Forty-seven pounds. Vane was going to tell my mother; you may think that funny if you have not met her.”|The mainland's unpredictable challenges required his hand at the key every minute, 9:16 to 9:22. No interval remains for the office journey. He has hidden a debt, not a departure.” CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-LEDGER> <EQUAL? ,PRSI ,LB-ADA>>
-		<COND (<NOT ,LB-LEDGER-SEEN> <TELL "Ada waits. You have not read what you are asking her to answer." CR>)
-			(T <SETG LB-MOTIVE T> <TELL "Ada touches her father's name. “He promised shares instead of wages. Then sold the station as though none of us had paid for it. Tomorrow he meant to burn the accounts. He told me so at nine-fifteen.”|Her anger is unmistakable; its existence proves no murder. But the ledger explains why a prepared recording might become more than insurance against a failed microphone. “Do not let them call him a generous man,” she says." CR>)>)
+		<COND (<NOT ,LB-LEDGER-SEEN> <TELL “Ada waits. You have not read what you are asking her to answer.” CR>)
+			(T <COND (<NOT ,LB-MOTIVE> <SCORE-UPD 5>)> <SETG LB-MOTIVE T> <TELL “Ada touches her father's name. “He promised shares instead of wages. Then sold the station as though none of us had paid for it. Tomorrow he meant to burn the accounts. He told me so at nine-fifteen.”|Her anger is unmistakable; its existence proves no murder. But the ledger explains why a prepared recording might become more than insurance against a failed microphone. “Do not let them call him a generous man,” she says.” CR>)>)
 		(T <TELL "That exhibit does not resolve this witness's contradiction. Each survivor has something specific to explain." CR>)>
 	<RTRUE>>
 
@@ -1360,7 +1360,7 @@
 <ROUTINE LB-RECONSTRUCT ()
 	<COND (<NOT <LB-COMPLETE?>>
 		<TELL "There is still a gap in the reconstruction. The casebook records established observations; an unanswered measurement or untested witness cannot become a fact by being written neatly. The casebook's optional hint gives explicit guidance if you want it." CR>)
-		(T <SETG LB-RECONSTRUCTED T>
+		(T <COND (<NOT ,LB-RECONSTRUCTED> <SCORE-UPD 5>)> <SETG LB-RECONSTRUCTED T>
 		<TELL "You draw two lines in the casebook: SOUND and PERSON.|Fixed points: the office hands stopped at 9:12 for an electrical reason. Vane was alive at 9:16 and found at 9:21. A six-minute appeal began at 9:17; the sound existed before that interval.|Physical facts: the notched brass rim matches the wound. Blood crossed the service route, away from the office, inside the stitching of a distinctive repaired heel. The route never enters the studio.|Witnesses: a dated dressing tests the kitchen pair's account; unpredictable mainland challenges test the operator's. The wage accounts explain what was at stake, but anger does not identify a hand.|Leave the last line blank. Which claimed presence survives only as sound, while the physical evidence places its owner elsewhere? Decide whose name belongs there. Accuse that person in person; the casebook will not choose for you." CR>)>
 	<RTRUE>>
 <ROUTINE LB-ACCUSE ()
@@ -1378,18 +1378,21 @@
 			(T <TELL "A nervous operator is not a measured absence. You have not tested his stated interval or connected him physically to the killing. The accusation fails; you may continue." CR>)>)
 		(<EQUAL? ,PRSO ,LB-ADA>
 			<COND (<NOT ,LB-RECONSTRUCTED> <TELL "Ada waits. A theory needs a reconstructed sequence, not a collection of suspicions. Consult your casebook and reconstruct it before making this charge." CR>)
-				(T <SETG LB-WON T>
-				<TELL "“The voice stayed here,” you say. “You did not.”|Ada looks once at the heel repair. “I recorded an appeal to save the place. Then he said he would burn my father's name with the accounts. I started the disc because I knew what I was going to do. Not because the machine failed. Because it worked.”|She describes the counterweight, the hatch, and the spanner returned at nine-twenty. You write the admission beneath the facts which earned it. The ledger will go to the workers; the rest goes to the police. You tear the carbon copy carefully along its perforation, leaving Ada's confession attached to the evidence. Neither fact cancels the other.|Ruth makes one last announcement. No music, no rehearsal: Julian Vane is dead; the station will remain silent until morning. Outside, the gulls have returned. They have nothing prepared.||THE LAST BROADCAST -- CASE SOLVED.||" >
+				(T <SETG LB-WON T> <SCORE-UPD 10>
+				<TELL “”The voice stayed here,” you say. “You did not.”|Ada looks once at the heel repair. “I recorded an appeal to save the place. Then he said he would burn my father's name with the accounts. I started the disc because I knew what I was going to do. Not because the machine failed. Because it worked.”|She describes the counterweight, the hatch, and the spanner returned at nine-twenty. You write the admission beneath the facts which earned it. The ledger will go to the workers; the rest goes to the police. You tear the carbon copy carefully along its perforation, leaving Ada's confession attached to the evidence. Neither fact cancels the other.|Ruth makes one last announcement. No music, no rehearsal: Julian Vane is dead; the station will remain silent until morning. Outside, the gulls have returned. They have nothing prepared.||THE LAST BROADCAST -- CASE SOLVED.||" >
 				<LB-TEA-CODA> <LX-CODA> <FINISH>)>)
 		(T <TELL "Accuse a person, with evidence sufficient to withstand an answer." CR>)>
 	<RTRUE>>
 
-<ROUTINE V-SCORE ("OPTIONAL" (ASK? <>))
-	<COND (,LB-WON <TELL "The case is solved; the evidence and the workers' accounts are preserved." CR>)
-		(T <TELL "The case is open. Your casebook records observations; optional hints require HINT CASEBOOK." CR>)>>
+<ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
+    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+    <CRLF>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 20> 1>> "." CR>
+    ,SCORE>
 <ROUTINE LB-RECORD-CROSSING ()
 	<COND (<NOT ,LB-ROUTE>
-		<SETG LB-ROUTE T>
+		<SETG LB-ROUTE T> <SCORE-UPD 2>
 		<TELL "The office and service passage connect directly. Someone could cross between them without setting foot in the studio." CR CR>)>
 	<RFALSE>>
 

@@ -143,7 +143,7 @@
        (<AND <VERB? TILT-LENS MOVE PUSH PULL SPIN> ,LENS-READ>
   <TELL "The lens is already tilted toward the light, and the scratched instruction still shines: three cuts on the wooden edge mean RETURN ONLY." CR>)
        (<VERB? TILT-LENS MOVE PUSH PULL SPIN>
-        <SETG LENS-READ T>
+        <SETG LENS-READ T> <SCORE-UPD 3>
         <TELL "You tilt the lens toward the ceiling light. Fine scratches on the glass, invisible a moment ago, catch the light and shine: an old instruction from the relay staff. Three cuts on the wooden edge mean RETURN ONLY. No public forwarding. Someone has underlined the word edge." CR>)
        (<VERB? RUB>
   <TELL "The glass is cool and spotless. The brass collar is worn bright on one side, where many hands have tilted it before you." CR>)
@@ -239,7 +239,7 @@
                <TELL "A woman's voice says, “I made it.” Then comes a long silence, and the spool runs out. The small address indicator on the desk blinks and asks for the kind of address: public or private? You can't tell yet. The relay staff must have marked their spools somehow; the inspection lens in Dead Letters might show more if you tilt it toward the light." CR>)
               (,SIGNAL-HEARD
                <TELL "The woman says, “I made it.” This time you know how much of the message is the minute after she stops." CR>)
-              (T <SETG SIGNAL-HEARD T>
+              (T <SETG SIGNAL-HEARD T> <SCORE-UPD 5>
                  <TELL "A woman's voice says, “I made it.” Then, for a whole minute, you hear nothing but her breathing, slow and steady, as if she is waiting for someone to answer. The address indicator matches the three cuts on the spool to the private return register: this was never a public announcement. She was talking to one person, whoever used to wait up for her. Below the basin, both sending keys light up. One offers an uncertain private reply; the other shares only silence with the room. Neither will send her voice." CR>)>)
        (<VERB? MUSEUM-PLAY>
         <PERFORM ,V?PUSH ,AUDITION-STUD> <RTRUE>)
@@ -272,7 +272,7 @@
   <COND (<ROUTE-ARMED?> <TELL " It is lit now, softly." CR>) (T <TELL " It is dark." CR>)>)
        (<VERB? PUSH>
         <COND (<ROUTING-READY>
-          <SETG MUSEUM-END 1>
+          <SETG MUSEUM-END 1> <SCORE-UPD 12>
           <MS-DISTRICT-CODA>
           <TELL "You type four words into the return register, “Nobody had to wait,” and press the key. The indicator takes an unreasonably long time to answer. Then it prints RECEIVED, and under it a second line that someone must have typed by hand: I STILL LEFT THE LIGHT ON." CR CR "ENDING: PRIVATE RETURN" CR>
           <FINISH>)>
@@ -288,7 +288,7 @@
   <COND (<ROUTE-ARMED?> <TELL " It is lit now, softly." CR>) (T <TELL " It is dark." CR>)>)
        (<VERB? PUSH>
         <COND (<ROUTING-READY>
-          <SETG MUSEUM-END 2>
+          <SETG MUSEUM-END 2> <SCORE-UPD 12>
           <MS-DISTRICT-CODA>
           <TELL "You press the key and send the minute without the voice. Across the dome, every speaker announces nothing at all. You had expected complaints asking what went wrong. Instead, the night dispatcher sends one short message: “Please wait to reset. Someone is still listening.”" CR CR "ENDING: A MINUTE FOR THE LIVING" CR>
           <FINISH>)>
@@ -307,9 +307,11 @@
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
- <COND (<NOT <EQUAL? ,MUSEUM-END 0>> <TELL "The museum has entered its last exhibit." CR>)
-       (<ROUTE-ARMED?> <TELL "The recording has been heard. No transmission has left the booth." CR>)
-       (T <TELL "One entry in the museum catalogue is still under review." CR>)>>
+    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+    <CRLF>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 15> 1>> "." CR>
+    ,SCORE>
 
 <ROUTINE V-TILT-LENS ()
  <TELL "That won't tilt. The inspection lens sits in a movable collar." CR>>
@@ -437,7 +439,7 @@
        (<VERB? KNOCK>
         <COND (<NOT ,MS-RETURN-LOOP> <TELL "The bell gives one flat note. There is no return path in the circuit." CR>)
               (,MS-RETURN-DONE <TELL "One note goes out. The note that comes back is shorter. The bell confirms a reply need not copy the message." CR>)
-              (T <SETG MS-RETURN-DONE T> <TELL "One note goes out. The note that comes back is shorter. The bell confirms a reply need not copy the message." CR>)>)
+              (T <SETG MS-RETURN-DONE T> <SCORE-UPD 5> <TELL "One note goes out. The note that comes back is shorter. The bell confirms a reply need not copy the message." CR>)>)
        (<VERB? LISTEN> <TELL "A knock might make this bell speak, but only a working return loop can make the tone repeat at a distance." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-VERIFICATION-BELL>> <TELL "You leave the verification bell in its place. Instead of a clapper, a magnetic pin holds a narrow gap above its inner edge." CR>)>>
 
@@ -495,7 +497,7 @@
        (<VERB? MOVE>
         <COND (<NOT <AND ,MS-STORE-CHECK ,MS-STORE-MASK>> <TELL "You leave the slip where it is. The tray is not ready." CR>)
               (,MS-STORE-DONE <TELL "The clear cover holds the practice slip. Its catalogue column is still blank." CR>)
-              (T <SETG MS-STORE-DONE T> <TELL "The lever drops. The unnumbered slip lies under a transparent cover: still present, no longer a public entry." CR>)>)
+              (T <SETG MS-STORE-DONE T> <SCORE-UPD 5> <TELL "The lever drops. The unnumbered slip lies under a transparent cover: still present, no longer a public entry." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-EXPIRY-LEVER>> <TELL "You leave the expiry lever in its place. The lever is stiff. The slip still lies on the open tray." CR>)>>
 
 <ROUTINE MS-TWO-WAY-SHELF-F ()
@@ -559,7 +561,7 @@
        (<VERB? PUSH>
         <COND (<NOT <AND ,MS-DOME-FEED ,MS-DOME-REED>> <TELL "The stud does not register. The feed is still live and the reed has not been tested." CR>)
               (,MS-DOME-DONE <TELL "One pale circle records a proven interval. The city heard no test." CR>)
-              (T <SETG MS-DOME-DONE T> <TELL "One white circle expands and contracts without being heard. Nobody out in the city had to be woken to prove this circuit works." CR>)>)
+              (T <SETG MS-DOME-DONE T> <SCORE-UPD 5> <TELL "One white circle expands and contracts without being heard. Nobody out in the city had to be woken to prove this circuit works." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-ISOLATION-STUD>> <TELL "You leave the isolation stud in its place. It marks an interval without broadcasting it. The stud is dark." CR>)>>
 
 <ROUTINE MS-SILENCE-COUNTER-F ()
@@ -635,7 +637,7 @@
        (<VERB? MOVE>
         <COND (<NOT ,MS-SHOP-GLASS> <TELL "The shutter goes up and only shows a square of blank brass. The holder in Pattern Well is empty." CR>)
               (,MS-SHOP-DONE <TELL "The lamp throws two small spots onto the work surface. One is a little lower than the other. A hand could cover either one without changing its mate." CR>)
-              (T <SETG MS-SHOP-DONE T> <TELL "The lamp throws two small spots onto the work surface. One is a little lower than the other. A hand could cover either one without changing its mate." CR>)>)
+              (T <SETG MS-SHOP-DONE T> <SCORE-UPD 5> <TELL "The lamp throws two small spots onto the work surface. One is a little lower than the other. A hand could cover either one without changing its mate." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-RELEASE-CATCH>> <TELL "You leave the release catch in its place. With the hand prism in the holder, the catch releases the screen to project the training difference and no address." CR>)>>
 
 <ROUTINE MS-WORK-APRON-F ()
@@ -703,7 +705,7 @@
        (<VERB? OPEN>
         <COND (<NOT ,MS-TRANSIT-DIAL> <TELL "The display has no arrival to show. The dial on the Transit Clock stands at its rest position." CR>)
               (,MS-TRANSIT-DONE <TELL "There is an arrival reading and an empty seat beside it. The display does not flash an error." CR>)
-              (T <FSET ,MS-DISPATCH-SHUTTER ,OPENBIT> <SETG MS-TRANSIT-DONE T> <TELL "The open shutter shows the arrival time and a narrow blank beside it. For once the blank is not treated as an error." CR>)>)
+              (T <FSET ,MS-DISPATCH-SHUTTER ,OPENBIT> <SETG MS-TRANSIT-DONE T> <SCORE-UPD 5> <TELL "The open shutter shows the arrival time and a narrow blank beside it. For once the blank is not treated as an error." CR>)>)
        (<VERB? CLOSE>
         <COND (<FSET? ,MS-DISPATCH-SHUTTER ,OPENBIT>
                <TELL "A brass catch keeps the shutter raised until the arrival is cleared. The waiting cell stays blank." CR>)
@@ -771,7 +773,7 @@
        (<VERB? LOWER>
         <COND (<NOT <AND ,MS-ROOF-DIM ,MS-ROOF-SIGHT>> <TELL "The flag stays raised. The sideline is hidden and the light from the hood still reaches the far stairs." CR>)
               (,MS-ROOF-DONE <TELL "On the dim side of the roof, the old sight line stays open. A person can wait without being watched." CR>)
-              (T <SETG MS-ROOF-DONE T> <TELL "The watch flag slips out of sight. Anybody who was waiting without wanting the city to know can stay a little longer." CR>)>)
+              (T <SETG MS-ROOF-DONE T> <SCORE-UPD 5> <TELL "The watch flag slips out of sight. Anybody who was waiting without wanting the city to know can stay a little longer." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-WATCH-FLAG>> <TELL "You leave the watch flag in its place. Lowering it ends the watch without drawing attention. The sideline is not yet visible and the lamp is still bright." CR>)>>
 
 <ROUTINE MS-PAINTED-BASELINE-F ()
@@ -1233,7 +1235,7 @@
                <TELL "Mira keeps one finger on the tape she is lifting. “If it's not the last spool, leave it where it belongs. I’m trying to get one table empty before they come for it.”" CR>)
               (,MS-MIRA-BENCH
                <TELL "“I remember the fold,” Mira says. “I didn't say I remembered who made it.” She folds her own scrap of tape so none of the sticky side shows." CR>)
-              (T <SETG MS-MIRA-BENCH T>
+              (T <SETG MS-MIRA-BENCH T> <SCORE-UPD 5>
                  <TELL "Mira puts down her scraper and looks at the folded end without touching it. “My sister used to fold our tickets like that. Then she'd sit in the Quiet Hall with her hands flat on the bench, so I wouldn't think she was waiting for me to say something.” Mira puts her own hand flat on the table. “I kept getting up to fetch a glass of water.” She takes up her scraper again. “Don't ask me if this one was hers. I only know the fold.”" CR>)>)
        (<VERB? HELLO>
         <TELL "“Evening.” She pulls the last bit of tape up with both thumbs. “Sorry. It had forty years to get good at sticking.”" CR>)
@@ -1460,6 +1462,6 @@
 <ROUTINE MS-ROLL-PATTERN ()
  <COND (,MS-TRANSFER-MARKED
         <TELL "The same short third mark appears. The gap is deliberate, not a missed stroke." CR>)
-       (T <SETG MS-TRANSFER-MARKED T>
+       (T <SETG MS-TRANSFER-MARKED T> <SCORE-UPD 5>
           <TELL "The first two rings draw full lines. Where you expect the third, the chalk breaks before a gap wide enough for a heel. Under the runners, in pencil: QUIET HALL. Somebody made a place in the pattern for a person to step." CR>)>
  <RTRUE>>

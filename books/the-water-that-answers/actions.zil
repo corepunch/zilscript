@@ -186,6 +186,14 @@
 
 <ROUTINE V-TURN-BARE () <TELL "It does not turn." CR>>
 
+<GLOBAL SCORE-MAX 50>
+<GLOBAL RANKINGS
+    <LTABLE "Caller"
+         "Line Listener"
+         "Exchange Operator"
+         "Signal Tracer"
+         "Circuit Master">>
+
 <GLOBAL WT-CHART-READ <>>
 <GLOBAL WT-DIVERTED <>>
 <GLOBAL WT-HUMAN-BEAT <>>
@@ -201,7 +209,7 @@
 <ROUTINE WT-SWITCH-BAY-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The tracing shows where circuit C leaves the human exchange. The handoff is marked on the meter downstairs." CR> <RTRUE>)
        (<VERB? READ>
-        <COND (T <SETG WT-CHART-READ T> <TELL "There are two strokes for voices and one for mains. The third stroke runs to the meter bank, not the gate." CR>)> <RTRUE>)>>
+        <COND (T <COND (<NOT ,WT-CHART-READ> <SCORE-UPD 2>)> <SETG WT-CHART-READ T> <TELL "There are two strokes for voices and one for mains. The third stroke runs to the meter bank, not the gate." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-OPERATOR-BOOTH-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Both earpieces are wired into the exchange, but only the left one has a microphone return." CR> <RTRUE>)
@@ -231,7 +239,7 @@
 <ROUTINE WT-PATCH-BALCONY-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "A chalk arrow directs you to the selector. The chart in the switch bay explains which branch is safe to isolate." CR> <RTRUE>)
        (<VERB? MOVE>
-        <COND (,WT-ISOLATED <TELL "The public branch is already isolated." CR>) (<NOT ,WT-CHART-READ> <TELL "The worn labels look identical. Without the chart, one branch looks like any other." CR>) (T <SETG WT-ISOLATED T> <TELL "You isolate the exchange from the gate relay. The spare call does not stop, but now it cannot travel to a live public line." CR>)> <RTRUE>)>>
+        <COND (,WT-ISOLATED <TELL "The public branch is already isolated." CR>) (<NOT ,WT-CHART-READ> <TELL "The worn labels look identical. Without the chart, one branch looks like any other." CR>) (T <SETG WT-ISOLATED T> <SCORE-UPD 5> <TELL "You isolate the exchange from the gate relay. The spare call does not stop, but now it cannot travel to a live public line." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-COUNTER-RELAY-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The shunt is stamped C/4, then again with a second set of initials. It could fit the black test socket in the island sampler." CR> <RTRUE>)
@@ -286,7 +294,7 @@
 <ROUTINE WT-MAP-CABINET-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The cabinet contains the blank registration board that should hold a whole second survey." CR> <RTRUE>)
        (<VERB? OPEN>
-        <COND (T <SETG WT-MAP-COPY T> <TELL "One scraped-out tracing still shows a crawlway between the original gate and the rescue slip. It is not drawn on the public plan." CR>)> <RTRUE>)>>
+        <COND (T <COND (<NOT ,WT-MAP-COPY> <SCORE-UPD 2>)> <SETG WT-MAP-COPY T> <TELL "One scraped-out tracing still shows a crawlway between the original gate and the rescue slip. It is not drawn on the public plan." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-INSTRUCTION-HALL-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The stand teaches a door release with the actual weight of the lock removed." CR> <RTRUE>)
@@ -296,7 +304,7 @@
 <ROUTINE WT-HEARING-BENCH-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The fork hangs far enough from the board to vibrate without hitting it." CR> <RTRUE>)
        (<VERB? LISTEN>
-        <COND (T <SETG WT-HUMAN-BEAT T> <TELL "The left prong gives the same falling beat the work order labels as a human breath." CR>)> <RTRUE>)>>
+        <COND (T <COND (<NOT ,WT-HUMAN-BEAT> <SCORE-UPD 3>)> <SETG WT-HUMAN-BEAT T> <TELL "The left prong gives the same falling beat the work order labels as a human breath." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-RESCUE-MOCKUP-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The harness can be tugged where a second worker would hold it. The return webbing has a worn white handprint." CR> <RTRUE>)
@@ -331,7 +339,7 @@
 <ROUTINE WT-ASSESSMENT-DESK-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The register classifies failed runs in red and successful rescues in pencil." CR> <RTRUE>)
        (<VERB? READ>
-        <COND (,WT-SIGNED <TELL "You already recorded Elin Reed's rescue qualification." CR>) (<NOT <IN? ,WT-WASHDOWN-RACK-PROP ,WINNER>> <TELL "The embossed imprint sits empty. It takes a printed name, not a written one." CR>) (T <SETG WT-SIGNED T> <TELL "The name patch fits the embossing on the training register. Elin Reed passed the rescue drill three weeks before Gate Four jammed. She cannot have been an unnamed substitute." CR>)> <RTRUE>)>>
+        <COND (,WT-SIGNED <TELL "You already recorded Elin Reed's rescue qualification." CR>) (<NOT <IN? ,WT-WASHDOWN-RACK-PROP ,WINNER>> <TELL "The embossed imprint sits empty. It takes a printed name, not a written one." CR>) (T <SETG WT-SIGNED T> <SCORE-UPD 3> <TELL "The name patch fits the embossing on the training register. Elin Reed passed the rescue drill three weeks before Gate Four jammed. She cannot have been an unnamed substitute." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-ISLAND-APPROACH-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The marker is rotten through except for an iron number plate." CR> <RTRUE>)
@@ -346,7 +354,7 @@
 <ROUTINE WT-SAMPLERS-NOOK-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The sampler tang has the same C/4 prefix as the numbered shunt. An insulated inspection point leads into the gate return." CR> <RTRUE>)
        (<VERB? TURN-BARE TURN SPIN>
-        <COND (,WT-PROVEN <TELL "You already proved the return source locally." CR>) (<NOT <IN? ,WT-COUNTER-RELAY-PROP ,WINNER>> <TELL "The sampler socket takes a numbered shunt. Without one, the reading would float." CR>) (T <SETG WT-PROVEN T> <TELL "The insulated needle moves over its witness line. The call is in the island return even with the telephone exchange disconnected." CR>)> <RTRUE>)>>
+        <COND (,WT-PROVEN <TELL "You already proved the return source locally." CR>) (<NOT <IN? ,WT-COUNTER-RELAY-PROP ,WINNER>> <TELL "The sampler socket takes a numbered shunt. Without one, the reading would float." CR>) (T <SETG WT-PROVEN T> <SCORE-UPD 5> <TELL "The insulated needle moves over its witness line. The call is in the island return even with the telephone exchange disconnected." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-REED-BED-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "A screen of willow hides the edge of the approach. One tie seems much younger than the others." CR> <RTRUE>)
@@ -426,7 +434,7 @@
 <ROUTINE WT-SILL-CORRIDOR-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The broad disc is a warning board on a single pin, with a faded arrow and nothing else obvious." CR> <RTRUE>)
        (<VERB? TURN-BARE TURN SPIN>
-        <COND (T <SETG WT-SAFETY-READ T> <TELL "The reverse reads: ISOLATE THE RETURN BEFORE RELEASING HAND LATCH. A hand operation can be recorded even on a dead circuit." CR>)> <RTRUE>)>>
+        <COND (T <COND (<NOT ,WT-SAFETY-READ> <SCORE-UPD 2>)> <SETG WT-SAFETY-READ T> <TELL "The reverse reads: ISOLATE THE RETURN BEFORE RELEASING HAND LATCH. A hand operation can be recorded even on a dead circuit." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-BALANCING-PIT-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The bottom of the concrete weight is wet, though the whole pit is dry." CR> <RTRUE>)
@@ -436,7 +444,7 @@
 <ROUTINE WT-HAND-LATCH-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The gate latch is a manual safety release, not a lock. The warning in the sill corridor gives the safe sequence." CR> <RTRUE>)
        (<VERB? MOVE>
-        <COND (,WT-RELEASED <TELL "The gate latch is at rest; the duplicate feed remains isolated." CR>) (<NOT <AND ,WT-SAFETY-READ ,WT-ISOLATED>> <TELL "The latch resists. The return line is still live." CR>) (T <SETG WT-RELEASED T> <TELL "You move the latch against residual pressure. The west guide frees; the duplicate feed is now isolated mechanically as well as electrically." CR>)> <RTRUE>)>>
+        <COND (,WT-RELEASED <TELL "The gate latch is at rest; the duplicate feed remains isolated." CR>) (<NOT <AND ,WT-SAFETY-READ ,WT-ISOLATED>> <TELL "The latch resists. The return line is still live." CR>) (T <SETG WT-RELEASED T> <SCORE-UPD 5> <TELL "You move the latch against residual pressure. The west guide frees; the duplicate feed is now isolated mechanically as well as electrically." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-RELIEF-CHANNEL-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The relief wheel has its slot set against a white register line." CR> <RTRUE>)
@@ -511,7 +519,7 @@
 <ROUTINE WT-DISPATCH-ALCOVE-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The horn has two routes to the outside world. The cord is not the one running back to Noor." CR> <RTRUE>)
        (<VERB? LISTEN>
-        <COND (T <SETG WT-WITNESS-HEARD T> <TELL "A distant woman says not to give your position. This time she says it after a pause and waits for you to answer." CR>)> <RTRUE>)>>
+        <COND (T <COND (<NOT ,WT-WITNESS-HEARD> <SCORE-UPD 3>)> <SETG WT-WITNESS-HEARD T> <TELL "A distant woman says not to give your position. This time she says it after a pause and waits for you to answer." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-BILLING-ROOM-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The pages were numbered only after the flooded gate was reported sealed." CR> <RTRUE>)
@@ -549,7 +557,7 @@
         <COND (,WT-DIVERTED <TELL "The transmission stays aimed at the signal shelter." CR>) (<NOT ,WT-INSTRUCTIONS> <TELL "The rod will not turn without the emergency procedure." CR>)
               (<NOT <AND ,WT-ISOLATED ,WT-PROVEN ,WT-RELEASED>>
                <TELL "The plate calls for three checks first: isolate the exchange, prove the island return, and open the hand latch." CR>)
-              (T <SETG WT-DIVERTED T> <TELL "The rod points to the old signal shelter. The gate line can now be reported without saying where you are." CR>)> <RTRUE>)>>
+              (T <SETG WT-DIVERTED T> <SCORE-UPD 5> <TELL "The rod points to the old signal shelter. The gate line can now be reported without saying where you are." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-ANSWER-BENCH-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "A dark cloth will take an impression from the underside of the writing where it was pressed too hard." CR> <RTRUE>)
@@ -559,7 +567,7 @@
 <ROUTINE WT-BYPASS-STAIR-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The plate was etched by somebody who expected the station crew to read it on the way back up." CR> <RTRUE>)
        (<VERB? READ>
-        <COND (T <SETG WT-INSTRUCTIONS T> <TELL "It lists three physical operations: isolate the public line, prove the island return, release the gate latch. With all three, Noor can preserve the warning without forwarding the voice." CR>)> <RTRUE>)>>
+        <COND (T <COND (<NOT ,WT-INSTRUCTIONS> <SCORE-UPD 3>)> <SETG WT-INSTRUCTIONS T> <TELL "It lists three physical operations: isolate the public line, prove the island return, release the gate latch. With all three, Noor can preserve the warning without forwarding the voice." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-DISTRICT-CHOICES ()
  <COND
@@ -1249,8 +1257,10 @@
        (<VERB? READ LISTEN EXAMINE>
         <COND (<NOT ,HAVE-MARKER>
                <SETG HAVE-MARKER T>
+               <SCORE-UPD 2>
                <TELL "A woman reads a work order in a level voice: 'Gate Four. Counterweight jammed. Isolate circuit C before opening.' You write it down. Her chair scrapes. From much farther away, a second voice gives your name." CR>
                <SETG HEARD-TRACK T>
+               <SCORE-UPD 2>
                <TELL "Your hands tighten on the recorder. The second track sits in the shadow of the first." CR>)
               (T <TELL "Your notes still say: Gate Four, circuit C. The work order does not change." CR>)>
         <COND (<0? <GET ,EVIDENCE-CHECK 0>>
@@ -1288,6 +1298,7 @@
         <COND (<NOT ,HEARD-TRACK> <TELL "The spare track sits in the shadow of the main recording." CR>)
               (,RESPONSE-LOGGED <TELL "You have the last words down. Nothing follows them." CR>)
               (T <SETG RESPONSE-LOGGED T>
+                 <SCORE-UPD 5>
                  <TELL "You wind the spare track back. The voice isn't asking to be let out. It says: 'When she calls, don't say where you are.'" CR>)>
         <RTRUE>)
        (<VERB? TAKE TOUCH> <TELL "It is a second recording on the same tape." CR>)>>
@@ -1300,6 +1311,7 @@
                <TELL "Noor picks up. 'Listen to the tape first. I'll be here when you need me.'" CR>)
               (<NOT ,CALLED-PARTNER>
                <SETG CALLED-PARTNER T>
+               <SCORE-UPD 3>
                <TELL "Noor asks for the time, then for one thing you can see. The wax on the cord is green. You tell her. She stays on the line while you decide whether to go back to the tape or use the telephone to report the work order." CR>)
               (T <TELL "Noor is still on the line. Take the time you need." CR>)>
         <RTRUE>)
@@ -1330,7 +1342,11 @@
 
 <ROUTINE V-USE () <TELL "Use something nearby." CR>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
- <COND (,RPG-STARTED <V-RPG-STATUS>) (T <TELL "Open a case file first." CR>)>>
+ <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+ <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+ <CRLF>
+ <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 12> 1>> "." CR>
+ ,SCORE>
 
 <ROUTINE RPG-EXPORT-SHEET ("AUX" NAME)
  <COND (<NOT ,RPG-STARTED> <RFALSE>)>

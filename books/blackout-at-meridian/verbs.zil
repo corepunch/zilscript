@@ -167,7 +167,11 @@
  <TELL "The deep hum of the console and the high whine of the drone's rotors." CR>>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
- <V-RPG-STATUS>>
+ <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+ <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+ <CRLF>
+ <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 25> 1>> "." CR>
+ ,SCORE>
 
 <ROUTINE V-USE () <MSG-USE>>
 

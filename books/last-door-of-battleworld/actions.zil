@@ -255,6 +255,14 @@
 <SETG RPG-PRESETS <LTABLE <TABLE "spider-man" BW-SPIDER>
                          <TABLE "storm" BW-STORM>
                          <TABLE "iron-man" BW-IRON>>>
+<GLOBAL SCORE-MAX 100>
+<GLOBAL RANKINGS
+    <LTABLE "Lost Traveler"
+         "Arena Survivor"
+         "Shield Bearer"
+         "War Marshal"
+         "Keeper of the Last Door">>
+
 <GLOBAL EVACUATED <>>
 <GLOBAL BW-RESCUE-TRIED <>>
 <GLOBAL BW-ASSISTED <>>
@@ -305,6 +313,7 @@
 <ROUTINE BW-SAVE-SKIFF (ASSISTED)
  <COND (,EVACUATED <MSG-RESCUE-ALREADY> <RTRUE>)>
  <SETG EVACUATED T> <SETG BW-ASSISTED .ASSISTED>
+ <SCORE-UPD 5>
  <COND (.ASSISTED <MSG-RESCUE-WINCH>) (T <MSG-RESCUE-SUCCESS>)>>
 
 <ROUTINE BW-WINCH-F ()
@@ -318,9 +327,10 @@
 <ROUTINE BW-MIRROR-F ()
  <COND (<EQUAL? ,PRSO ,MIRROR>
         <COND (<VERB? EXAMINE READ SEARCH>
+               <COND (<NOT ,BW-MIRROR-SEEN> <SCORE-UPD 1>)>
                <SETG BW-MIRROR-SEEN T> <MSG-MIRROR> <RTRUE>)
               (<VERB? TURN BW-TURN MOVE PUSH USE RPG-POWER>
-               <COND (,BW-MIRROR-SEEN <SETG BW-ALIGNED T> <MSG-MIRROR-SET>)
+               <COND (,BW-MIRROR-SEEN <SETG BW-ALIGNED T> <SCORE-UPD 3> <MSG-MIRROR-SET>)
                      (T <MSG-MIRROR-CLUE>)> <RTRUE>)
               (<VERB? TAKE LISTEN> <MSG-MIRROR-CLUE> <RTRUE>)>)>>
 
@@ -343,7 +353,7 @@
 <ROUTINE BW-INSTALL-CELL ()
  <COND (,BW-CHARGED <MSG-SOCKET-ALREADY>)
        (<IN? ,CELL ,WINNER>
-        <SETG BW-CHARGED T> <REMOVE ,CELL> <MSG-SOCKET-SET>)
+        <SETG BW-CHARGED T> <SCORE-UPD 3> <REMOVE ,CELL> <MSG-SOCKET-SET>)
        (T <MSG-SOCKET>)>>
 
 <ROUTINE BW-DOOM-F ()
@@ -403,7 +413,7 @@
               (<VERB? USE PUSH> <BW-FIX-RELAY> <RTRUE>)>)>>
 <ROUTINE BW-FIX-RELAY ()
  <COND (,BW-SHIELD <MSG-RELAY-DONE>)
-       (<IN? ,COIL ,WINNER> <SETG BW-SHIELD T> <REMOVE ,COIL> <MSG-RELAY-FIXED>)
+       (<IN? ,COIL ,WINNER> <SETG BW-SHIELD T> <SCORE-UPD 5> <REMOVE ,COIL> <MSG-RELAY-FIXED>)
        (T <MSG-RELAY>)>>
 <ROUTINE BW-ATTACK-F ()
  <COND (<VERB? EXAMINE LISTEN TALK TELL RPG-ATTACK RPG-POWER USE> <COND (,BW-SHIELD <MSG-RELAY-DONE>) (T <MSG-ATTACK>)> <RTRUE>)>>
@@ -412,7 +422,7 @@
  <COND (,BW-SHIELD <MSG-RELAY-DONE> <RTRUE>)
        (,BW-SHIELD-POWER-TRIED <MSG-SHIELD-FAIL> <RTRUE>)>
  <SETG BW-SHIELD-POWER-TRIED T>
- <SETG BW-SHIELD T> <MSG-SHIELD-POWER> <MSG-EARLY-OBJECTIVE>>
+ <SETG BW-SHIELD T> <SCORE-UPD 5> <MSG-SHIELD-POWER> <MSG-EARLY-OBJECTIVE>>
 
 <GLOBAL BW-WEIGHED <>>
 <GLOBAL BW-BELL-RUNG <>>
@@ -423,7 +433,7 @@
 
 <ROUTINE BW-SCALES-F ()
  <COND (<AND <EQUAL? ,PRSO ,SCALES> <VERB? EXAMINE SEARCH MOVE PUSH LOOK-UNDER USE>>
-        <COND (<NOT ,BW-WEIGHED> <SETG BW-WEIGHED T> <MOVE ,CLAPPER ,MARKET> <MSG-FOUND-CLAPPER>)
+        <COND (<NOT ,BW-WEIGHED> <SETG BW-WEIGHED T> <SCORE-UPD 2> <MOVE ,CLAPPER ,MARKET> <MSG-FOUND-CLAPPER>)
               (T <MSG-EMPTY-SCALES>)> <RTRUE>)>>
 
 <ROUTINE BW-CLAPPER-F ()
@@ -439,7 +449,7 @@
        (<EQUAL? ,PRSO ,BELL>
         <COND (<VERB? PULL RING USE MOVE PUSH BW-PULL>
                <COND (,BW-BELL-RUNG <MSG-ALL-HOME>)
-                     (<IN? ,CLAPPER ,BELL> <SETG BW-BELL-RUNG T>
+                     (<IN? ,CLAPPER ,BELL> <SETG BW-BELL-RUNG T> <SCORE-UPD 5>
                       <MSG-ANSWERING-BELLS>)
                      (T <MSG-BELL>)> <RTRUE>)
               (<VERB? EXAMINE LISTEN LOOK-INSIDE TAKE>
@@ -451,7 +461,7 @@
  <COND (<VERB? EXAMINE TALK TELL ASK HELLO LISTEN TOUCH>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <COND (<AND ,BW-RESCUE-TRIED ,BW-ASSISTED <NOT ,BW-HEALED>>
-               <SETG BW-HEALED T> <MSG-HEALING>)>
+               <SETG BW-HEALED T> <SCORE-UPD 5> <MSG-HEALING>)>
         <MSG-ZSAJI> <RTRUE>)>>
 
 ; A visit to Taa II offers a third way to interrupt Doom's machine.
@@ -464,7 +474,7 @@
 <ROUTINE V-BW-REFUSE () <MSG-BW-OFFER-FIRST>>
 <ROUTINE BW-OFFER-F ()
  <COND (<EQUAL? ,PRSO ,BW-OFFER>
-  <COND (<VERB? EXAMINE READ LISTEN> <SETG BW-OFFER-SEEN T> <MSG-BW-OFFER> <RTRUE>)
+  <COND (<VERB? EXAMINE READ LISTEN> <COND (<NOT ,BW-OFFER-SEEN> <SCORE-UPD 2>)> <SETG BW-OFFER-SEEN T> <MSG-BW-OFFER> <RTRUE>)
         (<VERB? BW-ACCEPT>
          <COND (<NOT ,BW-OFFER-SEEN> <MSG-BW-OFFER-FIRST>)
                (,BW-OFFER-REFUSED <MSG-BW-ALREADY-REFUSED>)
@@ -485,10 +495,10 @@
   <COND (<VERB? EXAMINE READ LISTEN TAKE> <MSG-BW-PRISM> <RTRUE>)
         (<VERB? OPEN USE TURN MOVE PUSH RPG-POWER RPG-DISABLE>
          <COND (,BW-KLAW-FREE <MSG-BW-PRISM-OPEN>)
-               (T <SETG BW-KLAW-FREE T> <MSG-BW-FREE>)> <RTRUE>)>)>>
+               (T <SETG BW-KLAW-FREE T> <SCORE-UPD 5> <MSG-BW-FREE>)> <RTRUE>)>)>>
 <ROUTINE BW-PLANS-F ()
  <COND (<EQUAL? ,PRSO ,BW-PLANS>
-  <COND (<VERB? EXAMINE READ SEARCH> <SETG BW-PLAN-READ T> <MSG-BW-PLANS> <RTRUE>)
+  <COND (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,BW-PLAN-READ> <SCORE-UPD 2>)> <SETG BW-PLAN-READ T> <MSG-BW-PLANS> <RTRUE>)
         (<VERB? TAKE USE LISTEN> <MSG-BW-PLANS-HINT> <RTRUE>)>)>>
 <ROUTINE BW-REVERSE-F ()
  <COND (<EQUAL? ,PRSO ,BW-REVERSE>
@@ -534,6 +544,7 @@
 <ROUTINE BWX-PASSENGERS-F ()
  <COND (<VERB? READ EXAMINE>
         <COND (,EVACUATED
+               <COND (<NOT ,BW-PASSENGERS-READ> <SCORE-UPD 2>)>
                <SETG BW-PASSENGERS-READ T>
                <TELL "The skiff passengers are all on the board. One of them, Ren, has asked to stay beside her grandfather. Copy their names for the village. The ridge is quicker on foot. The canal ferry can carry people who need a rest." CR>)
               (T <TELL "There is space for the people from the skiff. Bring them ashore and their names can be entered here." CR>)>)>>
@@ -544,6 +555,7 @@
        (<VERB? MOVE PUSH TURN BW-TURN USE>
         <COND (,BW-CISTERN-SET <TELL "The wheel is latched open. Water is still flowing toward the canal." CR>)
               (T <SETG BW-CISTERN-SET T>
+                 <SCORE-UPD 3>
                  <TELL "Water climbs above the old tide mark and spills into the canal. Far below, a ferry rises from the mud." CR>)>)>>
 
 <ROUTINE BWX-PLANK-F ()
@@ -553,15 +565,18 @@
        (<VERB? PUSH MOVE BW-PULL BW-TURN USE>
         <COND (,BW-PLANK-DOWN <TELL "The gangplank is already down." CR>)
               (T <SETG BW-PLANK-DOWN T>
+                 <SCORE-UPD 3>
                  <TELL "The gangplank tips over and rests on the far stone. The survey station is north." CR>)>)>>
 
 <ROUTINE BWX-SURVEY-F ()
  <COND (<VERB? READ EXAMINE>
+        <COND (<NOT ,BW-SURVEY-READ> <SCORE-UPD 2>)>
         <SETG BW-SURVEY-READ T>
         <TELL "The survey chart has two lines. The blue ridge path serves people who can walk in the wind. The amber canal path lets them ride, but its ferry sits too low until the cistern fills. The gatehouse signal tells the crew which line to work." CR>)>>
 
 <ROUTINE BWX-VANE-F ()
  <COND (<VERB? READ EXAMINE>
+        <COND (<NOT ,BW-VANE-READ> <SCORE-UPD 2>)>
         <SETG BW-VANE-READ T>
         <TELL "The vane drops when the gusts come from below. The wind screen at Mill Walk should face the valley to keep the ridge crossing calm." CR>)>>
 
@@ -585,6 +600,7 @@
         <COND (,BW-SIGNAL-PINNED <TELL "The flag is already pinned." CR>)
               (<IN? ,BWX-SIGNAL-FLAG ,WINNER>
                <SETG BW-SIGNAL-PINNED T>
+               <SCORE-UPD 3>
                <REMOVE ,BWX-SIGNAL-FLAG>
                <TELL "The loop catches. From the gatehouse you can lift either face of the same flag." CR>)
               (T <TELL "You need to have the signal flag in hand." CR>)>)
@@ -621,6 +637,7 @@
  <COND (<VERB? READ EXAMINE>
         <COND (,BW-PASSENGERS-READ
                <SETG BW-FAMILIES-MATCHED T>
+               <SCORE-UPD 3>
                <TELL "You match the families to the names from the passenger board. Ren has drawn a loop around herself and her grandfather. You leave their names together for " THE ,BWX-MUSTER-ROLL ,PERIOD>)
               (T <TELL "The family board has spaces beside several names. The passenger board in the dispatch yard will tell you who came off the skiff." CR>)>)>>
 
@@ -631,6 +648,7 @@
                <TELL "The wind could catch either face. You have no idea which way the gusts come from." CR>)
               (,BW-SCREEN-SET <TELL "The screen is already shielding the walk." CR>)
               (T <SETG BW-SCREEN-SET T>
+                 <SCORE-UPD 3>
                  <TELL "You set the screen toward the valley. In the quiet behind it, Ren takes her grandfather's arm and the two walk through." CR>)>)>>
 
 <ROUTINE BWX-FERRY-F ()
@@ -640,6 +658,7 @@
                <TELL "The ferry digs into the mud. The water is too low to float it." CR>)
               (,BW-FERRY-SET <TELL "The ferry is already tied to the landing." CR>)
               (T <SETG BW-FERRY-SET T>
+                 <SCORE-UPD 3>
                  <TELL "The ferry noses up against the landing. Ren's grandfather sits down in the bow and holds a place at his side." CR>)>)>>
 
 <ROUTINE BWX-GRAIN-F ()
@@ -647,6 +666,7 @@
        (<VERB? MOVE PUSH BW-PULL USE>
         <COND (,BW-GRAIN-READY <TELL "The sacks for the journey are already full." CR>)
               (T <SETG BW-GRAIN-READY T>
+                 <SCORE-UPD 3>
                  <TELL "You fill enough sacks for everyone on the family board. The granary runner takes them into the assembly room." CR>)>)>>
 
 <ROUTINE BWX-RATIONS-F ()
@@ -656,6 +676,7 @@
               (<NOT ,BW-FAMILIES-MATCHED> <TELL "The grain is here, but you don't know which families need which bundles." CR>)
               (,BW-RATIONS-READY <TELL "The bundles have already gone to the families." CR>)
               (T <SETG BW-RATIONS-READY T>
+                 <SCORE-UPD 3>
                  <FSET ,BWX-RATION-CHEST ,OPENBIT>
                  <TELL "You open the chest and divide the bundles by household. Everyone going to the receiving gate has food for the crossing." CR>)>)>>
 
@@ -690,6 +711,7 @@
 
 <ROUTINE BWX-DOCK-F ()
  <COND (<VERB? READ EXAMINE>
+        <COND (<NOT ,BW-DOCK-READ> <SCORE-UPD 2>)>
         <SETG BW-DOCK-READ T>
         <TELL "The slate warns that the converter rocks the deck once each cycle. Push the bridge brake when the deck dips on your side. A return chart in the map vault shows where power can go." CR>)>>
 
@@ -699,6 +721,7 @@
         <COND (<NOT ,BW-DOCK-READ> <TELL "The deck is rising under the brake. You don't know when it dips." CR>)
               (,BW-BRAKE-SET <TELL "The brake is holding the deck level." CR>)
               (T <SETG BW-BRAKE-SET T>
+                 <SCORE-UPD 3>
                  <TELL "You wait for the dip. The brake takes the deck's weight, and the way north to the cargo hold comes level." CR>)>)>>
 
 <ROUTINE BWX-DRAWER-F ()
@@ -721,6 +744,7 @@
  <COND (<VERB? EXAMINE LISTEN>
         <COND (<NOT ,BW-EVAC-ROUTE> <TELL "The grille repeats your steps. It will relay an answer when the receiving gate is open and the people are in shelter." CR>)
               (T <SETG BW-ECHO-HEARD T>
+                 <SCORE-UPD 3>
                  <COND (,BW-KLAW-FREE <TELL "Klaw taps a note beside the open prism. An answer comes through the grille. ">)>
                  <COND (<EQUAL? ,BW-EVAC-ROUTE 1>
                         <TELL "Three brisk footfalls answer from the ridge. That is the line carrying the live signal." CR>)
@@ -731,6 +755,7 @@
         <COND (,BW-BALLAST-LINKED <TELL "The ballast circuit is already joined." CR>)
               (<IN? ,BWX-BRASS-SHUNT ,WINNER>
                <SETG BW-BALLAST-LINKED T>
+               <SCORE-UPD 3>
                <REMOVE ,BWX-BRASS-SHUNT>
                <TELL "The shunt bridges the gap. The bright line continues north to the return station." CR>)
               (T <TELL "Have the brass shunt in hand before fitting it." CR>)>)
@@ -950,6 +975,7 @@
        (<VERB? PUSH MOVE USE RPG-POWER>
         <COND (,BWD-DRAIN-LOW <TELL "Only a trickle remains in the drain." CR>)
               (T <SETG BWD-DRAIN-LOW T>
+                 <SCORE-UPD 3>
                  <TELL "The piston coughs. Water slips under the blue mark and you hear the boards at the crossing settle." CR>)>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
@@ -1006,6 +1032,7 @@
               (<NOT ,BWD-DRAIN-LOW>
                <TELL "The rotor hums, but the flooded duct swallows the sound before it reaches anywhere." CR>)
               (T <SETG BWD-RIDGE-SENT T>
+                 <SCORE-UPD 3>
                  <TELL "Two short notes carry down the ridge. For a second there is no reply. Then they come back, the second knock made by a smaller hand." CR>)>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
@@ -1028,7 +1055,7 @@
         <COND (<NOT <EQUAL? ,PRSO ,BWD-TAG>> <TELL "That will not fit. The lid closes over a neat shallow notch. A red-bird tag would catch there without ripping the linen." CR>)
               (<NOT <IN? ,BWD-TAG ,WINNER>> <TELL "Hold it in your hand before fitting it." CR>)
               (,BWD-MATCHED <TELL "That household’s bedding is already matched." CR>)
-              (T <SETG BWD-MATCHED T> <MOVE ,BWD-TAG ,BWD-SLEEP-PROP> <TELL "The tag catches. Under the basket’s handle you find a blanket stitched to a smaller one. In the mending room, the quilt frame can hold them together." CR>)>)
+              (T <SETG BWD-MATCHED T> <SCORE-UPD 3> <MOVE ,BWD-TAG ,BWD-SLEEP-PROP> <TELL "The tag catches. Under the basket’s handle you find a blanket stitched to a smaller one. In the mending room, the quilt frame can hold them together." CR>)>)
        (<AND <EQUAL? ,PRSO ,BWD-SLEEP-PROP> <VERB? EXAMINE LOOK-INSIDE>> <TELL "The lid closes over a neat shallow notch. A red-bird tag would catch there without ripping the linen." CR>)
        (<AND <EQUAL? ,PRSO ,BWD-SLEEP-PROP> <VERB? OPEN USE>> <TELL "The lid closes over a neat shallow notch. A red-bird tag would catch there without ripping the linen." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
@@ -1069,6 +1096,7 @@
         <COND (,BWD-WRAPPED <TELL "The right bundles are tied. The room smells of clean linen." CR>)
               (<NOT ,BWD-MATCHED> <TELL "You could tie any two blankets here, but which ones belong together?" CR>)
               (T <SETG BWD-WRAPPED T>
+                 <SCORE-UPD 3>
                  <TELL "You pull out the slack. A bigger quilt folds around a smaller one without hiding its corner. They can carry both without letting go of each other." CR>)>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
@@ -1083,6 +1111,7 @@
         <COND (,BWD-BEDDING-SENT <TELL "You hear the carriers on the sheltered path. They have what they came for." CR>)
               (<NOT ,BWD-WRAPPED> <TELL "No one should come out in this rain for loose blankets. The bundles are not tied yet." CR>)
               (T <SETG BWD-BEDDING-SENT T>
+                 <SCORE-UPD 3>
                  <TELL "A hook answers yours from downriver. Someone takes up the bedding. Ren holds the smaller corner while her grandfather takes the weight." CR>)>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
@@ -1143,6 +1172,7 @@
               (,BWD-SAMPLE-PRINTED <TELL "No need to print it twice. Carry the sample to " THE ,BWD-SERVICE-PROP ,PERIOD>)
               (<NOT ,BWD-REPEAT-HEARD> <TELL "The bed cannot tell one impression from another. You haven't heard the difference yourself yet." CR>)
               (T <SETG BWD-SAMPLE-PRINTED T>
+                 <SCORE-UPD 3>
                  <PUTP ,BWD-SAMPLE ,P?DESC "printed strip">
                  <TELL "You press the repeat into the strip and lift it out again. The marks are identical. The original remains in custody." CR>)>)
        (<AND <EQUAL? ,PRSO ,BWD-REDACTOR-PROP> <VERB? EXAMINE LOOK-INSIDE>> <TELL "The printing bed holds a strip tight enough to record a pressure impression." CR>)
@@ -1167,6 +1197,7 @@
        (<NOT ,BWD-SAMPLE-PRINTED> <TELL "The speaker has nothing to relay. The slot is empty." CR>)
        (<NOT <IN? ,BWD-SAMPLE ,WINNER>> <TELL "Bring the printed strip to the speaker; a memory of it will not fit in the slot." CR>)
        (T <SETG BWD-WITNESS-SENT T>
+          <SCORE-UPD 3>
           <MOVE ,BWD-SAMPLE ,BWD-SERVICE-PROP>
           <TELL "A repeated chant goes down the speaker. A woman on the deck below interrupts it with one plain sentence: 'I am here, and I haven't answered yet.'" CR>)>>
 
@@ -1833,8 +1864,11 @@
  <TELL D ,HERE CR> <V-LOOK>>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
- <COND (<BECAME? ,HERO> <RPG-PRESET-TITLE ,RPG-PRESET-INDEX> <TELL "." CR>)
-       (T <TELL "Choose a character first." CR>)>>
+ <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+ <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+ <CRLF>
+ <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 25> 1>> "." CR>
+ ,SCORE>
 <ROUTINE V-USE () <MSG-THEME>>
 <ROUTINE V-BW-TURN () <MSG-THEME>>
 <ROUTINE V-BW-PULL () <MSG-THEME>>

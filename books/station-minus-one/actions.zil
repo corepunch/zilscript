@@ -213,7 +213,7 @@
                <TELL "EMPTY REFERENCE, says the little window over the stud. The gauge has nothing to measure against; the cradle is empty." CR>)
               (,LOOP-OBSERVED
                <TELL "Again the needle climbs to a train's weight, and again it wavers as someone aboard shifts from one foot to the other." CR>)
-              (T <SETG LOOP-OBSERVED T>
+              (T <SETG LOOP-OBSERVED T> <SCORE-UPD 8>
                  <TELL "The needle sweeps twice. First reading: nothing. Second reading: the full weight of a train, on a track where you can see no train. Then the last digits flicker by a few kilos, the way a scale does when a person shifts from one foot to the other. A reflection cannot do that. Someone is aboard." CR>)>)
        (<VERB? RUB>
   <TELL "The brass is warm, and very slightly sticky, as though someone pressed it with a cup of tea in the other hand." CR>)
@@ -347,7 +347,7 @@
   <TELL "A red push-switch marked EMERGENCY BERTH. Pressing it lets the train stop here, even though it belongs to yesterday. Then everyone in the colony will remember an extra stop that never happened, and no one can say what other changes to the past might come in with it." CR>)
        (<VERB? PUSH>
         <COND (<STATION-END-POSSIBLE>
-          <SETG STATION-END 1>
+          <SETG STATION-END 1> <SCORE-UPD 10>
           <TELL "You press the switch. The rail goes quiet, and then the train slides out of the dark: two lit carriages, frost on every window. A door opens, and a driver in her socks steps down and asks if this is still Tuesday. You hold the door while she counts the passengers off. By morning there will be two versions of every timetable, and one long queue for tea. You will have to explain the second cup, but first the passengers need somewhere warm to wait." CR CR "ENDING: THE EXTRA STOP" CR>
           <SN-END-CODA> <FINISH>)>
         <RTRUE>)
@@ -366,7 +366,7 @@
         (T <TELL ", and you would never see who is aboard." CR>)>)
        (<VERB? PUSH>
         <COND (<STATION-END-POSSIBLE>
-          <SETG STATION-END 2>
+          <SETG STATION-END 2> <SCORE-UPD 10>
           <TELL "You press the latch, and the berth closes. A single note travels out along the rail under the frost; after a long pause, another comes back. The driver has heard you and is braking, safe in yesterday. The warmth fades from the rails. You keep your hand on the latch until the answering note has died, so the last thing you give the driver is not silence. Later, back in the staff room, you draw two small circles in the logbook for the two signals, so whoever works here alone tomorrow will know there was an answer." CR CR "ENDING: OUTSIDE THE TIMETABLE" CR>
           <SN-END-CODA> <FINISH>)>
         <RTRUE>)
@@ -386,9 +386,11 @@
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
- <COND (<NOT <EQUAL? ,STATION-END 0>> <TELL "The station register is closed." CR>)
-       (,LOOP-OBSERVED <TELL "A real train is waiting. Its next stop is your decision." CR>)
-       (T <TELL "The station register still shows one unverified arrival." CR>)>>
+    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+    <CRLF>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 15> 1>> "." CR>
+    ,SCORE>
 
 ;"The old station runs beside today's four-room route. None of its aids
   chooses a berth: that decision remains on the lower platform."
@@ -407,30 +409,30 @@
 
 <ROUTINE SN-DO-CONTACT ()
  <COND (,SN-ISOLATED <TELL "The contact is still sitting on its notch. The old wire is isolated." CR>)
-       (T <SETG SN-ISOLATED T>
+       (T <SETG SN-ISOLATED T> <SCORE-UPD 3>
         <TELL "You turn until the point drops into the notch. The outer pickup goes quiet. The old call box can now send a pulse without opening the berth." CR>)>>
 
 <ROUTINE SN-DO-DRAIN ()
  <COND (,SN-DRAINED <TELL "The sump is empty enough to keep the low cut clear." CR>)
-       (T <SETG SN-DRAINED T>
+       (T <SETG SN-DRAINED T> <SCORE-UPD 3>
         <TELL "You pull the plug. The pan empties into a broad pipe under the walk; on the other side the low cut stops sloshing." CR>)>>
 
 <ROUTINE SN-DO-BYPASS ()
  <COND (<NOT ,SN-DRAINED>
         <TELL "Water pins it against the frame. The sump on the rail walk is still full." CR>)
        (,SN-BYPASS-OPEN <TELL "The bypass hatch is already open; the dry cut is safe on either side." CR>)
-       (T <SETG SN-BYPASS-OPEN T>
+       (T <SETG SN-BYPASS-OPEN T> <SCORE-UPD 3>
         <TELL "You lift the hatch until its tongue catches. That opens a short path northwest to the Freight Ramp without crossing the ice bridge." CR>)>>
 
 <ROUTINE SN-DO-WARM ()
  <COND (,SN-HEATED <TELL "Warm air still moves under the louver, safely below the glass." CR>)
-       (T <SETG SN-HEATED T>
+       (T <SETG SN-HEATED T> <SCORE-UPD 3>
         <TELL "You slip the tie and lift the louver. The waiting room begins to warm without a cloud over the track. If anyone comes through tonight, the first thing they feel need not be more cold." CR>)>>
 
 <ROUTINE SN-DO-NAMES ()
  <COND (<NOT ,SN-NELLA-READ> <TELL "A named report needs a witness record, not just a voice across the rail." CR>)
        (,SN-NAMED <TELL "The name already shows in both copies. Turning it farther would call her a mechanical copy." CR>)
-       (T <SETG SN-NAMED T>
+       (T <SETG SN-NAMED T> <SCORE-UPD 5>
         <TELL "You turn the wheel to NAMED PASSENGER REPORT. The two current entries are clipped together instead of the first being laid across the second. Whatever happens at the berth, the station will carry Nella Vale's name." CR>)>>
 
 <ROUTINE SN-DO-CALL ()
@@ -439,14 +441,14 @@
        (<NOT ,SN-ISOLATED>
         <TELL "The outer pickup would bounce the call straight back. The old line is not isolated." CR>)
        (,SN-CALLED <TELL "The old call is out. If someone is there, you can answer independently at the far end of the signal walk." CR>)
-       (T <SETG SN-CALLED T> <FCLEAR ,SN-NELLA-VOICE ,INVISIBLE>
+       (T <SETG SN-CALLED T> <SCORE-UPD 5> <FCLEAR ,SN-NELLA-VOICE ,INVISIBLE>
         <TELL "The handle swings all the way to the tunnel. A low note goes away. It comes back at a different strength, followed by the sound a child makes into cupped hands." CR CR
               "“Not your fingers, love. The whole mitten,” says a woman. Cloth rustles against the mouthpiece. “Nella Vale, driver. Your board has us down as cancelled. Has it got anything down for us after that?”" CR>)>>
 
 <ROUTINE SN-DO-ANSWER ()
  <COND (<NOT ,SN-CALLED> <TELL "Nothing but the bell on the modern line. The Old Call Box must send its call before this key can answer anyone." CR>)
        (,SN-ANSWERED <TELL "The amber light holds. The other caller is waiting for your verdict, not another acknowledgement." CR>)
-       (T <SETG SN-ANSWERED T>
+       (T <SETG SN-ANSWERED T> <SCORE-UPD 3>
         <TELL "A tap comes back before you even lift your glove. You send two taps, neither a stop signal. For the first time tonight the platform bell is quiet enough to hear yourself breathe." CR>)>>
 
 ;"Only the occupied room advances the audible conversation. Zork's GOTO
@@ -475,7 +477,7 @@
         <TELL "The loop gives a dull click. If anything else is riding the rail, the gauge in the main station could tell you." CR>)
        (,SN-COIN-CADENCE
         <TELL "Again, a low note and a higher one. Leave a breath between them." CR>)
-       (T <SETG SN-COIN-CADENCE T>
+       (T <SETG SN-COIN-CADENCE T> <SCORE-UPD 3>
           <TELL "You put an ear close to the brass. A low note holds for a breath; a higher one follows. The sound travels toward the answer key in the old signal room." CR>)>>
 
 <ROUTINE SN-TAP-REPLY ()
@@ -485,7 +487,7 @@
         <TELL "The brass gives one click and goes quiet. The answering notes pass too close together to tell apart. There was a coin wedged against the line in the change pocket." CR>)
        (,SN-SECOND-ANSWER
         <TELL "You leave the key quiet now. You have heard them both." CR>)
-       (T <SETG SN-SECOND-ANSWER T>
+       (T <SETG SN-SECOND-ANSWER T> <SCORE-UPD 3>
           <TELL "You tap once, leave the breath you heard at the coin, and tap again. The driver answers on the low note. Then, on the high one, another hand answers. Neither tap asks you to move the berth." CR>)>>
 
 <ROUTINE SN-END-CODA ()
@@ -726,7 +728,7 @@
                <TELL "The press gives a single sound but its arms come down twice. The test receipt would have identical serial letters on two different dates." CR>)
               (,SN-TICKET-DATED
                <TELL "You catch the handle before the heads fall. Another impression would only blur the dates." CR>)
-              (T <SETG SN-TICKET-DATED T>
+              (T <SETG SN-TICKET-DATED T> <SCORE-UPD 3>
                  <TELL "Clack-clack. The two heads leave the same serial in different inks: YESTERDAY at one end, TODAY at the other. The call is still marked cancelled, but its receipt can no longer be filed as a different call." CR>)>)>>
 
 <ROUTINE SN-DRAWER-PROP-F ()
@@ -759,7 +761,7 @@
 
 <ROUTINE SN-TAGS-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The string holds it backwards so yesterday's blue stamp cannot show through the black stamp over it." CR>)
-       (<VERB? READ> <SETG SN-NELLA-READ T> <TELL "The writing names the driver as Nella Vale. The staff member who received her is listed with today's date but no name." CR>)>>
+       (<VERB? READ> <COND (<NOT ,SN-NELLA-READ> <SCORE-UPD 3>)> <SETG SN-NELLA-READ T> <TELL "The writing names the driver as Nella Vale. The staff member who received her is listed with today's date but no name." CR>)>>
 
 <ROUTINE SN-REGISTER-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The wheel offers three settings: unknown, mechanical copy, or named passenger report." CR>)
@@ -1737,7 +1739,7 @@
                <RTRUE>)>)
        (<EQUAL? ,SN-GLASS-PHASE 2>
         <COND (<IN? ,SN-DRAUGHT-TAPE ,SN-DRAUGHT-GRILLE>
-               <SETG SN-GLASS-MEASURED T>
+               <SETG SN-GLASS-MEASURED T> <SCORE-UPD 5>
                <MOVE ,SN-CALDER ,SN-GLASS-TURN>
                <SETG SN-GLASS-PHASE 3>
                <QUEUE I-SN-GLASS-ROUND 5>

@@ -7,7 +7,7 @@ local h = Hero.new()
 h:expect("look", "tram full of passengers")
 h:expect("look", "wreck cuts off the relay station to the east")
 h:expect("south", "You can't go that way.")
-h:expect("score", "tram still hangs")
+h:expect("score", "Score: 0 of 100 points")
 h:expect("diagnose", "tram still hangs")
 h:expect("use kit", "You can't see")
 

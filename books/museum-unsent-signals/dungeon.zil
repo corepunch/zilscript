@@ -1,5 +1,13 @@
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 
+<GLOBAL SCORE-MAX 60>
+<GLOBAL RANKINGS
+    <LTABLE "Museum Visitor"
+         "Gallery Browser"
+         "Exhibit Curator"
+         "Signal Keeper"
+         "Last Caretaker">>
+
 <ROOM ADMISSIONS (SOUTH TO MS-NIGHT-ENTRANCE) (UP TO MS-REGISTER-LANDING) (IN ROOMS) (GLOBAL RELAY) (DESC "Admissions") (FLAGS RLANDBIT ONBIT)
  (EAST TO DEAD-LETTERS) (WEST TO QUIET-HALL) (NORTH TO SIGNAL-BOOTH)
  (LDESC "The last light shines on the ticket counter and brass plaque. The Dead Letters gallery lies east. The Quiet Hall is west, the signal booth north. The night entrance is south, and the register landing is upstairs.")>

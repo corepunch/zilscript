@@ -2,6 +2,14 @@
 
 ;"Constants and story state."
 
+<GLOBAL SCORE-MAX 100>
+<GLOBAL RANKINGS
+    <LTABLE "Bystander"
+         "Lamplighter"
+         "Line Walker"
+         "Signal Master"
+         "City Engineer">>
+
 <GLOBAL RESCUED <>>
 
 <GLOBAL DISABLED <>>

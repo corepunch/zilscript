@@ -1,5 +1,13 @@
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 
+<GLOBAL SCORE-MAX 60>
+<GLOBAL RANKINGS
+    <LTABLE "Night Porter"
+         "Signal Reader"
+         "Timetable Keeper"
+         "Station Warden"
+         "Stationmaster">>
+
 <ROOM TICKET-HALL (IN ROOMS) (DESC "Ticket Hall") (FLAGS RLANDBIT ONBIT)
  (UP TO SN-NOTICE)
  (WEST TO STAFF-ROOM) (EAST TO GAUGE-ROOM) (NORTH TO LOWER-PLATFORM) (DOWN TO LOWER-PLATFORM)
