@@ -265,14 +265,14 @@
 		(<VERB? EXAMINE READ>
 		<COND (,ISOLATED <TELL "The bus is severed on the station side of the termination. No conductive path remains. The spool holds the isolated charge." CR>)
 			(,TERMINATED <TELL "The spool is fitted to the bus. The line can now be cut with nonconductive shears." CR>)
-			(T <TELL "A live incoming bus with an empty termination socket. Fit a passive null spool before attempting to cut it. The tool must be nonconductive." CR>)>)
+			(T <TELL "A live incoming bus with an empty termination socket. The air around it smells of ozone. The tool for this must be nonconductive." CR>)>)
 		(<VERB? FIT> <V-FIT>)
-		(<VERB? PUT PUT-ON> <TELL "Fit the spool to the bus to engage the actual termination contacts; loose storage does not terminate a live line." CR>)
+		(<VERB? PUT PUT-ON> <TELL "The spool rests beside the bus without engaging the termination contacts. Loose storage does not terminate a live line." CR>)
 		(<VERB? CLOSE OPEN> <TELL "The bus is an exposed termination fitting, not a box with a lid." CR>)
 		(<VERB? CUT>
 		<COND (<NOT <EQUAL? ,PRSI ,SHEARS>> <TELL "Only ceramic shears prevent a conductive return path. That is the wrong tool." CR>)
 			(<NOT <AND <HELD? ,SHEARS> <ACCESSIBLE? ,SHEARS>>> <TELL "Hold the shears in reach first." CR>)
-			(<NOT ,TERMINATED> <TELL "The unabsorbed discharge would enter through the cut. Fit the null spool to the bus first. You do not make the cut." CR>)
+			(<NOT ,TERMINATED> <TELL "The unabsorbed discharge would enter through the cut. The bus needs something to absorb the stored energy first. You do not make the cut." CR>)
 			(,ISOLATED <TELL "The bus is already severed. No second cut is needed." CR>)
 			(T <SETG ISOLATED T> <TELL "The ceramic edges meet. A blue fleck runs into the spool and dies. The singing stops in your teeth, then in the receiver vault. For the first time, the next thought does not feel anticipated. Over the intercom Mara asks you to say your own name. You do; there is a pause before she says hers, as though both of you are testing whether silence can belong to you again." CR>)>)>>
 <ROUTINE V-FIT ()
@@ -576,7 +576,7 @@
 				(<EQUAL? .STAGE 6 7> <TELL "The receiver's physical contents can be inspected without being played." CR>)
 				(<EQUAL? .STAGE 8> <TELL "Containment means preserving the physical sample without giving it a listener." CR>)
 				(<EQUAL? .STAGE 9> <TELL "A rescue signal need not be a message." CR>)
-				(T <TELL "There is no further mechanical trick. Read the commitments before choosing what you can accept responsibility for." CR>)>)
+				(T <TELL "There is no further mechanical trick. The cold-core console is waiting for a decision only you can make." CR>)>)
 		(T <TELL "Look at the protocol card, the relevant fitting, or the decision console. Their descriptions identify the required physical operation. Ask for HINT once more for an exact next command." CR>)>>
 
 <ROUTINE SENN-CONFESSION ()

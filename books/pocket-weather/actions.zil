@@ -321,7 +321,7 @@
 	 <TELL "A pressed flower slips free inside the opened report. Someone has flattened each blue petal with care." CR>)
 	 (T <TELL "The report still remembers a small voice asking for a pause." CR>)>)>)>>
 <ROUTINE STEAM-REPORT ()
-	<COND (<NOT <AND <EQUAL? ,PRSO ,REPORT> <EQUAL? ,PRSI ,KETTLE>>> <TELL "These don't combine well. The fold needs gentle, sustained warmth." CR>)
+	<COND (<NOT <AND <EQUAL? ,PRSO ,REPORT> <EQUAL? ,PRSI ,KETTLE>>> <TELL "Use the report and the kettle together; other objects would not gently relax that fold." CR>)
 	 (<NOT <EQUAL? ,HERE ,KITCHEN>> <TELL "The kettle is in Pip's kitchen." CR>)
 	 (<NOT <AND <HELD? ,REPORT> <ACCESSIBLE? ,REPORT>>> <TELL "You need to hold the report where you can reach it." CR>)
 	 (,REPORT-SOFT <TELL "The report is already soft enough to read." CR>)
@@ -906,14 +906,14 @@
 <ROUTINE PW-CARVED-DIVIDER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CARVED-DIVIDER> <TELL "The last cloud's drop went over the low bend in the foreground. The nursery should have been marked there." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,PW-CARVED-DIVIDER>
-        <COND (<NOT ,PW-WHITE-DIPSTICK-DONE> <TELL "Pause here first. Read the clues on the other side of the district before trying this again." CR> <RTRUE>)>
+        <COND (<NOT ,PW-WHITE-DIPSTICK-DONE> <TELL "The marble rolls off the edge. Something about the way the channels line up is not right yet." CR> <RTRUE>)>
         <COND (,PW-CARVED-DIVIDER-DONE <TELL "It is already set. ">) (T <SETG PW-CARVED-DIVIDER-DONE T>)>
         <TELL "One marble follows the left channel and stops short of a row of seed husks. That is the safe route." CR> <RTRUE>)>>
 
 <ROUTINE PW-TIN-NOTICE-F ()
- <COND (<VERB? EXAMINE READ> <THIS-IS-IT ,PW-TIN-NOTICE> <TELL "The old signal points above burrow level. At the fork, turn the copper diverter to send the water low. Then come back and raise the tin notice so the crews open only the lower route." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE READ> <THIS-IS-IT ,PW-TIN-NOTICE> <TELL "The old signal points above burrow level. A faded diagram shows the route from the fork to the lower bend. The notice itself can pivot upright." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,PW-TIN-NOTICE>
-        <COND (<NOT ,PW-COPPER-DIVERTER-DONE> <TELL "Set the low route at the fork first. A safe sign cannot make an unsafe stream safe." CR> <RTRUE>)>
+        <COND (<NOT ,PW-COPPER-DIVERTER-DONE> <TELL "The notice rolls up, but the stream above is still heading for the high channel. A safe sign over an unsafe stream means nothing." CR> <RTRUE>)>
         <COND (,PW-TIN-NOTICE-DONE <TELL "It is already set. The tin notice still points to the low route." CR> <RTRUE>)>
         <SETG PW-TIN-NOTICE-DONE T>
         <TELL "The notice rolls upright. At the lower bend a mouse waves with both paws, then ducks back in." CR> <RTRUE>)>>
@@ -1014,9 +1014,9 @@
         <TELL "You bring up the last word, pause. Its descender is deeper than the rest of the letters." CR> <RTRUE>)>>
 
 <ROUTINE PW-FROSTED-VIEWING-PANE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-FROSTED-VIEWING-PANE> <TELL "The glass is frosted around a clear oval. The archive once sorted by size of voice, not subject." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-FROSTED-VIEWING-PANE> <TELL "A frosted glass pane slides over the filed pages. The archive once sorted by size of voice, not subject." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-FROSTED-VIEWING-PANE>
-        <COND (<NOT ,PW-WOOL-BOOKMARK-DONE> <TELL "The pane shows nothing you recognise. A child's own account might narrow the search." CR> <RTRUE>)>
+        <COND (<NOT ,PW-WOOL-BOOKMARK-DONE> <TELL "The pane slides, but nothing behind the frost looks distinct enough to compare." CR> <RTRUE>)>
         <COND (,PW-FROSTED-VIEWING-PANE-DONE <TELL "It is already set. ">) (T <SETG PW-FROSTED-VIEWING-PANE-DONE T>)>
         <TELL "The pane slides across the sheet. Behind the word DELAY is its real heading, REQUEST TO PAUSE." CR> <RTRUE>)>>
 

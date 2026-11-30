@@ -345,7 +345,7 @@ ajar, so examining it swings the door wide, as opening it does."
                 <RTRUE>)
                (<AND <VERB? OPEN>
                      <NOT ,CHAINS-CUT-FLAG>>
-                <TELL "The chain is slack, but a leather restraint strap binds the handles. You need to cut that fastening." CR>
+                <TELL "The chain is slack, but a leather restraint strap binds the handles tight." CR>
                 <RTRUE>)
                (<VERB? OPEN>
                 <TELL "The door already stands open. The morgue lies to the north." CR>
@@ -1201,7 +1201,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
            <TELL "The relic glows warm. Patient 189 shivers, eyes flickering. But something still binds it. The serum—if returned to its source..." CR>
            <RTRUE>)
           (<G? ,PATIENT-STATE 1>
-           <TELL "Patient 189 acknowledges you—a slight inclination of the head. But words alone won't end this. You need the means to free it." CR>
+           <TELL "Patient 189 acknowledges you—a slight inclination of the head. But words alone won't end this. Something still holds it here." CR>
            <RTRUE>)
           (T
            <TELL "Patient 189 tilts its head. Green light flares in its eyes. Something cold reaches into your chest. You are not ready." CR>
@@ -2592,7 +2592,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 
 <ROUTINE BLACKWOOD-SHOW-STATEMENT ()
 	<COND (<NOT <EQUAL? ,HERE ,CHAPEL>>
-		<TELL "Patient 189 looks past the statement toward the chapel. Something about that place holds the patient's attention." CR>)
+		<TELL "Patient 189 looks past the statement toward the chapel. Try showing it at the altar, where Vale saw the patient." CR>)
 	      (,BLACKWOOD-STATEMENT-SHOWN
 		<TELL "Patient 189 keeps one finger under the words 'go home'." CR>)
 	      (T
@@ -2851,7 +2851,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 <ROUTINE BH-SEALED-RECORDS-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "A proof is filed loose without its carrier. The slanted tear would match an old photograph." CR> <RTRUE>)
        (<VERB? SEARCH>
-        <COND (,BH-CORROBORATED <TELL "The film and vellum match. You have a second record of the return doorway." CR>) (<NOT ,BH-NEGATIVE> <TELL "The torn edge is only half an image. The other half must be filed somewhere." CR>) (T <SETG BH-CORROBORATED T> <TELL "You bring the film proof up into the opening. The shadow in the return doorway belongs to the man who claimed to be on the discharge van." CR>)> <RTRUE>)>>
+        <COND (,BH-CORROBORATED <TELL "The film and vellum match. You have a second record of the return doorway." CR>) (<NOT ,BH-NEGATIVE> <TELL "The torn edge is only half an image. The other half is somewhere in this building." CR>) (T <SETG BH-CORROBORATED T> <TELL "You bring the film proof up into the opening. The shadow in the return doorway belongs to the man who claimed to be on the discharge van." CR>)> <RTRUE>)>>
 
 <ROUTINE BH-SUNDIAL-WALK-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The dial plate rotates on a small brass pin. There are no graduated hours." CR> <RTRUE>)
@@ -2886,7 +2886,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 <ROUTINE BH-NIGHT-SHELTER-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Most entries are only first names. The holes in the lower margin are meant for a release copy." CR> <RTRUE>)
        (<VERB? READ>
-        <COND (,BH-PUBLIC <TELL "Your copy is lodged where a visitor will see it before signing." CR>) (<NOT <AND ,BH-COPY ,BH-CORROBORATED>> <TELL "Vale wanted two independent records kept together. You don't have both yet." CR>) (T <SETG BH-PUBLIC T> <TELL "After the last date the other names stop, but somebody has fitted two blank pages. You put the marked copy where people will see it, not behind a locked door." CR>)> <RTRUE>)>>
+        <COND (,BH-PUBLIC <TELL "Your copy is lodged where a visitor will see it before signing." CR>) (<NOT <AND ,BH-COPY ,BH-CORROBORATED>> <TELL "Vale wanted two independent records kept together. The entries stop where the corroboration should begin." CR>) (T <SETG BH-PUBLIC T> <TELL "After the last date the other names stop, but somebody has fitted two blank pages. You put the marked copy where people will see it, not behind a locked door." CR>)> <RTRUE>)>>
 
 <ROUTINE BH-CHAPEL-PATH-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The knot is split so that one side can be opened without disturbing the other." CR> <RTRUE>)
