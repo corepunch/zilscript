@@ -29,13 +29,12 @@ whatever is on it may be the only warning you get.
 A woman reads a work order in a level voice: 'Gate Four. Counterweight jammed. Isolate
 circuit C before opening.' You write it down. Her chair scrapes. From much farther
 away, a second voice gives your name.
-d100; need 65 or less; rolled 1; success.
-You can listen to the second track or carry what you know east to Noor.
+Your hands tighten on the recorder. You can listen to the second track or carry what
+you know east to Noor.
 You can study the recording for corroboration. It isn't needed to report the work
 order.
 
 > study recording
-d100; need 40 or less; rolled 35; success.
 Between the two voices you hear one long inhalation, then none. The first woman was
 reading an instruction. The second voice speaks without breathing.
 
@@ -53,7 +52,6 @@ She adds: 'second speaker, no breath.'
 In the pump room the reels slow to a stop. For the first time tonight, the telephone
 has a dial tone.
 CASE CLOSED
-Composure 63 of 65.
 
 PLAYTEST EXCERPT: Read the word from the quay
 ---------------------------------------------
@@ -97,8 +95,8 @@ whatever is on it may be the only warning you get.
 A woman reads a work order in a level voice: 'Gate Four. Counterweight jammed. Isolate
 circuit C before opening.' You write it down. Her chair scrapes. From much farther
 away, a second voice gives your name.
-d100; need 65 or less; rolled 1; success.
-You can listen to the second track or carry what you know east to Noor.
+Your hands tighten on the recorder. You can listen to the second track or carry what
+you know east to Noor.
 You can study the recording for corroboration. It isn't needed to report the work
 order.
 

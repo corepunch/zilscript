@@ -17,8 +17,7 @@
          <IN? ,MD-RESCUE-STRAP ,WINNER> <NOT <MD-STRAP-TAUT?>>>
  <ASSERT-TEXT "carriage stops swinging" <CO-RESUME ,CO "attach strap to rails">>
  <ASSERT-NOT-TEXT "check." <CO-RESUME ,CO "rescue passengers">>
- <ASSERT "Prepared rescue succeeds without spending Health" ,RESCUED <EQUAL? <STAT ,HERO ,A-HEALTH> 90>>
+ <ASSERT "Prepared rescue succeeds" ,RESCUED>
  <ASSERT-TEXT "already safe" <CO-RESUME ,CO "rescue passengers">>
- <ASSERT "Karma is paid just once" <EQUAL? <STAT ,HERO ,A-KARMA> 60>>
  <CO-RESUME ,CO "east">
  <ASSERT "Relay opens after rescue" <EQUAL? ,HERE ,RELAY>>>

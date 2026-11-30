@@ -96,7 +96,7 @@
 <ROOM TOLLIVER-STUDY
       (IN ROOMS)
       (DESC "Tolliver's Study")
-      (LDESC "Tolliver's wooden chair is empty. The desk smells of lamp oil and peppermint. A faint ticking comes from down the narrow stairs to the workshop.")
+      (LDESC "Tolliver's wooden chair is empty. The desk smells of lamp oil and peppermint. A faint ticking comes from down the narrow stairs to the workshop. The door out leads to the main floor.")
       (OUT TO WORKSHOP-FLOOR)
       (DOWN TO WORKSHOP-HEART)
       (FLAGS RLANDBIT ONBIT)

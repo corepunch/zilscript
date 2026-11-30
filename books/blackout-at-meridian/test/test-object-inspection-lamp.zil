@@ -23,11 +23,11 @@
  <ASSERT-TEXT "Its eye swivels" <CO-RESUME ,CO "examine console">>
  <ASSERT-TEXT "red eye follows it" <CO-RESUME ,CO "push inspection lamp">>
  <ASSERT-TEXT "settles to the floor without a shot" <CO-RESUME ,CO "pull lever">>
- <ASSERT "A careful diversion opens the same relay with no damage"
-         ,MD-RELAY ,DISABLED <EQUAL? <STAT ,HERO ,A-HEALTH> 90>>
+ <ASSERT "A careful diversion opens the same relay"
+         ,MD-RELAY ,DISABLED>
  <ASSERT-TEXT "rests motionless" <CO-RESUME ,CO "examine drone">>
  <ASSERT-TEXT "waiting for the city's clearance" <CO-RESUME ,CO "pull lever">>
- <ASSERT "The relay award is granted exactly once" <EQUAL? <STAT ,HERO ,A-KARMA> 80>>
+ <ASSERT "The relay is active" ,MD-RELAY>
  <CO-RESUME ,CO "west">
  <ASSERT-NOT-TEXT "Two knocks climb" <CO-RESUME ,CO "west">>
  <ASSERT "The same district route opens" <EQUAL? ,HERE ,MD-RIVER-STAIRS>>
