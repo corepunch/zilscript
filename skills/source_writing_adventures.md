@@ -80,6 +80,10 @@ And the punchline: even the designer who invented the puzzle got the solution *w
 
 **For an LLM:** when generating a puzzle, don't stop at the solution. Also generate the 3–5 most likely wrong attempts a reasonable player would try, and write a specific, in-character response for each. If you can't think of plausible wrong attempts, the puzzle is probably too obscure or too easy. Record these in the puzzle chart (see [Working Materials](#working-materials-the-sheets-of-paper-on-infocoms-desks)).
 
+**Chain puzzles across rooms.** The best Infocom puzzles form multi-step inventory chains: solving one gives you a tool or state needed for another in a different location (Zork: rope from attic → descend to cellar → navigate cave; Beyond Zork: bearskin rug → shuffle feet → static charge → touch dust bunny). Spatial separation of tool acquisition and tool use creates the "aha!" moment. Each link must be independently discoverable.
+
+**Prefer environmental solutions.** A puzzle using world physics (steam melts ice, weight tips a balance, light reveals hidden text) feels fair because the player can reason about it. Salt on a slug is more satisfying than fighting it. Brute-force gates (locked door + key) should be the exception, not the template.
+
 ## 4. Distrust your own systems: test for interaction bugs
 
 The Gurgoyle spell bug from the interview is the most technically instructive part:
