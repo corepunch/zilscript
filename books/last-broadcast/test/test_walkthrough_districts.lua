@@ -178,7 +178,7 @@ end
 
 restart()
 go("LX_ECHOPORT")
-choose("last-broadcast.annex.echoport.act", "Line Selector Room")
+choose("last-broadcast.annex.echoport.act", "nothing but a monitor")
 go("LX_SELECTOR")
 snapshot_roundtrip("LX_MONITOR_OFF", "turn monitor selector", "REPLAY RETURN")
 go("LX_ECHOPORT")

@@ -85,7 +85,7 @@ local regions={
      {"east"},
 {"PW_CARBON_STAIR","Carbon Stair","wax carbon sheet","rub wax carbon sheet","The copied line is still there if the top sheet is gone. The numbers in the stamp don't copy well, but the words do.","You bring up the last word, pause. Its descender is deeper than the rest of the letters.","pw.4.3",{{"south","PW_UNMAILED_TRAY"},{"east","PW_WATERMARK_WELL"}}},
      {"east","north"},
-{"PW_WATERMARK_WELL","Watermark Well","frosted viewing pane","turn frosted viewing pane","Use the child's witness wording to locate the misfiled report. The archive once sorted by size of voice, not subject.","The pane slides across the sheet. Behind the word DELAY is its real heading, REQUEST TO PAUSE.","pw.4.4",{{"west","PW_CARBON_STAIR"},{"up","PW_WEIGHT_SHELF"}}},
+{"PW_WATERMARK_WELL","Watermark Well","frosted viewing pane","turn frosted viewing pane","The glass is frosted around a clear oval. The archive once sorted by size of voice, not subject.","The pane slides across the sheet. Behind the word DELAY is its real heading, REQUEST TO PAUSE.","pw.4.4",{{"west","PW_CARBON_STAIR"},{"up","PW_WEIGHT_SHELF"}}},
      {"east","north","east"},
 {"PW_WEIGHT_SHELF","Weight Shelf","clay paperweight","lift clay paperweight","The artist has cut an open eye into the bottom. Even a very small cloud deserves to see where its papers go.","A dry ring of soot surrounds the eye. You turn the cloud right side up again.","pw.4.5",{{"down","PW_WATERMARK_WELL"},{"west","PW_TYPESET_CAGE"}}},
      {"east","north","east","up"},
