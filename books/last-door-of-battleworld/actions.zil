@@ -224,7 +224,7 @@
                      "Everyone needs to be accounted for."
                      "The muster court and receiving house are at the north end of the route."
                      "Read the muster roll, then open the receiving gate."
-                     "READ MUSTER ROLL then OPEN RECEIVING GATE">))>)
+                     "READ MUSTER ROLL then OPEN RECEIVING GATE">)>)
           (<AND <NOT ,BW-ALIGNED> <NOT ,BW-CHARGED>>
            <SHOW-HINT 9
               "Doom's Loom holds the last door shut."

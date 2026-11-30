@@ -1330,14 +1330,14 @@
 		<COND (<NOT ,LB-SOUND> <TELL "“It is a disc,” says Ruth. “We have dozens. Hear it first; tell me whether it is the one you heard tonight.”" CR>)
 			(T <COND (<NOT ,LB-RUTH-CLEARED> <SCORE-UPD 5>)> <SETG LB-RUTH-CLEARED T> <TELL "Ruth puts her thumbnail just shy of the timing mark and makes the gull’s two dry coughs. “The rehearsal. I was in the cutting room at 8:40. Ada recorded all six minutes. She told me to leave the microphone heater on tonight, and I thought that meant she was live.” She takes her hand off the disc. “At 9:16 I reached the kitchen, cut my hand on a glass, and stayed with Edith until 9:21. Ada did not need me to lie. She needed me to misunderstand.”|The tiny glass cut is still visible. You have both a recording witness and a medical witness to test." CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-DRESSING> <EQUAL? ,PRSI ,LB-EDITH>>
-		<COND (<NOT ,LB-DRESSING-SEEN> <TELL “Edith looks at your hands. She cannot identify what she has not examined.” CR>)
-			(T <COND (<NOT ,LB-EDITH-CLEARED> <SCORE-UPD 5>)> <SETG LB-EDITH-CLEARED T> <TELL “”Ruth Bell. Three fragments of glass, here, here and here.” Edith points without touching. “She entered at 9:16; I dated the dressing 9:17 while the appeal began. She sat with me until 9:21. We can account for one another throughout the interval. I concealed a patient's name, not Vane's death.”|The matching little cut on Ruth's hand explains the blood. It does not match the blunt head wound.” CR>)>)
+		<COND (<NOT ,LB-DRESSING-SEEN> <TELL "Edith looks at your hands. She cannot identify what she has not examined." CR>)
+			(T <COND (<NOT ,LB-EDITH-CLEARED> <SCORE-UPD 5>)> <SETG LB-EDITH-CLEARED T> <TELL "“Ruth Bell. Three fragments of glass, here, here and here.” Edith points without touching. “She entered at 9:16; I dated the dressing 9:17 while the appeal began. She sat with me until 9:21. We can account for one another throughout the interval. I concealed a patient's name, not Vane's death.”|The matching little cut on Ruth's hand explains the blood. It does not match the blunt head wound." CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-RECEIPT> <EQUAL? ,PRSI ,LB-TOMAS>>
-		<COND (<NOT ,LB-RECEIPT-SEEN> <TELL “Tomas glances at the receipt. Without reading the stamps, you cannot say what it proves.” CR>)
-			(T <COND (<NOT ,LB-TOMAS-CLEARED> <SCORE-UPD 5>)> <SETG LB-TOMAS-CLEARED T> <TELL “Tomas turns the receipt over. “A bookmaker. Forty-seven pounds. Vane was going to tell my mother; you may think that funny if you have not met her.”|The mainland's unpredictable challenges required his hand at the key every minute, 9:16 to 9:22. No interval remains for the office journey. He has hidden a debt, not a departure.” CR>)>)
+		<COND (<NOT ,LB-RECEIPT-SEEN> <TELL "Tomas glances at the receipt. Without reading the stamps, you cannot say what it proves." CR>)
+			(T <COND (<NOT ,LB-TOMAS-CLEARED> <SCORE-UPD 5>)> <SETG LB-TOMAS-CLEARED T> <TELL "Tomas turns the receipt over. “A bookmaker. Forty-seven pounds. Vane was going to tell my mother; you may think that funny if you have not met her.”|The mainland's unpredictable challenges required his hand at the key every minute, 9:16 to 9:22. No interval remains for the office journey. He has hidden a debt, not a departure." CR>)>)
 		(<AND <EQUAL? ,PRSO ,LB-LEDGER> <EQUAL? ,PRSI ,LB-ADA>>
-		<COND (<NOT ,LB-LEDGER-SEEN> <TELL “Ada waits. You have not read what you are asking her to answer.” CR>)
-			(T <COND (<NOT ,LB-MOTIVE> <SCORE-UPD 5>)> <SETG LB-MOTIVE T> <TELL “Ada touches her father's name. “He promised shares instead of wages. Then sold the station as though none of us had paid for it. Tomorrow he meant to burn the accounts. He told me so at nine-fifteen.”|Her anger is unmistakable; its existence proves no murder. But the ledger explains why a prepared recording might become more than insurance against a failed microphone. “Do not let them call him a generous man,” she says.” CR>)>)
+		<COND (<NOT ,LB-LEDGER-SEEN> <TELL "Ada waits. You have not read what you are asking her to answer." CR>)
+			(T <COND (<NOT ,LB-MOTIVE> <SCORE-UPD 5>)> <SETG LB-MOTIVE T> <TELL "Ada touches her father's name. “He promised shares instead of wages. Then sold the station as though none of us had paid for it. Tomorrow he meant to burn the accounts. He told me so at nine-fifteen.”|Her anger is unmistakable; its existence proves no murder. But the ledger explains why a prepared recording might become more than insurance against a failed microphone. “Do not let them call him a generous man,” she says." CR>)>)
 		(T <TELL "That exhibit does not resolve this witness's contradiction. Each survivor has something specific to explain." CR>)>
 	<RTRUE>>
 
@@ -1379,17 +1379,17 @@
 		(<EQUAL? ,PRSO ,LB-ADA>
 			<COND (<NOT ,LB-RECONSTRUCTED> <TELL "Ada waits. A theory needs a reconstructed sequence, not a collection of suspicions. Consult your casebook and reconstruct it before making this charge." CR>)
 				(T <SETG LB-WON T> <SCORE-UPD 10>
-				<TELL “”The voice stayed here,” you say. “You did not.”|Ada looks once at the heel repair. “I recorded an appeal to save the place. Then he said he would burn my father's name with the accounts. I started the disc because I knew what I was going to do. Not because the machine failed. Because it worked.”|She describes the counterweight, the hatch, and the spanner returned at nine-twenty. You write the admission beneath the facts which earned it. The ledger will go to the workers; the rest goes to the police. You tear the carbon copy carefully along its perforation, leaving Ada's confession attached to the evidence. Neither fact cancels the other.|Ruth makes one last announcement. No music, no rehearsal: Julian Vane is dead; the station will remain silent until morning. Outside, the gulls have returned. They have nothing prepared.||THE LAST BROADCAST -- CASE SOLVED.||" >
+				<TELL "“The voice stayed here,” you say. “You did not.”|Ada looks once at the heel repair. “I recorded an appeal to save the place. Then he said he would burn my father's name with the accounts. I started the disc because I knew what I was going to do. Not because the machine failed. Because it worked.”|She describes the counterweight, the hatch, and the spanner returned at nine-twenty. You write the admission beneath the facts which earned it. The ledger will go to the workers; the rest goes to the police. You tear the carbon copy carefully along its perforation, leaving Ada's confession attached to the evidence. Neither fact cancels the other.|Ruth makes one last announcement. No music, no rehearsal: Julian Vane is dead; the station will remain silent until morning. Outside, the gulls have returned. They have nothing prepared.||THE LAST BROADCAST -- CASE SOLVED.||" >
 				<LB-TEA-CODA> <LX-CODA> <FINISH>)>)
 		(T <TELL "Accuse a person, with evidence sufficient to withstand an answer." CR>)>
 	<RTRUE>>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
-    <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
-    <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
-    <CRLF>
-    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 20> 1>> "." CR>
-    ,SCORE>
+	<TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
+	<COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
+	<CRLF>
+	<TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 17> 1>> "." CR>
+	,SCORE>
 <ROUTINE LB-RECORD-CROSSING ()
 	<COND (<NOT ,LB-ROUTE>
 		<SETG LB-ROUTE T> <SCORE-UPD 2>

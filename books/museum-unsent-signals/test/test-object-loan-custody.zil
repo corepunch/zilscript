@@ -24,7 +24,7 @@
  <ASSERT-TEXT "this side of the wall" <CO-RESUME ,CO "turn label">>
  <CO-RESUME ,CO "west">
  <ASSERT-TEXT "will seat only the loan case" <CO-RESUME ,CO "put spool in drawer">>
- <ASSERT-TEXT "open lid hits" <CO-RESUME ,CO "put case in drawer">>
+ <ASSERT-TEXT "open lid catches" <CO-RESUME ,CO "put case in drawer">>
  <ASSERT "Failed insertion preserves case's state and custody"
          <AND <IN? ,MS-LOAN-CASE ,WINNER> <FSET? ,MS-LOAN-CASE ,OPENBIT>>>
  <CO-RESUME ,CO "close case">

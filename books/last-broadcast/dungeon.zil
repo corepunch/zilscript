@@ -31,7 +31,8 @@
     <LTABLE "Curious Visitor"
          "Apprentice Investigator"
          "Seasoned Detective"
-         "Chief Inspector">>
+         "Chief Inspector"
+         "Last Broadcaster">>
 
 <OBJECT LB-RELIEF-TOPIC (IN LOCAL-GLOBALS) (DESC "relief parcels")
  (SYNONYM RELIEF PARCELS AID) (FLAGS NDESCBIT)>

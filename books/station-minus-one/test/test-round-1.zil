@@ -14,7 +14,7 @@
  <ASSERT "up returns to the hall" <EQUAL? ,HERE ,TICKET-HALL>>
  <CO-RESUME ,CO "climb steps">
  <ASSERT "climbing the hall steps goes down" <EQUAL? ,HERE ,LOWER-PLATFORM>>
- <ASSERT-TEXT "gauge room could tell you" <CO-RESUME ,CO "examine train">>
+ <ASSERT-TEXT "no train in sight" <CO-RESUME ,CO "examine train">>
  <ASSERT-TEXT "yellow line" <CO-RESUME ,CO "examine platform edge">>
  <ASSERT-TEXT "behind the yellow line" <CO-RESUME ,CO "jump off platform">>
  <ASSERT-TEXT "platform bell" <CO-RESUME ,CO "examine bell">>

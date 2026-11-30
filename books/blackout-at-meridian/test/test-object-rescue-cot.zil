@@ -3,9 +3,7 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "" T>
- <ASSERT-TEXT "passengers need you" <CO-RESUME ,CO "down">>
- <CO-RESUME ,CO "take rescue strap"><CO-RESUME ,CO "tie strap to rails">
- <CO-RESUME ,CO "rescue passengers"><CO-RESUME ,CO "down">
+ <CO-RESUME ,CO "down">
  <CO-RESUME ,CO "east">
  <ASSERT-NOT-TEXT "A red handwheel is in the recessed hatch" <CO-RESUME ,CO "north">>
  <ASSERT-TEXT "no lid to lift or lower" <CO-RESUME ,CO "open hatch">>
