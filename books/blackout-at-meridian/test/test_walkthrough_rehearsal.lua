@@ -46,5 +46,4 @@ w:play({{"put felt pad in practice bell", expect = "flexes around the rim"},
 assert(e.HERE == e.RELAY)
 h:finishCity(1)
 assert(w.finishes == 1 and w.output:find("Mina gives her little bell one low note", 1, true))
-assert(e.LAST_ROLL == 0)
-print("ok - optional bell rehearsal preserves physical contents, answers show versus give, and follows a complete no-roll ending")
+print("ok - optional bell rehearsal preserves physical contents, answers show versus give, and follows a complete puzzle-only ending")

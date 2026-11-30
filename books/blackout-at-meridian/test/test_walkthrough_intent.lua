@@ -24,7 +24,7 @@ h:expect("open console", "a single manual bypass lever")
 assert(not h:state().disabled and not h:state().boosted,
 	"only the lamp distraction or direct attack disables the drone")
 
-h:expect("pull lever", "stun beam catches you")
+h:expect("pull lever", "stun beam flares")
 assert(not h:state().disabled, "console blocked without distraction")
 h:send("east")
 h:send("turn inspection lamp")

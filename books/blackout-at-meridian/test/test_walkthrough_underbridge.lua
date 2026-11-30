@@ -1,8 +1,7 @@
 local Hero = require("books.blackout-at-meridian.test.hero")
 local h = Hero.new(73)
 local w,e = h.w,h.env
-w:play({{"down", expect="passengers need you"},
-  {"examine boy",expect="wet yellow sleeve"},
+w:play({{"examine boy",expect="wet yellow sleeve"},
   {"ask chief about boy",expect="yellow sleeves"},
   "take rescue strap","tie strap to rails","rescue tram",
   {"look under bridge",expect="stair runs down"},
@@ -59,5 +58,5 @@ w:play({"west","south","south","west","south","west","up","east",
   {"turn square stem",expect="already clipped open"},"northwest","east","east"})
 assert(e.HERE == e.RELAY and e.MD_UNDERBRIDGE_OPEN)
 h:finishCity(1)
-assert(w.finishes == 1 and w.output:find("someone smaller",1,true) and e.LAST_ROLL == 0)
+assert(w.finishes == 1 and w.output:find("someone smaller",1,true))
 print("ok - bridge floor hatch has visible but blocked contents, keeps vehicle/gear state through restore, and opens a true optional route without skipping relay")

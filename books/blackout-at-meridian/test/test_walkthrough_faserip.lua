@@ -3,9 +3,9 @@ local Walk = require("tests.story_walk")
 
 local words = {
     east = "east", west = "west",
-    rescue = "rescue tram", strap = "tie strap to rails",
-    inspect = "examine console", restore = "disable console",
-    lamp = "aim lamp at wall",
+    take = "take rescue strap", rescue = "rescue tram", strap = "tie strap to rails",
+    inspect = "examine drone", restore = "disable console",
+    lamp = "turn inspection lamp",
     forecast = "The console lever is unguarded",
   }
 
@@ -21,6 +21,7 @@ do
     assert(env.MOVES == 0)
     command(words.rescue)
     assert(not env.ZIL_TRUE(env.RESCUED), "rescue should fail without strap")
+    command(words.take)
     command(words.strap)
     command(words.rescue)
     assert(env.ZIL_TRUE(env.RESCUED), "rescue succeeds with strap")

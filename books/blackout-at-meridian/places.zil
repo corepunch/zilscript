@@ -4,7 +4,7 @@
 <ROOM BRIDGE (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR MD-PASSENGER-TOPIC) (ACTION BRIDGE-F)
  (DESC "Meridian Bridge")
  (EAST TO RELAY IF RESCUED ELSE "Not while the passengers are hanging over the river. Rescue them first.")
- (DOWN TO MD-FOIL-LANDING IF RESCUED ELSE "The crew has the riverbank. The passengers need you up here.")
+ (DOWN TO MD-FOIL-LANDING)
  (WEST TO MD-RIVER-STAIRS IF MD-RELAY ELSE "Ask the relay console to clear the river stairs first.")>
 
 <ROOM RELAY (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR) (ACTION RELAY-F)
@@ -470,8 +470,9 @@
        (<EQUAL? .RARG ,M-LOOK>
         <TELL "Rain lashes the bridge. ">
         <COND (,RESCUED
-               <TELL CTHE ,STATION " lies " DIR ,P?EAST ". The crew's stair leads " DIR ,P?DOWN ".">)
-              (T <TELL "The wreck cuts off " THE ,STATION " to the " DIR ,P?EAST ". The stair " DIR ,P?DOWN " is closed.">)>
+               <TELL CTHE ,STATION " lies " DIR ,P?EAST ".">)
+              (T <TELL "The wreck cuts off " THE ,STATION " to the " DIR ,P?EAST ".">)>
+        <TELL " A stair leads " DIR ,P?DOWN " beneath the span.">
         <COND (,MD-RELAY <TELL " The river stairs to the " DIR ,P?WEST " are clear.">)>
         <CRLF> <RTRUE>)>>
 

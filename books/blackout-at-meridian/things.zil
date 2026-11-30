@@ -1085,10 +1085,10 @@
  <TELL "The kit hangs open and empty." CR>>
 
 <ROUTINE MSG-KIT-EXAMINE ()
- <TELL "A red emergency recovery kit, clipped to the wall. It works once, costs 10 Karma to activate, and restores up to 20 Health." CR>>
+ <TELL "A red emergency recovery kit, clipped to the wall. It works once." CR>>
 
 <ROUTINE MSG-KIT-OPEN ()
- <TELL "Through the clear flap you can see a single dose. You can inspect it without breaking the seal. USE KIT when you're ready to spend 10 Karma." CR>>
+ <TELL "Through the clear flap you can see a single dose. You can inspect it without breaking the seal." CR>>
 
 <ROUTINE MSG-KIT-TAKE ()
  <TELL "It is clipped to the wall. Use it where it hangs." CR>>
@@ -1099,8 +1099,6 @@
 <ROUTINE MSG-KIT-POWER-BOOSTED ()
  <TELL "The kit is empty." CR>>
 
-<ROUTINE MSG-KIT-UNHURT ()
- <TELL "You are unhurt. Keep the kit for when you need it." CR>>
 
 <ROUTINE MSG-RAIN-BRIDGE ()
  <TELL "The rain comes sideways across the bridge, cold enough to sting." CR>>

@@ -14,10 +14,9 @@ end
 
 for crew = 1, 2 do
 	local hero = Hero.new(97)
-	hero:force(100)
 	local walk, env = hero.w, hero.env
 	rooms[env.HERE] = true
-	for _, command in ipairs({ "rescue tram", "east", "disable console" }) do
+	for _, command in ipairs({ "take rescue strap", "tie strap to rails", "rescue tram", "east", "turn inspection lamp", "disable console" }) do
 		play(walk, command)
 	end
 	assert(walk:running() and env.MD_RELAY)

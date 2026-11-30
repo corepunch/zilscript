@@ -3,28 +3,21 @@ local Walk = require("tests.story_walk")
 local City = require("books.blackout-at-meridian.test.city_walk")
 local module = "books.blackout-at-meridian.blackout-at-meridian"
 
-local function until_text(w, command, text)
-	for _ = 1, 20 do
-		if w:command(command):find(text, 1, true) then return end
-		assert(w:running(), command .. " ended the story")
-	end
-	error(command .. " never printed " .. text)
-end
-
 for i = 1, 3 do
 	local w = Walk.new(module, 97 + i)
 	w:play({
-		{ "status", expect = "Health 90 of 90" },
+		{ "status", expect = "tram still hangs" },
 		{ "look", expect = "tram full of passengers" },
 		{ "examine front tram", expect = "nose-down" },
+		"take rescue strap", "tie strap to rails",
 	})
-	until_text(w, "rescue front tram", "pass the passengers down")
+	w:play({ { "rescue front tram", expect = "pass the passengers down" } })
 	w:play({ { "east", expect = "guard drone" }, { "examine relay console", expect = "bypass lever" } })
-	-- One run downs the drone first; other runs try the lever.
-	if i == 2 then until_text(w, "strike guard drone", "crashes to the floor") end
-	while w:running() and not w.env.ZIL_TRUE(w.env.MD_RELAY) do
-		w:command("disable relay console")
+	w:play({ "turn inspection lamp" })
+	if i == 2 then
+		w:play({ { "strike guard drone", expect = "crashes to the floor" } })
 	end
+	w:play({ { "disable relay console", expect = "console wakes" } })
 	if w:running() then City.finish(w, i == 2 and 2 or 1) end
 	if w.output:find("THE LIGHTS OF MERIDIAN", 1, true) then
 		assert(w.output:find("boy in the yellow raincoat", 1, true), "the rescued passenger appears in the ending")

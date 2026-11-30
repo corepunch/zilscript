@@ -7,9 +7,9 @@ local zones = require("books.blackout-at-meridian.test.exploration")
 -- reaches its gate from the wrong side before finding the instructions.
 do
 	local early = Hero.new(97)
-	early:force(100)
 	local path, e = early.w, early.env
-	path:play({"rescue tram", "east", "disable console",
+	path:play({"take rescue strap", "tie strap to rails", "rescue tram", "east",
+		"turn inspection lamp", "disable console",
 		"west", "west", "down", "east", "north", "north", "north" })
 	assert(e.HERE == e.MD_X_PUMP_WALK)
 	path:play({ { "north", expect = "footbolt still holds" },
@@ -20,7 +20,6 @@ do
 end
 
 local hero = Hero.new(97)
-hero:force(100)
 local walk, env = hero.w, hero.env
 local visited, exercised, typed = {}, {}, 0
 visited[env.HERE] = true
@@ -179,7 +178,7 @@ local function explore(zone)
 	for room in pairs(rooms) do assert(seen[room], "Unvisited room " .. room) end
 end
 
-for _, c in ipairs({"rescue tram", "east", "disable console" }) do play(c) end
+for _, c in ipairs({"take rescue strap", "tie strap to rails", "rescue tram", "east", "turn inspection lamp", "disable console" }) do play(c) end
 City.river(walk, 1, base)
 City.clinic(walk, 1, base)
 City.market(walk, 1, base)
