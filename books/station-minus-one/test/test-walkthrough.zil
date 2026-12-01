@@ -4,7 +4,8 @@
  <CO-RESUME ,CO "" T>
  <ASSERT-TEXT "one second behind" <CO-RESUME ,CO "examine clock">>
  <CO-RESUME ,CO "north">
- <ASSERT-TEXT "Run the comparison" <CO-RESUME ,CO "push latch">>
+ <ASSERT-TEXT "whether this train is real" <CO-RESUME ,CO "push latch">>
+ <ASSERT "the latch cannot end the story without evidence" <EQUAL? ,STATION-END 0>>
  <CO-RESUME ,CO "south"> <CO-RESUME ,CO "east">
  <ASSERT-TEXT "EMPTY REFERENCE" <CO-RESUME ,CO "push stud">>
  <ASSERT "no train proved by an empty test" <NOT ,LOOP-OBSERVED>>

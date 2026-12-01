@@ -51,7 +51,7 @@
 	<ASSERT-TEXT "Lena died at nine" <CO-RESUME ,CO "ask senn about daughter">>
 	<ASSERT-TEXT "breath hangs" <CO-RESUME ,CO "north">>
 	<ASSERT-TEXT "Frost" <CO-RESUME ,CO "put wafer in archive">>
-	<ASSERT-TEXT "next successful" <CO-RESUME ,CO "examine console">>
+	<ASSERT-TEXT "PRESERVE CONSOLE or ERASE CONSOLE" <CO-RESUME ,CO "examine console">>
 	<ASSERT-TEXT "Senn" <CO-RESUME ,CO "south">>
 	<ASSERT-TEXT "comparator" <CO-RESUME ,CO "west">>
 	<ASSERT-TEXT "soap" <CO-RESUME ,CO "south">>

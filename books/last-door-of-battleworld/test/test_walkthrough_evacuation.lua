@@ -64,9 +64,10 @@ do
 	-- Change the signal after muster. The old list cannot clear the new route.
 	walk:play({ "down", "south", "south", "up", "pull canal lever", "down", "north", "north", "up" })
 	assert(walk.env.BW_SIGNAL_ROUTE == 2 and walk.env.BW_MUSTER_ROUTE == 1)
-	includes(walk:command("open receiving gate"), "route currently showing")
+	includes(walk:command("open receiving gate"), "muster roll are for a different route")
+	assert(not walk.env.BW_EVAC_ROUTE and not walk.env.FSETQ(walk.env.BWX_RECEIVING_GATE, walk.env.OPENBIT))
 	walk:play({ "down", "west", "north" })
-	includes(walk:command("north"), "no crew on Mill Walk")
+	includes(walk:command("north"), "Mill Walk is empty. No crew has been sent this way.")
 	typeCommand(walk, "east")
 	includes(walk:command("pull ferry chain"), "ferry digs into the mud")
 	assert(not walk.env.BW_FERRY_SET)

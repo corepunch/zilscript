@@ -47,7 +47,7 @@ local ok, failure = pcall(function()
   float_at("ADVENTURER")
   w:play({"east", {"turn drain spindle with float", expect = "test which way"},
           "south", {"feel pegs", expect = "Water swings the lowest knot"},
-          "south", {"walk across upper plate", expect = "letting the drain run"},
+          "south", {"walk across upper plate", expect = "The sump is still full"},
           "north", "west",
           {"turn test tap with puck", expect = "won't grip it"},
           {"turn test tap with drain key", expect = "stains the far half"},

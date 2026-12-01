@@ -29,7 +29,7 @@ w:play({{"look under sled", expect = "second rail"},
         {"examine brake lever", expect = "NO BUFFER, NO STOP"}, "west"})
 at("SN_SERVICE_WARM")
 w:play({"take sleeve", "take brick", {"look under hob", expect = "old ward"},
-        {"put sleeve on hob", expect = "Heat the brick first"},
+        {"put sleeve on hob", expect = "The cloth would only scorch"},
         {"put brick on hob", expect = "thin line of moisture"}})
 loc("SN_WARM_BRICK", "SN_WARM_HOB")
 assert(not e.SN_BRICK_WARM)
@@ -97,7 +97,7 @@ local ok, failure = pcall(function()
   -- berth. The decision remains gated by the real measurement.
   w:play({"east", "east", "north", "west", "south",
           "take puck", "east", "north",
-          {"push rescue switch", expect = "Run the comparison"},
+          {"push rescue switch", expect = "whether this train is real"},
           "south", "east", "put puck in cradle", "push stud", "west", "north"})
   local ending = w:command("push rescue switch")
   has(ending, "ENDING: THE EXTRA STOP")

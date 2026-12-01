@@ -4,7 +4,7 @@ local Evacuation = require("books.last-door-of-battleworld.test.evacuation_walk"
 local cases = {
 		choose = "choose spider-man", limit = 68, help = "cries for help", coil = "copper coil",
 		lore = "Beyonder", magneto = "talk to magneto", wreck = "examine wreck", origin = "Galactus",
-		take = "take coil", north = "north", ridgeBlock = "Fix the shield relay",
+		take = "take coil", north = "north", ridgeBlock = "Kang's shots block the path to camp",
 		repair = "put coil in relay", spanBlock = "boat blocks the bridge", handle = "pull handle",
 		tags = "read tags", joke = "LEFT SOCK", doom = "talk to doctor doom", doomText = "nobody gets lost",
 		door = "examine last door", home = "kitchen table",
@@ -53,7 +53,8 @@ do
 	walk:play({c.north, c.north})
 	includes(walk:command(c.lever), c.converterBlock)
 	includes(walk:command(c.plans), c.returnPower)
-	includes(walk:command(c.lever), "empty line")
+	includes(walk:command(c.lever), "the return circuit is not ready")
+	assert(not env.BW_WON and walk:running())
 	walk:command("south")
 	Evacuation.readyShip(walk)
 	walk:command(c.lever)

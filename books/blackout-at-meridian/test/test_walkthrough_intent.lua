@@ -3,7 +3,7 @@ local Hero = require("books.blackout-at-meridian.test.hero")
 local h = Hero.new()
 h:start()
 
-h:expect("take tram", "crew below has a net")
+h:expect("take tram", "The whole carriage would lurch")
 h:expect("take cable", "keeping an entire carriage")
 h:expect("climb tram", "The whole carriage would lurch")
 h:expect("enter station", "passengers are still hanging")

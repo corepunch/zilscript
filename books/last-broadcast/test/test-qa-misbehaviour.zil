@@ -2,6 +2,11 @@
 <GLOBAL CO <CO-CREATE GO>>
 <ROUTINE RUN-TEST ()
 	<CO-RESUME ,CO "look" T>
+	<ASSERT-TEXT "casebook" <CO-RESUME ,CO "read my casebook">>
+	<ASSERT-TEXT "The stopped office clock" <CO-RESUME ,CO "help">>
+	<ASSERT-TEXT "voltage chart" <CO-RESUME ,CO "help">>
+	<ASSERT-TEXT "date the power fault" <CO-RESUME ,CO "help">>
+	<ASSERT-TEXT "TAKE CHART" <CO-RESUME ,CO "help">>
 	;"ENTER STATION used to pick the station clock by its adjective."
 	<ASSERT-NOT-TEXT "hit your head" <CO-RESUME ,CO "enter station">>
 	<ASSERT "Entering the station walks into the hall" <EQUAL? ,HERE ,LB-HALL>>
@@ -25,7 +30,8 @@
 	<ASSERT-NOT-TEXT "spin that" <CO-RESUME ,CO "turn switch">>
 	<ASSERT-TEXT "wax witness mark" <CO-RESUME ,CO "turn switch">>
 	<CO-RESUME ,CO "north">
-	<CO-RESUME ,CO "open cutter">
+	<CO-RESUME ,CO "open inspection cover">
+	<ASSERT "the named inspection cover opens the cutter" <FSET? ,LB-CUTTER ,OPENBIT>>
 	<CO-RESUME ,CO "take counterweight">
 	<CO-RESUME ,CO "south">
 	<CO-RESUME ,CO "west">
@@ -65,6 +71,6 @@
 	<ASSERT-TEXT "You are carrying the playback stylus" <CO-RESUME ,CO "play gramophone">>
 	<ASSERT-TEXT "fit the sapphire stylus" <CO-RESUME ,CO "put stylus in gramophone">>
 	<ASSERT "PUT IN mounts the stylus" <IN? ,LB-STYLUS ,LB-PLAYER>>
-	<ASSERT-TEXT "Even this old island" <CO-RESUME ,CO "play gramophone">>
+	<ASSERT-TEXT "Even this old island" <CO-RESUME ,CO "listen to disc">>
 	<ASSERT "The recording was heard" ,LB-SOUND>
 >

@@ -89,7 +89,7 @@ local function reply(command, text, generic)
 end
 
 probe:play({"east", "north", "east", "south", "south", "east"})
-reply("lower guard", "Knock on the louver bell on Bell Walk first")
+reply("lower guard", "the people below have not heard the two knocks yet")
 probe:play({"east", "north"})
 reply("read pad", "open the shutter at Whole-Sky Court")
 probe:play({"south"})

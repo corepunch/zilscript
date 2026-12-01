@@ -24,8 +24,8 @@ for _, step in ipairs({
 	{ "examine rain", "sideways" }, { "examine city", "dark from the river" }, { "examine bridge", "old steel bridge" },
 	{ "examine station", "squat concrete" }, { "examine door", "torn off its lock" }, { "close door", "will not close" },
 	{ "listen", "cable creaking" }, { "jump", "think better of it" }, { "swim", "current would take you" },
-	{ "east", "Rescue them first." }, { "enter station", "Rescue them first." },
-	{ "north", "You can't go that way." }, { "west", "Ask the relay console to clear the river stairs first." },
+	{ "east", "The passengers are still hanging over the river." }, { "enter station", "The passengers are still hanging over the river." },
+	{ "north", "You can't go that way." }, { "west", "The river stairs are sealed behind the relay lock." },
 }) do h:expect(step[1], step[2]) end
 assert(h:running(), "no scenery verb ends the story")
 h:send("take rescue strap")

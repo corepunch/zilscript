@@ -8,7 +8,8 @@
  <ASSERT-TEXT "rings softly" <CO-RESUME ,CO "knock on cases">>
  <ASSERT-TEXT "take them for damage" <CO-RESUME ,CO "examine spool">>
  <CO-RESUME ,CO "take spool"> <CO-RESUME ,CO "west"> <CO-RESUME ,CO "north">
- <ASSERT-TEXT "Load the wooden spool" <CO-RESUME ,CO "push stud">>
+ <ASSERT-TEXT "The basin is empty" <CO-RESUME ,CO "push stud">>
+ <ASSERT "an empty audition cannot authorize routing" <NOT ,SIGNAL-HEARD>>
  <CO-RESUME ,CO "put spool in basin">
  <ASSERT "playing medium is in the basin" <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
  <ASSERT-TEXT "asks for the kind of address" <CO-RESUME ,CO "push stud">>

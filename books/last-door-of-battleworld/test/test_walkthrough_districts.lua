@@ -22,10 +22,10 @@ local rooms={
     BWD_RAG={name="Rag Grating",object="rag grating",proof="drainage channel, not a doorway",edges={{"south","north","BWD_MEASURE"},{"east","west","BWD_TELLTALE"},{"north","south","BWD_WIND"}}},
     BWD_ROTOR={name="Wind Rotor",object="wind rotor",proof="in the near slot. That",edges={{"south","north","BWD_TELLTALE"},{"west","east","BWD_WIND"},{"north","south","BWD_LOOKOUT"}}},
     BWD_WIND={name="Still-Air Recess",object="paper wind sock",proof="fold the echoes inward. You",edges={{"south","north","BWD_RAG"},{"east","west","BWD_ROTOR"}}},
-    BWD_LOOKOUT={name="Line Lookout",object="shelter crank",proof="fitted reed and the duct drained",edges={{"south","north","BWD_ROTOR"}}},
+    BWD_LOOKOUT={name="Line Lookout",object="shelter crank",proof="A label reads RIDGE WARNING.",edges={{"south","north","BWD_ROTOR"}}},
     BWD_CHALK={name="Chalk Court",object="chalk slate",proof="wrote down names, not numbers",edges={{"west","east","BWD_WARM"},{"north","south","BWD_TALLY"}}},
     BWD_WARM={name="Warming Bench",object="stone warmer",proof="hot, the sides just right",edges={{"east","west","BWD_CHALK"},{"north","south","BWD_BREAD"},{"west","east","BWD_ROOK"}}},
-    BWD_TALLY={name="Bedding Ward",object="bedding tally",proof="+ GRANDFATHER: RED BIRD. The",edges={{"south","north","BWD_CHALK"},{"east","west","BWD_SLEEP"},{"west","east","BWD_BREAD"}}},
+    BWD_TALLY={name="Bedding Ward",object="bedding tally",proof="REN + GRANDFATHER: RED BIRD.",edges={{"south","north","BWD_CHALK"},{"east","west","BWD_SLEEP"},{"west","east","BWD_BREAD"}}},
     BWD_SLEEP={name="Blanket Store",object="bedding basket",proof="a neat shallow notch. A",edges={{"west","east","BWD_TALLY"},{"north","south","BWD_SILL"}}},
     BWD_SILL={name="Child’s Sill",object="measuring ribbon",proof="Ren’s chin. The last one",edges={{"south","north","BWD_SLEEP"},{"down","up","BWD_PLAY"}}},
     BWD_BREAD={name="Bread Steps",object="bread clamp",proof="bread with one hand, the",edges={{"south","north","BWD_WARM"},{"east","west","BWD_TALLY"},{"north","south","BWD_QUEUE"}}},
@@ -33,9 +33,9 @@ local rooms={
     BWD_APRON={name="Rain Apron",object="apron chain",proof="in the gutter so water",edges={{"south","north","BWD_ROOK"},{"east","west","BWD_QUEUE"},{"north","south","BWD_RIVER"}}},
     BWD_QUEUE={name="Queue Shelter",object="queue rail",proof="at the corner where families",edges={{"south","north","BWD_BREAD"},{"west","east","BWD_APRON"},{"east","west","BWD_CHAPEL"},{"north","south","BWD_PLAY"}}},
     BWD_CHAPEL={name="Mending Chapel",object="mending needle",proof="so it won’t split thick",edges={{"west","east","BWD_QUEUE"},{"north","south","BWD_QUILT"}}},
-    BWD_QUILT={name="Quilt Table",object="quilt frame",proof="hold a whole household’s blankets",edges={{"south","north","BWD_CHAPEL"},{"west","east","BWD_PLAY"}}},
+    BWD_QUILT={name="Quilt Table",object="quilt frame",proof="can hold a household’s blankets together",edges={{"south","north","BWD_CHAPEL"},{"west","east","BWD_PLAY"}}},
     BWD_PLAY={name="Play Court",object="hopscotch line",proof="an extra footprint in it",edges={{"up","down","BWD_SILL"},{"south","north","BWD_QUEUE"},{"east","west","BWD_QUILT"},{"west","east","BWD_RIVER"}}},
-    BWD_RIVER={name="River Window",object="crew hook",proof="tell the bedding crew that",edges={{"south","north","BWD_APRON"},{"east","west","BWD_PLAY"}}},
+    BWD_RIVER={name="River Window",object="crew hook",proof="a rope that runs through the wall",edges={{"south","north","BWD_APRON"},{"east","west","BWD_PLAY"}}},
     BWD_WAKE={name="Wake Walk",object="wake handrail",proof="where a place on the",edges={{"north","south","BWD_LENS"},{"east","west","BWD_CHEST"}}},
     BWD_LENS={name="Lens Stair",object="glass eye",proof="tiny clock. It records one",edges={{"south","north","BWD_WAKE"},{"north","south","BWD_HALL"},{"east","west","BWD_PRINT"}}},
     BWD_CHEST={name="Supply Cradle",object="paper sleeve",proof="blank strip from curling in",edges={{"west","east","BWD_WAKE"},{"north","south","BWD_PRINT"}}},
@@ -45,7 +45,7 @@ local rooms={
     BWD_CLOAK={name="Cloak Pocket",object="conductor sleeve",proof="there is a repaired seam,",edges={{"west","east","BWD_WHISPER"},{"north","south","BWD_REDACTOR"}}},
     BWD_CUSTODY={name="Custody Drawer",object="custody plate",proof="THE ORIGINAL. In smaller type:",edges={{"south","north","BWD_HALL"},{"east","west","BWD_REGISTER"},{"north","south","BWD_COUNTERFOIL"}}},
     BWD_REGISTER={name="Voice Register",object="voice register",proof="command to stay; the repeat",edges={{"south","north","BWD_WHISPER"},{"west","east","BWD_CUSTODY"},{"east","west","BWD_REDACTOR"}}},
-    BWD_REDACTOR={name="Printing Bed",object="printing bed",proof="strip tight to record a",edges={{"south","north","BWD_CLOAK"},{"west","east","BWD_REGISTER"},{"north","south","BWD_SERVICE"}}},
+    BWD_REDACTOR={name="Printing Bed",object="printing bed",proof="strip tight enough to record a pressure impression",edges={{"south","north","BWD_CLOAK"},{"west","east","BWD_REGISTER"},{"north","south","BWD_SERVICE"}}},
     BWD_COUNTERFOIL={name="Counterfoil Cage",object="counterfoil spool",proof="makes the repeat length visible",edges={{"south","north","BWD_CUSTODY"},{"east","west","BWD_SERVICE"}}},
     BWD_SERVICE={name="Service Hatch",object="service speaker",proof="travel down the slot to",edges={{"south","north","BWD_REDACTOR"},{"west","east","BWD_COUNTERFOIL"}}},
 }
@@ -207,7 +207,7 @@ out(w,"pull crew hook","loose blankets")
 for _,step in ipairs({"east","east"}) do choose(w,step) end
 assert(e.HERE==e.BWD_QUILT)
 card(w,"pull quilt frame",false)
-out(w,"pull quilt frame","before tightening")
+out(w,"pull quilt frame","which ones belong together")
 for _,step in ipairs({"west","up","south"}) do choose(w,step) end
 assert(e.HERE==e.BWD_SLEEP)
 out(w,"put clapper in bedding basket","will not fit")
@@ -243,7 +243,7 @@ resolved["blank strip"]=true
 for _,step in ipairs({"north","north","east","north"}) do choose(w,step) end
 assert(e.HERE==e.BWD_REDACTOR)
 card(w,"fit blank strip in printing bed",false)
-out(w,"fit blank strip in printing bed","copper ear trumpet")
+out(w,"fit blank strip in printing bed","You haven't heard the difference yourself yet")
 assert(not e.BWD_SAMPLE_PRINTED and e.INQ(e.BWD_SAMPLE,e.WINNER))
 choose(w,"north","Service Hatch")
 out(w,"use service speaker","nothing to relay")
@@ -296,7 +296,7 @@ for _,cmd in ipairs({"choose storm","take coil","north","put coil in relay","eas
     out(fresh,cmd)
 end
 assert(not fresh.env.BWD_DRAIN_LOW)
-out(fresh,"turn shelter crank","flooded duct swallows it")
+out(fresh,"turn shelter crank","flooded duct swallows the sound")
 assert(not fresh.env.BWD_RIDGE_SENT)
 local n,o=0,0
 for _ in pairs(reached) do n=n+1 end

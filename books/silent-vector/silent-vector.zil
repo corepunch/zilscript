@@ -10,7 +10,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<GLOBAL SNAPSHOT-LAYOUT "silent-vector:dungeon-actions-2">
+<GLOBAL SNAPSHOT-LAYOUT "silent-vector:cradle-door">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">

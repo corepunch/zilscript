@@ -26,8 +26,10 @@
 	<ASSERT "examined wafer stays in the archive" <==? <LOC ,WAFER> ,COLD-ARCHIVE>>
 	<ASSERT-TEXT "physically contained" <CO-RESUME ,CO "examine archive">>
 	<ASSERT-TEXT "PRESERVE seals" <CO-RESUME ,CO "examine console">>
-	<ASSERT-NOT-TEXT "ERASE CONSOLE" <CO-RESUME ,CO "examine console">>
-	<ASSERT-TEXT "Choose PRESERVE or ERASE" <CO-RESUME ,CO "push console">>
+	<ASSERT-TEXT "PRESERVE CONSOLE or ERASE CONSOLE" <CO-RESUME ,CO "examine console">>
+	<ASSERT-TEXT "Choose PRESERVE CONSOLE or ERASE CONSOLE" <CO-RESUME ,CO "push console">>
+	<ASSERT-TEXT "interlock stands open" <CO-RESUME ,CO "south">>
+	<ASSERT "the information describes an open route" <CO-RESUME ,CO "north"> <EQUAL? ,HERE ,CORE>>
 
 	;"Retrieving the wafer withdraws the commitment; storing it again restores it."
 	<ASSERT "take the wafer back" <CO-RESUME ,CO "take wafer" T> <==? <LOC ,WAFER> ,ADVENTURER>>

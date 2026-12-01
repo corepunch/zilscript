@@ -142,7 +142,9 @@
 			(,ISOLATED <TELL " He lets you finish speaking before he says, “Ask me about my daughter again.”">)
 			(,PROOF <TELL " “When the carrier is quiet,” he says, “ask me about my daughter again.”">)
 			(T <TELL " His lips shape the last word of your greeting before you say it.">)>
-		<TELL " The laboratory is west. A pressure interlock seals the cold core to the north." CR>
+		<TELL " The laboratory is west.">
+		<COND (<AND ,PROOF ,ISOLATED> <TELL " The pressure interlock stands open to the cold core north." CR>)
+			(T <TELL " A pressure interlock seals the cold core to the north." CR>)>
 		<RTRUE>)>>
 
 <ROUTINE CORE-F (RARG)
@@ -465,12 +467,12 @@
 	<COND
 		(<VERB? SPIN> <TELL "The keys do not turn. You leave them both untouched; only a deliberate choice will commit the sample." CR>)
 		(<VERB? EXAMINE READ>
-		<TELL "Two final commitments. PRESERVE seals the sample in a blind, unpowered capsule and evacuates the living crew with a prohibition on playback. ERASE degausses the sample, removes the station's powered decoding chain, and evacuates the living crew without it. Preservation commits you to guarded custody: rescuers and investigators will want to play their only specimen, and you will have to keep refusing. Erasure destroys that specimen and the possibility of studying what it became. Both leave a physical warning. Neither erases your implanted memories." CR CR "Before either commitment: independent comparison, examination of the wafer's origin index, Ivo's consent, receive isolation, cooling, the wafer physically in the archive, and the rendezvous beacon armed. Preparation can still be changed. The next successful PRESERVE or ERASE ends the story." CR>)
+		<TELL "Two final commitments. PRESERVE seals the sample in a blind, unpowered capsule and evacuates the living crew with a prohibition on playback. ERASE degausses the sample, removes the station's powered decoding chain, and evacuates the living crew without it. Preservation commits you to guarded custody: rescuers and investigators will want to play their only specimen, and you will have to keep refusing. Erasure destroys that specimen and the possibility of studying what it became. Both leave a physical warning. Neither erases your implanted memories." CR CR "Before either commitment: independent comparison, examination of the wafer's origin index, Ivo's consent, receive isolation, cooling, the wafer physically in the archive, and the rendezvous beacon armed. Preparation can still be changed. Enter PRESERVE CONSOLE or ERASE CONSOLE to commit and end the story." CR>)
 		(<VERB? PRESERVE> <V-PRESERVE> <RTRUE>)
 		(<VERB? ERASE> <V-ERASE> <RTRUE>)
 		(<VERB? RUB> <TELL "The two keys are cold and ridged, PRESERVE on the left, ERASE on the right, far enough apart that no one could press both by accident." CR>)
 		(<VERB? LISTEN> <TELL "A faint electrical whine, steady and patient. It will wait as long as you need." CR>)
-		(<VERB? PUSH TURN> <TELL "These commitments are deliberately distinct. Choose PRESERVE or ERASE after reading the console." CR>)>>
+		(<VERB? PUSH TURN> <TELL "These commitments are deliberately distinct. Choose PRESERVE CONSOLE or ERASE CONSOLE after reading the console." CR>)>>
 <ROUTINE READY-TO-END ()
 	<COND (<NOT <AND <EQUAL? ,HERE ,CORE> <EQUAL? ,PRSO ,CONSOLE>>>
 		<TELL "Only the decision console in the cold core can commit that operation." CR> <RFALSE>)
@@ -531,11 +533,15 @@
 		(<VERB? EXAMINE SEARCH>
            <COND (<FSET? ,DETAIL-BUCKLE ,OPENBIT> <TELL "The open buckle hangs loose against the restraint frame.">)
               (T <TELL "A buckle taps the restraint frame when you shift your weight.">)>
-        <TELL " The frame releases by hand. Its padding is worn in four places where you brace your limbs. There is no second person's impression. The doorway's mechanical interlock depends on the habitat breaker." CR>)
+        <TELL " The frame releases by hand. Its padding is worn in four places where you brace your limbs. There is no second person's impression." CR>)
 		(<VERB? LISTEN> <COND (,POWER <TELL "Nothing now but your own breathing and the habitat fans." CR>) (T <TELL "Click. Click. Click. The sound is mechanical and regular, and still you find yourself counting it like a heartbeat." CR>)>)
 		(<VERB? RUB SMELL> <TELL "The padding is worn smooth and smells of your own sweat and the station's recycled air. Only one body has ever lain here." CR>)
-		(<VERB? OPEN CLOSE> <COND (,POWER <TELL "The interlock is released; the way north is open." CR>)
-			(T <TELL "Reset the breaker first. The pressure interlock is doing its job." CR>)>)>>
+		(<VERB? OPEN CLOSE> <PERFORM ,PRSA ,DETAIL-BUCKLE> <RTRUE>)>>
+<ROUTINE CRADLE-DOOR-F ()
+	<COND (<VERB? THROUGH> <DO-WALK ,P?NORTH> <RTRUE>)
+		(<VERB? EXAMINE SEARCH OPEN CLOSE>
+		<COND (,POWER <TELL "The door stands open to the north. The pressure interlock has released." CR>)
+			(T <TELL "The door is sealed. A mechanical interlock connects it to the habitat breaker." CR>)>)>>
 <ROUTINE RECESSES-F ()
 	<COND (<VERB? RUB> <TELL "The insulation is warm and slightly spongy, pressed hard at the edges of each shape where tools have been pushed home." CR>)
 		(<VERB? SMELL> <TELL "Oil, rubber and warm dust." CR>)

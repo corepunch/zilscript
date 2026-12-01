@@ -79,6 +79,8 @@ assert(walk.env.REG_READ)
 has(walk, "restore", "Ok")
 assert(not walk.env.REG_READ, "restore rewinds the register reading")
 has(walk, "south", "hearing chamber")
+has(walk, "hint", "The crate lost weight at a specific time")
+has(walk, "hint", "weigh room")
 has(walk, "hint", "Compare the scale")
 -- Collect WHO, then WHERE, then WHEN. Early accusations should not become
 -- available, and the best-grounded finding still works after a wrong tab.

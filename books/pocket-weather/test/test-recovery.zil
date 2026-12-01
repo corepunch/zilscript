@@ -20,11 +20,16 @@
  <CO-RESUME ,CO "turn vane">
  <ASSERT-TEXT "Hint 1 of 3" <CO-RESUME ,CO "hint">>
  <CO-RESUME ,CO "down"> <CO-RESUME ,CO "north">
+ <ASSERT-TEXT "Listen at the whisper arch" <CO-RESUME ,CO "help">>
+ <ASSERT-TEXT "laundry apron has soft ribbon" <CO-RESUME ,CO "hints">>
+ <ASSERT "looking for help does not solve the chime" <NOT <IN? ,RIBBON ,CHIME>>>
  <ASSERT-TEXT "ribbon can pad" <CO-RESUME ,CO "tie chime to spoon">>
  <ASSERT "wrong tie tool changes nothing" <NOT <IN? ,RIBBON ,CHIME>>>
  <CO-RESUME ,CO "tie chime to ribbon"> <ASSERT "symmetric menu tie works" <IN? ,RIBBON ,CHIME>>
  <CO-RESUME ,CO "untie chime"> <ASSERT "untie returns real ribbon" <HELD? ,RIBBON>>
- <CO-RESUME ,CO "tie ribbon to chime"> <CO-RESUME ,CO "east">
+ <ASSERT-TEXT "CLANG becomes tok" <CO-RESUME ,CO "tie cloth around clapper">>
+ <ASSERT "natural padding command attaches the actual ribbon" <IN? ,RIBBON ,CHIME>>
+ <CO-RESUME ,CO "east">
  <ASSERT-TEXT "Listen to Nimbus first" <CO-RESUME ,CO "tell cloud about promise">>
  <CO-RESUME ,CO "listen to cloud">
  <ASSERT-TEXT "old report" <CO-RESUME ,CO "tell cloud about promise">>
@@ -44,9 +49,15 @@
  <CO-RESUME ,CO "east"> <CO-RESUME ,CO "north"> <CO-RESUME ,CO "east">
  <CO-RESUME ,CO "dig gutter with spoon"> <CO-RESUME ,CO "west"> <CO-RESUME ,CO "north"> <CO-RESUME ,CO "east">
  <CO-RESUME ,CO "show report to cloud"> <CO-RESUME ,CO "show flower to cloud">
- <CO-RESUME ,CO "ask cloud about pause"> <CO-RESUME ,CO "tell cloud about promise">
+ <CO-RESUME ,CO "talk to cloud about pause"> <CO-RESUME ,CO "tell cloud about promise">
+ <ASSERT "the natural dialogue form learns the pause" ,PAUSE-KNOWN>
  <CO-RESUME ,CO "west"> <CO-RESUME ,CO "untie chime"> <CO-RESUME ,CO "south">
  <ASSERT-TEXT "still be good at rain" <CO-RESUME ,CO "listen to cloud">>
- <CO-RESUME ,CO "south"> <CO-RESUME ,CO "write card"> <CO-RESUME ,CO "give card to mica">
+ <CO-RESUME ,CO "south">
+ <ASSERT-TEXT "when it’s on the card" <CO-RESUME ,CO "talk to mica">>
+ <ASSERT-TEXT "PAUSE WHEN ANYONE ASKS" <CO-RESUME ,CO "write on card">>
+ <ASSERT-TEXT "The card already says" <CO-RESUME ,CO "write promise">>
+ <ASSERT-TEXT "Let me read" <CO-RESUME ,CO "talk to mica">>
+ <CO-RESUME ,CO "give card to mica">
  <CO-RESUME ,CO "east"> <CO-RESUME ,CO "put card in slot"> <CO-RESUME ,CO "west"> <CO-RESUME ,CO "north">
  <ASSERT-TEXT "one excellent puddle" <CO-RESUME ,CO "shower cloud">>>

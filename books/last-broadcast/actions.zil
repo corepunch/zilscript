@@ -757,10 +757,10 @@
 <ROUTINE V-HINTS ()
  <COND (<NOT ,LB-CLOCK>
         <SHOW-HINT 1
-           "The office has a clock you have not read yet."
+           "The stopped office clock may be recording a different event."
            "The generator room has a voltage chart."
            "Compare the chart with the office clock to date the power fault."
-           "EXAMINE CHART in the generator room; COMPARE CHART WITH CLOCK in the office.">)
+           "TAKE CHART in the generator room; COMPARE CHART WITH CLOCK in the office.">)
        (<NOT ,LB-SOUND>
         <SHOW-HINT 2
            "The appeal is six minutes you heard but have not examined."
@@ -849,7 +849,9 @@
 		(<VERB? SHOW> <LB-SHOW>)
 		(<VERB? SMELL> <TELL "Faintly of lacquer, and of the cardboard of its sleeve." CR> <RTRUE>)
 		(<VERB? RUB> <TELL "You hold it by the edge, as any engineer would. A thumb on the groove would leave a print for the needle to play." CR> <RTRUE>)
-		(<VERB? LISTEN> <TELL "Held to your ear, the groove is silent. It needs a needle and a turntable." CR> <RTRUE>)
+		(<VERB? LISTEN>
+			<COND (<IN? ,LB-DISC ,LB-PLAYER> <LB-PLAY>)
+				(T <TELL "The groove is silent. It needs a needle and a turntable." CR> <RTRUE>)>)
 		(<VERB? SHAKE> <TELL "You do not shake sixteen inches of lacquer. It would crack like ice on a pond." CR> <RTRUE>)>>
 <ROUTINE LB-WORKBENCH-F ()
 	<COND (<VERB? EXAMINE SEARCH>

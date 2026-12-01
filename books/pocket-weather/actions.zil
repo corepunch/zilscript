@@ -1,11 +1,15 @@
 <SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
 <SYNTAX HINT = V-WEATHER-HINT>
+<SYNONYM HINT HINTS HELP>
 <SYNTAX TURN OBJECT = V-SPIN>
+<SYNTAX TIE OBJECT AROUND OBJECT = V-TIE>
 <SYNTAX WRAP OBJECT AROUND OBJECT = V-TIE>
 <SYNTAX STEAM OBJECT OVER OBJECT = V-STEAM>
 <SYNTAX CLEAR OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
 <SYNTAX SCOOP OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
 <SYNTAX WRITE OBJECT = V-WRITE>
+<SYNTAX WRITE ON OBJECT = V-WRITE>
+<SYNTAX TALK TO OBJECT (FIND ACTORBIT) (IN-ROOM) ABOUT OBJECT = V-TELL>
 <SYNTAX CHOOSE OBJECT = V-CHOOSE-RAIN>
 <SYNTAX DRIZZLE OBJECT = V-DRIZZLE>
 <SYNTAX SHOWER OBJECT = V-SHOWER>
@@ -479,6 +483,8 @@
 	 (T <TELL " “Bring me the written card when you have agreed.”" CR>)>)
 	 (,PUBLISHED <TELL "“The old forecast ordered rain over the parade,” Mica says. “The new one asks first. Nimbus is waiting for you on the terrace.”" CR>)
 	 (,CARD-APPROVED <TELL "“The old forecast ordered rain over the parade,” Mica says. “Yours is approved. Put the card in the broadcast slot east of the post.”" CR>)
+	 (,CARD-WRITTEN <TELL "Mica puts her seal on the desk. “Let me read what you and Nimbus agreed.”" CR>)
+	 (,AGREED <TELL "Mica puts her seal on the desk. “I’ll read the promise when it’s on the card.”" CR>)
 	 (T <TELL "“The forecast says continuous rain over the parade,” Mica begins. Then: “But observations come first. If the forecast is wrong, we change the forecast.”" CR>)>)
 	 (<AND <VERB? GIVE SHOW> <EQUAL? ,PRSI ,MICA>>
 	 <COND (<AND <NOT <EQUAL? ,PRSO ,CARD>> ,CARD-APPROVED> <TELL "Mica looks carefully. “Thank you. I should have looked this carefully yesterday.”" CR>)
@@ -530,8 +536,10 @@
     <CRLF>
     <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 20> 1>> "." CR>
     ,SCORE>
-<ROUTINE V-WEATHER-HINT ("AUX" STAGE)
-	<SET STAGE <COND (<NOT ,WIND-KNOWN> 1) (<NOT ,GUTTER-READY> 2) (<NOT ,REPORT-READ> 3) (<AND <NOT ,AGREED> <NOT <IN? ,RIBBON ,CHIME>>> 4) (<NOT ,LISTENED> 5) (<NOT ,APOLOGY> 6) (<NOT ,PAUSE-KNOWN> 7) (<NOT ,AGREED> 8) (<NOT ,CARD-WRITTEN> 9) (<NOT ,CARD-APPROVED> 10) (<NOT ,PUBLISHED> 11) (T 12)>>
+<ROUTINE V-WEATHER-HINT ("AUX" STAGE NEED-PADDING)
+	<SET NEED-PADDING <AND <NOT ,AGREED> <NOT <IN? ,RIBBON ,CHIME>>>>
+	<SET STAGE <COND (<AND .NEED-PADDING <EQUAL? ,HERE ,ARCH ,HOLLOW>> 4)
+		(<NOT ,WIND-KNOWN> 1) (<NOT ,GUTTER-READY> 2) (<NOT ,REPORT-READ> 3) (.NEED-PADDING 4) (<NOT ,LISTENED> 5) (<NOT ,APOLOGY> 6) (<NOT ,PAUSE-KNOWN> 7) (<NOT ,AGREED> 8) (<NOT ,CARD-WRITTEN> 9) (<NOT ,CARD-APPROVED> 10) (<NOT ,PUBLISHED> 11) (T 12)>>
 	<COND (<NOT <EQUAL? .STAGE ,HINT-STAGE>> <SETG HINT-STAGE .STAGE> <SETG HINT-LEVEL 0>)>
 	<COND (<L? ,HINT-LEVEL 3> <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>
 	<TELL "Hint " N ,HINT-LEVEL " of 3: ">
@@ -550,7 +558,10 @@
 	 (<EQUAL? .STAGE 12> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "What size of rain would you and Nimbus like?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus waits on the terrace. Both choices keep " THE ,PAUSE ,PERIOD>) (T <TELL "DRIZZLE CLOUD or SHOWER CLOUD." CR>)>)
 	>>
 <ROUTINE V-STEAM () <TELL "Warm damp air is useful for a stubborn paper fold, not for that." CR>>
-<ROUTINE V-WRITE () <TELL "Write your weather card once you and Nimbus have agreed." CR>>
+<ROUTINE V-WRITE ()
+	<COND (<EQUAL? ,PRSO ,PROMISE> <PERFORM ,V?WRITE ,CARD> <RTRUE>)
+		(,AGREED <TELL "The weather card is for the new forecast." CR>)
+		(T <TELL "Write your weather card once you and Nimbus have agreed." CR>)>>
 <ROUTINE V-CHOOSE-RAIN ()
 	<COND (<AND <IN? ,CLOUD ,HERE> <EQUAL? ,PRSO ,LIGHT-DRIZZLE ,PUDDLE-SHOWER>>
 	       <RAIN-ENDING <EQUAL? ,PRSO ,PUDDLE-SHOWER>>)

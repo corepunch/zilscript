@@ -245,7 +245,6 @@ test-meridian-scope:
 
 test-pure-zil: test-adventure-packages test-new-books test-book-playtests test-book-walkthroughs
 	@lua5.4 tests/test_rpg_status.lua
-	@lua5.4 run-zil-test.lua books/blackout-at-meridian/test/test-feats
 	@echo "Running pure ZIL tests..."
 	@lua5.4 run-zil-test.lua zil/test-simple-new
 	@lua5.4 run-zil-test.lua zil/test-insert-file

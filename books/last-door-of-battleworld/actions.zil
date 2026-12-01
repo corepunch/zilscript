@@ -700,8 +700,10 @@
               (T <TELL "The receiving gate is already closed." CR>)>)
        (<VERB? OPEN MOVE PUSH USE>
         <COND (,BW-EVAC-ROUTE <TELL "The receiving gate is open. The families are waiting under cover." CR>)
-              (<OR <NOT ,BW-MUSTER-ROUTE> <NOT <EQUAL? ,BW-MUSTER-ROUTE ,BW-SIGNAL-ROUTE>>>
+              (<NOT ,BW-MUSTER-ROUTE>
                <TELL "The gate is heavy and cold. Not everyone is accounted for yet." CR>)
+              (<NOT <EQUAL? ,BW-MUSTER-ROUTE ,BW-SIGNAL-ROUTE>>
+               <TELL "The gate stays shut. The names on the muster roll are for a different route than the one the gatehouse is signaling." CR>)
               (T <SETG BW-EVAC-ROUTE ,BW-MUSTER-ROUTE>
                  <FSET ,BWX-RECEIVING-GATE ,OPENBIT>
                  <COND (<EQUAL? ,BW-EVAC-ROUTE 1>

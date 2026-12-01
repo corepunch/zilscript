@@ -8,7 +8,7 @@ end
 w:play({"east", "take spool", "west", "west", "down"})
 sees("examine wooden cylinder", "Behind the bars")
 sees("take cylinder", "can't reach")
-sees("open transfer grille", "winch side")
+sees("open transfer grille", "other side of the shaft")
 assert(e.INQ(e.MS_RUN_CYLINDER, e.MS_TRANSFER_GRILLE))
 w:play({"east"})
 sees("turn hand winch", "ticks over the first joint")

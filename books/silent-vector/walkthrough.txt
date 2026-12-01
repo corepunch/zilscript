@@ -435,12 +435,12 @@ warning. Neither erases your implanted memories.
 
 Before either commitment: independent comparison, examination of the wafer's origin
 index, Ivo's consent, receive isolation, cooling, the wafer physically in the archive,
-and the rendezvous beacon armed. Preparation can still be changed. The next successful
-PRESERVE or ERASE ends the story.
+and the rendezvous beacon armed. Preparation can still be changed. Enter PRESERVE
+CONSOLE or ERASE CONSOLE to commit and end the story.
 
 > push decision console
-These commitments are deliberately distinct. Choose PRESERVE or ERASE after reading
-the console.
+These commitments are deliberately distinct. Choose PRESERVE CONSOLE or ERASE CONSOLE
+after reading the console.
 
 > preserve decision console
 No commitment is made. Arm the rendezvous beacon in the launch cupola.
