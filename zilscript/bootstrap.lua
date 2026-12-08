@@ -438,7 +438,7 @@ local function add_exits(room)
 			local dest_room = GETB(pp, REXIT)
 			local desc = GETP(dest_room, PQDESC)
 			if not FSETQ(dest_room, ONBIT) then
-				desc = desc .. " (pitch black)"
+				desc = desc .. (BOOK_LANGUAGE == "de" and " (stockdunkel)" or " (pitch black)")
 			end
 			table.insert(exits, {d, desc, true, dest_room})
 		elseif size == NEXIT then
@@ -610,11 +610,21 @@ local FALLBACK_TEXT = {
 	commands = { EXAMINE = "examine", READ = "read", OPEN = "open", TAKE = "take" },
 	climbTo = "Climb to ", climbBack = "Climb back to ", downTo = "Down to ", downBack = "Climb back down to ",
 	walkTo = "Walk to ", walkBack = "Walk back to ",
-	directions = {},
+}
+
+local GERMAN_FALLBACK_TEXT = {
+	labels = { EXAMINE = "%s untersuchen", READ = "%s lesen", OPEN = "%s öffnen", TAKE = "%s nehmen" },
+	commands = { EXAMINE = "untersuche", READ = "lies", OPEN = "öffne", TAKE = "nimm" },
+	climbTo = "Hinauf: ", climbBack = "Wieder hinauf: ", downTo = "Hinunter: ", downBack = "Wieder hinunter: ",
+	walkTo = "Weiter: ", walkBack = "Zurück: ",
+	directions = { north = "norden", south = "süden", east = "osten", west = "westen",
+		ne = "nordosten", nw = "nordwesten", se = "südosten", sw = "südwesten",
+		up = "hinauf", down = "hinab", ["in"] = "hinein", out = "hinaus" },
 }
 
 local function companion_fallback_choices()
-	local say = FALLBACK_TEXT
+	local german = BOOK_LANGUAGE == "de"
+	local say = german and GERMAN_FALLBACK_TEXT or FALLBACK_TEXT
 	if not HERE or not FIRSTQ or not GETP then return end
 
 	local direct = {}
@@ -683,7 +693,7 @@ local function companion_fallback_choices()
 			local id = "fallback.item." .. companion_slug(item_name) .. "." .. selected_verb:lower()
 			CHOICE(
 				id,
-				string.format(verb_labels[selected_verb], item_name),
+				string.format(verb_labels[selected_verb], german and item or item_name),
 				say.commands[selected_verb] .. " " .. item_name,
 				(selected_verb == "READ" or selected_verb == "EXAMINE")
 					and CHOICE_INVESTIGATE or CHOICE_INTERACT,
@@ -712,7 +722,7 @@ local function companion_fallback_choices()
 			CHOICE(
 				"fallback.exit." .. companion_slug(dir_lower),
 				label,
-				dir_lower,
+				(german and say.directions[dir_lower]) or dir_lower,
 				CHOICE_RETURN,
 				30
 			)
@@ -820,7 +830,9 @@ local function companion_route_select(id)
 end
 
 local function dictionary_key(word)
-	return Text.lower(word):sub(1, 6)
+	local lower = Text.lower(word)
+	local stop = utf8.len(lower) and utf8.offset(lower, 7)
+	return stop and lower:sub(1, stop - 1) or lower
 end
 
 local function encode_fptr(n)
@@ -1093,14 +1105,14 @@ end
 function VOC_EXACT(word, target)
 	local target_key = dictionary_key(tostring(target))
 	local target_word = cache.words[target_key]
-	cache.exact_words[tostring(word):lower()] = target_key
+	cache.exact_words[Text.lower(tostring(word))] = target_key
 	return target_word or 0
 end
 
 function VOC_EXACT_FIRST(word, target)
 	local target_key = dictionary_key(tostring(target))
 	local target_word = cache.words[target_key]
-	cache.exact_words[tostring(word):lower()] = { target = target_key, first = true }
+	cache.exact_words[Text.lower(tostring(word))] = { target = target_key, first = true }
 	return target_word or 0
 end
 

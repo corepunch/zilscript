@@ -39,6 +39,7 @@ help:
 	@echo "  test-limehouse-walkthrough - Run Limehouse golden-path LLM test"
 	@echo "  test-wondertown-descriptions - Run Wondertown rendered description regressions"
 	@echo "  test-book-walkthroughs - Run story walkthroughs and companion tests"
+	@echo "  test-german-walkthroughs - Run German parser, story and companion regressions"
 	@echo "  test-meridian-scope - Check room and item coverage in Blackout at Meridian"
 	@echo "  lint-zil          - Check vocabulary and command responses"
 	@echo ""
@@ -74,7 +75,7 @@ test-unit:
 	@echo "Running unit tests..."
 	lua tests/run_all.lua
 
-test-integration: test-adventure-packages test-new-books test-zork1 test-zork2 test-game-startup test-parser test-horror-all test-limehouse-walkthrough test-wondertown-descriptions test-book-playtests test-book-walkthroughs
+test-integration: test-adventure-packages test-new-books test-zork1 test-zork2 test-game-startup test-parser test-horror-all test-limehouse-walkthrough test-wondertown-descriptions test-book-playtests test-book-walkthroughs test-german-walkthroughs
 	@echo "All integration tests completed!"
 
 test-zork1:
@@ -222,7 +223,7 @@ test-book-playtests: test-object-interactions
 		lua5.4 "$$test"; \
 	done
 
-.PHONY: test-catalog-look test-book-walkthroughs
+.PHONY: test-catalog-look test-book-walkthroughs test-german-walkthroughs
 test-catalog-look:
 	@lua5.4 tests/test_catalog_look.lua $(BOOK_DIRS)
 
@@ -237,6 +238,12 @@ test-book-walkthroughs: test-catalog-look
 		lua5.4 run-zil-test.lua "$${test%.zil}"; \
 	done
 	@set -e; for test in books/*/test/test_walkthrough_*.lua; do \
+		lua5.4 "$$test"; \
+	done
+
+test-german-walkthroughs:
+	@lua5.4 tests/test_parser_german.lua
+	@set -e; for test in books-de/*/test/test_*.lua; do \
 		lua5.4 "$$test"; \
 	done
 

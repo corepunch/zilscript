@@ -1,0 +1,70 @@
+local Walk = require("tests.story_walk")
+local module = "books-de.silent-vector.silent-vector"
+local menu, typed = Walk.new(module, 97), Walk.new(module, 97)
+local flags = { "SV_SHUTTER_CLOSED", "SV_EQUALIZED", "SV_TREADWAY_OPEN", "PROOF", "TERMINATED", "ISOLATED", "EVAC" }
+
+local function lookup(walk, id)
+	local query = walk.env.COMPANION_QUERY()
+	assert(query.ok, query.error)
+	for _, candidate in ipairs(query.choices) do if candidate.id == id then return candidate end end
+end
+
+local function step(id, expectedRoom)
+	local choice = assert(lookup(menu, id), "missing choice " .. id)
+	local selected = menu.env.COMPANION_SELECT(choice.id)
+	assert(selected.ok, id)
+	local actual, expected = menu.game:resume(selected.command), typed.game:resume(selected.command)
+	assert(actual == expected, id .. " differs from typed play:\n" .. actual .. "\n" .. expected)
+	for _, flag in ipairs(flags) do assert(menu.env[flag] == typed.env[flag], id .. " differs at " .. flag) end
+	assert(menu.env.HERE == typed.env.HERE, id .. " reached a different room")
+	if expectedRoom then assert(menu.env.HERE == menu.env[expectedRoom], id .. " did not reach " .. expectedRoom) end
+	for _, errorText in ipairs({ "Ich kenne dieses Wort", "Was meinst du:",
+		"Hier kannst du nichts davon sehen:", "Was möchtest du" }) do
+		assert(not actual:find(errorText, 1, true), id .. " [" .. selected.command .. "]: " .. actual)
+	end
+end
+
+step("sv.cradle.reset")
+step("sv.cradle.hub", "HUB")
+step("sv.hub.service", "SERVICE")
+step("sv.service.anter", "VX_ANTER")
+step("sv.pressure.anter.grille")
+step("sv.pressure.anter.down", "SV_MANOMETER")
+step("sv.pressure.gauge.read")
+step("sv.pressure.gauge.east", "SV_BLISTER")
+step("sv.pressure.blister.rail")
+step("sv.pressure.blister.north", "SV_GLASS")
+step("sv.pressure.glass.listen")
+step("sv.pressure.glass.south", "SV_BLISTER")
+step("sv.pressure.blister.west", "SV_MANOMETER")
+step("sv.pressure.gauge.west", "SV_RELIEF")
+assert(not lookup(menu, "sv.pressure.relief.equalize"), "open return must not offer equalization")
+step("sv.pressure.relief.close")
+assert(menu.env.SV_SHUTTER_CLOSED and not menu.env.SV_EQUALIZED)
+step("sv.pressure.relief.down", "SV_CATCH")
+step("sv.pressure.catch.listen")
+step("sv.pressure.catch.up", "SV_RELIEF")
+step("sv.pressure.relief.equalize")
+assert(menu.env.SV_EQUALIZED)
+step("sv.pressure.relief.north", "SV_LANDING")
+assert(not lookup(menu, "sv.pressure.landing.north"), "upright treadway must not offer passage")
+step("sv.pressure.landing.lower")
+assert(menu.env.SV_TREADWAY_OPEN)
+step("sv.pressure.landing.north", "SV_TREADWAY")
+step("sv.pressure.treadway.touch")
+step("sv.pressure.treadway.north", "SV_WARD_LOCK")
+step("sv.pressure.ward.contact")
+step("sv.pressure.ward.raise")
+assert(not menu.env.SV_TREADWAY_OPEN and menu.env.SV_EQUALIZED)
+step("sv.pressure.ward.lower")
+assert(menu.env.SV_TREADWAY_OPEN)
+step("sv.pressure.ward.south", "SV_TREADWAY")
+step("sv.pressure.treadway.south", "SV_LANDING")
+step("sv.pressure.landing.raise")
+step("sv.pressure.landing.south", "SV_RELIEF")
+step("sv.pressure.relief.open")
+assert(not menu.env.SV_TREADWAY_OPEN and not menu.env.SV_EQUALIZED and not menu.env.SV_SHUTTER_CLOSED)
+assert(not menu.env.PROOF and not menu.env.TERMINATED and not menu.env.ISOLATED and not menu.env.EVAC)
+step("sv.pressure.relief.east", "SV_MANOMETER")
+step("sv.pressure.gauge.read")
+print("ok - German pressure choices equalize, cross, reverse and match typed play")

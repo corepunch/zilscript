@@ -114,7 +114,7 @@ local function paragraphsOf(text)
 end
 
 local function isBanner(paragraph)
-	local release = paragraph:match("\nRelease ([^\n]+)$")
+	local release = paragraph:match("\nRelease ([^\n]+)$") or paragraph:match("\nAusgabe ([^\n]+)$")
 	return release and (release:match("^%d+$") or release:match("^%d+ / Serial"))
 end
 

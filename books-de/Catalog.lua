@@ -1,0 +1,42 @@
+local Library = require("apps.adventure-arena.Library")
+
+-- Register a story after its German prose, vocabulary and playtests are ready.
+return {
+	{
+		id = Library.storyId("de", "silent-vector"),
+		featuredOrder = 3,
+		statusLine = "moves",
+		collection = "Arena-Originale",
+		difficulty = "Anspruchsvoll",
+		title = "Der stille Vektor",
+		shortDescription = "Vier Menschen gehören zur Besatzung. Alle erinnern sich an eine fünfte Person.",
+		description = "Du bist für die Technik der Forschungsstation Asterion zuständig. Von einer fernen Relaisstation ist ein Signal zurückgekehrt. Seitdem erinnert sich die Besatzung an jemanden, für den sich in den Stationsaufzeichnungen kein einziger Eintrag findet.\n\nStelle die Kühlung wieder her, vergleiche unabhängige Aufzeichnungen und entscheide, wie du die Besatzung nach Hause bringst und was mit dem Signal geschehen soll. Ein Science-Fiction-Horrorrätsel mit zwei Enden und optionalen Hinweisen. Die Geschichte handelt unter anderem von Trauer und ungewollten Erinnerungen.",
+		author = "Studio Null",
+		year = 2026,
+		rating = 0,
+		reviewCount = 0,
+		reviews = {},
+		startFile = "silent-vector.zil",
+		genre = "Science-Fiction-Horror",
+		categories = { "Science-Fiction", "Horror" },
+		cover = "apps/adventure-arena/zilscript/books-de/silent-vector/cover.jpg",
+	},
+	{
+		id = Library.storyId("de", "house-of-the-ebb"),
+		featuredOrder = 6,
+		statusLine = "moves",
+		collection = "Arena-Originale",
+		difficulty = "Mittel",
+		title = "Das Haus der Ebbe",
+		shortDescription = "Ein leerer Liegeplatz. Ein Bruder, der nicht hier sein dürfte.",
+		description = "Zusammen mit deinem Bruder Kit kehrst du in ein verriegeltes Gezeitenhaus zurück. Der Fährmann führte dort einst ein Verzeichnis der Vermissten. Ein vertrautes Erinnerungsstück, ein abgeänderter Eintrag und eine Laterne mit einer unmöglichen Einstellung führen euch zu einer Nachtwache. Soll das Ufer davon erfahren? Eine kurze übernatürliche Geschichte mit zwei Enden. Du bestimmst das Tempo.",
+		author = "Studio Null",
+		year = 2026,
+		rating = 0,
+		reviewCount = 0,
+		reviews = {},
+		startFile = "house-of-the-ebb.zil",
+		genre = "Übernatürliche Spannung",
+		cover = "apps/adventure-arena/zilscript/books-de/house-of-the-ebb/cover.jpg",
+	},
+}

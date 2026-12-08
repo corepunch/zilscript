@@ -1,0 +1,1008 @@
+<DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
+<ROOM CRADLE (IN ROOMS) (DESC "Schlafkoje") (ACTION CRADLE-F)
+	(NORTH PER CRADLE-NORTH) (FLAGS RLANDBIT ONBIT)>
+<OBJECT BREAKER
+	(INTERACTIONS "") (IN CRADLE) (DESC "Schutzschalter") (SYNONYM BREAKER SWITCH RESET HOUSING PRESSURE SCHALTER SCHUTZSCHALTER) (ADJECTIVE HABITAT PRESSURE MECHANICAL TRIPPED BROAD AUSGELÖST AUSGELOEST MECHANISCH)
+	(FLAGS NDESCBIT) (ACTION BREAKER-F)>
+
+<ROOM HUB (IN ROOMS) (DESC "Wohnsektion")
+ (NE TO VX-LATTICE)
+	(ACTION HUB-F)
+	(GLOBAL LADDER)
+	(SOUTH TO CRADLE)
+	(WEST TO WORKSHOP)
+	(EAST TO GALLEY)
+	(NORTH TO CLINIC)
+	(DOWN TO SERVICE)
+	(UP TO LAUNCH)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM WORKSHOP (IN ROOMS) (DESC "Werkzeugwerkstatt")
+	(LDESC "Eine Protokollkarte hängt über den Werkzeugmulden in der warmen Isolierung. Im Osten geht es zurück zur Wohnsektion.")
+	(EAST TO HUB)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM GALLEY (IN ROOMS) (DESC "Messe")
+ (SOUTH TO VX-ROOTS)
+	(ACTION GALLEY-F)
+	(WEST TO HUB)
+	(EAST TO RECORDS)
+	(GLOBAL TOPIC-SIGNAL TOPIC-CREW TOPIC-DAUGHTER)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM RECORDS (IN ROOMS) (ACTION RECORDS-LOOK) (DESC "Physisches Archiv")
+ (NORTH TO VX-OBS)
+	(WEST TO GALLEY)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM CLINIC (IN ROOMS) (DESC "Krankenstation")
+ (EAST TO VX-BED)
+	(ACTION CLINIC-F)
+	(WEST TO SV-WARD-LOCK)
+	(SOUTH TO HUB)
+	(NORTH TO LAB)
+	(GLOBAL TOPIC-SIGNAL TOPIC-CREW TOPIC-DAUGHTER)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM LAB (IN ROOMS) (DESC "Vergleichslabor")
+	(ACTION LAB-F)
+	(SOUTH TO CLINIC)
+	(EAST TO QUARANTINE)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM SERVICE (IN ROOMS) (DESC "Versorgungsgang")
+ (NORTH TO VX-ANTER)
+	(LDESC "Ein Luftzug lässt das Gitter im Versorgungsgang klappern. Eine Leiter führt hinauf zur Wohnsektion. Im Westen liegt der Kühlmittelschacht, im Osten das Empfangsrelais. Ein Kriechgang führt nach Norden zum Luftkammervorraum.")
+	(WEST TO COOLANT)
+	(EAST TO RELAY)
+	(UP TO HUB)
+	(GLOBAL LADDER SPINE-PIPES)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM COOLANT (IN ROOMS) (DESC "Kühlmittelschacht")
+	(ACTION COOLANT-F)
+	(EAST TO SERVICE)
+	(GLOBAL SPINE-PIPES)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM RELAY (IN ROOMS) (DESC "Empfangsrelais")
+ (EAST TO VX-STUTTER)
+	(ACTION RELAY-F)
+	(WEST TO SERVICE)
+	(NORTH TO RECEPTION)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM RECEPTION (IN ROOMS) (DESC "Empfangstresor")
+	(ACTION RECEPTION-F)
+	(SOUTH TO RELAY)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM QUARANTINE (IN ROOMS) (DESC "Abgeschirmte Quarantäne")
+	(ACTION QUARANTINE-F)
+	(WEST TO LAB)
+	(NORTH PER CORE-NORTH)
+	(GLOBAL TOPIC-SIGNAL TOPIC-CREW TOPIC-DAUGHTER)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM CORE (IN ROOMS) (DESC "Kältekern")
+	(ACTION CORE-F)
+	(SOUTH TO QUARANTINE)
+	(FLAGS RLANDBIT ONBIT)>
+
+<ROOM LAUNCH (IN ROOMS) (DESC "Startkuppel")
+ (UP TO VX-WIND)
+	(ACTION LAUNCH-F)
+	(DOWN TO HUB)
+	(GLOBAL TOPIC-SIGNAL TOPIC-CREW TOPIC-DAUGHTER LADDER)
+	(FLAGS RLANDBIT ONBIT)>
+
+<OBJECT COPPER-STRIP
+	(IN HUB) (DESC "Kupferstreifen")
+	(SYNONYM RAIL COPPER STRIP MARK MARKS KUPFERSTREIFEN STREIFEN LEISTE) (ADJECTIVE COPPER BARE WORN FOUR FINGER KUPFER KUPFERN KUPFERNER ABGENUTZT)
+	(INTERACTIONS "") (FLAGS NDESCBIT)
+	(ACTION COPPER-STRIP-F)>
+
+<OBJECT WRENCH
+	(INTERACTIONS "PUT:COLD-ARCHIVE") (IN WORKSHOP) (DESC "Drehmomentschlüssel")
+	(SYNONYM WRENCH DRIVER GRIP SPANNER SCHLÜSSEL SCHLUESSEL DREHMOMENTSCHLÜSSEL DREHMOMENTSCHLUESSEL) (ADJECTIVE TORQUE CALIBRATED WORN SQUARE KALIBRIERT KALIBRIERTER)
+	(FLAGS NDESCBIT TAKEBIT TOOLBIT) (ACTION WRENCH-F)
+	(LDESC "Ein Drehmomentschlüssel liegt hier.")>
+
+<OBJECT SPOOL
+	(INTERACTIONS "FIT:BUS;PUT:BUS") (IN WORKSHOP) (DESC "Nullspule")
+	(SYNONYM SPOOL TERMINATOR SPULE NULLSPULE) (ADJECTIVE NULL PASSIVE MATCHED PASSIV)
+	(FLAGS NDESCBIT TAKEBIT) (ACTION SPOOL-F)
+	(LDESC "Eine Nullspule liegt hier.")>
+
+<OBJECT SPINE-GRILLE
+	(IN SERVICE) (DESC "Lüftungsgitter")
+	(SYNONYM GRILLE VENT GRATE DRAUGHT DRAFT LÜFTUNGSGITTER LUEFTUNGSGITTER GITTER) (ADJECTIVE VENTILATION METAL METALL)
+	(INTERACTIONS "") (FLAGS NDESCBIT)
+	(TEXT "Eine Schraube hat sich losgerüttelt. Ein schmaler Folienstreifen, der am Gitter befestigt ist, hebt sich im Luftzug zum Wohnbereich darüber.")
+	(ACTION GRILLE-F)>
+
+<OBJECT SHEARS
+	(INTERACTIONS "") (IN CLINIC) (DESC "Keramikschere")
+	(SYNONYM SHEARS CUTTER BLADES EDGES PAIR SHEAR SCISSORS SCHERE KERAMIKSCHERE) (ADJECTIVE CERAMIC NONCONDUCTIVE STERILE KERAMIK KERAMISCHE)
+	(FLAGS NDESCBIT TAKEBIT TOOLBIT WEAPONBIT) (ACTION SHEARS-F)
+	(LDESC "Eine Keramikschere liegt hier.")>
+
+<OBJECT PROTOCOL
+	(INTERACTIONS "") (IN WORKSHOP) (DESC "Protokollkarte")
+	(SYNONYM CARD PROTOCOL INSTRUCTIONS PROCEDURE PROTOKOLLKARTE PROTOKOLL KARTE)
+	(ADJECTIVE PROTOCOL ISOLATION)
+	(FLAGS NDESCBIT READBIT) (ACTION PROTOCOL-F)>
+
+<OBJECT PORTRAIT
+	(INTERACTIONS "") (IN GALLEY) (DESC "Tropfenporträt")
+	(SYNONYM PORTRAIT PICTURE PHOTOGRAPH PHOTO FIELD TROPFENPORTRÄT TROPFENPORTRAET PORTRÄT PORTRAET BILD FOTO) (ADJECTIVE DROPLET FAMILY CLEAR CHILD)
+	(FLAGS NDESCBIT) (ACTION PORTRAIT-F)>
+
+<OBJECT RECORDER
+	(INTERACTIONS "") (IN RECORDS) (DESC "Spurenrekorder")
+	(SYNONYM RECORDER DRUM LID FOOTFALL FOOTSTEPS FEET REKORDER SPURENREKORDER) (ADJECTIVE WITNESS PHYSICAL SEALED MECHANICAL DISCONNECTED EXPOSED MECHANISCH MECHANISCHER)
+	(FLAGS NDESCBIT CONTBIT SEARCHBIT) (ACTION RECORDER-F)
+	(CAPACITY 30)>
+
+<OBJECT STRIP
+	(INTERACTIONS "COMPARE:COMPARATOR,PUMP;SHOW:MARA,IVO,SENN;PUT:RECORDER,COLD-ARCHIVE") (IN RECORDER) (DESC "Zeugenstreifen")
+	(SYNONYM STRIP FOIL REFERENCE TRACE TRACES HANDSTAMP STREIFEN FOLIE ZEUGENSTREIFEN) (ADJECTIVE WITNESS PHYSICAL FOIL MEASURED ORIGINAL OPTICAL PHYSISCH PHYSISCHER OPTISCH)
+	(FLAGS TAKEBIT READBIT) (ACTION STRIP-F)
+	(LDESC "Ein Zeugenstreifen liegt hier.")>
+
+<OBJECT LEDGER
+	(INTERACTIONS "") (IN RECORDS) (DESC "Massenbuch")
+	(SYNONYM LEDGER MANIFEST BOOK MASSENBUCH BUCH VERZEICHNIS) (ADJECTIVE MASS HANDWRITTEN INDENTED DEPARTURE HANDGESCHRIEBEN HANDGESCHRIEBENES)
+	(FLAGS NDESCBIT READBIT) (ACTION LEDGER-F)>
+
+<OBJECT LOG
+	(INTERACTIONS "") (IN CLINIC) (DESC "Krankenprotokoll")
+	(SYNONYM LOG CHART RECORD KRANKENPROTOKOLL PROTOKOLL) (ADJECTIVE CLINICAL MEDICAL MEDIZINISCH MEDIZINISCHES)
+	(FLAGS NDESCBIT READBIT) (ACTION LOG-F)>
+
+<OBJECT COMPARATOR
+	(INTERACTIONS "COMPARE:STRIP,WRENCH") (IN LAB) (DESC "optischer Komparator")
+	(SYNONYM COMPARATOR READER INSTRUMENT READOUT DISPLAY KOMPARATOR) (ADJECTIVE OPTICAL INDEPENDENT PHYSICAL LABORATORY OPTISCH OPTISCHER)
+	(FLAGS NDESCBIT) (ACTION COMPARATOR-F)>
+
+<OBJECT PUMP
+	(INTERACTIONS "TURN:WRENCH,SHEARS") (IN COOLANT) (DESC "Kühlmittelpumpe")
+	(SYNONYM PUMP FITTING MIST COOLANT PUMPE KÜHLMITTELPUMPE) (ADJECTIVE COOLANT TORQUE SQUARE LOOSE SEALED COLD KALT KALTE)
+	(FLAGS NDESCBIT TURNBIT) (ACTION PUMP-F)>
+
+<OBJECT BUS
+	(INTERACTIONS "FIT:SPOOL,WRENCH;CUT:SHEARS,WRENCH;PUT:SPOOL") (IN RELAY) (DESC "eingehende Leitung")
+	(SYNONYM BUS LINE CIRCUIT SOCKET CONTACTS CABLE LEITUNG KABEL) (ADJECTIVE INCOMING LIVE SEVERED TERMINATED EXPOSED EINGEHEND EINGEHENDE)
+	(FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION BUS-F)
+	(CAPACITY 10)>
+
+<OBJECT RECEIVER
+	(INTERACTIONS "") (IN RECEPTION) (DESC "Signalempfänger")
+	(SYNONYM RECEIVER HOUSING VAULT EMPFÄNGER EMPFAENGER SIGNALEMPFÄNGER) (ADJECTIVE SIGNAL LIVE DEAD MECHANICAL ISOLATED MECHANISCH MECHANISCHER)
+	(FLAGS NDESCBIT CONTBIT SEARCHBIT) (ACTION RECEIVER-F)
+	(CAPACITY 30)>
+
+<OBJECT WAFER
+	(INTERACTIONS "PUT:COLD-ARCHIVE,RECEIVER;SHOW:MARA,IVO,SENN") (IN RECEIVER) (DESC "Speicherplättchen")
+	(SYNONYM WAFER SAMPLE MEMORY DOMAINS SPECIMEN PLÄTTCHEN PLAETTCHEN SPEICHERPLÄTTCHEN) (ADJECTIVE MEMORY PASSIVE UNPOWERED ENGRAVED PASSIV PASSIVES)
+	(FLAGS TAKEBIT OPENBIT SEARCHBIT) (ACTION WAFER-F)
+	(LDESC "Ein Speicherplättchen liegt hier.")>
+
+<OBJECT COLD-ARCHIVE
+	(INTERACTIONS "") (IN CORE) (DESC "Kältearchiv")
+	(SYNONYM ARCHIVE DEGAUSSER CHAMBER FROST SLEEVE KÄLTEARCHIV KAELTEARCHIV ARCHIV) (ADJECTIVE COLD COOLED WARM EMPTY ACCESS KALT KALTES)
+	(FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION ARCHIVE-F)
+	(CAPACITY 30)>
+
+<OBJECT CONSOLE
+	(INTERACTIONS "") (IN CORE) (DESC "Entscheidungskonsole")
+	(SYNONYM CONSOLE COMMITMENTS PANEL KONSOLE ENTSCHEIDUNGSKONSOLE) (ADJECTIVE DECISION FINAL COLD-CORE)
+	(FLAGS NDESCBIT) (ACTION CONSOLE-F)>
+
+<OBJECT BEACON
+	(INTERACTIONS "") (IN LAUNCH) (DESC "Rettungsbake")
+	(SYNONYM BEACON LAUNCHER REFLECTOR BAKE RETTUNGSBAKE) (ADJECTIVE MECHANICAL RENDEZVOUS PASSIVE BALLISTIC ARMED STORAGE MECHANISCH MECHANISCHE)
+	(FLAGS NDESCBIT) (ACTION BEACON-F)>
+
+<OBJECT MARA
+	(INTERACTIONS "TELL:TOPIC-SIGNAL,TOPIC-CREW,TOPIC-DAUGHTER,WAFER;SHOW:STRIP,WAFER") (IN CLINIC) (DESC "Mara Vale")
+	(SYNONYM MARA VALE DOCTOR PHYSICIAN ÄRZTIN AERZTIN) (ADJECTIVE DOCTOR DR)
+	(FLAGS NDESCBIT ACTORBIT) (ACTION MARA-F)>
+
+<OBJECT IVO
+	(INTERACTIONS "TELL:TOPIC-SIGNAL,TOPIC-CREW,TOPIC-DAUGHTER,WAFER;SHOW:STRIP,WAFER") (IN GALLEY) (DESC "Ivo Chen")
+	(SYNONYM IVO CHEN OPERATOR BEDIENER) (ADJECTIVE OPERATOR)
+	(FLAGS NDESCBIT ACTORBIT) (ACTION IVO-F)>
+
+<OBJECT SENN
+	(INTERACTIONS "TELL:TOPIC-SIGNAL,TOPIC-CREW,TOPIC-DAUGHTER,WAFER;SHOW:STRIP,WAFER") (IN QUARANTINE) (DESC "Senn Orlov")
+	(SYNONYM SENN ORLOV RESEARCHER SCIENTIST FORSCHER WISSENSCHAFTLER) (ADJECTIVE RESEARCHER)
+	(FLAGS NDESCBIT ACTORBIT) (ACTION SENN-F)>
+
+<OBJECT TOPIC-SIGNAL
+	(INTERACTIONS "") (IN LOCAL-GLOBALS) (DESC "Signal")
+	(SYNONYM SIGNAL TRANSMISSION CARRIER ÜBERTRAGUNG UEBERTRAGUNG) (ADJECTIVE RECEIVED RESCUE)
+	(FLAGS NDESCBIT) (ACTION TOPIC-F)>
+
+<OBJECT TOPIC-CREW
+	(INTERACTIONS "") (IN LOCAL-GLOBALS) (DESC "Besatzung")
+	(SYNONYM CREW PEOPLE PERSON FIFTH PASSENGERS BESATZUNG MENSCHEN) (ADJECTIVE PHYSICAL LIVING)
+	(FLAGS NDESCBIT) (ACTION TOPIC-F)>
+
+<OBJECT TOPIC-DAUGHTER
+	(INTERACTIONS "") (IN LOCAL-GLOBALS) (DESC "Tochter")
+	(SYNONYM DAUGHTER LENA CHILD TOCHTER KIND) (ADJECTIVE MISSING SENN LOST)
+	(FLAGS NDESCBIT) (ACTION TOPIC-F)>
+
+<OBJECT CRADLE-FRAME
+	(INTERACTIONS "") (IN CRADLE) (DESC "Haltegestell")
+	(SYNONYM FRAME CRADLE RESTRAINT GRIPS PADDING CLICK NICHE HALTEGESTELL GESTELL RAHMEN GRIFFE POLSTER)
+	(ADJECTIVE RESTRAINT WORN DRY) (FLAGS NDESCBIT) (ACTION FRAME-F)>
+<OBJECT CRADLE-DOOR
+	(INTERACTIONS "") (IN CRADLE) (DESC "druckausgeglichene Tür")
+	(SYNONYM DOOR DOORWAY INTERLOCK TÜR TUER TÜRE TUERE) (ADJECTIVE PRESSURE PRESSURE-BALANCED MECHANICAL DRUCKAUSGEGLICHEN DRUCKAUSGEGLICHENE)
+	(FLAGS NDESCBIT DOORBIT) (ACTION CRADLE-DOOR-F)>
+<OBJECT RECESSES
+	(INTERACTIONS "") (IN WORKSHOP) (DESC "Werkzeugmulden")
+	(SYNONYM RECESSES RECESS INSULATION SLOTS SLOT TOOLS WALLS WALL WERKZEUGMULDEN MULDEN MULDE WERKZEUGE) (ADJECTIVE TOOL SHAPED EMPTY) (FLAGS NDESCBIT PLURALBIT) (ACTION RECESSES-F)>
+<OBJECT EXAM-AREA
+	(INTERACTIONS "") (IN CLINIC) (DESC "Untersuchungsliege")
+	(SYNONYM BED AREA SOAP LAMP SHEET UNTERSUCHUNGSLIEGE LIEGE BETT) (ADJECTIVE EXAM CLINIC MEDICAL CLEAN WHITE MEDIZINISCH MEDIZINISCHE) (FLAGS NDESCBIT) (ACTION EXAM-AREA-F)>
+<OBJECT STARFIELD
+	(INTERACTIONS "") (IN LAUNCH) (DESC "ferne Sterne")
+	(SYNONYM STARS STARFIELD SPACE STAR DOME GLASS STERNE STERN STERNENFELD WELTRAUM) (ADJECTIVE DISTANT FERN FERNE) (FLAGS NDESCBIT PLURALBIT) (ACTION STARFIELD-F)>
+<OBJECT LAUNCH-HARDWARE
+	(INTERACTIONS "") (IN LAUNCH) (DESC "Evakuierungsgurte")
+	(SYNONYM RESTRAINTS RESTRAINT CUPOLA PLACES SEATS SEAT EVAKUIERUNGSGURTE GURTE GURT SITZE) (ADJECTIVE EVACUATION PHYSICAL PASSIVE FOUR EMPTY)
+	(FLAGS NDESCBIT PLURALBIT) (ACTION HARDWARE-F)>
+
+<OBJECT CORE-INTERLOCK (IN QUARANTINE) (DESC "Kernverriegelung")
+    (SYNONYM INTERLOCK SEAL DOOR KERNVERRIEGELUNG VERRIEGELUNG SIEGEL) (ADJECTIVE CORE PRESSURE)
+    (FLAGS NDESCBIT) (INTERACTIONS "")
+    (ACTION CORE-INTERLOCK-F)>
+
+<OBJECT DETAIL-BUCKLE (IN CRADLE) (DESC "Schnalle")
+    (SYNONYM BUCKLE CLASP RELEASE TONGUE SCHNALLE VERSCHLUSS ZUNGE) (ADJECTIVE RESTRAINT METAL POLISHED)
+    (FLAGS NDESCBIT) (INTERACTIONS "")
+    (ACTION DETAIL-BUCKLE-F)>
+
+<OBJECT DETAIL-STRIP-OF-FOIL (IN SERVICE) (DESC "Folienfahne")
+    (SYNONYM FOIL STREAMER FOLIENFAHNE FAHNE FOLIE) (ADJECTIVE NARROW FOIL SCHMAL SCHMALE)
+    (FLAGS NDESCBIT) (INTERACTIONS "")
+    (TEXT "Ein Ende ist zweimal um das Gitter gefaltet. Das freie Ende zeigt nach oben, selbst wenn du die Luft anhältst.")>
+
+<OBJECT DETAIL-DROPLETS (IN GALLEY) (DESC "Tröpfchen")
+    (SYNONYM DROPLETS DROPS TRÖPFCHEN TROEPFCHEN TROPFEN) (ADJECTIVE CLEAR KLAR KLARE)
+    (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
+    (TEXT "Bewege den Kopf ein wenig. Eine Wange zerfällt in einzelne Tropfen und setzt sich wieder zusammen, wenn du dich zurücklehnst.")
+	(ACTION DROPLETS-F)>
+
+<OBJECT DETAIL-INSPECTION-FLAGS (IN QUARANTINE) (DESC "Verriegelungsmarkierungen")
+    (SYNONYM FLAGS FLAG TABS INSPECTION VERRIEGELUNGSMARKIERUNGEN MARKIERUNGEN MARKIERUNG) (ADJECTIVE INTERLOCK TWO BOLT)
+    (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
+    (ACTION FLAGS-DETAIL-F)>
+
+<OBJECT DETAIL-TELLTALE (IN CRADLE) (DESC "Druckanzeiger")
+    (SYNONYM TELLTALE NEEDLE GAUGE DRUCKANZEIGER ANZEIGER ZEIGER) (ADJECTIVE MECHANICAL PRESSURE MECHANISCH MECHANISCHER)
+    (FLAGS NDESCBIT) (INTERACTIONS "")
+    (ACTION GAUGE-DETAIL-F)>
+
+<OBJECT WAFER-CLIPS (IN RECEIVER) (DESC "Federklammern")
+    (SYNONYM CLIPS CLIP JAWS FEDERKLAMMERN KLAMMERN KLAMMER) (ADJECTIVE SPRING METAL)
+    (SIZE 0) (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
+    (ACTION WAFER-CLIPS-F)>
+
+<OBJECT ENGRAVED-INDEX (IN WAFER) (DESC "graviertes Verzeichnis")
+    (SYNONYM INDEX INSCRIPTION LETTERING VERZEICHNIS INSCHRIFT) (ADJECTIVE ENGRAVED GRAVIERT GRAVIERTES)
+    (SIZE 0) (FLAGS NDESCBIT READBIT) (INTERACTIONS "")
+    (ACTION INDEX-DETAIL-F)>
+
+<OBJECT RETURN-STAMP (IN WAFER) (DESC "Rücklaufstempel")
+    (SYNONYM STAMP SERIAL OVERPRINT RÜCKLAUFSTEMPEL RUECKLAUFSTEMPEL STEMPEL SERIENNUMMER) (ADJECTIVE RETURN OUTER-RELAY)
+    (SIZE 0) (FLAGS NDESCBIT READBIT) (INTERACTIONS "")
+    (TEXT "An der Überschneidung ist der erhabene Rand der Seriennummer abgeflacht. Der Relaisstempel wurde als Zweites aufgebracht.")
+    (ACTION RETURN-STAMP-F)>
+
+<OBJECT JUNCTION (IN HUB) (DESC "Wohnsektion")
+	(SYNONYM JUNCTION HUB WALL WALLS STATION HATCHES WOHNSEKTION WAND WÄNDE WAENDE LUKEN) (ADJECTIVE HABITAT SIX-WAY PADDED)
+	(FLAGS NDESCBIT) (INTERACTIONS "")
+	(TEXT "Sechs Luken führen von der runden Wohnsektion ab. Jede trägt einen von Händen abgenutzten Namen: Werkstatt, Messe, Krankenstation, Koje, Versorgungsgang, Kuppel. Die Wände dazwischen sind gepolstert.")
+	(ACTION JUNCTION-F)>
+
+<OBJECT LADDER (IN LOCAL-GLOBALS) (DESC "Leiter")
+	(SYNONYM LADDER RUNGS RUNG LEITER SPROSSEN SPROSSE) (ADJECTIVE STEEL STAHL)
+	(FLAGS NDESCBIT) (INTERACTIONS "")
+	(TEXT "Eine Stahlleiter führt durch die Wohnsektion, vom Versorgungsgang unten zur Startkuppel oben.")
+	(ACTION LADDER-F)>
+
+<OBJECT GALLEY-TABLE (IN GALLEY) (DESC "Messetisch")
+	(SYNONYM TABLE RICE COFFEE MUGS MUG TRAYS MESSETISCH TISCH BECHER) (ADJECTIVE GALLEY BOLTED SINGLE COLD)
+	(FLAGS NDESCBIT) (INTERACTIONS "")
+	(TEXT "Ein einzelner, am Boden verschraubter Tisch. An seinem Rand sind vier Becher befestigt, darauf stehen die Reste einer Mahlzeit, die niemand beendet hat.")
+	(ACTION GALLEY-TABLE-F)>
+
+<OBJECT SHELVES (IN RECORDS) (DESC "Papierregale")
+	(SYNONYM SHELVES SHELF STOREROOM CASES PAPIERREGALE REGALE REGAL) (ADJECTIVE PAPER SEALED PAPIER)
+	(FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
+	(TEXT "Versiegelte Behälter mit Papierakten stehen in den Regalen, jeder mit einer Jahreszahl beschriftet. Sie sind das Gedächtnis der Station, niedergeschrieben an einem Ort, an dem nichts es umschreiben kann.")
+	(ACTION SHELVES-F)>
+
+<OBJECT BENCHES (IN LAB) (DESC "Stahlbänke")
+	(SYNONYM BENCHES BENCH STAHLBÄNKE STAHLBAENKE BÄNKE BAENKE BANK) (ADJECTIVE STEEL LABORATORY STAHL)
+	(FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
+	(TEXT "Lange Stahlbänke, leer bis auf die festgeschraubten Instrumente. Alles hier ist zum Messen gebaut, nicht zum Zuhören.")
+	(ACTION BENCHES-F)>
+
+<OBJECT SPINE-PIPES (IN LOCAL-GLOBALS) (DESC "Rohre")
+	(SYNONYM PIPES PIPE TRAYS CRAWLWAY SHAFT LOOP DECK ROHRE ROHR LEITUNGEN) (ADJECTIVE COOLANT COOLING CABLE ISOLIERT ISOLIERTE)
+	(FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
+	(TEXT "Isolierte Kühlmittelrohre und Kabeltrassen verlaufen über die gesamte Unterseite der Station, nah genug, um sie zu berühren.")
+	(ACTION PIPES-F)>
+
+<OBJECT RELAY-BAY (IN RELAY) (DESC "Relaisbucht")
+	(SYNONYM BAY CONDUIT ANTENNAS RELAISBUCHT BUCHT KABELKANAL) (ADJECTIVE RELAY NARROW)
+	(FLAGS NDESCBIT) (INTERACTIONS "")
+	(TEXT "Eine schmale Bucht mit grauen Schalttafeln. Das Einzige darin, worauf es ankommt, ist das Kabel, das aus seinem Kanal führt.")
+	(ACTION BAY-F)>
+
+<OBJECT SHIELDING (IN QUARANTINE) (DESC "Abschirmung")
+	(SYNONYM SHIELDING CELL WALLS WALL BENCH ABSCHIRMUNG WAND WÄNDE WAENDE) (ADJECTIVE GREY DULL HEAVY GRAU GRAUE SCHWER SCHWERE)
+	(FLAGS NDESCBIT) (INTERACTIONS "")
+	(TEXT "An jeder Wand hängt schwere graue Abschirmung, deren Nähte an eine Steppdecke erinnern. Das einzige Möbelstück ist eine Stahlbank.")
+	(ACTION SHIELDING-F)>
+
+;"===== Additional authored districts ====="
+
+;"Outside the restraint ward"
+
+<ROOM VX-LATTICE (IN ROOMS) (DESC "Wärmegitter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die warme Wand endet an einer Reihe kurzer schwarzer Streben. Zwischen den ersten beiden steckt eine Verbindungskarte kopfüber. Die Wohnsektion liegt im Südwesten, der Keramikhof im Osten und der Schalterraum im Süden.")
+ (SW TO HUB)
+ (EAST TO VX-CERAM)
+ (SOUTH TO VX-MASK)>
+
+<OBJECT VX-LATTICE-PROP (IN VX-LATTICE) (DESC "Verbindungskarte")
+ (SYNONYM CARD JOINT CHART VERBINDUNGSKARTE KARTE) (ADJECTIVE JOINT)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-LATTICE-PROP-F)>
+
+<ROOM VX-CERAM (IN ROOMS) (DESC "Keramikhof") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Um die Sortierschale zieht sich ein dunkles Netz feiner Risse über den Boden. An ihrem Rand steckt wie ein kleines Schild eine Keramikprobe. Das Wärmegitter liegt im Westen, der Vorrichtungsboden im Norden.")
+ (WEST TO VX-LATTICE)
+ (NORTH TO VX-SPOOLTURN)>
+
+<OBJECT VX-CERAM-PROP (IN VX-CERAM) (DESC "Keramikprobe")
+ (SYNONYM SAMPLE CERAMIC COUPON KERAMIKPROBE PROBE) (ADJECTIVE CERAMIC KERAMIK)
+ (FLAGS NDESCBIT) (ACTION VX-CERAM-PROP-F)>
+
+<ROOM VX-SPOOLTURN (IN ROOMS) (DESC "Vorrichtungsboden") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Über einer Werkzeugvorrichtung hängt die Decke tief. Ihre kleine Einstellgabel sieht zu dünn aus, um einer Belastung standzuhalten. Der Keramikhof liegt im Süden, die Werkzeugprüfung im Westen und die Wurzelschale im Norden.")
+ (SOUTH TO VX-CERAM)
+ (WEST TO VX-STENCIL)
+ (NORTH TO VX-ROOTS)>
+
+<OBJECT VX-SPOOLTURN-PROP (IN VX-SPOOLTURN) (DESC "Einstellgabel")
+ (SYNONYM FORK JIG TOOL EINSTELLGABEL GABEL) (ADJECTIVE ADJUSTING)
+ (FLAGS NDESCBIT) (ACTION VX-SPOOLTURN-PROP-F)>
+
+<ROOM VX-STENCIL (IN ROOMS) (DESC "Werkzeugprüfung") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Jemand hat die Umrisse der Klinikwerkzeuge auf die Trägerplatte gezeichnet. Eine Schablone liegt obenauf statt darunter. Der Vorrichtungsboden liegt im Osten, der Schalterraum im Westen und das Ernteprotokoll im Süden.")
+ (EAST TO VX-SPOOLTURN)
+ (WEST TO VX-MASK)
+ (SOUTH TO VX-CRESS)>
+
+<OBJECT VX-STENCIL-PROP (IN VX-STENCIL) (DESC "Prüfschablone")
+ (SYNONYM STENCIL OUTLINE AUDIT PRÜFSCHABLONE PRUEFSCHABLONE SCHABLONE) (ADJECTIVE AUDIT)
+ (FLAGS NDESCBIT) (ACTION VX-STENCIL-PROP-F)>
+
+<ROOM VX-MASK (IN ROOMS) (DESC "Schalterraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Alte Isolierhüllen hängen hier in einer langen Reihe. An einem dünnen orangefarbenen Ärmel ist die Manschette zweimal umgeschlagen. Die Werkzeugprüfung liegt im Osten, die Waagenbucht im Süden und das Wärmegitter im Norden.")
+ (EAST TO VX-STENCIL)
+ (SOUTH TO VX-SURVEYOR)
+ (NORTH TO VX-LATTICE)>
+
+<OBJECT VX-MASK-PROP (IN VX-MASK) (DESC "orangefarbener Ärmel")
+ (SYNONYM SLEEVE CUFF INSULATOR ÄRMEL AERMEL MANSCHETTE) (ADJECTIVE ORANGE ORANGEFARBEN ORANGEFARBENER)
+ (FLAGS NDESCBIT) (ACTION VX-MASK-PROP-F)>
+
+<ROOM VX-SURVEYOR (IN ROOMS) (DESC "Waagenbucht") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein Käfig mit vier Gewichten hängt knapp über dem Boden. Ein loses Gewicht klopft leicht gegen die seitliche Leiste. Der Schalterraum liegt im Norden, die Feinmontage im Westen.")
+ (NORTH TO VX-MASK)
+ (WEST TO VX-CLIPJOINT)>
+
+<OBJECT VX-SURVEYOR-PROP (IN VX-SURVEYOR) (DESC "Waagengewicht")
+ (SYNONYM WEIGHT SCALE TAB WAAGENGEWICHT GEWICHT) (ADJECTIVE BALANCE)
+ (FLAGS NDESCBIT) (ACTION VX-SURVEYOR-PROP-F)>
+
+<ROOM VX-CLIPJOINT (IN ROOMS) (DESC "Feinmontage") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Auf der blanken Metallbank liegt eine Isolierklammer. Die Waagenbucht liegt im Osten, der Ankertest im Norden und die Luftkammer im Westen.")
+ (EAST TO VX-SURVEYOR)
+ (NORTH TO VX-TRIM)
+ (WEST TO VX-ANTER)>
+
+<OBJECT VX-CLIPJOINT-PROP (IN VX-CLIPJOINT) (DESC "Isolierklammer")
+ (SYNONYM CLIP JAW CLAMP ISOLIERKLAMMER KLAMMER) (ADJECTIVE INSULATING)
+ (FLAGS NDESCBIT) (ACTION VX-CLIPJOINT-PROP-F)>
+
+<ROOM VX-TRIM (IN ROOMS) (DESC "Ankertest") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Entlang dreier Streben reicht der Blick bis zur Druckwand. Der Aufzeichnungsstreifen eines Bewegungszeigers ist halb verdreht. Die Feinmontage liegt im Süden, die Schreibkabine im Norden.")
+ (SOUTH TO VX-CLIPJOINT)
+ (NORTH TO VX-WRITING)>
+
+<OBJECT VX-TRIM-PROP (IN VX-TRIM) (DESC "Bewegungszeiger")
+ (SYNONYM POINTER STRIP MOTION BEWEGUNGSZEIGER ZEIGER) (ADJECTIVE MOTION)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-TRIM-PROP-F)>
+
+
+;"The station grew around a garden"
+
+<ROOM VX-ROOTS (IN ROOMS) (DESC "Wurzelschale") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wasser rinnt so flach dahin, dass du hören kannst, wie es um eine Ecke fließt. Eine Wurzelschale schützt einen weißen Teppich winziger lebender Härchen. Der Weg verzweigt sich nach Norden zur Messe und nach Westen zum Ernteprotokoll. Der Vorrichtungsboden liegt im Süden.")
+ (NORTH TO GALLEY)
+ (WEST TO VX-CRESS)
+ (SOUTH TO VX-SPOOLTURN)>
+
+<OBJECT VX-ROOTS-PROP (IN VX-ROOTS) (DESC "Wurzelschale")
+ (SYNONYM TRAY ROOTS MAT WURZELSCHALE SCHALE WURZELN) (ADJECTIVE ROOT)
+ (FLAGS NDESCBIT) (ACTION VX-ROOTS-PROP-F)>
+
+<ROOM VX-CRESS (IN ROOMS) (DESC "Ernteprotokoll") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Fliese riecht nach zerdrückten Pflanzenstängeln. Eine Erntekarte ist an ein Bündel Wassermessungen geklammert. Die Wurzelschale liegt im Osten, der geschützte Obstgarten im Süden und die Werkzeugprüfung im Norden.")
+ (EAST TO VX-ROOTS)
+ (SOUTH TO VX-SLEEVE)
+ (NORTH TO VX-STENCIL)>
+
+<OBJECT VX-CRESS-PROP (IN VX-CRESS) (DESC "Erntekarte")
+ (SYNONYM CARD CROP RECORD ERNTEKARTE KARTE) (ADJECTIVE CROP)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-CRESS-PROP-F)>
+
+<ROOM VX-SLEEVE (IN ROOMS) (DESC "Geschützter Obstgarten") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein warmes Kunststoffnetz umgibt einen Zwergbirnbaum. Seine Veredelungsmanschette ist bis zu einer Linie rauer grauer Rinde zurückgeschnitten. Das Ernteprotokoll liegt im Norden, der Nebelverteiler im Osten.")
+ (NORTH TO VX-CRESS)
+ (EAST TO VX-MIST)>
+
+<OBJECT VX-SLEEVE-PROP (IN VX-SLEEVE) (DESC "Veredelungsmanschette")
+ (SYNONYM SLEEVE GRAFT WRAP VEREDELUNGSMANSCHETTE MANSCHETTE HÜLLE HUELLE) (ADJECTIVE GRAFT)
+ (FLAGS NDESCBIT) (ACTION VX-SLEEVE-PROP-F)>
+
+<ROOM VX-MIST (IN ROOMS) (DESC "Nebelverteiler") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Luft ist so feucht, dass deine Zähne nass werden. Der kleine Nebelregler ist kälter eingestellt als jener in der Messe. Der geschützte Obstgarten liegt im Westen, der trockene Saatguttresor im Süden und der Pflanzenabfluss im Osten.")
+ (WEST TO VX-SLEEVE)
+ (SOUTH TO VX-FOODTAG)
+ (EAST TO VX-SOIL)>
+
+<OBJECT VX-MIST-PROP (IN VX-MIST) (DESC "Nebelregler")
+ (SYNONYM DIAL MIST VALVE NEBELREGLER REGLER) (ADJECTIVE MIST)
+ (FLAGS NDESCBIT) (ACTION VX-MIST-PROP-F)>
+
+<ROOM VX-FOODTAG (IN ROOMS) (DESC "Trockener Saatguttresor") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der Saatgutbehälter riecht genau wie Papier, das in der Sonne getrocknet ist. Ein abgelöstes Saatgutsiegel hat sich zu einem winzigen Bogen gefaltet. Der Nebelverteiler liegt im Norden, die Essbank im Osten.")
+ (NORTH TO VX-MIST)
+ (EAST TO VX-TRAY)>
+
+<OBJECT VX-FOODTAG-PROP (IN VX-FOODTAG) (DESC "Saatgutsiegel")
+ (SYNONYM SEAL TAG WRAPPER SAATGUTSIEGEL SIEGEL) (ADJECTIVE SEED)
+ (FLAGS NDESCBIT) (ACTION VX-FOODTAG-PROP-F)>
+
+<ROOM VX-TRAY (IN ROOMS) (DESC "Essbank") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine Reisdose steht in einer flachen Vertiefung der Bank. Der trockene Saatguttresor liegt im Westen, der Pflanzenabfluss im Norden und der Bohrungsring im Osten.")
+ (WEST TO VX-FOODTAG)
+ (NORTH TO VX-SOIL)
+ (EAST TO VX-OBS)>
+
+<OBJECT VX-TRAY-PROP (IN VX-TRAY) (DESC "Reisdose")
+ (SYNONYM TIN CAN CUP REISDOSE DOSE) (ADJECTIVE RICE)
+ (FLAGS NDESCBIT) (ACTION VX-TRAY-PROP-F)>
+
+<ROOM VX-SOIL (IN ROOMS) (DESC "Pflanzenabfluss") (FLAGS RLANDBIT ONBIT)
+ (LDESC "An der Erhöhung zwischen Gang und Abfluss ist Wasser zu dunklen Flecken getrocknet. Ein Schwimmerstab sinkt in regelmäßigen Abständen um einen Millimeter. Die Essbank liegt im Süden, die Bestäubungsbank im Osten und der Nebelverteiler im Westen.")
+ (SOUTH TO VX-TRAY)
+ (EAST TO VX-PERCH)
+ (WEST TO VX-MIST)>
+
+<OBJECT VX-SOIL-PROP (IN VX-SOIL) (DESC "Schwimmerstab")
+ (SYNONYM STEM FLOAT ROD SCHWIMMERSTAB STAB SCHWIMMER) (ADJECTIVE FLOAT)
+ (FLAGS NDESCBIT) (ACTION VX-SOIL-PROP-F)>
+
+<ROOM VX-PERCH (IN ROOMS) (DESC "Bestäubungsbank") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Gelber Staub bildet einen Ring um die ebene Platte neben einer unbeweglichen Bürste. Der Pflanzenabfluss liegt im Westen, der stromlose Schacht im Osten und die Übungskoje im Norden.")
+ (WEST TO VX-SOIL)
+ (EAST TO VX-SOUND)
+ (NORTH TO VX-BED)>
+
+<OBJECT VX-PERCH-PROP (IN VX-PERCH) (DESC "kleine Bürste")
+ (SYNONYM BRUSH BRISTLE BROOM BÜRSTE BUERSTE PINSEL) (ADJECTIVE LITTLE KLEIN KLEINE)
+ (FLAGS NDESCBIT) (ACTION VX-PERCH-PROP-F)>
+
+
+;"Respiratory service"
+
+<ROOM VX-ANTER (IN ROOMS) (DESC "Luftkammervorraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Warme Luft bewegt ein Flusenpolster am Gitter. Der Schacht führt nach Norden, der Versorgungsgang nach Süden. Die Feinmontage liegt im Osten, die Anzugwartung im Westen. Eine Stufe führt hinunter zum Manometergang.")
+ (DOWN TO SV-MANOMETER)
+ (SOUTH TO SERVICE)
+ (NORTH TO VX-SOUND)
+ (EAST TO VX-CLIPJOINT)
+ (WEST TO VX-BASTION)>
+
+<OBJECT VX-ANTER-PROP (IN VX-ANTER) (DESC "Flusenpolster")
+ (SYNONYM PAD LINT FILTER FLUSENPOLSTER POLSTER) (ADJECTIVE LINT)
+ (FLAGS NDESCBIT) (ACTION VX-ANTER-PROP-F)>
+
+<ROOM VX-SOUND (IN ROOMS) (DESC "Stromloser Schacht") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Am Boden des Schachts ist Feuchtigkeit an den Rippen gefroren. Eine stromlose Klappe hängt aus ihrer Halterung. Der Luftkammervorraum liegt im Süden, die Anzugwartung im Osten und die Bestäubungsbank im Westen.")
+ (SOUTH TO VX-ANTER)
+ (EAST TO VX-BASTION)
+ (WEST TO VX-PERCH)>
+
+<OBJECT VX-SOUND-PROP (IN VX-SOUND) (DESC "stromlose Klappe")
+ (SYNONYM VANE FAN BLADE KLAPPE LAMELLE) (ADJECTIVE UNPOWERED STROMLOS STROMLOSE)
+ (FLAGS NDESCBIT) (ACTION VX-SOUND-PROP-F)>
+
+<ROOM VX-BASTION (IN ROOMS) (DESC "Anzugwartung") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Anzughalterungen biegen sich zu beiden Seiten davon. Aus dem letzten Sockel ragt eine leere Versorgungsdüse. Der stromlose Schacht liegt im Westen, das Dichtungslabor im Norden und der Luftkammervorraum im Osten.")
+ (WEST TO VX-SOUND)
+ (NORTH TO VX-CASE)
+ (EAST TO VX-ANTER)>
+
+<OBJECT VX-BASTION-PROP (IN VX-BASTION) (DESC "Versorgungsdüse")
+ (SYNONYM NOZZLE UMBILICAL CONNECTOR VERSORGUNGSDÜSE VERSORGUNGSDUESE DÜSE DUESE) (ADJECTIVE UMBILICAL)
+ (FLAGS NDESCBIT) (ACTION VX-BASTION-PROP-F)>
+
+<ROOM VX-CASE (IN ROOMS) (DESC "Dichtungslabor") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Kalter Harzgeruch dringt scharf durch deine Handschuhe. Eine Referenzdichtung ist zwischen Fensterglas und einem offenen Eisenring eingespannt. Die Anzugwartung liegt im Süden, der Druckrekorder im Westen und der Trockenverteiler im Osten.")
+ (SOUTH TO VX-BASTION)
+ (WEST TO VX-COUNTER)
+ (EAST TO VX-VALVE)>
+
+<OBJECT VX-CASE-PROP (IN VX-CASE) (DESC "Referenzdichtung")
+ (SYNONYM GASKET SEAL RUBBER REFERENZDICHTUNG DICHTUNG) (ADJECTIVE REFERENCE)
+ (FLAGS NDESCBIT) (ACTION VX-CASE-PROP-F)>
+
+<ROOM VX-COUNTER (IN ROOMS) (DESC "Druckrekorder") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Das Archiv ist direkt in eine tragende Platte eingelassen. Ein mechanischer Zähler druckt Zahlen auf einen Aluminiumstreifen. Das Dichtungslabor liegt im Osten, der Trockenverteiler im Norden und die Rücklauftestkabine im Westen.")
+ (EAST TO VX-CASE)
+ (NORTH TO VX-VALVE)
+ (WEST TO VX-STUTTER)>
+
+<OBJECT VX-COUNTER-PROP (IN VX-COUNTER) (DESC "mechanischer Zähler")
+ (SYNONYM COUNTER TICKER DIALS ZÄHLER ZAEHLER) (ADJECTIVE MECHANICAL MECHANISCH MECHANISCHER)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-COUNTER-PROP-F)>
+
+<ROOM VX-VALVE (IN ROOMS) (DESC "Trockenverteiler") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die ausströmende Luft ist so trocken, dass du eine Gänsehaut bekommst. Ein Ablasshebel ist angekettet, damit kein aktiver Kreislauf geöffnet wird. Der Druckrekorder liegt im Süden, das Maskenregal im Osten und das Dichtungslabor im Westen.")
+ (SOUTH TO VX-COUNTER)
+ (EAST TO VX-BREATH)
+ (WEST TO VX-CASE)>
+
+<OBJECT VX-VALVE-PROP (IN VX-VALVE) (DESC "Ablasshebel")
+ (SYNONYM LEVER DRAIN HANDLE ABLASSHEBEL HEBEL) (ADJECTIVE DRAIN)
+ (FLAGS NDESCBIT) (ACTION VX-VALVE-PROP-F)>
+
+<ROOM VX-BREATH (IN ROOMS) (DESC "Maskenregal") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Feiner weißer Staub ist auf ein Regal mit leeren Fächern gefallen. Eine Atemmaske hängt an beiden Schlaufen. Der Trockenverteiler liegt im Westen, die Drucklukenstufe im Osten und die medizinische Vorbereitung im Norden.")
+ (WEST TO VX-VALVE)
+ (EAST TO VX-TRAP)
+ (NORTH TO VX-MARAWASH)>
+
+<OBJECT VX-BREATH-PROP (IN VX-BREATH) (DESC "Atemmaske")
+ (SYNONYM MASK BREATHER LOOPS ATEMMASKE MASKE) (ADJECTIVE BREATHING)
+ (FLAGS NDESCBIT) (ACTION VX-BREATH-PROP-F)>
+
+<ROOM VX-TRAP (IN ROOMS) (DESC "Drucklukenstufe") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Am Fuß der Stufen kannst du in eine Druckluke sehen, ohne die Sichtscheibe zu berühren. Ein Verriegelungsriegel liegt quer über ihrem Zugangsschlitz. Das Maskenregal liegt im Westen, die Zeitbasis im Norden.")
+ (WEST TO VX-BREATH)
+ (NORTH TO VX-DIAL2 IF VX-READBACK-OPEN ELSE "Der Sperrbügel an der Druckluke hält den Durchgang noch geschlossen.")>
+
+<OBJECT VX-TRAP-PROP (IN VX-TRAP) (DESC "Verriegelungsriegel")
+ (SYNONYM BAR INTERLOCK BOLT VERRIEGELUNGSRIEGEL RIEGEL) (ADJECTIVE INTERLOCK)
+ (FLAGS NDESCBIT) (ACTION VX-TRAP-PROP-F)>
+
+
+;"Accommodation and acquired habits"
+
+<ROOM VX-BED (IN ROOMS) (DESC "Erste Übungskoje") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein festgenähter Streifen hält das Kissen der Koje nieder. Die Krankenstation liegt westlich der Koje, die Schreibkabine im Osten, die Bestäubungsbank im Süden und der Schlafprotokollraum im Norden.")
+ (WEST TO CLINIC)
+ (EAST TO VX-WRITING)
+ (SOUTH TO VX-PERCH)
+ (NORTH TO VX-MATTRESS)>
+
+<OBJECT VX-BED-PROP (IN VX-BED) (DESC "festgenähter Streifen")
+ (SYNONYM STRIP PILLOW STITCHING STREIFEN BAND) (ADJECTIVE STITCHED FESTGENÄHT FESTGENAEHT FESTGENÄHTER FESTGENAEHTER)
+ (FLAGS NDESCBIT) (ACTION VX-BED-PROP-F)>
+
+<ROOM VX-WRITING (IN ROOMS) (DESC "Schreibkabine") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Neben einem Schreibblock fängt eine Unterschriftenplatte das Licht ein. Die Koje liegt im Westen, der gepolsterte Schrank im Norden, der Ankertest im Süden und das Verlustverzeichnis im Osten.")
+ (WEST TO VX-BED)
+ (NORTH TO VX-SOUNDCLOTH)
+ (SOUTH TO VX-TRIM)
+ (EAST TO VX-NUMBERS)>
+
+<OBJECT VX-WRITING-PROP (IN VX-WRITING) (DESC "Unterschriftenplatte")
+ (SYNONYM PLATE SIGNATURE SHEET UNTERSCHRIFTENPLATTE PLATTE) (ADJECTIVE SIGNATURE)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-WRITING-PROP-F)>
+
+<ROOM VX-SOUNDCLOTH (IN ROOMS) (DESC "Gepolsterter Schrank") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Auf Gesichtshöhe sind kleine Löcher im Filz zu sehen. Eine gepolsterte Haube hängt schwer an ihrem Haken. Die Schreibkabine liegt im Süden, die Sammlerwand im Osten.")
+ (SOUTH TO VX-WRITING)
+ (EAST TO VX-COINS)>
+
+<OBJECT VX-SOUNDCLOTH-PROP (IN VX-SOUNDCLOTH) (DESC "gepolsterte Haube")
+ (SYNONYM HOOD CLOTH LINING HAUBE) (ADJECTIVE PADDED GEPOLSTERT GEPOLSTERTE)
+ (FLAGS NDESCBIT) (ACTION VX-SOUNDCLOTH-PROP-F)>
+
+<ROOM VX-COINS (IN ROOMS) (DESC "Sammlerwand") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Etwas schimmert aus einer schmalen Hülle am Handlauf. Eine zerkratzte Münze ist am Rand auf den Halteschaum geklebt. Der gepolsterte Schrank liegt im Westen, der Schlafprotokollraum im Süden und die Rücklesenische im Osten.")
+ (WEST TO VX-SOUNDCLOTH)
+ (SOUTH TO VX-MATTRESS)
+ (EAST TO VX-SHARD)>
+
+<OBJECT VX-COINS-PROP (IN VX-COINS) (DESC "zerkratzte Münze")
+ (SYNONYM COIN TOKEN MONEY MÜNZE MUENZE) (ADJECTIVE SCRATCHED ZERKRATZT ZERKRATZTE)
+ (FLAGS NDESCBIT) (ACTION VX-COINS-PROP-F)>
+
+<ROOM VX-MATTRESS (IN ROOMS) (DESC "Schlafprotokollraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Bis auf die Spuren rollender Räder ist der Boden sauber. Ein Schlafprotokoll aus Papier hat sich um seine Halterung gerollt. Die Sammlerwand liegt im Norden, die medizinische Vorbereitung im Osten und die erste Übungskoje im Süden.")
+ (NORTH TO VX-COINS)
+ (EAST TO VX-MARAWASH)
+ (SOUTH TO VX-BED)>
+
+<OBJECT VX-MATTRESS-PROP (IN VX-MATTRESS) (DESC "Schlafprotokoll")
+ (SYNONYM CHART SLEEP STRIP SCHLAFPROTOKOLL PROTOKOLL) (ADJECTIVE SLEEP)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-MATTRESS-PROP-F)>
+
+<ROOM VX-MARAWASH (IN ROOMS) (DESC "Medizinische Vorbereitung") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine Lampe blendet über dem Waschbecken und der datierten Löschunterlage. Der Schlafprotokollraum liegt im Westen, der Weg unter der Station im Norden und das Maskenregal im Süden.")
+ (WEST TO VX-MATTRESS)
+ (NORTH TO VX-INSOCK)
+ (SOUTH TO VX-BREATH)>
+
+<OBJECT VX-MARAWASH-PROP (IN VX-MARAWASH) (DESC "datierte Löschunterlage")
+ (SYNONYM BLOTTER PAD PACKET LÖSCHUNTERLAGE LOESCHUNTERLAGE UNTERLAGE) (ADJECTIVE DATED DATIERT DATIERTE)
+ (FLAGS NDESCBIT) (ACTION VX-MARAWASH-PROP-F)>
+
+<ROOM VX-INSOCK (IN ROOMS) (DESC "Unter der Station") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Zwei Schaumstoffhüllen lassen einen Durchgang frei, der gerade breit genug ist, um gebückt hindurchzugehen. In einer Edelstahlschale liegt eine zusammengerollte Patientensocke. Die medizinische Vorbereitung liegt im Süden, der Beobachtungssitz im Osten.")
+ (SOUTH TO VX-MARAWASH)
+ (EAST TO VX-OUTLINE)>
+
+<OBJECT VX-INSOCK-PROP (IN VX-INSOCK) (DESC "Patientensocke")
+ (SYNONYM SOCK KNIT CLOTHING PATIENTENSOCKE SOCKE) (ADJECTIVE PATIENT)
+ (FLAGS NDESCBIT) (ACTION VX-INSOCK-PROP-F)>
+
+<ROOM VX-OUTLINE (IN ROOMS) (DESC "Beobachtungssitz") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Du blickst durch zwei Scheiben in die Kabine; dazwischen verläuft ein Metallbogen. Auf dem nahen Sims liegt quer ein Beobachtungsprotokoll. Der Weg verzweigt sich nach Westen unter die Station und nach Süden zur stromlosen Leiter.")
+ (WEST TO VX-INSOCK)
+ (SOUTH TO VX-RISER IF VX-LADDER-OPEN ELSE "Die Sicherung an der stromlosen Leiter ist noch eingerastet.")>
+
+<OBJECT VX-OUTLINE-PROP (IN VX-OUTLINE) (DESC "Beobachtungsprotokoll")
+ (SYNONYM TALLY COUNT NOTE BEOBACHTUNGSPROTOKOLL PROTOKOLL) (ADJECTIVE OBSERVATION)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-OUTLINE-PROP-F)>
+
+
+;"Reconstruction without playback"
+
+<ROOM VX-STUTTER (IN ROOMS) (DESC "Rücklauftestkabine") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein abgestufter Isolator führt die Testleitung durch die Kabine. Eine Rücklaufdiode ist an der Lötstelle braun verfärbt. Das Empfangsrelais liegt im Westen, das Folienlesegerät im Norden und der Druckrekorder im Osten.")
+ (WEST TO RELAY)
+ (NORTH TO VX-EDGE)
+ (EAST TO VX-COUNTER)>
+
+<OBJECT VX-STUTTER-PROP (IN VX-STUTTER) (DESC "Rücklaufdiode")
+ (SYNONYM DIODE STOP RÜCKLAUFDIODE RUECKLAUFDIODE) (ADJECTIVE CUTBACK)
+ (FLAGS NDESCBIT) (ACTION VX-STUTTER-PROP-F)>
+
+<ROOM VX-EDGE (IN ROOMS) (DESC "Folienlesegerät") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Auf dem Boden klingen Stahlglieder wie splitterndes Glas. Eine schmale Folienkassette ist mit der beschrifteten Seite nach außen montiert. Die Rücklauftestkabine liegt im Süden, die Zeitbasis im Osten und der Handsignalgang im Norden.")
+ (SOUTH TO VX-STUTTER)
+ (EAST TO VX-DIAL2)
+ (NORTH TO VX-WIND)>
+
+<OBJECT VX-EDGE-PROP (IN VX-EDGE) (DESC "Folienkassette")
+ (SYNONYM CASSETTE FOIL SHELL FOLIENKASSETTE KASSETTE) (ADJECTIVE FOIL)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-EDGE-PROP-F)>
+
+<ROOM VX-DIAL2 (IN ROOMS) (DESC "Zeitbasis") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Licht fällt streifenförmig über den Phasenregler. Das Folienlesegerät liegt im Westen, der Übungszugang im Osten, die Druckluke im Süden und die Abschirmbank im Norden.")
+ (WEST TO VX-EDGE)
+ (EAST TO VX-TRIAL)
+ (SOUTH TO VX-TRAP IF VX-READBACK-OPEN ELSE "Der Sperrbügel an der Druckluke hält den Durchgang noch geschlossen.")
+ (NORTH TO VX-MUTE)>
+
+<OBJECT VX-DIAL2-PROP (IN VX-DIAL2) (DESC "Phasenregler")
+ (SYNONYM DIAL PHASE GEAR PHASENREGLER REGLER) (ADJECTIVE PHASE)
+ (FLAGS NDESCBIT) (ACTION VX-DIAL2-PROP-F)>
+
+<ROOM VX-TRIAL (IN ROOMS) (DESC "Übungszugang") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der Schrank ganz links neigt sich weit vom Gang weg. Eine klappbare Hinweiskarte zeigt zur Wand, als wäre sie ausgeschlossen worden. Die Zeitbasis liegt im Westen, die Abnehmerschublade im Süden.")
+ (WEST TO VX-DIAL2)
+ (SOUTH TO VX-POCHE)>
+
+<OBJECT VX-TRIAL-PROP (IN VX-TRIAL) (DESC "klappbare Hinweiskarte")
+ (SYNONYM CARD TRAINING CUE HINWEISKARTE KARTE) (ADJECTIVE HINGED CUE KLAPPBAR KLAPPBARE)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-TRIAL-PROP-F)>
+
+<ROOM VX-POCHE (IN ROOMS) (DESC "Abnehmerschublade") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Schublade ist am nahen Ende schwerer. Ein passiver Abnehmer ist an einem ihrer Anschläge verschraubt. Der Übungszugang liegt im Norden, die Abschirmbank im Osten.")
+ (NORTH TO VX-TRIAL)
+ (EAST TO VX-MUTE)>
+
+<OBJECT VX-POCHE-PROP (IN VX-POCHE) (DESC "passiver Abnehmer")
+ (SYNONYM PICKUP COIL SENSOR ABNEHMER) (ADJECTIVE PASSIVE PASSIV PASSIVER)
+ (FLAGS NDESCBIT) (ACTION VX-POCHE-PROP-F)>
+
+<ROOM VX-MUTE (IN ROOMS) (DESC "Abschirmbank") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein Erdungsgeflecht bedeckt die alte Empfängerleitung. Die Abnehmerschublade liegt im Westen, die Rücklesenische im Norden, der Bohrungsring im Nordosten und die Zeitbasis im Süden.")
+ (WEST TO VX-POCHE)
+ (NORTH TO VX-SHARD)
+ (NE TO VX-OBS)
+ (SOUTH TO VX-DIAL2)>
+
+<OBJECT VX-MUTE-PROP (IN VX-MUTE) (DESC "Erdungsgeflecht")
+ (SYNONYM BRAID STRAP EARTH ERDUNGSGEFLECHT GEFLECHT) (ADJECTIVE GROUNDING)
+ (FLAGS NDESCBIT) (ACTION VX-MUTE-PROP-F)>
+
+<ROOM VX-SHARD (IN ROOMS) (DESC "Rücklesenische") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Vor einem dunklen Bildschirm ist ein Rücklesestreifen am optischen Lesegerät befestigt. Die Abschirmbank liegt im Süden, der Umschlagtest im Osten, die Sammlerwand im Westen und das Kapselgestell im Nordosten.")
+ (SOUTH TO VX-MUTE)
+ (EAST TO VX-MEMENTO)
+ (WEST TO VX-COINS)
+ (NE TO VX-CARGO)>
+
+<OBJECT VX-SHARD-PROP (IN VX-SHARD) (DESC "Rücklesestreifen")
+ (SYNONYM STRIP READBACK SAMPLE RÜCKLESESTREIFEN RUECKLESESTREIFEN STREIFEN) (ADJECTIVE READBACK)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-SHARD-PROP-F)>
+
+<ROOM VX-MEMENTO (IN ROOMS) (DESC "Umschlagtest") (FLAGS RLANDBIT ONBIT)
+ (LDESC "In einer Kunststoffkiste, fast zu groß für den Prüftisch, liegt eine Reihe noch glatter Umschläge. Bei einem nummerierten Umschlag ist die hintere Lasche halb geöffnet. Die Rücklesenische liegt im Westen, die passive Beweispresse im Süden.")
+ (WEST TO VX-SHARD)
+ (SOUTH TO VX-TRANSFER)>
+
+<OBJECT VX-MEMENTO-PROP (IN VX-MEMENTO) (DESC "nummerierter Umschlag")
+ (SYNONYM NOTE ENVELOPE UMSCHLAG) (ADJECTIVE NUMBERED NUMMERIERT NUMMERIERTER)
+ (FLAGS NDESCBIT) (ACTION VX-MEMENTO-PROP-F)>
+
+
+;"Rendezvous preparations"
+
+<ROOM VX-WIND (IN ROOMS) (DESC "Handsignalgang") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Das Licht am Fenster fällt auf deinen Ärmel, ohne ihn zu wärmen. Ein Signalband ist abseits der Scheibe um eine schmale Kupferspindel gebunden. Die Signalwinde liegt im Norden, das Folienlesegerät im Süden und die Startkuppel darunter.")
+ (DOWN TO LAUNCH)
+ (NORTH TO VX-CRANK)
+ (SOUTH TO VX-EDGE)>
+
+<OBJECT VX-WIND-PROP (IN VX-WIND) (DESC "Signalband")
+ (SYNONYM RIBBON SIGNAL CLOTH SIGNALBAND BAND) (ADJECTIVE SIGNAL)
+ (FLAGS NDESCBIT) (ACTION VX-WIND-PROP-F)>
+
+<ROOM VX-CRANK (IN ROOMS) (DESC "Signalwinde") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine kurze Treppe windet sich um die Achse des Notsignals. Eine Handkurbel ragt über das Ende der Schutzplatte hinaus. Der Handsignalgang liegt im Süden, das Kapselgestell im Osten.")
+ (SOUTH TO VX-WIND)
+ (EAST TO VX-CARGO)>
+
+<OBJECT VX-CRANK-PROP (IN VX-CRANK) (DESC "Handkurbel")
+ (SYNONYM CRANK WINCH HANDLE HANDKURBEL KURBEL) (ADJECTIVE HAND)
+ (FLAGS NDESCBIT) (ACTION VX-CRANK-PROP-F)>
+
+<ROOM VX-CARGO (IN ROOMS) (DESC "Kapselgestell") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein Haltering ruht im Kapselsattel. Die Signalwinde liegt im Westen, die Frachtkonsole im Süden, die Rücklesenische im Südwesten und der Vorraum im Norden.")
+ (WEST TO VX-CRANK)
+ (SOUTH TO VX-LATCH)
+ (SW TO VX-SHARD)
+ (NORTH TO VX-VEST)>
+
+<OBJECT VX-CARGO-PROP (IN VX-CARGO) (DESC "Haltering")
+ (SYNONYM COLLAR SADDLE RING HALTERING) (ADJECTIVE RETAINING)
+ (FLAGS NDESCBIT) (ACTION VX-CARGO-PROP-F)>
+
+<ROOM VX-LATCH (IN ROOMS) (DESC "Frachtkonsole") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die linke Klappe verbirgt ein Etikett, das den Verlauf ihres eigenen Kabels zeigt. Eine separate rote Frachtklappe hängt über der Ablageschale. Das Kapselgestell liegt im Norden, das Nur-Schreiben-Regal im Osten und das Isolierlager im Süden.")
+ (NORTH TO VX-CARGO)
+ (EAST TO VX-FLAG)
+ (SOUTH TO VX-ASH)>
+
+<OBJECT VX-LATCH-PROP (IN VX-LATCH) (DESC "Frachtklappe")
+ (SYNONYM SHUTTER CARGO SCREEN FRACHTKLAPPE KLAPPE) (ADJECTIVE CARGO ROT ROTE)
+ (FLAGS NDESCBIT) (ACTION VX-LATCH-PROP-F)>
+
+<ROOM VX-FLAG (IN ROOMS) (DESC "Nur-Schreiben-Regal") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine Reihe gepresster Papierblöcke hat durchweg gerade Kanten. Eine von Hand beschriftete Übergabekarte liegt zwischen den Streben. Die Frachtkonsole liegt im Westen, die Vorratskennzeichnung im Norden.")
+ (WEST TO VX-LATCH)
+ (NORTH TO VX-LIBRAR)>
+
+<OBJECT VX-FLAG-PROP (IN VX-FLAG) (DESC "Übergabekarte")
+ (SYNONYM CARD TRANSFER ROUTE ÜBERGABEKARTE UEBERGABEKARTE KARTE) (ADJECTIVE TRANSFER)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-FLAG-PROP-F)>
+
+<ROOM VX-LIBRAR (IN ROOMS) (DESC "Vorratskennzeichnung") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Unter dem Stahlregal hörst du jedes Ticken des Signalmechanismus. Hinter einer kleinen Anschlagplatte liegt eine Vorratslochzange. Das Nur-Schreiben-Regal liegt im Süden, die stromlose Leiter im Osten.")
+ (SOUTH TO VX-FLAG)
+ (EAST TO VX-RISER)>
+
+<OBJECT VX-LIBRAR-PROP (IN VX-LIBRAR) (DESC "Vorratslochzange")
+ (SYNONYM PUNCH MARK VORRATSLOCHZANGE LOCHZANGE ZANGE) (ADJECTIVE STORES)
+ (FLAGS NDESCBIT) (ACTION VX-LIBRAR-PROP-F)>
+
+<ROOM VX-RISER (IN ROOMS) (DESC "Stromlose Leiter") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die unteren Sprossen sind aus Metall, die oberen aus Keramik. Eine trockene Sicherungsklinke verhindert, dass ein Wartungsweg an seinem Scharnier rüttelt. Der Weg verzweigt sich nach Westen zur Vorratskennzeichnung und nach Süden zum Übergabevorraum. Der Beobachtungssitz liegt im Norden.")
+ (WEST TO VX-LIBRAR)
+ (SOUTH TO VX-VEST)
+ (NORTH TO VX-OUTLINE IF VX-LADDER-OPEN ELSE "Die Sicherung an der stromlosen Leiter ist noch eingerastet.")>
+
+<OBJECT VX-RISER-PROP (IN VX-RISER) (DESC "Sicherungsklinke")
+ (SYNONYM CATCH SAFETY LEVER SICHERUNGSKLINKE KLINKE) (ADJECTIVE SAFETY)
+ (FLAGS NDESCBIT) (ACTION VX-RISER-PROP-F)>
+
+<ROOM VX-VEST (IN ROOMS) (DESC "Übergabevorraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Warme Luft hinterlässt unter einer Verzeichnisplatte einen trockenen Streifen. Die Leiter liegt im Norden, das Kapselgestell im Süden und die Beweispresse im Osten.")
+ (NORTH TO VX-RISER)
+ (SOUTH TO VX-CARGO)
+ (EAST TO VX-TRANSFER)>
+
+<OBJECT VX-VEST-PROP (IN VX-VEST) (DESC "Verzeichnisplatte")
+ (SYNONYM PLATE MANIFEST NAMES VERZEICHNISPLATTE PLATTE) (ADJECTIVE MANIFEST)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-VEST-PROP-F)>
+
+
+;"Material record beneath the centre"
+
+<ROOM VX-OBS (IN ROOMS) (DESC "Bohrungsring") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein Zeugenzylinder steckt in einem Schraubenloch, wo einst eine Trennwand stand. Das Archiv liegt im Süden, das Verlustverzeichnis im Norden und das Kalibriertor im Osten. Die Essbank und die Abschirmbank liegen im Westen und Südwesten.")
+ (SOUTH TO RECORDS)
+ (NORTH TO VX-NUMBERS)
+ (WEST TO VX-TRAY)
+ (SW TO VX-MUTE)
+ (EAST TO VX-STILE)>
+
+<OBJECT VX-OBS-PROP (IN VX-OBS) (DESC "Zeugenzylinder")
+ (SYNONYM CYLINDER WITNESS PLUG ZEUGENZYLINDER ZYLINDER) (ADJECTIVE WITNESS)
+ (FLAGS NDESCBIT) (ACTION VX-OBS-PROP-F)>
+
+<ROOM VX-NUMBERS (IN ROOMS) (DESC "Verlustverzeichnis") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Über einem schwarzen Regal liegt ein trockener Trichter auf der Seite. Unter seinem Rand wird eine aufgeschlagene Aufnahmeakte offen gehalten. Der Bohrungsring liegt im Süden, die Fotodunkelkammer im Osten und die Schreibkabine im Westen.")
+ (SOUTH TO VX-OBS)
+ (EAST TO VX-SILVER)
+ (WEST TO VX-WRITING)>
+
+<OBJECT VX-NUMBERS-PROP (IN VX-NUMBERS) (DESC "Aufnahmeakte")
+ (SYNONYM FOLD INDEX RECORD AUFNAHMEAKTE AKTE) (ADJECTIVE ACCESSION)
+ (FLAGS NDESCBIT READBIT) (ACTION VX-NUMBERS-PROP-F)>
+
+<ROOM VX-SILVER (IN ROOMS) (DESC "Fotodunkelkammer") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Dunkelheit hat hier eher einen grauen als einen blauen Rand. Am Ende des Entwicklungsrahmens lehnt ein Silberabzug nach hinten. Das Verlustverzeichnis liegt im Westen, das Kalibriertor im Süden.")
+ (WEST TO VX-NUMBERS)
+ (SOUTH TO VX-STILE)>
+
+<OBJECT VX-SILVER-PROP (IN VX-SILVER) (DESC "Silberabzug")
+ (SYNONYM PRINT PHOTO PICTURE SILBERABZUG ABZUG FOTO) (ADJECTIVE SILVER SILBER)
+ (FLAGS NDESCBIT) (ACTION VX-SILVER-PROP-F)>
+
+<ROOM VX-STILE (IN ROOMS) (DESC "Kalibriertor") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Deine Hand kann alle Stangen des Drehkreuzes zugleich erreichen. Eine Kalibrierklinke steht genau so weit offen wie der Stift daneben breit ist. Der Weg verzweigt sich nach Norden zur Fotodunkelkammer und nach Osten zum Isolierlager. Der Bohrungsring liegt im Westen.")
+ (NORTH TO VX-SILVER)
+ (EAST TO VX-ASH)
+ (WEST TO VX-OBS)>
+
+<OBJECT VX-STILE-PROP (IN VX-STILE) (DESC "Kalibrierklinke")
+ (SYNONYM LATCH CALIBRATION CATCH KALIBRIERKLINKE KLINKE) (ADJECTIVE CALIBRATION)
+ (FLAGS NDESCBIT) (ACTION VX-STILE-PROP-F)>
+
+<ROOM VX-ASH (IN ROOMS) (DESC "Isolierlager") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Schränke tragen Papieretiketten in der Farbe der Luft in ihrem Inneren. Eine schlichte isolierte Dose steht allein in einem Kreuz aus Riegeln. Das Kalibriertor liegt im Westen, der Protokolldurchgang im Süden und die Frachtkonsole im Norden.")
+ (WEST TO VX-STILE)
+ (SOUTH TO VX-SHUTTER)
+ (NORTH TO VX-LATCH)>
+
+<OBJECT VX-ASH-PROP (IN VX-ASH) (DESC "isolierte Dose")
+ (SYNONYM TIN CASE INSULATED DOSE) (ADJECTIVE INSULATED ISOLIERT ISOLIERTE)
+ (FLAGS NDESCBIT) (ACTION VX-ASH-PROP-F)>
+
+<ROOM VX-SHUTTER (IN ROOMS) (DESC "Protokolldurchgang") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein langer Holzblock liegt dicht am Schutzglas. Sein Schreibstift klappert, wenn du darunter hindurchgehst. Der Weg verzweigt sich nach Norden zum Isolierlager und nach Osten zum gegenüberliegenden Beobachtungsraum. Die passive Beweispresse liegt im Westen.")
+ (NORTH TO VX-ASH)
+ (EAST TO VX-GUARD)
+ (WEST TO VX-TRANSFER)>
+
+<OBJECT VX-SHUTTER-PROP (IN VX-SHUTTER) (DESC "Schreibstift")
+ (SYNONYM PIN WRITING STYLUS SCHREIBSTIFT STIFT) (ADJECTIVE WRITE)
+ (FLAGS NDESCBIT) (ACTION VX-SHUTTER-PROP-F)>
+
+<ROOM VX-GUARD (IN ROOMS) (DESC "Gegenüberliegender Beobachtungsraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der Leitungsgang biegt sich gerade weit genug, um die Archivtür zu verbergen. Ein Beweisregal erhält Licht von einer Seite der Biegung. Der Protokolldurchgang liegt im Westen, die passive Beweispresse im Norden.")
+ (WEST TO VX-SHUTTER)
+ (NORTH TO VX-TRANSFER)>
+
+<OBJECT VX-GUARD-PROP (IN VX-GUARD) (DESC "Beweisregal")
+ (SYNONYM SILL SHELF BEWEISREGAL REGAL) (ADJECTIVE EVIDENCE)
+ (FLAGS NDESCBIT) (ACTION VX-GUARD-PROP-F)>
+
+<ROOM VX-TRANSFER (IN ROOMS) (DESC "Passive Beweispresse") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Rund um eine Paketpresse riecht trockenes Papier nach Bleistiften. Der Beobachtungsraum liegt im Süden, der Umschlagtest im Norden, der Vorraum im Westen und der Protokolldurchgang im Osten.")
+ (SOUTH TO VX-GUARD)
+ (NORTH TO VX-MEMENTO)
+ (WEST TO VX-VEST)
+ (EAST TO VX-SHUTTER)>
+
+<OBJECT VX-TRANSFER-PROP (IN VX-TRANSFER) (DESC "Paketpresse")
+ (SYNONYM PRESS SEAL TRAY PAKETPRESSE PRESSE) (ADJECTIVE PACKET)
+ (FLAGS NDESCBIT) (ACTION VX-TRANSFER-PROP-F)>
+
+;"The ward pressure cut. Both ends have independent ways home."
+
+<ROOM SV-MANOMETER (IN ROOMS) (DESC "Manometergang") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der Gang wird so eng, dass du eine Schulter drehen musst. Ein gläsernes Messgerät hat zwei Zeiger und nur eine Skala. Darüber liegt der Luftkammervorraum; der Rücklaufschieber liegt im Westen in der Entlastungsnische, eine alte Inspektionskuppel im Osten.")
+ (UP TO VX-ANTER) (WEST TO SV-RELIEF) (EAST TO SV-BLISTER)>
+
+<ROOM SV-BLISTER (IN ROOMS) (DESC "Inspektionskuppel") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein Handlauf wölbt sich um die Kuppel und bietet guten Halt. Der Lack darunter ist auf einer kurzen geraden Linie abgenutzt. Im Westen geht es zurück zum Manometergang; im Norden liegt eine doppelt verglaste Nische.")
+ (WEST TO SV-MANOMETER) (NORTH TO SV-GLASS)>
+
+<ROOM SV-GLASS (IN ROOMS) (DESC "Doppelverglasung") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Zwei Scheiben trennen den Gang vom evakuierten Testraum. Dein Spiegelbild hängt auf der hinteren Scheibe, bis du deinen Ärmel an die vordere legst. Im Süden geht es zurück zur Inspektionskuppel.")
+ (SOUTH TO SV-BLISTER)>
+
+<ROOM SV-RELIEF (IN ROOMS) (DESC "Entlastungsnische") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der flache Abluftkanal endet an einem Rücklaufschieber. Eine Armlänge entfernt sitzt an einem anderen Rohr ein gerippter Umgehungsgriff. Im Norden liegt der Stegabsatz, im Osten der Manometergang; eine kurze Leiter führt hinunter zur Auffanggrube.")
+ (NORTH TO SV-LANDING) (EAST TO SV-MANOMETER) (DOWN TO SV-CATCH)>
+
+<ROOM SV-CATCH (IN ROOMS) (DESC "Auffanggrube") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Von der Grube aus siehst du die andere Seite des Schiebers. Eine gefederte Messingzunge liegt bündig an der Abluftöffnung. Die Leiter nach oben ist dein einziger Ausgang.")
+ (UP TO SV-RELIEF)>
+
+<ROOM SV-LANDING (IN ROOMS) (DESC "Stegabsatz") (FLAGS RLANDBIT ONBIT)
+ (ACTION SV-LANDING-F)
+ (SOUTH TO SV-RELIEF)
+ (NORTH TO SV-TREADWAY IF SV-TREADWAY-OPEN ELSE "Der Steg steht noch aufrecht im Durchgang. Versuch es mit der Sperrklinke.")>
+
+<ROOM SV-TREADWAY (IN ROOMS) (DESC "Membransteg") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Deine Schritte führen über einen verbundenen Streifen genoppter Platten. Die Haut der Membran liegt knapp über deiner Ferse, vollständig hinter einem Schutzgeländer. Im Süden liegt der Absatz, im Norden der Stationsvorraum.")
+ (SOUTH TO SV-LANDING) (NORTH TO SV-WARD-LOCK)>
+
+<ROOM SV-WARD-LOCK (IN ROOMS) (DESC "Stationsvorraum") (FLAGS RLANDBIT ONBIT)
+ (ACTION SV-WARD-LOCK-F)
+ (EAST TO CLINIC)
+ (SOUTH TO SV-TREADWAY IF SV-TREADWAY-OPEN ELSE "Der Steg steht aufrecht im Rahmen. Bei unterschiedlichem Druck kannst du ihn von hier aus nicht absenken.")>
+
+<OBJECT SV-LOBBY-GRILLE (IN VX-ANTER) (DESC "Lüftungsgitter")
+ (SYNONYM GRILLE GRILL VENT INTAKE LÜFTUNGSGITTER LUEFTUNGSGITTER GITTER) (ADJECTIVE VENTILATOR LOWER)
+ (FLAGS NDESCBIT) (ACTION SV-LOBBY-GRILLE-F)>
+
+<OBJECT SV-GAUGE (IN SV-MANOMETER) (DESC "gläsernes Messgerät")
+ (SYNONYM GAUGE MANOMETER NEEDLE NEEDLES SCALE MESSGERÄT MESSGERAET) (ADJECTIVE GLASS DOUBLE GLÄSERN GLAESERN GLÄSERNES GLAESERNES)
+ (FLAGS NDESCBIT READBIT) (ACTION SV-GAUGE-F)>
+
+<OBJECT SV-HANDRAIL (IN SV-BLISTER) (DESC "gebogener Handlauf")
+ (SYNONYM HANDRAIL RAIL HANDLAUF GELÄNDER GELAENDER) (ADJECTIVE BOWED PAINTED GEBOGEN GEBOGENER)
+ (FLAGS NDESCBIT) (ACTION SV-HANDRAIL-F)>
+
+<OBJECT SV-GLAZING (IN SV-GLASS) (DESC "Doppelverglasung")
+ (SYNONYM GLAZING WINDOW GLASS PANE PANES DOPPELVERGLASUNG VERGLASUNG SCHEIBEN) (ADJECTIVE FAR DOUBLE OUTER)
+ (FLAGS NDESCBIT) (ACTION SV-GLAZING-F)>
+
+<OBJECT SV-SHUTTER (IN SV-RELIEF) (DESC "Rücklaufschieber")
+ (SYNONYM SHUTTER RETURN EXHAUST RÜCKLAUFSCHIEBER RUECKLAUFSCHIEBER SCHIEBER) (ADJECTIVE DUCT RETURN EXHAUST)
+ (FLAGS NDESCBIT) (ACTION SV-SHUTTER-F)>
+
+<OBJECT SV-BYPASS (IN SV-RELIEF) (DESC "Umgehungsgriff")
+ (SYNONYM BYPASS HANDLE UMGEHUNGSGRIFF GRIFF) (ADJECTIVE RIBBED BYPASS)
+ (FLAGS NDESCBIT) (ACTION SV-BYPASS-F)>
+
+<OBJECT SV-TONGUE (IN SV-CATCH) (DESC "Messingzunge")
+ (SYNONYM TONGUE FLAP MESSINGZUNGE ZUNGE) (ADJECTIVE BRASS SPRUNG MESSING)
+ (FLAGS NDESCBIT) (ACTION SV-TONGUE-F)>
+
+<OBJECT SV-PAWL (IN SV-LANDING) (DESC "Sicherheitssperrklinke")
+ (SYNONYM PAWL CATCH LATCH SICHERHEITSSPERRKLINKE SPERRKLINKE KLINKE) (ADJECTIVE SAFETY RED LANDING)
+ (FLAGS NDESCBIT) (ACTION SV-PAWL-F)>
+
+<OBJECT SV-DIAPHRAGM (IN SV-TREADWAY) (DESC "Gummimembran")
+ (SYNONYM DIAPHRAGM SKIN MEMBRANE GUMMIMEMBRAN MEMBRAN) (ADJECTIVE RUBBER GUMMI)
+ (FLAGS NDESCBIT) (ACTION SV-DIAPHRAGM-F)>
+
+<OBJECT SV-RELEASE (IN SV-WARD-LOCK) (DESC "Stationsentriegelung")
+ (SYNONYM RELEASE LEVER LATCH STATIONSENTRIEGELUNG ENTRIEGELUNG) (ADJECTIVE WARD MANUAL)
+ (FLAGS NDESCBIT) (ACTION SV-PAWL-F)>
+
+<OBJECT SV-CONTACT (IN SV-WARD-LOCK) (DESC "Kontaktstreifen")
+ (SYNONYM CONTACT STRIP MARK PRINT TRACE KONTAKTSTREIFEN KONTAKT STREIFEN) (ADJECTIVE CONTACT SMALL YELLOW)
+ (FLAGS NDESCBIT READBIT) (ACTION SV-CONTACT-F)>

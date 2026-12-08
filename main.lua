@@ -52,7 +52,6 @@ while i <= #arg do
 end
 
 local story_module = options.story_module or "infocom.zork1.zork1"
-local companion_words = require("zilscript.reader.Prompts").companion
 
 -- Create game environment
 local env = runtime.create_game_env()
@@ -68,7 +67,10 @@ if not runtime.load_modules(env, { story_module }, {save_lua = true}) then
 	os.exit(1)
 end
 
-local is_book = story_module:match("^books%.%a%a%.") ~= nil
+local german = env.BOOK_LANGUAGE == "de"
+local prompts = require("zilscript.reader.Prompts")
+local companion_words = german and prompts.companionGerman or prompts.companion
+local is_book = german or story_module:match("^books%.%a%a%.") ~= nil
 if is_book then env.END_WITHOUT_PROMPT = true end
 
 local story_prefix = story_module:match("^(.*)%.")
@@ -194,7 +196,7 @@ while game:is_running() do
       end
     else
       if query.error then
-        io.stderr:write("\nCompanion error: " .. tostring(query.error) .. "\n")
+        io.stderr:write("\n" .. companion_words.error .. tostring(query.error) .. "\n")
       end
       io.write("\n> ")
       local input = io.read()

@@ -1,0 +1,32 @@
+{
+  "id": "books-de.wondertown",
+  "title": "Der Lehrling des letzten Spielzeugmachers",
+  "shortDescription": "Rette den Zauber einer Spielzeugwerkstatt, bevor der Morgen anbricht.",
+  "description": "Du bist Pip, der kleine Lehrling von Großvater Tolliver, dem letzten Spielzeugmacher von Wrenfold. Nach Ladenschluss erwacht das Spielzeug zum Leben. Doch heute Nacht ist Tolliver verschwunden, und der Haken für den Werkstattschlüssel ist leer.\n\nFolge der Spur aus der Werkstatt in die verschneiten Straßen. Ein Nussknacker, eine Kuckucksuhr und ein geflickter Spielzeugfuchs können dir vielleicht helfen, den Schlüssel zu finden und Wrenfolds mechanisches Herz vor dem Morgengrauen aufzuziehen.",
+  "author": "Studio Null",
+  "year": 2024,
+  "rating": 4.7,
+  "reviewCount": 286,
+  "startFile": "wondertown.zil",
+  "reviews": [
+    {
+      "author": "ClockworkReader",
+      "rating": 5,
+      "title": "Whimsical with real heart",
+      "body": "The toy workshop is charming from the first room, but the story has more emotional weight than I expected. Pip is a wonderful protagonist."
+    },
+    {
+      "author": "ParserFan",
+      "rating": 5,
+      "title": "A warm modern Infocom homage",
+      "body": "The WIND and OIL puzzles are clever, fair, and perfectly matched to the setting. It feels nostalgic without being stuck in the past."
+    },
+    {
+      "author": "ToyboxTactician",
+      "rating": 4,
+      "title": "Cozy, clever, and bittersweet",
+      "body": "The puzzles are approachable, but the ending choices still made me pause. A lovely all-ages adventure."
+    }
+  ],
+  "genre": "Märchenabenteuer"
+}

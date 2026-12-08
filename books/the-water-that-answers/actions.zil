@@ -1286,7 +1286,7 @@
         <TELL "The cover bows around one rusted screw. It will come away if you pry it carefully." CR> <RTRUE>)
        (<VERB? OPEN PUSH PULL TAKE>
         <COND (<NOT ,HAVE-MARKER>
-               <TELL "The tape is still playing. The cover can wait." CR>)
+               <TELL "The cover can wait. Listen to the tape first." CR>)
               (<==? ,REPORT-DETAIL 4>
                <TELL "The splice is already exposed. Take the work order to " THE ,TELEPHONE ,PERIOD>)
               (T <SETG REPORT-DETAIL 4>

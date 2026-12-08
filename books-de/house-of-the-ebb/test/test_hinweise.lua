@@ -1,0 +1,21 @@
+-- Each fourth hint must name a command accepted by the German parser.
+local Walk = require("tests.story_walk")
+local game = Walk.new("books-de.house-of-the-ebb.house-of-the-ebb")
+local function hint(expected)
+	for _ = 1, 3 do game:command("hinweis") end
+	assert(game:command("hinweis"):find(expected, 1, true))
+end
+game:play({ "norden", "westen" })
+hint("UNTERSUCHE BECHER")
+game:play({ { "untersuche becher", expect = "K. R." }, "osten", "osten" })
+hint("LIES ZÄHLBLATT")
+game:play({ { "lies zählblatt", expect = "Dritte" }, "westen", "norden" })
+hint("LIES SCHILD")
+game:play({ { "lies schild", expect = "Bremse" }, "oben" })
+hint("ÖFFNE LADEN")
+game:play({ { "öffne laden", expect = "Riegel" } })
+hint("DREHE LINSE")
+game:play({ { "drehe linse", expect = "leeren Liegeplatz" }, "osten" })
+hint("LÄUTE GLOCKE")
+game:play({ { "läute glocke", expect = "ENDE: DAS UFER HÖRT ZU" } })
+print("ok - sechs deutsche Hinweise und ihre Befehle")

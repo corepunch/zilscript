@@ -1,0 +1,14 @@
+{
+  "id": "books-de.silent-vector",
+  "title": "Der stille Vektor",
+  "shortDescription": "Vier Menschen gehören zur Besatzung. Alle erinnern sich an eine fünfte Person.",
+  "description": "Du bist für die Technik der Forschungsstation Asterion zuständig. Von einer fernen Relaisstation ist ein Signal zurückgekehrt. Seitdem erinnert sich die Besatzung an jemanden, für den sich in den Stationsaufzeichnungen kein einziger Eintrag findet.\n\nStelle die Kühlung wieder her, vergleiche unabhängige Aufzeichnungen und entscheide, wie du die Besatzung nach Hause bringst und was mit dem Signal geschehen soll. Ein Science-Fiction-Horrorrätsel mit zwei Enden und optionalen Hinweisen. Die Geschichte handelt unter anderem von Trauer und ungewollten Erinnerungen.",
+  "author": "Studio Null",
+  "year": 2026,
+  "rating": 0,
+  "reviewCount": 0,
+  "startFile": "silent-vector.zil",
+  "reviews": [],
+  "genre": "Science-Fiction-Horror",
+  "statusLine": "moves"
+}

@@ -16,6 +16,7 @@ local test_files = {
 	"tests/test_llm.lua",
 	"tests/test_macro_expansion.lua",
 	"tests/test_parser.lua",
+	"tests/test_parser_german.lua",
 	"tests/test_partial_objects.lua",
 	"tests/test_parser_manners.lua",
 	"tests/test_require_system.lua",

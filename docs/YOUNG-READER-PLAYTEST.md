@@ -21,3 +21,24 @@ room destinations and free-form dialogue are not part of this pass; room
 descriptions name the directions and hints teach short usable commands.
 
 Run `lua5.4 tests/test_young_reader_commands.lua` or `make test-book-walkthroughs`.
+
+## German editions
+
+Put everyday verbs in `zork-de/syntax.zil`, not in an input preprocessor.
+Test whole spoken-style sentences, including articles: `guck dir die Kiste an`,
+`guck in die Kiste`, `heb die Kiste auf`, `mach die Töpfe zu`, and
+`frag Ruth nach der Rose`. Opening and closing are separate grammar entries;
+`leg X auf Y` and `steck X in Y` keep their own placement actions.
+
+Keep puzzle wording in the book's own grammar and action files. Pocket Weather
+accepts `halt den Bericht über den Kessel` and
+`schreib das Versprechen auf die Karte`; Toymaker accepts
+`benutze die Ölkanne für die Leiter` and teaches the actual winding command.
+Don't retain English object vocabulary that doubles as a German article:
+e.g. `DIE` for a stamping tool or `DEN` for an animal's hideout.
+Where possible, test the exact phrase the prose teaches, then test a short
+variant and a wrong target.
+
+Run `make test-german-walkthroughs`. The two translated children's drafts
+covered here are Pocket Weather and Toymaker; Bell and Borrowed Tomorrows
+do not yet have German story packages in this checkout.

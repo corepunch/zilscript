@@ -1,7 +1,10 @@
 return {
 	companion = { controls = "Use ↑ or ↓ to pick an action and Enter to play it. You can also type a command.",
 		question = "What will you do?", scene = "In this scene", move = "Go somewhere",
-		prompt = "Choose a number, or type any command: " },
+		prompt = "Choose a number, or type any command: ", error = "Companion error: " },
+	companionGerman = { controls = "Wähle mit ↑ oder ↓ eine Aktion und bestätige mit der Eingabetaste. Du kannst auch einen Befehl tippen.",
+		question = "Was möchtest du tun?", scene = "Hier", move = "Weitergehen",
+		prompt = "Wähle eine Nummer oder tippe einen Befehl: ", error = "Fehler in der Auswahl: " },
 	look = "look", inventory = "inventory", wait = "wait", take = "take", examine = "examine",
 	lookTitle = "Look around", inventoryTitle = "Inventory",
 	-- Commands handled separately by the completion generator.
