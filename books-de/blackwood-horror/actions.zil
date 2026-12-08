@@ -61,7 +61,7 @@ so wie Zork I den Inhalt des Briefkastens erst nach dem Öffnen auflistet. UNCOV
     <FSET .CONT ,TOUCHBIT>
     <RTRUE>>
 
-"Der Messingsschlüssel liegt unter den Empfangspapieren, INVISIBLE bis sie
+"Der Messingschlüssel liegt unter den Empfangspapieren, INVISIBLE bis sie
 durchsucht werden, so wie Zork I das Gitterrost unter den Blättern versteckt."
 
 <ROUTINE RECEPTION-PAPERS-F ()
@@ -69,7 +69,7 @@ durchsucht werden, so wie Zork I das Gitterrost unter den Blättern versteckt."
            <COND (<AND <FSET? ,BRASS-KEY ,INVISIBLE> <IN? ,BRASS-KEY ,RECEPTION-ROOM>>
                   <FCLEAR ,BRASS-KEY ,INVISIBLE>
                   <THIS-IS-IT ,BRASS-KEY>
-                  <TELL "Du siebst Aufnahmeformulare und von Feuchtigkeit zerfressene Rechnungen durch. Darunter liegt ein kleiner Messingsschlüssel, kalt beim Anfassen." CR>)
+                  <TELL "Du siebst Aufnahmeformulare und von Feuchtigkeit zerfressene Rechnungen durch. Darunter liegt ein kleiner Messingschlüssel, kalt beim Anfassen." CR>)
                  (T
                   <TELL "Aufnahmeformulare und Rechnungen, von Feuchtigkeit zu Brei geworden. Sonst verbirgt sich nichts darunter." CR>)>
            <RTRUE>)
@@ -278,7 +278,7 @@ der Spieler nie im Dunkeln steht."
                 <COND (<NOT ,PATIENT-FILE-LORE>
                        <SETG PATIENT-FILE-LORE T>
                        <SETG PATIENT-LORE <+ ,PATIENT-LORE 1>>)>
-                <TELL "Ein Aktenordner mit der Aufschrift »Patient 189 - VERTRAULICH«. Darin Krankenakten und Notizen: »Proband zeigt außerordentliche Schmerzresistenz. Geisteszustand verschlechtert sich. Empfehle Verlegung in die Isolierstation. Dr. Mordecai hat persönliches Interesse an diesem Fall bekundet. Nachtrag: Patient für experimentelle Behandlung in die Kapelle verlegt. 1. Nov. 1952.« Darunter ein Aktenvermer, der den Verlegungsschein ins Aktenbüro schickt." CR>
+                <TELL "Ein Aktenordner mit der Aufschrift »Patient 189 - VERTRAULICH«. Darin Krankenakten und Notizen: »Proband zeigt außerordentliche Schmerzresistenz. Geisteszustand verschlechtert sich. Empfehle Verlegung in die Isolierstation. Dr. Mordecai hat persönliches Interesse an diesem Fall bekundet. Nachtrag: Patient für experimentelle Behandlung in die Kapelle verlegt. 1. Nov. 1952.« Darunter ein Aktenvermerk, der den Verlegungsschein ins Aktenbüro schickt." CR>
                 <RTRUE>)
           (<VERB? SMELL>
            <TELL "Altes Papier und abgestandener Zigarettenrauch, als hätte jemand diese Akte viele Male, spät in der Nacht, gelesen." CR>)
@@ -1020,7 +1020,7 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
 
 <ROUTINE SAFE-KEY-F ()
          <COND (<VERB? EXAMINE>
-                <TELL "Ein kleiner Messingsschlüssel mit einem nummerierten Anhänger, auf dem »S-001« steht. Er sieht wie ein Tresorschlüssel aus." CR>
+                <TELL "Ein kleiner Messingschlüssel mit einem nummerierten Anhänger, auf dem »S-001« steht. Er sieht wie ein Tresorschlüssel aus." CR>
                 <RTRUE>)
           (<VERB? RUB>
            <TELL "Der Schlüssel ist klein und glatt, lange von einer Hand getragen." CR>)>>
@@ -1658,7 +1658,7 @@ verlorenen Namen."
                (<AND <VERB? OPEN UNLOCK>
                      <NOT <FSET? ,BOTTOM-DRAWER ,OPENBIT>>
                      <IN? ,BRASS-KEY ,WINNER>>
-                <TELL "Du steckst den Messingsschlüssel ins Schloss. Er dreht sich reibungslos. Die Schublade gleitet auf und enthüllt ein ledergebundenes Kassenbuch und eine Patientenakte darin." CR>
+                <TELL "Du steckst den Messingschlüssel ins Schloss. Er dreht sich reibungslos. Die Schublade gleitet auf und enthüllt ein ledergebundenes Kassenbuch und eine Patientenakte darin." CR>
                 <SETG DRAWER-UNLOCKED T>
                 <FSET ,BOTTOM-DRAWER ,OPENBIT>
                 <RTRUE>)
@@ -2459,7 +2459,7 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
 		<TELL "Der Index läuft von ACRE bis YEW. Die Karten bedecken dasselbe Jahr immer wieder. Das Verteilungsbrett im Annex könnte erklären, wonach zu suchen ist." CR>)
 	      (<VERB? SEARCH LOOK-INSIDE OPEN>
 		<COND (<NOT ,BLACKWOOD-ASH-IDENTIFIED>
-			<TELL "Du versuchst Patientennummern und Daten. Keines ist eine Überschrift. Eine Stationsquittung wäre unter dem Alias in " THE ,BLACKWOOD-ADMISSION-LEDGER ,PERIOD " eingetragen worden.">)
+			<TELL "Du versuchst Patientennummern und Daten. Keines ist eine Überschrift. Eine Stationsquittung wäre unter dem Alias im Aufnahmeregister eingetragen worden." CR>)
 		      (<FSET? ,BLACKWOOD-WARD-RECEIPT ,INVISIBLE>
 			<FCLEAR ,BLACKWOOD-WARD-RECEIPT ,INVISIBLE>
 			<THIS-IS-IT ,BLACKWOOD-WARD-RECEIPT>
@@ -2906,8 +2906,8 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
 <ROUTINE BH-DISTRICT-CHOICES ()
  <COND
   (<EQUAL? ,HERE ,BH-TICKET-LODGE>
-   <CHOICE "bh-ticket-lodge.observe" "Messingstange untersuchen" "untersuche messingstange" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-ticket-lodge.act" "Messingstange reiben" "reibe messingstange" ,CHOICE-PROGRESS 85>
+   <CHOICE "bh-ticket-lodge.observe" "Messingleiste untersuchen" "untersuche leiste" ,CHOICE-INVESTIGATE 72>
+   <CHOICE "bh-ticket-lodge.act" "Messingleiste berühren" "berühre leiste" ,CHOICE-PROGRESS 85>
    <CHOICE "bh-ticket-lodge.east" "Nach Osten zur Fahrzeugwaschanlage gehen" "ost" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move">
    <CHOICE "bh-ticket-lodge.south" "Nach Süden zum Wartehäuschen gehen" "süd" ,CHOICE-RETURN 68>

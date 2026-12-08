@@ -254,9 +254,9 @@
 <ROUTINE NUTMEG-DESC-F (RARG)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
            <COND (<EQUAL? ,NUTMEG-TRUST -1>
-                  <TELL "Nutmeg lockt sich in der entferntesten Ecke mit dem Rücken zu Pip." CR>)
+                  <TELL "Nutmeg liegt in der hintersten Ecke zusammengerollt und kehrt Pip den Rücken zu." CR>)
                  (,KEY-FOUND
-                  <TELL "Nutmeg Uhren Pip mit weichen Knopf Augen." CR>)
+                  <TELL "Nutmeg beobachtet Pip mit sanftem Blick aus ihren Knopfaugen." CR>)
                  (T
                   <TELL "Eine geflickte Spielzeugfüchsin liegt zusammengerollt im Bett und beobachtet Pip mit Knopfaugen. Der fehlende Werkstattschlüssel tickt leise an ihrem Hals." CR>)>
            <RTRUE>)>>
@@ -312,7 +312,7 @@
            <RTRUE>)
           (<EQUAL? ,PRSO ,HEART-MECH>
            <COND (<NOT ,KEY-FOUND>
-                  <TELL "Der Herzmechanismus ist still. Sein Schlüsselloch ist dunkel und leer. Der Werkstattschlüssel wird benötigt, um ihn wieder zum Leben zu erwecken." CR>)
+                  <TELL "Der Herzmechanismus ist still. Sein Schlüsselloch ist dunkel und leer. Nur der Werkstattschlüssel kann ihn wieder zum Leben erwecken." CR>)
                  (,KEY-WOUND
                   <TELL "Das Herz dreht sich bereits. Seine Zahnräder bewegen sich, aber zu langsam. Stelle Gefährten neben das Herz, zum Beispiel mit PLATZIERE SOLDAT." CR>)
                  (<NOT <IN? ,WORKSHOP-KEY ,WINNER>>
@@ -357,17 +357,17 @@
                   <SETG LADDER-OILED T>
                   <SCORE-UPD 5>)
                  (T
-                  <TELL "Der Mechanismus braucht Öl. Eine Öldose wartet vielleicht irgendwo in der Werkstatt." CR>)>
+                  <TELL "Der Mechanismus braucht Öl. Ein Ölkännchen steht vielleicht irgendwo in der Werkstatt." CR>)>
            <RTRUE>)
           (<EQUAL? ,PRSO ,LOFT-LADDER>
            <COND (,LADDER-OILED
-                  <TELL "Die klappbare Loftleiter arbeitet bereits reibungslos." CR>)
+                  <TELL "Die Klappleiter zum Dachboden funktioniert bereits reibungslos." CR>)
                  (<IN? ,OIL-CAN ,WINNER>
                   <TELL "Pip ölt das Gelenk der Klappleiter. Es knarrt kurz und lässt sich wieder bewegen." CR>
                   <SETG LADDER-OILED T>
                   <SCORE-UPD 5>)
                  (T
-                  <TELL "Das Eisen braucht Öl. Die Werkbank versteckt vielleicht eine Dose." CR>)>
+                  <TELL "Das Eisen braucht Öl. Vielleicht steht ein Kännchen unter der Werkbank." CR>)>
            <RTRUE>)
            (T
             <TELL "Das muss nicht geölt werden." CR>)>>
@@ -463,20 +463,20 @@
            <TELL "Der Messingschlüsselhaken an der Wand hält keinen Schlüssel.">
            <COND (<AND <IN? ,KEY-STRING ,WORKSHOP-FLOOR> <NOT <FSET? ,KEY-STRING ,TOUCHBIT>>>
                   <TELL " Nur eine ausgefranste Schnur baumelt davon.">)>
-           <TELL " Der Haken selbst ist kalt - überhaupt keine Magie mehr." CR>)
+           <TELL " Der Haken selbst ist kalt – keine Spur von Magie." CR>)
            (<VERB? TAKE>
-            <TELL "Der Haken ist fest an der Wand befestigt.">
+            <TELL "Der Haken sitzt fest an der Wand.">
             <COND (<AND <IN? ,KEY-STRING ,WORKSHOP-FLOOR> <NOT <FSET? ,KEY-STRING ,TOUCHBIT>>>
-                   <TELL " Aber die Schnur, die von ihr baumelt, sieht aus, als ob sie frei kommen könnte.">)>
+                   <TELL " Aber die Schnur, die daran baumelt, sieht aus, als ließe sie sich lösen.">)>
             <CRLF>)
            (<VERB? RUB>
-            <TELL "Pip berührt den Haken. Es ist kalt wie eine Winterpfütze. Letzte Nacht summte es warm unter Pips Fingern, so wie es immer war, wenn der Schlüssel dort hing." CR>)
+            <TELL "Pip berührt den Haken. Er ist kalt wie eine Winterpfütze. Letzte Nacht summte er warm unter Pips Fingern, so wie es immer war, wenn der Schlüssel dort hing." CR>)
            (<VERB? SMELL>
             <TELL "Pip schnuppert am Haken. Messing, altes Öl - und, sehr schwach, etwas wildes und pelziges, wie ein Fuchs." CR>)
            (<VERB? KNOCK>
             <TELL "Pip klopft an den Haken. Ein dünner, einsamer Ton verklingt in der stillen Werkstatt." CR>)
            (<VERB? LISTEN>
-            <TELL "Pip wartet auf das vertraute Summen des Schlüssels. Der Haken ist so leise, dass Pip die Werkstatt hören kann, die sich um ihn herum niederlässt." CR>)>>
+            <TELL "Pip wartet auf das vertraute Summen des Schlüssels. Der Haken ist so still, dass Pip das leise Knacken der Werkstatt hören kann." CR>)>>
 
 <ROUTINE WORKBENCH-F ()
     <COND (<VERB? EXAMINE LOOK-INSIDE LOOK-UNDER SEARCH>
@@ -745,7 +745,7 @@ coat, and the pages in his handwriting."
            <RTRUE>)
           (<VERB? CLIMB CLIMB-FOO CLIMB-UP>
            <COND (,BERTRAND-WOUND
-                  <TELL "Pip steigt von der Kiste auf den Stuhl, klettert vorsichtig über die breiten Bücher und zieht sich hinauf auf " CR>
+                  <TELL "Pip steigt von der Kiste auf den Stuhl, klettert vorsichtig über die breiten Bücher und zieht sich auf die Arbeitsplatte hinauf." CR>
                   <GOTO ,COUNTERTOP>)
                  (T
                   <TELL "Kapitän Bertrands erstarrte Holzstiefel versperren den Stuhlsitz. Pip erreicht die Bücher erst, wenn er sich bewegt." CR>)>
@@ -851,7 +851,7 @@ coat, and the pages in his handwriting."
                   <TELL "Eine staubige Glasvitrine.">
                   <COND (<OR <IN? ,TIN-SOLDIER ,DISPLAY-CASE> <IN? ,MUSIC-BOX ,DISPLAY-CASE>>
                          <TELL " Durch das Glas siehst du">
-                         <COND (<IN? ,TIN-SOLDIER ,DISPLAY-CASE> <TELL " Ein Zinnsoldat">)>
+                         <COND (<IN? ,TIN-SOLDIER ,DISPLAY-CASE> <TELL " einen Zinnsoldaten">)>
                          <COND (<AND <IN? ,TIN-SOLDIER ,DISPLAY-CASE> <IN? ,MUSIC-BOX ,DISPLAY-CASE>> <TELL " und">)>
                          <COND (<IN? ,MUSIC-BOX ,DISPLAY-CASE> <TELL " eine silberne Musikbox">)>
                          <TELL ".">)>
@@ -873,18 +873,18 @@ coat, and the pages in his handwriting."
            <COND (<IN? ,TIN-SOLDIER ,DISPLAY-CASE> <TELL ", und der Zinnsoldat im Inneren scheint etwas gerader zu stehen">)>
            <TELL "." CR>)
           (<VERB? RUB>
-           <TELL "Pip wischt einen sauberen Streifen durch den Staub mit einer Hülle. Jetzt ist er staubig und das Glas leuchtet." CR>)>>
+           <TELL "Pip wischt mit dem Ärmel einen Streifen im Staub frei. Nun ist der Ärmel staubig und das Glas glänzt." CR>)>>
 
 <ROUTINE TIN-SOLDIER-F ()
     <COND (<VERB? PLACE-HEART> <V-PLACE-HEART>)
           (<VERB? EXAMINE>
-           <TELL "Ein tapferer Zinnsoldat, in leuchtend rot und blau gemalt. Auf seinem Bajonett ist ein Rostfleck, aber seine gemalten Augen sind ruhig. Er steht aufmerksam da, als ob er auf Befehle warten würde." CR>)
+           <TELL "Ein tapferer Zinnsoldat, in leuchtendem Rot und Blau bemalt. Auf seinem Bajonett ist ein Rostfleck, aber seine gemalten Augen sind ruhig. Er steht aufmerksam da, als ob er auf Befehle warten würde." CR>)
           (<AND <VERB? PLAY RUB KNOCK> <IN? ,TIN-SOLDIER ,DISPLAY-CASE> <NOT <FSET? ,DISPLAY-CASE ,OPENBIT>>>
            <TELL "Der Zinnsoldat steht hinter dem Glas. Pips Finger quietschen nur an der Vorderseite der Vitrine." CR>)
           (<VERB? PLAY>
-           <TELL "„Links, rechts, links, rechts! Pip marschiert den Zinnsoldat über die Arbeitsplatte. Er ist schwerer als er aussieht und sehr ruhig auf den Füßen." CR>)
+           <TELL "„Links, rechts, links, rechts!“ Pip lässt den Zinnsoldaten über die Arbeitsplatte marschieren. Er ist schwerer, als er aussieht, und steht sehr sicher auf den Füßen." CR>)
           (<VERB? RUB>
-           <TELL "Pip reibt die Roststelle am Bajonett, sie kommt nicht ab, aber die Dose erwärmt sich schnell in Pips Händen." CR>)
+           <TELL "Pip reibt die Roststelle am Bajonett. Sie geht nicht ab, aber das Zinn wird in Pips Händen schnell warm." CR>)
           (<VERB? KNOCK>
            <TELL "Pip klopft an den Zinnhut des Soldaten. Ting! Es klingt hell und mutig, wie ein winziges Horn." CR>)>>
 
@@ -900,12 +900,12 @@ coat, and the pages in his handwriting."
                   (T
                    <TELL "Eine kleine silberne Musikbox mit einer winzigen Kurbel an der Seite. Sie würde wohl eine Melodie spielen, wenn sie aufgezogen wäre." CR>)>)
           (<AND <VERB? LISTEN RUB> <IN? ,MUSIC-BOX ,DISPLAY-CASE> <NOT <FSET? ,DISPLAY-CASE ,OPENBIT>>>
-           <TELL "Die Musikbox sitzt still hinter dem Glas. Pip drückt seine Nase auf den Koffer, kann ihn aber nicht berühren." CR>)
+           <TELL "Die Spieldose steht still hinter dem Glas. Pip drückt die Nase an die Vitrine, kann die Dose aber nicht berühren." CR>)
           (<VERB? LISTEN>
            <COND (<AND <IN? ,MUSIC-BOX ,WORKSHOP-HEART> <NOT <FSET? ,MUSIC-BOX ,TAKEBIT>>>
-                  <TELL "Das Schlaflied spielt weiter und weiter und hält Zeit mit dem großen Herzen." CR>)
+                  <TELL "Das Schlaflied spielt weiter und weiter und hält mit dem großen Herzen den Takt." CR>)
                  (,MUSIC-BOX-PLAYED
-                  <TELL "Die Melodie hat aufgehört, aber Pip kann es immer noch summen. Großvaters Schlaflied ist schwer zu vergessen." CR>)
+                  <TELL "Die Melodie hat aufgehört, aber Pip kann sie immer noch summen. Großvaters Schlaflied ist schwer zu vergessen." CR>)
                  (T
                   <TELL "Pip hält den Kasten an ein Ohr. Stille -- aber irgendwo drinnen wartet eine kleine Feder darauf zu singen." CR>)>)
           (<VERB? RUB>
@@ -913,7 +913,7 @@ coat, and the pages in his handwriting."
 
 <ROUTINE SHOP-WINDOW-F ()
     <COND (<VERB? EXAMINE LOOK-THROUGH>
-           <TELL "Durch das frostige Schaufenster kann Pip die schneebedeckte Straße draußen sehen. Das Gesicht des Uhrturms ist blass im Mondlicht und der Schnee ist tiefer als Pip hoch.">
+           <TELL "Durch das frostige Schaufenster kann Pip die schneebedeckte Straße draußen sehen. Das Zifferblatt des Uhrturms ist blass im Mondlicht und der Schnee ist tiefer als Pip hoch.">
            <COND (<L? ,TICK-COUNT 31>
                   <TELL " Der Himmel ist jetzt merklich heller. Die Morgendämmerung nähert sich.">)>
            <TELL CR>)
@@ -922,17 +922,17 @@ coat, and the pages in his handwriting."
           (<VERB? KNOCK>
            <TELL "Klopfen, Klopfen, Klopfen. Das kalte Glas klappert ein wenig in seinem Rahmen. Auf der Straße schaut niemand nach oben." CR>)
           (<VERB? OPEN>
-           <TELL "Das Fenster ist zugemalt und viel zu groß für Pip. Der Weg nach draußen ist die Haustiertür auf dem Werkstattboden." CR>)>>
+           <TELL "Das Fenster ist zugemalt und viel zu groß für Pip. Der Weg nach draußen führt durch die kleine Klappe in der Werkstatttür." CR>)>>
 
 <ROUTINE TOY-BUTTON-F ()
     <COND (<VERB? GIVE-TO> <V-GIVE-TO>)
           (<VERB? PLACE-HEART> <V-PLACE-HEART>)
           (<VERB? EXAMINE>
-           <TELL "Ein Ersatz-Schwarzknopf, genau die richtige Größe für das fehlende Auge einer Puppe. Es ist glatt und leicht warm, als ob jemand es gehalten hätte." CR>)
+           <TELL "Ein schwarzer Ersatzknopf, genau richtig für das fehlende Auge einer Puppe. Er ist glatt und leicht warm, als hätte ihn jemand in der Hand gehalten." CR>)
           (<VERB? RUB>
-           <TELL "Pip reibt den Knopf, bis er scheint. In ihm sieht Pip eine winzige runde Reflexion - und hinter ihm sieht die Lumpenpuppe ein Auge, das hoffentlich zuschaut." CR>)
+           <TELL "Pip reibt den Knopf, bis er glänzt. Darin sieht Pip ein winziges rundes Spiegelbild – und hinter sich das eine Auge der Stoffpuppe, das hoffnungsvoll zusieht." CR>)
           (<VERB? SPIN>
-           <TELL "Pip dreht den Knopf auf der Arbeitsplatte. Es wirbelt wie eine winzige Oberseite, wackelt und fällt mit einem Klick flach." CR>)>>
+           <TELL "Pip dreht den Knopf auf der Arbeitsplatte. Er wirbelt wie ein winziger Kreisel, wackelt und fällt mit einem Klicken um." CR>)>>
 
 ; === STORAGE-LOFT OBJECT HANDLERS ===
 
@@ -944,7 +944,7 @@ coat, and the pages in his handwriting."
            <SCORE-UPD 5> <RTRUE>)
           (<AND <EQUAL? ,NUTMEG-TRUST -1>
                 <IN? ,TIN-SOLDIER ,WINNER>>
-           <TELL "Ohne Nutmegs Hilfe improvisiert Pip. Das Bajonett des Zinnsoldats greift den Riegel hinter Old Tick. Ein Klick antwortet aus der Werkstatt unten: Die andere Uhr ist aufgeschwenkt und enthüllt die Studientreppe." CR>
+           <TELL "Ohne Nutmegs Hilfe improvisiert Pip. Das Bajonett des Zinnsoldats greift den Riegel hinter Old Tick. Ein Klick antwortet aus der Werkstatt unten: Die andere Uhr ist aufgeschwenkt und enthüllt die Treppe zum Arbeitszimmer." CR>
            <SETG STUDY-ACCESS T>
            <SCORE-UPD 5> <RTRUE>)>>
 
@@ -989,14 +989,14 @@ coat, and the pages in his handwriting."
 
 <ROUTINE TOY-BOX-F ()
     <COND (<VERB? EXAMINE>
-           <COND (<AND <IN? ,TOLLIVER-JOURNAL ,STORAGE-LOFT> <NOT <FSET? ,TOLLIVER-JOURNAL ,TOUCHBIT>>> <TELL "Ein Lederjoch liegt neben der Box. ">)>
+           <COND (<AND <IN? ,TOLLIVER-JOURNAL ,STORAGE-LOFT> <NOT <FSET? ,TOLLIVER-JOURNAL ,TOUCHBIT>>> <TELL "Ein ledernes Tagebuch liegt neben dem Karton. ">)>
            <COND (<FSET? ,TOY-BOX ,OPENBIT>
-                  <TELL "Ein staubiger Karton mit der Aufschrift „Broken – For Repair.">
+                  <TELL "Ein staubiger Karton mit der Aufschrift „Kaputt – zur Reparatur“.">
                   <COND (<IN? ,DOLL-ARM ,TOY-BOX>
                          <TELL " Im Inneren liegt ein Porzellanpuppenarm unter anderen zerbrochenen Stücken.">)>
                   <TELL CR>)
                  (T
-                  <TELL "Ein staubiger Karton mit der Aufschrift \"Broken -- For Repair\". Die Klappen sind zugeklappt." CR>)>)
+                  <TELL "Ein staubiger Karton mit der Aufschrift „Kaputt – zur Reparatur“. Die Klappen sind geschlossen." CR>)>)
            (<AND <VERB? OPEN>
                  <NOT <FSET? ,TOY-BOX ,OPENBIT>>>
             <TELL "Pip öffnet den Karton. Darin liegen kaputte Spielzeugteile: ein Puppenarm aus Porzellan, ein Holzrad und einige Federn. Tolliver wollte sie immer reparieren." CR>
@@ -1004,23 +1004,23 @@ coat, and the pages in his handwriting."
             <RTRUE>)
            (<AND <VERB? OPEN>
                  <FSET? ,TOY-BOX ,OPENBIT>>
-            <TELL "Die Box ist bereits geöffnet." CR>
+            <TELL "Der Karton ist bereits geöffnet." CR>
             <RTRUE>)
            (<VERB? SMELL>
             <TELL "Die Schachtel riecht nach altem Karton und Staub, mit einem kleinen Hauch von Klebstoff." CR>)
            (<VERB? RUB>
             <TELL "Pip bläst den Staub vom Etikett. Großvaters Handschrift ist rund und vorsichtig, so wie er auf Pips Geburtstagskarten schreibt." CR>)
            (<VERB? PUSH MOVE>
-            <TELL "Pip schiebt den Kasten. Es kratzt über die Bretter und etwas in Rasseln - Federn vielleicht, oder Räder." CR>)>>
+            <TELL "Pip schiebt den Karton. Er kratzt über die Bretter, und darin rasselt etwas – vielleicht Federn oder Räder." CR>)>>
 
 <ROUTINE DOLL-ARM-F ()
     <COND (<VERB? PLACE-HEART> <V-PLACE-HEART>)
           (<VERB? EXAMINE>
-           <TELL "Ein zarter Porzellanpuppenarm aus Tollivers Reparaturbox. Die Finger sind sanft gerollt, als ob er nach etwas greifen würde. Er behielt sogar dieses kleine zerbrochene Stück; es war es immer noch wert, gerettet zu werden." CR>)
+           <TELL "Ein zarter Porzellanpuppenarm aus Tollivers Reparaturbox. Die Finger sind leicht gekrümmt, als wollten sie nach etwas greifen. Tolliver bewahrte sogar dieses kleine zerbrochene Stück auf; auch es war ihm eine Reparatur wert." CR>)
           (<VERB? RUB>
            <TELL "Das Porzellan ist kühl und glatt wie eine Eierschale. Pip hält es sehr vorsichtig." CR>)
           (<VERB? SHAKE>
-           <TELL "Pip gibt dem Arm ein kleines Zittern. Die kleine Hand scheint Hallo zu winken." CR>)>>
+           <TELL "Pip schüttelt den Arm ein wenig. Die kleine Hand scheint Hallo zu winken." CR>)>>
 
 <ROUTINE TOLLIVER-JOURNAL-F ()
     <COND (<VERB? READ EXAMINE>
@@ -1045,13 +1045,13 @@ coat, and the pages in his handwriting."
                  (T <DO-WALK ,P?EAST>)>)
           (<VERB? EXAMINE>
            <COND (<EQUAL? ,HERE ,MAILBOX-CORNER>
-                  <TELL "Zwei Spuren überlappen sich hier. Der kleine Fuchs kam zum Pfosten, drehte sich um und legte eine Pfote fast genau in ihren eigenen Druck zurück nach Westen. Von dort führen sie nach Süden zum Schrottplatz." CR>)
+                  <TELL "Zwei Spuren überlappen sich hier. Die kleine Füchsin kam zum Pfosten, drehte um und setzte ihre Pfoten auf dem Rückweg nach Westen fast genau in die eigenen Spuren. Von dort führen sie nach Süden zum Schrottplatz." CR>)
                  (T
-                  <TELL "Winzige Fuchs-Fußabdrücke im Schnee - unverkennbar spielzeuggroß. Sie führen nach Osten durch die Gasse, in Richtung des Uhrenquadrats. Jemand kleiner und schneller kam in diese Richtung, und vor nicht allzu langer Zeit." CR>)>)
+                  <TELL "Winzige Fuchsspuren im Schnee – unverkennbar von einem Spielzeug. Sie führen nach Osten durch die Gasse zum Uhrenplatz. Jemand kleiner und schneller kam in diese Richtung, und vor nicht allzu langer Zeit." CR>)>)
           (<VERB? RUB>
-           <TELL "Pip kniet und steckt eine Hand in einen Druck. Die Pfote, die es machte, war kaum größer als Pips eigene Handfläche mit vier ordentlichen Zehen." CR>)
+           <TELL "Pip kniet nieder und legt eine Hand in einen Abdruck. Die Pfote war kaum größer als Pips Handfläche und hatte vier zierliche Zehen." CR>)
           (<VERB? SMELL>
-           <TELL "Pip schnupft den Schnee. Kalt und darunter ein schwacher Geruch von Zedernspäne. Wer auch immer diese Spuren gemacht hat, war irgendwo in der Nähe einer Werkstatt." CR>)>>
+           <TELL "Pip schnupft den Schnee. Kalt und darunter ein schwacher Geruch nach Zedernspänen. Wer auch immer diese Spuren gemacht hat, war irgendwo in der Nähe einer Werkstatt." CR>)>>
 
 <ROUTINE STREETLAMP-F ()
     <COND (<VERB? EXAMINE>
@@ -1061,35 +1061,35 @@ coat, and the pages in his handwriting."
           (<VERB? LISTEN>
            <TELL "Die kleine Flamme zischt und knallt, wie jemand, der ein Geheimnis zu schnell flüstert, um es zu verstehen." CR>)
           (<VERB? KNOCK KICK>
-           <TELL "Die Flamme springt, flimmert und setzt sich wieder ein." CR>)
+           <TELL "Die Flamme zuckt, flackert und beruhigt sich wieder." CR>)
           (<VERB? RUB>
-           <TELL "Pip wärmt seine kalten Hände auf dem Posten. Es ist nur ein wenig warm, aber es ist besser als nichts in einer Nacht wie dieser." CR>)>>
+           <TELL "Pip wärmt seine kalten Hände am Laternenpfahl. Er ist nur ein wenig warm, aber es ist besser als nichts in einer Nacht wie dieser." CR>)>>
 
 <ROUTINE SNOW-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Frischer Schnee bedeckt die Kopfsteinpflaster. Er funkelt um die Fuchsabdrücke herum und seine Kälte reicht sogar durch Pips Wollkleidung." CR>)
+           <TELL "Frischer Schnee bedeckt das Kopfsteinpflaster. Er funkelt um die Fuchsabdrücke herum und seine Kälte reicht sogar durch Pips Wollkleidung." CR>)
           (<VERB? TAKE>
            <TELL "Der Schnee schmilzt in Pips winzigen Händen. Es gibt keinen sinnvollen Weg, ihn zu tragen." CR>)
           (<VERB? PLAY>
            <TELL "Pip rollt einen Schneeball, der nicht größer als eine Erbse ist, und setzt ihn auf einen etwas größeren. Ein sehr kleiner Schneemann für einen sehr kleinen Gnom." CR>)
           (<VERB? KICK>
-           <TELL "Pip tritt in den Schnee. Es sprüht in einen glitzernden Ventilator - und ein Teil davon geht durch seinen Kragen. Brrr!" CR>)
+           <TELL "Pip tritt in den Schnee. Er sprüht glitzernd auseinander – und ein Teil davon fällt Pip in den Kragen. Brrr!" CR>)
           (<VERB? RUB>
-           <TELL "Der Schnee ist oben weich und unten knusprig. Pips Finger werden rosa vor Kälte." CR>)>>
+           <TELL "Der Schnee ist oben weich und unten knirschend fest. Pips Finger werden rosa vor Kälte." CR>)>>
 
 ; === CLOCK-SQUARE OBJECT HANDLERS ===
 
 <ROUTINE CLOCK-TOWER-F ()
     <COND (<VERB? EXAMINE>
            <COND (,TOWER-WOUND
-                  <TELL "Der Uhrenturm steht über dem Platz, sein großartiges Gesicht tickt jetzt mit einem langsamen, stetigen Takt. Die Zeit fühlt sich gedehnt an - Pip hat wertvolle zusätzliche Stunden gekauft." CR>)
+                  <TELL "Der Uhrenturm ragt über dem Platz auf, seine große Uhr tickt nun langsam und gleichmäßig. Die Zeit scheint sich zu dehnen – Pip hat wertvolle Stunden gewonnen." CR>)
                   (T
-                   <TELL "Der riesige Glockenturm dominiert den Platz. Sein Gesicht zeigt die Stunden bis zum Morgengrauen - jede Zecke seiner großen Hand erinnert daran, dass die Zeit knapp wird. Ein Messingaufwickelmechanismus sitzt an der Basis, zu hoch, als dass Pip alleine reicht." CR>)>)
+                   <TELL "Der riesige Glockenturm dominiert den Platz. Sein Zifferblatt zeigt die Stunden bis zum Morgengrauen – jedes Vorrücken des großen Zeigers erinnert daran, dass die Zeit knapp wird. Ein Aufziehmechanismus aus Messing sitzt am Fuß des Turms, für Pip allein unerreichbar." CR>)>)
           (<VERB? LISTEN>
            <COND (,TOWER-WOUND
                   <TELL "TOCK ... ... TOCK. Der Turm tickt jetzt langsam, tief und geduldig, als ob die Zeit selbst beschlossen hat, auf Pip zu warten." CR>)
                  (T
-                  <TELL "TOCK. TOCK. TOCK. Die Zecke des Turms ist so tief, dass Pip es in seinen Stiefeln spürt. Es klingt, als ob es in Eile ist." CR>)>)
+                  <TELL "TOCK. TOCK. TOCK. Das Ticken des Turms ist so tief, dass Pip es in den Stiefeln spürt. Es klingt, als hätte die Uhr es eilig." CR>)>)
           (<VERB? WIND SPIN>
            <PERFORM ,V?WIND ,CLOCK-WINDING>
            <RTRUE>)
@@ -1111,31 +1111,31 @@ coat, and the pages in his handwriting."
           (<VERB? WIND> <V-WIND>)
           (<VERB? EXAMINE>
            <COND (,TOWER-WOUND
-                  <TELL "Ein kleines Rad fängt einen Zahn, hebt ihn an und lässt ihn fallen. Dieser kleine Tropfen lässt die Zecke vom Quadrat hören." CR>)
+                  <TELL "Ein kleines Rad fängt einen Zahn, hebt ihn an und lässt ihn fallen. Dieses kleine Fallen erzeugt das Ticken, das über den Platz zu hören ist." CR>)
                   (T
                    <TELL "Ein Aufziehmechanismus aus Messing am Fuß des Turms. Pip kann ihn knapp nicht erreichen und braucht etwas zum Daraufstehen." CR>)>)
           (<VERB? LISTEN>
-           <TELL "Innerhalb des Messinggehäuses klicken und wirbeln Gänge, so beschäftigt wie Bienen in einem Bienenstock." CR>)>>
+           <TELL "Im Messinggehäuse klicken und drehen sich Zahnräder, so beschäftigt wie Bienen in einem Bienenstock." CR>)>>
 
 <ROUTINE BAKER-TOY-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Ein hölzernes Bäckerspielzeug steht im Bäckereifenster, eingefroren im Akt des Knetens von Teig. Sein gemaltes Lächeln ist fröhlich, aber seine Augen sind immer noch - keine Magie mehr in ihm." CR>)
+           <TELL "Ein hölzernes Bäckerspielzeug steht im Bäckereifenster, mitten beim Teigkneten erstarrt. Sein gemaltes Lächeln ist fröhlich, aber seine Augen sind reglos – keine Magie mehr in ihm." CR>)
           (<VERB? KNOCK>
            <TELL "Pip klopft an das Bäckereifenster. Klopfen, Klopfen. Der Bäcker schaut nicht nach oben. Seine Hände bleiben im Holzteig versenkt." CR>)
           (<VERB? SMELL>
            <TELL "Pip drückt seine Nase an das Glas. Sehr schwach riecht das Fenster immer noch nach Zimtbrötchen." CR>)
           (<VERB? RUB>
-           <TELL "Pip kann nur das kalte Fenster vor dem Bäcker berühren. Es hinterlässt einen kleinen, nebligen Handabdruck." CR>)>>
+           <TELL "Pip kann nur die kalte Scheibe vor dem Bäcker berühren. Darauf bleibt ein kleiner beschlagener Handabdruck zurück." CR>)>>
 
 <ROUTINE TOY-LAMPS-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Blechspielzeuglampen punktieren die Kopfsteinpflaster, ihr Licht schwach und flackernd. Wie alles andere in Wrenfold geht ihnen die Magie aus. Bald werden sie auch dunkel werden." CR>)
+           <TELL "Spielzeuglaternen aus Blech säumen das Kopfsteinpflaster, ihr Licht ist schwach und flackert. Wie alles andere in Wrenfold geht ihnen die Magie aus. Bald werden sie auch dunkel werden." CR>)
           (<VERB? RUB>
            <TELL "Die nächste Lampe ist kaum warm. Ihre winzige Flamme zittert, als wäre sie auch kalt." CR>)
           (<VERB? LISTEN>
-           <TELL "Die Lampen fluten leise, wie ein Wasserkocher, der fast aufgegeben hat zu kochen." CR>)
+           <TELL "Die Lampen zischen leise, wie ein Wasserkocher, der fast aufgegeben hat zu kochen." CR>)
           (<VERB? KICK ATTACK>
-           <TELL "Die schlechten Lampen haben schon genug zu kämpfen. Pip lässt sie stehen." CR>)>>
+           <TELL "Die armen Lampen haben schon genug zu kämpfen. Pip lässt sie stehen." CR>)>>
 
 ; === MAILBOX-CORNER OBJECT HANDLERS ===
 
@@ -1185,22 +1185,22 @@ coat, and the pages in his handwriting."
           (<VERB? SMELL>
            <TELL "Das Papier riecht nach Pfefferminze und Lampenöl. Es riecht genau wie Großvater." CR>)
           (<VERB? OPEN LOOK-INSIDE> <PERFORM ,V?READ ,LETTER> <RTRUE>)
-          (<VERB? RUB> <TELL "Pip glättet den Umschlag. Eine Ecke bleibt gebogen, wo Großvater es flach mit dem Daumen drückte." CR>)>>
+          (<VERB? RUB> <TELL "Pip glättet den Umschlag. Eine Ecke bleibt gebogen, wo Großvater sie mit dem Daumen glatt strich." CR>)>>
 
 <ROUTINE SCARF-F ()
     <COND (<VERB? GIVE-TO> <V-GIVE-TO>)
           (<VERB? EXAMINE>
-           <TELL "Ein rotes Wolltuch, das in den Schnee gefallen ist. Es ist gut gemacht und immer noch warm - wer es verloren hat, kann nicht weit gegangen sein. Es sieht so aus, als würde es perfekt zu einem kleinen Spielzeug passen." CR>)
+           <TELL "Ein roter Wollschal, der in den Schnee gefallen ist. Er ist gut gemacht und noch warm – wer ihn verloren hat, kann nicht weit sein. Er würde einem kleinen Spielzeug genau passen." CR>)
           (<VERB? RUB SQUEEZE>
            <TELL "Die Wolle ist dick und weich, die Art, die den kältesten Wind fernhält." CR>)
           (<VERB? WEAR>
-           <TELL "Pip wickelt den Schal um und um seinen Hals. Er ist so lang, dass er am Ende stolpert. Jemand, der kälter ist, braucht ihn mehr - Pip wickelt ihn wieder ab." CR>)
+           <TELL "Pip wickelt den Schal mehrmals um den Hals. Er ist so lang, dass Pip über das Ende stolpert. Jemand, der kälter ist, braucht ihn mehr - Pip wickelt ihn wieder ab." CR>)
           (<VERB? SMELL>
            <TELL "Der Schal riecht nach Schnee und Wolle und ein wenig nach einem warmen Kamin in der Ferne." CR>)>>
 
 <ROUTINE MAILBOX-LETTERS-F ()
     <COND (<VERB? EXAMINE READ>
-           <TELL "Ein Bündel nicht gesendeter Briefe im Briefkasten. Sie sind an Spielzeug gerichtet - Einladungen zu Teepartys, Dankeschön-Notizen, eine Buntstiftzeichnung eines Kindes. In einem Umschlag steht einfach \"Für Nutmeg\" in wackeligen Briefen. Es wurde nie geöffnet." CR>)>>
+           <TELL "Ein Bündel unversandter Briefe im Briefkasten. Sie sind an Spielzeug gerichtet - Einladungen zu Teepartys, Dankeschön-Notizen, eine Buntstiftzeichnung eines Kindes. Auf einem Umschlag steht in zittrigen Buchstaben nur „Für Nutmeg“. Er wurde nie geöffnet." CR>)>>
 
 ; === SCRAP-YARD OBJECT HANDLERS ===
 
@@ -1243,7 +1243,7 @@ coat, and the pages in his handwriting."
 <ROUTINE HEADLESS-DOLL-F ()
     <COND (<VERB? EXAMINE>
            <COND (<IN? ,DOLL-HEAD ,SCRAP-CART>
-                  <TELL "Die Porzellanpuppe liegt im Bett des Wagens in ihrem zerrissenen Kleid, die Hände gefaltet, ihr bemalter Kopf ruht endlich neben ihr. Sie ist bereit, repariert zu werden." CR>)
+                  <TELL "Die Porzellanpuppe liegt auf der Ladefläche des Wagens in ihrem zerrissenen Kleid, die Hände gefaltet, ihr bemalter Kopf ruht endlich neben ihr. Sie ist bereit, repariert zu werden." CR>)
                  (T
                   <TELL "Eine kopflose Porzellanpuppe in einem zerrissenen Kleid. Trotz ihres Zustands hat jemand ihre Hände ordentlich in ihrem Schoß gefaltet. Sie sieht irgendwie friedlich aus - als ob sie darauf wartet, wieder gesund zu werden." CR>)>)
           (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSO ,DOLL-HEAD> <EQUAL? ,PRSI ,HEADLESS-DOLL>>
@@ -1251,7 +1251,7 @@ coat, and the pages in his handwriting."
           (<VERB? LISTEN>
            <TELL "Pip hört keine Stimme, nur das stetige Klacken des Wagens unter den gefalteten Händen der Puppe." CR>)
           (<VERB? TAKE>
-           <TELL "Der Wagen hat sie so vorsichtig gelegt. Pip lässt sie in ihrer Aufbewahrung." CR>)
+           <TELL "Der Wagen hat sie so vorsichtig hingelegt. Pip lässt sie in seiner Obhut." CR>)
           (<VERB? RUB>
            <TELL "Pip glättet das zerrissene Kleid der Puppe und steckt die lose Spitze wieder an ihren Platz. Ihre gefalteten Hände sind kalt wie Schnee." CR>)>>
 
@@ -1260,19 +1260,19 @@ coat, and the pages in his handwriting."
           (<AND <VERB? TAKE> <IN? ,DOLL-HEAD ,SCRAP-CART>>
            <TELL "Der Kopf ruht jetzt neben seiner Puppe im Wagen. Pip lässt sie zusammen." CR>)
           (<VERB? EXAMINE>
-           <TELL "Ein Porzellanpuppenkopf mit aufgemalten blauen Augen und rosenknospenförmigen Lippen. Er passt zu der kopflosen Puppe im Wagen. Sie gehörten eindeutig einmal zusammen." CR>)
+           <TELL "Ein Porzellanpuppenkopf mit aufgemalten blauen Augen und Lippen wie Rosenknospen. Er passt zu der kopflosen Puppe im Wagen. Sie gehörten eindeutig einmal zusammen." CR>)
           (<VERB? RUB>
            <TELL "Pip wischt sanft den Schnee von den Wangen der Puppe. Ihre gemalten Augen sehen etwas weniger einsam aus." CR>)>>
 
 <ROUTINE TOY-HORSE-F ()
     <COND (<AND <VERB? TAKE> <IN? ,TOY-HORSE ,SCRAP-CART>>
-           <TELL "Das Pferd ist sicher im Bett des Wagens und wartet darauf, repariert zu werden. Pip lässt es dort stehen." CR>)
+           <TELL "Das Pferd ist sicher auf der Ladefläche des Wagens und wartet darauf, repariert zu werden. Pip lässt es dort stehen." CR>)
           (<VERB? EXAMINE>
            <TELL "Ein hölzernes Spielzeugpferd, dessen Farbe abgeplatzt ist und dessen Bein fehlt. Es schaukelt sanft bei Pips Berührung, als ob es vom Galoppieren träumen würde." CR>)
           (<VERB? PLAY>
-           <TELL "„Clip-Clop, Clip-Clop! Pip schaukelt das Pferd hin und her. Es wackelt auf seinen drei Beinen, aber es scheint es zu genießen." CR>)
+           <TELL "„Klippklapp, klippklapp!“ Pip schaukelt das Pferd hin und her. Es wackelt auf seinen drei Beinen, aber es scheint es zu genießen." CR>)
           (<VERB? RUB>
-           <TELL "Pip streichelt die gemalte Mähne des Pferdes. Unter den Chips war die Farbe einst ein leuchtendes Kirschrot." CR>)>>
+           <TELL "Pip streichelt die gemalte Mähne des Pferdes. Unter den abgeplatzten Stellen leuchtet noch das einstige Kirschrot." CR>)>>
 
 <ROUTINE YARD-GATE-F ()
     <COND (<VERB? EXAMINE>
@@ -1370,16 +1370,16 @@ coat, and the pages in his handwriting."
            <COND (<EQUAL? ,HERE ,WORKSHOP-HEART> <PERFORM ,V?WIND ,HEART-MECH>)
                  (T <TELL "Der Schlüssel dreht sich zwischen Pips Fingern. Er gehört in die Aufziehöffnung von " THE ,HEART-MECH ,PERIOD>)>)
           (<AND <VERB? TAKE> ,KEY-WOUND>
-           <TELL "Die gewundenen Zähne halten es fest. Pip lässt den Schlüssel mit dem Herzen drehen." CR>)
+           <TELL "Die ineinandergreifenden Zähne halten ihn fest. Pip lässt den Schlüssel mit dem Herzen drehen." CR>)
           (<VERB? LISTEN>
-           <COND (,KEY-WOUND <TELL "Der Schlüssel tickt in der Zeit mit dem großen Herzen jetzt, laut und sicher." CR>)
+           <COND (,KEY-WOUND <TELL "Der Schlüssel tickt nun laut und gleichmäßig im Takt des großen Herzens." CR>)
                  (T <TELL "Tick ... tick ... tick. Das Ticken des Schlüssels ist schwach und langsam, wie ein verschlafener Herzschlag." CR>)>)
           (<VERB? RUB>
            <TELL "Das Messing ist warm, wärmer als Metall sein sollte. Unter Pips Daumen fühlt sich das geschnitzte Muster an wie winzige Zahnräder." CR>)
           (<VERB? EXAMINE>
-           <COND (,KEY-WOUND <TELL "Die kleinen Rillen in der Messingtaste verzahnen sich mit den Zähnen des Herzens. Jede Zecke dreht die Taste um eine Kerbe." CR>)
+           <COND (,KEY-WOUND <TELL "Die kleinen Rillen im Messingschlüssel greifen in die Zähne des Herzens. Mit jedem Ticken dreht sich der Schlüssel eine Kerbe weiter." CR>)
                  (,KEY-FOUND
-                  <TELL "Der Werkstattschlüssel. Messing, warm im Griff, mit einem komplizierten Wickelmuster auf dem Kopf. Es tickt schwach -- ein winziger Herzschlag. Das hält Wrenfolds Spielzeug am Leben." CR>)
+                  <TELL "Der Werkstattschlüssel aus Messing liegt warm in Pips Hand. Seinen Griff schmückt ein kunstvoll verschlungenes Muster. Er tickt schwach -- ein winziger Herzschlag. Das hält Wrenfolds Spielzeug am Leben." CR>)
                  (T
                   <TELL "Der Werkstattschlüssel hängt an einer Schnur um den Hals des Fuchses. Er ist aus Messing, aufwändig geschnitzt, und er tickt – schwach, aber stetig. Er ist die Quelle all der Magie in Wrenfold." CR>)>)
            (<AND <VERB? TAKE>
@@ -1404,19 +1404,19 @@ coat, and the pages in his handwriting."
 <ROUTINE RAG-BED-F ()
     <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
            <COND (<AND <IN? ,STRING-BALL ,FOX-DEN> <NOT <FSET? ,STRING-BALL ,TOUCHBIT>>> <TELL "Ein rotes Wollknäuel liegt zwischen den Lumpen. ">)>
-           <TELL "Ein gemütliches Nest aus Lumpen und Zweigen. Es riecht schwach nach Zedernspänen, genau wie Tollivers Werkstatt. Jemand hat sich hier ein Zuhause geschaffen." CR>)
+           <TELL "Ein gemütliches Nest aus Stoffresten und Zweigen. Es riecht schwach nach Zedernspänen, genau wie Tollivers Werkstatt. Jemand hat sich hier ein Zuhause geschaffen." CR>)
           (<VERB? RUB>
-           <TELL "Die Lumpen sind weich und immer noch ein wenig warm. Einer von ihnen ist ein Stück Großvaters altem Flanellhemd." CR>)
+           <TELL "Die Lumpen sind weich und immer noch ein wenig warm. Einer stammt von Großvaters altem Flanellhemd." CR>)
           (<VERB? SMELL>
            <TELL "Zedernspäne und warmer Fuchs. Es riecht wie jemand, der sich sehr bemüht, sich zu Hause zu fühlen." CR>)>>
 
 <ROUTINE TOY-CANDLE-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Eine winzige Spielzeugkerze, nicht größer als Pips Finger. Seine Flamme ist stetig und warm - echtes Feuer, echtes Licht. Es muss schon lange gebrannt haben." CR>)
+           <TELL "Eine winzige Spielzeugkerze, nicht größer als Pips Finger. Ihre Flamme brennt ruhig und warm – echtes Feuer, echtes Licht. Sie muss schon lange brennen." CR>)
           ;"Not LAMP-OFF: its TURN OFF grammar wants the candle in hand, so a
             reader's menu would offer an action that can only be refused."
           (<VERB? BLOW>
-           <TELL "Pip erwägt, es auszublasen, aber stoppt. Es ist die einzige Wärme in dieser kalten kleinen Höhle." CR>)
+           <TELL "Pip erwägt, sie auszublasen, hält aber inne. Es ist die einzige Wärme in dieser kalten kleinen Höhle." CR>)
           (<VERB? SMELL>
            <TELL "Die Kerze riecht nach Honig und Bienenwachs, süß wie ein Sommernachmittag." CR>)
           (<VERB? RUB>
@@ -1425,31 +1425,31 @@ coat, and the pages in his handwriting."
 <ROUTINE STRING-BALL-F ()
     <COND (<VERB? GIVE-TO> <V-GIVE-TO>)
           (<VERB? EXAMINE>
-           <TELL "Ein roter Garnballen. Er ist leicht ausgefranst, als ob jemand damit gespielt hätte. Ein Fuchs vielleicht." CR>)
+           <TELL "Ein rotes Wollknäuel. Es ist leicht ausgefranst, als ob jemand damit gespielt hätte. Ein Fuchs vielleicht." CR>)
           (<VERB? PLAY>
-           <TELL "Pip rollt das Garn über den Boden. Es wickelt eine kleine rote Spur ab, und Pip wickelt es wieder auf, rund und rund." CR>)
+           <TELL "Pip rollt das Garn über den Boden. Dabei rollt es einen roten Faden ab, den Pip sorgfältig wieder aufwickelt." CR>)
           (<VERB? RUB SQUEEZE>
-           <TELL "Das Garn ist weich und zerknittert, mit Zahnspuren hier und da." CR>)>>
+           <TELL "Das Garn ist weich und zerzaust, mit Zahnspuren hier und da." CR>)>>
 
 ; === TOLLIVER-STUDY OBJECT HANDLERS ===
 
 <ROUTINE TOLLIVER-COAT-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Großvater Tollivers abgenutztes Tweed-Mantel. Es riecht immer noch nach ihm - Holzspäne, Lampenöl und etwas schwach nach Pfefferminze. Die Taschen sind leer." CR>)
+           <TELL "Großvater Tollivers abgenutzter Tweedmantel. Er riecht immer noch nach ihm – nach Holzspänen, Lampenöl und einem Hauch Pfefferminze. Die Taschen sind leer." CR>)
           (<VERB? WEAR>
            <TELL "Der Mantel ist viel zu groß für Pip; er würde ihn ganz verschlingen. Trotzdem wickelt Pip eine Ecke um seine Schultern. Es ist warm. Es fühlt sich immer noch an wie Tolliver." CR>)
           (<VERB? SMELL>
            <TELL "Pip vergräbt sein Gesicht im Tweed. Holzspäne, Lampenöl, Pfefferminze. Für einen Moment stechen Pips Augen." CR>)
           (<VERB? SQUEEZE>
-           <TELL "Pip umarmt den großen Mantel, so hart er kann. Es ist fast so, als würde er den Großvater umarmen." CR>)
+           <TELL "Pip umarmt den großen Mantel, so fest er kann. Es ist fast so, als würde er den Großvater umarmen." CR>)
           (<VERB? SEARCH LOOK-INSIDE>
            <TELL "Pip klettert auf halbem Weg in eine Tasche. Sie hält nur eine Pfefferminzhülle und eine kleine Locke aus Messingdraht." CR>)>>
 
 <ROUTINE TEA-CUP-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Eine Tasse Tee, lange kalt. Eine Haut aus Staub schwimmt auf der Oberfläche. Tolliver hat es nie fertiggebracht." CR>)
+           <TELL "Eine Tasse Tee, lange kalt. Eine Haut aus Staub schwimmt auf der Oberfläche. Tolliver hat ihn nie ausgetrunken." CR>)
           (<VERB? DRINK>
-           <TELL "Pip taucht einen Finger in den kalten Tee. Es ist bitter mit dem Alter, also lässt er den Rest." CR>)
+           <TELL "Pip taucht einen Finger in den kalten Tee. Er ist inzwischen bitter geworden, also lässt Pip den Rest stehen." CR>)
           (<VERB? SMELL>
            <TELL "Kalter Pfefferminztee. Großvater trank immer Pfefferminztee während er spät arbeitete." CR>)
           (<VERB? RUB>
@@ -1466,33 +1466,33 @@ coat, and the pages in his handwriting."
           (<VERB? LOOK-UNDER>
            <TELL "Pip kriecht unter dem Schreibtisch. Hier ist das Ticken von unten am lautesten und kommt durch die Bretter." CR>)
           (<VERB? KNOCK>
-           <TELL "Pip klopft an den Schreibtisch. Etwas tief unter dem Boden scheint sich zu erholen." CR>)
+           <TELL "Pip klopft an den Schreibtisch. Etwas tief unter dem Boden scheint zu antworten." CR>)
           (<VERB? RUB>
-           <TELL "Das Holz ist blass getragen, wo die Ellbogen des Großvaters Nacht für Nacht ruhten." CR>)>>
+           <TELL "Das Holz ist hell abgewetzt, wo die Ellbogen des Großvaters Nacht für Nacht ruhten." CR>)>>
 
 <ROUTINE DIAGRAM-F ()
     <COND (<VERB? READ EXAMINE>
            <COND (<NOT ,DIAGRAM-READ>
                   <SETG DIAGRAM-READ T>
                   <SCORE-UPD 3>)>
-           <TELL "Eine handgezeichnete Skizze des Innenlebens der Werkstatt. Tolliver hat die Herzkammer sorgfältig eingezeichnet. Darunter steht: „Kurble das Herz mit dem Werkstattschlüssel. Das Herz mit Gefährten umgeben – je mehr Liebe, desto stärker die Magie. Jedes Spielzeug trägt Erinnerungen an die Kinder, die es geliebt haben. Diese Erinnerungen sind Kraft.“" CR>)>>
+           <TELL "Eine handgezeichnete Skizze des Innenlebens der Werkstatt. Tolliver hat die Herzkammer sorgfältig eingezeichnet. Darunter steht: „Kurble das Herz mit dem Werkstattschlüssel. Umgib das Herz mit Gefährten – je mehr Liebe, desto stärker die Magie. Jedes Spielzeug trägt Erinnerungen an die Kinder, die es geliebt haben. Diese Erinnerungen sind Kraft.“" CR>)>>
 
 <ROUTINE STUDY-JOURNAL-F ()
     <COND (<VERB? READ EXAMINE>
            <COND (<NOT ,STUDY-JOURNAL-READ>
                   <SETG STUDY-JOURNAL-READ T>
                   <SCORE-UPD 3>)>
-           <TELL "Tollivers Tagebuch, offen für den letzten Eintrag. Die Handschrift ist wackelig, aber entschlossen: „Ich kann das Herz nicht alleine aufziehen. Die Magie ist schwach geworden und ich bin alt. Aber Pip - liebe Pip - ist immer noch klein genug, um die Herzkammer zu erreichen. Wenn der Schlüssel gefunden wird und Pip Freunde gefunden hat, dann kann das Herz vielleicht wieder schlagen. Ich habe den Schlüssel in der Werkstatt gelassen. Ich hoffe nur, dass es genug ist. Pip, wenn Sie das lesen - ich bin stolz auf Sie. Sie waren immer mehr als nur ein Lehrling. - G.T." CR>)>>
+           <TELL "Tollivers Tagebuch, offen für den letzten Eintrag. Die Handschrift ist wackelig, aber entschlossen: „Ich kann das Herz nicht alleine aufziehen. Die Magie ist schwach geworden und ich bin alt. Aber Pip – mein lieber Pip – ist immer noch klein genug, um die Herzkammer zu erreichen. Wenn der Schlüssel gefunden wird und Pip Freunde gefunden hat, dann kann das Herz vielleicht wieder schlagen. Ich habe den Schlüssel in der Werkstatt gelassen. Ich hoffe nur, dass es genug ist. Pip, wenn du das liest – ich bin stolz auf dich. Du warst immer mehr als nur ein Lehrling. – G.T.“" CR>)>>
 
 <ROUTINE STUDY-CHR-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Der Stuhl wird zurückgeschoben, als ob Großvater nur einen Schritt zurückgetreten wäre.">
+           <TELL "Der Stuhl steht zurückgeschoben, als wäre Großvater nur kurz aufgestanden.">
            <COND (<AND <IN? ,TOLLIVER-COAT ,TOLLIVER-STUDY> <NOT <FSET? ,TOLLIVER-COAT ,TOUCHBIT>>> <TELL " Sein Mantel hängt immer noch über dem Rücken.">)>
            <CRLF>)
           (<VERB? RUB>
-           <TELL "Der Sitz wird in eine weiche Mulde getragen. Es ist jetzt kalt - niemand hat seit Tagen hier gesessen." CR>)
+           <TELL "Der Sitz ist zu einer weichen Mulde durchgesessen. Er ist jetzt kalt – niemand hat seit Tagen hier gesessen." CR>)
           (<VERB? PUSH MOVE>
-           <TELL "Pip schiebt den Stuhl ordentlich unter den Schreibtisch, so wie es Großvater gefällt. Er wird fertig sein, wenn er nach Hause kommt." CR>)>>
+           <TELL "Pip schiebt den Stuhl ordentlich unter den Schreibtisch, so wie es Großvater gefällt. So ist alles bereit, wenn er nach Hause kommt." CR>)>>
 
 ; === WORKSHOP-HEART OBJECT HANDLERS ===
 
@@ -1507,8 +1507,8 @@ coat, and the pages in his handwriting."
                                   <NOT <FSET? .TOY ,TAKEBIT>>>
                              <COND (<0? .COUNT> <TELL " während ">) (T <TELL " und ">)>
                              <TELL THE .TOY>
-                             <COND (<EQUAL? .TOY ,MUSIC-BOX> <TELL " Spielt mit">)
-                                   (<EQUAL? .TOY ,TIN-SOLDIER> <TELL " Ständerwächter">)
+                             <COND (<EQUAL? .TOY ,MUSIC-BOX> <TELL " spielt mit">)
+                                   (<EQUAL? .TOY ,TIN-SOLDIER> <TELL " steht Wache">)
                                    (T <TELL " ruht an seiner Basis">)>
                              <SET COUNT <+ .COUNT 1>>)>
                       <SET TOY <NEXT? .TOY>>>
@@ -1524,47 +1524,47 @@ coat, and the pages in his handwriting."
                   <COND (<G? ,COMPANION-COUNT 0>
            <TELL " Die Anwesenheit von Pips Gefährten hat das Licht heller gemacht, das Ticken stärker.">)>
                   <COND (<G? ,COMPANION-COUNT 0>
-                         <TELL " Pip kann jetzt mehr Begleiter mitbringen oder VOLLENDE und einige Spielzeuge schlafen lassen.">)>
+                         <TELL " Pip kann weitere Gefährten herbringen oder VOLLENDE eingeben und einige Spielzeuge schlafen lassen.">)>
                   <TELL " Ein Messingschlüsselloch leuchtet in seiner Mitte - der Werkstattschlüssel ist vorhanden." CR>)
                  (T
-                  <TELL "Das Herz der Werkstatt - ein riesiger Messingmechanismus aus ineinandergreifenden Zahnrädern - steht still und still. In seiner Mitte wartet ein Schlüsselloch, dunkel und leer. Um die Wände herum stehen Dutzende von Spielzeugen, die im Schatten eingefroren sind, als ob sie hierher kommen und hoffen, wieder aufgewickelt zu werden." CR>)>)
+                  <TELL "Das Herz der Werkstatt - ein riesiger Messingmechanismus aus ineinandergreifenden Zahnrädern - steht völlig still. In seiner Mitte wartet ein Schlüsselloch, dunkel und leer. An den Wänden stehen Dutzende Spielzeuge, im Schatten erstarrt, als wären sie in der Hoffnung hergekommen, wieder aufgezogen zu werden." CR>)>)
           (<VERB? LISTEN>
            <COND (,KEY-WOUND
                   <TELL "Pip drückt eine Hand auf den Mechanismus. Tick, tick, tick -- ein Herzschlag, der stärker wird." CR>)
                   (T
                    <TELL "Stille. Das Herz ist völlig still. Nicht einmal ein Echo." CR>)>)
           (<VERB? RUB>
-           <COND (,KEY-WOUND <TELL "Das Messing wird unter Pips Hand warm, wie ein Laib frisch aus dem Ofen." CR>)
+           <COND (,KEY-WOUND <TELL "Das Messing wird unter Pips Hand warm wie ein Brotlaib frisch aus dem Ofen." CR>)
                  (T <TELL "Das Messing ist kalt wie Eis. Pip zieht die Hand zurück und bläst an den Fingern." CR>)>)
           (<VERB? KNOCK>
-           <TELL "Pip klopft an das große Messinggehäuse. BONGGG. Der Ton rollt um und um die Kammer, und die stillen Spielzeuge scheinen zu hören." CR>)
+           <TELL "Pip klopft an das große Messinggehäuse. BONGGG. Der Ton hallt durch die Kammer, und die stillen Spielzeuge scheinen zu lauschen." CR>)
           (<VERB? PUSH MOVE KICK>
-           <TELL "Pip lehnt sich auf das Herz mit all seinem Gewicht. Es ist größer als ein Haus zu Pip und rührt sich nicht. Nur sein Schlüssel kann es drehen." CR>)>>
+           <TELL "Pip stemmt sich mit seinem ganzen Gewicht gegen das Herz. Für Pip ist es größer als ein Haus und rührt sich nicht. Nur sein Schlüssel kann es drehen." CR>)>>
 
 <ROUTINE KEY-SLOT-F ()
     <COND (<VERB? EXAMINE>
            <COND (,KEY-WOUND
                   <TELL "Der Werkstattschlüssel befindet sich im Schlüsselloch und dreht sich stetig. Das Messing leuchtet mit neuer Wärme." CR>)
                   (T
-                   <TELL "In der Mitte des Herzens befindet sich ein leeres Messingschlüsselloch. Vier quadratische Ecken warten auf einen Wickelschlüssel." CR>)>)
+                   <TELL "In der Mitte des Herzens befindet sich ein leeres Messingschlüsselloch. Vier quadratische Ecken warten auf einen Aufziehschlüssel." CR>)>)
           (<VERB? LOOK-INSIDE>
            <TELL "Pip späht in das Schlüsselloch. Tief im Inneren warten Reihen von Messingzähnen im Dunkeln, bereit, einen Schlüssel zu fangen." CR>)
           (<VERB? RUB>
-           <TELL "Die Ränder des Schlüssellochs sind glatt und glänzend, getragen von Jahren der sorgfältigen Wicklung des Großvaters." CR>)>>
+           <TELL "Die Ränder des Schlüssellochs sind glatt und glänzend, blank gerieben durch Großvaters jahrelanges sorgfältiges Aufziehen." CR>)>>
 
 <ROUTINE SILENT-TOYS-F ()
     <COND (<VERB? EXAMINE>
            <COND (,KEY-WOUND
                   <COND (,GAME-WON
-                         <TELL "Die Spielzeuge um das Herz herum bewegen sich. Die Farbe erhellt sich. Die Gelenke lockern sich. Sie wachen auf." CR>)
+                         <TELL "Die Spielzeuge um das Herz herum bewegen sich. Ihre Farben leuchten wieder. Die Gelenke lockern sich. Sie wachen auf." CR>)
                         (T
-                         <TELL "Die stillen Spielzeuge um die Kammerwände herum. Ihre gemalten Augen scheinen Pip zu folgen. Sie warten - in der Hoffnung - dass die Magie zurückkehren wird." CR>)>)
+                         <TELL "Die stillen Spielzeuge stehen an den Wänden der Kammer. Ihre gemalten Augen scheinen Pip zu folgen. Sie warten und hoffen, dass die Magie zurückkehrt." CR>)>)
                   (T
                    <TELL "Dutzende Spielzeugfiguren stehen um die Herzkammer herum. Soldaten, Puppen, hölzerne Tiere - alle bewegungslos. Ihre Farbe ist stumpf. Ihre Gelenke sind steif. Sie warten darauf, dass das Herz wieder schlägt." CR>)>)
           (<VERB? RUB>
-           <TELL "Pip klopft einen Holzbären auf die Nase. Seine Farbe ist kalt, aber Pip ist sicher, dass er ein Ohr zuckte." CR>)
+           <TELL "Pip tippt einem Holzbären auf die Nase. Seine Farbe ist kalt, aber Pip ist sicher, dass er ein Ohr zuckte." CR>)
           (<VERB? LISTEN>
-           <COND (,KEY-WOUND <TELL "Hier und da knarrt ein Frühling und ein gemeinsames Klicken. Die Spielsachen beginnen sich zu rühren." CR>)
+           <COND (,KEY-WOUND <TELL "Hier und da knarrt eine Feder und ein Gelenk klickt. Die Spielsachen beginnen sich zu rühren." CR>)
                  (T <TELL "Die Spielzeuge machen überhaupt keinen Ton. Es ist die leiseste Menge, die Pip je gesehen hat." CR>)>)>>
 
 ; === LOCAL-GLOBALS ACTION HANDLERS ===
@@ -1578,12 +1578,12 @@ coat, and the pages in his handwriting."
           (<VERB? KNOCK>
            <TELL "Pip klopft an die Wand der Werkstatt. Niemand antwortet. Großvater hätte inzwischen \"Komm rein, Kleiner!\" gerufen." CR>)
           (<VERB? LISTEN>
-           <TELL "Von innen kommt die weiche Zecke der Kuckucksuhr. Es klingt einsam, ohne dass Großvater mitsummt." CR>)>>
+           <TELL "Von innen kommt das leise Ticken der Kuckucksuhr. Es klingt einsam, ohne dass Großvater mitsummt." CR>)>>
 
 <ROUTINE MOON-F ()
     <COND (<VERB? EXAMINE>
            <COND (<L? ,TICK-COUNT 31>
-                  <TELL "Der Wintermond verblasst jetzt, verblasst vor dem heller werdenden Himmel." CR>)
+                  <TELL "Der Wintermond verblasst vor dem heller werdenden Himmel." CR>)
                   (T
                    <TELL "Ein heller Wintermond hängt über uns und wirft lange blaue Schatten über den Schnee. Es ist eine wunderschöne Nacht - aber eine kalte." CR>)>)
           (<VERB? LISTEN>
@@ -1591,17 +1591,17 @@ coat, and the pages in his handwriting."
 
 <ROUTINE BAKERY-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Ein verlassener Bäckereiladen. Durch das staubige Fenster steht ein hölzernes Bäckerspielzeug gefroren mitten in der Knete. Das Glas ist mit zunehmendem Alter gefroren und die Tür hängt leicht angelehnt." CR>)
+           <TELL "Ein verlassener Bäckereiladen. Hinter dem staubigen Fenster steht ein hölzernes Bäckerspielzeug mitten beim Teigkneten erstarrt. Die Scheibe ist altersblind und die Tür steht einen Spalt offen." CR>)
           (<VERB? SMELL>
-           <TELL "Sogar jetzt treiben ein Geist aus Zimt und warmem Brot von der Bäckereitür. Pips Bauch rumpelt." CR>)
+           <TELL "Selbst jetzt weht ein Hauch von Zimt und warmem Brot aus der Bäckereitür. Pips Bauch rumpelt." CR>)
           (<VERB? KNOCK>
            <TELL "Pip klopft an die Bäckereitür. Sie knarrt etwas breiter, aber niemand kommt. Innen ist alles dunkel und still." CR>)
           (<VERB? ENTER THROUGH OPEN>
-           <TELL "Die Tür der Bäckerei ist mit Frost geklebt, öffne nur einen Riss. Pips Geschäft heute Abend ist mit dem Schlüssel, nicht mit den Brötchen." CR>)>>
+           <TELL "Die Bäckereitür ist vom Frost verklebt und öffnet sich nur einen Spalt. Heute Nacht muss Pip den Schlüssel finden, keine Brötchen." CR>)>>
 
 <ROUTINE COBBLER-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Ein alter Schusterladen, dessen Schild im Wind knarrt. Durch das staubige Fenster sammeln sich winzige Schuhe: puppengroße Stiefel und spielzeuggroße Hausschuhe. Seit langer Zeit hat hier niemand mehr gearbeitet." CR>)>>
+           <TELL "Ein alter Schusterladen, dessen Schild im Wind knarrt. Hinter dem staubigen Fenster stehen winzige Schuhe: puppengroße Stiefel und spielzeuggroße Hausschuhe. Seit langer Zeit hat hier niemand mehr gearbeitet." CR>)>>
 
 ; === GIVE HANDLER OVERRIDES ===
 
@@ -1660,7 +1660,7 @@ coat, and the pages in his handwriting."
                  (,CART-MOVED
                   <TELL "Der Wagen ist bereits zur Seite gerollt. Seine Arbeit hier ist getan." CR>)
                  (T
-           <TELL "Pip hält den Kopf der Porzellanpuppe hoch. Der Wagen hält inne. Ein mechanischer Arm - überraschend sanft - streckt sich aus und nimmt den Kopf von Pips Händen. Er legt den Kopf neben die kopflose Puppe in sein Bett. Für einen Moment ist der Wagen vollkommen still. Dann rumpelt er - ein leises, sanftes Geräusch, wie ein Schnurren - und rollt zur Seite, wodurch das eiserne Tor nach Osten sichtbar wird." CR>
+     <TELL "Pip hält den Kopf der Porzellanpuppe hoch. Der Wagen hält inne. Ein mechanischer Arm streckt sich aus und nimmt Pip den Kopf behutsam aus den Händen. Er legt ihn zu der kopflosen Puppe ins Wagenbett. Einen Moment lang rührt sich nichts. Dann brummt der Wagen leise, fast wie ein Schnurren, und rollt zur Seite. Dahinter liegt das eiserne Tor nach Osten." CR>
                   <MOVE ,DOLL-HEAD ,SCRAP-CART>
                   <SETG CART-MOVED T>
                   <SETG CART-HELPED T>
@@ -1683,7 +1683,7 @@ coat, and the pages in his handwriting."
                <AND ,PRSI <NOT <EQUAL? ,PRSI ,HEART-MECH>>>>
            <TELL "Es gibt keinen Grund, das hier zu platzieren." CR>)
           (,GAME-WON
-           <TELL "Das Herz schlägt bereits stark, es gibt nichts mehr zu tun." CR>)
+     <TELL "Das Herz schlägt schon kräftig. Pip hat hier alles getan." CR>)
           (<NOT ,KEY-WOUND>
            <TELL "Das Herz ist noch nicht aufgezogen. Pip muss es zuerst mit dem Schlüssel aufziehen." CR>)
           (<NOT <IN? ,PRSO ,WINNER>>
@@ -1709,7 +1709,7 @@ coat, and the pages in his handwriting."
            <FSET ,MUSIC-BOX ,NDESCBIT>
            <CHECK-ENDING>)
           (<EQUAL? ,PRSO ,DOLL-ARM>
-           <TELL "Pip legt den Puppenarm sanft neben das Herz. Es ist eine kleine Geste, aber das Herz weiß - jedes reparierte Spielzeug, jede freundliche Handlung nährt die Magie." CR>
+     <TELL "Pip legt den Puppenarm behutsam neben das Herz. Es ist eine kleine Geste, doch das Herz weiß, dass jede Reparatur und jede freundliche Tat die Magie nähren." CR>
            <SETG COMPANION-COUNT <+ ,COMPANION-COUNT 1>>
            <SCORE-UPD 10>
            <MOVE ,DOLL-ARM ,WORKSHOP-HEART>
@@ -1717,7 +1717,7 @@ coat, and the pages in his handwriting."
            <FSET ,DOLL-ARM ,NDESCBIT>
            <CHECK-ENDING>)
           (<EQUAL? ,PRSO ,BUTTON>
-           <TELL "Pip legt den Ersatzknopf an die Basis des Herzens. Eine winzige Gabe – doch das Herz erinnert sich an alles." CR>
+     <TELL "Pip legt den Ersatzknopf an den Fuß des Herzens. Eine winzige Gabe, an die sich das Herz erinnern wird." CR>
            <SETG COMPANION-COUNT <+ ,COMPANION-COUNT 1>>
            <SCORE-UPD 10>
            <MOVE ,BUTTON ,WORKSHOP-HEART>
@@ -1737,7 +1737,7 @@ coat, and the pages in his handwriting."
            <SCORE-UPD 10>)>
     <COND (<G? ,COMPANION-COUNT 2>
            <REWIND-ENDING>)
-          (T <TELL "Pip kann weitere Gefährten herbringen oder mit VOLLENDE das Aufziehen jetzt beenden und einige Spielzeuge schlafen lassen." CR>)>
+     (T <TELL "Pip kann noch weitere Gefährten herbringen. Mit VOLLENDE beendet Pip das Aufziehen jetzt, doch einige Spielzeuge schlafen dann weiter." CR>)>
     <RTRUE>>
 
 <ROUTINE V-FINISH-REWIND ()
@@ -1761,7 +1761,7 @@ coat, and the pages in his handwriting."
            <COND (<IN? ,TIN-SOLDIER ,WORKSHOP-HEART>
                   <TELL "Der Zinnsoldat hält seinen Posten neben dem Herzen; die erwachenden Spielzeuge erwidern seinen stillen Gruß." CR>)>
            <COND (<IN? ,DOLL-ARM ,WORKSHOP-HEART>
-                  <TELL "Der Porzellanarm fängt das Licht ein, und eine Wachpuppe greift mit ihrer eigenen kleinen Hand darauf zu." CR>)>
+                  <TELL "Der Porzellanarm fängt das Licht ein. Eine Wachspuppe streckt ihm ihre kleine Hand entgegen." CR>)>
            <COND (<IN? ,BUTTON ,WORKSHOP-HEART>
                   <TELL "Der kleine Knopf leuchtet an der Basis des Herzens wie ein Versprechen, dass auch kleine Geschenke wichtig sind." CR>)>
            <TELL CR>
@@ -1799,18 +1799,18 @@ coat, and the pages in his handwriting."
     <COND (<VERB? PUSH> <PERFORM ,V?PUSH ,SCRAP-CART>)
           (<VERB? SPIN>
            <COND (,CART-MOVED <TELL "Das Vorderrad schwingt auf seiner Achse. Der Wagen ist frei von der Pforte." CR>)
-                 (T <TELL "Der vordere Rand schleifet gegen den Torpfosten. Der ganze Wagen braucht einen Stoß." CR>)>)
+         (T <TELL "Die Vorderfelge schleift am Torpfosten. Pip muss den ganzen Wagen anschieben." CR>)>)
           (<VERB? EXAMINE>
            <COND (,CART-MOVED <TELL "Vier rostige Linien enden gleich hinter dem Tor. Die Ränder stehen jetzt frei von dem Pfosten." CR>) (T <TELL "Die Vorderfelge hat einen hellen Streifen auf dem Torpfosten gerieben, die Hinterräder sitzen noch direkt auf den Schienen." CR>)>)>>
 
 <ROUTINE DETAIL-SAILBOAT-F ()
     <COND (<VERB? PUSH> <TELL "Der Rumpf schaukelt zweimal und ruht dann auf seinem Kiel." CR>)
           (<VERB? PLAY> <TELL "Pip bläst in das kleine Segel. „Huuu!“ Das Segelboot schaukelt auf einem eingebildeten Meer aus Sägemehl." CR>)
-          (<VERB? RUB> <TELL "Pip fährt mit einem Finger am Rumpf entlang. Am Bug ist das Holz glatt genug, um keine einzige Welle aufzuhalten." CR>)>>
+  (<VERB? RUB> <TELL "Pip fährt mit einem Finger am Rumpf entlang. Der Bug ist so glatt, dass er durch jede Welle gleiten würde." CR>)>>
 
 <ROUTINE DETAIL-WOODEN-TRAIN-F ()
     <COND (<VERB? PUSH> <TELL "Der Zug rollt eine Fingerlänge weit. Sein letztes Rad zieht einen roten Streifen über die Bank." CR>)
-          (<VERB? PLAY MOVE> <TELL "„Tschu-tschu!“ Pip zieht den Zug an einem Riss in der Bank entlang, als wäre er ein Gleis." CR>)
+  (<VERB? PLAY MOVE> <TELL "„Tschu-tschu!“ Pip zieht den Zug am Riss in der Werkbank entlang. Heute muss der Riss als Gleis herhalten." CR>)
           (<VERB? LISTEN> <TELL "Die kleine Lokomotive ist still. Pip pfeift so leise, dass der Ton in ihren Schornstein passen würde." CR>)>>
 
 <ROUTINE DETAIL-WOODEN-DUCK-F ()
@@ -1874,9 +1874,9 @@ coat, and the pages in his handwriting."
     <COND (<VERB? SMELL>
            <TELL "Die Späne riechen nach frischer Zeder, süß und sauber wie das Innere eines neuen Bleistifts." CR>)
           (<VERB? PLAY KICK>
-           <TELL "Pip wirft eine Locke in die Luft und fängt sie wie einen Hut auf dem Kopf. Sie sieht sehr fein aus." CR>)
+   <TELL "Pip wirft einen gerollten Span in die Luft und fängt ihn auf dem Kopf. Was für ein feiner Hut!" CR>)
           (<VERB? TAKE>
-           <TELL "Pip hebt eine Locke auf und legt sie wieder hin. Heute Nacht gibt es Wichtigeres zu tragen." CR>)>>
+   <TELL "Pip hebt einen gerollten Span auf und legt ihn wieder hin. Heute Nacht gibt es Wichtigeres zu tragen." CR>)>>
 
 <ROUTINE WORK-LAMP-F ()
     <COND (<VERB? RUB>
@@ -1889,7 +1889,7 @@ coat, and the pages in his handwriting."
 <ROUTINE HEART-CHAMBER-F ()
     <COND (<VERB? RUB>
            <TELL "Pip legt eine Hand auf das nächste Rohr. ">
-           <COND (,KEY-WOUND <TELL "Es pocht sanft, warm wie eine Katze, bei jedem Schlag des Herzens." CR>)
+     <COND (,KEY-WOUND <TELL "Bei jedem Herzschlag ist ein sanftes Pochen zu spüren. Es fühlt sich warm an wie eine schlafende Katze." CR>)
                  (T <TELL "Es ist kalt und still." CR>)>)
           (<VERB? KNOCK LISTEN>
            <TELL "Pip klopft an ein Rohr. Ting – der Ton steigt zur Decke und kehrt aus der Ferne zurück, als lauschte die ganze Werkstatt." CR>)>>
@@ -1937,10 +1937,10 @@ coat, and the pages in his handwriting."
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-DOUBLE-MOULD> <TELL "Die Probeente aus Zinn gleicht der Holzente auf der Werkbank, doch ihr linkes Rad braucht die flachere Bohrung. Ein einzelner Kratzer kennzeichnet die betreffende Seite." CR> <RTRUE>)
        (<VERB? SEARCH LOOK-INSIDE LOOK-UNDER> <THIS-IS-IT ,WT-DOUBLE-MOULD>
         <COND (,WT-DOUBLE-MOULD-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-DOUBLE-MOULD-DONE T>)>
-        <TELL "Pip bürstet die Stelle sauber. In den Boden des flacheren Abdrucks ist LINKE ENTE geritzt." CR> <RTRUE>)>>
+        <TELL "Pip bürstet die Stelle sauber. Unten im flacheren Abdruck steht eingeritzt: LINKE ENTENSEITE." CR> <RTRUE>)>>
 
 <ROUTINE WT-LEATHER-GUARD-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-LEATHER-GUARD> <TELL "Der Schutz trägt dieselben drei Stiche wie Pips Schürze. Tolliver hat ihn absichtlich fingerklein gemacht." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-LEATHER-GUARD> <TELL "Der Schutz trägt dieselben drei Stiche wie Pips Schürze. Tolliver hat ihn eigens für einen kleinen Finger zugeschnitten." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,WT-LEATHER-GUARD>
         <TELL "Pip streicht das Leder glatt. Es bedeckt den Splitter mit einer Krümmung, die wie ein Lächeln aussieht." CR> <RTRUE>)>>
 
@@ -1957,7 +1957,7 @@ coat, and the pages in his handwriting."
         <TELL "Pip drückt die Lehre bis zur flachen Markierung. Darüber bleibt ein schmaler waldgrüner Streifen sichtbar." CR> <RTRUE>)>>
 
 <ROUTINE WT-PAPER-PATTERN-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PAPER-PATTERN> <TELL "Tolliver nähte seine Schürze nach demselben Schnitt, nur breit genug für seinen Mittelfinger." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PAPER-PATTERN> <TELL "Tollivers Schürze hat denselben Schnitt. Dieses Muster ist so schmal, dass gerade sein Mittelfinger darauf Platz hätte." CR> <RTRUE>)
        (<VERB? READ> <THIS-IS-IT ,WT-PAPER-PATTERN>
         <TELL "An der kurzen Seite steht eine kleine Bleistiftnotiz: PLATZ FÜR EIN WEITERES PAAR HÄNDE LASSEN." CR> <RTRUE>)>>
 
@@ -1967,11 +1967,11 @@ coat, and the pages in his handwriting."
         <TELL "Der erste Faden hebt sich, ohne dass ein Farbtropfen herunterfällt." CR> <RTRUE>)>>
 
 <ROUTINE WT-ADJUSTABLE-RAMP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-ADJUSTABLE-RAMP> <TELL "Die Bahn muss auf die Radtiefe aus dem Achsschlitz eingestellt werden. Ohne dieses Maß driftet die Ente zum Rand." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-ADJUSTABLE-RAMP> <TELL "Die Rampe braucht das Maß vom Achsschlitz. Ist sie falsch eingestellt, rollt die Ente zum Rand." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-ADJUSTABLE-RAMP>
-        <COND (<NOT ,WT-PEG-GAUGE-DONE> <TELL "Markiere zuerst die Tiefe im Achsschlitz, bevor du eine Rampe für zwei unterschiedlich große Räder baust." CR> <RTRUE>)>
+        <COND (<NOT ,WT-PEG-GAUGE-DONE> <TELL "Markiere zuerst die Tiefe im Achsschlitz. Die beiden Räder sitzen unterschiedlich tief auf ihrer Achse." CR> <RTRUE>)>
         <COND (,WT-ADJUSTABLE-RAMP-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-ADJUSTABLE-RAMP-DONE T>)>
-        <TELL "Die Ente rollt die erste, einen Zoll hohe Schräge gerade hinab. Die Höhe der Rampe wird sie nicht vom Regal schicken." CR> <RTRUE>)>>
+        <TELL "Die Ente rollt gerade die erste Schräge hinab, einen Zoll tief. Die Rampe ist flach genug, dass sie sicher auf dem Regal bleibt." CR> <RTRUE>)>>
 
 <ROUTINE WT-DIVIDERS-COMB-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-DIVIDERS-COMB> <TELL "Die Zähne stehen weiter auseinander als nötig. Jemand hat Platz für Muster gelassen, die noch nicht gezeichnet wurden." CR> <RTRUE>)
@@ -2007,12 +2007,12 @@ coat, and the pages in his handwriting."
 <ROUTINE WT-SEED-TRAY-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SEED-TRAY> <TELL "Die Schale hat eine hohe Rückwand. Sie fängt die Samen auf, die sonst hinunterrollen und den Lampenmechanismus blockieren würden." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,WT-SEED-TRAY>
-        <TELL "Pip schiebt die Schale über den letzten Nagelkopf und hört, wie die Samen gemeinsam bergauf gleiten." CR> <RTRUE>)>>
+        <TELL "Pip schiebt die Schale über den letzten Nagelkopf. Die Samen rutschen raschelnd zum höheren Ende." CR> <RTRUE>)>>
 
 <ROUTINE WT-KEEPER-LOG-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-KEEPER-LOG> <TELL "Heute Nacht blinken die Lampen von unten nach oben; erst wenn sie stillstehen, zeigt der Spiegel geradeaus. Ein Strich mit der Feder bildet einen Pfeil zurück zum Platz." CR> <RTRUE>)
        (<VERB? READ> <THIS-IS-IT ,WT-KEEPER-LOG>
-        <COND (,WT-KEEPER-LOG-DONE <TELL "Es ist bereits eingestellt. ">) (T <SETG WT-KEEPER-LOG-DONE T>)>
+        <COND (,WT-KEEPER-LOG-DONE <TELL "Pip hat hier schon gelesen. ">) (T <SETG WT-KEEPER-LOG-DONE T>)>
         <TELL "Das Buch liegt aufgeschlagen da. Tollivers letzte Schicht beginnt mit den Worten: KEIN FLUTLICHT. ICH WILL NICHT ALLE AUF EINMAL WECKEN." CR> <RTRUE>)>>
 
 <ROUTINE WT-MILKY-PANE-F ()
@@ -2030,7 +2030,7 @@ coat, and the pages in his handwriting."
 <ROUTINE WT-WICK-DRUM-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WICK-DRUM> <TELL "Der Kerzendocht reicht für die ganze Nacht, solange nichts davon in die falsche Maschine gerät." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-WICK-DRUM>
-        <TELL "Pip löst behutsam eine Windung. Das frische Stück kringelt sich weich, statt zu reißen." CR> <RTRUE>)>>
+        <TELL "Pip löst behutsam eine Windung. Der frische Docht biegt sich weich, ohne zu reißen." CR> <RTRUE>)>>
 
 <ROUTINE WT-SPRUNG-SHUTTER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SPRUNG-SHUTTER> <TELL "Würde man den Verschluss von Hand schließen, klemmte der alte Papierrand ein. Hebt man zuerst die Sperre, geschieht das nicht." CR> <RTRUE>)
@@ -2082,14 +2082,14 @@ coat, and the pages in his handwriting."
         <TELL "Pip löst eine Windung von der gespaltenen Stelle und legt das unbeschädigte Ende unter den Rand." CR> <RTRUE>)>>
 
 <ROUTINE WT-BLUE-LEDGER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BLUE-LEDGER> <TELL "Ein Verzeichnis der Nachsendeadressen, einige davon durchgestrichen. Ein Spielzeug, das weggezogen ist, wollte deshalb nicht unbedingt keine Post mehr bekommen." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BLUE-LEDGER> <TELL "Ein Verzeichnis der Nachsendeadressen. Manche sind durchgestrichen. Auch Spielzeuge, die weggezogen sind, freuen sich vielleicht noch über Post." CR> <RTRUE>)
        (<VERB? READ> <THIS-IS-IT ,WT-BLUE-LEDGER>
         <COND (<NOT ,WT-CHALK-ROUTE-DONE> <TELL "Die Einträge verschwimmen. Ohne zu wissen, welches Zeichen eine Rücksendung bedeutet, ist das Buch nur eine Liste von Namen." CR> <RTRUE>)>
         <COND (,WT-BLUE-LEDGER-DONE <TELL "Es ist bereits gelesen. ">) (T <SETG WT-BLUE-LEDGER-DONE T>)>
         <TELL "Pip liest: ROTER FUCHS, KEINE NEUE ADRESSE. ZURÜCK AN ABSENDER? Das Fragezeichen scheint viel später mit Bleistift hinzugefügt worden zu sein." CR> <RTRUE>)>>
 
 <ROUTINE WT-THIN-FLAP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-THIN-FLAP> <TELL "Unter der Klappe ist eine Flickenstelle in einem anderen Rotton zu sehen. Jemand hat sie ausgebessert, nachdem die erste Adresse abgefallen war." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-THIN-FLAP> <TELL "Unter der Klappe schimmert ein Flicken in einem anderen Rotton. Jemand hat die Stelle ausgebessert, nachdem das erste Adressschild abgefallen war." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,WT-THIN-FLAP>
         <TELL "Pip dreht die Klappe gerade weit genug, um die verblassten, sorgfältig geschriebenen Buchstaben der alten Adresse zu erkennen." CR> <RTRUE>)>>
 
@@ -2099,14 +2099,14 @@ coat, and the pages in his handwriting."
         <TELL "Pip drückt den leeren Schieber auf die abgenutzte Stelle. Für einen Augenblick sieht es aus, als wäre der fehlende Buchstabe zurückgekehrt." CR> <RTRUE>)>>
 
 <ROUTINE WT-STAMP-PAD-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-STAMP-PAD> <TELL "Nur die äußerste rechte Ecke nimmt Tinte an. Die Stempel in der Mitte sind zu trocken, um eine Adresse erkennen zu lassen." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-STAMP-PAD> <TELL "Nur ganz rechts in der Ecke ist das Stempelkissen noch feucht. Wer in die Mitte drückt, bekommt keinen lesbaren Abdruck." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,WT-STAMP-PAD>
         <TELL "Pip drückt leicht darauf. Am Handballen bleibt eine blaue Mondsichel zurück." CR> <RTRUE>)>>
 
 <ROUTINE WT-BRASS-GUIDE-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BRASS-GUIDE> <TELL "Die Führung hat drei Schlitze und eine glatte Stelle. Eines Tages gibt es vielleicht ein Paket, das in keinen der Schlitze passt." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-BRASS-GUIDE>
-        <TELL "Pip dreht die Führung um und betrachtet, wie viel größer ihre leere Seite ist." CR> <RTRUE>)>>
+        <TELL "Pip dreht die Führung um. Auf der glatten Seite ist viel mehr Platz." CR> <RTRUE>)>>
 
 <ROUTINE WT-RED-LEVER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-RED-LEVER> <TELL "Ziehe den Hebel erst, wenn das Register unzustellbarer Briefe den Absender nennt: Der Brief des roten Fuchses ist eine Rücksendung, die noch ein Ziel braucht." CR> <RTRUE>)
@@ -2121,7 +2121,7 @@ coat, and the pages in his handwriting."
         <TELL "Der frische Geruch erinnert Pip an das Mittagessen, das schon sehr lange zurückliegt." CR> <RTRUE>)>>
 
 <ROUTINE WT-WOODEN-MOUTH-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOODEN-MOUTH> <TELL "Die Rückseite des Schlitzes öffnet sich nur dann zum Weg des Fuchses, wenn die Nachsendeuhr ihn tatsächlich umgestellt hat." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOODEN-MOUTH> <TELL "Der Schlitz führt nur dann zum Fuchs, wenn seine Post an der Nachsendeuhr auf Weiterleitung gestellt wurde." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,WT-WOODEN-MOUTH>
         <COND (<NOT ,WT-RED-LEVER-DONE> <TELL "Stelle den roten Hebel auf Weiterleitung, bevor du den Brief in den Versandschlitz steckst." CR> <RTRUE>)>
         <COND (,WT-WOODEN-MOUTH-DONE <TELL "Er ist bereits eingestellt. ">) (T <SETG WT-WOODEN-MOUTH-DONE T>)>
@@ -2130,7 +2130,7 @@ coat, and the pages in his handwriting."
 <ROUTINE WT-ROLLER-FRAME-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-ROLLER-FRAME> <TELL "Der Rahmen hat an einer Seite eine zusätzliche Kerbe, damit auch Papier trocknen kann, das für die alte Form zu breit ist." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-ROLLER-FRAME>
-        <TELL "Pip probiert die breite Kerbe aus, ohne Papier hineinzulegen. Die leere Lücke sieht bedeutsam aus." CR> <RTRUE>)>>
+        <TELL "Pip tastet die breite Kerbe ab. Hier ist Platz für einen Bogen, den noch niemand zugeschnitten hat." CR> <RTRUE>)>>
 <GLOBAL WT-CHECKED-LEDGER-DONE <>>
 <GLOBAL WT-CAST-SOCKET-DONE <>>
 <GLOBAL WT-SHORT-JACK-DONE <>>
@@ -2158,7 +2158,7 @@ coat, and the pages in his handwriting."
         <TELL "Pip drückt das lose Ende. Es kommt erst zur Ruhe, als beide unteren Schuhe aufliegen." CR> <RTRUE>)>>
 
 <ROUTINE WT-CAST-SOCKET-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CAST-SOCKET> <TELL "Drehe den Schlitz für das Maultier aus dem Verzeichnis zur Seite. Sein neues Bein trägt dann Gewicht, ohne die alten Beine einzuengen." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CAST-SOCKET> <TELL "Drehe die Fassung so, dass der im Verzeichnis markierte Schlitz zur Seite zeigt. Dann kann das neue Bein das Maultier tragen, und die alten Beine haben genug Platz." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-CAST-SOCKET>
         <COND (<NOT ,WT-CHECKED-LEDGER-DONE> <TELL "Lies das geprüfte Verzeichnis. Die Maße stehen mit Bleistift neben dem Kasten, nicht auf der Fassung." CR> <RTRUE>)>
         <COND (,WT-CAST-SOCKET-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-CAST-SOCKET-DONE T>)>
@@ -2224,14 +2224,14 @@ coat, and the pages in his handwriting."
         <TELL "Der fast abgeriebene Satz des Fuchses lautet: WENN DU MIR EIN WENIG DUNKEL LÄSST, KANN ICH ANFANGEN." CR> <RTRUE>)>>
 
 <ROUTINE WT-PAPER-CONE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PAPER-CONE> <TELL "Gefalteter Karton verhindert, dass der Schall nach oben dringt. Ein gutes Flüstern sollte an den Vorhängen entlanglaufen und nicht durch die Dachbalken." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PAPER-CONE> <TELL "Der gefaltete Karton lenkt das Flüstern an den Vorhängen entlang. So hallt es nicht im Dachgebälk." CR> <RTRUE>)
        (<VERB? LISTEN> <THIS-IS-IT ,WT-PAPER-CONE>
-        <TELL "Pip hört ein winziges Knarren, wo ein Stift ins alte Holz hinein- und wieder herausführt." CR> <RTRUE>)>>
+        <TELL "Pip hört ein leises Knarren. Ein Stift rutscht im alten Holz vor und zurück." CR> <RTRUE>)>>
 
 <ROUTINE WT-IRON-COSTUME-HOOK-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-IRON-COSTUME-HOOK> <TELL "Das Fuchskostüm hing hier so lange, dass es eine Stelle am Haken blank polierte. Es musste nicht neu aussehen, um es wieder aufzuhängen." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-IRON-COSTUME-HOOK> <TELL "Das Fuchskostüm hing hier so oft, dass der Haken an einer Stelle blank ist. Auch ein geflicktes Kostüm kann wieder auf die Bühne." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,WT-IRON-COSTUME-HOOK>
-        <TELL "Pip reibt die Stelle glatt; ein loser Faden bleibt am Ärmel hängen." CR> <RTRUE>)>>
+        <TELL "Pip fährt über die glatte Stelle. Ein loser Faden bleibt am Ärmel hängen." CR> <RTRUE>)>>
 
 <ROUTINE WT-HIDDEN-PULLEY-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-HIDDEN-PULLEY> <TELL "Eine kleine Rolle hinter der Vorhangstange. Das Seil ist noch für einen schnellen Lichtwechsel eingefädelt." CR> <RTRUE>)
@@ -2243,12 +2243,12 @@ coat, and the pages in his handwriting."
 <ROUTINE WT-EMBROIDERED-TAIL-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-EMBROIDERED-TAIL> <TELL "An einem Ende der Stickerei sitzen drei Reparaturknoten. Als der Faden riss, verließ der Fuchs die Bühne auf einem anderen Weg." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,WT-EMBROIDERED-TAIL>
-        <TELL "Pip stellt beide Füße über den Schwanz, als wollte Pip ihn für seinen Besitzer warm halten." CR> <RTRUE>)>>
+        <TELL "Pip stellt sich mit beiden Füßen über den gestickten Schwanz, als ließe er sich so für den Fuchs warm halten." CR> <RTRUE>)>>
 
 <ROUTINE WT-BACKED-CUE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BACKED-CUE> <TELL "Der nächste Satz soll hinter der Bühne gesprochen werden. Das hilft, wenn der Zuhörer noch nicht gesehen werden möchte." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BACKED-CUE> <TELL "Der nächste Satz soll aus den Kulissen kommen. So kann ihn jemand hören, der sich noch nicht zeigen möchte." CR> <RTRUE>)
        (<VERB? READ> <THIS-IS-IT ,WT-BACKED-CUE>
-        <TELL "Mit Bleistift steht dort: LASS EINEN FUSS IM SCHATTEN." CR> <RTRUE>)>>
+        <TELL "Mit Bleistift steht dort: LASS EINEN FUSSBREIT IM SCHATTEN." CR> <RTRUE>)>>
 
 <ROUTINE WT-DIMMER-TONGUE-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-DIMMER-TONGUE> <TELL "Stelle dies erst ein, wenn die Kulissen wie auf der Besetzungsliste stehen. Der Fuchs braucht genug Licht zum Sehen, aber nicht genug, um gesehen zu werden." CR> <RTRUE>)
@@ -2258,7 +2258,7 @@ coat, and the pages in his handwriting."
         <TELL "Pip schiebt die Zunge in die linke Kerbe. Der Boden leuchtet sanft, außerhalb des Blickfelds des Publikums." CR> <RTRUE>)>>
 
 <ROUTINE WT-SOFT-STOPPER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SOFT-STOPPER> <TELL "Dieser Stopfen lässt den Applaus gedämpft zurückklingen. Das ist kein Trick: Beifall hinter der Bühne muss nicht durch den ganzen Raum dringen, um zu zählen." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SOFT-STOPPER> <TELL "Dieser Stopfen dämpft den Beifall. Wer hinter der Bühne lauscht, hört auch ein leises Klatschen." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,WT-SOFT-STOPPER>
         <TELL "Pip drückt die Wolle fest, und das Klopfen der Fingerknöchel verstummt." CR> <RTRUE>)>>
 
@@ -2272,7 +2272,7 @@ coat, and the pages in his handwriting."
 <ROUTINE WT-VELVET-SCRAP-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-VELVET-SCRAP> <TELL "Der Samt ist darunter noch tiefgrün. Die abgewetzte Seite trägt die Spuren vieler Jahre, in denen Kinder sich neugierig nach vorn lehnten." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,WT-VELVET-SCRAP>
-        <TELL "Pip faltet die grüne Seite zurück in ihre Dunkelheit und lässt einen Platz zum Sitzen frei." CR> <RTRUE>)>>
+        <TELL "Pip klappt den grünen Samt in den Schatten zurück und lässt einen Sitzplatz frei." CR> <RTRUE>)>>
 
 <ROUTINE WT-BENCH-ROUNDS ()
  <COND (,REPAIR-BOOK-OPEN <TELL "Schließe das Reparaturbuch, bevor du die Werkbank verlässt." CR> <RFALSE>)
@@ -2393,8 +2393,8 @@ coat, and the pages in his handwriting."
         <CHOICE "wt.2.7.south" "Weiter: Querzugplatz" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "wt.2.7.west" "Weiter: Bernsteinleiter" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WT-CROSS-DRAFT-STOP>
-        <CHOICE "wt.2.8.inspect" "gefedertes Fenster untersuchen" "untersuche fenster" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.8.action" "gefedertes Fenster schließen" "schließe fenster" ,CHOICE-EXPERIMENT 86>
+        <CHOICE "wt.2.8.inspect" "Gefederte Klappe untersuchen" "untersuche klappe" ,CHOICE-INVESTIGATE 92>
+        <CHOICE "wt.2.8.action" "Gefederte Klappe schließen" "schließe klappe" ,CHOICE-EXPERIMENT 86>
         <CHOICE "wt.2.8.north" "Weiter: Blaue Dochtkiste" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "wt.2.8.west" "Weiter: Niedrige Lampenplattform" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WT-LOW-LAMP-PLATFORM>
@@ -2586,8 +2586,8 @@ coat, and the pages in his handwriting."
         <CHOICE "wt.5.7.west" "Weiter: Kulissenzug" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "wt.5.7.down" "Weiter: Soufflierplatz" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WT-CORNER-PROMPT>
-        <CHOICE "wt.5.8.inspect" "Hinweis mit Stoffrücken untersuchen" "untersuche hinweis" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.8.action" "Hinweis mit Stoffrücken lesen" "lies hinweis" ,CHOICE-EXPERIMENT 86>
+        <CHOICE "wt.5.8.inspect" "Hinweiskarte untersuchen" "untersuche hinweiskarte" ,CHOICE-INVESTIGATE 92>
+        <CHOICE "wt.5.8.action" "Hinweiskarte lesen" "lies hinweiskarte" ,CHOICE-EXPERIMENT 86>
         <CHOICE "wt.5.8.up" "Weiter: Fuchsschwanzmatte" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "wt.5.8.north" "Weiter: Halblichtbühne" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "wt.5.8.west" "Weiter: Sparrennische" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
@@ -3901,9 +3901,9 @@ coat, and the pages in his handwriting."
         <TELL "Purl macht einen halben Schritt zurück. „Ich kann ein Paket tragen. Ich möchte nicht das Paket sein.“" CR> <RTRUE>)
        (<VERB? TELL>
         <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
-               <TELL "Purl blickt zum Fenster und schiebt die zweite Pfote unter den Teppich. „Es kann bis morgen warten. Es wird immer noch Briefe geben.“" CR>)
+               <TELL "Purl blickt zum Fenster und schiebt auch die zweite Pfote unter den Teppich. „Das kann bis morgen warten. Briefe gibt es dann immer noch.“" CR>)
               (<WT-BENCH-RAISED?>
-               <TELL "Purl spricht, ohne die Latten loszulassen. „Für die Briefe ist die Schwelle gut. Ich hätte gern Boden unter den Füßen, unter dem nichts mehr ist.“" CR>)
+               <TELL "Purl klammert sich weiter an die Latten. „Für die Briefe ist die Schwelle gut. Mir wäre fester Boden lieber, ohne den Spalt darunter.“" CR>)
               (T <MOVE ,WT-PURL ,WT-GROUND-REST>
                  <TELL "Purl setzt erst einen Fuß auf den Teppich, dann den anderen. „Ich darf hier aufhören, ohne jemandem etwas schuldig zu bleiben.“ Aus eigener Kraft geht er zum Kleiderhaken." CR>)>
         <RTRUE>)>>
@@ -3911,7 +3911,7 @@ coat, and the pages in his handwriting."
 <ROUTINE WT-PAW-SILL-F ()
  <COND (<VERB? EXAMINE>
         <TELL "Auf der Schwelle ist ein breiter Platz für ein Paket und ein schmaler für die Zehen dessen, der es hindurchreicht." CR> <RTRUE>)
-       (<VERB? RUB> <TELL "Eine kalte, halbmondförmige Stelle ist dort abgenutzt, wo früher eine Papierpfote ruhte, während ihr Besitzer auf Antwort wartete." CR> <RTRUE>)>>
+       (<VERB? RUB> <TELL "Die Schwelle ist an einer kalten, halbmondförmigen Stelle abgewetzt. Hier ruhte eine Papierpfote, während jemand auf Antwort wartete." CR> <RTRUE>)>>
 
 <ROUTINE WT-COAT-PEG-F ()
  <COND (<VERB? EXAMINE RUB>

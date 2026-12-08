@@ -606,11 +606,11 @@
         (ADJECTIVE EMPFANG MESSING KLEIN SCHUBLADE 3 DREI)
         (DESC "Empfangsschlüssel")
         (INTERACTIONS "")
-        (FDESC "Ein kleiner Messingsschlüssel liegt zwischen den Papieren.")
-        (LDESC "Ein kleiner Messingsschlüssel liegt hier.")
+        (FDESC "Ein kleiner Messingschlüssel liegt zwischen den Papieren.")
+        (LDESC "Ein kleiner Messingschlüssel liegt hier.")
         (FLAGS TAKEBIT INVISIBLE)
         (SIZE 2)
-        (TEXT "Ein kleiner Messingsschlüssel mit der eingravierten Zahl »3« auf dem Kopf. Er ist eiskalt, obwohl er drinnen lag.")
+        (TEXT "Ein kleiner Messingschlüssel mit der eingravierten Zahl »3« auf dem Kopf. Er ist eiskalt, obwohl er drinnen lag.")
         (ACTION BRASS-KEY-F)>
 
 <OBJECT RECEPTION-PAPERS

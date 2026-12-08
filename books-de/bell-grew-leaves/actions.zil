@@ -453,7 +453,7 @@
         <TELL "Dein Finger wischt einen Halbmond Schmutz vom Ring. Darunter hat alles denselben sanften Goldton." CR> <RTRUE>)>>
 
 <ROUTINE BL-FELT-FOOTPAD-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-FELT-FOOTPAD> <TELL "Eine kurze Naht hält den vom Weg eingesogenen Regen davon ab, die Matte zu durchqueren. Ein nasser Mensch kann hier bleiben." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-FELT-FOOTPAD> <TELL "Eine kurze Naht hält den Regen, den die Matte vom Weg aufsaugt, auf einer Seite zurück. Hier kann jemand warten, ohne noch nasser zu werden." CR> <RTRUE>)
        (<VERB? RUB> <THIS-IS-IT ,BL-FELT-FOOTPAD>
         <TELL "Dein Zeigefinger versinkt im weichen Filz. Jemand hat an die wartende Person gedacht." CR> <RTRUE>)>>
 
@@ -467,7 +467,7 @@
        (<VERB? MOVE> <THIS-IS-IT ,BL-THREE-WINDOW-COVER>
         <COND (<NOT ,BL-TIN-LANTERN-HOOD-DONE> <TELL "Das Glas liegt dunkel. Ohne das richtige Licht bleibt der Weg über die Brücke verborgen." CR> <RTRUE>)>
         <COND (,BL-THREE-WINDOW-COVER-DONE <TELL "Es ist bereits eingestellt. ">) (T <SETG BL-THREE-WINDOW-COVER-DONE T> <SCORE-UPD 2>)>
-        <TELL "Drei Lichtquadrate gleiten auf Bodenhöhe auf. Sie halten die Überquerenden niedrig sichtbar, bis ihre Füße wieder auf Stein stehen." CR> <RTRUE>)>>
+        <TELL "Drei Lichtquadrate gleiten auf Bodenhöhe auf. Ihr Licht bleibt dicht am Boden und zeigt die Menschen auf der Brücke, bis ihre Füße wieder auf Stein stehen." CR> <RTRUE>)>>
 <GLOBAL BL-GREEN-TILE-DONE <>>
 <GLOBAL BL-FOLDED-TEST-LEAF-DONE <>>
 <GLOBAL BL-KNIT-LANDING-NET-DONE <>>
@@ -1404,7 +1404,7 @@
                <TELL "Die weiße Schnur ist in der oberen Hälfte des Rings gespannt. Ein Blatt, das gerade bleibt, fängt sich im Netz." CR>)
               (T <TELL "Die weiße Schnur hängt durch den Ring. Verfehlt das Netz etwas, hält die graubraune Schnur auf dem Brett fest, was herunterfällt." CR>)>
         <RTRUE>)
-       (<VERB? RUB> <TELL "Jemand hat jedes gebrochene Ende mit Wolle bedeckt, damit der Ring vor einer Schnur verschleißen kann." CR> <RTRUE>)>>
+       (<VERB? RUB> <TELL "Jemand hat die Bruchstellen mit Wolle umwickelt, damit eher der Ring verschleißt als die Schnur." CR> <RTRUE>)>>
 
 <ROUTINE BL-KNITTER-LINE-F ()
  <COND (<NOT <EQUAL? ,PRSO ,BL-WHITE-LINE ,BL-DUN-LINE>> <RFALSE>)
@@ -1608,7 +1608,7 @@
        (<VERB? LISTEN>
         <TELL "Seine Füße klicken auf der Stiefelschnalle und halten dann still. Er wartet, bis du dich nicht mehr bewegst." CR>)
        (<VERB? TAKE TOUCH>
-        <TELL "Der Spatz hüpft zurück zur Stiefelspitze, gerade außerhalb deiner Fingerreichweite." CR>)>>
+        <TELL "Der Spatz hüpft zurück zur Stiefelspitze, gerade außer Reichweite deiner Finger." CR>)>>
 
 <ROUTINE BL-SUPPER-CRUMBS-F ()
  <COND (<VERB? EXAMINE>

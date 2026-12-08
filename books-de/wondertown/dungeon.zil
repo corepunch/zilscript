@@ -116,8 +116,8 @@
         (IN WORKSHOP-FLOOR)
         (SYNONYM HOOK HAKEN SCHLÜSSELHAKEN SCHLUESSELHAKEN)
         (ADJECTIVE KEY BRASS EMPTY COLD)
-        (DESC "Messingschlüsselhaken")
-        (LDESC "Ein Messingschlüsselhaken hängt an der Wand.")
+        (DESC "Schlüsselhaken")
+        (LDESC "Ein Schlüsselhaken hängt an der Wand.")
         (FLAGS NDESCBIT)
         (ACTION KEY-HOOK-F)>
 
@@ -191,7 +191,7 @@
         (IN WORKSHOP-FLOOR)
         (SYNONYM LADDER LEITER KLAPPLEITER LOFTLEITER)
         (ADJECTIVE FOLDING LOFT WOODEN BROAD OILED)
-        (DESC "Klapp-Loftleiter")
+        (DESC "Klappleiter")
         (INTERACTIONS "")
         (LDESC "Eine klappbare Holzleiter führt zum Dachboden. Ihr eiserner Hebemechanismus ist völlig verrostet.")
         (FLAGS NDESCBIT)
@@ -224,7 +224,7 @@
         (IN TOOL-BENCH)
         (SYNONYM KEY SCHLÜSSEL SCHLUESSEL AUFZIEHSCHLÜSSEL)
         (ADJECTIVE WINDING TINY BRASS NUTCRACKER LITTLE)
-        (DESC "winziger Messing-Aufziehschlüssel")
+        (DESC "winziger Aufziehschlüssel")
         (LDESC "Auf dem Rücken des Nussknackers befindet sich ein winziger Messingschlüssel.")
         (FLAGS TAKEBIT NDESCBIT)
         (SIZE 2)
@@ -232,9 +232,9 @@
 
 <OBJECT VARNISH-POT
         (IN TOOL-BENCH)
-        (SYNONYM POT VARNISH CAN TOPF LACK)
+        (SYNONYM POT VARNISH CAN TOPF LACK LACKTOPF)
         (ADJECTIVE STICKY VARNISH UNSETTLED THICK TACKY OPEN)
-        (DESC "Topf aus Lack")
+        (DESC "Lacktopf")
         (FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT)
         (ACTION VARNISH-POT-F)>
 
@@ -699,7 +699,7 @@
   container, so the parser could not see into it."
 <OBJECT KEY-SLOT
         (IN WORKSHOP-HEART)
-        (SYNONYM SLOT KEYHOLE HOLE LOCH)
+        (SYNONYM SLOT KEYHOLE HOLE LOCH MESSINGSCHLÜSSELLOCH MESSINGSCHLUESSELLOCH)
         (ADJECTIVE BRASS KEY HEART)
         (DESC "Messingschlüsselloch")
         (LDESC "Ein Schlüsselloch aus Messing glänzt in der Mitte des Herzmechanismus. Es ist genau die richtige Größe für den Werkstattschlüssel.")
@@ -753,7 +753,7 @@
 
 <OBJECT TOPIC-TOLLIVER
     (IN LOCAL-GLOBALS)
-    (SYNONYM TOLLIVER GRANDFATHER MAKER TOYMAKER GROSSVATER GROẞVATER)
+    (SYNONYM TOLLIVER GRANDFATHER MAKER TOYMAKER GROSSVATER GROßVATER GROẞVATER)
     (ADJECTIVE OLD KIND GRANDFATHER)
     (DESC "Großvater Tolliver")
     (FLAGS NDESCBIT)>
@@ -876,7 +876,7 @@
     (ACTION CART-WHEELS-F)>
 
 <OBJECT TOY-CHISELS (IN TOOL-BENCH) (DESC "Meißel")
-    (SYNONYM CHISELS CHISEL MEISSEL) (ADJECTIVE TINY)
+    (SYNONYM CHISELS CHISEL MEISSEL MEIßEL) (ADJECTIVE TINY)
     (FLAGS NDESCBIT TAKEBIT PLURALBIT) (INTERACTIONS "")
     (TEXT "Die breiteste Klinge ist nur so breit wie Pips kleiner Fingernagel. An der schmalsten haftet noch ein Holzspan.") (ACTION RACK-TOOL-F)>
 
@@ -1188,7 +1188,7 @@
  (WEST TO WT-WING-PULLEY) (DOWN TO WT-CORNER-PROMPT)>
 
 <ROOM WT-CORNER-PROMPT (IN ROOMS) (DESC "Soufflierplatz") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Hocker ist schwer genug, um eine Seite flach zu halten, wenn Wind aufkommt. Ein Hinweis mit Stoffrücken ist um ein Bein gebogen. Die Halblichtbühne liegt im Norden, die Sparrennische im Westen und die Fuchsschwanzmatte darüber.")
+ (LDESC "Ein Hocker ist schwer genug, um eine Seite flach zu halten, wenn Wind aufkommt. Eine stoffverstärkte Hinweiskarte ist um ein Bein gebogen. Die Halblichtbühne liegt im Norden, die Sparrennische im Westen und die Fuchsschwanzmatte darüber.")
  (UP TO WT-FOXTAIL-MAT) (NORTH TO WT-HALF-LIGHT-STAGE) (WEST TO WT-RAFTER-NOOK)>
 
 <ROOM WT-HALF-LIGHT-STAGE (IN ROOMS) (DESC "Halblichtbühne") (FLAGS RLANDBIT ONBIT)
@@ -1290,7 +1290,7 @@
  (SYNONYM DRUM REEL SPOOL DOCHTTROMMEL TROMMEL) 
  (FLAGS NDESCBIT TURNBIT) (INTERACTIONS "turn") (ACTION WT-WICK-DRUM-F)>
 
-<OBJECT WT-SPRUNG-SHUTTER (IN WT-CROSS-DRAFT-STOP) (DESC "gefedertes Fenster")
+<OBJECT WT-SPRUNG-SHUTTER (IN WT-CROSS-DRAFT-STOP) (DESC "gefederte Klappe")
  (SYNONYM DRAFT LID SHUTTER FENSTER KLAPPE) (ADJECTIVE GEFEDERT GEFEDERTES)
  (FLAGS NDESCBIT) (INTERACTIONS "close") (ACTION WT-SPRUNG-SHUTTER-F)>
 
@@ -1440,8 +1440,8 @@
  (SYNONYM STITCH TAIL SCHWANZ) (ADJECTIVE BESTICKT BESTICKTER)
  (FLAGS NDESCBIT) (INTERACTIONS "rub") (ACTION WT-EMBROIDERED-TAIL-F)>
 
-<OBJECT WT-BACKED-CUE (IN WT-CORNER-PROMPT) (DESC "Hinweis mit Stoffrücken")
- (SYNONYM CARD CUE PROMPT HINWEIS) 
+<OBJECT WT-BACKED-CUE (IN WT-CORNER-PROMPT) (DESC "Hinweiskarte")
+ (SYNONYM CARD CUE PROMPT HINWEIS HINWEISKARTE KARTE)
  (FLAGS NDESCBIT READBIT) (INTERACTIONS "read") (ACTION WT-BACKED-CUE-F)>
 
 <OBJECT WT-DIMMER-TONGUE (IN WT-HALF-LIGHT-STAGE) (DESC "Verdunkelungszunge")
