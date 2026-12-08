@@ -9,6 +9,7 @@
 <SYNTAX WIND OBJECT WITH OBJECT (HELD CARRIED) = V-WIND>
 <SYNTAX LUBRICATE OBJECT = V-OIL>
 <SYNTAX LUBRICATE OBJECT WITH OBJECT (HELD CARRIED) = V-OIL>
+<SYNTAX USE OBJECT (HELD HAVE) ON OBJECT = V-USE-ON>
 <SYNTAX HINT = V-HINTS>
 <SYNTAX EASY = V-EASY-TOGGLE>
 <SYNTAX FINISH REWIND = V-FINISH-REWIND>
@@ -60,7 +61,7 @@
     <ENABLE <QUEUE I-NUTMEG-AUTONOMY 8>>
     <TELL "You are Pip, Tolliver's apprentice. The toys are going still. Find the key and wind the workshop's heart before dawn." CR CR>
     <COND (<NOT ,TIMER-ACTIVE>
-           <TELL "Type EASY to race the dawn." CR CR>)>
+           <TELL "Type EASY to start the optional countdown." CR CR>)>
     <TELL D ,HERE CR>
     <V-LOOK>
     <MAIN-LOOP>
@@ -320,6 +321,11 @@
             <TELL "There is nothing to wind there." CR>)>>
 
 ; === V-OIL HANDLER ===
+
+<ROUTINE V-USE-ON ()
+    <COND (<EQUAL? ,PRSO ,OIL-CAN>
+           <PERFORM ,V?OIL ,PRSI>)
+          (T <TELL "Try a more specific action, like PUT, GIVE, or TURN." CR>)>>
 
 <ROUTINE V-OIL ()
     <COND (<EQUAL? ,PRSO ,LADDER-MECH>
@@ -803,7 +809,12 @@ coat, and the pages in his handwriting."
            <TELL "Pip would never hurt Marzipan. She is one of Grandfather's best-loved toys." CR>)>>
 
 <ROUTINE DISPLAY-CASE-F ()
-    <COND (<VERB? EXAMINE>
+    <COND (<AND <VERB? LOOK-INSIDE SEARCH>
+                <FSET? ,DISPLAY-CASE ,OPENBIT>
+                <OR <IN? ,TIN-SOLDIER ,DISPLAY-CASE> <IN? ,MUSIC-BOX ,DISPLAY-CASE>>>
+           <PERFORM ,V?EXAMINE ,DISPLAY-CASE>
+           <RTRUE>)
+          (<VERB? EXAMINE>
            <COND (<FSET? ,DISPLAY-CASE ,OPENBIT>
                   <TELL "The glass display case is open.">
                   <COND (<OR <IN? ,TIN-SOLDIER ,DISPLAY-CASE> <IN? ,MUSIC-BOX ,DISPLAY-CASE>>
@@ -1443,7 +1454,7 @@ coat, and the pages in his handwriting."
            <COND (<NOT ,DIAGRAM-READ>
                   <SETG DIAGRAM-READ T>
                   <SCORE-UPD 3>)>
-           <TELL "A hand-drawn diagram of the workshop's inner workings. Tolliver mapped the heart chamber carefully. The instructions read: “Insert key. Turn clockwise. For full rewinding, surround the heart with companions -- the more love present, the stronger the magic. Each toy carries memories of the children who loved them. Those memories are power.”" CR>)>>
+           <TELL "A hand-drawn diagram of the workshop's inner workings. Tolliver mapped the heart chamber carefully. The instructions read: “Wind the heart with the workshop key. For full rewinding, surround the heart with companions -- the more love present, the stronger the magic. Each toy carries memories of the children who loved them. Those memories are power.”" CR>)>>
 
 <ROUTINE STUDY-JOURNAL-F ()
     <COND (<VERB? READ EXAMINE>

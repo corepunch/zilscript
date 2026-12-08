@@ -227,6 +227,7 @@ test-catalog-look:
 	@lua5.4 tests/test_catalog_look.lua $(BOOK_DIRS)
 
 test-book-walkthroughs: test-catalog-look
+	@lua5.4 tests/test_young_reader_commands.lua
 	@lua5.4 tests/test_take_indirect.lua
 	@lua5.4 tests/test_catalog_stress.lua
 	@lua5.4 tests/test_discovery_actions.lua

@@ -5,11 +5,12 @@
 <SYNTAX TIE OBJECT AROUND OBJECT = V-TIE>
 <SYNTAX WRAP OBJECT AROUND OBJECT = V-TIE>
 <SYNTAX STEAM OBJECT OVER OBJECT = V-STEAM>
+<SYNTAX HOLD OBJECT OVER OBJECT = V-STEAM>
 <SYNTAX CLEAR OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
 <SYNTAX SCOOP OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
 <SYNTAX WRITE OBJECT = V-WRITE>
 <SYNTAX WRITE ON OBJECT = V-WRITE>
-<SYNTAX TALK TO OBJECT (FIND ACTORBIT) (IN-ROOM) ABOUT OBJECT = V-TELL>
+<SYNTAX WRITE OBJECT ON OBJECT = V-WRITE-ON>
 <SYNTAX CHOOSE OBJECT = V-CHOOSE-RAIN>
 <SYNTAX DRIZZLE OBJECT = V-DRIZZLE>
 <SYNTAX SHOWER OBJECT = V-SHOWER>
@@ -275,6 +276,7 @@
 	 <COND (<IN? ,PW-CURL ,GARDEN> <TELL "The little pill bug is not eating the shoots. It is dragging a shred of old husk over the edge of a hollow where the leaves shade the soil." CR>)
          (,GUTTER-READY <TELL "Their roots wait beside your clear gutter. Enough rain to dampen the roots will be plenty; a flood would wash them out." CR>)
 	 (T <TELL "Their small roots have lifted the dry soil like knuckles. A narrow gutter could share rain among them without flooding them." CR>)>)
+	 (<VERB? DIG> <TELL "Dig in the dry gutter beside the seedlings, not through their roots." CR>)
 	 (<VERB? TAKE MOVE> <TELL "These are growing things, not equipment. You leave their roots in the soil." CR>)
 	 (<VERB? SMELL> <TELL "A green, peppery smell, faint and dry. Watered, they would smell much stronger." CR>)
 	 (<VERB? RUB> <TELL "The leaves are soft, but limp and warm from the sun. One perks up a little when your shadow falls on it." CR>)>>
@@ -558,6 +560,11 @@
 	 (<EQUAL? .STAGE 12> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "What size of rain would you and Nimbus like?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus waits on the terrace. Both choices keep " THE ,PAUSE ,PERIOD>) (T <TELL "DRIZZLE CLOUD or SHOWER CLOUD." CR>)>)
 	>>
 <ROUTINE V-STEAM () <TELL "Warm damp air is useful for a stubborn paper fold, not for that." CR>>
+<ROUTINE V-WRITE-ON ()
+    <COND (<AND <EQUAL? ,PRSO ,PROMISE ,FORECAST> <EQUAL? ,PRSI ,CARD>>
+           <PERFORM ,V?WRITE ,CARD>
+           <RTRUE>)
+          (T <TELL "The weather card is for the forecast you agree on with Nimbus." CR>)>>
 <ROUTINE V-WRITE ()
 	<COND (<EQUAL? ,PRSO ,PROMISE> <PERFORM ,V?WRITE ,CARD> <RTRUE>)
 		(,AGREED <TELL "The weather card is for the new forecast." CR>)
