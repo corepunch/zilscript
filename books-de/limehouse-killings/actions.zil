@@ -1151,13 +1151,13 @@ hides the grating under the leaves; the garden shows only a glint."
            <IDENTIFY-POISON>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Man hält die Hände vom Wolfsbann. Sogar sein Saft kann die Haut betäuben." CR>
+           <TELL "Du hältst die Finger vom Eisenhut fern. Schon der Pflanzensaft kann die Haut betäuben." CR>
            <RTRUE>)
           (<VERB? EAT>
            <TELL "Eisenhut? Damit würdest du Lord Ashworth bald Gesellschaft leisten." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Die Blätter sind kühl und nass. Du wischst dir die Finger danach ab, nur für den Fall." CR>
+           <TELL "Die Blätter sind kühl und nass. Vorsichtshalber wischst du dir danach die Finger ab." CR>
            <RTRUE>)>>
 
 <ROUTINE LABELS-F ()
@@ -1168,38 +1168,38 @@ hides the grating under the leaves; the garden shows only a glint."
                   <IDENTIFY-POISON>)>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Sie lassen die Etiketten mit ihren Töpfen. Lestrade wird sie sehen wollen, wo sie sind." CR>
+           <TELL "Du lässt die Etiketten bei ihren Töpfen. Lestrade will sie sicher an Ort und Stelle sehen." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Das Papier ist feucht und weich, die Tinte ist etwas gelaufen, aber noch lesbar." CR>
+           <TELL "Das Papier ist feucht und weich. Die Tinte ist etwas verlaufen, doch die Schrift ist noch lesbar." CR>
            <RTRUE>)>>
 
 <ROUTINE BENCH-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Trockenringe markieren die Topfbank, auf der die Töpfe standen; frisch geschnittene violette Stiele liegen in einer flachen Nut; die geschnittenen Enden sind sauber und nicht zerrissen." CR>
+           <TELL "Trockene Ringe verraten, wo die Töpfe auf dem Pflanztisch standen. In einer flachen Rinne liegen frische violette Stängel mit sauberen Schnittflächen." CR>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "Blumenerde und der grüne Geruch von geschnittenen Stängeln." CR>
+           <TELL "Blumenerde und der frische, herbe Geruch abgeschnittener Stängel." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Boden kieselig unter den Fingern und ein sauberer, trockener Fleck, auf dem ein Messer abgelegt wurde." CR>
+           <TELL "Erde knirscht unter deinen Fingern. Eine saubere, trockene Stelle zeigt, wo ein Messer gelegen hat." CR>
            <RTRUE>)
           (<VERB? LOOK-UNDER>
-           <TELL "Unter der Bank sind gestapelte Tontöpfe und eine rostige Kelle." CR>
+           <TELL "Unter dem Tisch stehen gestapelte Tontöpfe. Daneben liegt eine rostige Pflanzkelle." CR>
            <RTRUE>)>>
 
 <ROUTINE BEDS-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Sauberes Leinen bedeckt jedes leere Bett. Das Tuch ist an den Falten dünn, aber jede Träne wurde repariert." CR>
+           <TELL "Auf jedem leeren Bett liegt frische Wäsche. An den Falten ist der Stoff dünn, aber alle Risse sind geflickt." CR>
            <RTRUE>)
           (<VERB? LOOK-UNDER>
-           <TELL "Unter den Betten stehen Paare von breiten, gut geschwärzten Arbeitsstiefeln, die ordentlich für den Morgen aufbrechen." CR>
+           <TELL "Unter den Betten stehen breite, blank geputzte Arbeitsstiefel, ordentlich für den Morgen aufgestellt." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Die Decken sind grobe Wolle, so eng verstreut, dass sie kaum nachgeben." CR>
+           <TELL "Die groben Wolldecken sind so stramm eingesteckt, dass sie kaum nachgeben." CR>
            <RTRUE>)
           (<VERB? CLIMB-ON>
-           <TELL "Das sind nicht deine Betten, und Hudson schaut zu." CR>
+           <TELL "Die Betten sind den Bediensteten vorbehalten. Hudson sieht dich genau an." CR>
            <RTRUE>)>>
 
 "The trunk keeps its note until it is opened or first looked into; once the
@@ -1207,96 +1207,96 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE TRUNK-F ()
     <COND (<AND <VERB? EXAMINE SEARCH LOOK-INSIDE OPEN> <IN? ,LANTERN ,SERVANTS-QUARTERS> <NOT <FSET? ,LANTERN ,TOUCHBIT>>>
-           <TELL "Eine Öllaterne hängt an einem der Kofferraumgriffe. ">)>
+           <TELL "An einem Griff der Truhe hängt eine Öllaterne. ">)>
     <COND (<AND <VERB? EXAMINE SEARCH LOOK-INSIDE>
                 <NOT <FSET? ,TRUNK ,TOUCHBIT>>>
            <FSET ,TRUNK ,OPENBIT>
            <FSET ,TRUNK ,TOUCHBIT>
-           <TELL "Sie heben den schweren Deckel. ">
+           <TELL "Du hebst den schweren Deckel. ">
            <RFALSE>)
           (<VERB? OPEN>
            <FSET ,TRUNK ,TOUCHBIT>
            <RFALSE>)
           (<VERB? SMELL>
-           <TELL "Kampfer und stärkehaltiges Leinen." CR>
+           <TELL "Kampfer und gestärkte Wäsche." CR>
            <RTRUE>)
           (<VERB? KNOCK>
-           <TELL "Der Rumpf gibt einen stumpfen, gepolsterten Klopfen zurück." CR>
+           <TELL "Die Truhe antwortet mit einem dumpfen Klopfen, als wäre sie ausgepolstert." CR>
            <RTRUE>)>>
 
 <ROUTINE TRUNK-LETTER-F ()
     <COND (<VERB? EXAMINE READ>
-           <TELL "Der Brief ist von einem unbekannten Absender an Mr. Hudson gerichtet und lautet:" CR>
-           <TELL "Die Experimente des Meisters sind zu weit gegangen. Wenn mir etwas passiert, sind die Beweise in der Studie. Verbrennen Sie dies nach dem Lesen." CR>
+           <TELL "Der Brief ist an Mr. Hudson gerichtet. Den Absender erkennst du nicht. Darin steht:" CR>
+           <TELL "Die Experimente des Herrn sind zu weit gegangen. Falls mir etwas zustößt, liegen die Beweise im Arbeitszimmer. Verbrennen Sie den Brief, sobald Sie ihn gelesen haben." CR>
            <TELL "Die Unterschrift ist unleserlich." CR>
            <RTRUE>)>>
 
 <ROUTINE UNIFORMS-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Schwarze Jacken und Schürzen, gepresst und gefaltet, mit jeweils einem in den Kragen eingenähten Namensband; die Wolle wird an den Ellbogen glänzend getragen." CR>
+           <TELL "Schwarze Jacken und Schürzen, gebügelt und gefaltet. In jedem Kragen ist ein Namensband eingenäht. An den Ellbogen ist die Wolle blank gescheuert." CR>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "Stärke, Kampfer und Schuhpolnisch." CR>
+           <TELL "Wäschestärke, Kampfer und Schuhcreme." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Das Tuch ist gute Wolle, glänzend an den Ellbogen getragen." CR>
+           <TELL "Der Stoff ist gute Wolle. An den Ellbogen glänzt sie vom vielen Tragen." CR>
            <RTRUE>)>>
 
 <ROUTINE SHELVES-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Die Regale halten Konserven und Gewürze">
+           <TELL "In den Regalen stehen Eingemachtes und Gewürze">
            <COND (<AND <IN? ,FOXGLOVE ,PANTRY> <NOT <FSET? ,FOXGLOVE ,TOUCHBIT>>>
-                  <TELL ", getrockneter Foxglove mit einer Giftwarnung">)>
+                  <TELL ", getrockneter Fingerhut mit einer Giftwarnung">)>
            <COND (<AND <IN? ,CHARCOAL ,PANTRY> <NOT <FSET? ,CHARCOAL ,TOUCHBIT>>>
-                  <TELL ", und pulverisierte Holzkohle etikettiert für geschluckte Gifte">)>
+                  <TELL " und gemahlene Holzkohle mit dem Vermerk „bei verschlucktem Gift“">)>
            <TELL "." CR>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "Nelken, Pfeffer, Äpfel und etwas Bitteres auf dem höchsten Regal." CR>
+           <TELL "Nelken, Pfeffer, Äpfel und etwas Bitteres oben auf dem höchsten Brett." CR>
            <RTRUE>)
           (<VERB? LOOK-BEHIND>
-           <TELL "Die Regale sind an der Wand befestigt. Dahinter ist nichts als weißgewaschen." CR>
+           <TELL "Die Regale sind an der Wand befestigt. Dahinter ist nur Kalkfarbe." CR>
            <RTRUE>)>>
 
 <ROUTINE FOXGLOVE-F ()
     <COND (<VERB? EXAMINE READ>
-           <TELL "Das Foxglove-Label nennt Digitalis und gibt eine enge medizinische Dosis, gefolgt von einem Schädel: Medizin in einer Dosis, ein gestopptes Herz in einer anderen." CR>
+           <TELL "Auf dem Etikett steht „Digitalis“, daneben eine genaue Arzneidosierung und ein Totenschädel. Von der Menge hängt ab, ob der Fingerhut hilft oder das Herz zum Stillstand bringt." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Sie nehmen " THE ,FOXGLOVE ,PERIOD>
+           <TELL "Du nimmst " THE ,FOXGLOVE ,PERIOD>
            <MOVE ,FOXGLOVE ,WINNER>
            <FSET ,FOXGLOVE ,TOUCHBIT>
            <FCLEAR ,FOXGLOVE ,NDESCBIT>
            <RTRUE>)
           (<VERB? USE TASTE>
-           <TELL "Die Dosierungswarnung ist präzise und der Schädel überzeugender. Experimentieren an sich selbst würde ein Gift mit einem anderen verbinden." CR>
+           <TELL "Die Dosis ist genau angegeben, aber der Totenschädel ist überzeugender. Ein Selbstversuch würde ein Gift zum anderen hinzufügen." CR>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "Trockenes Heu und etwas schwach Bitteres." CR>
+           <TELL "Trockenes Heu und etwas Bitteres." CR>
            <RTRUE>)>>
 
 <ROUTINE CHARCOAL-F ()
     <COND (<VERB? EXAMINE READ>
-           <TELL "Die pulverisierte Holzkohle ist für den sofortigen Gebrauch nach geschluckten Giften gekennzeichnet. Sie kann den Schaden begrenzen, keinen Schuldigen identifizieren." CR>
+           <TELL "Auf dem Etikett steht „sofort nach Verschlucken von Gift einnehmen“. Die gemahlene Holzkohle kann Schlimmeres verhüten. Bei der Suche nach dem Täter hilft sie dir wenig." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Sie nehmen " THE ,CHARCOAL ,PERIOD>
+           <TELL "Du nimmst " THE ,CHARCOAL ,PERIOD>
            <MOVE ,CHARCOAL ,WINNER>
            <FSET ,CHARCOAL ,TOUCHBIT>
            <FCLEAR ,CHARCOAL ,NDESCBIT>
            <RTRUE>)
           (<VERB? USE EAT DRINK>
            <COND (<==? ,PLAYER-HEALTH 3>
-                  <TELL "Sie haben kein Gift geschluckt. Speichern Sie die Holzkohle für einen echten Notfall." CR>)
+                  <TELL "Du hast kein Gift geschluckt. Heb dir die Holzkohle für einen Notfall auf." CR>)
                  (T
                   <SETG PLAYER-HEALTH <+ ,PLAYER-HEALTH 1>>
-                  <TELL "Sie schlucken einen Löffel mit Wasser, der nach Ruß schmeckt, aber der Schwindel geht zurück und Ihr Puls stabilisiert sich." CR>)>
+                  <TELL "Du schluckst einen abgemessenen Löffel voll mit Wasser. Es schmeckt nach Ruß, doch der Schwindel lässt nach und dein Puls beruhigt sich." CR>)>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "Die Dose riecht nach nichts, was eher der Punkt der Holzkohle ist." CR>
+           <TELL "Die Dose riecht nach gar nichts. Genau dafür ist die Holzkohle da." CR>
            <RTRUE>)
           (<VERB? SHAKE>
-           <TELL "Das schwarze Pulver verschiebt sich und bläst unter dem Deckel." CR>
+           <TELL "Das schwarze Pulver rutscht in der Dose und staubt unter dem Deckel hervor." CR>
            <RTRUE>)>>
 
 ; --- Room Action Routines (Dynamic Descriptions) ---
@@ -1437,42 +1437,42 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE FOG-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Sie halten eine Hand im Nebel. Winzige Tropfen sammeln sich an den Haaren Ihres Handgelenks, bevor Sie sie auf Ihrer Haut spüren." CR>
+           <TELL "Du hältst eine Hand in den Nebel. An den Haaren deines Handgelenks sammeln sich Tröpfchen, ehe du sie auf der Haut spürst." CR>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "Der Nebel riecht nach Flussschlamm, Kohlerauch und Regen auf Eisen." CR>
+           <TELL "Der Nebel riecht nach Flussschlamm, Kohlenrauch und Regen auf Eisen." CR>
            <RTRUE>)
           (<VERB? LISTEN>
-           <TELL "Der Nebel dämpft alles. Die Geräusche des Flusses scheinen aus allen Richtungen gleichzeitig zu kommen." CR>
+           <TELL "Der Nebel dämpft jedes Geräusch. Die Laute vom Fluss scheinen aus allen Richtungen zugleich zu kommen." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Man führt eine Hand durch sie hindurch. Sie schließt sich hinter den Fingern, kalt und nass." CR>
+           <TELL "Du führst die Hand hindurch. Kalt und nass schließt sich der Nebel hinter deinen Fingern." CR>
            <RTRUE>)>>
 
 <ROUTINE GATES-F ()
-    <COND (<VERB? OPEN RAISE> <TELL "Der Riegel ist in seiner angehobenen Position schnell verrostet. Man kann geradewegs durch die Tore nach Norden gehen." CR>)
+    <COND (<VERB? OPEN RAISE> <TELL "Der Riegel ist in angehobener Stellung festgerostet. Nach Norden kannst du einfach durch das Tor gehen." CR>)
           (<VERB? EXAMINE>
-           <TELL "Die eisernen Tore tragen das Ashworth-Wappen. Ihr Riegel ist in der angehobenen Position verrostet." CR>
+           <TELL "An den eisernen Torflügeln prangt das Wappen der Ashworths. Der Riegel ist in angehobener Stellung festgerostet." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Rost kommt auf Ihrem Handschuh in roten Flocken weg." CR>
+           <TELL "Rote Rostschuppen bleiben an deinem Handschuh hängen." CR>
            <RTRUE>)
           (<VERB? KNOCK>
-           <TELL "Man rappt an den Balken. Das Bügeleisen gibt eine trübe Note zurück und der Nebel schluckt sie." CR>
+           <TELL "Du klopfst gegen die Stäbe. Das Eisen klingt dumpf, und der Nebel schluckt den Ton." CR>
            <RTRUE>)
           (<VERB? MOVE PUSH>
-           <TELL "Das Tor schwingt ein paar Zentimeter und stöhnt an seinen Scharnieren. Es ist bereits offen." CR>
+           <TELL "Das Tor schwingt ein Stück und ächzt in den Angeln. Der Durchgang ist schon frei." CR>
            <RTRUE>)
           (<VERB? CLIMB-ON>
-           <TELL "Es ist nicht nötig, die Tore zu erklimmen, sie stehen offen." CR>
+           <TELL "Die Torflügel stehen offen. Klettern brauchst du hier nicht." CR>
            <RTRUE>)>>
 
 <ROUTINE PATH-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Der Schotterweg wurde in Ventilatoren geharkt, ein Ventilator wurde vor der Haustür flach getreten." CR>
+           <TELL "Der Kiesweg ist in Fächern geharkt. Vor der Haustür hat jemand einen Fächer mit dem Fuß glatt getreten." CR>
            <RTRUE>)
           (<VERB? KICK>
-           <TELL "Man wischt den Kies ab. Er ist oben lose und unten hart gepackt." CR>
+           <TELL "Du scharrst mit dem Schuh im Kies. Oben ist er locker, darunter festgedrückt." CR>
            <RTRUE>)
           (<VERB? RUB>
            <TELL "Der Kies ist nass, scharfkantig und kalt." CR>
@@ -1480,19 +1480,19 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE HALL-TABLE-F ()
     <COND (<VERB? EXAMINE SEARCH>
-           <TELL "Das Holz ist blank poliert. Nur ein paar kleine Kratzer von Schlüsseln sind geblieben. Hinten liegt eine Messinglupe in einem Ring aus Staub.">
+           <TELL "Jemand hat das Holz bis in die kleinen Kratzer der Schlüssel hinein poliert.">
            <COND (<AND <IN? ,MAGNIFYING-GLASS ,ASHWORTH-ENTRANCE-HALL> <NOT <FSET? ,MAGNIFYING-GLASS ,TOUCHBIT>>>
-                  <TELL " Eine Messinglupe liegt in einem Ring aus Staub auf der Rückseite.">)>
+                  <TELL " Hinten liegt eine Messinglupe in einem Ring aus Staub.">)>
            <CRLF>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Der Polier ist so frisch, dass er fast klebrig ist. Jemand hat heute hart an diesem Tisch gearbeitet." CR>
+           <TELL "Die frische Politur ist fast noch klebrig. Jemand hat diesen Tisch heute gründlich bearbeitet." CR>
            <RTRUE>)
           (<VERB? KNOCK>
-           <TELL "Der Tisch gibt einen soliden, teuren Klopfen." CR>
+           <TELL "Der Tisch antwortet mit dem satten Klopfen von schwerem, teurem Holz." CR>
            <RTRUE>)
           (<VERB? LOOK-UNDER>
-           <TELL "Nichts ist unter dem Tisch, sondern saubere Bretter. Wer auch immer es poliert hat, hat auch darunter gefegt." CR>
+           <TELL "Unter dem Tisch sind nur saubere Dielen. Wer oben poliert hat, hat unten auch gefegt." CR>
            <RTRUE>)
           (<VERB? SMELL>
            <TELL "Bienenwachs und Terpentin." CR>
@@ -1500,61 +1500,61 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE CHANDELIER-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Ein einziger sauberer Kristall wirft einen Lichtfleck auf den Hallentisch. Die anderen tragen kleine Staubkappen." CR>
+           <TELL "Ein einziges sauberes Kristallstück wirft einen Lichtfleck auf den Hallentisch. Auf den anderen sitzen kleine Staubkappen." CR>
            <RTRUE>)
           (<VERB? LISTEN>
-           <TELL "Die Kristalle ticken schwach gegeneinander, als der Zug von der Haustür sie bewegt." CR>
+           <TELL "Im Zug von der Haustür stoßen die Kristalle leise aneinander." CR>
            <RTRUE>)
           (<VERB? MOVE PUSH RUB>
-           <TELL "Der Kronleuchter hängt weit über Ihrer Reichweite." CR>
+           <TELL "Der Kronleuchter hängt viel zu hoch, um ihn zu erreichen." CR>
            <RTRUE>)>>
 
 <ROUTINE PORTRAITS-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Generationen von Ashworths schauen in schweren vergoldeten Rahmen nach unten, jeder von ihnen langnasig und missbilligend. Der neueste, von Lord Ashworth selbst, hängt ein wenig schief." CR>
+           <TELL "Aus schweren Goldrahmen schauen Generationen von Ashworths herab, alle mit langen Nasen und missbilligenden Gesichtern. Das neueste Bild zeigt Lord Ashworth selbst. Es hängt ein wenig schief." CR>
            <RTRUE>)
           (<VERB? LOOK-BEHIND>
-           <TELL "Man kippt einen Rahmen von der Wand. Dahinter steht nur ein blasses Quadrat aus ungeschminktem Papier und eine Spinne." CR>
+           <TELL "Du hebst einen Rahmen von der Wand ab. Dahinter steckt nur eine Spinne auf einem blassen Quadrat unverblichener Tapete." CR>
            <RTRUE>)
           (<VERB? MOVE>
-           <TELL "Die Rahmen sind schwer und hängen gerade an ihren Schnüren, die seit Jahren nicht mehr bewegt wurden." CR>
+           <TELL "Die schweren Rahmen hängen gerade an ihren Schnüren. Seit Jahren hat sie niemand bewegt." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Der Lack ist von feinen Rissen durchsetzt." CR>
+           <TELL "Der Firnis ist von feinen Rissen durchzogen." CR>
            <RTRUE>)>>
 
 <ROUTINE RUG-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Ein persischer Teppich in verblassten Rot- und Blautönen bedeckt den größten Teil des Bodens. Sein Stapel ist dünn auf dem Weg von der Haustür zum Arbeitszimmer abgenutzt." CR>
+           <TELL "Ein Perserteppich in verblasstem Rot und Blau bedeckt den größten Teil des Bodens. Auf dem Weg von der Haustür zum Arbeitszimmer ist der Flor dünn getreten." CR>
            <RTRUE>)
           (<VERB? LOOK-UNDER>
-           <TELL "Du drehst eine Ecke des Teppichs zurück. Nur nackte Bretter und eine Staublinie, wo die Kante lag." CR>
+           <TELL "Du schlägst eine Ecke um. Darunter sind nur blanke Dielen und eine Staublinie am Rand." CR>
            <RTRUE>)
           (<VERB? MOVE>
-           <TELL "Der Teppich ist schwer und liegt flach. Nichts darunter hat einen Klumpen gemacht." CR>
+           <TELL "Der Teppich ist schwer und liegt glatt. Nichts wölbt ihn von unten auf." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Der Stapel wird dünn in der Mitte getragen, wo Generationen gegangen sind." CR>
+           <TELL "In der Mitte ist der Flor dünn. Hier sind ganze Generationen gelaufen." CR>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "Feuchtwolle und Staub." CR>
+           <TELL "Feuchte Wolle und Staub." CR>
            <RTRUE>)>>
 
 <ROUTINE CHALK-OUTLINE-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Die Kreide folgt einem Körper, der mit dem Gesicht nach unten gefallen ist. Drei Blutstropfen beginnen hinter den Schultern. Ein Stuhlbein hat eine kurze Furche durch den Teppich in Richtung Kamin gezogen.">
+           <TELL "Die Kreidelinie umreißt einen bäuchlings gestürzten Körper. Hinter den Schultern beginnt eine Spur aus drei Blutstropfen. Ein Stuhlbein hat eine kurze Furche in den Teppich gezogen, zum Kamin hin.">
            <COND (<AND <IN? ,POISON-BOTTLE ,STUDY> <NOT <FSET? ,POISON-BOTTLE ,TOUCHBIT>>>
-                  <TELL " Nichts in der Gliederung erklärt die Flasche auf dem Kaminsims.">)>
+                  <TELL " Der Umriss erklärt nicht, was die Flasche auf dem Kaminsims zu suchen hat.">)>
            <CRLF>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Die Kreide schmiert unter deinem Finger. Du hörst sofort auf; Lestrade wird es so wollen, wie es ist." CR>
+           <TELL "Die Kreide verwischt unter deinem Finger. Du hältst sofort inne. Lestrade will die Spur bestimmt unverändert sehen." CR>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "In der Nähe des Teppichs riecht die Luft nach Kreide und nach altem Eisen." CR>
+           <TELL "Dicht am Teppich riecht es nach Kreide und altem Eisen." CR>
            <RTRUE>)
           (<VERB? KICK>
-           <TELL "Sie halten sich gut von der Umrisse fern." CR>
+           <TELL "Du hältst großen Abstand von der Kreidelinie." CR>
            <RTRUE>)>>
 
 ; === NPC ACTIONS ===
@@ -1563,21 +1563,21 @@ player has had the lid up, a closed trunk stays closed to a glance."
     <COND (<VERB? ACCUSE> <V-ACCUSE>)
           (<VERB? EXAMINE>
            <COND (<==? ,CASE-ACT 3>
-                  <TELL "Mr. Hudson steht neben einem gepackten Teppichsack, in seiner Eile falsch geknöpft. Er sieht erleichtert aus, dass Sie es bemerkt haben." CR>)
+                  <TELL "Mr. Hudson steht neben seiner gepackten Reisetasche. In der Eile hat er den Mantel falsch zugeknöpft. Er wirkt erleichtert, dass dir das aufgefallen ist." CR>)
                  (,HUDSON-CONFRONTED
-                  <TELL "Herr Hudson hat aufgehört, den gleichen Löffel zu polieren. Seine Hände sind jetzt ruhig, obwohl er den belastenden Brief auf Armlänge hält." CR>)
+                  <TELL "Mr. Hudson hat aufgehört, denselben Löffel zu polieren. Seine Hände zittern nicht mehr. Den belastenden Brief hält er auf Armeslänge von sich." CR>)
                  (T
-                  <TELL "Mr. Hudson poliert einen silbernen Löffel immer und immer wieder; das Tuch quietscht jedes Mal, wenn sich seine Hand festzieht." CR>)>
+                  <TELL "Mr. Hudson poliert immer wieder denselben Silberlöffel. Jedes Mal, wenn sich seine Hand krampft, quietscht das Tuch." CR>)>
            <RTRUE>)
           (<VERB? TELL>
            <COND (<NOT ,PRSI>
-                  <TELL "Hudson faltet sein Poliertuch. „Der Hausherr, mein Alibi, der Schlüssel zum Arbeitszimmer oder Dr. Moriarty? Fragen Sie nur, Sir.“" CR>
+                  <TELL "Hudson faltet sein Poliertuch. „Der Herr, mein Alibi, der Schlüssel zum Arbeitszimmer oder Dr. Moriarty? Fragen Sie, was Sie wissen müssen, Sir.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,MASTER-TOPIC>
-                  <TELL "Lord Ashworth hatte Feinde, Sir. Dr. Moriarty besuchte oft, und ihre Argumente wurden schlimmer." CR>
+                  <TELL "Lord Ashworth hatte Feinde, Sir. Dr. Moriarty kam oft zu Besuch, und ihre Auseinandersetzungen wurden immer heftiger." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ALIBI-TOPIC>
-                   <TELL "„Ich war den ganzen Abend in den Räumen der Dienerschaft. Die anderen können das bestätigen.“" CR>
+                   <TELL "Ich war den ganzen Abend im Dienerquartier. Die anderen Bediensteten können das bestätigen." CR>
                    <COND (<NOT ,HUDSON-INTERVIEWED>
                           <SETG HUDSON-INTERVIEWED T>
                           <SETG SUSPECTS-INTERVIEWED <+ ,SUSPECTS-INTERVIEWED 1>>
@@ -1586,54 +1586,54 @@ player has had the lid up, a closed trunk stays closed to a glance."
                    <RTRUE>)
                  (<EQUAL? ,PRSI ,KEY-TOPIC>
                   <COND (,HUDSON-KEY-GIVEN
-				  <TELL "\"Der Studienschlüssel ist auf dem Schlüsselring, den ich Ihnen gegeben habe, Sir.\"" CR>)
+				  <TELL "„Der Schlüssel zum Arbeitszimmer hängt an dem Bund, den ich Ihnen gegeben habe, Sir.“" CR>)
 				 (T
-				  <TELL "\"Sie brauchen den Studienschlüssel, Sir.\" Er gibt Ihnen die Hand " THE ,KEYRING ,PERIOD>
+				  <TELL "„Sie brauchen den Schlüssel zum Arbeitszimmer, Sir.“ Er reicht dir " THE ,KEYRING ,PERIOD>
 				  <SETG HUDSON-KEY-GIVEN T>
 				  <MOVE ,KEYRING ,WINNER>
 				  <FSET ,KEYRING ,TOUCHBIT>)>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,MORIARTY-TOPIC>
-                  <TELL "Dr. Moriarty besuchte ihn oft. Er und der Meister hatten ernsthafte Meinungsverschiedenheiten." CR>
+                  <TELL "Dr. Moriarty kam oft zu Besuch. Er und der Herr waren sich in ernsten Dingen uneins." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,CASE-TOPIC>
-                  <TELL "\"Seine Herrschaft nannte es einen privaten Streit\", sagt Hudson. \"Private Streitereien lassen normalerweise keine Giftflaschen und Polizisten in der Halle.\"" CR>
+                  <TELL "„Seine Lordschaft nannte es einen privaten Streit“, sagt Hudson. „Bei einem privaten Streit hat man gewöhnlich keine Giftflaschen und keine Polizei im Haus.“" CR>
                   <RTRUE>)
                  (<OR <IN? ,PRSI ,INTQUOTE> <IN? ,PRSI ,QUOTE>>
-                  <TELL "Ich bin mir nicht sicher, was du meinst." CR>
+                  <TELL "Ich weiß nicht recht, was Sie meinen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ROOMS>
-                  <TELL "Ich bin in der Dienststelle." CR>
+                  <TELL "Ich bin im Dienerquartier." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,MR-HUDSON ,HUDSON-NAME>
-                  <TELL "Ja? Was ist das?" CR>
+                  <TELL "Ja? Was gibt es?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,LADY-ASHWORTH ,ASHWORTH-NAME>
-                  <TELL "Lady Ashworth? Sie war im Salon, glaube ich." CR>
+                  <TELL "Lady Ashworth? Ich glaube, sie war im Salon." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,DR-MORIARTY>
-                  <TELL "Dr. Moriarty? Er besuchte oft. Er und der Meister hatten... Meinungsverschiedenheiten." CR>
+                  <TELL "Dr. Moriarty? Er kam oft zu Besuch. Er und der Herr hatten so ihre Meinungsverschiedenheiten." CR>
                    <RTRUE>)
                  (<EQUAL? ,PRSI ,DEAD-LETTER>
-                  <TELL "Ein Brief? Ich weiß nichts von solchen Dingen." CR>
+                  <TELL "Ein Brief? Von solchen Dingen weiß ich nichts." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,BLOOD-STAINED-KNIFE>
-                  <TELL "Ein Messer? Ich erkenne es nicht." CR>
+                  <TELL "Ein Messer? Das kenne ich nicht." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,POISON-BOTTLE ,POISON-TOPIC>
-                  <TELL "Gift? Ich würde solche Dinge nie anfassen." CR>
+                  <TELL "Gift? So etwas würde ich nie anfassen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,KEYRING>
                   <COND (,HUDSON-KEY-GIVEN
-                         <TELL "\"Der Studienschlüssel ist der lange auf diesem Ring, Sir. Es gehört Ihnen, solange die Untersuchung es braucht.\"" CR>)
+                         <TELL "„Der Schlüssel zum Arbeitszimmer ist der lange an dem Bund, Sir. Behalten Sie ihn, solange Sie ihn brauchen.“" CR>)
                         (T
                          <SETG HUDSON-KEY-GIVEN T>
                          <MOVE ,KEYRING ,WINNER>
                          <FSET ,KEYRING ,TOUCHBIT>
-                         <TELL "\"Der Schlüsselring? Ich nehme an, Sie werden das brauchen, Sir.\" Er gibt Ihnen die Hand " THE ,KEYRING ,PERIOD>)>
+                         <TELL "„Den Schlüsselbund? Den werden Sie wohl brauchen, Sir.“ Er reicht dir " THE ,KEYRING ,PERIOD>)>
                   <RTRUE>)
                  (T
-                  <TELL "\"Ich weiß nichts darüber, Sir\", sagt Hudson." CR>
+                  <TELL "„Darüber weiß ich nichts, Sir“, sagt Hudson." CR>
                   <RTRUE>)>)
           (<VERB? SHOW GIVE>
            <COND (<EQUAL? ,PRSO ,DEAD-LETTER>
@@ -1641,46 +1641,46 @@ player has had the lid up, a closed trunk stays closed to a glance."
                          <TELL "Hudson rührt den Brief nicht wieder an. „Ich weiß noch, wie spät es war, Sir. Zwanzig nach neun. Und Moriarty war hinter mir auf der Treppe.“" CR>)
                         (T
                          <SETG HUDSON-CONFRONTED T>
-                         <TELL "Mr. Hudsons Poliertuch bleibt stehen. „Ich trug diesen Brief zum Arbeitszimmer“, sagt er. „Moriarty folgte mir nach oben. Ich schwieg, weil ich befürchtete, Lord Ashworths Tod ausgeliefert zu haben.“" CR>)>
+                         <TELL "Mr. Hudson hält mitten in der Bewegung inne. „Ich habe den Brief ins Arbeitszimmer gebracht“, sagt er. „Moriarty ist mir nach oben gefolgt. Ich habe geschwiegen, weil ich fürchtete, Lord Ashworth damit den Tod gebracht zu haben.“" CR>)>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,BLOOD-STAINED-KNIFE>
-                  <TELL "Mr. Hudson schreckt zurück. „Das habe ich noch nie gesehen." CR>
+                  <TELL "Mr. Hudson weicht zurück. „Das habe ich noch nie gesehen.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,POISON-BOTTLE>
-                  <TELL "Mr. Hudsons Augen weiten sich. „Gift? Ich weiß nichts von Gift." CR>
+                  <TELL "Mr. Hudsons Augen werden groß. „Gift? Davon weiß ich nichts.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,FOOTPRINT-CAST>
-                  <TELL "Hudson stellt seinen breiten Arbeitsstiefel neben die Besetzung, ohne gefragt zu werden. \"Nicht meine, Sir. Und die rechte Ferse des Arztes fängt sich immer auf dem Treppenteppich an.\"" CR>
+                  <TELL "Unaufgefordert stellt Hudson seinen breiten Arbeitsstiefel neben den Gipsabdruck. „Meiner ist es nicht, Sir. Der Doktor bleibt mit dem rechten Absatz immer am Treppenteppich hängen.“" CR>
                   <RTRUE>)
                  (T
-                  <TELL "Mr. Hudson untersucht den Gegenstand. \"Ich sehe nicht, wie das relevant ist.\"" CR>
+                  <TELL "Mr. Hudson betrachtet den Gegenstand. „Ich sehe nicht, was das mit der Sache zu tun hat.“" CR>
                   <RTRUE>)>)
           (<VERB? SMELL>
-           <TELL "Silberlack und Boot Blacking." CR>
+           <TELL "Silberpolitur und Schuhcreme." CR>
            <RTRUE>)
           (<VERB? LISTEN>
-           <TELL "Hudson atmet durch seine Nase und sagt nichts, bis er angesprochen wird." CR>
+           <TELL "Hudson atmet durch die Nase und schweigt, bis du ihn ansprichst." CR>
            <RTRUE>)
           (<VERB? ATTACK KICK>
-           <TELL "Hudson flinches. Sie sind hier, um einen Mörder zu finden, nicht um ein weiteres Opfer zu machen." CR>
+           <TELL "Hudson zuckt zusammen. Du bist hier, um einen Mörder zu finden. Lass ihm Zeit zu antworten." CR>
            <RTRUE>)>>
 
 <ROUTINE LADY-ASHWORTH-F ()
     <COND (<VERB? ACCUSE> <V-ACCUSE>)
           (<VERB? EXAMINE>
            <COND (<==? ,CASE-ACT 3>
-                  <TELL "Lady Ashworth hat das schwarze Band aus ihrem Hals entfernt und es neben den leeren Teller gelegt. Sie beobachtet den Flur und lauscht Lestrades Stiefeln." CR>)
+                  <TELL "Lady Ashworth hat das schwarze Band vom Hals genommen und neben den leeren Teller gelegt. Sie blickt in die Halle und lauscht auf Lestrades Schritte." CR>)
                  (,LADY-CONFRONTED
-                  <TELL "Lady Ashworths unberührte Umgebung wurde beiseite geschoben. Die eine Hand greift ihren Ehering, die andere ist offen auf dem Tisch und verbirgt sein Zittern nicht mehr." CR>)
+                  <TELL "Lady Ashworth hat ihr unberührtes Gedeck beiseitegeschoben. Eine Hand hält ihren Ehering fest, die andere liegt flach auf dem Tisch. Sie versucht nicht länger, das Zittern zu verbergen." CR>)
                  (T
-                  <TELL "Lady Ashworth sitzt vor zwei Plätzen. Ihre Suppe ist gefilmt, und ihr unberührtes Besteck bleibt genau parallel zum Teller." CR>)>
+                  <TELL "Lady Ashworth sitzt vor zwei Gedecken. Auf ihrer Suppe hat sich eine Haut gebildet. Das unberührte Besteck liegt noch genau parallel zum Teller." CR>)>
            <RTRUE>)
           (<VERB? TELL>
            <COND (<NOT ,PRSI>
-                  <TELL "Lady Ashworth hebt den Blick. „Geht es um meine Ehe, mein Alibi oder den Mord? Fragen Sie. Ich kann Ihnen nicht versprechen, dass Ihnen die Antworten gefallen.“" CR>
+                  <TELL "Lady Ashworth blickt auf. „Meine Ehe, mein Alibi oder der Mord? Fragen Sie, was Sie wissen wollen. Vielleicht gefallen Ihnen die Antworten nicht.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,MARRIAGE-TOPIC>
-                  <TELL "Unsere Ehe war schwierig, aber ich habe meinen Mann nicht getötet." CR>
+                  <TELL "Unsere Ehe war schwierig. Ich habe meinen Mann nicht getötet." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ALIBI-TOPIC>
                    <TELL "„Ich war den ganzen Abend im Salon. Die Dienerschaft hat mich dort gesehen.“" CR>
@@ -1692,69 +1692,69 @@ player has had the lid up, a closed trunk stays closed to a glance."
                           <CHECK-CASE-PROGRESS>)>
                    <RTRUE>)
                  (<EQUAL? ,PRSI ,CASE-TOPIC>
-                  <TELL "\"Nennen Sie es einen Fall, wenn das Ihnen hilft, Abstand zu halten\", sagt Lady Ashworth. \"Für mich ist es der Mord an meinem Mann. Finden Sie heraus, wer diese verschlossene Tür überquert hat.\"" CR>
+                  <TELL "„Nennen Sie es ruhig einen Fall, wenn Sie den Abstand brauchen“, sagt Lady Ashworth. „Für mich ist es der Mord an meinem Mann. Finden Sie heraus, wer diese verschlossene Tür passiert hat.“" CR>
                   <RTRUE>)
                  (<OR <IN? ,PRSI ,INTQUOTE> <IN? ,PRSI ,QUOTE>>
-                  <TELL "Ich bin mir nicht sicher, was du meinst." CR>
+                  <TELL "Ich weiß nicht recht, was Sie meinen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ROOMS>
-                  <TELL "„Ich war den ganzen Abend im Salon. Die Dienerschaft hat mich dort gesehen.“" CR>
+                  <TELL "Ich war den ganzen Abend im Salon." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,LADY-ASHWORTH ,ASHWORTH-NAME>
-                  <TELL "Ja? Was ist das?" CR>
+                  <TELL "Ja? Was gibt es?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,MASTER-TOPIC>
-                  <TELL "\"Mein Mann war ein harter Mann zu lieben und ein leicht zu verdanken\", sagt Lady Ashworth. \"Er hielt seine Konten näher als seine Frau.\"" CR>
+                  <TELL "„Es war schwer, meinen Mann zu lieben, und leicht, bei ihm in Schulden zu geraten“, sagt Lady Ashworth. „Seine Bücher waren ihm näher als seine Frau.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,WAX-SEAL>
-                  <TELL "\"Moriarty besiegelte jede private Lieferung mit einem M\", sagt sie. \"Mein Mann hasste die Theatralizität davon.\"" CR>
+                  <TELL "„Moriarty versiegelte jede private Lieferung mit einem M“, sagt sie. „Mein Mann verabscheute diese Theatralik.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,DR-MORIARTY ,MORIARTY-TOPIC>
-                  <TELL "Dr. Moriarty war ein häufiger Gast. Mein Mann schuldete ihm Geld." CR>
+                  <TELL "Dr. Moriarty kam oft zu Besuch. Mein Mann schuldete ihm Geld." CR>
                    <RTRUE>)
                  (<EQUAL? ,PRSI ,MR-HUDSON ,HUDSON-NAME>
-                  <TELL "Herr Hudson? Er ist seit Jahren im Haushalt. Loyal, aber nervös." CR>
+                  <TELL "Mr. Hudson? Er dient der Familie seit Jahren. Ein loyaler Mann, wenn auch nervös." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,DEAD-LETTER>
-                  <TELL "Ein Brief? Woher hast du das?" CR>
+                  <TELL "Ein Brief? Woher haben Sie den?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,BLOOD-STAINED-KNIFE>
-                  <TELL "Ein Messer? Ich weiß nichts darüber." CR>
+                  <TELL "Ein Messer? Davon weiß ich nichts." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,POISON-BOTTLE ,POISON-TOPIC>
-                  <TELL "Gift? Ich weiß nichts von solchen Dingen." CR>
+                  <TELL "Gift? Von solchen Dingen verstehe ich nichts." CR>
                   <RTRUE>)
                  (T
-                  <TELL "\"Ich weiß nichts darüber\", sagt Lady Ashworth." CR>
+                  <TELL "„Davon weiß ich nichts“, sagt Lady Ashworth." CR>
                   <RTRUE>)>)
           (<VERB? SHOW GIVE>
            <COND (<EQUAL? ,PRSO ,DEAD-LETTER>
                   <COND (,LADY-CONFRONTED
-                         <TELL "Lady Ashworth drückt einen Finger auf die alte Falte. „Der erste Entwurf nannte auch den Laborbericht. Ich erinnere mich an die Summe: fünfhundert Pfund." CR>)
+                         <TELL "Lady Ashworth legt einen Finger auf die alte Falte. „Im ersten Entwurf stand auch etwas von der Laborrechnung. Ich erinnere mich an die Summe: fünfhundert Pfund.“" CR>)
                         (T
                          <SETG LADY-CONFRONTED T>
                          <TELL "Lady Ashworth liest die Drohung zweimal. Das Papier raschelt an ihrem Ring. „Mein Mann wollte Moriarty an diesem Abend entlarven. Den ersten Entwurf habe ich verbrannt. Diesen hier konnte ich nicht verbrennen.“ Sie faltet den Brief an der alten Falz und reicht ihn dir, ohne die Schrift zu berühren. „Wenn Sie ihn Lestrade zeigen, sagen Sie ihm, dass ich meinen Mann aufhalten wollte. Für einen Mord macht mich das noch lange nicht verantwortlich.“" CR>)>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,BLOOD-STAINED-KNIFE>
-                  <TELL "Lady Ashworth schreckt zurück. \"Das habe ich noch nie gesehen.\"" CR>
+                  <TELL "Lady Ashworth weicht zurück. „Das habe ich noch nie gesehen.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,POISON-BOTTLE>
-                  <TELL "Lady Ashworths Augen weiten sich. \"Gift? Ich weiß nichts von Gift.\"" CR>
+                  <TELL "Lady Ashworths Augen werden groß. „Gift? Davon weiß ich nichts.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,WAX-SEAL>
-                  <TELL "Lady Ashworth wendet das Siegel zum Licht. „Moriarty besiegelte jede private Lieferung mit diesem Zeichen. Mein Mann hasste die Theatralizität davon." CR>
+                  <TELL "Lady Ashworth hält das Siegel ins Licht. „Mit dieser Marke versiegelte Moriarty jede private Lieferung. Mein Mann verabscheute diese Theatralik.“" CR>
                   <RTRUE>)
                  (T
-                  <TELL "Lady Ashworth untersucht den Gegenstand. \"Ich sehe nicht, wie das relevant ist.\"" CR>
+                  <TELL "Lady Ashworth betrachtet den Gegenstand. „Ich sehe nicht, was das mit der Sache zu tun hat.“" CR>
                   <RTRUE>)>)
           (<VERB? SMELL>
-           <TELL "Violettes Wasser und der Rauch der kalten Esszimmerlampe." CR>
+           <TELL "Veilchenwasser und Rauch von der erloschenen Lampe im Speisezimmer." CR>
            <RTRUE>)
           (<VERB? LISTEN>
-           <TELL "Lady Ashworth atmet sehr gleichmäßig, als würde sie zählen." CR>
+           <TELL "Lady Ashworth atmet ganz gleichmäßig, als würde sie dabei zählen." CR>
            <RTRUE>)
           (<VERB? ATTACK KICK>
-           <TELL "Du bist gekommen, um Lady Ashworth zu helfen, nicht, um sie zu erschrecken." CR>
+           <TELL "Du bist hergekommen, um Lady Ashworth zu helfen. Lass sie in Ruhe." CR>
            <RTRUE>)>>
 
 <ROUTINE DR-MORIARTY-F ()
@@ -1762,26 +1762,26 @@ player has had the lid up, a closed trunk stays closed to a glance."
           (<VERB? EXAMINE>
           <COND (<==? ,CASE-ACT 3>
                   <COND (,FOOTPRINT-DETAIL-FOUND
-                         <TELL "Dr. Moriarty hat die Bibliothek für die Haustür verlassen. Schlammsprossen seine polierten Stiefel; der sichelförmige Einschnitt in seiner rechten Ferse passt zu den Details, die Sie im Gartenbeguß gefunden haben." CR>)
+                         <TELL "Dr. Moriarty hat die Bibliothek verlassen und steht an der Haustür. Auf seinen blanken Stiefeln klebt Schlamm. Die sichelförmige Kerbe am rechten Absatz passt zu der Spur im Garten." CR>)
                         (T
-                         <TELL "Dr. Moriarty hat die Bibliothek für die Haustür verlassen. Mud sommersprossen seine polierten 10 Stiefel, und er hält die rechte Ferse von Ihnen abgewandt." CR>)>)
+                         <TELL "Dr. Moriarty hat die Bibliothek verlassen und steht an der Haustür. Auf seinen blanken Stiefeln der Größe zehn klebt Schlamm. Den rechten Absatz hält er von dir abgewandt." CR>)>)
                  (,MORIARTY-CONFRONTED
-                  <TELL "Ein Halbmond aus Schweiß verdunkelt Dr. Moriartys Kragen. Seine behandschuhte rechte Hand bleibt in seiner Manteltasche, während seine Augen die Türen zählen." CR>)
+                  <TELL "Ein Halbmond aus Schweiß dunkelt an Dr. Moriartys Kragen. Die behandschuhte rechte Hand bleibt in der Manteltasche. Sein Blick huscht von Tür zu Tür." CR>)
                  (T
-                  <TELL "Dr. Moriarty steht zu den wissenschaftlichen Folios, einem makellosen Fingernagel, der einen stetigen Viertakt-Rhythmus klopft." CR>)>
+                  <TELL "Dr. Moriarty steht bei den wissenschaftlichen Folianten und klopft mit einem makellosen Fingernagel in einem gleichmäßigen Vierertakt." CR>)>
            <RTRUE>)
           (<VERB? TELL>
            <COND (<NOT ,PRSI>
-                  <TELL "Moriarty klappt den Folianten zu. „Meine Versuche? Oder wollen Sie nach dem Gift fragen?“ Beim letzten Wort wird seine Stimme schärfer." CR>
+                  <TELL "Moriarty schlägt den Folianten zu. „Meine Experimente? Oder wollen Sie nach Gift fragen?“ Das letzte Wort spricht er merklich schärfer aus." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,EXPERIMENTS-TOPIC>
-                  <TELL "Meine Experimente betreffen Heilpflanzen. Lord Ashworth finanzierte einen Teil der Arbeit." CR>
+                  <TELL "Ich forsche an Heilpflanzen. Lord Ashworth hat einen Teil meiner Arbeit bezahlt." CR>
                   <RTRUE>)
                  (<OR <EQUAL? ,PRSI ,POISON-TOPIC>
                       <EQUAL? ,PRSI ,POISON-BOTTLE>>
-                   <TELL "„Eisenhut? Aconitum? Ich habe etwas davon für meine Forschung. Das beweist gar nichts.“" CR>
+                   <TELL "Eisenhut? Aconitum? Der gehört zu meinen Forschungsproben. Das beweist gar nichts." CR>
                    <COND (<IN? ,DR-MORIARTY ,LIBRARY>
-                          <TELL "Er stellt den Folianten sorgfältig ins Regal und geht in die Eingangshalle. Dort bleibt er stehen und behält die Haustür im Auge." CR>)>
+                          <TELL "Er schließt den Folianten, stellt ihn ordentlich zurück und geht in die Eingangshalle. Dort behält er die Haustür im Auge." CR>)>
                    <SETG MORIARTY-POISON-KNOWN T>
                    <SETG MORIARTY-CONFRONTED T>
                    <COND (<NOT ,MORIARTY-INTERVIEWED>
@@ -1792,171 +1792,171 @@ player has had the lid up, a closed trunk stays closed to a glance."
                   <MOVE ,DR-MORIARTY ,ASHWORTH-ENTRANCE-HALL>
                   <RTRUE>)
                  (<OR <IN? ,PRSI ,INTQUOTE> <IN? ,PRSI ,QUOTE>>
-                  <TELL "Ich bin mir nicht sicher, was du meinst." CR>
+                  <TELL "Ich weiß nicht recht, was Sie meinen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ROOMS>
                   <TELL "Ich war den ganzen Abend in meinem Labor. Fragen Sie meinen Assistenten." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,DR-MORIARTY ,MORIARTY-TOPIC>
-                  <TELL "Ja? Was ist das?" CR>
+                  <TELL "Ja? Was gibt es?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,LADY-ASHWORTH ,ASHWORTH-NAME>
-                  <TELL "Lady Ashworth? Sie ist eine feine Frau, gefangen in einer schwierigen Ehe." CR>
+                  <TELL "Lady Ashworth? Eine vortreffliche Frau in einer schwierigen Ehe." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,MR-HUDSON ,HUDSON-NAME>
-                  <TELL "Herr Hudson? Er ist ein Diener. Was ist mit ihm?" CR>
+                  <TELL "Mr. Hudson? Ein Bediensteter. Was soll mit ihm sein?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,DEAD-LETTER>
-                  <TELL "Ein Brief? Ich weiß nichts darüber." CR>
+                  <TELL "Ein Brief? Ich weiß nichts davon." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,BLOOD-STAINED-KNIFE>
-                  <TELL "Ein Messer? Ich benutze chirurgische Werkzeuge in meiner Arbeit. Das ist keins davon." CR>
+                  <TELL "Ein Messer? Ich arbeite mit chirurgischen Werkzeugen. Das hier gehört nicht dazu." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,POISON-BOTTLE>
-                  <TELL "„Eisenhut? Aconitum? Ich habe etwas davon für meine Forschung. Das beweist gar nichts.“" CR>
+                  <TELL "Eisenhut? Aconitum? Den habe ich für meine Forschungen im Gewächshaus." CR>
                    <SETG MORIARTY-POISON-KNOWN T>
                    <RTRUE>)
                  (<EQUAL? ,PRSI ,SECRET-LEDGER>
-                  <TELL "Ein Hauptbuch? Ich weiß nicht, wovon du sprichst." CR>
+                  <TELL "Ein Kontobuch? Ich weiß nicht, wovon Sie reden." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,BANK-STATEMENT>
-                  <TELL "Ein Kontoauszug? Das sind private Informationen." CR>
+                  <TELL "Ein Kontoauszug? Das ist eine private Angelegenheit." CR>
                   <RTRUE>)
                  (T
-                  <TELL "\"Ich weiß nichts darüber\", sagt Moriarty mit dünner Geduld." CR>
+                  <TELL "„Davon weiß ich nichts“, sagt Moriarty mit dünner Stimme." CR>
                   <RTRUE>)>)
           (<VERB? SHOW GIVE>
            <COND (<EQUAL? ,PRSO ,DEAD-LETTER>
                   <COND (,MORIARTY-CONFRONTED
-                         <TELL "Moriarty lehnt den Brief ab. „Sie haben diesen Trick bereits ausgeführt. Seine Augen kehren immer noch zur Unterschrift zurück." CR>)
+                         <TELL "Moriarty weist den Brief zurück. „Diesen Trick haben Sie schon versucht.“ Sein Blick fällt trotzdem auf die Unterschrift." CR>)
                         (T
                          <SETG MORIARTY-CONFRONTED T>
-                         <TELL "Dr. Moriarty liest nur die erste Zeile, bevor er den Brief entlang seiner alten Falte faltet. \"Erpressung\", sagt er zu schnell, bevor er fragt, wo Sie ihn gefunden haben." CR>)>
+                         <TELL "Dr. Moriarty liest nur die erste Zeile und faltet den Brief an der alten Falz zusammen. „Erpressung“, sagt er ein wenig zu schnell. Erst dann fragt er, wo du ihn gefunden hast." CR>)>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,BLOOD-STAINED-KNIFE>
-                  <TELL "Dr. Moriarty schreckt zurück. \"Das habe ich noch nie gesehen.\"" CR>
+                  <TELL "Dr. Moriarty weicht zurück. „Das habe ich noch nie gesehen.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,POISON-BOTTLE>
-                  <TELL "Dr. Moriartys Augen weiten sich. \"Das ist meine Forschung. Wie hast du es bekommen?\"" CR>
+                  <TELL "Dr. Moriartys Augen werden groß. „Das gehört zu meiner Forschung. Wie sind Sie daran gekommen?“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,SECRET-LEDGER>
-                  <TELL "Dr. Moriarty liest das Hauptbuch. \"Wo haben Sie das gefunden?\"" CR>
+                  <TELL "Dr. Moriarty liest im Kontobuch. „Wo haben Sie das gefunden?“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,BANK-STATEMENT>
-                  <TELL "Dr. Moriarty liest die Aussage: \"Das sind private Informationen!\"" CR>
+                  <TELL "Dr. Moriarty liest den Auszug. „Das ist eine private Angelegenheit!“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,FOOTPRINT-CAST>
                   <COND (,FOOTPRINT-DETAIL-FOUND
-                         <TELL "Moriarty wirft einen Blick auf den sichelförmigen Nick in der Besetzung, dann rutscht sein rechter Stiefel hinter der linken Seite. „Gips schrumpft, sagt er. Sie hatten den Defekt nicht erwähnt." CR>)
+                         <TELL "Moriarty wirft einen Blick auf die sichelförmige Kerbe im Gips und schiebt den rechten Stiefel hinter den linken. „Gips schrumpft“, sagt er. Du hast die Kerbe noch gar nicht erwähnt." CR>)
                         (T
-                         <TELL "Moriarty schaut von der Größe zehn bis zu seinen eigenen polierten Stiefeln. \"Eine gewöhnliche Größe\", sagt er und hält seine rechte Ferse flach auf dem Boden." CR>)>
+                         <TELL "Moriarty vergleicht den Abdruck der Größe zehn mit seinen glänzenden Stiefeln. „Eine gängige Größe“, sagt er, den rechten Absatz flach auf dem Boden." CR>)>
                   <RTRUE>)
                  (T
-                  <TELL "Dr. Moriarty untersucht den Gegenstand. \"Ich sehe nicht, wie das relevant ist.\"" CR>
+                  <TELL "Dr. Moriarty betrachtet den Gegenstand. „Ich sehe nicht, was das mit der Sache zu tun hat.“" CR>
                   <RTRUE>)>)
           (<VERB? SMELL>
-           <TELL "Carbolische Seife und darunter etwas Grünes und Bitteres, wie zerkleinerte Stängel." CR>
+           <TELL "Karbolseife, darunter etwas Herbes wie zerdrückte Stängel." CR>
            <RTRUE>)
           (<VERB? LISTEN>
-           <TELL "Moriarty summt unter seinem Atem, immer die gleichen vier Schläge." CR>
+           <TELL "Moriarty summt leise vor sich hin. Es sind immer dieselben vier Schläge." CR>
            <RTRUE>)
           (<VERB? ATTACK KICK>
-           <TELL "Moriarty tritt ordentlich zur Seite. \"Gewalt, Detektiv? Das würde mich überzeugen.\"" CR>
+           <TELL "Moriarty tritt mit einer kleinen Bewegung beiseite. „Gewalt, Herr Ermittler? Damit würden Sie mir die Arbeit abnehmen.“" CR>
            <RTRUE>)>>
 
 <ROUTINE INSPECTOR-F ()
     <COND (<VERB? EXAMINE>
            <COND (<AND ,LETTER-PRESENTED ,POISON-PRESENTED ,MOTIVE-PRESENTED>
-                  <TELL "Inspektor Lestrade hat drei Seiten seines Notizbuchs gefüllt, sein Bleistift ruht nun unter den Worten Bedrohung, Methode und MOTIVE." CR>)
+                  <TELL "Inspektor Lestrade hat drei Seiten seines Notizbuchs gefüllt. Sein Bleistift ruht nun unter den Wörtern DROHUNG, TATMETHODE und MOTIV." CR>)
                  (<OR ,LETTER-PRESENTED ,POISON-PRESENTED ,MOTIVE-PRESENTED>
-                  <TELL "Inspektor Lestrade hat eine Kette von Beweisen auf einer Notizbuchseite begonnen und absichtliche Lücken für das hinterlassen, was Sie noch nicht bewiesen haben." CR>)
+                  <TELL "Inspektor Lestrade hat eine Seite für die Beweiskette begonnen. An den Stellen, für die ihm noch Belege fehlen, hat er Lücken gelassen." CR>)
                  (T
-                  <TELL "Inspektor Lestrade steht unter dem Kronleuchter mit Regen auf den Schultern. Sein Notizbuch ist für eine saubere Seite geöffnet." CR>)>
+                  <TELL "Inspektor Lestrade steht unter dem Kronleuchter. Regen glänzt silbern auf seinen Schultern. In seinem Notizbuch ist eine leere Seite aufgeschlagen." CR>)>
            <RTRUE>)
           (<VERB? TELL>
            <COND (<NOT ,PRSI>
-                  <TELL "\"Fragen Sie mich nach dem Fall\", sagt Lestrade. \"Dann zeigen Sie mir, was Sie beweisen können.\"" CR>
+                  <TELL "„Fragen Sie mich nach dem Fall“, sagt Lestrade. „Dann zeigen Sie mir, was Sie beweisen können.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,CASE-TOPIC>
-                  <TELL "Geben Sie mir den Fall als Kette, nicht als einen Sack von Objekten: Zeigen Sie mir die Bedrohung, die Methode und das Motiv. Dann beschuldigen Sie Ihren Verdächtigen und wählen Sie, welcher Beweis die Anklage anführt." CR>
+                  <TELL "Ich brauche eine Beweiskette. Zeigen Sie mir, wie Drohung, Tatmethode und Motiv zusammenhängen. Dann beschuldigen Sie Ihren Verdächtigen und wählen, mit welchem Beweis Sie beginnen." CR>
                   <RTRUE>)
                  (<OR <IN? ,PRSI ,INTQUOTE> <IN? ,PRSI ,QUOTE>>
-                  <TELL "Ich bin mir nicht sicher, was du meinst." CR>
+                  <TELL "Ich weiß nicht recht, was Sie meinen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ROOMS>
-                  <TELL "Was hast du gefunden, Detektiv?" CR>
+                  <TELL "Was haben Sie gefunden?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,INSPECTOR>
-                  <TELL "Ja? Was ist das?" CR>
+                  <TELL "Ja? Was gibt es?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,DR-MORIARTY ,MORIARTY-TOPIC>
-                  <TELL "Dr. Moriarty? Ein angesehener Wissenschaftler. Sie brauchen starke Beweise." CR>
+                  <TELL "Dr. Moriarty? Ein angesehener Wissenschaftler. Da brauchen Sie handfeste Beweise." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,LADY-ASHWORTH ,ASHWORTH-NAME>
-                  <TELL "Lady Ashworth? Sie hat ein Alibi. Welche Beweise haben Sie?" CR>
+                  <TELL "Lady Ashworth? Sie hat ein Alibi. Was können Sie gegen sie vorbringen?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,MR-HUDSON ,HUDSON-NAME>
-                  <TELL "Mr. Hudson? Er war in den Diensträumen. Welche Beweise haben Sie?" CR>
+                  <TELL "Mr. Hudson? Er war im Dienerquartier. Was können Sie gegen ihn vorbringen?" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,DEAD-LETTER>
-                  <TELL "Ein Brief? Lassen Sie es mich sehen." CR>
+                  <TELL "Ein Brief? Lassen Sie sehen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,BLOOD-STAINED-KNIFE>
-                  <TELL "Ein Messer? Lassen Sie es mich sehen." CR>
+                  <TELL "Ein Messer? Lassen Sie sehen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,POISON-BOTTLE ,POISON-TOPIC>
-                  <TELL "Gift? Lassen Sie es mich sehen." CR>
+                  <TELL "Gift? Lassen Sie sehen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,SECRET-LEDGER>
-                  <TELL "Ein Ledger? Lassen Sie es mich sehen." CR>
+                  <TELL "Ein Kontobuch? Lassen Sie sehen." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,BANK-STATEMENT>
-                  <TELL "Ein Kontoauszug? Lassen Sie es mich sehen." CR>
+                  <TELL "Ein Kontoauszug? Lassen Sie sehen." CR>
                   <RTRUE>)
                  (T
-                  <TELL "\"Ich weiß nichts darüber\", sagt Lestrade. \"Zeigen Sie mir, was Sie beweisen können.\"" CR>
+                  <TELL "„Davon weiß ich nichts“, sagt Lestrade. „Zeigen Sie mir, was Sie beweisen können.“" CR>
                   <RTRUE>)>)
           (<VERB? SHOW GIVE>
            <COND (<EQUAL? ,PRSO ,DEAD-LETTER>
                   <SETG LETTER-PRESENTED T>
-                  <TELL "Der Inspektor liest Ashworths Drohung und unterstreicht Moriartys Namen. „Er wollte ihn zum Schweigen bringen und hatte Gelegenheit dazu. Das ist das erste Glied.“" CR>
+                  <TELL "Der Inspektor liest Ashworths Drohung und unterstreicht Moriartys Namen. „Er hatte Grund und Gelegenheit, ihn zum Schweigen zu bringen. Das ist das erste Glied.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,BLOOD-STAINED-KNIFE>
-                  <TELL "Der Inspektor untersucht das Messer. „Die Klinge des Chirurgen passt in die Wunde. Das eingravierte M ist ein Blei, aber ein Monogramm allein wird keine Überzeugung sichern." CR>
+                  <TELL "Der Inspektor untersucht das Messer. „Die schmale Klinge passt zur Wunde. Das eingravierte M ist ein Hinweis. Für eine Verurteilung reicht ein Monogramm nicht aus.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,POISON-BOTTLE>
                   <COND (<NOT ,POISON-IDENTIFIED>
-                         <TELL "Lestrade liest das Etikett, ohne die Flasche zu entkorken. „Ein Etikett sagt mir, was jemand geschrieben hat. Vergleichen Sie es mit den Gewächshausetiketten, bevor Sie mich bitten, es zu beweisen." CR>)
+                         <TELL "Lestrade liest das Etikett, ohne die Flasche zu entkorken. „Auf einem Etikett kann jeder alles schreiben. Vergleichen Sie es erst mit den Schildern im Gewächshaus, ehe wir es als Beweis aufnehmen.“" CR>)
                         (,POISON-PRESENTED
                          <TELL "Lestrade tippt auf den Eintrag in seinem Notizbuch. „Eisenhut. Ich habe Ihren Vergleich Wort für Wort festgehalten.“" CR>)
                         (T
                          <SETG POISON-PRESENTED T>
-                         <TELL "Der Inspektor vergleicht das Etikett mit deinen Notizen aus dem Gewächshaus. „Eisenhut. Moriarty hat zugegeben, dass er welchen besitzt. Damit konnte er Ashworth schwächen, bevor er zustach. Das zweite Glied.“" CR>)>
+                         <TELL "Der Inspektor vergleicht das Etikett mit deinen Notizen aus dem Gewächshaus. „Eisenhut. Er gibt zu, dass er welchen aufbewahrt. Das Gift könnte Ashworth geschwächt haben, ehe das Messer ihn traf. Das zweite Glied.“" CR>)>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,SECRET-LEDGER>
-                  <TELL "Der Inspektor liest das Hauptbuch. \"Das Hauptbuch stellt die Schulden fest. Verbinden Sie sie nun mit der Bedrohung und dem Gift.\"" CR>
+                  <TELL "Der Inspektor liest im Kontobuch. „Die Schuld ist belegt. Jetzt müssen Sie sie mit der Drohung und dem Gift in Verbindung bringen.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,BANK-STATEMENT>
                   <SETG MOTIVE-PRESENTED T>
-                  <TELL "Der Inspektor legt den Kontoauszug neben das geheime Kontobuch. „In beiden stehen dieselben fünfhundert Pfund. Schulden und Erpressung. Das Motiv. Jetzt ist die Beweiskette vollständig.“" CR>
+                  <TELL "Der Inspektor legt den Kontoauszug neben das Kontobuch. „In beiden stehen dieselben fünfhundert Pfund. Schulden und die Drohung, ihn bloßzustellen. Das Motiv. Jetzt ist die Kette vollständig.“" CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSO ,FOOTPRINT-CAST>
                   <COND (,FOOTPRINT-DETAIL-FOUND
-                         <TELL "Lestrade vergleicht die Besetzung mit Moriartys rechtem Stiefel. Die beiden sichelförmigen Einschnitte treffen sich Kante für Kante. „Route Beweise, sagt er und zeichnet eine Linie von GARDEN zu STUDY." CR>)
+                         <TELL "Lestrade vergleicht den Abdruck mit Moriartys rechtem Stiefel. Die beiden sichelförmigen Kerben passen genau aufeinander. „Damit kennen wir seinen Weg“, sagt er und zieht einen Strich von GARTEN zu ARBEITSZIMMER." CR>)
                         (T
-                         <TELL "Lestrade misst die Besetzung. „Size ten narrows matters, but inspect the wear before you call it individual evidence." CR>)>
+                         <TELL "Lestrade vermisst den Abdruck. „Größe zehn schränkt den Kreis ein. Untersuchen Sie die Abnutzung, ehe Sie den Abdruck einem Einzelnen zuordnen.“" CR>)>
                   <RTRUE>)
                  (T
-                  <TELL "Der Inspektor untersucht den Gegenstand. \"Ich sehe nicht, wie das relevant ist.\"" CR>
+                  <TELL "Der Inspektor betrachtet den Gegenstand. „Ich sehe nicht, was das mit der Sache zu tun hat.“" CR>
                   <RTRUE>)>)
           (<VERB? SMELL>
-           <TELL "Nasswolle und Pfeifentabak." CR>
+           <TELL "Nasse Wolle und Pfeifentabak." CR>
            <RTRUE>)
           (<VERB? LISTEN>
-           <TELL "Lestrade klopft seinen Bleistift gegen das Notizbuch und wartet." CR>
+           <TELL "Lestrade tippt abwartend mit dem Bleistift gegen sein Notizbuch." CR>
            <RTRUE>)
           (<VERB? ATTACK KICK>
-           <TELL "Einen Offizier von Scotland Yard anzugreifen, würde diese Untersuchung beenden, und das nicht zu Ihren Gunsten." CR>
+           <TELL "Wenn du einen Beamten von Scotland Yard angreifst, ist deine Ermittlung vorbei. Lass den Inspektor seine Arbeit machen." CR>
            <RTRUE>)>>
 
 ; === VERB ACTIONS ===
