@@ -1966,19 +1966,19 @@ player has had the lid up, a closed trunk stays closed to a glance."
            <MOVE ,PRSO ,WINNER>
            <FCLEAR ,PRSO ,NDESCBIT>
            <FSET ,PRSO ,TOUCHBIT>
-           <TELL "Sie nehmen die " D ,PRSO "." CR>
+           <TELL "Genommen." CR>
            <RTRUE>)
           (T
-           <TELL "Das kannst du nicht ertragen." CR>
+           <TELL "Das kannst du nicht mitnehmen." CR>
            <RTRUE>)>>
 
 <ROUTINE V-DROP ()
     <COND (<IN? ,PRSO ,WINNER>
            <MOVE ,PRSO ,HERE>
-           <TELL "Du lässt die " D ,PRSO "." CR>
+           <TELL "Abgelegt." CR>
            <RTRUE>)
           (T
-           <TELL "Das haben Sie nicht." CR>
+           <TELL "Das hast du nicht dabei." CR>
            <RTRUE>)>>
 
 "Each taste of the wolfsbane costs health; the warnings grow plainer, the
@@ -1987,21 +1987,21 @@ pantry charcoal restores a step, and the third taste ends the story."
 <ROUTINE TASTE-POISON ()
     <SETG PLAYER-HEALTH <- ,PLAYER-HEALTH 1>>
     <COND (<==? ,PLAYER-HEALTH 2>
-           <TELL "Eine bittere Spur berührt Ihre Zunge. Ihre Vision schwimmt und Ihr Puls stolpert; vielleicht war das nicht klug." CR>)
+           <TELL "Ein bitterer Tropfen berührt deine Zunge. Dein Blick verschwimmt und dein Puls stolpert." CR>)
           (<==? ,PLAYER-HEALTH 1>
-           <TELL "Deine Lippen werden taub und dein Herz klopft ungleichmäßig an deine Rippen." CR>)
+           <TELL "Deine Lippen werden taub. Das Herz schlägt ungleichmäßig gegen deinen Brustkorb. Noch einen Tropfen würde es nicht aushalten." CR>)
           (T
-           <TELL "Die Taubheit breitet sich von deinem Mund bis zu deinen Fingern aus. Du setzt dich fest auf den Boden und dein Herz stolpert und stolpert wieder und bleibt stehen. Ashworths Mörder wird von jemand anderem gefunden, wenn er überhaupt gefunden wird." CR CR "DIE MORDE VON LIMEHOUSE — FALL UNGELÖST" CR>
+           <TELL "Die Taubheit zieht vom Mund bis in die Finger. Du sackst zu Boden. Dein Herz stolpert, stolpert wieder und bleibt stehen. Ashworths Mörder muss jemand anderes finden, wenn er überhaupt noch gefunden wird." CR CR "DIE MORDE VON LIMEHOUSE — FALL UNGELÖST" CR>
            <SETG GAME-LOST T>
            <SETG GAME-ENDED T>
            <FINISH>)>>
 
 <ROUTINE V-USE ()
-    <TELL "Sie können das hier nicht verwenden." CR>
+    <TELL "Hier kannst du das nicht verwenden." CR>
     <RTRUE>>
 
 <ROUTINE V-USE-ON ()
-    <TELL "Sie versuchen es, aber nichts Nützliches kommt daraus." CR>
+    <TELL "Du versuchst es, aber es hilft dir nicht weiter." CR>
     <RTRUE>>
 
 <ROUTINE V-EAT ()
@@ -2009,24 +2009,24 @@ pantry charcoal restores a step, and the third taste ends the story."
            <TASTE-POISON>
            <RTRUE>)
           (T
-           <TELL "Verkostung " D ,PRSO " Ich würde Ihnen nichts Nützliches sagen." CR>
+           <TELL "Eine Kostprobe würde dir nichts verraten." CR>
            <RTRUE>)>>
 
 <ROUTINE V-SHOW ()
     <COND (<FSET? ,PRSI ,ACTORBIT>
-           <TELL D ,PRSI " Blickt es an und sagt nichts." CR>)
+           <TELL D ,PRSI " sieht es an und schweigt." CR>)
           (T
-           <TELL "Du kannst den Menschen nur Dinge zeigen." CR>)>
+           <TELL "Das kannst du nur einer Person zeigen." CR>)>
     <RTRUE>>
 
 <ROUTINE V-OPEN ()
     <COND (<OR <FSET? ,PRSO ,CONTBIT>
                <FSET? ,PRSO ,DOORBIT>>
            <COND (<FSET? ,PRSO ,OPENBIT>
-                  <TELL "Die " D ,PRSO " ist bereits offen." CR>)
+                  <TELL "Das steht bereits offen." CR>)
                  (T
                   <FSET ,PRSO ,OPENBIT>
-                  <TELL "Du öffnest die " D ,PRSO "." CR>
+                  <TELL "Geöffnet." CR>
                   <COND (<FSET? ,PRSO ,CONTBIT>
                          <V-LOOK-INSIDE>)>)>
            <RTRUE>)
@@ -2039,9 +2039,9 @@ pantry charcoal restores a step, and the third taste ends the story."
                <FSET? ,PRSO ,DOORBIT>>
            <COND (<FSET? ,PRSO ,OPENBIT>
                   <FCLEAR ,PRSO ,OPENBIT>
-                  <TELL "Sie schließen die " D ,PRSO "." CR>)
+                  <TELL "Geschlossen." CR>)
                  (T
-                  <TELL "Die " D ,PRSO " ist bereits geschlossen." CR>)>
+                  <TELL "Das ist schon geschlossen." CR>)>
            <RTRUE>)
           (T
            <TELL "Du kannst das nicht schließen." CR>
@@ -2220,7 +2220,7 @@ had been pressed correctly."
     <COND (<OR <AND <EQUAL? ,PRSO ,POISON-BOTTLE> <EQUAL? ,PRSI ,PLANTS ,LABELS>>
                <AND <EQUAL? ,PRSI ,POISON-BOTTLE> <EQUAL? ,PRSO ,PLANTS ,LABELS>>>
            <IDENTIFY-POISON>)
-          (T <TELL "Sie finden keine nützliche Übereinstimmung zwischen diesen beiden." CR>)>>
+          (T <TELL "Der Vergleich bringt dich nicht weiter." CR>)>>
 
 <ROUTINE IDENTIFY-POISON ()
     <COND (<AND ,POISON-IDENTIFIED
@@ -2235,7 +2235,7 @@ had been pressed correctly."
            <CHECK-CASE-PROGRESS>
            <RTRUE>)
           (T
-           <TELL "Sie benötigen die Giftflasche und den Zugang zum Gewächshaus, um das Gift zu identifizieren." CR>
+           <TELL "Bring die Giftflasche ins Gewächshaus. Dort kannst du das Etikett mit den Schildern an den Pflanzen vergleichen." CR>
            <RTRUE>)>>
 
 <ROUTINE CHECK-CASE-PROGRESS ()
@@ -2745,54 +2745,54 @@ witness is asked about, shown or accused while they are in another room."
 <ROUTINE LH-NELL-BAINES-F ()
  <COND (<VERB? EXAMINE>
         <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
-               <TELL "Nell liegt einen Daumen über den anderen, nicht um sie zu zittern, sondern um das Fenster zu stoppen, um sie zu sehen." CR>)
+               <TELL "Nell legt einen Daumen über den anderen. Die Bewegung scheint ihr zu helfen, den Blick vom Fenster abzuwenden." CR>)
               (,LH-NELL-SPOKE
                <TELL "Sie hat ihre Hände gekreuzt. Auf der Spitze jedes Zeigefingers ist ein Fleck Tinte." CR>)
-              (T <TELL "Nell überprüft die Lichtlinie unter dem Blinden, bevor sie dich ansieht. Ihre Hände sind still." CR>)>)
+              (T <TELL "Nell vergewissert sich, dass unter dem Rollo nur ein Lichtstreifen bleibt. Erst dann sieht sie dich an. Ihre Hände ruhen still." CR>)>)
        (<AND <VERB? TELL> <EQUAL? ,PRSO ,LH-NELL-BAINES>
              <EQUAL? ,PRSI ,LH-CRESCENT-WITNESS-TOPIC ,LH-COMMON-TABLE-PROP>>
         <LH-NELL-STATEMENT>)
        (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,LH-NELL-BAINES>
              <EQUAL? ,PRSO ,LH-COMMON-TABLE-PROP>>
         <COND (<VERB? GIVE>
-               <TELL "Sie nimmt die Aussage nicht an. \"Wenn es irgendwohin geht, stecke es in die Zeugenbox auf der Übergabetreppe. Ich habe es schon einmal unterschrieben.\"" CR>)
+               <TELL "Sie nimmt die Aussage nicht an. „Wenn der Zettel irgendwohin gehört, dann in den Zeugenkasten an der Liefertreppe. Unterschrieben habe ich schon.“" CR>)
               (T <LH-NELL-STATEMENT>)>)
        (<VERB? LISTEN>
         <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT> <TELL "Nell spricht nicht, während sie das Fenster sehen kann." CR>)
-              (T <TELL "\"Das ist besser\", sagt sie leise. \"Ich kann immer noch hören, wenn jemand kommt.\"" CR>)>)>>
+              (T <TELL "„So ist es besser“, sagt sie leise. „Ich höre immer noch, wenn jemand kommt.“" CR>)>)>>
 
 <ROUTINE LH-KIT-BELL-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Die Krümel auf Kits Zeichenbrett haben Graphit aufgenommen. Er wischt sie mit dem Rand seiner Hand weg und stäubt dann seinen Ärmel." CR>)
+        <TELL "Die Brotkrümel auf Kits Zeichenbrett sind grau vom Graphit. Er fegt sie mit der Handkante fort und klopft seinen Ärmel ab." CR>)
        (<AND <VERB? TELL> <EQUAL? ,PRSO ,LH-KIT-BELL>
              <EQUAL? ,PRSI ,LH-CRESCENT-WITNESS-TOPIC ,LH-COMMON-TABLE-PROP>>
         <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
-               <TELL "„Ich zeichnete, wo ein Zeuge stehen konnte“, sagt Kit. „Ein Gesicht bekommt das Papier gekauft. Es wird auch eine Person in der Schlange nach Brot erkannt.“ Er schaut auf die Tafel hinunter." CR>)
-              (T <TELL "\"Ich kann immer noch zeichnen, wo sie stand\", sagt Kit. Er dreht das Brett auf die Seite. \"Ein Stuhl und ein Fenster sind genug dafür.\"" CR>)>)
+               <TELL "„Ich zeichne, wo eine Zeugin stehen konnte“, sagt Kit. „Mit einem Gesicht verkauft sich die Zeitung besser. Und dann erkennen sie jemanden in der Brotschlange.“ Er blickt auf sein Zeichenbrett." CR>)
+              (T <TELL "„Wo sie stand, kann ich immer noch zeichnen“, sagt Kit und dreht das Brett zur Seite. „Ein Stuhl und ein Fenster reichen dafür.“" CR>)>)
        (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,LH-KIT-BELL>
              <EQUAL? ,PRSO ,LH-COMMON-TABLE-PROP>>
-        <TELL "Kit dreht sein Brett um, anstatt auf die Unterschrift zu schauen. „Ihre Aussage ist nicht meine, um sie zu kopieren. Es gibt einen Unterschied zwischen dem Zeigen der Straße und dem Geben eines Namens. Er lässt die Zeitung mit Ihnen." CR>)>>
+        <TELL "Kit dreht das Brett um, ehe er die Unterschrift sehen kann. „Ich darf ihre Aussage nicht abschreiben. Die Straße kann ich zeichnen. Ihr Name geht die Leser nichts an.“ Er lässt dir das Blatt." CR>)>>
 
 <ROUTINE LH-PRINT-BOARD-F ()
  <COND (<VERB? EXAMINE>
         <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
-               <TELL "Vier Linien markieren den Bogen; ein gestiftetes Oval könnte für ein Gesicht verwendet werden. Kit hat es nicht ausgefüllt." CR>)
-              (T <TELL "Die Tafel zeigt den Bogen und einen leeren Stuhl. Sie können sehen, wo eine Person sitzen würde, ohne zu wissen, wer." CR>)>)
-       (<VERB? RUB> <TELL "Ein Quadrat Altbrot sitzt am Rand; es hat einen halben Fingerabdruck in Graphit aufgenommen." CR>)
-       (<VERB? TAKE> <TELL "Kit legt seine Handfläche an den Boden. „Das Board ist bitte meine. Da ist niemandes Gesicht drauf." CR>)>>
+               <TELL "Vier Linien deuten den Bogen an. Ein Oval aus Bleistift könnte ein Gesicht aufnehmen. Kit hat es leer gelassen." CR>)
+              (T <TELL "Auf dem Brett sind der Bogen und ein leerer Stuhl zu sehen. Wer auf dem Stuhl sitzt, bleibt offen." CR>)>)
+       (<VERB? RUB> <TELL "Am Rand steckt ein Würfel altes Brot. Auf ihm zeichnet sich ein halber Fingerabdruck aus Graphit ab." CR>)
+       (<VERB? TAKE> <TELL "Kit legt seine Hand flach auf das Brett. „Das gehört mir. Es ist ohnehin kein Gesicht darauf.“" CR>)>>
 
 <ROUTINE LH-FLOOR-GUIDE-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Nut ist gerade breit genug, um ein Wagenrad zu drehen, und auch außerhalb der Ansicht aus dem Druckfenster." CR>)
-       (<VERB? RUB LOOK-INSIDE> <TELL "Es gibt nur noch Wasser in der Rinne. Man kann die beiden hochgezogenen Lippen fühlen, die früher ein Rad auf dem Weg hielten." CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Die Nut ist gerade breit genug, damit sich ein Karrenrad darin drehen kann. Vom Fenster der Druckerei aus sieht man sie nicht." CR>)
+       (<VERB? RUB LOOK-INSIDE> <TELL "In der Rinne steht nur noch Wasser. Du ertastest die beiden erhöhten Ränder, die früher das Rad auf Kurs hielten." CR>)>>
 
 <ROUTINE LH-PEWTER-GUTTER-F ()
- <COND (<VERB? EXAMINE LOOK-INSIDE> <TELL "Feiner Ziegelstaub sammelt sich in einem Ventilator an der Biegung. Die Arkade zieht den Regen an die Wand, anstatt ihn über die Wartezimmerstufe zu bringen." CR>)
-       (<VERB? LISTEN> <TELL "Ein Tropfen trifft auf die Biegung, wo die Wand sie schützt. Die Frau im Wartezimmer konnte jemanden so kommen hören." CR>)>>
+ <COND (<VERB? EXAMINE LOOK-INSIDE> <TELL "Feiner Ziegelstaub hat sich an der Biegung fächerförmig gesammelt. Die Rinne leitet den Regen an der Wand entlang und hält ihn von der Stufe zum Warteraum fern." CR>)
+       (<VERB? LISTEN> <TELL "In der Biegung schlägt ein Tropfen gegen die wandseitige Rinne. Wer im Warteraum saß, hätte jemanden auf diesem Weg kommen hören können." CR>)>>
 
 <ROUTINE LH-SLOPE-DRAIN-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Löcher beginnen dort, wo die Lampe ausstrahlt, so dass der dunkle Weg die Stufen hinunter nicht auch nass ist." CR>)
-       (<VERB? RUB LOOK-INSIDE> <TELL "Kaltes Eisen. Es gibt ein einziges langes Blatt, das über das unterste Loch gefaltet ist, wo es das Wasser nicht stauen kann." CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Die Abflusslöcher beginnen dort, wo das Lampenlicht endet. So liegen die unteren Stufen zwar im Dunkeln, bleiben aber trocken." CR>)
+       (<VERB? RUB LOOK-INSIDE> <TELL "Kaltes Eisen. Über dem untersten Loch hängt ein einziges langes Blatt, ohne dabei den Abfluss zu versperren." CR>)>>
 
 <ROUTINE LH-GAS-MANTLE-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Mantel ist um die Kurve gelegt, wo er kein Gesicht im Spielfeld beleuchten kann. Jemand hat einen Blechflügel an der Seite angebracht, die in Richtung Nell zeigt." CR>)
-       (<VERB? LISTEN> <TELL "Sie können einfach das Gas über dem Kratzer Ihres Ärmels gegen die Ziegel machen." CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Der Glühstrumpf sitzt hinter der Biegung. Sein Licht fällt auf kein Gesicht im Hof. Auf der Seite zu Nell hat jemand eine Blechblende angebracht." CR>)
+       (<VERB? LISTEN> <TELL "Unter dem Schaben deines Ärmels am Ziegel ist das leise Zischen des Gases gerade noch zu hören." CR>)>>
