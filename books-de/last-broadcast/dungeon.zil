@@ -205,25 +205,25 @@
  (WEST TO LB-SALT-STORE) (NORTH TO LB-ISSUE-LANDING) (SW TO LX-TIDEHOUSE)>
 
 <ROOM LB-SORTING-BAY (IN ROOMS) (DESC "Sortierbucht") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Netzschwimmer wurden danach sortiert, wie weit sie noch außerhalb des Wassers sitzen. Eine Kreidezahl wird auf der höchsten Kiste zerkratzt. Die Coil Steps sind nach Westen, die Runnel Lip nach Norden und die Tool Peg nach Osten.")
+ (LDESC "Die Netzschwimmer wurden danach sortiert, wie weit sie noch außerhalb des Wassers sitzen. Eine Kreidezahl wird auf der höchsten Kiste zerkratzt. Die Spulenstufen sind nach Westen, die Rinnenkante nach Norden und der Werkzeugpflock nach Osten.")
  (WEST TO LX-STEPS) (NORTH TO LB-RUNNEL-LIP) (EAST TO LB-TOOL-PEG)>
-<ROOM LB-RUNNEL-LIP (IN ROOMS) (DESC "Runnal Lip") (FLAGS RLANDBIT ONBIT)
+<ROOM LB-RUNNEL-LIP (IN ROOMS) (DESC "Rinnenkante") (FLAGS RLANDBIT ONBIT)
  (ACTION LB-RUNNEL-LIP-F)
  (SOUTH TO LB-SORTING-BAY) (EAST TO LB-NEAR-SOCKET)>
-<ROOM LB-TOOL-PEG (IN ROOMS) (DESC "Werkzeugpfanne") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Nagel in der Wand hat ein sauberes Gesicht, wo die Tür anklopfte. Ein langgezogener Griffhaken wurde dort gelassen. Sorting Bay ist im Westen, die Near Socket im Norden und Store Stairs im Osten.")
+<ROOM LB-TOOL-PEG (IN ROOMS) (DESC "Werkzeugpflock") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der Nagel in der Wand hat ein sauberes Gesicht, wo die Tür anklopfte. Ein langgezogener Griffhaken wurde dort gelassen. Die Sortierbucht ist im Westen, die Nahe Fassung im Norden und die Lagertreppe im Osten.")
  (WEST TO LB-SORTING-BAY) (NORTH TO LB-NEAR-SOCKET) (EAST TO LB-STORE-STAIRS)>
-<ROOM LB-NEAR-SOCKET (IN ROOMS) (DESC "In der Nähe von Socket") (FLAGS RLANDBIT ONBIT)
+<ROOM LB-NEAR-SOCKET (IN ROOMS) (DESC "Nahe Fassung") (FLAGS RLANDBIT ONBIT)
  (ACTION LB-SOCKET-LOOK)
  (WEST TO LB-RUNNEL-LIP) (SOUTH TO LB-TOOL-PEG) (EAST PER LB-BOARD-EAST)>
-<ROOM LB-STORE-STAIRS (IN ROOMS) (DESC "Treppen lagern") (FLAGS RLANDBIT ONBIT)
- (LDESC "Auf halbem Weg weiten sich die Treppen so weit, dass sich ein langes Objekt drehen kann. Die Schiene ist mit einer Spannweite geschnitzt, auf der sie früher von Brettern getroffen wurde. Die Werkzeugpfanne liegt im Westen, die Far Socket im Norden und der Netzbogen im Osten.")
+<ROOM LB-STORE-STAIRS (IN ROOMS) (DESC "Lagertreppe") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Auf halbem Weg weiten sich die Treppen so weit, dass sich ein langes Objekt drehen kann. Die Schiene ist mit einer Spannweite geschnitzt, auf der sie früher von Brettern getroffen wurde. Der Werkzeugpflock liegt im Westen, die Ferne Fassung im Norden und der Netzbogen im Osten.")
  (WEST TO LB-TOOL-PEG) (NORTH TO LB-FAR-SOCKET) (EAST TO LB-NET-ARCH)>
-<ROOM LB-FAR-SOCKET (IN ROOMS) (DESC "Far Socket") (FLAGS RLANDBIT ONBIT)
+<ROOM LB-FAR-SOCKET (IN ROOMS) (DESC "Ferne Fassung") (FLAGS RLANDBIT ONBIT)
  (ACTION LB-SOCKET-LOOK)
  (WEST PER LB-BOARD-WEST) (SOUTH TO LB-STORE-STAIRS) (NORTH TO LB-STRAINER-LANDING)>
-<ROOM LB-STRAINER-LANDING (IN ROOMS) (DESC "Strainer Landung") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Wasser geht unter dem Pflaster durch ein gelenkiges Eisensieb. Die Zwischenräume zwischen den Stäben sind schmal genug, um ein Brett zu stoppen, ohne den Strom zu stoppen. Ein Gegengewicht hängt locker. Far Socket ist südlich; Net Arch ist südöstlich.")
+<ROOM LB-STRAINER-LANDING (IN ROOMS) (DESC "Siebtreppe") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Das Wasser geht unter dem Pflaster durch ein gelenkiges Eisensieb. Die Zwischenräume zwischen den Stäben sind schmal genug, um ein Brett zu stoppen, ohne den Strom zu stoppen. Ein Gegengewicht hängt locker. Die Ferne Fassung ist südlich; der Netzbogen ist südöstlich.")
  (SOUTH TO LB-FAR-SOCKET) (SE TO LB-NET-ARCH)>
 <ROOM LB-NET-ARCH (IN ROOMS) (DESC "Netzbogen") (FLAGS RLANDBIT ONBIT)
  (LDESC "Eine Rollwade wurde mit einem Seemannsknoten an die Unterseite des Bogens gebunden. Von hier aus kann man über das Wasser gelangen, ohne die Kreuzung zu benutzen. Store Stairs sind nach Westen, Strainer Landing nach Nordwesten und Fisherman's Turn nach Norden.")
@@ -236,7 +236,7 @@
  (EAST TO LX-CANVAS) (WEST TO LB-EXCHANGE) (SOUTH TO LB-WASHER-STEPS)>
 <ROOM LB-EXCHANGE (IN ROOMS) (DESC "Umtauschzähler") (FLAGS RLANDBIT ONBIT) (ACTION LB-EXCHANGE-LOOK)
  (EAST TO LB-FELT-LANE) (WEST TO LB-PEEP-GRILLE) (NORTH TO LB-DRYING-GALLERY) (GLOBAL LB-RELIEF-TOPIC)>
-<ROOM LB-PEEP-GRILLE (IN ROOMS) (DESC "Peep Grille") (FLAGS RLANDBIT ONBIT)
+<ROOM LB-PEEP-GRILLE (IN ROOMS) (DESC "Spähgitter") (FLAGS RLANDBIT ONBIT)
  (LDESC "Der Reliefspeicher ist durch einen brusthohen Eisengitter sichtbar. Es gibt nur Platz, um eine Karte zu übergeben, kein Handgelenk. Durch sie kann man die weit entfernte Ladentür sehen. Exchange Counter ist östlich und der Side Entry nördlich.")
  (EAST TO LB-EXCHANGE) (NORTH TO LB-SIDE-ENTRY) (GLOBAL LB-RELIEF-GRILLE)>
 <ROOM LB-DRYING-GALLERY (IN ROOMS) (DESC "Trockengalerie") (FLAGS RLANDBIT ONBIT)
@@ -1107,31 +1107,31 @@
 
 ;"Storm warehouse fixtures and tools."
 
-<OBJECT LB-SORTING-TALLY (IN LB-SORTING-BAY) (DESC "Tabelle mit Kreide")
- (SYNONYM TALLY CHALK MARK CRATE KREIDE) (ADJECTIVE CHALK SORTING HIGH)
+<OBJECT LB-SORTING-TALLY (IN LB-SORTING-BAY) (DESC "Kreiderechnung")
+ (SYNONYM TAFEL RECHNUNG ZAHL KREIDE TALLY CHALK MARK CRATE) (ADJECTIVE CHALK SORTING HIGH)
  (FLAGS NDESCBIT READBIT) (ACTION LB-SORTING-TALLY-F)>
 
-<OBJECT LB-RUNNEL-PROP (IN LB-RUNNEL-LIP) (DESC "Weißer Runnel")
- (SYNONYM RUNNEL CHANNEL STREAM WATER MOUTH) (ADJECTIVE WHITE FAST RAIN)
+<OBJECT LB-RUNNEL-PROP (IN LB-RUNNEL-LIP) (DESC "Weißer Rinnenkanal")
+ (SYNONYM KANAL RINNE WASSER BACH RUNNEL CHANNEL STREAM WATER MOUTH) (ADJECTIVE WHITE FAST RAIN)
  (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (CAPACITY 8)
  (CONTFCN LB-RUNNEL-CONT) (ACTION LB-RUNNEL-PROP-F)>
 
-<OBJECT LB-DRIFT-BOARD (IN LB-RUNNEL-LIP) (DESC "Korkplatten")
- (SYNONYM BOARD BRETT PLANK FLOAT PANEL GANGBOARD) (ADJECTIVE CORK STRIPED RED LANDING)
+<OBJECT LB-DRIFT-BOARD (IN LB-RUNNEL-LIP) (DESC "Drifttablett")
+ (SYNONYM BRETT TAFEL SCHWIMMER BOARD PLANK FLOAT PANEL GANGBOARD) (ADJECTIVE CORK STRIPED RED LANDING)
  (FLAGS TAKEBIT) (SIZE 2)
  (FDESC "Ein roter Streifen auf einem fetten Korkbrett durchschneidet die blasse Wasserlinie, das Ende ist immer noch in Reichweite.")
- (LDESC "Ein Korkbrett mit einem roten Streifen ist hier.")
+ (LDESC "Ein Brett mit einem roten Streifen liegt hier.")
  (INTERACTIONS "PUT:LB-NEAR-SILL,LB-FAR-SILL;USE-WITH:LB-REACH-HOOK")
  (ACTION LB-DRIFT-BOARD-F)>
 
 <OBJECT LB-REACH-HOOK (IN LB-TOOL-PEG) (DESC "Langreifhaken")
- (SYNONYM HOOK HAKEN GREIFHAKEN POLE GAFF STAVE TOOL) (ADJECTIVE LONG REACH WOODEN)
+ (SYNONYM HAKEN STANGE HOOK POLE GAFF STAVE TOOL) (ADJECTIVE LONG REACH WOODEN)
  (FLAGS TAKEBIT TOOLBIT) (SIZE 1)
- (FDESC "Ein Reachhaken hängt am Nagel.") (LDESC "Ein Long Reach Haken liegt hier.")
+ (FDESC "Ein Langreifhaken hängt am Nagel.") (LDESC "Ein Langreifhaken liegt hier.")
  (INTERACTIONS "USE-ON:LB-DRIFT-BOARD") (ACTION LB-REACH-HOOK-F)>
 
-<OBJECT LB-NEAR-SILL (IN LB-NEAR-SOCKET) (DESC "in der Nähe der Steckdose")
- (SYNONYM SOCKET SILL GAP CUT GROOVE LÜCKE LUCKE) (ADJECTIVE NEAR RED STONE CROSSING)
+<OBJECT LB-NEAR-SILL (IN LB-NEAR-SOCKET) (DESC "Nahe Steckdose")
+ (SYNONYM FASSUNG STECKDOSE SOCKET SILL GAP CUT GROOVE) (ADJECTIVE NEAR RED STONE CROSSING)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
  (INTERACTIONS "PUT:LB-DRIFT-BOARD") (ACTION LB-SILL-F)>
 
@@ -1139,14 +1139,14 @@
  (SYNONYM RAIL RAILING HANDSPAN) (ADJECTIVE STAIR STORE CARVED)
  (FLAGS NDESCBIT) (ACTION LB-STAIR-RAIL-F)>
 
-<OBJECT LB-FAR-SILL (IN LB-FAR-SOCKET) (DESC "weite Steckdose")
- (SYNONYM SOCKET SILL GAP CUT GROOVE LÜCKE LUCKE) (ADJECTIVE FAR RED STONE CROSSING)
+<OBJECT LB-FAR-SILL (IN LB-FAR-SOCKET) (DESC "Ferne Steckdose")
+ (SYNONYM FASSUNG STECKDOSE SOCKET SILL GAP CUT GROOVE) (ADJECTIVE FAR RED STONE CROSSING)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
  (INTERACTIONS "PUT:LB-DRIFT-BOARD") (ACTION LB-SILL-F)>
 
-<OBJECT LB-DRAIN-STRAINER (IN LB-STRAINER-LANDING) (DESC "Gelenksiebe")
- (SYNONYM STRAINER SIEB GRATING GRILLE BARS WEIGHT) (ADJECTIVE HINGED IRON DRAIN)
- (FLAGS NDESCBIT DOORBIT CONTBIT OPENBIT SEARCHBIT) (CAPACITY 8)
+<OBJECT LB-DRAIN-STRAINER (IN LB-STRAINER-LANDING) (DESC "Klapprahmen")
+ (SYNONYM RAHMEN SIEB GITTER RIEGEL STRAINER GRATING GRILLE BARS WEIGHT) (ADJECTIVE HINGED IRON DRAIN)
+ (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (CAPACITY 8)
  (INTERACTIONS "OPEN;CLOSE") (CONTFCN LB-STRAINER-CONT) (ACTION LB-DRAIN-STRAINER-F)>
 
 <OBJECT LB-SEINE-ROLL (IN LB-NET-ARCH) (DESC "Gerollte Waden")
@@ -1171,19 +1171,19 @@
 <OBJECT LB-LEN (IN LB-BOAT-ROOM) (DESC "Len Sayer")
  (SYNONYM LEN SAYER CARRIER BOATMAN MAN) (ADJECTIVE LEN)
  (FLAGS ACTORBIT ARTICLEBIT NDESCBIT) (ACTION LB-LEN-F)>
-<OBJECT LB-PACKING-LESSON (IN LB-EXCHANGE) (DESC "Packanleitung")
- (SYNONYM LESSON INSTRUCTIONS TICKET SIGN PACKANLEITUNG) (ADJECTIVE PACKING)
+<OBJECT LB-PACKING-LESSON (IN LB-EXCHANGE) (DESC "Packstunden")
+ (SYNONYM PACKANLEITUNG ANLEITUNG PACKSTUNDEN LESSON INSTRUCTIONS TICKET SIGN) (ADJECTIVE PACKING)
  (FLAGS READBIT NDESCBIT) (ACTION LB-PACKING-LESSON-F)>
 
 <OBJECT LB-RELIEF-SHELF (IN LB-PARCEL-STORE) (DESC "niedriges Regal")
  (SYNONYM SHELF RACK) (ADJECTIVE LOW WOODEN) (CAPACITY 15)
  (FLAGS CONTBIT OPENBIT SURFACEBIT) (DESCFCN LB-RELIEF-SHELF-F) (ACTION LB-RELIEF-SHELF-F)>
-<OBJECT LB-WOOL-PARCEL (IN LB-RELIEF-SHELF) (DESC "Wollparzellen")
- (SYNONYM PARCEL BUNDLE BLANKET WOOL PAKET) (ADJECTIVE WOOL)
+<OBJECT LB-WOOL-PARCEL (IN LB-RELIEF-SHELF) (DESC "Wollpaket")
+ (SYNONYM PAKET WOLLPAKET BÜNDEL PARCEL BUNDLE BLANKET WOOL) (ADJECTIVE WOOL)
  (SIZE 2) (CAPACITY 4)
  (FLAGS TAKEBIT CONTBIT OPENBIT SEARCHBIT) (ACTION LB-WOOL-PARCEL-F)>
 <OBJECT LB-NAME-STRIP (IN LB-WOOL-PARCEL) (DESC "besticktes Band")
- (SYNONYM STRIP LABEL EMBROIDERY CLOTH STREIFEN BAND) (ADJECTIVE RED EMBROIDERED)
+ (SYNONYM STREIFEN NAMENSTREIFEN BAND STRIP LABEL EMBROIDERY CLOTH) (ADJECTIVE RED EMBROIDERED)
  (SIZE 0) (FLAGS TAKEBIT READBIT) (ACTION LB-NAME-STRIP-F)>
 <OBJECT LB-LOAD-SLING (IN LB-BOAT-ROOM) (DESC "Trageschlinge")
  (SYNONYM SLING STRAP NET) (ADJECTIVE CARRYING)

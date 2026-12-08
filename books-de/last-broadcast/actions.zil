@@ -1834,28 +1834,21 @@
 <ROUTINE LB-STORM-CHOICES ()
  <COND
  (<EQUAL? ,HERE ,LB-SORTING-BAY>
-  <CHOICE "last-broadcast.storm.sortierbucht.tally" "Die Kreidetabelle lesen" "lies kreide" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.storm.sortierbucht.west" "Zu den Coil Steps gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.storm.sortierbucht.north" "Zur Rinnenkante gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.storm.sortierbucht.east" "Zum Werkzeugpflock gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+  <CHOICE "last-broadcast.storm.sortierbucht.tally" "Kreiderechnung untersuchen" "untersuche rechnung" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "last-broadcast.storm.sortierbucht.east" "Zum Werkzeugpflock gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "last-broadcast.storm.sortierbucht.north" "Zur Rinnenkante gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,LB-TOOL-PEG>
-  <COND (<IN? ,LB-REACH-HOOK ,LB-TOOL-PEG> <CHOICE "last-broadcast.storm.pflock.hook" "Den Langreifhaken nehmen" "nimm greifhaken" ,CHOICE-INTERACT 70>)>
-  <CHOICE "last-broadcast.storm.pflock.west" "Zur Sortierbucht gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.storm.pflock.north" "Zum Schnitt gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.storm.pflock.east" "Zur Lagertreppe gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+  <COND (<IN? ,LB-REACH-HOOK ,LB-TOOL-PEG> <CHOICE "last-broadcast.storm.pflock.hook" "Langreifhaken nehmen" "nimm haken" ,CHOICE-INTERACT 70>)>
+  <CHOICE "last-broadcast.storm.pflock.west" "Zur Sortierbucht gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,LB-RUNNEL-LIP>
-  <CHOICE "last-broadcast.storm.rinnenkante.south" "Zur Sortierbucht gehen" "süden" ,CHOICE-RETURN 70> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.storm.rinnenkante.east" "Zum nahen Schnitt gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-LIP> <CHOICE "last-broadcast.storm.rinnenkante.board" "Das Korkbrett nehmen" "nimm brett" ,CHOICE-INTERACT 70>)>)
+  <CHOICE "last-broadcast.storm.rinnenkante.east" "Zur Nahen Fassung gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,LB-STRAINER-LANDING>
-  <CHOICE "last-broadcast.storm.siebtreppe.open" "Den Klapprahmen öffnen" "öffne sieb" ,CHOICE-INTERACT 70>
-  <COND (<HELD? ,LB-REACH-HOOK> <CHOICE "last-broadcast.storm.siebtreppe.fish" "Das Brett mit dem Haken heranziehen" "benutze greifhaken auf brett" ,CHOICE-INTERACT 80>)>
-  <CHOICE "last-broadcast.storm.siebtreppe.south" "Zum fernen Schnitt gehen" "süden" ,CHOICE-RETURN 70> <CHOICE-DETAILS "group" "move">)
+  <CHOICE "last-broadcast.storm.siebtreppe.open" "Klapprahmen öffnen" "öffne rahmen" ,CHOICE-INTERACT 70>
+  <COND (<AND <HELD? ,LB-REACH-HOOK> <IN? ,LB-DRIFT-BOARD ,LB-DRAIN-STRAINER>>
+         <CHOICE "last-broadcast.storm.siebtreppe.fish" "Drifttablett angeln" "benutze haken auf brett" ,CHOICE-INTERACT 70>)>)
  (<EQUAL? ,HERE ,LB-FAR-SOCKET>
-  <COND (<AND <HELD? ,LB-DRIFT-BOARD> <IN? ,LB-DRIFT-BOARD ,WINNER>> <CHOICE "last-broadcast.storm.ferne.lay" "Das Brett über den Schnitt legen" "stecke brett in lücke" ,CHOICE-INTERACT 80>)>
-  <COND (<LB-SPANNED?> <CHOICE "last-broadcast.storm.ferne.cross" "Über den Schnitt gehen" "überquere lücke" ,CHOICE-PROGRESS 90>)>
-  <CHOICE "last-broadcast.storm.ferne.north" "Zur Siebtreppe gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.storm.ferne.south" "Zur Lagertreppe gehen" "süden" ,CHOICE-RETURN 70> <CHOICE-DETAILS "group" "move">)>
+  <COND (<HELD? ,LB-DRIFT-BOARD> <CHOICE "last-broadcast.storm.ferne.lay" "Drifttablett hinlegen" "stecke brett in fassung" ,CHOICE-INTERACT 70>)>
+  <COND (<LB-SPANNED?> <CHOICE "last-broadcast.storm.ferne.cross" "Die Fassung überqueren" "überquere brett" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>)>
 >
 
 <ROUTINE SUGGEST-ACTIONS () <LB-MAIN-CHOICES> <LX-ANNEX-CHOICES> <LB-RETURN-CHOICES> <LB-WATCH-CHOICES> <LB-COAT-CHOICES> <LB-STORM-CHOICES>>
@@ -2249,7 +2242,7 @@
 
 <ROUTINE LB-SORTING-TALLY-F ()
  <COND (<VERB? EXAMINE READ>
-        <TELL "Die Streifen sortieren das Packmaterial danach, wo es passt, nicht danach, wem es gehört. ROT: ÜBER DEN SCHNITT. Das Sieb löst sich vom Netzbogen, sobald das Wasser ein Stück mitnimmt." CR>
+        <TELL "Die Streifen sortieren das Packmaterial danach, wo es passt, nicht danach, wem es gehört. ROT: ÜBER DEN SCHNITT. Der Klapprahmen löst sich vom Netzbogen, wenn das Wasser ein Stück nimmt." CR>
         <RTRUE>)>>
 
 <ROUTINE LB-RUNNEL-LIP-F (RARG)
@@ -2257,7 +2250,7 @@
         <COND (<AND <EQUAL? ,LB-BOARD-WASH 0> <IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-LIP>>
                <SETG LB-BOARD-WASH 1> <ENABLE <QUEUE I-LB-BOARD-DRIFT 4>>)>)
        (<EQUAL? .RARG ,M-LOOK>
-        <TELL "Der Boden fällt weg in einen weißen Runnel. Er fließt in Richtung Netzbogen. Die Sortierbucht liegt im Süden; der Near Socket liegt im Osten." CR>
+        <TELL "Der Boden fällt weg in einen weißen Rinnenkanal. Er fließt in Richtung Netzbogen. Die Sortierbucht liegt im Süden; die Nahe Fassung liegt im Osten." CR>
         <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP>
                <TELL "Das rot gestreifte Brett stößt entlang der inneren Lippe, immer noch sichtbar, aber hinter den Fingern." CR>)>
         <RTRUE>)>>
@@ -2311,7 +2304,7 @@
        (<VERB? OPEN MOVE>
         <COND (<FSET? ,LB-DRAIN-STRAINER ,ONBIT> <TELL "Der Rahmen ist bereits auf sein Gewicht." CR>)
               (T <FSET ,LB-DRAIN-STRAINER ,ONBIT>
-                 <TELL "Du nutzt den Spielraum des Gegengewichts; der Klapprahmen kippt. Ein Brett, das hier gefangen ist, wäre jetzt in Reichweite." CR>)>
+                 <TELL "Man nimmt die Spielräume des Gegengewichts und die Klapprahmen kippen. Ein Brett, das hier gefangen ist, wäre jetzt in Reichweite." CR>)>
         <RTRUE>)
        (<VERB? CLOSE PUSH>
         <COND (<FSET? ,LB-DRAIN-STRAINER ,ONBIT>
@@ -2333,7 +2326,7 @@
         <TELL "Halten Sie den Reach-Haken zuerst neben dem Board." CR>)
        (<OR <IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP> <IN? ,LB-DRIFT-BOARD ,LB-DRAIN-STRAINER>>
         <MOVE ,LB-DRIFT-BOARD ,HERE>
-        <TELL "Der Haken greift in den kleinen Schlitz am gestreiften Ende. Das Brett gleitet über die Schiene auf das trockene Pflaster. Jetzt kannst du es sicher nehmen." CR>)
+        <TELL "Der Haken findet einen kleinen Schlitz am gestreiften Ende. Man zieht das Brett über die Schiene auf den Trockenpflaster. Jetzt ist es sicher zu nehmen." CR>)
        (T <TELL "Man braucht es nicht von hier aus zu fischen, man kann es direkt nehmen." CR>)>
  <RTRUE>>
 
@@ -2343,6 +2336,9 @@
        (<VERB? RUB TOUCH>
         <TELL "Der Griff wird durch Regen und Hände poliert. Am anderen Ende fängt dir eine kleine Wendung im Eisen den Daumen." CR>)
        (<AND <VERB? USE-ON> <EQUAL? ,PRSI ,LB-DRIFT-BOARD>> <LB-RECOVER-BOARD>)
+       (<VERB? TAKE>
+        <MOVE ,LB-REACH-HOOK ,WINNER>
+        <TELL "Den Langreifhaken vom Nagel genommen." CR>)
        (T <RFALSE>)>
  <RTRUE>>
 
@@ -2371,7 +2367,7 @@
         <COND (<NOT <EQUAL? ,PRSO ,LB-DRIFT-BOARD>> <TELL "Nur das markierte Brett kann Ihr Gewicht über den Schnitt tragen." CR>)
               (<NOT <HELD? ,LB-DRIFT-BOARD>> <TELL "Nehmen Sie das Board, bevor Sie versuchen, es zu legen." CR>)
               (T <MOVE ,LB-DRIFT-BOARD ,PRSI>
-                 <TELL "Das Brett greift in diesen Fang; sein anderes Ende setzt sich in der gegenüberliegenden Steckdose ein. Der Hebeschlitz bleibt auf dieser Bank, und das Brett trägt dein Gewicht von beiden Seiten." CR>)>)
+                 <TELL "Das Brett fällt in diesen Fang und greift die gegenüberliegende Steckdose. Der Hebeschlitz bleibt auf dieser Bank; das Brett nimmt dein Gewicht von beiden Seiten." CR>)>)
        (T <RFALSE>)>
  <RTRUE>>
 
@@ -2386,17 +2382,17 @@
                      (T <TELL "Dieses Ende ist glatt; der Hebeschlitz ist über den Schnitt. ">)>)
               (T <TELL "Sie können die gegenüberliegende Steckdose sehen, aber es gibt nichts, auf das Sie treten können. ">)>
         <COND (<HERE? LB-NEAR-SOCKET>
-               <TELL "Runnel Lip liegt im Westen, Tool Peg im Süden und die Kreuzung im Osten." CR>)
-              (T <TELL "Store Stairs sind Süden, Strainer Landing Norden, und die Kreuzung Westen." CR>)>
+               <TELL "Rinnenkante liegt im Westen, Werkzeugpflock im Süden und die Kreuzung im Osten." CR>)
+              (T <TELL "Lagertreppe liegt im Süden, Siebtreppe im Norden, und die Kreuzung im Westen." CR>)>
         <RTRUE>)>>
 
 <ROUTINE LB-BOARD-EAST ()
  <COND (<LB-SPANNED?> ,LB-FAR-SOCKET)
-       (T <TELL "Es gibt nichts, auf das man treten kann. Die Store Stairs erreichen das weite Ufer ohne Board." CR> <RFALSE>)>>
+       (T <TELL "Es gibt nichts, auf das man treten kann. Die Lagertreppe erreicht das weite Ufer ohne Brett." CR> <RFALSE>)>>
 
 <ROUTINE LB-BOARD-WEST ()
  <COND (<LB-SPANNED?> ,LB-NEAR-SOCKET)
-       (T <TELL "Es gibt nichts, auf das man treten kann. Gehen Sie durch die Store Stairs oder Net Arch herum." CR> <RFALSE>)>>
+       (T <TELL "Es gibt nichts, auf das man treten kann. Gehen Sie durch die Lagertreppe oder den Netzbogen herum." CR> <RFALSE>)>>
 
 <ROUTINE LB-STAIR-RAIL-F ()
  <COND (<VERB? EXAMINE>
@@ -2592,7 +2588,7 @@
        (<IN? ,LB-NAME-STRIP ,LB-BESS>
         <SETG LB-RELIEF-SENT 1>
         <MOVE ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
-        <TELL "Len setzt das Paket tief in die Schlinge und bindet es mit einem Zug fest. „Gut. Das Ding, das geht, ist weg. Das Ding, das bleibt, ist geblieben.“" CR>)
+        <TELL "Len setzt das Paket tief in der Schlinge. \"Gut. Das Ding, das geht, ist weg. Das Ding, das bleibt, ist geblieben.\" Er hat einen Hebeknoten gebunden." CR>)
        (T <TELL "Len hält seine Hände auf den Knoten. \"Bess will sagen, was mit dem Namensstreifen passiert. Wir haben eine Minute. Geh und frag sie nach der Erleichterung.\"" CR>)>
  <RTRUE>>
 

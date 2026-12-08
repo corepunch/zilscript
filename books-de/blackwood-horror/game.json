@@ -1,0 +1,26 @@
+{
+    "id": "books-de.blackwood-horror",
+    "title": "Sanatorium",
+    "shortDescription": "Untersuche ein verlassenes Sanatorium, das 1952 auf Anordnung geschlossen wurde.",
+    "description": "Die Tore des Blackwood-Sanatoriums stehen offen. Eine korrodierte Messingtafel besagt, dass die Einrichtung 1952 auf Anordnung geschlossen wurde. Im Inneren führt eine zerbrochene Treppe zu verlassenen Stationen, einem Operationssaal und den Räumen, in denen das Personal seine Aufzeichnungen hinterließ.\n\nDurchsuche das Gebäude und rekonstruiere, was mit den Patienten geschah. Die Notizen beschreiben eine Behandlung, die niemals hätte durchgeführt werden dürfen. Die Spuren an den Wänden deuten darauf hin, dass ihre Folgen noch immer hier sind.",
+    "author": "Studio Null",
+    "year": 2024,
+    "rating": 4.5,
+    "reviewCount": 183,
+    "startFile": "blackwood-horror.zil",
+    "reviews": [
+        {
+            "author": "horrorFan99",
+            "rating": 5,
+            "title": "Wirklich beunruhigend",
+            "body": "Ich musste nachts aufhören zu spielen. Die Atmosphäre ist so dicht, dass man sie förmlich spüren kann. Eines der besten Horror-Textabenteuer, die ich je gespielt habe."
+        },
+        {
+            "author": "interactive_fiction_nerd",
+            "rating": 4,
+            "title": "Langsamer Start, unglaublicher Abschluss",
+            "body": "Gib ihm eine Stunde, bevor du urteilst. Das erste Kapitel baut etwas zutiefst Verstörendes auf, und wenn alles zusammenklickt, ist es unvergesslich."
+        }
+    ],
+    "genre": "Psychologischer Horror"
+}

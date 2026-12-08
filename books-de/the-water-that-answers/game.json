@@ -1,0 +1,15 @@
+{
+  "id": "books-de.the-water-that-answers",
+  "title": "Das Wasser, das antwortet",
+  "shortDescription": "Eine Nachtschicht, eine unmögliche Aufnahme, drei Wege, die Beweise zu lesen.",
+  "description": "Ein Nachttechniker ruft um Hilfe aus einer Pumpstation, die seit neunzehn Jahren leer steht. Wähle eine Ärztin, eine Reporterin oder einen Mechaniker und finde heraus, warum die abgehende Leitung der Station noch immer eine Stimme trägt. Ein kurzes investigatives Horror-Rollenspiel.",
+  "author": "AdventureArena",
+  "year": 2026,
+  "rating": 0,
+  "reviewCount": 0,
+  "startFile": "the-water-that-answers.zil",
+  "ruleset": "investigator-percentile",
+  "reviews": [],
+  "genre": "Horror-Rollenspiel",
+  "statusLine": "moves"
+}

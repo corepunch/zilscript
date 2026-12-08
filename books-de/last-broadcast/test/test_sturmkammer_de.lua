@@ -34,7 +34,7 @@ choose("sortierbucht.tally", "ÜBER DEN SCHNITT")
 
 -- Navigate to the tool peg and pick up the hook.
 choose("sortierbucht.east")  -- Werkzeugpflock
-choose("pflock.hook", "Genommen.")
+choose("pflock.hook", "Langreifhaken")
 assert(menu.env.LOC(menu.env.LB_REACH_HOOK) == menu.env.WINNER)
 
 -- Go back west and then north into the runnel lip; this starts the drift timer.
@@ -94,9 +94,10 @@ end
 
 -- Navigate to the felt lane area via the shelter.
 for _, c in ipairs({
-	"norden","osten","norden","westen","westen","westen","westen",
+	"norden","osten","norden","westen","westen","westen",
 }) do w2:command(c) end
--- Now at Filzspur, east of the shelter and exchange counter.
+-- Now at Schutzraum Reliance; go west to Filzspur.
+w2:command("westen")  -- LB-FELT-LANE
 assert(env2.HERE == env2.LB_FELT_LANE, "muss an Filzspur ankommen")
 
 -- Walk the relief route: Umtauschzähler → Spähgitter → Seiteneingang →
@@ -105,7 +106,7 @@ assert(env2.HERE == env2.LB_FELT_LANE, "muss an Filzspur ankommen")
 s2("westen") -- LB-EXCHANGE
 s2("lies packanleitung", nil, "Schleife")
 -- Ask Bess about the parcel (sets LB-BESS-PERMISSION).
-s2("erzähl bess über paket", function() return env2.LB_BESS_PERMISSION end, "Streifen")
+s2("erzähl bess vom wollpaket", function() return env2.LB_BESS_PERMISSION end, "Streifen")
 s2("osten")  -- back to LB-FELT-LANE
 s2("süden")  -- LB-WASHER-STEPS
 s2("westen") -- LB-BOILER-WALK
@@ -134,7 +135,7 @@ s2("westen") -- LB-SLING-FLOOR
 s2("westen") -- LB-BOAT-ROOM
 s2("gib paket zu len",
 	function() return env2.LB_RELIEF_SENT == 1 end,
-	"bindet")
+	"gebunden")
 assert(env2.LOC(env2.LB_WOOL_PARCEL) == env2.LB_LOAD_SLING,
 	"Paket muss in der Trageschlinge sein")
 

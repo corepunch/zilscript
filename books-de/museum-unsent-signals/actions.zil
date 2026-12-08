@@ -64,7 +64,7 @@
 
 <ROUTINE MUSEUM-PLAQUE-F ()
  <COND (<VERB? EXAMINE READ>
-  <TELL "Auf der Tafel steht in erhabenen Buchstaben die einzige Regel des Museums: HIER WURDE NIE ETWAS GESENDET. LASST ES BITTE RUHEN. Darunter klebt ein Zettel in der Handschrift des Hausmeisters: „Die Holzspule bei der unzustellbaren Post ist als leer eingetragen. Aber jemand hat sie vierzig Jahre lang jeden Tag in die Hand genommen. Bitte sieh nach, bevor wir das Relais abschalten.“" CR>)
+  <TELL "Auf der Tafel steht in erhabenen Buchstaben die einzige Regel des Museums: HIER WURDE NIE ETWAS GESENDET. LASST ES BITTE RUHEN. Darunter klebt ein Zettel in der Handschrift des Hausmeisters: »Die Holzspule bei der unzustellbaren Post ist als leer eingetragen. Aber jemand hat sie vierzig Jahre lang jeden Tag in die Hand genommen. Bitte sieh nach, bevor wir das Relais abschalten.»" CR>)
        (<VERB? RUB>
   <TELL "Von den vielen Fingern sind die erhabenen Buchstaben fast flach. Das Klebeband des Hausmeisters ist frisch und klebt noch ein wenig." CR>)
        (<VERB? TAKE MOVE>
@@ -87,7 +87,7 @@
   <TELL "Die Vitrinen sind verschlossen. Die leere wartet auf eine Entscheidung. Die triffst du heute in der Signalkabine." CR>)
        (<EQUAL? ,PRSI ,GLASS-CASES> <RFALSE>)
        (<VERB? EXAMINE LOOK-INSIDE SEARCH>
-  <TELL "In jeder Vitrine liegt eine ungesendete Nachricht mit einer kleinen Karte. Eine Wachswalze: eine zweimal aufgenommene Entschuldigung. Ein Telefonband: ein nie abgespielter Heiratsantrag. In Bodennähe ein Dutzend Aufnahmen, die alle mit „Schon gut“ beginnen. Eine Vitrine ist leer. Auf ihrer Karte steht nur LEER. Von dort stammt die Holzspule." CR>)
+  <TELL "In jeder Vitrine liegt eine ungesendete Nachricht mit einer kleinen Karte. Eine Wachswalze: eine zweimal aufgenommene Entschuldigung. Ein Telefonband: ein nie abgespielter Heiratsantrag. In Bodennähe ein Dutzend Aufnahmen, die alle mit »Schon gut» beginnen. Eine Vitrine ist leer. Auf ihrer Karte steht nur LEER. Von dort stammt die Holzspule." CR>)
        (<VERB? OPEN>
   <TELL "Die Vitrinen sind verschlossen. Die Schlüssel hat der Hausmeister mit nach Hause genommen. Draußen ist nur die Spule, die du prüfen sollst." CR>)
        (<VERB? RUB>
@@ -236,11 +236,11 @@
         <COND (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
                <TELL "Der Lautsprecher klickt einmal und verstummt. Die Abspielmulde ist leer." CR>)
               (<NOT ,LENS-READ>
-               <TELL "Eine Frauenstimme sagt: „Ich bin da.“ Nach einer langen Stille läuft das Band aus. Die Zielanzeige blinkt. ÖFFENTLICH ODER PRIVAT? Das erkennst du noch nicht. Die Relaiswarte müssen ihre Spulen irgendwie gekennzeichnet haben. Kipp die Prüflupe bei der unzustellbaren Post zum Licht. Vielleicht zeigt sie mehr." CR>)
+               <TELL "Eine Frauenstimme sagt: »Ich bin da.» Nach einer langen Stille läuft das Band aus. Die Zielanzeige blinkt. ÖFFENTLICH ODER PRIVAT? Das erkennst du noch nicht. Die Relaiswarte müssen ihre Spulen irgendwie gekennzeichnet haben. Kipp die Prüflupe bei der unzustellbaren Post zum Licht. Vielleicht zeigt sie mehr." CR>)
               (,SIGNAL-HEARD
-               <TELL "Die Frau sagt: „Ich bin da.“ Diesmal hörst du, wie viel in der Minute steckt, die auf ihre Worte folgt." CR>)
+               <TELL "Die Frau sagt: »Ich bin da.» Diesmal hörst du, wie viel in der Minute steckt, die auf ihre Worte folgt." CR>)
               (T <SETG SIGNAL-HEARD T> <SCORE-UPD 5>
-                 <TELL "Eine Frauenstimme sagt: „Ich bin da.“ Eine ganze Minute lang hörst du nur ihren langsamen, gleichmäßigen Atem, als warte sie auf eine Antwort. Die Zielanzeige ordnet die drei Kerben einem Eintrag im privaten Rücksenderegister zu. Die Frau sprach zu einer Person, die wohl auf sie gewartet hatte. Unter der Mulde leuchten beide Sendetasten auf. Mit der einen kannst du privat antworten, ohne zu wissen, ob noch jemand wartet. Mit der anderen lässt du den Saal an der Stille teilhaben. Die Stimme bleibt in der Kabine." CR>)>)
+                 <TELL "Eine Frauenstimme sagt: »Ich bin da.» Eine ganze Minute lang hörst du nur ihren langsamen, gleichmäßigen Atem, als warte sie auf eine Antwort. Die Zielanzeige ordnet die drei Kerben einem Eintrag im privaten Rücksenderegister zu. Die Frau sprach zu einer Person, die wohl auf sie gewartet hatte. Unter der Mulde leuchten beide Sendetasten auf. Mit der einen kannst du privat antworten, ohne zu wissen, ob noch jemand wartet. Mit der anderen lässt du den Saal an der Stille teilhaben. Die Stimme bleibt in der Kabine." CR>)>)
        (<VERB? MUSEUM-PLAY>
         <PERFORM ,V?PUSH ,AUDITION-STUD> <RTRUE>)
        (<VERB? LISTEN>
@@ -274,7 +274,7 @@
         <COND (<ROUTING-READY>
           <SETG MUSEUM-END 1> <SCORE-UPD 12>
           <MS-DISTRICT-CODA>
-          <TELL "Du tippst „Niemand musste warten“ ins Rücksenderegister und drückst die Taste. Die Anzeige lässt sich unerträglich lange Zeit. Dann erscheint EMPFANGEN und darunter eine Zeile, die jemand mit der Hand getippt haben muss: ICH HABE DAS LICHT TROTZDEM ANGELASSEN." CR CR "ENDE – PRIVATE ANTWORT" CR>
+          <TELL "Du tippst »Niemand musste warten» ins Rücksenderegister und drückst die Taste. Die Anzeige lässt sich unerträglich lange Zeit. Dann erscheint EMPFANGEN und darunter eine Zeile, die jemand mit der Hand getippt haben muss: ICH HABE DAS LICHT TROTZDEM ANGELASSEN." CR CR "ENDE – PRIVATE ANTWORT" CR>
           <FINISH>)>
         <RTRUE>)
        (<VERB? LISTEN>
@@ -290,7 +290,7 @@
         <COND (<ROUTING-READY>
           <SETG MUSEUM-END 2> <SCORE-UPD 12>
           <MS-DISTRICT-CODA>
-          <TELL "Du drückst die Taste und sendest die Minute ohne die Stimme. Unter der Kuppel geben alle Lautsprecher Stille wieder. Du erwartest Beschwerden darüber, was schiefgelaufen ist. Stattdessen sendet die Nachtzentrale eine kurze Nachricht: „Bitte noch nicht zurücksetzen. Jemand hört noch zu.“" CR CR "ENDE – EINE MINUTE FÜR DIE LEBENDEN" CR>
+          <TELL "Du drückst die Taste und sendest die Minute ohne die Stimme. Unter der Kuppel geben alle Lautsprecher Stille wieder. Du erwartest Beschwerden darüber, was schiefgelaufen ist. Stattdessen sendet die Nachtzentrale eine kurze Nachricht: »Bitte noch nicht zurücksetzen. Jemand hört noch zu.»" CR CR "ENDE – EINE MINUTE FÜR DIE LEBENDEN" CR>
           <FINISH>)>
         <RTRUE>)
        (<VERB? LISTEN>
@@ -302,7 +302,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,ADMISSIONS> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Das Museum schließt für immer. Im Morgengrauen verstummt das Relais. „Du musst nicht alles zum Sprechen bringen“, hat der Hausmeister gesagt." CR CR>
+ <TELL "Das Museum schließt für immer. Im Morgengrauen verstummt das Relais. »Du musst nicht alles zum Sprechen bringen», hat der Hausmeister gesagt." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -377,7 +377,7 @@
         <COND (,MS-ROOF-DONE <TELL "Jemand kann nach der Wache bleiben, ohne dass die Stadt es erfahren muss." CR>)>)>>
 
 <ROUTINE MS-REGISTER-RACK-F ()
- <COND (<VERB? EXAMINE> <TELL "Adressbücher wurden hier flach aufbewahrt, damit eine eingerollte Kante keinen Namen preisgibt." CR>)
+ <COND (<VERB? EXAMINE> <TELL "Adressbücher wurden hier im Registergestell flach aufbewahrt, damit eine eingerollte Kante keinen Namen preisgibt." CR>)
        (<VERB? SEARCH> <TELL "Ein Trennblatt trägt die Aufschrift EINLEGEN IST KEINE ERLAUBNIS. Darunter befinden sich Schalen zum Erlernen der Geräte, ohne ein echtes Ziel zu berühren." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-REGISTER-RACK>> <TELL "Du lässt das Registraturgestell an seinem Platz. Adressbücher wurden hier flach aufbewahrt, damit eine eingerollte Kante keinen Namen preisgibt." CR>)>>
 
@@ -398,31 +398,32 @@
 
 <ROUTINE MS-WAX-SLIP-F ()
  <COND (<VERB? EXAMINE> <TELL "Die Schrift ist graues Wachs, in schwarzes Papier gerieben. Darunter erscheinen keine Adressen." CR>)
-       (<VERB? READ> <TELL "»Verwende den Übungsstecker, um die Rücksendefassung zu überbrücken. Die andere Fassung hat noch eine echte Adresse.« Jemand hat zur Betonung einen Strich durch ANDERE gezogen." CR>)
+       (<VERB? READ> <TELL "»Verwende das Übungsblei, um die Rücksendefassung zu überbrücken. Die andere Fassung hat noch eine echte Adresse.« Jemand hat zur Betonung einen Strich durch ANDERE gezogen." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-WAX-SLIP>> <TELL "Du lässt den Wachszettel an seinem Platz. Die Schrift ist graues Wachs, in schwarzes Papier gerieben. Darunter erscheinen keine Adressen." CR>)>>
 
 <ROUTINE MS-LEAD-LOCKER-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL "Ein Übungsstecker liegt in einer flachen Vertiefung. Seine Schutzhülle wurde mit einem Papieretikett repariert.">)
+        <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL "Ein Übungsblei liegt in einer flachen Vertiefung. Seine Schutzhülle wurde mit einem Papieretikett repariert.">)
               (T <TELL "Die Vertiefung ist leer bis auf den Umriss zweier Steckverbinder.">)>
         <TELL " Im Norden die Inspektionsbank. Im Westen die Siegelkabine. Im Osten die Schaltbucht. Im Süden der Tonfalz." CR>)>>
 
 <ROUTINE MS-PRACTICE-LEAD-F ()
- <COND (<VERB? EXAMINE> <TELL "Ein Ende ist flach, eines rund: das runde gehört zur Prüfschaltung. Du könntest es mitnehmen, ohne einen Datensatz preiszugeben." CR>)
+ <COND (<VERB? EXAMINE> <TELL "Das Übungsblei hat ein flaches und ein rundes Ende; das runde gehört zur Prüfschaltung. Du könntest es mitnehmen, ohne einen Datensatz preiszugeben." CR>)
        (<VERB? RUB> <TELL "Die Reparatur ist an der Naht warm. Das flache Ende ist zu breit, um aus Versehen in die öffentliche Fassung gedrückt zu werden." CR>)
+       (<VERB? TAKE> <COND (<ITAKE> <TELL "Übungsblei genommen." CR>) (T <RFALSE>)>)
        (<VERB? DROP>
         <COND (<EQUAL? ,HERE ,MS-LEAD-LOCKER> <FSET ,MS-PRACTICE-LEAD ,NDESCBIT>)
               (T <FCLEAR ,MS-PRACTICE-LEAD ,NDESCBIT>)>
         <RFALSE>)>>
 
 <ROUTINE MS-RETURN-SOCKET-F ()
- <COND (<VERB? EXAMINE> <TELL "Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, den Übungsstecker einzusetzen, keine Aufnahme." CR>)
+ <COND (<VERB? EXAMINE> <TELL "Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, das Übungsblei einzusetzen, keine Aufnahme." CR>)
        (<AND <VERB? PUT> <EQUAL? ,PRSI ,MS-RETURN-SOCKET>>
-        <COND (<NOT <EQUAL? ,PRSO ,MS-PRACTICE-LEAD>> <TELL "Die Rücksendefassung nimmt den Übungsstecker auf, keine Aufnahme oder einen anderen persönlichen Gegenstand." CR>)
-              (,MS-RETURN-LOOP <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du nimmst den Stecker wieder mit; die abgeschirmte Vorführung bleibt scharf." CR>)
-              (T <SETG MS-RETURN-LOOP T> <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du nimmst den Stecker wieder mit; die abgeschirmte Vorführung bleibt scharf." CR>)>)
+        <COND (<NOT <EQUAL? ,PRSO ,MS-PRACTICE-LEAD>> <TELL "Die Rücksendefassung nimmt das Übungsblei auf, keine Aufnahme oder einen anderen persönlichen Gegenstand." CR>)
+              (,MS-RETURN-LOOP <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du nimmst das Blei wieder mit; die abgeschirmte Schleife bleibt gespannt." CR>)
+              (T <SETG MS-RETURN-LOOP T> <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du nimmst das Blei wieder mit; die abgeschirmte Schleife bleibt gespannt." CR>)>)
        (<VERB? LISTEN> <TELL "Du hörst einen Mitnehmer, der einen Kontakt schließt und den anderen offen lässt. Mit dem eingesteckten Stecker sendet der andere Kontakt einen Prüfton an sich selbst zurück." CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-RETURN-SOCKET>> <TELL "Du lässt die Rücksendefassung an ihrem Platz. Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, den Übungsstecker einzusetzen, keine Aufnahme." CR>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-RETURN-SOCKET>> <TELL "Du lässt die Rücksendefassung an ihrem Platz. Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, das Übungsblei einzusetzen, keine Aufnahme." CR>)>>
 
 <ROUTINE MS-PARITY-GLASS-F ()
  <COND (<VERB? EXAMINE> <TELL "Das Glas hat eine blasse Linie auf der unbeleuchteten Seite. Dreht man es, lassen sich zwei Verläufe vergleichen, ohne ihre Adressen zu lesen." CR>)
@@ -439,7 +440,7 @@
        (<VERB? KNOCK>
         <COND (<NOT ,MS-RETURN-LOOP> <TELL "Die Glocke gibt einen flachen Ton. Es gibt keinen Rückweg in der Schaltung." CR>)
               (,MS-RETURN-DONE <TELL "Ein Ton geht hinaus. Der Ton, der zurückkommt, ist kürzer. Die Glocke bestätigt, dass eine Antwort die Nachricht nicht kopieren muss." CR>)
-              (T <SETG MS-RETURN-DONE T> <SCORE-UPD 5> <TELL "Ein Ton geht hinaus. Der Ton, der zurückkommt, ist kürzer. Die Glocke bestätigt, dass eine Antwort die Nachricht nicht kopieren muss." CR>)>)
+              (T <SETG MS-RETURN-DONE T> <SCORE-UPD 5> <TELL "Die Prüfglocke sendet einen Ton aus. Der zurückkommende Ton ist kürzer. Sie bestätigt, dass eine Antwort die Nachricht nicht kopieren muss." CR>)>)
        (<VERB? LISTEN> <TELL "Ein Klopfen könnte diese Glocke zum Sprechen bringen, aber nur eine funktionierende Rückschleife kann den Ton in der Ferne wiederholen lassen." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-VERIFICATION-BELL>> <TELL "Du lässt die Prüfglocke an ihrem Platz. Statt eines Klöppels hält ein Magnetstift einen schmalen Spalt über seiner Innenkante offen." CR>)>>
 
@@ -647,7 +648,7 @@
 
 <ROUTINE MS-TIMETABLE-SLEEVE-F ()
  <COND (<VERB? EXAMINE> <TELL "Die leersten Felder sind mit WARTEN markiert, nicht UNGÜLTIG. Das Museum hatte einst Disponenten ebenso wie Besucher." CR>)
-       (<VERB? READ> <TELL "»Suche die Ankunft auf der Bahnzeituhr. Lass die Wartezelle daneben leer.« Die Zeile endet, bevor ein Name gedruckt wird." CR>)
+       (<VERB? READ> <TELL "»Suche die Ankunft auf der Bahnzeituhr. Die leere Zelle daneben ist mit WARTEN markiert.« Die Zeile endet, bevor ein Name gedruckt wird." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-TIMETABLE-SLEEVE>> <TELL "Du lässt die Fahrplanhülle an ihrem Platz. Die leersten Felder sind mit WARTEN markiert, nicht UNGÜLTIG. Das Museum hatte einst Disponenten ebenso wie Besucher." CR>)>>
 
 <ROUTINE MS-PARCEL-SCALE-F ()
@@ -668,8 +669,8 @@
 <ROUTINE MS-ARRIVAL-DIAL-F ()
  <COND (<VERB? EXAMINE> <TELL "Sie beschriftet eine bestimmte Ankunft, aber nicht die Person, die sie sah. Das WARTE-Feld im Fahrplan hat absichtlich keinen Namen." CR>)
        (<VERB? TURN SPIN>
-        <COND (,MS-TRANSIT-DIAL <TELL "Du drehst die Ankunft zur abgesplitterten Markierung. Das leere Feld darunter bleibt genauso leer wie zuvor." CR>)
-              (T <SETG MS-TRANSIT-DIAL T> <TELL "Du drehst die Ankunft zur abgesplitterten Markierung. Das leere Feld darunter bleibt genauso leer wie zuvor." CR>)>)
+        <COND (,MS-TRANSIT-DIAL <TELL "Du drehst die Ankunft zur abgesplitterten Markierung. Die leere Zelle darunter bleibt genauso leer wie zuvor." CR>)
+              (T <SETG MS-TRANSIT-DIAL T> <TELL "Du drehst die Ankunft zur abgesplitterten Markierung. Die leere Zelle darunter bleibt genauso leer wie zuvor." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-ARRIVAL-DIAL>> <TELL "Du lässt die Ankunftsanzeige an ihrem Platz. Sie beschriftet eine bestimmte Ankunft, aber nicht die Person, die sie sah. Das WARTE-Feld im Fahrplan hat absichtlich keinen Namen." CR>)>>
 
 <ROUTINE MS-DELAY-TICKET-F ()
@@ -738,8 +739,8 @@
 <ROUTINE MS-SIGHT-SHUTTER-F ()
  <COND (<VERB? EXAMINE> <TELL "Ein Schrägschnitt ermöglicht es dir, in die leere Nebenlinie hinunterzusehen, nicht auf die Gesichter im gegenüberliegenden Gebäude." CR>)
        (<VERB? OPEN>
-        <COND (,MS-ROOF-SIGHT <TELL "Du öffnest sie und siehst, wie die öffentliche Linie einer dunklen Route weicht, die du hättest gehen können, ohne gesehen zu werden." CR>)
-              (T <SETG MS-ROOF-SIGHT T> <FSET ,MS-SIGHT-SHUTTER ,OPENBIT> <TELL "Du öffnest sie und siehst, wie die öffentliche Linie einer dunklen Route weicht, die du hättest gehen können, ohne gesehen zu werden." CR>)>)
+        <COND (,MS-ROOF-SIGHT <TELL "Du öffnest die Blende und siehst die Nebenstrecke darunter – eine dunkle Route, die du hättest gehen können, ohne gesehen zu werden." CR>)
+              (T <SETG MS-ROOF-SIGHT T> <FSET ,MS-SIGHT-SHUTTER ,OPENBIT> <TELL "Du öffnest die Blende und siehst die Nebenstrecke darunter – eine dunkle Route, die du hättest gehen können, ohne gesehen zu werden." CR>)>)
        (<VERB? CLOSE> <FCLEAR ,MS-SIGHT-SHUTTER ,OPENBIT> <SETG MS-ROOF-SIGHT <>> <TELL "Der Schrägschnitt verschwindet; du kannst die Nebenlinie nicht durch eine geschlossene Blende prüfen." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-SIGHT-SHUTTER>> <TELL "Du lässt die Sichtblende an ihrem Platz. Ein Schrägschnitt ermöglicht es dir, in die leere Nebenlinie hinunterzusehen, nicht auf die Gesichter im gegenüberliegenden Gebäude." CR>)>>
 
@@ -773,7 +774,7 @@
        (<VERB? LOWER>
         <COND (<NOT <AND ,MS-ROOF-DIM ,MS-ROOF-SIGHT>> <TELL "Die Flagge bleibt hochgezogen. Die Nebenlinie ist verborgen und das Licht von der Kappe erreicht noch die fernen Stufen." CR>)
               (,MS-ROOF-DONE <TELL "Auf der dunklen Seite des Dachs bleibt die alte Sichtlinie offen. Eine Person kann warten, ohne beobachtet zu werden." CR>)
-              (T <SETG MS-ROOF-DONE T> <SCORE-UPD 5> <TELL "Die Wachflagge gleitet außer Sicht. Jeder, der wartete, ohne dass die Stadt es wissen sollte, kann ein wenig länger bleiben." CR>)>)
+              (T <SETG MS-ROOF-DONE T> <SCORE-UPD 5> <TELL "Die Wachfahne gleitet außer Sicht. Jeder, der wartete, ohne dass die Stadt es wissen sollte, kann ein wenig länger bleiben." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-WATCH-FLAG>> <TELL "Du lässt die Wachflagge an ihrem Platz. Sie zu senken beendet die Wache, ohne Aufmerksamkeit zu erregen. Die Nebenlinie ist noch nicht sichtbar und die Lampe ist noch hell." CR>)>>
 
 <ROUTINE MS-PAINTED-BASELINE-F ()
@@ -822,7 +823,7 @@
         <CHOICE "museum.annex.1.5.east" "Nach Osten zum Steckerlager" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.5.south" "Nach Süden zum Korkgang" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-LEAD-LOCKER>
-        <COND (<OR <HELD? ,MS-PRACTICE-LEAD> <IN? ,MS-PRACTICE-LEAD ,HERE>> <CHOICE "museum.annex.1.6.inspect" "Übungsstecker untersuchen" "untersuche Übungsstecker" ,CHOICE-INVESTIGATE 76> <CHOICE "museum.annex.1.6.try" "Übungsstecker abreiben" "reibe Übungsstecker" ,CHOICE-INTERACT 73> <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <CHOICE "museum.annex.1.6.take" "Übungsstecker mitnehmen" "nimm Übungsstecker" ,CHOICE-PROGRESS 96>)>)>
+        <COND (<OR <HELD? ,MS-PRACTICE-LEAD> <IN? ,MS-PRACTICE-LEAD ,HERE>> <CHOICE "museum.annex.1.6.inspect" "Übungsblei untersuchen" "untersuche Übungsblei" ,CHOICE-INVESTIGATE 76> <CHOICE "museum.annex.1.6.try" "Übungsblei abreiben" "reibe Übungsblei" ,CHOICE-INTERACT 73> <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <CHOICE "museum.annex.1.6.take" "Übungsblei mitnehmen" "nimm Übungsblei" ,CHOICE-PROGRESS 96>)>)>
         <CHOICE "museum.annex.1.6.north" "Nach Norden zur Inspektionsbank" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.6.west" "Nach Westen zur Siegelkabine" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.6.east" "Nach Osten zur Schaltbucht" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
@@ -830,7 +831,7 @@
        (<EQUAL? ,HERE ,MS-CIRCUIT-BAY>
         <CHOICE "museum.annex.1.7.inspect" "Rücksendefassung untersuchen" "untersuche Rücksendefassung" ,CHOICE-INVESTIGATE 76>
         <CHOICE "museum.annex.1.7.try" "Rücksendefassung abhören" "höre Rücksendefassung" ,CHOICE-INTERACT 73>
-        <COND (<AND <HELD? ,MS-PRACTICE-LEAD> <NOT ,MS-RETURN-LOOP>> <CHOICE "museum.annex.1.7.return-loop" "Übungsstecker in Rücksendefassung stecken" "stecke Übungsstecker in Rücksendefassung" ,CHOICE-PROGRESS 94>)>
+        <COND (<AND <HELD? ,MS-PRACTICE-LEAD> <NOT ,MS-RETURN-LOOP>> <CHOICE "museum.annex.1.7.return-loop" "Übungsblei in Rücklaufbuchse stecken" "stecke Übungsblei in Rücklaufbuchse" ,CHOICE-PROGRESS 94>)>
         <CHOICE "museum.annex.1.7.north" "Nach Norden zum Registraturkäfig" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.7.west" "Nach Westen zum Steckerlager" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.7.east" "Nach Osten zur Vergleichszelle" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
@@ -983,188 +984,188 @@
         <CHOICE "museum.annex.3.11.north" "Nach Norden zum Besuchergeländer" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <COND (,MS-DOME-DONE <CHOICE "museum.annex.3.11.up" "Nach oben zum Himmelshof" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
        (<EQUAL? ,HERE ,MS-WORKERS-GATE>
-        <CHOICE "museum.annex.4.1.inspect" "Examine the enamel badge" "examine enamel badge" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.1.try" "Read the enamel badge" "read enamel badge" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.4.1.north" "Go north to Cutting Shelf" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.1.west" "Go west to Tuning Corner" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.1.south" "Go south to Dead Letters" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.1.inspect" "Emailleabzeichen untersuchen" "untersuche Emailleabzeichen" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.1.try" "Emailleabzeichen lesen" "lies Emailleabzeichen" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.4.1.north" "Nach Norden zum Schneidregal" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.1.west" "Nach Westen zur Abstimmecke" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.1.south" "Nach Süden zur Unzustellbaren Post" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-CUTTING-SHELF>
-        <CHOICE "museum.annex.4.2.inspect" "Examine the cutting jig" "examine cutting jig" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.2.try" "Push the cutting jig" "push cutting jig" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.4.2.south" "Go south to Worker's Gate" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.2.north" "Go north to Perforation Bridge" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.2.west" "Go west to Finisher's Shop" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.2.inspect" "Schneidlehre untersuchen" "untersuche Schneidlehre" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.2.try" "Schneidlehre drücken" "drücke Schneidlehre" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.4.2.south" "Nach Süden zum Arbeitertor" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.2.north" "Nach Norden zur Lochstanzbrücke" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.2.west" "Nach Westen zum Fertigungsraum" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-TUNING-CORNER>
-        <CHOICE "museum.annex.4.3.inspect" "Examine the tuning fork" "examine tuning fork" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.3.try" "Listen to the tuning fork" "listen to tuning fork" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.4.3.east" "Go east to Worker's Gate" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.3.north" "Go north to Finisher's Shop" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.3.inspect" "Stimmgabel untersuchen" "untersuche Stimmgabel" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.3.try" "Stimmgabel abhören" "höre Stimmgabel" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.4.3.east" "Nach Osten zum Arbeitertor" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.3.north" "Nach Norden zum Fertigungsraum" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-PERFORATION-BRIDGE>
-        <CHOICE "museum.annex.4.4.inspect" "Examine the perforation screen" "examine perforation screen" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.4.try" "Read the perforation screen" "read perforation screen" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.4.4.south" "Go south to Cutting Shelf" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.4.west" "Go west to Pattern Well" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.4.inspect" "Lochschablone untersuchen" "untersuche Lochschablone" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.4.try" "Lochschablone lesen" "lies Lochschablone" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.4.4.south" "Nach Süden zum Schneidregal" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.4.west" "Nach Westen zum Musterschacht" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-FINISHERS-SHOP>
-        <COND (<OR <HELD? ,MS-HAND-PRISM> <IN? ,MS-HAND-PRISM ,HERE>> <CHOICE "museum.annex.4.5.inspect" "Examine the hand prism" "examine hand prism" ,CHOICE-INVESTIGATE 76> <CHOICE "museum.annex.4.5.try" "Turn the hand prism" "turn hand prism" ,CHOICE-INTERACT 73> <COND (<IN? ,MS-HAND-PRISM ,HERE> <CHOICE "museum.annex.4.5.take" "Carry the hand prism" "take hand prism" ,CHOICE-PROGRESS 96>)>)>
-        <CHOICE "museum.annex.4.5.east" "Go east to Cutting Shelf" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.5.south" "Go south to Tuning Corner" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.5.north" "Go north to Pattern Well" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.5.west" "Go west to Practice Loft" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <COND (<OR <HELD? ,MS-HAND-PRISM> <IN? ,MS-HAND-PRISM ,HERE>> <CHOICE "museum.annex.4.5.inspect" "Handprisma untersuchen" "untersuche Handprisma" ,CHOICE-INVESTIGATE 76> <CHOICE "museum.annex.4.5.try" "Handprisma drehen" "drehe Handprisma" ,CHOICE-INTERACT 73> <COND (<IN? ,MS-HAND-PRISM ,HERE> <CHOICE "museum.annex.4.5.take" "Handprisma mitnehmen" "nimm Handprisma" ,CHOICE-PROGRESS 96>)>)>
+        <CHOICE "museum.annex.4.5.east" "Nach Osten zum Schneidregal" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.5.south" "Nach Süden zur Abstimmecke" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.5.north" "Nach Norden zum Musterschacht" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.5.west" "Nach Westen zum Übungsboden" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-PATTERN-WELL>
-        <CHOICE "museum.annex.4.6.inspect" "Examine the prism holder" "examine prism holder" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.6.try" "Touch the prism holder" "touch prism holder" ,CHOICE-INTERACT 73>
-        <COND (<AND <HELD? ,MS-HAND-PRISM> <NOT ,MS-SHOP-GLASS>> <CHOICE "museum.annex.4.6.shop-glass" "Put hand prism in prism holder" "put hand prism in prism holder" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.4.6.east" "Go east to Perforation Bridge" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.6.south" "Go south to Finisher's Shop" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.6.north" "Go north to Token Shelf" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.6.west" "Go west to Worker's Landing" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.6.inspect" "Prismenhalter untersuchen" "untersuche Prismenhalter" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.6.try" "Prismenhalter berühren" "berühre Prismenhalter" ,CHOICE-INTERACT 73>
+        <COND (<AND <HELD? ,MS-HAND-PRISM> <NOT ,MS-SHOP-GLASS>> <CHOICE "museum.annex.4.6.shop-glass" "Handprisma in Prismenhalter legen" "lege Handprisma in Prismenhalter" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "museum.annex.4.6.east" "Nach Osten zur Lochstanzbrücke" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.6.south" "Nach Süden zum Fertigungsraum" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.6.north" "Nach Norden zum Markenregal" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.6.west" "Nach Westen zum Arbeiterpodest" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-PRACTICE-LOFT>
-        <CHOICE "museum.annex.4.7.inspect" "Examine the training card" "examine training card" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.7.try" "Read the training card" "read training card" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.4.7.east" "Go east to Finisher's Shop" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.7.north" "Go north to Worker's Landing" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.7.inspect" "Übungskarte untersuchen" "untersuche Übungskarte" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.7.try" "Übungskarte lesen" "lies Übungskarte" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.4.7.east" "Nach Osten zum Fertigungsraum" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.7.north" "Nach Norden zum Arbeiterpodest" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-TOKEN-SHELF>
-        <CHOICE "museum.annex.4.8.inspect" "Examine the carbon pad" "examine carbon pad" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.8.try" "Look under the carbon pad" "look under carbon pad" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.4.8.south" "Go south to Pattern Well" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.8.west" "Go west to Output Table" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.8.inspect" "Kohlepapier untersuchen" "untersuche Kohlepapier" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.8.try" "Unter Kohlepapier schauen" "sieh unter Kohlepapier" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.4.8.south" "Nach Süden zum Musterschacht" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.8.west" "Nach Westen zum Ausgabetisch" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-WORKERS-LANDING>
-        <CHOICE "museum.annex.4.9.inspect" "Examine the nameplate tray" "examine nameplate tray" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.9.try" "Search the nameplate tray" "search nameplate tray" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.4.9.east" "Go east to Pattern Well" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.9.south" "Go south to Practice Loft" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.9.north" "Go north to Output Table" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.9.inspect" "Namenschildablage untersuchen" "untersuche Namenschildablage" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.9.try" "Namenschildablage durchsuchen" "durchsuche Namenschildablage" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.4.9.east" "Nach Osten zum Musterschacht" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.9.south" "Nach Süden zum Übungsboden" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.9.north" "Nach Norden zum Ausgabetisch" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-OUTPUT-TABLE>
-        <CHOICE "museum.annex.4.10.inspect" "Examine the release catch" "examine release catch" ,CHOICE-INVESTIGATE 76>
-        <COND (<AND ,MS-SHOP-GLASS <NOT ,MS-SHOP-DONE>> <CHOICE "museum.annex.4.10.shop-done" "Pull release catch" "pull release catch" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.4.10.east" "Go east to Token Shelf" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.10.south" "Go south to Worker's Landing" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.4.10.west" "Go west to Grey Stairs" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.4.10.inspect" "Auslösehaken untersuchen" "untersuche Auslösehaken" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND ,MS-SHOP-GLASS <NOT ,MS-SHOP-DONE>> <CHOICE "museum.annex.4.10.shop-done" "Auslösehaken ziehen" "ziehe Auslösehaken" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "museum.annex.4.10.east" "Nach Osten zum Markenregal" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.10.south" "Nach Süden zum Arbeiterpodest" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.4.10.west" "Nach Westen zur Grauen Treppe" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-GREY-STAIRS>
-        <CHOICE "museum.annex.4.11.inspect" "Examine the work apron" "examine work apron" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.4.11.try" "Rub the work apron" "rub work apron" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.4.11.east" "Go east to Output Table" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <COND (,MS-RETURN-DONE <CHOICE "museum.annex.4.11.down" "Go down to Clerk's Balcony" "down" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+        <CHOICE "museum.annex.4.11.inspect" "Arbeitsschürze untersuchen" "untersuche Arbeitsschürze" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.4.11.try" "Arbeitsschürze abreiben" "reibe Arbeitsschürze" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.4.11.east" "Nach Osten zum Ausgabetisch" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,MS-RETURN-DONE <CHOICE "museum.annex.4.11.down" "Nach unten zum Schreiberbalkon" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
        (<EQUAL? ,HERE ,MS-NIGHT-ENTRANCE>
-        <CHOICE "museum.annex.5.1.inspect" "Examine the timetable sleeve" "examine timetable sleeve" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.1.try" "Read the timetable sleeve" "read timetable sleeve" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.1.east" "Go east to Parcel Walk" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.1.north" "Go north to Admissions" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.1.inspect" "Fahrplanhülle untersuchen" "untersuche Fahrplanhülle" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.1.try" "Fahrplanhülle lesen" "lies Fahrplanhülle" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.1.east" "Nach Osten zum Paketgang" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.1.north" "Nach Norden zur Kassenhalle" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-PARCEL-WALK>
-        <CHOICE "museum.annex.5.2.inspect" "Examine the parcel scale" "examine parcel scale" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.2.try" "Press the parcel scale" "press parcel scale" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.2.west" "Go west to Night Entrance" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.2.east" "Go east to Sorting Steps" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.2.south" "Go south to Waiting Room" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.2.inspect" "Paketwaage untersuchen" "untersuche Paketwaage" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.2.try" "Paketwaage drücken" "drücke Paketwaage" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.2.west" "Nach Westen zum Nachteingang" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.2.east" "Nach Osten zu den Sortierstufen" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.2.south" "Nach Süden zum Warteraum" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-SORTING-STEPS>
-        <CHOICE "museum.annex.5.3.inspect" "Examine the sorting tray" "examine sorting tray" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.3.try" "Search the sorting tray" "search sorting tray" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.3.west" "Go west to Parcel Walk" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.3.south" "Go south to Coach Alcove" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.3.inspect" "Sortierschale untersuchen" "untersuche Sortierschale" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.3.try" "Sortierschale durchsuchen" "durchsuche Sortierschale" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.3.west" "Nach Westen zum Paketgang" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.3.south" "Nach Süden zur Waggonnische" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-COACH-ALCOVE>
-        <CHOICE "museum.annex.5.4.inspect" "Examine the window shade" "examine window shade" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.4.try" "Lower the window shade" "lower window shade" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.4.north" "Go north to Sorting Steps" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.4.east" "Go east to Transit Clock" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.4.south" "Go south to Quiet Crossing" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.4.inspect" "Fensterrollo untersuchen" "untersuche Fensterrollo" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.4.try" "Fensterrollo herunterlassen" "senke Fensterrollo" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.4.north" "Nach Norden zu den Sortierstufen" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.4.east" "Nach Osten zur Bahnzeituhr" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.4.south" "Nach Süden zum Stillen Übergang" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-TRANSIT-CLOCK>
-        <CHOICE "museum.annex.5.5.inspect" "Examine the arrival dial" "examine arrival dial" ,CHOICE-INVESTIGATE 76>
-        <COND (<AND T <NOT ,MS-TRANSIT-DIAL>> <CHOICE "museum.annex.5.5.transit-dial" "Turn arrival dial" "turn arrival dial" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.5.5.west" "Go west to Coach Alcove" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.5.south" "Go south to Late Desk" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.5.inspect" "Ankunftsanzeige untersuchen" "untersuche Ankunftsanzeige" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND T <NOT ,MS-TRANSIT-DIAL>> <CHOICE "museum.annex.5.5.transit-dial" "Ankunftsanzeige drehen" "drehe Ankunftsanzeige" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "museum.annex.5.5.west" "Nach Westen zur Waggonnische" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.5.south" "Nach Süden zum Nachtschalter" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-LATE-DESK>
-        <CHOICE "museum.annex.5.6.inspect" "Examine the delay ticket" "examine delay ticket" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.6.try" "Read the delay ticket" "read delay ticket" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.6.north" "Go north to Transit Clock" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.6.west" "Go west to Quiet Crossing" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.6.inspect" "Verzögerungszettel untersuchen" "untersuche Verzögerungszettel" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.6.try" "Verzögerungszettel lesen" "lies Verzögerungszettel" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.6.north" "Nach Norden zur Bahnzeituhr" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.6.west" "Nach Westen zum Stillen Übergang" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-QUIET-CROSSING>
-        <CHOICE "museum.annex.5.7.inspect" "Examine the crossing mat" "examine crossing mat" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.7.try" "Rub the crossing mat" "rub crossing mat" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.7.east" "Go east to Late Desk" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.7.north" "Go north to Coach Alcove" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.7.west" "Go west to Hall of Places" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.7.inspect" "Übergangsläufer untersuchen" "untersuche Übergangsläufer" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.7.try" "Übergangsläufer abreiben" "reibe Übergangsläufer" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.7.east" "Nach Osten zum Nachtschalter" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.7.north" "Nach Norden zur Waggonnische" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.7.west" "Nach Westen zur Halle der Orte" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-HALL-OF-PLACES>
-        <CHOICE "museum.annex.5.8.inspect" "Examine the route map" "examine route map" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.8.try" "Read the route map" "read route map" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.8.east" "Go east to Quiet Crossing" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.8.north" "Go north to Waiting Room" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.8.west" "Go west to Off-duty Room" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.8.inspect" "Streckenplan untersuchen" "untersuche Streckenplan" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.8.try" "Streckenplan lesen" "lies Streckenplan" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.8.east" "Nach Osten zum Stillen Übergang" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.8.north" "Nach Norden zum Warteraum" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.8.west" "Nach Westen zum Ruheraum" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-WAITING-ROOM>
-        <CHOICE "museum.annex.5.9.inspect" "Examine the seat catch" "examine seat catch" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.9.try" "Raise the seat catch" "raise seat catch" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.9.south" "Go south to Hall of Places" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.9.west" "Go west to Last Platform" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.9.north" "Go north to Parcel Walk" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.9.inspect" "Sitzhalter untersuchen" "untersuche Sitzhalter" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.9.try" "Sitzhalter hochstellen" "hebe Sitzhalter" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.9.south" "Nach Süden zur Halle der Orte" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.9.west" "Nach Westen zum Letzten Bahnsteig" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.9.north" "Nach Norden zum Paketgang" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-LAST-PLATFORM>
-        <CHOICE "museum.annex.5.10.inspect" "Examine the dispatch shutter" "examine dispatch shutter" ,CHOICE-INVESTIGATE 76>
-        <COND (<AND ,MS-TRANSIT-DIAL <NOT ,MS-TRANSIT-DONE>> <CHOICE "museum.annex.5.10.transit-done" "Open dispatch shutter" "open dispatch shutter" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.5.10.east" "Go east to Waiting Room" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.10.south" "Go south to Off-duty Room" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.5.10.inspect" "Absendeklappe untersuchen" "untersuche Absendeklappe" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND ,MS-TRANSIT-DIAL <NOT ,MS-TRANSIT-DONE>> <CHOICE "museum.annex.5.10.transit-done" "Absendeklappe öffnen" "öffne Absendeklappe" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "museum.annex.5.10.east" "Nach Osten zum Warteraum" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.10.south" "Nach Süden zum Ruheraum" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-OFF-DUTY-ROOM>
-        <CHOICE "museum.annex.5.11.inspect" "Examine the staff mug" "examine staff mug" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.5.11.try" "Smell the staff mug" "smell staff mug" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.5.11.north" "Go north to Last Platform" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.5.11.east" "Go east to Hall of Places" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <COND (,MS-STORE-DONE <CHOICE "museum.annex.5.11.down" "Go down to Cold Store" "down" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+        <CHOICE "museum.annex.5.11.inspect" "Personalbecher untersuchen" "untersuche Personalbecher" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.5.11.try" "Personalbecher riechen" "rieche Personalbecher" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.5.11.north" "Nach Norden zum Letzten Bahnsteig" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.5.11.east" "Nach Osten zur Halle der Orte" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,MS-STORE-DONE <CHOICE "museum.annex.5.11.down" "Nach unten zum Kühllager" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
        (<EQUAL? ,HERE ,MS-NIGHT-STAIR>
-        <CHOICE "museum.annex.6.1.inspect" "Examine the night rail" "examine night rail" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.6.1.try" "Touch the night rail" "touch night rail" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.6.1.south" "Go south to Lamp Nook" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.1.east" "Go east to Quiet Hall" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.1.inspect" "Nachtgeländer untersuchen" "untersuche Nachtgeländer" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.6.1.try" "Nachtgeländer berühren" "berühre Nachtgeländer" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.6.1.south" "Nach Süden zur Lampennische" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.1.east" "Nach Osten zum Saal der Stille" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-LAMP-NOOK>
-        <CHOICE "museum.annex.6.2.inspect" "Examine the lamp hood" "examine lamp hood" ,CHOICE-INVESTIGATE 76>
-        <COND (<AND T <NOT ,MS-ROOF-DIM>> <CHOICE "museum.annex.6.2.roof-dim" "Close lamp hood" "close lamp hood" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.6.2.north" "Go north to Night Stair" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.2.east" "Go east to Roof Cell" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.2.south" "Go south to Cable Rest" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.2.inspect" "Lampenkappe untersuchen" "untersuche Lampenkappe" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND T <NOT ,MS-ROOF-DIM>> <CHOICE "museum.annex.6.2.roof-dim" "Lampenkappe schließen" "schließe Lampenkappe" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "museum.annex.6.2.north" "Nach Norden zur Nachttreppe" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.2.east" "Nach Osten zur Dachzelle" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.2.south" "Nach Süden zum Kabelhalter" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-ROOF-CELL>
-        <CHOICE "museum.annex.6.3.inspect" "Examine the weather glass" "examine weather glass" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.6.3.try" "Rub the weather glass" "rub weather glass" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.6.3.west" "Go west to Lamp Nook" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.3.east" "Go east to Sideline Walk" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.3.inspect" "Wetterbarometer untersuchen" "untersuche Wetterbarometer" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.6.3.try" "Wetterbarometer abreiben" "reibe Wetterbarometer" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.6.3.west" "Nach Westen zur Lampennische" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.3.east" "Nach Osten zum Nebenliniengang" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-SIDELINE-WALK>
-        <CHOICE "museum.annex.6.4.inspect" "Examine the sight shutter" "examine sight shutter" ,CHOICE-INVESTIGATE 76>
-        <COND (<AND T <NOT ,MS-ROOF-SIGHT>> <CHOICE "museum.annex.6.4.roof-sight" "Open sight shutter" "open sight shutter" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.6.4.west" "Go west to Roof Cell" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.4.south" "Go south to Rooftop Bowl" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.4.inspect" "Sichtblende untersuchen" "untersuche Sichtblende" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND T <NOT ,MS-ROOF-SIGHT>> <CHOICE "museum.annex.6.4.roof-sight" "Sichtblende öffnen" "öffne Sichtblende" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "museum.annex.6.4.west" "Nach Westen zur Dachzelle" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.4.south" "Nach Süden zum Dachbecken" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-ROOFTOP-BOWL>
-        <CHOICE "museum.annex.6.5.inspect" "Examine the copper catch" "examine copper catch" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.6.5.try" "Listen to the copper catch" "listen to copper catch" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.6.5.north" "Go north to Sideline Walk" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.5.west" "Go west to Unsent Window" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.5.south" "Go south to Watchman's Turn" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.5.inspect" "Kupferauffangschale untersuchen" "untersuche Kupferauffangschale" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.6.5.try" "Kupferauffangschale abhören" "höre Kupferauffangschale" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.6.5.north" "Nach Norden zum Nebenliniengang" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.5.west" "Nach Westen zum Ungesendeten Fenster" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.5.south" "Nach Süden zum Wächtergang" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-UNSENT-WINDOW>
-        <CHOICE "museum.annex.6.6.inspect" "Examine the window blank" "examine window blank" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.6.6.try" "Push the window blank" "push window blank" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.6.6.east" "Go east to Rooftop Bowl" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.6.west" "Go west to Cable Rest" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.6.inspect" "Fenstereinsatz untersuchen" "untersuche Fenstereinsatz" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.6.6.try" "Fenstereinsatz drücken" "drücke Fenstereinsatz" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.6.6.east" "Nach Osten zum Dachbecken" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.6.west" "Nach Westen zum Kabelhalter" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-CABLE-REST>
-        <CHOICE "museum.annex.6.7.inspect" "Examine the dummy plug" "examine dummy plug" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.6.7.try" "Pull the dummy plug" "pull dummy plug" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.6.7.east" "Go east to Unsent Window" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.7.north" "Go north to Lamp Nook" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.7.south" "Go south to Cold Roof" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.7.inspect" "Blindstecker untersuchen" "untersuche Blindstecker" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.6.7.try" "Blindstecker herausziehen" "ziehe Blindstecker" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.6.7.east" "Nach Osten zum Ungesendeten Fenster" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.7.north" "Nach Norden zur Lampennische" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.7.south" "Nach Süden zum Kalten Dach" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-COLD-ROOF>
-        <CHOICE "museum.annex.6.8.inspect" "Examine the roof brace" "examine roof brace" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.6.8.try" "Knock on the roof brace" "knock on roof brace" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.6.8.north" "Go north to Cable Rest" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.8.east" "Go east to Watchkeeper's Seat" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.8.inspect" "Dachstrebe untersuchen" "untersuche Dachstrebe" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.6.8.try" "An Dachstrebe klopfen" "klopfe Dachstrebe" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.6.8.north" "Nach Norden zum Kabelhalter" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.8.east" "Nach Osten zum Wächtersitz" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-WATCHKEEPERS-SEAT>
-        <CHOICE "museum.annex.6.9.inspect" "Examine the slotted journal" "examine slotted journal" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.6.9.try" "Read the slotted journal" "read slotted journal" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.6.9.west" "Go west to Cold Roof" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.9.east" "Go east to Watchman's Turn" "east" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.9.inspect" "Schlitzlogbuch untersuchen" "untersuche Schlitzlogbuch" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.6.9.try" "Schlitzlogbuch lesen" "lies Schlitzlogbuch" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.6.9.west" "Nach Westen zum Kalten Dach" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.9.east" "Nach Osten zum Wächtergang" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-WATCHMANS-TURN>
-        <CHOICE "museum.annex.6.10.inspect" "Examine the watch flag" "examine watch flag" ,CHOICE-INVESTIGATE 76>
-        <COND (<AND <AND ,MS-ROOF-DIM ,MS-ROOF-SIGHT> <NOT ,MS-ROOF-DONE>> <CHOICE "museum.annex.6.10.roof-done" "Lower watch flag" "lower watch flag" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.6.10.west" "Go west to Watchkeeper's Seat" "west" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.10.north" "Go north to Rooftop Bowl" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "museum.annex.6.10.south" "Go south to Sky Court" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "museum.annex.6.10.inspect" "Wachflagge untersuchen" "untersuche Wachflagge" ,CHOICE-INVESTIGATE 76>
+        <COND (<AND <AND ,MS-ROOF-DIM ,MS-ROOF-SIGHT> <NOT ,MS-ROOF-DONE>> <CHOICE "museum.annex.6.10.roof-done" "Wachflagge senken" "senke Wachflagge" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "museum.annex.6.10.west" "Nach Westen zum Wächtersitz" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.10.north" "Nach Norden zum Dachbecken" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.6.10.south" "Nach Süden zum Himmelshof" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-SKY-COURT>
-        <CHOICE "museum.annex.6.11.inspect" "Examine the painted baseline" "examine painted baseline" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.6.11.try" "Rub the painted baseline" "rub painted baseline" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.6.11.north" "Go north to Watchman's Turn" "north" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <COND (,MS-DOME-DONE <CHOICE "museum.annex.6.11.down" "Go down to Far Dais" "down" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)>>
+        <CHOICE "museum.annex.6.11.inspect" "Markierungslinie untersuchen" "untersuche Markierungslinie" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.6.11.try" "Markierungslinie abreiben" "reibe Markierungslinie" ,CHOICE-INTERACT 73>
+        <CHOICE "museum.annex.6.11.north" "Nach Norden zum Wächtergang" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <COND (,MS-DOME-DONE <CHOICE "museum.annex.6.11.down" "Nach unten zum Hinteren Podium" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)>>
 
 <ROUTINE MS-DISTRICT-LISTEN ()
  <COND
@@ -1174,7 +1175,7 @@
        (<EQUAL? ,HERE ,MS-BLIND-HORN> <PERFORM ,V?LISTEN ,MS-MUTED-HORN>)
        (<EQUAL? ,HERE ,MS-TUNING-CORNER> <PERFORM ,V?LISTEN ,MS-TUNING-FORK>)
        (<EQUAL? ,HERE ,MS-ROOFTOP-BOWL> <PERFORM ,V?LISTEN ,MS-COPPER-CATCH>)
-       (T <TELL "Nothing here is on the public feed. You can hear only the room you are in." CR>)>>
+       (T <TELL "Hier ist nichts an die öffentliche Einspeisung angeschlossen. Du kannst nur den Raum hören, in dem du dich befindest." CR>)>>
 
 ;"Reader actions."
 
@@ -1227,111 +1228,111 @@
 
 <ROUTINE MS-MIRA-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Mira draws her thumbnail along the tape until it curls. She can explain the loan or the slip without putting the tape down." CR>
+        <TELL "Mira fährt mit dem Daumennagel über das Klebeband, bis es sich wellt. Sie kann das Leihstück oder den Zettel erklären, ohne das Band abzulegen." CR>
         <COND (<AND <HELD? ,MESSAGE-SPOOL> <NOT ,MS-MIRA-BENCH>>
-               <TELL "The scraper stops for a moment when she sees the wooden spool in your hand. Then it goes on." CR>)>)
+               <TELL "Der Schaber hält einen Moment inne, als sie die Holzspule in deiner Hand sieht. Dann geht es weiter." CR>)>)
        (<AND <VERB? SHOW> <EQUAL? ,PRSI ,MS-MIRA>>
         <COND (<NOT <EQUAL? ,PRSO ,MESSAGE-SPOOL>>
-               <TELL "Mira keeps one finger on the tape she is lifting. “If it's not the last spool, leave it where it belongs. I’m trying to get one table empty before they come for it.”" CR>)
+               <TELL "Mira hält einen Finger auf dem Band, das sie anhebt. »Wenn es nicht die letzte Spule ist, lass sie dort, wo sie hingehört. Ich versuche, einen Tisch leer zu räumen, bevor sie ihn abholen.«" CR>)
               (,MS-MIRA-BENCH
-               <TELL "“I remember the fold,” Mira says. “I didn't say I remembered who made it.” She folds her own scrap of tape so none of the sticky side shows." CR>)
+               <TELL "»Ich erinnere mich an die Faltung«, sagt Mira. »Ich habe nicht gesagt, dass ich weiß, wer sie gemacht hat.« Sie faltet ihr eigenes Stück Klebeband so, dass die klebrige Seite nicht zu sehen ist." CR>)
               (T <SETG MS-MIRA-BENCH T> <SCORE-UPD 5>
-                 <TELL "Mira puts down her scraper and looks at the folded end without touching it. “My sister used to fold our tickets like that. Then she'd sit in the Quiet Hall with her hands flat on the bench, so I wouldn't think she was waiting for me to say something.” Mira puts her own hand flat on the table. “I kept getting up to fetch a glass of water.” She takes up her scraper again. “Don't ask me if this one was hers. I only know the fold.”" CR>)>)
+                 <TELL "Mira legt den Schaber nieder und betrachtet das gefaltete Ende, ohne es zu berühren. »Meine Schwester hat unsere Eintrittskarten immer so gefaltet. Dann saß sie im Saal der Stille mit flach auf der Bank gelegten Händen, damit ich nicht dachte, sie wartete darauf, dass ich etwas sage.« Mira legt ihre eigene Hand flach auf den Tisch. »Ich stand immer wieder auf, um ein Glas Wasser zu holen.« Sie nimmt den Schaber wieder auf. »Frag mich nicht, ob diese hier von ihr war. Ich kenne nur die Faltung.«" CR>)>)
        (<VERB? HELLO>
-        <TELL "“Evening.” She pulls the last bit of tape up with both thumbs. “Sorry. It had forty years to get good at sticking.”" CR>)
+        <TELL "»Guten Abend.« Sie zieht das letzte Stück Band mit beiden Daumen hoch. »Entschuldigung. Es hatte vierzig Jahre, um richtig festzukleben.«" CR>)
        (<VERB? TELL>
         <COND (<AND <EQUAL? ,PRSI ,MS-RUN-CYLINDER> <HELD? ,MS-RUN-CYLINDER>>
                <COND (,MS-TRANSFER-MARKED
-                      <TELL "Mira steadies the cylinder with a knuckle. Her finger stops where the chalk stops. “That's where you put your heel on the Quiet Hall stair. We laid the carpet around it so the person behind you could tell there was someone ahead.” She takes her hand away. “We didn't build it for silence all the way down.”" CR>)
-                     (T <TELL "Mira leaves both hands on the table. “Those lines mean something when they all meet a flat bed. Turning it in the air won't tell you much.”" CR>)>)
+                      <TELL "Mira stützt den Zylinder mit einem Knöchel. Ihr Finger hält dort an, wo die Kreide aufhört. »Da setzt du die Ferse auf der Treppe zum Saal der Stille auf. Wir haben den Teppich darum herum gelegt, damit die Person hinter dir merkte, dass jemand vor ihr war.« Sie zieht die Hand zurück. »Wir haben es nicht für vollständige Stille bis unten gebaut.«" CR>)
+                     (T <TELL "Mira lässt beide Hände auf dem Tisch. »Diese Linien bedeuten etwas, wenn sie alle auf ein flaches Bett treffen. In der Luft drehen sagt dir nicht viel.«" CR>)>)
               (<EQUAL? ,PRSI ,MS-LOAN-TOPIC ,MS-LOAN-CASE ,MS-EARCAP>
                <COND (<MS-LOAN-IN-CUSTODY?>
-                      <TELL "Mira brushes the last grey crumbs into her palm. “It's home, then. Put a date by that, not a name.” She leaves a clear space on the table for the morning packers." CR>)
-                     (T <TELL "Mira turns a scrap of tape so the sticky side won't catch your cuff. “The last loan's in the Fitting Bay. Close the case before you put it in the custody drawer. The gallery only needs to know it came back.”" CR>)>)
+                      <TELL "Mira wischt die letzten grauen Krümel in ihre Handfläche. »Dann ist es zu Hause. Schreib ein Datum dazu, keinen Namen.« Sie lässt eine freie Fläche auf dem Tisch für die Morgengruppe zurück." CR>)
+                     (T <TELL "Mira dreht ein Klebebandstückchen so, dass die klebrige Seite deinen Ärmel nicht erfasst. »Das letzte Leihstück ist in der Anpassungsbucht. Schließ das Etui, bevor du es in die Verwahrschublade legst. Die Galerie muss nur wissen, dass es zurückgekommen ist.«" CR>)>)
               (<EQUAL? ,PRSI ,MS-RETURN-SLIP>
-               <TELL "“A tick for the thing. A blank for the borrower.” Mira taps the unprinted edge with a knuckle. “An empty line can be work done properly.”" CR>)
-              (T <TELL "“Was it the loan you wanted, or the slip? I can tell you about either one.”" CR>)>)
+               <TELL "»Ein Haken für das Objekt. Ein Leerzeichen für den Entleiher.« Mira tippt mit einem Knöchel auf den unbedruckten Rand. »Eine leere Zeile kann gut geleistete Arbeit sein.«" CR>)
+              (T <TELL "»Wolltest du das Leihstück, oder den Zettel? Ich kann dir über beides Auskunft geben.«" CR>)>)
        (T <RFALSE>)>
  <RTRUE>>
 
 <ROUTINE MS-WOODEN-TABLE-F ()
  <COND (<VERB? EXAMINE SEARCH>
-        <TELL "Old tape comes away in rolls the size of pencil shavings. Where Mira has cleaned the wood, you can see a single clear space the size of a loan case." CR> <RTRUE>)
+        <TELL "Altes Klebeband löst sich in Rollen von der Größe von Bleistiftspänen. Wo Mira das Holz gesäubert hat, siehst du eine einzige freie Stelle von der Größe eines Leihkoffers." CR> <RTRUE>)
        (<VERB? LOOK-UNDER>
-        <TELL "Four empty screw holes show the table used to be fastened to the floor. They are taking it away in the morning." CR> <RTRUE>)
+        <TELL "Vier leere Schraubenlöcher zeigen, dass der Tisch einmal am Boden befestigt war. Sie holen ihn morgen früh weg." CR> <RTRUE>)
        (<VERB? RUB>
-        <TELL "You roll a fleck of old glue into a little ball. Mira catches it in her palm before it can fall." CR> <RTRUE>)>>
+        <TELL "Du rollst ein Flöckchen alten Klebstoffs zu einem kleinen Ball. Mira fängt ihn in ihrer Handfläche auf, bevor er fallen kann." CR> <RTRUE>)>>
 
 <ROUTINE MS-RETURN-SLIP-F ()
  <COND (<VERB? EXAMINE READ>
-        <TELL "CUSTODY DRAWER: FIT ONE CLOSED LOAN CASE. The drawer's weight turns the public label. The borrower has no field. The small print says not to force the lid against the wall." CR>
+        <TELL "VERWAHRSCHUBLADE: EINE GESCHLOSSENE LEIHKISTE EINLEGEN. Das Gewicht der Schublade dreht das öffentliche Schild. Der Entleiher hat kein Feld. Das Kleingedruckte besagt, den Deckel nicht gegen die Wand zu drücken." CR>
         <RTRUE>)
        (<VERB? TAKE>
-        <TELL "Mira has it clipped in place. “Leave it there for the morning packers, please.”" CR> <RTRUE>)>>
+        <TELL "Mira hat ihn festgeklemmt. »Lass ihn bitte für die Morgengruppe dort.«" CR> <RTRUE>)>>
 
 <ROUTINE MS-LOAN-CASE-F ()
  <COND (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
         <COND (<FSET? ,MS-LOAN-CASE ,OPENBIT>
-               <TELL "Blue ties hold a porcelain earcap in its wool. The lid stands open." CR>)
-              (T <TELL "The lid is shut. A single brass stud on the underside will bear against the drawer. Nothing on the outside names the borrower." CR>)>)
+               <TELL "Blaue Bänder halten eine Porzellan-Ohrmuschel in ihrer Wolle. Der Deckel steht offen." CR>)
+              (T <TELL "Der Deckel ist geschlossen. Ein einziger Messingstift an der Unterseite liegt an der Schublade an. Nichts auf der Außenseite nennt den Entleiher." CR>)>)
        (<AND <EQUAL? ,PRSI ,MS-LOAN-CASE> <VERB? PUT PUT-ON>>
-        <TELL "The wool is already cut for one earcap. There is no room to tuck another exhibit in without pulling its ties." CR>)
+        <TELL "Die Wolle ist bereits für eine Ohrmuschel zugeschnitten. Es ist kein Platz, ein weiteres Exponat einzulegen, ohne die Bänder zu lösen." CR>)
        (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? TAKE> <MS-LOAN-IN-CUSTODY?>>
         <COND (<ITAKE>
-               <TELL "You lift the loan case clear. Behind the wall a light spring ticks as the public label turns back." CR>)
+               <TELL "Du hebst die Leihkiste heraus. Hinter der Wand tickt eine leichte Feder, während das öffentliche Schild zurückdreht." CR>)
               (T <RTRUE>)>)
        (T <RFALSE>)>
  <RTRUE>>
 
 <ROUTINE MS-EARCAP-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "The rim has a shallow crescent where it was held against an ear. The porcelain underneath is still cold enough to take the mark of your breath." CR>)
+        <TELL "Der Rand hat eine flache Mondsichel, wo sie gegen ein Ohr gehalten wurde. Das Porzellan darunter ist noch kalt genug, um den Abdruck deines Atems anzunehmen." CR>)
        (<VERB? TOUCH RUB>
-        <TELL "The blue ties are soft at the folds. Someone has taken this apart often enough to know exactly how to put it back." CR>)
+        <TELL "Die blauen Bänder sind an den Falten weich. Jemand hat dies oft genug auseinandergenommen, um genau zu wissen, wie es wieder zusammengesetzt wird." CR>)
        (<VERB? TAKE>
-        <TELL "The ties won't come away without cutting them. You can take the whole case without disturbing what somebody entrusted to it." CR>)
+        <TELL "Die Bänder lassen sich nicht ohne Schneiden lösen. Du kannst das ganze Etui nehmen, ohne das zu stören, was jemand ihm anvertraut hat." CR>)
        (T <RFALSE>)>
  <RTRUE>>
 
 <ROUTINE MS-CUSTODY-CONT ()
  <COND (<AND <EQUAL? ,PRSO ,MS-LOAN-CASE> <VERB? OPEN>>
-        <TELL "The wall leaves no room for the lid to swing." CR>
+        <TELL "Die Wand lässt keinen Platz für den Deckel zum Aufklappen." CR>
         <RTRUE>)>>
 
 <ROUTINE MS-CUSTODY-DRAWER-F ()
  <COND (<AND <EQUAL? ,PRSI ,MS-CUSTODY-DRAWER> <VERB? PUT PUT-ON>>
         <COND (<NOT <EQUAL? ,PRSO ,MS-LOAN-CASE>>
-               <TELL "The shaped rest will seat only the loan case. You keep hold of what you brought." CR>)
+               <TELL "Die geformte Halterung nimmt nur die Leihkiste auf. Du behältst das, was du mitgebracht hast." CR>)
               (<NOT <HELD? ,MS-LOAN-CASE>>
-               <TELL "The shaped rest is empty. The loan case is not in your hands." CR>)
+               <TELL "Die geformte Halterung ist leer. Die Leihkiste ist nicht in deinen Händen." CR>)
               (<FSET? ,MS-LOAN-CASE ,OPENBIT>
-               <TELL "The open lid catches against the wall." CR>)
+               <TELL "Der offene Deckel klemmt an der Wand." CR>)
               (T <MOVE ,MS-LOAN-CASE ,MS-CUSTODY-DRAWER>
-                 <TELL "The stud settles on the narrow rest. The little spring leaves its stop; you hear a plate turn on the other side of the wall." CR>)>)
+                 <TELL "Der Stift setzt sich auf die schmale Halterung. Die kleine Feder verlässt ihren Anschlag; du hörst, wie eine Platte auf der anderen Seite der Wand dreht." CR>)>)
        (<AND <EQUAL? ,PRSO ,MS-CUSTODY-DRAWER> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
         <COND (<MS-LOAN-IN-CUSTODY?>
-               <TELL "The closed case sits in the drawer. Its brass stud bears down on the rest, and its handle is still within reach." CR>)
-              (T <TELL "The rest is empty. It has a notch for the stud on the hinged loan case. Its linkage disappears through the wall toward the Public Niche." CR>)>)
+               <TELL "Die geschlossene Kiste sitzt in der Schublade. Ihr Messingstift drückt auf die Halterung, und ihr Griff ist noch in Reichweite." CR>)
+              (T <TELL "Die Halterung ist leer. Sie hat eine Kerbe für den Stift an der angelenkten Leihkiste. Ihre Verbindung verschwindet durch die Wand in Richtung Öffentliche Nische." CR>)>)
        (<VERB? OPEN CLOSE PUSH MOVE>
-        <TELL "The drawer doesn't slide. Its narrow rest tips under the right case and springs back when you lift the case out." CR>)
+        <TELL "Die Schublade gleitet nicht. Ihre schmale Halterung kippt unter der richtigen Kiste und federt zurück, wenn du die Kiste heraushebs." CR>)
        (T <RFALSE>)>
  <RTRUE>>
 
 <ROUTINE MS-PUBLIC-NICHE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "An earcap left a pale oval on the display felt. The label reads ">
-        <COND (<MS-LOAN-IN-CUSTODY?> <TELL "RETURNED.">)
-              (T <TELL "DUE BACK.">)>
-        <TELL " West is the back of the wall at the Return Lock; the Fitting Bay is south." CR>
+        <TELL "Eine Ohrmuschel hat ein blasses Oval auf dem Ausstellungsfilz hinterlassen. Das Schild lautet ">
+        <COND (<MS-LOAN-IN-CUSTODY?> <TELL "ZURÜCKGEGEBEN.">)
+              (T <TELL "ZU ERSTATTEN.">)>
+        <TELL " Im Westen liegt die Rückseite der Mauer beim Rückgabeschloss; die Anpassungsbucht liegt südlich." CR>
         <RTRUE>)>>
 
 <ROUTINE MS-CUSTODY-LABEL-F ()
  <COND (<VERB? EXAMINE READ>
         <COND (<MS-LOAN-IN-CUSTODY?>
-               <TELL "RETURNED. You can tell the loan came back without knowing whose hand brought it. The display is deliberately empty." CR>)
-              (T <TELL "DUE BACK. No name and no address. Even without its loan the old display has exactly one job to do." CR>)>)
+               <TELL "ZURÜCKGEGEBEN. Man kann erkennen, dass das Leihstück zurückgekommen ist, ohne zu wissen, wessen Hand es gebracht hat. Die Ausstellung ist bewusst leer." CR>)
+              (T <TELL "ZU ERSTATTEN. Kein Name und keine Adresse. Auch ohne sein Leihstück hat das alte Schild genau eine Aufgabe zu erfüllen." CR>)>)
        (<VERB? PUSH MOVE SPIN>
-        <TELL "The plate is captive on its spring. It won't be made to say RETURNED by someone on this side of the wall." CR>)
+        <TELL "Die Platte ist auf ihrer Feder gefangen. Sie lässt sich von jemandem auf dieser Seite der Wand nicht dazu bringen, ZURÜCKGEGEBEN zu sagen." CR>)
        (T <RFALSE>)>
  <RTRUE>>
 
@@ -1343,67 +1344,67 @@
 
 <ROUTINE MS-GRILLE-LANDING-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "Light from the Quiet Hall stripes the transfer grille. ">
+        <TELL "Licht aus dem Saal der Stille streift durch das Transfergitter. ">
         <COND (<IN? ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>
-               <TELL "A beech cylinder stands behind the bars. ">)
-              (,MS-RUN-IN-FLIGHT <TELL "The ledge is still trembling. Something is in the run. ">)
-              (T <TELL "There is nothing on the sprung ledge. ">)>
-        <TELL "The Quiet Hall is up; the shaft goes east to Yoke Floor." CR> <RTRUE>)>>
+               <TELL "Ein Buchenzylinder steht hinter den Stäben. ">)
+              (,MS-RUN-IN-FLIGHT <TELL "Die Leiste zittert noch. Etwas ist im Lauf. ">)
+              (T <TELL "Auf der gefederten Leiste liegt nichts. ">)>
+        <TELL "Der Saal der Stille liegt oben; der Schacht führt ostwärts zum Jochboden." CR> <RTRUE>)>>
 
 <ROUTINE MS-TRANSFER-GRILLE-F ()
  <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
-        <TELL "The bars are close enough to catch the thick part of a thumb. Along the far wall a shaft leads east to the hand winch." CR> <RTRUE>)
+        <TELL "Die Stäbe stehen eng genug, um den dicken Teil eines Daumens aufzuhalten. An der gegenüberliegenden Wand führt ein Schacht ostwärts zur Handkurbel." CR> <RTRUE>)
        (<VERB? OPEN MOVE PUSH>
-        <TELL "The iron is fixed to the wall. The ledge drops from the other side of the shaft." CR> <RTRUE>)
+        <TELL "Das Eisen ist an der Wand befestigt. Die Leiste fällt von der anderen Seite des Schachts." CR> <RTRUE>)
        (<VERB? LISTEN>
-        <COND (,MS-RUN-IN-FLIGHT <TELL "A soft ticking goes away from you, down the rails." CR>)
-              (T <TELL "You can hear your own breathing between the bars." CR>)>
+        <COND (,MS-RUN-IN-FLIGHT <TELL "Ein leises Ticken entfernt sich von dir, die Schienen hinunter." CR>)
+              (T <TELL "Du kannst dein eigenes Atmen zwischen den Stäben hören." CR>)>
         <RTRUE>)>>
 
 <ROUTINE MS-HAND-WINCH-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "The handle goes half a turn before it lowers the ledge into the old transfer run. A worn arrow reads FORK BELOW." CR> <RTRUE>)
+        <TELL "Der Griff dreht eine halbe Umdrehung, bevor er die Leiste in den alten Transferlauf absenkt. Ein abgenutzter Pfeil liest GABEL UNTEN." CR> <RTRUE>)
        (<VERB? TURN SPIN MOVE>
         <COND (,MS-RUN-IN-FLIGHT
-               <TELL "The handle moves under your hand. Another turn would only pull against the moving load." CR>)
+               <TELL "Der Griff bewegt sich unter deiner Hand. Eine weitere Umdrehung würde nur gegen die bewegliche Last ziehen." CR>)
               (<NOT <IN? ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>>
-               <TELL "A loose turn gives the shaft nothing to lower. Put a cylinder in the return slot to try again." CR>)
+               <TELL "Eine lockere Umdrehung gibt dem Schacht nichts zum Absenken. Lege einen Zylinder in den Rückgabeschlitz, um es erneut zu versuchen." CR>)
               (T <REMOVE ,MS-RUN-CYLINDER>
                  <SETG MS-RUN-IN-FLIGHT T>
                  <ENABLE <QUEUE I-MS-TRANSFER-RUN 5>>
-                 <TELL "You lean on the handle. The ledge drops; a wooden edge ticks over the first joint and heads down toward the fork." CR>)>
+                 <TELL "Du lehnst dich auf den Griff. Die Leiste fällt; eine hölzerne Kante tickt über die erste Verbindung und bewegt sich hinunter zur Gabel." CR>)>
         <RTRUE>)>>
 
 <ROUTINE MS-RELOAD-SLOT-F ()
  <COND (<AND <EQUAL? ,PRSI ,MS-RELOAD-SLOT> <VERB? PUT PUT-ON>>
         <COND (<NOT <EQUAL? ,PRSO ,MS-RUN-CYLINDER>>
-               <TELL "That cannot roll through the slot. Keep hold of it." CR>)
+               <TELL "Das kann nicht durch den Schlitz rollen. Behalte es." CR>)
               (T <MOVE ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>
-                 <TELL "The cylinder rolls just out of reach and knocks once against the sprung ledge behind the grille." CR>)>
+                 <TELL "Der Zylinder rollt knapp außer Reichweite und klopft einmal gegen die gefederte Leiste hinter dem Gitter." CR>)>
         <RTRUE>)
        (<VERB? EXAMINE SEARCH>
-        <TELL "The mouth is a little wider than the transfer cylinder. It leads west and slightly down to the sprung ledge." CR> <RTRUE>)>>
+        <TELL "Die Öffnung ist etwas breiter als der Transferzylinder. Sie führt westwärts und leicht abwärts zur gefederten Leiste." CR> <RTRUE>)>>
 
 <ROUTINE MS-FORK-LANDING-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "A bronze fork tips one rail down and the other up. The current lip points ">
-        <COND (,MS-DIVERT-WEST <TELL "west into the padded felt pocket. ">)
-              (T <TELL "east over the wire basket. ">)>
-        <TELL "Yoke Floor is up to the north. Follow the west branch to Felt Catch or the east one to Dry Basket." CR> <RTRUE>)>>
+        <TELL "Eine Bronzegabel kippt eine Schiene nach unten und die andere nach oben. Die aktuelle Lippe zeigt ">
+        <COND (,MS-DIVERT-WEST <TELL "westwärts in die gepolsterte Filztasche. ">)
+              (T <TELL "ostwärts über den Drahtkorb. ">)>
+        <TELL "Der Jochboden liegt oben nach Norden. Folge dem westlichen Zweig zur Filzauffangung oder dem östlichen zum Trockenenkorb." CR> <RTRUE>)>>
 
 <ROUTINE MS-FORK-POINT-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Its short handle is polished at both stops. Turning it changes which rail an arriving cylinder will find first." CR> <RTRUE>)
+        <TELL "Sein kurzer Griff ist an beiden Anschlägen poliert. Das Drehen ändert, welche Schiene ein ankommender Zylinder zuerst trifft." CR> <RTRUE>)
        (<VERB? TURN SPIN MOVE>
         <COND (,MS-DIVERT-WEST
                <SETG MS-DIVERT-WEST <>>
-               <TELL "The bronze point slips east. The next thing down the run will fall into the wire basket." CR>)
+               <TELL "Die Bronzespitze gleitet ostwärts. Das nächste Ding im Lauf wird in den Drahtkorb fallen." CR>)
               (T <SETG MS-DIVERT-WEST T>
-                 <TELL "The bronze point slips west. The felt pocket will take the next thing down." CR>)>
+                 <TELL "Die Bronzespitze gleitet westwärts. Die Filztasche nimmt das nächste Ding auf." CR>)>
         <RTRUE>)
        (<VERB? LISTEN>
-        <COND (,MS-RUN-IN-FLIGHT <TELL "The ticking is coming closer. It has not split off to either catch yet." CR>)
-              (T <TELL "Both rails are still." CR>)>
+        <COND (,MS-RUN-IN-FLIGHT <TELL "Das Ticken kommt näher. Es hat sich noch nicht zu einer der Auffangungen abgezweigt." CR>)
+              (T <TELL "Beide Schienen sind still." CR>)>
         <RTRUE>)>>
 
 <ROUTINE I-MS-TRANSFER-RUN ()
@@ -1412,56 +1413,56 @@
  <COND (,MS-DIVERT-WEST
         <MOVE ,MS-RUN-CYLINDER ,MS-FELT-POCKET>
         <COND (<EQUAL? ,HERE ,MS-FELT-CATCH>
-               <TELL CR "The felt takes the cylinder without a knock. The bottom of the pocket comes down like a hand opening." CR> <RTRUE>)
+               <TELL CR "Der Filz nimmt den Zylinder ohne einen Stoß auf. Der Boden der Tasche kommt herunter wie eine sich öffnende Hand." CR> <RTRUE>)
               (<EQUAL? ,HERE ,MS-FORK-LANDING>
-               <TELL CR "One last tick follows the western rail. Then your own footsteps are the only thing making any sound." CR> <RTRUE>)>)
+               <TELL CR "Ein letztes Ticken folgt der westlichen Schiene. Dann sind deine eigenen Schritte das Einzige, das noch Geräusche macht." CR> <RTRUE>)>)
        (T <MOVE ,MS-RUN-CYLINDER ,MS-WIRE-BASKET>
           <COND (<EQUAL? ,HERE ,MS-DRY-BASKET>
-                 <TELL CR "Clink. The cylinder jumps once in the wire basket and settles broad side down." CR> <RTRUE>)
+                 <TELL CR "Klirr. Der Zylinder springt einmal im Drahtkorb und legt sich mit der breiten Seite nach unten." CR> <RTRUE>)
                 (<EQUAL? ,HERE ,MS-FORK-LANDING>
-                 <TELL CR "The eastern rail sings once. Metal answers it from the basket end." CR> <RTRUE>)>)>
+                 <TELL CR "Die östliche Schiene singt einmal. Metall antwortet ihr vom Korbende." CR> <RTRUE>)>)>
  <RFALSE>>
 
 <ROUTINE MS-RUN-CATCH-F ()
  <COND (<AND <VERB? EXAMINE SEARCH LOOK-INSIDE>
              <EQUAL? ,PRSO ,MS-FELT-POCKET ,MS-WIRE-BASKET>>
         <COND (<IN? ,MS-RUN-CYLINDER ,PRSO>
-               <TELL "The transfer cylinder has landed here. Its worn rings are close enough to take now." CR>)
-              (T <TELL "This catch is empty. The fork sends a load down just one rail at a time." CR>)>
+               <TELL "Der Transferzylinder ist hier gelandet. Seine abgenutzten Ringe sind nah genug, um ihn jetzt zu nehmen." CR>)
+              (T <TELL "Diese Auffangung ist leer. Die Gabel schickt eine Last jeweils nur eine Schiene hinunter." CR>)>
         <RTRUE>)>>
 
 <ROUTINE MS-RUN-CYLINDER-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MS-RUN-CYLINDER>> <RFALSE>)
        (<VERB? EXAMINE>
         <COND (<IN? ,MS-RUN-CYLINDER ,MS-TRANSFER-GRILLE>
-               <TELL "Behind the bars you can make out a seam and two raised rings. There is not enough room to fit a hand in." CR>)
+               <TELL "Hinter den Stäben kannst du eine Naht und zwei erhabene Ringe erkennen. Es ist nicht genug Platz, eine Hand hineinzustecken." CR>)
               (,MS-TRANSFER-MARKED
-               <TELL "Chalk clings to the two raised rings. A third line is cut shorter: the mark you saw appear on the pattern bed." CR>)
-              (T <TELL "Two raised rings run all the way round, and one cut stops partway. It fits a pattern bed, not the old relay." CR>)>
+               <TELL "Kreide haftet an den zwei erhabenen Ringen. Eine dritte Linie ist kürzer eingeschnitten: das Zeichen, das du auf dem Musterbett erscheinen sahst." CR>)
+              (T <TELL "Zwei erhabene Ringe verlaufen rings herum, und ein Einschnitt hört halbwegs auf. Er passt zu einem Musterbett, nicht zum alten Relais." CR>)>
         <RTRUE>)
        (<VERB? SPIN TURN MOVE RUB>
         <COND (<IN? ,MS-RUN-CYLINDER ,MS-PATTERN-BED> <MS-ROLL-PATTERN>)
               (<HELD? ,MS-RUN-CYLINDER>
-               <TELL "The rings turn in your hands without leaving a mark. You would need a flat, chalked bed to see how far each line goes." CR>)
-              (T <TELL "It wobbles on one ring. The floor is too rough to take a pattern." CR>)>
+               <TELL "Die Ringe drehen sich in deinen Händen, ohne eine Spur zu hinterlassen. Du bräuchtest ein flaches, mit Kreide bestrichenes Bett, um zu sehen, wie weit jede Linie reicht." CR>)
+              (T <TELL "Er wackelt auf einem Ring. Der Boden ist zu rau, um ein Muster aufzunehmen." CR>)>
         <RTRUE>)>>
 
 <ROUTINE MS-PATTERN-BED-F ()
  <COND (<AND <EQUAL? ,PRSI ,MS-PATTERN-BED> <VERB? PUT PUT-ON>>
         <COND (<EQUAL? ,PRSO ,MS-RUN-CYLINDER>
                <MOVE ,MS-RUN-CYLINDER ,MS-PATTERN-BED>
-               <TELL "The rings settle between the runners. There is a little chalk left where the old paper shade kept it dry." CR>)
-              (T <TELL "This bed fits one transfer cylinder. A recording spool would scrape its tape on the runners." CR>)>
+               <TELL "Die Ringe setzen sich zwischen die Führungsschienen. Etwas Kreide ist dort geblieben, wo der alte Papierhalter sie trocken gehalten hat." CR>)
+              (T <TELL "Dieses Bett passt für einen Transferzylinder. Eine Aufnahmespule würde ihr Band an den Führungsschienen abschaben." CR>)>
         <RTRUE>)
        (<VERB? EXAMINE SEARCH>
         <COND (,MS-TRANSFER-MARKED
-               <TELL "Two straight chalk lines cross the bed. The third stops at a gap wide enough for a heel. Below it someone has pencilled QUIET HALL." CR>)
-              (T <TELL "The runners hold a transfer cylinder still enough to roll. Blank chalk dust lies under the paper shade." CR>)>
+               <TELL "Zwei gerade Kreidelinien überqueren das Bett. Die dritte hält bei einer Lücke auf, die breit genug für eine Ferse ist. Darunter hat jemand mit Bleistift SAAL DER STILLE geschrieben." CR>)
+              (T <TELL "Die Führungsschienen halten einen Transferzylinder ruhig genug zum Rollen. Leerer Kreidestaub liegt unter dem Papierhalter." CR>)>
         <RTRUE>)>>
 
 <ROUTINE MS-ROLL-PATTERN ()
  <COND (,MS-TRANSFER-MARKED
-        <TELL "The same short third mark appears. The gap is deliberate, not a missed stroke." CR>)
+        <TELL "Dasselbe kurze dritte Zeichen erscheint. Die Lücke ist absichtlich, kein ausgelassener Strich." CR>)
        (T <SETG MS-TRANSFER-MARKED T> <SCORE-UPD 5>
-          <TELL "The first two rings draw full lines. Where you expect the third, the chalk breaks before a gap wide enough for a heel. Under the runners, in pencil: QUIET HALL. Somebody made a place in the pattern for a person to step." CR>)>
+          <TELL "Die ersten zwei Ringe ziehen volle Linien. Wo du das dritte erwartest, bricht die Kreide vor einer Lücke, die breit genug für eine Ferse ist. Unter den Führungsschienen, mit Bleistift: SAAL DER STILLE. Jemand hat im Muster einen Platz für eine Person zum Treten gemacht." CR>)>
  <RTRUE>>
