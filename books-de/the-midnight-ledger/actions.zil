@@ -115,54 +115,54 @@
 
 <ROUTINE MCOAT-F ()
  <COND
-  (<VERB? EXAMINE> <TELL “Ives' schwerer Mantel, völlig durchnässt und auf den Boden tropfend. Weißer Kreidestaub ist in beide Taschen eingerieben.” CR>)
+  (<VERB? EXAMINE> <TELL "Ives' schwerer Mantel, völlig durchnässt und auf den Boden tropfend. Weißer Kreidestaub ist in beide Taschen eingerieben." CR>)
   (<VERB? SEARCH LOOK-INSIDE OPEN>
    <FCLEAR ,MPOCKETS ,INVISIBLE>
-   <TELL “Ives sieht dir dabei zu. Die Taschen enthalten einen Kreidestummel, eine Straßenbahnfahrkarte und ein Zuckerbonbon. Keinen Schlüssel.” CR>)
-  (<VERB? RUB> <TELL “Du drückst eine Falte des Wollstoffs. Wasser läuft dir ans Handgelenk; der Mantel würde die ganze Nacht zum Trocknen brauchen.” CR>)
-  (<VERB? MOVE> <TELL “Ives fängt den Mantel am Kragen auf, bevor er herunterrutscht. „Das ist der einzige trockene Haken,” sagt er, obwohl der Mantel völlig nass ist.” CR>)
-  (<VERB? SMELL> <TELL “Nasse Wolle und Kreide. Keine Orangen.” CR>)
-  (<VERB? TAKE> <TELL “„Das gehört mir,” sagt Ives, bevor deine Hand dort ankommt.” CR>)>>
+   <TELL "Ives sieht dir dabei zu. Die Taschen enthalten einen Kreidestummel, eine Straßenbahnfahrkarte und ein Zuckerbonbon. Keinen Schlüssel." CR>)
+  (<VERB? RUB> <TELL "Du drückst eine Falte des Wollstoffs. Wasser läuft dir ans Handgelenk; der Mantel würde die ganze Nacht zum Trocknen brauchen." CR>)
+  (<VERB? MOVE> <TELL "Ives fängt den Mantel am Kragen auf, bevor er herunterrutscht. „Das ist der einzige trockene Haken,” sagt er, obwohl der Mantel völlig nass ist." CR>)
+  (<VERB? SMELL> <TELL "Nasse Wolle und Kreide. Keine Orangen." CR>)
+  (<VERB? TAKE> <TELL "„Das gehört mir,” sagt Ives, bevor deine Hand dort ankommt." CR>)>>
 
 <ROUTINE MIVES-F ()
  <COND
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,LDG-NELL-COPY>>
    <LDG-IVES-READ-COPY> <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,MCOAT ,MPOCKETS>>
-   <TELL “„Ein Stück Kreide für eine ganze Schicht.” Ives hält Daumen und Zeigefinger einen Zentimeter auseinander. „Wenn ich die Kiste auseinandergenommen hätte, glaubst du nicht, ich hätte mehr als das in meinen Taschen gehabt?”” CR>)
+   <TELL "„Ein Stück Kreide für eine ganze Schicht.” Ives hält Daumen und Zeigefinger einen Zentimeter auseinander. „Wenn ich die Kiste auseinandergenommen hätte, glaubst du nicht, ich hätte mehr als das in meinen Taschen gehabt?”" CR>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,MRADIATOR>>
-   <TELL “„Er schlägt die ganze Nacht,” sagt Ives. „Die Uhr geht falsch, die Rohre klagen. Irgendwie wird nur der Portier je notiert.”” CR>)
-  (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL “„Lasst sie sagen, wessen Hand am Riegel war,” sagt Ives. „Ich kann vieles ertragen, aber nicht noch einen Satz über meinen Charakter.”” CR>)
-  (,CLOCK-SEEN <TELL “„Ich habe ihnen gesagt, es war zwölf nach der Uhr im Waagenraum,” sagt Ives. „Wenn diese Uhr zweimal zwölf zeigt, ist das der Fehler der Uhr, nicht meiner.”” CR>)
-  (T <TELL “Ives verschränkt seine großen Arme. „Die Kreide in meiner Tasche ist für die Versandmarkierungen,” sagt er. „Ich kreide jede Kiste, wenn sie gepackt wird. Ich habe die ganze Nacht meinen Dienst an der Waage gemacht und nie einen Schlüssel berührt.” Er wartet, wütend und still, darauf, dass du versuchst, ihn zu überführen.” CR>)>)
-  (<VERB? SMELL> <TELL “Nasse Wolle und Kreidestaub.” CR>)
-  (<VERB? RUB> <TELL “Er zuckt zurück. „Frag mich, was du willst. Streichle mich nicht wie ein Pferd.”” CR>)
-  (<VERB? ATTACK KICK> <TELL “Die Anhörung war ohne dich schon hart genug für ihn.” CR>)>>
+   <TELL "„Er schlägt die ganze Nacht,” sagt Ives. „Die Uhr geht falsch, die Rohre klagen. Irgendwie wird nur der Portier je notiert.”" CR>)
+  (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL "„Lasst sie sagen, wessen Hand am Riegel war,” sagt Ives. „Ich kann vieles ertragen, aber nicht noch einen Satz über meinen Charakter.”" CR>)
+  (,CLOCK-SEEN <TELL "„Ich habe ihnen gesagt, es war zwölf nach der Uhr im Waagenraum,” sagt Ives. „Wenn diese Uhr zweimal zwölf zeigt, ist das der Fehler der Uhr, nicht meiner.”" CR>)
+  (T <TELL "Ives verschränkt seine großen Arme. „Die Kreide in meiner Tasche ist für die Versandmarkierungen,” sagt er. „Ich kreide jede Kiste, wenn sie gepackt wird. Ich habe die ganze Nacht meinen Dienst an der Waage gemacht und nie einen Schlüssel berührt.” Er wartet, wütend und still, darauf, dass du versuchst, ihn zu überführen." CR>)>)
+  (<VERB? SMELL> <TELL "Nasse Wolle und Kreidestaub." CR>)
+  (<VERB? RUB> <TELL "Er zuckt zurück. „Frag mich, was du willst. Streichle mich nicht wie ein Pferd.”" CR>)
+  (<VERB? ATTACK KICK> <TELL "Die Anhörung war ohne dich schon hart genug für ihn." CR>)>>
 
 <ROUTINE MVENN-F ()
  <COND
-  (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL “„Das Ergebnis kommt auf Papier unter deinem Namen, nicht meinem,” sagt Venn. „Drehe die Karte, die dazu passt.”” CR>)
-  (,SEAL-SEEN <TELL “„Ein geliehenes Siegel kann einen von uns schuldig aussehen lassen,” sagt Venn. „Finde heraus, wer die Kiste tatsächlich hätte erreichen können, als sie Gewicht verlor.”” CR>)
-  (T <TELL “Venn verschließt ihren Stift. „Die Papiere liegen alle für dich bereit,” sagt sie. „Drehe das Panel, wenn du zeigen kannst, wo, wann und wer, so eindeutig, dass ein Lügner dieselbe Geschichte damit nicht erzählen könnte.”” CR>)>)
-  (<VERB? LISTEN> <TELL “Ihr Stift kratzt gleichmäßig. Sie schreibt alles auf, was jemand sagt, auch du.” CR>)
-  (<VERB? RUB> <TELL “Venn sieht deine Hand an, bis du sie zurückziehst.” CR>)
-  (<VERB? ATTACK KICK> <TELL “Die Schreiberin einer Anhörung zu schlagen würde dich zum nächsten Fall auf der Liste machen.” CR>)>>
+  (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL "„Das Ergebnis kommt auf Papier unter deinem Namen, nicht meinem,” sagt Venn. „Drehe die Karte, die dazu passt.”" CR>)
+  (,SEAL-SEEN <TELL "„Ein geliehenes Siegel kann einen von uns schuldig aussehen lassen,” sagt Venn. „Finde heraus, wer die Kiste tatsächlich hätte erreichen können, als sie Gewicht verlor.”" CR>)
+  (T <TELL "Venn verschließt ihren Stift. „Die Papiere liegen alle für dich bereit,” sagt sie. „Drehe das Panel, wenn du zeigen kannst, wo, wann und wer, so eindeutig, dass ein Lügner dieselbe Geschichte damit nicht erzählen könnte.”" CR>)>)
+  (<VERB? LISTEN> <TELL "Ihr Stift kratzt gleichmäßig. Sie schreibt alles auf, was jemand sagt, auch du." CR>)
+  (<VERB? RUB> <TELL "Venn sieht deine Hand an, bis du sie zurückziehst." CR>)
+  (<VERB? ATTACK KICK> <TELL "Die Schreiberin einer Anhörung zu schlagen würde dich zum nächsten Fall auf der Liste machen." CR>)>>
 
 <ROUTINE MORR-F ()
  <COND
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,MREG>>
    <COND (,REG-READ
-          <TELL “Orr legt einen Finger knapp über seine 11:55-Unterschrift. „Das verzeichnet, wann ich den Raum verlassen habe, nicht wohin ich gegangen bin.” Er lässt eine saubere Lücke zwischen seinem Finger und der Zeile für den fehlenden Schlüssel.” CR>)
-         (T <TELL “Orr dreht das Schichtregister zu dir hin. „Die Einträge sind öffentlich. Lies die Zeiten selbst.”” CR>)>)
+          <TELL "Orr legt einen Finger knapp über seine 11:55-Unterschrift. „Das verzeichnet, wann ich den Raum verlassen habe, nicht wohin ich gegangen bin.” Er lässt eine saubere Lücke zwischen seinem Finger und der Zeile für den fehlenden Schlüssel." CR>)
+         (T <TELL "Orr dreht das Schichtregister zu dir hin. „Die Einträge sind öffentlich. Lies die Zeiten selbst.”" CR>)>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,MSLEEVE>>
-   <TELL “Orr drückt die Schnalle zu. „Bewertungen.” Etwas Hartes klopft von innen gegen die Schnalle; er bietet nicht an, dich prüfen zu lassen.” CR>)
-  (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL “„Ich dachte, du würdest sein Wort gegen meins stellen,” sagt Orr. Er hat aufgehört, die Manschette zuzuknöpfen.” CR>)
-  (,REG-READ <TELL “„Du wirst sehen, dass ich mich um fünf vor zwölf aus der Registratur ausgetragen habe,” sagt Orr. „Wohin ich danach gegangen bin? Das Register ist kein Tagebuch.”” CR>)
-  (T <TELL “Orr lächelt dünn. „Der Portier hatte seine Kreide überall auf dieser Kiste,” sagt er. „Das sollte für jeden vernünftigen Menschen genug sein.”” CR>)>)
-  (<VERB? SMELL> <TELL “Teure Seife, und darunter, sehr schwach, Orangen.” CR>)
-  (<VERB? SEARCH> <TELL “„Du hast keine Befugnis, einen Taxator zu durchsuchen,” sagt Orr und schiebt seine lange Dokumentenmappe noch enger unter seinen Arm.” CR>)
-  (<VERB? RUB> <TELL “Er tritt zurück. „Vorsicht mit dem Anzug.”” CR>)
-  (<VERB? ATTACK KICK> <TELL “Das würde Orr genau die Szene geben, die er will.” CR>)>>
+   <TELL "Orr drückt die Schnalle zu. „Bewertungen.” Etwas Hartes klopft von innen gegen die Schnalle; er bietet nicht an, dich prüfen zu lassen." CR>)
+  (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL "„Ich dachte, du würdest sein Wort gegen meins stellen,” sagt Orr. Er hat aufgehört, die Manschette zuzuknöpfen." CR>)
+  (,REG-READ <TELL "„Du wirst sehen, dass ich mich um fünf vor zwölf aus der Registratur ausgetragen habe,” sagt Orr. „Wohin ich danach gegangen bin? Das Register ist kein Tagebuch.”" CR>)
+  (T <TELL "Orr lächelt dünn. „Der Portier hatte seine Kreide überall auf dieser Kiste,” sagt er. „Das sollte für jeden vernünftigen Menschen genug sein.”" CR>)>)
+  (<VERB? SMELL> <TELL "Teure Seife, und darunter, sehr schwach, Orangen." CR>)
+  (<VERB? SEARCH> <TELL "„Du hast keine Befugnis, einen Taxator zu durchsuchen,” sagt Orr und schiebt seine lange Dokumentenmappe noch enger unter seinen Arm." CR>)
+  (<VERB? RUB> <TELL "Er tritt zurück. „Vorsicht mit dem Anzug.”" CR>)
+  (<VERB? ATTACK KICK> <TELL "Das würde Orr genau die Szene geben, die er will." CR>)>>
 
 <ROUTINE MSCALE-F ()
  <COND
@@ -211,10 +211,10 @@
 
 <ROUTINE MPOCKETS-F ()
  <COND
-  (<VERB? EXAMINE READ> <TELL “Ein Stummel weißer Versandkreide, auf einer Seite flach abgenutzt, eine Straßenbahnfahrkarte für den letzten Wagen nach Hause gestempelt, und ein Zuckerbonbon noch in seinem Papier. Nichts in Ives' Taschen würde ein Schloss öffnen.” CR>)
-  (<VERB? EAT> <TELL “„Lass einem Mann sein Bonbon,” sagt Ives. Du legst es zurück in den Mantel.” CR>)
-  (<VERB? TAKE> <TELL “„Das gehört mir,” sagt Ives. Du legst seine Sachen zurück in den Mantel.” CR>)
-  (<VERB? SMELL> <TELL “Kreide und Pfefferminz. Keine Orangen.” CR>)>>
+  (<VERB? EXAMINE READ> <TELL "Ein Stummel weißer Versandkreide, auf einer Seite flach abgenutzt, eine Straßenbahnfahrkarte für den letzten Wagen nach Hause gestempelt, und ein Zuckerbonbon noch in seinem Papier. Nichts in Ives' Taschen würde ein Schloss öffnen." CR>)
+  (<VERB? EAT> <TELL "„Lass einem Mann sein Bonbon,” sagt Ives. Du legst es zurück in den Mantel." CR>)
+  (<VERB? TAKE> <TELL "„Das gehört mir,” sagt Ives. Du legst seine Sachen zurück in den Mantel." CR>)
+  (<VERB? SMELL> <TELL "Kreide und Pfefferminz. Keine Orangen." CR>)>>
 
 <ROUTINE MRADIATOR-F ()
  <COND
@@ -224,8 +224,8 @@
 
 <ROUTINE MPAPERS-F ()
  <COND
-  (<VERB? EXAMINE READ> <TELL “Venns Unterlagen liegen ordentlich am Ende des Tisches: ein leeres Ergebnisformular mit WO, WANN und WER leer gelassen, und ihre Notizen zu allem, was heute Nacht gesagt wurde, in einer zu kleinen Schrift, um sie von unten zu lesen.” CR>)
-  (<VERB? TAKE> <TELL “Venn legt ihren Stift darauf. „Meins,” sagt sie.” CR>)>>
+  (<VERB? EXAMINE READ> <TELL "Venns Unterlagen liegen ordentlich am Ende des Tisches: ein leeres Ergebnisformular mit WO, WANN und WER leer gelassen, und ihre Notizen zu allem, was heute Nacht gesagt wurde, in einer zu kleinen Schrift, um sie von unten zu lesen." CR>)
+  (<VERB? TAKE> <TELL "Venn legt ihren Stift darauf. „Meins,” sagt sie." CR>)>>
 
 <ROUTINE MTUBE-F ()
  <COND
@@ -253,11 +253,11 @@
 
 <ROUTINE MSLEEVE-F ()
  <COND
-  (<VERB? EXAMINE> <TELL “Eine lange Lederdokumentenmappe, wie sie ein Taxator für seine Bewertungen trägt. Sie ist praller als Bewertungen sie machen würden, und Orr hält sie unter dem Arm eingeklemmt.” CR>)
-  (<VERB? TAKE OPEN SEARCH LOOK-INSIDE> <TELL “Orr wendet die Schulter. „Papiere des Syndikats,” sagt er. „Solange du kein Ergebnis hast, bleiben sie bei mir.”” CR>)
-  (<VERB? LISTEN> <TELL “Etwas darin gibt ein leises Klirren, wenn er den Griff wechselt. Was immer es ist, es ist kein Papier.” CR>)
-  (<VERB? RUB> <TELL “Orr legt seinen Daumen auf die runde Wölbung beim Verschluss. „Ich nehme an, du hast etwas gegen eine gut gemachte Mappe?”” CR>)
-  (<VERB? SMELL> <TELL “Leder und Orangen.” CR>)>>
+  (<VERB? EXAMINE> <TELL "Eine lange Lederdokumentenmappe, wie sie ein Taxator für seine Bewertungen trägt. Sie ist praller als Bewertungen sie machen würden, und Orr hält sie unter dem Arm eingeklemmt." CR>)
+  (<VERB? TAKE OPEN SEARCH LOOK-INSIDE> <TELL "Orr wendet die Schulter. „Papiere des Syndikats,” sagt er. „Solange du kein Ergebnis hast, bleiben sie bei mir.”" CR>)
+  (<VERB? LISTEN> <TELL "Etwas darin gibt ein leises Klirren, wenn er den Griff wechselt. Was immer es ist, es ist kein Papier." CR>)
+  (<VERB? RUB> <TELL "Orr legt seinen Daumen auf die runde Wölbung beim Verschluss. „Ich nehme an, du hast etwas gegen eine gut gemachte Mappe?”" CR>)
+  (<VERB? SMELL> <TELL "Leder und Orangen." CR>)>>
 
 <ROUTINE MSEAL-F ()
  <COND
@@ -304,17 +304,17 @@
 
 <ROUTINE MPANEL-F ()
  <COND
-  (<VERB? EXAMINE> <TELL “Das Panel ist eine Scharnierplatte mit drei Spalten, überschrieben WO, WANN und WER. Wenn alle drei ausgefüllt werden können, legt das Drehen eine Rekonstruktion des Diebstahls für den ganzen Raum offen, bevor jemand ein Ergebnis unterschreibt.” CR>)
-  (<VERB? TURN SPIN> <COND (,CASE-READY <TELL “Die Ives-Karte und die Orr-Karte hängen schon daran. Die Entscheidung liegt noch bei dir.” CR>)
-     (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL “WANN ist leer. Die Kiste hat Gewicht verloren, aber du hast keinen Zeitraum vorzuweisen.” CR>)
-     (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL “WO ist unvollständig. Etwas hat die Kiste geöffnet, ohne ihr Siegel zu brechen.” CR>)
-     (<NOT ,REG-READ> <TELL “WER ist leer. Die Anhörung braucht einen Namen und eine Uhrzeit.” CR>)
+  (<VERB? EXAMINE> <TELL "Das Panel ist eine Scharnierplatte mit drei Spalten, überschrieben WO, WANN und WER. Wenn alle drei ausgefüllt werden können, legt das Drehen eine Rekonstruktion des Diebstahls für den ganzen Raum offen, bevor jemand ein Ergebnis unterschreibt." CR>)
+  (<VERB? TURN SPIN> <COND (,CASE-READY <TELL "Die Ives-Karte und die Orr-Karte hängen schon daran. Die Entscheidung liegt noch bei dir." CR>)
+     (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "WANN ist leer. Die Kiste hat Gewicht verloren, aber du hast keinen Zeitraum vorzuweisen." CR>)
+     (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WO ist unvollständig. Etwas hat die Kiste geöffnet, ohne ihr Siegel zu brechen." CR>)
+     (<NOT ,REG-READ> <TELL "WER ist leer. Die Anhörung braucht einen Namen und eine Uhrzeit." CR>)
      (T <SETG CASE-READY T> <SCORE-UPD 5> <FCLEAR ,MIVES-TAB ,INVISIBLE> <FCLEAR ,MORR-TAB ,INVISIBLE>
-      <TELL “Du legst die drei Spalten zusammen. WANN: Die Kiste wurde zwischen 11:57 und 12:03 elf Pfund leichter. WO: Sie wurde durch das Prüfscharnier geöffnet, das eine Versandmarkierung nicht stören muss. WER: Dieser Riegel brauchte den Schlüssel des Taxators, und der Schlüssel war den gesamten Zeitraum draußen. Venn schiebt zwei Papierkarten herunter, eine Ives-Karte und eine Orr-Karte, jede mit einer Markierung für deinen Daumen. Drehe die Karte, von der du glaubst, dass die Beweise sie stützen.” CR>)>)
-  (<VERB? RUB> <TELL “Das Scharnier ist steif, und die Platte ist warm von der Lampe darüber.” CR>)
-  (<VERB? TAKE> <TELL “Venn stützt die Platte ab. „Das Protokoll bleibt hier. Wenn du genug hast, um ein Ergebnis vorzulegen, drehe es, damit wir alle es sehen können.”” CR>)
-  (<VERB? KNOCK> <TELL “Drei leichte Klopfzeichen, eines für jede Spalte. Venn legt ihren Stift ab, nimmt ihn dann aber wieder auf, als du nichts sagst.” CR>)
-  (<VERB? PUSH MOVE> <TELL “Es lässt sich nicht schieben. Es ist zum Drehen gemacht, wenn du bereit bist.” CR>)>>
+      <TELL "Du legst die drei Spalten zusammen. WANN: Die Kiste wurde zwischen 11:57 und 12:03 elf Pfund leichter. WO: Sie wurde durch das Prüfscharnier geöffnet, das eine Versandmarkierung nicht stören muss. WER: Dieser Riegel brauchte den Schlüssel des Taxators, und der Schlüssel war den gesamten Zeitraum draußen. Venn schiebt zwei Papierkarten herunter, eine Ives-Karte und eine Orr-Karte, jede mit einer Markierung für deinen Daumen. Drehe die Karte, von der du glaubst, dass die Beweise sie stützen." CR>)>)
+  (<VERB? RUB> <TELL "Das Scharnier ist steif, und die Platte ist warm von der Lampe darüber." CR>)
+  (<VERB? TAKE> <TELL "Venn stützt die Platte ab. „Das Protokoll bleibt hier. Wenn du genug hast, um ein Ergebnis vorzulegen, drehe es, damit wir alle es sehen können.”" CR>)
+  (<VERB? KNOCK> <TELL "Drei leichte Klopfzeichen, eines für jede Spalte. Venn legt ihren Stift ab, nimmt ihn dann aber wieder auf, als du nichts sagst." CR>)
+  (<VERB? PUSH MOVE> <TELL "Es lässt sich nicht schieben. Es ist zum Drehen gemacht, wenn du bereit bist." CR>)>>
 
 <ROUTINE MIVES-TAB-F ()
  <COND
@@ -343,9 +343,9 @@
 
 <ROUTINE MTABLE-F ()
  <COND
-  (<VERB? EXAMINE> <TELL “Ein langer Eichentisch, ringsum mit leeren Stühlen. Das Beweispanel steht in der Mitte, und Venns Unterlagen liegen ordentlich an einem Ende.” CR>)
-  (<VERB? KNOCK> <TELL “Venn blickt auf. „Ordnung,” sagt sie mild und kehrt zum Schreiben zurück.” CR>)
-  (<VERB? CLIMB-ON CLIMB-FOO> <TELL “Du ziehst einen Stuhl heraus und sitzt einen Moment. Es ist das erste Mal heute Nacht, dass du dich gesetzt hast.” CR>)>>
+  (<VERB? EXAMINE> <TELL "Ein langer Eichentisch, ringsum mit leeren Stühlen. Das Beweispanel steht in der Mitte, und Venns Unterlagen liegen ordentlich an einem Ende." CR>)
+  (<VERB? KNOCK> <TELL "Venn blickt auf. „Ordnung,” sagt sie mild und kehrt zum Schreiben zurück." CR>)
+  (<VERB? CLIMB-ON CLIMB-FOO> <TELL "Du ziehst einen Stuhl heraus und sitzt einen Moment. Es ist das erste Mal heute Nacht, dass du dich gesetzt hast." CR>)>>
 
 <ROUTINE MPEGS-F ()
  <COND
@@ -500,10 +500,10 @@
   (T <RFALSE>)>>
 <ROUTINE LDG-CREW-2-FIX-F ()
  <COND
-  (<VERB? EXAMINE SEARCH> <TELL “Die Vorderseite listet Stunden auf, keine Summen. Die Rückseite könnte einbehaltenen Lohn von einer Arbeitssuspendierung unterscheiden.” CR>)
+  (<VERB? EXAMINE SEARCH> <TELL "Die Vorderseite listet Stunden auf, keine Summen. Die Rückseite könnte einbehaltenen Lohn von einer Arbeitssuspendierung unterscheiden." CR>)
   (<VERB? TURN SPIN>
-   <COND (,LDG-CREW-2-USED <TELL “Du hältst die gestempelte Seite sichtbar.” CR>)
-         (T <SETG LDG-CREW-2-USED T> <TELL “„Einbehalten bis zur Unterschrift” ist auf der Rückseite gestempelt. Zu unterschreiben, um seinen Lohn zu retten, würde genau das eingestehen, was Ives sagt, er habe es nicht getan.” CR>)>)
+   <COND (,LDG-CREW-2-USED <TELL "Du hältst die gestempelte Seite sichtbar." CR>)
+         (T <SETG LDG-CREW-2-USED T> <TELL "„Einbehalten bis zur Unterschrift” ist auf der Rückseite gestempelt. Zu unterschreiben, um seinen Lohn zu retten, würde genau das eingestehen, was Ives sagt, er habe es nicht getan." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-CREW-2-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Eine abgenutzte Lohnkarte steckt in einem Vertretungsschalter-Schlitz. Der Trockenraum liegt westlich, und Stufen führen zur Wäsche hinunter." CR>
@@ -687,10 +687,10 @@
   (T <RFALSE>)>>
 <ROUTINE LDG-FILE-2-FIX-F ()
  <COND
-  (<VERB? EXAMINE SEARCH> <TELL “Zwei Seiten desselben Kohlepapiers tragen verschiedene Namen. Nur die untere Seite verzeichnet, wer jede Kopie beantragt hat.” CR>)
+  (<VERB? EXAMINE SEARCH> <TELL "Zwei Seiten desselben Kohlepapiers tragen verschiedene Namen. Nur die untere Seite verzeichnet, wer jede Kopie beantragt hat." CR>)
   (<VERB? TURN SPIN>
-   <COND (,LDG-FILE-2-USED <TELL “Die Antragsseite bleibt nach oben.” CR>)
-         (T <SETG LDG-FILE-2-USED T> <TELL “„Taxator” ist auf der Antragsseite, nicht auf der Beweisseite. Die Beweise zu beantragen konnte ihm kein Recht geben, sie zu besitzen.” CR>)>)
+   <COND (,LDG-FILE-2-USED <TELL "Die Antragsseite bleibt nach oben." CR>)
+         (T <SETG LDG-FILE-2-USED T> <TELL "„Taxator” ist auf der Antragsseite, nicht auf der Beweisseite. Die Beweise zu beantragen konnte ihm kein Recht geben, sie zu besitzen." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-FILE-2-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Der Kopiersitz ist glatt gerieben. Die Akteneingangshalle liegt westlich und der Mandatsabsatz südlich." CR>
@@ -908,50 +908,50 @@
   <RTRUE>)>>
 <ROUTINE LDG-BID-5-FIX-F ()
  <COND
-  (<VERB? EXAMINE> <TELL “Eine Garantie nennt die Personen, die schulden, wenn die Zahlung ausbleibt, nicht die Person, die die Waren vor der Zahlung beanspruchen kann.” CR>)
+  (<VERB? EXAMINE> <TELL "Eine Garantie nennt die Personen, die schulden, wenn die Zahlung ausbleibt, nicht die Person, die die Waren vor der Zahlung beanspruchen kann." CR>)
   (<VERB? READ>
-   <COND (,LDG-BID-5-USED <TELL “Du behältst die Worte \”nach Zahlung\” im Blick.” CR>)
-         (<NOT ,LDG-BID-1-USED> <TELL “Die Garantie verspricht Zahlung, aber Zahlung ist nicht dasselbe wie Besitz.” CR>)
-         (T <SETG LDG-BID-5-USED T> <TELL “Die empfangende Partei hatte das Recht, Los 9 zu inspizieren, es nicht zu nehmen. Die Versuchung war, einen Verlust zu fabrizieren, bevor dieses Papier ein zweites Mal gelesen wurde.” CR>)>)
+   <COND (,LDG-BID-5-USED <TELL "Du behältst die Worte \”nach Zahlung\” im Blick." CR>)
+         (<NOT ,LDG-BID-1-USED> <TELL "Die Garantie verspricht Zahlung, aber Zahlung ist nicht dasselbe wie Besitz." CR>)
+         (T <SETG LDG-BID-5-USED T> <TELL "Die empfangende Partei hatte das Recht, Los 9 zu inspizieren, es nicht zu nehmen. Die Versuchung war, einen Verlust zu fabrizieren, bevor dieses Papier ein zweites Mal gelesen wurde." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-BID-6-FIX-F ()
  <COND
-  (<VERB? EXAMINE SEARCH> <TELL “Die Spalten verzeichnen Anfrage und Genehmigung. Eine einflussreiche Person kann darauf bestehen, dass das dieselbe Eintragung ist, bis eine andere Person sie laut vorliest.” CR>)
+  (<VERB? EXAMINE SEARCH> <TELL "Die Spalten verzeichnen Anfrage und Genehmigung. Eine einflussreiche Person kann darauf bestehen, dass das dieselbe Eintragung ist, bis eine andere Person sie laut vorliest." CR>)
   (<VERB? RUB>
-   <COND (,LDG-BID-6-USED <TELL “Die leere Spalte bleibt leer, wenn du sie zweimal liest.” CR>)
-         (T <SETG LDG-BID-6-USED T> <TELL “Die erste Kreidelinie zeigt die Anfrage für Los 9; die Genehmigungsspalte ist leer. Diese Abwesenheit ist kein Ersatz für das Nachverfolgen des Schlüssels.” CR>)>)
+   <COND (,LDG-BID-6-USED <TELL "Die leere Spalte bleibt leer, wenn du sie zweimal liest." CR>)
+         (T <SETG LDG-BID-6-USED T> <TELL "Die erste Kreidelinie zeigt die Anfrage für Los 9; die Genehmigungsspalte ist leer. Diese Abwesenheit ist kein Ersatz für das Nachverfolgen des Schlüssels." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-BID-7-FIX-F ()
  <COND
-  (<VERB? EXAMINE SEARCH> <TELL “Die Schließe öffnet sich vom unteren Ende. Die Garantie hat ein Datum; es könnte dir verraten, welche von zwei verschiedenen Kopien echt sein könnte.” CR>)
+  (<VERB? EXAMINE SEARCH> <TELL "Die Schließe öffnet sich vom unteren Ende. Die Garantie hat ein Datum; es könnte dir verraten, welche von zwei verschiedenen Kopien echt sein könnte." CR>)
   (<VERB? OPEN>
-   <COND (,LDG-BID-7-USED <FSET ,LDG-BID-7-FIX ,OPENBIT> <TELL “Die zwei Klauseln können beide gelesen werden, ohne den Vertrag wieder zu versiegeln.” CR>)
-         (<NOT ,LDG-BID-5-USED> <TELL “Zwei Kopien existieren. Ohne ein Datum gibt es keine Möglichkeit zu sagen, welche zuerst kam.” CR>)
-         (T <SETG LDG-BID-7-USED T> <FSET ,LDG-BID-7-FIX ,OPENBIT> <TELL “Die frühere Kopie erlaubt keinen frühzeitigen Besitz. Ein nicht paraphierter Zusatz auf der oberen Kopie könnte jemanden ermutigt haben, der ein Versprechen für eine Quittung hielt.” CR>)>)
+   <COND (,LDG-BID-7-USED <FSET ,LDG-BID-7-FIX ,OPENBIT> <TELL "Die zwei Klauseln können beide gelesen werden, ohne den Vertrag wieder zu versiegeln." CR>)
+         (<NOT ,LDG-BID-5-USED> <TELL "Zwei Kopien existieren. Ohne ein Datum gibt es keine Möglichkeit zu sagen, welche zuerst kam." CR>)
+         (T <SETG LDG-BID-7-USED T> <FSET ,LDG-BID-7-FIX ,OPENBIT> <TELL "Die frühere Kopie erlaubt keinen frühzeitigen Besitz. Ein nicht paraphierter Zusatz auf der oberen Kopie könnte jemanden ermutigt haben, der ein Versprechen für eine Quittung hielt." CR>)>)
   (<VERB? CLOSE>
    <COND (<FSET? ,LDG-BID-7-FIX ,OPENBIT> <FCLEAR ,LDG-BID-7-FIX ,OPENBIT>
-          <TELL “Du schließt “ THE ,LDG-BID-7-FIX “.” CR>)
-         (T <TELL “Sie ist bereits geschlossen.” CR>)>)
+          <TELL "Du schließt “ THE ,LDG-BID-7-FIX “." CR>)
+         (T <TELL "Sie ist bereits geschlossen." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-BID-8-FIX-F ()
  <COND
-  (<VERB? EXAMINE SEARCH> <TELL “Sie ist so groß wie ein Signaturstrich; sie könnte Papier berühren, ohne genug Öl zu halten, um ein Scharnier zu lösen.” CR>)
+  (<VERB? EXAMINE SEARCH> <TELL "Sie ist so groß wie ein Signaturstrich; sie könnte Papier berühren, ohne genug Öl zu halten, um ein Scharnier zu lösen." CR>)
   (<VERB? RUB>
-   <COND (,LDG-BID-8-USED <TELL “Der getrocknete Pinsel ist nicht deine Quelle für Orangenöl.” CR>)
-         (T <SETG LDG-BID-8-USED T> <TELL “Es fühlt sich wie steifes Haar an, nicht wie Stoff. Die Borsten riechen nach grauer Tinte, nicht nach Orangen.” CR>)>)
+   <COND (,LDG-BID-8-USED <TELL "Der getrocknete Pinsel ist nicht deine Quelle für Orangenöl." CR>)
+         (T <SETG LDG-BID-8-USED T> <TELL "Es fühlt sich wie steifes Haar an, nicht wie Stoff. Die Borsten riechen nach grauer Tinte, nicht nach Orangen." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-BID-9-FIX-F ()
  <COND
-  (<VERB? EXAMINE> <TELL “Es listet auf, wer ein vorteilhaftes Motiv hatte. Ein Befund, der allein darauf basiert, würde die meisten im Raum benennen.” CR>)
+  (<VERB? EXAMINE> <TELL "Es listet auf, wer ein vorteilhaftes Motiv hatte. Ein Befund, der allein darauf basiert, würde die meisten im Raum benennen." CR>)
   (<VERB? READ>
-   <COND (,LDG-BID-9-USED <TELL “Die Frage des Motivs hat jetzt ihre eigene Zeile, außerhalb der Beweis-Spalten.” CR>)
-         (<NOT ,LDG-BID-7-USED> <TELL “Lies zuerst beide Vertragskopien. Ein vorteilhaftes Motiv reicht nicht, um zu wissen, was jeder Bieter erwartet hat.” CR>)
-         (T <SETG LDG-BID-9-USED T> <SCORE-UPD 4> <TELL “Du trennst Motiv von Verwahrung in der Randspalte. Der Vertrag erklärt, warum jemand das Messing wollte; nur der Verbleib des Schlüssels kann es in seine Hand legen.” CR>)>)
+   <COND (,LDG-BID-9-USED <TELL "Die Frage des Motivs hat jetzt ihre eigene Zeile, außerhalb der Beweis-Spalten." CR>)
+         (<NOT ,LDG-BID-7-USED> <TELL "Lies zuerst beide Vertragskopien. Ein vorteilhaftes Motiv reicht nicht, um zu wissen, was jeder Bieter erwartet hat." CR>)
+         (T <SETG LDG-BID-9-USED T> <SCORE-UPD 4> <TELL "Du trennst Motiv von Verwahrung in der Randspalte. Der Vertrag erklärt, warum jemand das Messing wollte; nur der Verbleib des Schlüssels kann es in seine Hand legen." CR>)>)
   (T <RFALSE>)>>
 <ROUTINE LDG-BID-9-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL “Ein gedämpfter Zeitplan sitzt in einem Filzstreifen, um das Fenster am Klappern gegen die Namen der Auktionatoren zu hindern. Der Weg führt östlich zur Salonsenke.” CR>
-  <COND (,LDG-BID-7-USED <TELL “Der geöffnete Weg führt nordöstlich zum Auktionator-Ersatzzimmer.” CR>)
-        (T <TELL “Der Weg nordöstlich zum Auktionator-Ersatzzimmer ist versperrt.” CR>)>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Ein gedämpfter Zeitplan sitzt in einem Filzstreifen, um das Fenster am Klappern gegen die Namen der Auktionatoren zu hindern. Der Weg führt östlich zur Salonsenke." CR>
+  <COND (,LDG-BID-7-USED <TELL "Der geöffnete Weg führt nordöstlich zum Auktionator-Ersatzzimmer." CR>)
+        (T <TELL "Der Weg nordöstlich zum Auktionator-Ersatzzimmer ist versperrt." CR>)>
   <RTRUE>)>>
 
 ; The morning launch annex
@@ -1293,12 +1293,12 @@
 
 <ROUTINE LDG-PULSE-IMPRESSION-F ()
  <COND
-  (<VERB? EXAMINE READ> <TELL “Zwei Doppelkerben markieren 11:57 und 12:03. Venn würde wollen, dass dies mit dem Waagendrucker selbst verglichen wird, nicht nur mit einer weiteren Kopie der Zeiten.” CR>)
+  (<VERB? EXAMINE READ> <TELL "Zwei Doppelkerben markieren 11:57 und 12:03. Venn würde wollen, dass dies mit dem Waagendrucker selbst verglichen wird, nicht nur mit einer weiteren Kopie der Zeiten." CR>)
   (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MVENN>>
-   <COND (,LDG-IMPRESSION-FILED <TELL “Venn beendet ihren Vergleichshinweis und schiebt den Abdruck zurück in deine Hand.” CR>)
-         (<NOT ,LDG-IMPRESSION-MATCHED> <TELL “\”Vergleiche ihn mit dem Waagendrucker\”, sagt Venn. \”Ich werde keine weitere ungeprüfte Uhr eintragen.\”” CR>)
+   <COND (,LDG-IMPRESSION-FILED <TELL "Venn beendet ihren Vergleichshinweis und schiebt den Abdruck zurück in deine Hand." CR>)
+         (<NOT ,LDG-IMPRESSION-MATCHED> <TELL "\”Vergleiche ihn mit dem Waagendrucker\”, sagt Venn. \”Ich werde keine weitere ungeprüfte Uhr eintragen.\”" CR>)
          (T <SETG LDG-IMPRESSION-FILED T> <SCORE-UPD 3>
-            <TELL “Venn verzeichnet ein unabhängig authentifiziertes Intervall neben dem Gewicht. Sie lässt den Abdruck bei dir, bis jemand das Los selbst unterzeichnen kann.” CR>)>)>>
+            <TELL "Venn verzeichnet ein unabhängig authentifiziertes Intervall neben dem Gewicht. Sie lässt den Abdruck bei dir, bis jemand das Los selbst unterzeichnen kann." CR>)>)>>
 
 <ROUTINE LDG-CREW-8-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Ein stumpfes Zinnrohr der Gewerkschaft ragt aus der Täfelung hervor. Die Akkordnische liegt nördlich und die Rückkehrstufe oben." CR>
@@ -1804,25 +1804,25 @@
  <COND
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,LDG-WITNESS-SLOT ,LDG-INITIAL-SLIP>>
    <COND (<NOT ,LDG-SAW-CUFF>
-          <TELL “»Schau erst mal hindurch«, sagt Nell. »Ich will wissen, welchen Teil du aufgeschrieben hättest.«” CR>
+          <TELL "»Schau erst mal hindurch«, sagt Nell. »Ich will wissen, welchen Teil du aufgeschrieben hättest.«" CR>
           <COND (<FSET? ,LDG-AIRING-ARM ,TOUCHBIT>
-                 <TELL “Sie kniff die Augen zusammen. »Es ist jetzt leer. Kannst du zurücklegen, was dort war?«” CR>)>)
+                 <TELL "Sie kniff die Augen zusammen. »Es ist jetzt leer. Kannst du zurücklegen, was dort war?«" CR>)>)
          (<NOT ,LDG-TRIED-RACK>
-          <TELL “»Du hast auch einen Ärmel gesehen?« Ihr Bleistift kehrt zum Wort TRÄGER zurück. »Hinter der Wand gibt es einen Weg. Ich konnte von hier keine Hand sehen.«” CR>)
+          <TELL "»Du hast auch einen Ärmel gesehen?« Ihr Bleistift kehrt zum Wort TRÄGER zurück. »Hinter der Wand gibt es einen Weg. Ich konnte von hier keine Hand sehen.«" CR>)
          (T <MOVE ,LDG-NELL ,LDG-COPY-HATCH>
             <MOVE ,LDG-NELL-COPY ,LDG-COPY-LEDGE>
             <FCLEAR ,LDG-NELL-COPY ,INVISIBLE>
-            <TELL “»Ein Ärmel kann vorbeigehen, wenn niemand vorbeigeht.« Nell sagt es einmal als Frage und das zweite Mal ohne eine. Sie streicht durch ihren Satz, statt ihn wegzuwischen. »Ich behalte die erste Kopie mit dem Fehler. Wenn ich nur den richtigen Teil lasse, sieht es aus, als hätte ich das andere nie gesagt.« Sie geht mit ihrem Bleistift zur Kopierluke.” CR>)>
+            <TELL "»Ein Ärmel kann vorbeigehen, wenn niemand vorbeigeht.« Nell sagt es einmal als Frage und das zweite Mal ohne eine. Sie streicht durch ihren Satz, statt ihn wegzuwischen. »Ich behalte die erste Kopie mit dem Fehler. Wenn ich nur den richtigen Teil lasse, sieht es aus, als hätte ich das andere nie gesagt.« Sie geht mit ihrem Bleistift zur Kopierluke." CR>)>
    <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,LDG-NELL-COPY>>
-   <TELL “»Die ist für ihn«, sagt Nell. »Ich würde sie selbst bringen, aber ich glaube, er hatte heute Nacht genug Leute, die er nicht kennt, die nach ihm gesehen haben.«” CR>
+   <TELL "»Die ist für ihn«, sagt Nell. »Ich würde sie selbst bringen, aber ich glaube, er hatte heute Nacht genug Leute, die er nicht kennt, die nach ihm gesehen haben.«" CR>
    <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<VERB? EXAMINE HELLO TELL>
    <COND (<IN? ,LDG-NELL ,LDG-COPY-HATCH>
-          <TELL “Nell steckt ihren Bleistift ins Haar. »Ich werde mich daran erinnern, wie sich das anfühlte«, sagt sie. »Nicht den Fehler. Den Moment davor, als ich dachte, ich wäre sicher.«” CR>)
-         (T <TELL “»Sie haben meinen Namen auf die Zeile für Zeugen geschrieben.« Nell drückt beide Ellenbogen in den polierten Streifen. »Es sah sehr schön dort aus. Ich will ihn nicht auf der falschen Zeile.«” CR>)>
+          <TELL "Nell steckt ihren Bleistift ins Haar. »Ich werde mich daran erinnern, wie sich das anfühlte«, sagt sie. »Nicht den Fehler. Den Moment davor, als ich dachte, ich wäre sicher.«" CR>)
+         (T <TELL "»Sie haben meinen Namen auf die Zeile für Zeugen geschrieben.« Nell drückt beide Ellenbogen in den polierten Streifen. »Es sah sehr schön dort aus. Ich will ihn nicht auf der falschen Zeile.«" CR>)>
    <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
-  (<VERB? LISTEN> <TELL “Sie spricht ihren Satz so leise, dass du nur hören kannst, wo sie für Atem innehält.” CR>)>>
+  (<VERB? LISTEN> <TELL "Sie spricht ihren Satz so leise, dass du nur hören kannst, wo sie für Atem innehält." CR>)>>
 
 <ROUTINE LDG-COPY-HATCH-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
@@ -1848,15 +1848,15 @@
        (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MIVES>>
         <LDG-IVES-READ-COPY> <RTRUE>)
        (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MVENN>>
-        <TELL “Venn lässt ihren Stift unten. »Die ist an Ives adressiert. Mach daraus kein Beweisstück, das mehr sagt, als sie gesehen hat.« Du behältst die Kopie.” CR>
+        <TELL "Venn lässt ihren Stift unten. »Die ist an Ives adressiert. Mach daraus kein Beweisstück, das mehr sagt, als sie gesehen hat.« Du behältst die Kopie." CR>
         <RTRUE>)
        (<VERB? RUB LOOK-BEHIND>
         <TELL "Die neue Tinte ist am Punkt durchgesunken, nicht weiter." CR>)>>
 
 <ROUTINE LDG-IVES-READ-COPY ()
  <COND (<NOT <HELD? ,LDG-NELL-COPY>>
-        <TELL “Bring ihm ihre eigenen Worte, keine andere Version davon.” CR>)
+        <TELL "Bring ihm ihre eigenen Worte, keine andere Version davon." CR>)
        (,LDG-IVES-HEARD-COPY
-        <TELL “»Ich habe es gelesen.« Ives betrachtet das gefaltete Blatt. »Lies die letzte Zeile zweimal.« Du hast die Kopie noch.” CR>)
+        <TELL "»Ich habe es gelesen.« Ives betrachtet das gefaltete Blatt. »Lies die letzte Zeile zweimal.« Du hast die Kopie noch." CR>)
        (T <SETG LDG-IVES-HEARD-COPY T> <SCORE-UPD 1>
-          <TELL “Ives legt einen Daumen auf das Papier, damit es sich nicht wellt. »Sie hat meinen Namen aus dem richtigen Satz gelassen und ihn in den richtigen eingetragen.« Er wartet, bis du beide Zeilen auch gelesen hast, dann schiebt er die Kopie zurück.” CR>)>>
+          <TELL "Ives legt einen Daumen auf das Papier, damit es sich nicht wellt. »Sie hat meinen Namen aus dem richtigen Satz gelassen und ihn in den richtigen eingetragen.« Er wartet, bis du beide Zeilen auch gelesen hast, dann schiebt er die Kopie zurück." CR>)>>

@@ -11,13 +11,13 @@ local function test_register_bezirk()
 
 	-- Enter Register District from Admissions
 	walk:play({
-		{ "oben", expect = "Registervorplatz" },
+		{ "oben", expect = "Registrierregal" },
 	})
 	assert(not env.MS_RETURN_DONE, "MS-RETURN-DONE sollte noch nicht gesetzt sein")
 
 	-- Examine the register rack
 	walk:play({
-		{ "untersuche Registrierregal", expect = "Register" },
+		{ "untersuche Registrierregal", expect = "Adressbücher" },
 		"suche Registrierregal",
 	})
 
@@ -25,15 +25,15 @@ local function test_register_bezirk()
 	walk:play({
 		"süden",        -- Seal Booth
 		"osten",        -- Lead Locker
-		{ "untersuche Übungsblei", expect = "Übungsblei" },
-		{ "nimm Übungsblei", expect = "Übungsblei" },
+		{ "untersuche Prüfkabel", expect = "flach" },
+		{ "nimm Prüfkabel", expect = "Genommen" },
 	})
-	assert(env.WINNER and env.WINNER ~= nil, "Spieler sollte das Übungsblei tragen")
+	assert(env.INQ(env.MS_PRACTICE_LEAD, env.WINNER), "Spieler sollte das Prüfkabel tragen")
 
 	-- Go to Circuit Bay and insert the practice lead
 	walk:play({
 		"osten",        -- Circuit Bay
-		{ "stecke Übungsblei in Rückgabebuchse", expect = "Schleife" },
+		{ "stecke Prüfkabel in Rücklaufbuchse", expect = "Prüfkontakt" },
 	})
 	assert(env.MS_RETURN_LOOP, "MS-RETURN-LOOP sollte nach dem Einsetzen gesetzt sein")
 
@@ -41,7 +41,7 @@ local function test_register_bezirk()
 	walk:play({
 		"süden",        -- Clerk's Balcony
 		"westen",       -- Tone Fold
-		{ "klopfe an Prüfglocke", expect = "Prüfglocke" },
+		{ "klopfe an Prüfglocke", expect = "Antwort" },
 	})
 	assert(env.MS_RETURN_DONE, "MS-RETURN-DONE sollte nach dem Klopfen gesetzt sein")
 
@@ -57,13 +57,13 @@ local function test_transit_bezirk()
 
 	-- Enter Transit District from Admissions
 	walk:play({
-		{ "süden", expect = "Nachteingang" },
+		{ "süden", expect = "Fahrplanhülle" },
 	})
 	assert(not env.MS_TRANSIT_DONE, "MS-TRANSIT-DONE sollte noch nicht gesetzt sein")
 
 	-- Read the timetable sleeve
 	walk:play({
-		{ "lies Fahrplanhülle", expect = "WARTEN" },
+		{ "lies Fahrplanhülle", expect = "Wartezelle" },
 	})
 
 	-- Go to Transit Clock and turn the arrival dial
@@ -72,7 +72,7 @@ local function test_transit_bezirk()
 		"osten",        -- Sorting Steps
 		"süden",        -- Coach Alcove
 		"osten",        -- Transit Clock
-		{ "drehe Ankunftsscheibe", expect = "leere Zelle" },
+		{ "drehe Ankunftsscheibe", expect = "leere Feld" },
 	})
 	assert(env.MS_TRANSIT_DIAL, "MS-TRANSIT-DIAL sollte nach dem Drehen gesetzt sein")
 
@@ -85,7 +85,7 @@ local function test_transit_bezirk()
 		"westen",       -- Parcel Walk
 		"süden",        -- Waiting Room
 		"westen",       -- Last Platform
-		{ "öffne Versandverschluss", expect = "Ankunftszeit" },
+		{ "öffne Abfahrtklappe", expect = "Ankunftszeit" },
 	})
 	assert(env.MS_TRANSIT_DONE, "MS-TRANSIT-DONE sollte nach dem Öffnen gesetzt sein")
 
@@ -101,8 +101,8 @@ local function test_dach_bezirk()
 
 	-- Enter from Quiet Hall to Night Stair
 	walk:play({
-		{ "westen", expect = "Saal der Stille" },
-		{ "westen", expect = "Nachttreppe" },
+		{ "westen", expect = "Holzbank" },
+		{ "westen", expect = "Nachtgeländer" },
 	})
 	assert(not env.MS_ROOF_DONE, "MS-ROOF-DONE sollte noch nicht gesetzt sein")
 
@@ -114,7 +114,7 @@ local function test_dach_bezirk()
 	-- Go to Lamp Nook and dim the lamp
 	walk:play({
 		"süden",        -- Lamp Nook
-		{ "schließe Lampenschutzhaube", expect = "Spalt" },
+		{ "schließe Lampenhaube", expect = "Spalt" },
 	})
 	assert(env.MS_ROOF_DIM, "MS-ROOF-DIM sollte nach dem Schließen gesetzt sein")
 
@@ -122,7 +122,7 @@ local function test_dach_bezirk()
 	walk:play({
 		"osten",        -- Roof Cell
 		"osten",        -- Sideline Walk
-		{ "öffne Sichtblende", expect = "Nebenstrecke" },
+		{ "öffne Sichtklappe", expect = "dunklen Route" },
 	})
 	assert(env.MS_ROOF_SIGHT, "MS-ROOF-SIGHT sollte nach dem Öffnen gesetzt sein")
 
@@ -130,7 +130,7 @@ local function test_dach_bezirk()
 	walk:play({
 		"süden",        -- Rooftop Bowl
 		"süden",        -- Watchman's Turn
-		{ "senke Wachfahne", expect = "Wachfahne" },
+		{ "senke Wachfähnchen", expect = "Wachflagge" },
 	})
 	assert(env.MS_ROOF_DONE, "MS-ROOF-DONE sollte nach dem Senken gesetzt sein")
 

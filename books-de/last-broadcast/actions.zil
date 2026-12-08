@@ -1831,7 +1831,34 @@
   <CHOICE "last-broadcast.coat.storm.tide" "Zum Pegelhäuschen gehen" "südwesten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>
 >
 
-<ROUTINE SUGGEST-ACTIONS () <LB-MAIN-CHOICES> <LX-ANNEX-CHOICES> <LB-RETURN-CHOICES> <LB-WATCH-CHOICES> <LB-COAT-CHOICES>>
+<ROUTINE LB-STORM-CHOICES ()
+ <COND
+ (<EQUAL? ,HERE ,LB-SORTING-BAY>
+  <CHOICE "last-broadcast.storm.sortierbucht.tally" "Die Kreidetabelle lesen" "lies kreide" ,CHOICE-INVESTIGATE 70>
+  <CHOICE "last-broadcast.storm.sortierbucht.west" "Zu den Coil Steps gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "last-broadcast.storm.sortierbucht.north" "Zur Rinnenkante gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "last-broadcast.storm.sortierbucht.east" "Zum Werkzeugpflock gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,LB-TOOL-PEG>
+  <COND (<IN? ,LB-REACH-HOOK ,LB-TOOL-PEG> <CHOICE "last-broadcast.storm.pflock.hook" "Den Langreifhaken nehmen" "nimm greifhaken" ,CHOICE-INTERACT 70>)>
+  <CHOICE "last-broadcast.storm.pflock.west" "Zur Sortierbucht gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "last-broadcast.storm.pflock.north" "Zum Schnitt gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "last-broadcast.storm.pflock.east" "Zur Lagertreppe gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,LB-RUNNEL-LIP>
+  <CHOICE "last-broadcast.storm.rinnenkante.south" "Zur Sortierbucht gehen" "süden" ,CHOICE-RETURN 70> <CHOICE-DETAILS "group" "move">
+  <CHOICE "last-broadcast.storm.rinnenkante.east" "Zum nahen Schnitt gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-LIP> <CHOICE "last-broadcast.storm.rinnenkante.board" "Das Korkbrett nehmen" "nimm brett" ,CHOICE-INTERACT 70>)>)
+ (<EQUAL? ,HERE ,LB-STRAINER-LANDING>
+  <CHOICE "last-broadcast.storm.siebtreppe.open" "Den Klapprahmen öffnen" "öffne sieb" ,CHOICE-INTERACT 70>
+  <COND (<HELD? ,LB-REACH-HOOK> <CHOICE "last-broadcast.storm.siebtreppe.fish" "Das Brett mit dem Haken heranziehen" "benutze greifhaken auf brett" ,CHOICE-INTERACT 80>)>
+  <CHOICE "last-broadcast.storm.siebtreppe.south" "Zum fernen Schnitt gehen" "süden" ,CHOICE-RETURN 70> <CHOICE-DETAILS "group" "move">)
+ (<EQUAL? ,HERE ,LB-FAR-SOCKET>
+  <COND (<AND <HELD? ,LB-DRIFT-BOARD> <IN? ,LB-DRIFT-BOARD ,WINNER>> <CHOICE "last-broadcast.storm.ferne.lay" "Das Brett über den Schnitt legen" "stecke brett in lücke" ,CHOICE-INTERACT 80>)>
+  <COND (<LB-SPANNED?> <CHOICE "last-broadcast.storm.ferne.cross" "Über den Schnitt gehen" "überquere lücke" ,CHOICE-PROGRESS 90>)>
+  <CHOICE "last-broadcast.storm.ferne.north" "Zur Siebtreppe gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
+  <CHOICE "last-broadcast.storm.ferne.south" "Zur Lagertreppe gehen" "süden" ,CHOICE-RETURN 70> <CHOICE-DETAILS "group" "move">)>
+>
+
+<ROUTINE SUGGEST-ACTIONS () <LB-MAIN-CHOICES> <LX-ANNEX-CHOICES> <LB-RETURN-CHOICES> <LB-WATCH-CHOICES> <LB-COAT-CHOICES> <LB-STORM-CHOICES>>
 
 ;"Isolated return-line demonstration. None of this writes case evidence."
 <GLOBAL LB-RETURN-COUPLED <>>
@@ -2222,7 +2249,7 @@
 
 <ROUTINE LB-SORTING-TALLY-F ()
  <COND (<VERB? EXAMINE READ>
-        <TELL "Die Streifen sortieren das Packmaterial danach, wo es passt, nicht danach, wem es gehört. RED: ACROSS THE CUT. Strainer löscht sich vom Netzbogen, wenn das Wasser ein Stück nimmt." CR>
+        <TELL "Die Streifen sortieren das Packmaterial danach, wo es passt, nicht danach, wem es gehört. ROT: ÜBER DEN SCHNITT. Das Sieb löst sich vom Netzbogen, sobald das Wasser ein Stück mitnimmt." CR>
         <RTRUE>)>>
 
 <ROUTINE LB-RUNNEL-LIP-F (RARG)
@@ -2284,7 +2311,7 @@
        (<VERB? OPEN MOVE>
         <COND (<FSET? ,LB-DRAIN-STRAINER ,ONBIT> <TELL "Der Rahmen ist bereits auf sein Gewicht." CR>)
               (T <FSET ,LB-DRAIN-STRAINER ,ONBIT>
-                 <TELL "Man nimmt die Spielräume des Gegengewichts und die Klapprahmen kippen. Ein Brett, das hier gefangen ist, wäre jetzt in Reichweite." CR>)>
+                 <TELL "Du nutzt den Spielraum des Gegengewichts; der Klapprahmen kippt. Ein Brett, das hier gefangen ist, wäre jetzt in Reichweite." CR>)>
         <RTRUE>)
        (<VERB? CLOSE PUSH>
         <COND (<FSET? ,LB-DRAIN-STRAINER ,ONBIT>
@@ -2306,7 +2333,7 @@
         <TELL "Halten Sie den Reach-Haken zuerst neben dem Board." CR>)
        (<OR <IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP> <IN? ,LB-DRIFT-BOARD ,LB-DRAIN-STRAINER>>
         <MOVE ,LB-DRIFT-BOARD ,HERE>
-        <TELL "Der Haken findet einen kleinen Schlitz am gestreiften Ende. Man zieht das Korkbrett über die Schiene auf den Trockenpflaster. Jetzt ist es sicher zu nehmen." CR>)
+        <TELL "Der Haken greift in den kleinen Schlitz am gestreiften Ende. Das Brett gleitet über die Schiene auf das trockene Pflaster. Jetzt kannst du es sicher nehmen." CR>)
        (T <TELL "Man braucht es nicht von hier aus zu fischen, man kann es direkt nehmen." CR>)>
  <RTRUE>>
 
@@ -2344,7 +2371,7 @@
         <COND (<NOT <EQUAL? ,PRSO ,LB-DRIFT-BOARD>> <TELL "Nur das markierte Brett kann Ihr Gewicht über den Schnitt tragen." CR>)
               (<NOT <HELD? ,LB-DRIFT-BOARD>> <TELL "Nehmen Sie das Board, bevor Sie versuchen, es zu legen." CR>)
               (T <MOVE ,LB-DRIFT-BOARD ,PRSI>
-                 <TELL "Das Brett fällt in diesen Fang. Sein anderes Ende setzt sich in der gegenüberliegenden Steckdose ein. Der Hebeschlitz bleibt auf dieser Bank; das Brett nimmt dein Gewicht von beiden Seiten." CR>)>)
+                 <TELL "Das Brett greift in diesen Fang; sein anderes Ende setzt sich in der gegenüberliegenden Steckdose ein. Der Hebeschlitz bleibt auf dieser Bank, und das Brett trägt dein Gewicht von beiden Seiten." CR>)>)
        (T <RFALSE>)>
  <RTRUE>>
 
@@ -2565,7 +2592,7 @@
        (<IN? ,LB-NAME-STRIP ,LB-BESS>
         <SETG LB-RELIEF-SENT 1>
         <MOVE ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
-        <TELL "Len setzt das Paket tief in der Schlinge. „Gut. Das Ding, das geht, ist weg. Das Ding, das bleibt, ist geblieben. Er bindet einen Hebeknoten mit einem Zug." CR>)
+        <TELL "Len setzt das Paket tief in die Schlinge und bindet es mit einem Zug fest. „Gut. Das Ding, das geht, ist weg. Das Ding, das bleibt, ist geblieben.“" CR>)
        (T <TELL "Len hält seine Hände auf den Knoten. \"Bess will sagen, was mit dem Namensstreifen passiert. Wir haben eine Minute. Geh und frag sie nach der Erleichterung.\"" CR>)>
  <RTRUE>>
 

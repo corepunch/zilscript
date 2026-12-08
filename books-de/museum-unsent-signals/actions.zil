@@ -397,9 +397,9 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-DRUM-BRAKE>> <TELL "Du lässt den Trommelbremsring an seinem Platz. Er ist so gebaut, dass er auf der Trommel aufliegt, ohne sie am Drehen von Hand zu hindern." CR>)>>
 
 <ROUTINE MS-WAX-SLIP-F ()
- <COND (<VERB? EXAMINE> <TELL “Die Schrift ist graues Wachs, in schwarzes Papier gerieben. Darunter erscheinen keine Adressen.” CR>)
-       (<VERB? READ> <TELL “»Verwende den Übungsstecker, um die Rücksendefassung zu überbrücken. Die andere Fassung hat noch eine echte Adresse.« Jemand hat zur Betonung einen Strich durch ANDERE gezogen.” CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-WAX-SLIP>> <TELL “Du lässt den Wachszettel an seinem Platz. Die Schrift ist graues Wachs, in schwarzes Papier gerieben. Darunter erscheinen keine Adressen.” CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Die Schrift ist graues Wachs, in schwarzes Papier gerieben. Darunter erscheinen keine Adressen." CR>)
+       (<VERB? READ> <TELL "»Verwende den Übungsstecker, um die Rücksendefassung zu überbrücken. Die andere Fassung hat noch eine echte Adresse.« Jemand hat zur Betonung einen Strich durch ANDERE gezogen." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-WAX-SLIP>> <TELL "Du lässt den Wachszettel an seinem Platz. Die Schrift ist graues Wachs, in schwarzes Papier gerieben. Darunter erscheinen keine Adressen." CR>)>>
 
 <ROUTINE MS-LEAD-LOCKER-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
@@ -449,9 +449,9 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-EMPTY-INSCRIBER>> <TELL "Du lässt den Leerabdrucker an seinem Platz. Nur der Teil, der einen erfolgreichen Test markiert, wurde in der Maschine belassen. Sein Typenrad kann keine andere Markierung drucken." CR>)>>
 
 <ROUTINE MS-TRANSFER-WRAPPER-F ()
- <COND (<VERB? EXAMINE> <TELL “Drei frühere Etiketten wurden sorgfältig abgelöst, ohne das darunter liegende Papier einzureißen.” CR>)
-       (<VERB? READ> <TELL “»Eine Aufnahme hat einen Eigentümer, kein Datum.« Die nächste Zeile endet bei LÖSCHEN, als ob noch ein weiteres Wort folgen sollte.” CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-TRANSFER-WRAPPER>> <TELL “Du lässt den Versandumschlag an seinem Platz. Drei frühere Etiketten wurden sorgfältig abgelöst, ohne das darunter liegende Papier einzureißen.” CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Drei frühere Etiketten wurden sorgfältig abgelöst, ohne das darunter liegende Papier einzureißen." CR>)
+       (<VERB? READ> <TELL "»Eine Aufnahme hat einen Eigentümer, kein Datum.« Die nächste Zeile endet bei LÖSCHEN, als ob noch ein weiteres Wort folgen sollte." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-TRANSFER-WRAPPER>> <TELL "Du lässt den Versandumschlag an seinem Platz. Drei frühere Etiketten wurden sorgfältig abgelöst, ohne das darunter liegende Papier einzureißen." CR>)>>
 
 <ROUTINE MS-FOAM-CRADLE-F ()
  <COND (<VERB? EXAMINE> <TELL "An den Rändern wurden kleine Schaumstücke herausgeschnitten, damit die Spule hineinpasst, ohne darin gefangen zu sein." CR>)
@@ -516,9 +516,9 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-SPEAKER-SKIRT>> <TELL "Du lässt das Lautsprecherbord an seinem Platz. Einst strahlte Klang nach allen Seiten aus. Die untere Lippe hat eine schmale Lücke, damit das Treppenhaus ruhig bleiben konnte." CR>)>>
 
 <ROUTINE MS-BROADCAST-DIAGRAM-F ()
- <COND (<VERB? EXAMINE> <TELL “Die Prüfschleife ist blau. Die Leitung zu den öffentlichen Lautsprechern ist schwarz und endet an einer echten Adresse.” CR>)
-       (<VERB? READ> <TELL “»Trenne die schwarze Einspeisung, bevor du die Trockenzunge prüfst. Ein stiller Test ist kein Grund, eine Live-Adresse zu verwenden.«” CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-BROADCAST-DIAGRAM>> <TELL “Du lässt den Sendeplan an seinem Platz. Die Prüfschleife ist blau. Die Leitung zu den öffentlichen Lautsprechern ist schwarz und endet an einer echten Adresse.” CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Die Prüfschleife ist blau. Die Leitung zu den öffentlichen Lautsprechern ist schwarz und endet an einer echten Adresse." CR>)
+       (<VERB? READ> <TELL "»Trenne die schwarze Einspeisung, bevor du die Trockenzunge prüfst. Ein stiller Test ist kein Grund, eine Live-Adresse zu verwenden.«" CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-BROADCAST-DIAGRAM>> <TELL "Du lässt den Sendeplan an seinem Platz. Die Prüfschleife ist blau. Die Leitung zu den öffentlichen Lautsprechern ist schwarz und endet an einer echten Adresse." CR>)>>
 
 <ROUTINE MS-ECHO-COLLAR-F ()
  <COND (<VERB? EXAMINE> <TELL "Ein dünner Keil hält eine Kurve etwas weiter nach außen als die andere." CR>)
@@ -575,9 +575,9 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-TEST-SCORECARD>> <TELL "Du lässt die Testkarte an ihrem Platz. Die geprägte Linie nahe dem unteren Rand lässt Raum, einen stillen Test zu verzeichnen, nicht seinen Inhalt." CR>)>>
 
 <ROUTINE MS-ENAMEL-BADGE-F ()
- <COND (<VERB? EXAMINE> <TELL “Einige der letzten Buchstaben sind abgeblättert. Die Schrift hätte nicht kleiner gemacht werden können, ohne den Titel zu verlieren.” CR>)
-       (<VERB? READ> <TELL “»Das Wartungspersonal verdient dieselbe Stille wie die Menschen, die die Geschichte schrieben.« Die Emaille hatte keinen Platz für eine Unterschrift.” CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-ENAMEL-BADGE>> <TELL “Du lässt das Emailleabzeichen an seinem Platz. Einige der letzten Buchstaben sind abgeblättert. Die Schrift hätte nicht kleiner gemacht werden können, ohne den Titel zu verlieren.” CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Einige der letzten Buchstaben sind abgeblättert. Die Schrift hätte nicht kleiner gemacht werden können, ohne den Titel zu verlieren." CR>)
+       (<VERB? READ> <TELL "»Das Wartungspersonal verdient dieselbe Stille wie die Menschen, die die Geschichte schrieben.« Die Emaille hatte keinen Platz für eine Unterschrift." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-ENAMEL-BADGE>> <TELL "Du lässt das Emailleabzeichen an seinem Platz. Einige der letzten Buchstaben sind abgeblättert. Die Schrift hätte nicht kleiner gemacht werden können, ohne den Titel zu verlieren." CR>)>>
 
 <ROUTINE MS-CUTTING-JIG-F ()
  <COND (<VERB? EXAMINE> <TELL "Die Backen haben weiche Kanten, um nichts deutlicher zu markieren als beabsichtigt." CR>)
@@ -646,9 +646,9 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-WORK-APRON>> <TELL "Du lässt die Arbeitsschürze an ihrem Platz. Der Verschleiß vorne hat die Form einer Werkbank, die nicht mehr im Raum steht." CR>)>>
 
 <ROUTINE MS-TIMETABLE-SLEEVE-F ()
- <COND (<VERB? EXAMINE> <TELL “Die leersten Felder sind mit WARTEN markiert, nicht UNGÜLTIG. Das Museum hatte einst Disponenten ebenso wie Besucher.” CR>)
-       (<VERB? READ> <TELL “»Suche die Ankunft auf der Bahnzeituhr. Lass die Wartezelle daneben leer.« Die Zeile endet, bevor ein Name gedruckt wird.” CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-TIMETABLE-SLEEVE>> <TELL “Du lässt die Fahrplanhülle an ihrem Platz. Die leersten Felder sind mit WARTEN markiert, nicht UNGÜLTIG. Das Museum hatte einst Disponenten ebenso wie Besucher.” CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Die leersten Felder sind mit WARTEN markiert, nicht UNGÜLTIG. Das Museum hatte einst Disponenten ebenso wie Besucher." CR>)
+       (<VERB? READ> <TELL "»Suche die Ankunft auf der Bahnzeituhr. Lass die Wartezelle daneben leer.« Die Zeile endet, bevor ein Name gedruckt wird." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-TIMETABLE-SLEEVE>> <TELL "Du lässt die Fahrplanhülle an ihrem Platz. Die leersten Felder sind mit WARTEN markiert, nicht UNGÜLTIG. Das Museum hatte einst Disponenten ebenso wie Besucher." CR>)>>
 
 <ROUTINE MS-PARCEL-SCALE-F ()
  <COND (<VERB? EXAMINE> <TELL "Ein zweiter Zeiger misst das Gewicht des Behälters, bevor etwas hineinkommt." CR>)
@@ -673,9 +673,9 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-ARRIVAL-DIAL>> <TELL "Du lässt die Ankunftsanzeige an ihrem Platz. Sie beschriftet eine bestimmte Ankunft, aber nicht die Person, die sie sah. Das WARTE-Feld im Fahrplan hat absichtlich keinen Namen." CR>)>>
 
 <ROUTINE MS-DELAY-TICKET-F ()
- <COND (<VERB? EXAMINE> <TELL “Das Papier wurde auf einer Seite häufiger angefasst. Jemandem wurde ein Grund angeboten, den er nicht noch einmal hören wollte.” CR>)
-       (<VERB? READ> <TELL “»Du kannst irgendwo warten, ohne ein öffentlicher Grund für eine Verspätung zu werden.« Der Schaffner behielt den Rest des Tickets.” CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-DELAY-TICKET>> <TELL “Du lässt den Verzögerungszettel an seinem Platz. Das Papier wurde auf einer Seite häufiger angefasst. Jemandem wurde ein Grund angeboten, den er nicht noch einmal hören wollte.” CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Das Papier wurde auf einer Seite häufiger angefasst. Jemandem wurde ein Grund angeboten, den er nicht noch einmal hören wollte." CR>)
+       (<VERB? READ> <TELL "»Du kannst irgendwo warten, ohne ein öffentlicher Grund für eine Verspätung zu werden.« Der Schaffner behielt den Rest des Tickets." CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-DELAY-TICKET>> <TELL "Du lässt den Verzögerungszettel an seinem Platz. Das Papier wurde auf einer Seite häufiger angefasst. Jemandem wurde ein Grund angeboten, den er nicht noch einmal hören wollte." CR>)>>
 
 <ROUTINE MS-CROSSING-MAT-F ()
  <COND (<VERB? EXAMINE> <TELL "Fäden an der gebogenen Kante sind dünn geworden. Die Kanten der ebenen Mitte sind noch ganz." CR>)
@@ -764,9 +764,9 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-ROOF-BRACE>> <TELL "Du lässt die Dachstrebe an ihrem Platz. Das neue Teil ist leichter. Das alte Teil ist größer, als es sein müsste, ursprünglich darauf erpicht, seine Arbeit zu zeigen." CR>)>>
 
 <ROUTINE MS-SLOTTED-JOURNAL-F ()
- <COND (<VERB? EXAMINE> <TELL “Die letzten Seiten bieten eine Spalte dafür, was geprüft wurde, und keine Spalte dafür, bei wem es geprüft wurde.” CR>)
-       (<VERB? READ> <TELL “»Lass die Sichtblende offen. Dimme die Lampe, bevor du die Wachflagge senkst. Liste die Menschen nicht auf, die sich entschieden zu bleiben.«” CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-SLOTTED-JOURNAL>> <TELL “Du lässt das Schlitzlogbuch an seinem Platz. Die letzten Seiten bieten eine Spalte dafür, was geprüft wurde, und keine Spalte dafür, bei wem es geprüft wurde.” CR>)>>
+ <COND (<VERB? EXAMINE> <TELL "Die letzten Seiten bieten eine Spalte dafür, was geprüft wurde, und keine Spalte dafür, bei wem es geprüft wurde." CR>)
+       (<VERB? READ> <TELL "»Lass die Sichtblende offen. Dimme die Lampe, bevor du die Wachflagge senkst. Liste die Menschen nicht auf, die sich entschieden zu bleiben.«" CR>)
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-SLOTTED-JOURNAL>> <TELL "Du lässt das Schlitzlogbuch an seinem Platz. Die letzten Seiten bieten eine Spalte dafür, was geprüft wurde, und keine Spalte dafür, bei wem es geprüft wurde." CR>)>>
 
 <ROUTINE MS-WATCH-FLAG-F ()
  <COND (<VERB? EXAMINE> <COND (,MS-ROOF-DONE <TELL "Auf der dunklen Seite des Dachs bleibt die alte Sichtlinie offen. Eine Person kann warten, ohne beobachtet zu werden." CR>) (T <TELL "Sie zu senken beendet die Wache, ohne Aufmerksamkeit zu erregen. Die Nebenlinie ist noch nicht sichtbar und die Lampe ist noch hell." CR>)>)

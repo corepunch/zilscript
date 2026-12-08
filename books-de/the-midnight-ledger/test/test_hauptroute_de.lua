@@ -12,7 +12,7 @@ local function loesung()
 	-- Garderobe: Ives befragen
 	walk:play({
 		"ost",
-		{ "untersuche porter ives", expect = "Schreibkreide" },
+		{ "untersuche porter ives", expect = "Kreide" },
 		"west",
 	})
 
@@ -62,7 +62,7 @@ local function loesung()
 	})
 	assert(env.REG_READ, "Schichtregister muss gelesen sein.")
 	walk:play({
-		{ "untersuche taxator orr", expect = "11:55" },
+		{ "untersuche taxator orr", expect = "fünf vor zwölf" },
 		"süd",
 	})
 

@@ -78,7 +78,7 @@
 
 <ROOM MS-REGISTER-LANDING (IN ROOMS) (DESC "Registerabsatz") (FLAGS RLANDBIT ONBIT)
  (EAST TO MS-INSPECTORS-BENCH)  (SOUTH TO MS-SEAL-BOOTH)  (DOWN TO ADMISSIONS)
- (LDESC "The register rack is almost empty, with one weight still bearing down on it. Inspector's Bench is to the east, with the Seal Booth to the south. The Admissions is below.")>
+ (LDESC "Das Registrierregal ist fast leer; nur ein Gewicht drückt es noch herunter. Östlich liegt die Prüferbank, südlich die Siegelkabine. Unter dir liegt der Aufnahmebereich.")>
 
 <OBJECT MS-REGISTER-RACK (IN MS-REGISTER-LANDING) (DESC "Registergestell") (SYNONYM RACK REGISTERGESTELL GESTELL) (ADJECTIVE REGISTER)
  (FLAGS NDESCBIT) (ACTION MS-REGISTER-RACK-F)>
@@ -402,7 +402,7 @@
 
 <ROOM MS-NIGHT-ENTRANCE (IN ROOMS) (DESC "Nachteingang") (FLAGS RLANDBIT ONBIT)
  (EAST TO MS-PARCEL-WALK)  (NORTH TO ADMISSIONS)
- (LDESC "A timetable sleeve hangs at the first bend with one empty cell in each row. The Parcel Walk runs east, with the Admissions to the north.")>
+ (LDESC "Am ersten Abzweig hängt eine Fahrplanhülle, in jeder Zeile ist eine Zelle leer. Östlich liegt der Paketgang, nördlich die Kassenhalle.")>
 
 <OBJECT MS-TIMETABLE-SLEEVE (IN MS-NIGHT-ENTRANCE) (DESC "Fahrplanhülle") (SYNONYM SLEEVE FAHRPLANHÜLLE FAHRPLANHUELLE HÜLLE) (ADJECTIVE TIMETABLE)
  (FLAGS NDESCBIT READBIT) (ACTION MS-TIMETABLE-SLEEVE-F)>
@@ -483,7 +483,7 @@
 
 <ROOM MS-NIGHT-STAIR (IN ROOMS) (DESC "Nachttreppe") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MS-LAMP-NOOK)  (EAST TO QUIET-HALL)
- (LDESC "The night rail is cool through an exceptionally smooth layer of paint. The way forks south to the Lamp Nook and east to the Quiet Hall.")>
+ (LDESC "Das Nachtgeländer ist unter einer ungewöhnlich glatten Lackschicht kühl. Der Weg teilt sich nach Süden zur Lampennische und nach Osten zum Saal der Stille.")>
 
 <OBJECT MS-NIGHT-RAIL (IN MS-NIGHT-STAIR) (DESC "Nachtgeländer") (SYNONYM RAIL NACHTGELÄNDER NACHTGELAENDER GELÄNDER) (ADJECTIVE NIGHT)
  (FLAGS NDESCBIT) (ACTION MS-NIGHT-RAIL-F)>
