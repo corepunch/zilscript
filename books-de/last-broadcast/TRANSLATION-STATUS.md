@@ -1,29 +1,15 @@
-# Die letzte Sendung: German edition in progress
+# Die letzte Sendung
 
-This edition is incomplete and is not ready for the catalog or release.
+The German draft solves the main case in 73 typed steps and 71 numbered
+selections. Thirteen story tests pass. They cover the coast, monitoring
+circuit, cable way, payroll, second listener, maintenance and roof paths,
+evidence and sealing, return line, roof watch, fountain pen and repaired
+oilskin. The central clues and reconstruction were compared with the English
+source. Both input modes reach the same result.
 
-A German command route reaches the solved case in 73 steps. From the zilscript
-directory run `lua books-de/last-broadcast/test/test_de_route.lua`; set
-`TRACE_DE_ROUTE=1` to inspect the full transcript. The test checks the evidence
-gates, reconstruction, one ending, and several critical German clue texts.
-Core locations, the opening, casebook, evidence comparisons, witness disclosures,
-recording, reconstruction, ending and all four levels of each hint were reviewed
-against the English source. The reviewed ending restores the original ZIL
-paragraph markers and preserves the distinction between physical evidence,
-testimony and Ada's confession.
-
-Still to do:
-
-- Review every other visible line against the English source. The remaining
-  machine draft contains factual omissions, incorrect names and terms, mixed
-  formal and informal address, and missing paragraph markers.
-- Translate and test all companion choice labels, hidden commands and details;
-  they are not covered by the typed route. Translate vocabulary and player
-  instructions for all objects, conversations and optional routes.
-- Review alternate evidence states, optional districts, tea and relief codas,
-  and every rejection and hint in context. Play those routes through the parser.
-- Validate the German catalog metadata in the app. Run the broader book regression suite
-  and review the complete book before calling the edition finished.
-
-German noun synonyms were added for the tested route. They are not a complete
-vocabulary pass. The underlying draft retains English synonyms and adjectives.
+The storm store, sorting bay, drain and net arch with the portable crossplate,
+the relief-parcel and family-name route from the felt passage to the boat
+room, and the teacup scene still need prose, vocabulary, companion choices,
+and walkthroughs. Check unreviewed alternate evidence and object responses
+against the original clues, and verify those routes' effects on the ending.
+The draft remains outside the German catalog pending those checks.

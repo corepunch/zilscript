@@ -45,7 +45,7 @@
 	<SETG COMPACT-ROOM-LISTS T>
 	<SETG HERE ,DISPATCH> <SETG VERBOSE T> <SETG LIT T>
 	<SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
-	<TELL "Deine erste Wettervorhersage ist dir davongelaufen. Nimbus, die einzige Regenwolke der Stadt, hat sich versteckt. Vor dem Umzug muss die Postmeisterin den Regen geregelt haben." CR CR>
+	<TELL "Deine erste Wettervorhersage ist dir davongelaufen. Nimbus, die einzige Regenwolke der Stadt, hat sich versteckt. Bis der Umzug beginnt, braucht die Postmeisterin einen Plan für den Regen." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP> <AGAIN>>
 <ROUTINE DISPATCH-F (RARG)
@@ -57,7 +57,7 @@
 	 <TELL " Im Norden liegt die Terrasse. Aus der Küche im Westen duftet es nach Gebäck. Die Treppe zum Archiv führt nach Süden hinunter, der Vorhersagebalkon liegt im Osten." CR>)>>
 <ROUTINE TERRACE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
-	 <TELL "Auf der warmen Ziegelterrasse knacken die roten Ziegel.">
+	 <TELL "Auf der Terrasse knacken die sonnenwarmen Ziegel.">
 	 <COND (,PUBLISHED
 	        <COND (<IN? ,CLOUD ,TERRACE> <TELL " Wolke Nimbus schwebt hier, während die neue Vorhersage summt.">)
 	              (T <TELL " Über dir summt die neue Vorhersage.">)>)
@@ -1798,13 +1798,13 @@
         <TELL "Tansy zählt die Löcher mit dem Daumen, nie mit der Nadel. Der Wind zog das Segel einmal aus den Händen eines Kindes, bevor sie die dicke rote Linie darübernähte." CR> <RTRUE>)
        (<VERB? TELL>
         <COND (,PW-LINING-PENDING
-               <TELL "Tansy shakes her head without looking up from the needle. “Don't shut the loft to keep it warm. Wet cloth needs a way out for the damp.”" CR>)
+               <TELL "Tansy schüttelt den Kopf, ohne von der Nadel aufzusehen. „Schließ den Boden nicht, um die Wärme zu halten. Feuchter Stoff muss seine Nässe loswerden können.“" CR>)
               (,PW-LINING-DRY
-               <TELL "Tansy bites through a short thread. “The cloth dried without pulling. Good. I won't have to make the sail smaller to fit it.”" CR>)
+               <TELL "Tansy beißt einen kurzen Faden durch. „Der Stoff ist getrocknet, ohne sich zu verziehen. Gut. Ich muss das Segel nicht verkleinern, damit es passt.“" CR>)
               (,PW-LINING-STICKY
-               <TELL "Tansy shakes out the paper pattern. “Two wet folds are still stuck. The sail will hold its shape if you give the air somewhere to go, not if you pull harder.”" CR>)
+               <TELL "Tansy schüttelt das Schnittmuster aus Papier aus. „Zwei nasse Falten kleben noch zusammen. Das Segel behält seine Form, wenn die Luft entweichen kann, nicht wenn du fester ziehst.“" CR>)
               (,PW-SHADE-DESTINATION
-               <TELL "Tansy tips her head toward the line without lifting her needle. “Hear that? If you can hear the wire, the seat is still moving.”" CR>)
+               <TELL "Tansy neigt den Kopf zur Leine, ohne die Nadel zu heben. „Hörst du das? Solange der Draht klingt, bewegt sich der Sitz noch.“" CR>)
               (<IN? ,PW-SHADE-BODY ,PW-HALFWAY-BRACKET>
                <TELL "„Die Zwischenstation ist zum Umentscheiden da“, sagt Tansy. Sie zieht einen Stich fest. „Nicht alle wollen ganz hinüber, nur weil der Wind es tut.“" CR>)
               (T <TELL "„Ich habe das Segel wendbar gemacht“, sagt Tansy. Sie prüft den Faden zwischen zwei Fingern. „Du darfst wählen, auf welchen Wind du hörst.“" CR>)>
@@ -1904,88 +1904,88 @@
  <COND (<NOT <IN? ,PW-NERI ,PW-GLOVE-BENCH>> <RFALSE>)
        (<IN? ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
         <COND (<EQUAL? ,HERE ,PW-LISTEN-POCKET ,PW-GLOVE-BENCH>
-               <TELL CR "“That's better,” says Neri, quietly enough not to spoil it." CR> <RTRUE>)>
+               <TELL CR "„So ist es besser“, sagt Neri, gerade leise genug, um es nicht zu stören." CR> <RTRUE>)>
         <RFALSE>)
        (<EQUAL? ,HERE ,PW-LISTEN-POCKET ,PW-GLOVE-BENCH>
-        <TELL CR "Neri pulls her thread short. “It's not supposed to shout. Somebody took the little blue thing out of its notch.”" CR> <RTRUE>)
+        <TELL CR "Neri zieht ihren Faden kurz. „Es soll nicht schreien. Jemand hat das kleine blaue Ding aus seiner Kerbe genommen.“" CR> <RTRUE>)
        (<EQUAL? ,HERE ,PW-THUMB-LADDER>
-        <TELL CR "“If you're coming back,” Neri calls from the bench, “bring your ears. If you find a little blue cup with a nick in it, bring that too.”" CR> <RTRUE>)>
+        <TELL CR "„Wenn du zurückkommst“, ruft Neri von der Bank, „bring deine Ohren mit. Und wenn du einen kleinen blauen Becher mit einer Kerbe findest, bring ihn auch mit.“" CR> <RTRUE>)>
  <RFALSE>>
 
 <ROUTINE PW-NERI-F ()
  <COND (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,PW-NERI>>
         <COND (<NOT <EQUAL? ,PRSO ,PW-WORK-THIMBLE>>
-               <TELL "Neri looks over her glasses. “That's yours. Mine's blue, and the rim has a notch I filed too far.”" CR>)
+               <TELL "Neri blickt über ihre Brille. „Das gehört dir. Meiner ist blau und hat am Rand eine Kerbe, die ich zu tief gefeilt habe.“" CR>)
               (<NOT <HELD? ,PRSO>>
-               <TELL "“Bring it here where I can see the rim.”" CR>)
+               <TELL "„Bring ihn her, damit ich den Rand sehen kann.“" CR>)
               (<VERB? SHOW>
                <SETG PW-NERI-SAW-THIMBLE T>
-               <TELL "Neri turns your hand toward the light without taking the thimble. “I filed straight through the rim. That gap will leave enough room for a whisper on our chimney wire.”" CR>)
+               <TELL "Neri dreht deine Hand ins Licht, ohne den Fingerhut zu nehmen. „Ich habe ganz durch den Rand gefeilt. Die Lücke lässt genug Platz für ein Flüstern auf unserem Kamindraht.“" CR>)
               (T
                <SETG PW-NERI-SAW-THIMBLE T>
                <MOVE ,PW-WORK-THIMBLE ,PW-THUMB-CUP>
-               <TELL "Neri rolls the thimble into her thumb cup and sets it on the edge of the bench. “I missed that. But it isn't earning its keep in here. Take it back if you want to hear what the chimney has to say.”" CR>)>
+               <TELL "Neri rollt den Fingerhut in ihre Daumenmulde und legt ihn an den Rand der Bank. „Den habe ich vermisst. Aber hier drin nützt er niemandem. Nimm ihn wieder mit, wenn du hören willst, was der Kamin zu sagen hat.“" CR>)>
         <RTRUE>)
        (<VERB? TELL>
         <COND (<IN? ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
-               <TELL "Neri smiles without looking up. “That's a good size for a whisper. Anything bigger wakes people who didn't ask to hear it.”" CR>)
+               <TELL "Neri lächelt, ohne aufzusehen. „Das ist die richtige Größe für ein Flüstern. Alles Größere weckt Leute, die gar nichts hören wollten.“" CR>)
               (,PW-NERI-SAW-THIMBLE
-               <TELL "“Notch toward the wall,” says Neri. She holds a seam open with one thumb. “Nothing should close all the way if someone might need to speak through it.”" CR>)
-              (T <TELL "“Some ask for a minute's quiet,” says Neri. She shakes a loose stitch straight. “That's not the same as shutting everyone up.”" CR>)>
+               <TELL "„Die Kerbe zur Wand“, sagt Neri. Mit einem Daumen hält sie eine Naht offen. „Nichts sollte sich ganz schließen, wenn jemand vielleicht hindurch sprechen muss.“" CR>)
+              (T <TELL "„Manche bitten um eine Minute Ruhe“, sagt Neri und streicht einen losen Stich glatt. „Das ist etwas anderes, als alle zum Schweigen zu bringen.“" CR>)>
         <RTRUE>)
        (<VERB? EXAMINE LISTEN>
-        <TELL "Neri supplies gloves with new thumbs, never with new fingers. The fingers, she says, remember the weather they grew around." CR> <RTRUE>)>>
+        <TELL "Neri versieht Handschuhe mit neuen Daumen, aber nie mit neuen Fingern. Die Finger, sagt sie, erinnern sich an das Wetter, um das sie herum gewachsen sind." CR> <RTRUE>)>>
 
 <ROUTINE PW-CROOKED-TUBE-F ()
  <COND (<VERB? EXAMINE>
         <COND (<NOT ,PW-NERI-CUE-STAGED>
                <SETG PW-NERI-CUE-STAGED T>
                <ENABLE <QUEUE I-PW-NERI-CUE 4>>)>
-        <TELL "The speaker was made for one small ear. Its mouth points toward the sleepers, not back at the person turning the chimney cap. You can listen to it without speaking." CR> <RTRUE>)
+        <TELL "Der Lautsprecher ist für ein kleines Ohr gemacht. Seine Öffnung zeigt zu den Schlafenden, nicht zurück zu der Person, die die Kaminkappe dreht. Du kannst zuhören, ohne zu sprechen." CR> <RTRUE>)
        (<VERB? LISTEN>
         <COND (<IN? ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
-               <TELL "The buzz has settled into one low gap in the wind. From beyond the wool curtain a child asks, “Would you stay till I fall asleep, please?” A chair scrapes closer." CR>)
-              (T <TELL "A sharp wire buzz overwhelms the rest. You can hear the shelter, but nothing it is trying to say." CR>)>
+               <TELL "Das Summen hat sich in eine leise Lücke im Wind gelegt. Hinter dem Wollvorhang fragt ein Kind: „Bleibst du bitte, bis ich eingeschlafen bin?“ Ein Stuhl rückt scharrend näher." CR>)
+              (T <TELL "Ein schrilles Surren des Drahts übertönt alles andere. Du kannst die Unterkunft hören, aber nicht, was dort gesagt wird." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-CHIMNEY-WIRE-F ()
  <COND (<AND <EQUAL? ,PRSI ,PW-CHIMNEY-WIRE> <VERB? PUT PUT-ON>>
         <COND (<AND <EQUAL? ,PRSO ,PW-WORK-THIMBLE> <HELD? ,PRSO>>
                <MOVE ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
-               <TELL "The thimble's notch catches both prongs without plugging the tube. You can feel the wire stop rattling through your fingertips." CR>)
-              (T <TELL "That would either fall off or close up the whole mouth. The split needs a very small rim with a notch." CR>)>
+               <TELL "Die Kerbe des Fingerhuts fasst beide Zinken, ohne das Rohr zu verstopfen. Du spürst an den Fingerspitzen, wie der Draht aufhört zu klappern." CR>)
+              (T <TELL "Das würde entweder abfallen oder die ganze Öffnung verschließen. Die Gabel braucht einen sehr kleinen Rand mit einer Kerbe." CR>)>
         <RTRUE>)
        (<VERB? EXAMINE RUB LISTEN>
         <COND (<IN? ,PW-WORK-THIMBLE ,PW-CHIMNEY-WIRE>
-               <TELL "The notch straddles the two prongs. It leaves a slit just the width of a child's fingernail." CR>)
-              (T <TELL "The two prongs are worn smooth at the end. They should touch something just big enough to keep them from rattling together." CR>)>
+               <TELL "Die Kerbe sitzt über beiden Zinken. Sie lässt einen Spalt frei, gerade so breit wie der Fingernagel eines Kindes." CR>)
+              (T <TELL "Die beiden Zinken sind an den Enden glatt abgenutzt. Sie sollten etwas berühren, das gerade groß genug ist, um ihr Zusammenklappern zu verhindern." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-FELT-SEAM-F ()
  <COND (<VERB? EXAMINE>
         <COND (<FSET? ,PW-WORK-THIMBLE ,INVISIBLE>
-               <TELL "A small round lump draws the seam out of shape. It would have been invisible if the seam were properly pulled down." CR>)
-              (T <TELL "The empty seam has the shape of a thumb in a mitten." CR>)> <RTRUE>)
+               <TELL "Ein kleiner runder Knubbel verzieht die Naht. Wäre die Naht richtig glatt gezogen, hätte man ihn nicht gesehen." CR>)
+              (T <TELL "Die leere Naht hat die Form eines Daumens in einem Fäustling." CR>)> <RTRUE>)
        (<VERB? SEARCH LOOK-UNDER PULL MOVE>
         <COND (<FSET? ,PW-WORK-THIMBLE ,INVISIBLE>
                <FCLEAR ,PW-WORK-THIMBLE ,INVISIBLE>
-               <TELL "The blue thimble rolls out into the light. Someone missed it while mending this very seam." CR>)
-              (T <TELL "You turn the seam over; the crease inside is empty." CR>)>
+               <TELL "Der blaue Fingerhut rollt ins Licht. Jemand hat ihn vermisst, während genau diese Naht geflickt wurde." CR>)
+              (T <TELL "Du drehst die Naht um; die Falte innen ist leer." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-WORK-THIMBLE-F ()
  <COND (<VERB? EXAMINE READ>
-        <TELL "The rim is filed in one place. Its blue enamel has worn away above the notch, and a shallow N is scratched inside." CR> <RTRUE>)
-       (<VERB? RUB> <TELL "The enamel is cold. The filed place is smooth enough not to catch thread." CR> <RTRUE>)>>
+        <TELL "Der Rand ist an einer Stelle gefeilt. Über der Kerbe ist die blaue Emaille abgenutzt, und innen ist ein flaches N eingeritzt." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "Die Emaille ist kalt. Die gefeilte Stelle ist glatt genug, dass kein Faden hängen bleibt." CR> <RTRUE>)>>
 
 <ROUTINE PW-THUMB-RAIL-F ()
  <COND (<VERB? EXAMINE RUB>
-        <TELL "The marks are on the inside of the rail, where a climbing child can hold with both hands without scraping either thumb." CR> <RTRUE>)
-       (<VERB? LISTEN> <TELL "The old ladder complains only when you take your weight off it." CR> <RTRUE>)>>
+        <TELL "Die Spuren liegen innen am Geländer, wo ein kletterndes Kind sich mit beiden Händen festhalten kann, ohne sich die Daumen aufzuschürfen." CR> <RTRUE>)
+       (<VERB? LISTEN> <TELL "Die alte Leiter ächzt nur, wenn du dein Gewicht von ihr nimmst." CR> <RTRUE>)>>
 
 <ROUTINE PW-THUMB-CUP-F ()
- <COND (<VERB? EXAMINE> <TELL "Neri puts tools here if a child might need to borrow them. The bowl is shallow enough to fish in without looking." CR> <RTRUE>)
-       (<VERB? RUB> <TELL "Inside feels like the inside of a glove, bright and worn where hands have searched." CR> <RTRUE>)>>
+ <COND (<VERB? EXAMINE> <TELL "Neri legt Werkzeuge hier ab, wenn ein Kind sie vielleicht ausleihen möchte. Die Schale ist flach genug, um blind darin zu suchen." CR> <RTRUE>)
+       (<VERB? RUB> <TELL "Innen fühlt es sich an wie in einem Handschuh: hell und abgenutzt, wo Hände gesucht haben." CR> <RTRUE>)>>
 
 ;"The hook is visible before it is reachable. Losing the first opportunity
   leaves the same physical object in one of two reachable catch places."
@@ -2000,10 +2000,10 @@
                <ENABLE <QUEUE I-PW-HOOK-SLIPS 5>>)>
         <RFALSE>)
        (<EQUAL? .RARG ,M-LOOK>
-        <TELL "The Kite Loft is west. Boards skirt a gap east to the low rail. The shutters are north and steps descend to the rafters.">
+        <TELL "Der Drachenboden liegt im Westen. Bretter führen im Osten um eine Lücke zum niedrigen Geländer. Im Norden sind die Läden, Stufen führen hinunter zu den Sparren.">
         <COND (<IN? ,PW-BRASS-HOOK ,PW-HOOK-RAILING>
-               <TELL " A brass hook glints on the line, just beyond your hand.">)
-              (,PW-KITE-HOOK-IN-GRILLE <TELL " A brass glint is moving behind the far chimney grille.">)>
+               <TELL " Ein Messinghaken blitzt an der Leine, knapp außerhalb deiner Reichweite.">)
+              (,PW-KITE-HOOK-IN-GRILLE <TELL " Hinter dem fernen Kaminstegitter bewegt sich ein Messingblitz.">)>
         <CRLF>)>>
 
 <ROUTINE I-PW-HOOK-SLIPS ()
@@ -2014,11 +2014,11 @@
  <SETG PW-KITE-HOOK-IN-GRILLE T>
  <ENABLE <QUEUE I-PW-HOOK-DROPS 4>>
  <COND (<EQUAL? ,HERE ,PW-KITE-LEDGE ,PW-HOOK-RAILING>
-        <TELL CR "The hook uncurls from the low iron post and slides east down the line toward the chimney." CR> <RTRUE>)
+        <TELL CR "Der Haken löst sich vom niedrigen Eisenpfosten und gleitet auf der Leine nach Osten zum Kamin." CR> <RTRUE>)
        (<EQUAL? ,HERE ,PW-BREAD-TIN-ROOF>
-        <TELL CR "Moss catches a shutter before it falls. “There went the hook. Don't put a whole arm after a little thing.”" CR> <RTRUE>)
+        <TELL CR "Moss fängt einen Laden auf, bevor er fällt. „Da ist der Haken. Steck nicht gleich den ganzen Arm nach einem kleinen Ding aus.“" CR> <RTRUE>)
        (<EQUAL? ,HERE ,PW-TIN-FLUTE>
-        <TELL CR "A brass hook comes skittering up the grille. It has dropped too low for the slit." CR> <RTRUE>)>
+        <TELL CR "Ein Messinghaken klappert das Gitter hinauf. Für den Schlitz ist er zu tief hinabgefallen." CR> <RTRUE>)>
  <RFALSE>>
 
 <ROUTINE I-PW-HOOK-DROPS ()
@@ -2027,120 +2027,120 @@
  <COND (,PW-KITE-BOARD-SET
         <MOVE ,PW-BRASS-HOOK ,PW-LAMP-SLING>
         <COND (<EQUAL? ,HERE ,PW-CATCH-BENCH>
-               <TELL CR "The lamp sling jerks once. The brass hook has come through point first, without tearing the cloth." CR> <RTRUE>)>)
+               <TELL CR "Die Lampenschlinge zuckt einmal. Der Messinghaken ist mit der Spitze zuerst hindurchgekommen, ohne den Stoff zu zerreißen." CR> <RTRUE>)>)
        (T
         <MOVE ,PW-BRASS-HOOK ,PW-BARE-RAFTER>
         <COND (<EQUAL? ,HERE ,PW-RAFTER-RUN>
-               <TELL CR "Click! The brass hook catches on a nail in the bare rafter." CR> <RTRUE>)>)>
+               <TELL CR "Klick! Der Messinghaken bleibt an einem Nagel im kahlen Sparren hängen." CR> <RTRUE>)>)>
  <RFALSE>>
 
 <ROUTINE PW-BRIDLE-DOWN ()
  <COND (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE> <RETURN ,PW-RAFTER-RUN>)
-       (T <TELL "The ladder is folded up out of reach. Keep the orange bridle open first." CR> <RFALSE>)>>
+       (T <TELL "Die Leiter ist hochgeklappt und außer Reichweite. Halte zuerst das orange Zaumzeug offen." CR> <RFALSE>)>>
 
 <ROUTINE PW-BRIDLE-UP ()
  <COND (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE> <RETURN ,PW-KITE-LOFT>)
-       (T <TELL "The folded ladder does not reach your feet. The shallow steps north are always open." CR> <RFALSE>)>>
+       (T <TELL "Die zusammengeklappte Leiter reicht nicht bis zu deinen Füßen. Die flachen Stufen im Norden sind immer offen." CR> <RFALSE>)>>
 
 <ROUTINE PW-HOOK-GLINT-F ()
  <COND (<VERB? TAKE RUB REACH>
-        <TELL "You can see the open end, but the gap is beyond even your fingertips. The low railing east would bring it within reach." CR> <RTRUE>)
+        <TELL "Du siehst das offene Ende, doch die Lücke liegt selbst außerhalb deiner Fingerspitzen. Am niedrigen Geländer im Osten wärst du nahe genug." CR> <RTRUE>)
        (<VERB? EXAMINE>
-        <TELL "It has a fat curve and a narrow end. It isn’t tied to anything. Each twitch of the line nudges it a little farther down." CR> <RTRUE>)>>
+        <TELL "Er hat eine breite Rundung und ein schmales Ende. Er ist nirgends festgebunden. Jedes Zucken der Leine schiebt ihn ein Stück weiter hinab." CR> <RTRUE>)>>
 
 <ROUTINE PW-BRASS-HOOK-F ()
  <COND (<VERB? EXAMINE>
         <COND (,PW-KITE-HOOK-IN-GRILLE
-               <TELL "It flashes below the narrow slit. There is no room to get at it from this side of the grille." CR>)
-              (T <TELL "Both ends are blunt. One end is broad enough to hold two turns of a cord apart, the way the loft's bridle needs." CR>)>
+               <TELL "Er blitzt unter dem schmalen Schlitz. Von dieser Seite des Gitters kommst du nicht an ihn heran." CR>)
+              (T <TELL "Beide Enden sind stumpf. Ein Ende ist breit genug, um zwei Windungen einer Schnur auseinanderzuhalten, wie es das Zaumzeug auf dem Boden braucht." CR>)>
         <RTRUE>)
        (<VERB? RUB>
-        <COND (,PW-KITE-HOOK-IN-GRILLE <TELL "The grille is all you can feel from here." CR>)
-              (T <TELL "You find a worn place on the inside of the curve. It has pressed against cord, not cloth." CR>)>
+        <COND (,PW-KITE-HOOK-IN-GRILLE <TELL "Von hier aus kannst du nur das Gitter ertasten." CR>)
+              (T <TELL "An der Innenseite der Rundung findest du eine abgenutzte Stelle. Sie hat gegen eine Schnur gedrückt, nicht gegen Stoff." CR>)>
         <RTRUE>)
        (<VERB? TAKE>
         <COND (,PW-KITE-HOOK-IN-GRILLE
-               <TELL "It is below your hand; you would only push it farther away through the grille." CR> <RTRUE>)
+               <TELL "Er liegt unter deiner Hand; durch das Gitter würdest du ihn nur weiter wegschieben." CR> <RTRUE>)
               (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
                <MOVE ,PW-BRASS-HOOK ,WINNER>
-               <TELL "You unclip the hook. It comes free with a click; the ladder folds under the rack." CR> <RTRUE>)
+               <TELL "Du löst den Haken. Mit einem Klick kommt er frei; die Leiter klappt unter dem Gestell zusammen." CR> <RTRUE>)
               (<IN? ,PW-BRASS-HOOK ,PW-HOOK-RAILING>
                <MOVE ,PW-BRASS-HOOK ,WINNER>
                <FSET ,PW-BRASS-HOOK ,TOUCHBIT>
                <FSET ,PW-HOOK-GLINT ,INVISIBLE>
                <DISABLE <INT I-PW-HOOK-SLIPS>>
-               <TELL "You get your finger through the broad curve just before the line twitches again." CR> <RTRUE>)>)>>
+               <TELL "Gerade bevor die Leine wieder zuckt, bekommst du den Finger durch die breite Rundung." CR> <RTRUE>)>)>>
 
 <ROUTINE PW-SNAG-POST-F ()
  <COND (<VERB? EXAMINE RUB>
-        <TELL "The low side of the post is almost polished away. Something small would come clear of it in the next tug of the line." CR> <RTRUE>)
+        <TELL "Die niedrige Seite des Pfostens ist beinahe blank gerieben. Etwas Kleines würde sich beim nächsten Zug an der Leine davon lösen." CR> <RTRUE>)
        (<VERB? KNOCK>
-        <TELL "The iron makes a dull note. The line answers farther along, where it meets the chimney." CR> <RTRUE>)>>
+        <TELL "Das Eisen gibt einen dumpfen Ton von sich. Die Leine antwortet weiter hinten, wo sie auf den Kamin trifft." CR> <RTRUE>)>>
 
 <ROUTINE PW-MOSS-F ()
  <COND (<AND <VERB? SHOW> <EQUAL? ,PRSI ,PW-MOSS> <EQUAL? ,PRSO ,PW-BRASS-HOOK>>
-        <TELL "Moss tries the hook on a shutter and hands it straight back. “Too stout for that. Your orange loop in the kite loft will mind it less.”" CR> <RTRUE>)
+        <TELL "Moss probiert den Haken an einem Laden und gibt ihn gleich zurück. „Dafür ist er zu kräftig. Deine orange Schlaufe auf dem Drachenboden wird weniger dagegen haben.“" CR> <RTRUE>)
        (<VERB? TELL>
         <COND (,PW-KITE-HOOK-IN-GRILLE
-               <TELL "“The grille won't give.” Moss puts a shutter flat with two fingers. “If it doesn't land in the sling, try the bare rafter.”" CR>)
+               <TELL "„Das Gitter gibt nicht nach.“ Moss legt mit zwei Fingern einen Laden flach. „Wenn er nicht in der Schlinge landet, versuch es mit dem kahlen Sparren.“" CR>)
               (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
-               <TELL "Moss stops balancing shutters for a moment. “That ladder used to take two people. Now a person with one spare hand can climb it.”" CR>)
+               <TELL "Moss hört einen Moment auf, Läden auszubalancieren. „Früher brauchte man für die Leiter zwei Leute. Jetzt kann jemand mit einer freien Hand hinaufklettern.“" CR>)
               (T
-               <TELL "“Everything that comes loose goes somewhere.” Moss catches a shutter by its edge. “Listen first. It saves climbing in the wrong direction.”" CR>)>
+               <TELL "„Alles, was sich löst, landet irgendwo.“ Moss fängt einen Laden an der Kante. „Hör zuerst hin. Dann kletterst du nicht in die falsche Richtung.“" CR>)>
         <RTRUE>)
        (<VERB? EXAMINE>
-        <TELL "A shirt button stands in for one of Moss’s buckles. Nothing up here seems to keep its first job for long." CR> <RTRUE>)>>
+        <TELL "Ein Hemdknopf ersetzt eine von Moss’ Schnallen. Hier oben scheint nichts lange seine erste Aufgabe zu behalten." CR> <RTRUE>)>>
 
 <ROUTINE PW-DRYING-SHUTTERS-F ()
- <COND (<VERB? EXAMINE> <TELL "The edges are marked with tiny strokes, one for each time a shutter has been moved to a different window." CR> <RTRUE>)
-       (<VERB? LISTEN> <TELL "Tap. Tap-tap. The smallest shutter is the one doing all the interrupting." CR> <RTRUE>)>>
+ <COND (<VERB? EXAMINE> <TELL "Die Kanten tragen winzige Striche, einen für jedes Mal, wenn ein Laden an ein anderes Fenster versetzt wurde." CR> <RTRUE>)
+       (<VERB? LISTEN> <TELL "Klopf. Klopf-klopf. Der kleinste Laden verursacht all die Unterbrechungen." CR> <RTRUE>)>>
 
 <ROUTINE PW-LEANING-BOARD-F ()
  <COND (<VERB? EXAMINE>
-        <COND (,PW-KITE-BOARD-SET <TELL "The board now meets the line like a little slide, pointing down to the lamp sling." CR>)
-              (T <TELL "The board is out of the path. A loose thing could go straight through to the bare rafter below the rack." CR>)>
+        <COND (,PW-KITE-BOARD-SET <TELL "Das Brett trifft nun wie eine kleine Rutsche auf die Leine und zeigt hinunter zur Lampenschlinge." CR>)
+              (T <TELL "Das Brett liegt nicht mehr im Weg. Ein loser Gegenstand könnte geradewegs zum kahlen Sparren unter dem Gestell fallen." CR>)>
         <RTRUE>)
        (<VERB? PUSH>
-        <COND (,PW-KITE-BOARD-SET <TELL "The board is already across the run." CR>)
-              (T <SETG PW-KITE-BOARD-SET T> <TELL "You put the board across the run. Anything small coming out of the grille will glance off toward the sling." CR>)>
+        <COND (,PW-KITE-BOARD-SET <TELL "Das Brett liegt schon quer über der Bahn." CR>)
+              (T <SETG PW-KITE-BOARD-SET T> <TELL "Du legst das Brett quer über die Bahn. Alles Kleine, das aus dem Gitter kommt, wird zur Schlinge abgelenkt." CR>)>
         <RTRUE>)
        (<VERB? MOVE>
         <COND (,PW-KITE-BOARD-SET <SETG PW-KITE-BOARD-SET <>>
-               <TELL "You pull the board back. The open run leads to the rafters again." CR>)
-              (T <TELL "The board is already clear of the run." CR>)>
+               <TELL "Du ziehst das Brett zurück. Die offene Bahn führt wieder zu den Sparren." CR>)
+              (T <TELL "Das Brett liegt bereits außerhalb der Bahn." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-FLUTE-GRILLE-F ()
  <COND (<VERB? LISTEN EXAMINE>
-        <COND (,PW-KITE-HOOK-IN-GRILLE <TELL "A thin rap breaks the sound of the wire. The brass hook is rattling through the grille." CR>)
-              (T <TELL "The top slit whistles only when the line is taut. Below it, loose things fall where the chimney pipe ends." CR>)>
+        <COND (,PW-KITE-HOOK-IN-GRILLE <TELL "Ein leises Klopfen unterbricht den Klang des Drahts. Der Messinghaken klappert durch das Gitter." CR>)
+              (T <TELL "Der obere Schlitz pfeift nur, wenn die Leine gespannt ist. Darunter fallen lose Dinge dorthin, wo das Kaminrohr endet." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-LAMP-SLING-F ()
  <COND (<VERB? SEARCH EXAMINE LOOK-INSIDE>
         <COND (<IN? ,PW-BRASS-HOOK ,PW-LAMP-SLING>
-               <TELL "A broad brass curve presses through the folds. You can pick up the hook without putting a hole in the sling." CR> <RTRUE>)
+               <TELL "Eine breite Messingrundung drückt sich durch die Falten. Du kannst den Haken aufheben, ohne ein Loch in die Schlinge zu stechen." CR> <RTRUE>)
               (<FIRST? ,PW-LAMP-SLING> <RFALSE>)
-              (T <TELL "The sling hangs open, empty as a coat waiting for its owner." CR> <RTRUE>)>)>>
+              (T <TELL "Die Schlinge hängt offen da, leer wie ein Mantel, der auf seinen Besitzer wartet." CR> <RTRUE>)>)>>
 
 <ROUTINE PW-BARE-RAFTER-F ()
  <COND (<VERB? EXAMINE SEARCH LOOK-ON>
         <COND (<IN? ,PW-BRASS-HOOK ,PW-BARE-RAFTER>
-               <TELL "There is a small brass hook snagged on the hardest part of the rafter. It won’t fall any farther." CR> <RTRUE>)
+               <TELL "Ein kleiner Messinghaken hängt an der härtesten Stelle des Sparrens fest. Weiter kann er nicht fallen." CR> <RTRUE>)
               (<FIRST? ,PW-BARE-RAFTER> <RFALSE>)
-              (T <TELL "A nail bends toward the incoming line, where it can catch things that drop without breaking them." CR> <RTRUE>)>)>>
+              (T <TELL "Ein Nagel ist zur ankommenden Leine hin gebogen, sodass er herabfallende Dinge auffängt, ohne sie zu zerbrechen." CR> <RTRUE>)>)>>
 
 <ROUTINE PW-RACK-LADDER-F ()
  <COND (<VERB? EXAMINE>
         <COND (<IN? ,PW-BRASS-HOOK ,PW-ORANGE-BRIDLE>
-               <TELL "The rope is taut. The rungs reach all the way to the rafters now." CR>)
-              (T <TELL "The rungs fold back on themselves like a paper puppet. You’d need both hands to climb them, but someone or something must hold the bridle open." CR>)>
+               <TELL "Das Seil ist gespannt. Die Sprossen reichen jetzt bis zu den Sparren." CR>)
+              (T <TELL "Die Sprossen falten sich wie eine Papierpuppe ineinander. Zum Klettern bräuchtest du beide Hände, aber jemand oder etwas muss das Zaumzeug offen halten." CR>)>
         <RTRUE>)
        (<VERB? CLIMB-FOO CLIMB-UP CLIMB-DOWN>
         <COND (<AND <VERB? CLIMB-UP> <EQUAL? ,HERE ,PW-KITE-LOFT>>
-               <TELL "The rungs hang below you, not above you." CR>)
+               <TELL "Die Sprossen hängen unter dir, nicht über dir." CR>)
               (<AND <VERB? CLIMB-DOWN> <EQUAL? ,HERE ,PW-RAFTER-RUN>>
-               <TELL "Those rungs go up from here. Your feet are already on the rafter." CR>)
+               <TELL "Diese Sprossen führen von hier nach oben. Deine Füße stehen bereits auf dem Sparren." CR>)
               (<EQUAL? ,HERE ,PW-KITE-LOFT> <DO-WALK ,P?DOWN>)
               (T <DO-WALK ,P?UP>)>
         <RTRUE>)>>
@@ -2155,9 +2155,9 @@
              <NOT <IN? ,PW-CURL ,GARDEN>>>
         <MOVE ,PW-CURL ,GARDEN>
         <COND (<EQUAL? ,HERE ,GARDEN>
-               <TELL "A gray curve comes out between two pots. Curl follows the side of the new gutter, unable or unwilling to go faster than its own feet." CR>)
+               <TELL "Zwischen zwei Töpfen erscheint eine graue Rundung. Curl folgt der Seite der neuen Rinne und kann oder will nicht schneller gehen, als ihre Füße sie tragen." CR>)
               (<EQUAL? ,HERE ,PW-BEAN-SCREEN-ROOM>
-               <TELL "Curl eats a little and leaves the rest. You can just see it making for the low side of the garden pots." CR>)>)>>
+               <TELL "Curl frisst ein wenig und lässt den Rest liegen. Du siehst gerade noch, wie sie zur niedrigen Seite der Gartentöpfe läuft." CR>)>)>>
 
 <ROUTINE PW-CURL-PREPARED? ()
  <AND ,PW-CURL-SHADE <IN? ,PW-SEED-HUSK ,PW-FEEDING-SAUCER>>>
@@ -2174,7 +2174,7 @@
  <SETG PW-CURL-CALM T>
  <MOVE ,PW-CURL ,PW-BEAN-SCREEN-ROOM>
  <COND (<EQUAL? ,HERE ,PW-BEAN-SCREEN-ROOM>
-        <TELL CR "A gray bead stops at the saucer's edge. It unfolds one leg at a time. While you keep your feet still, Curl pulls a flake off the husk." CR>)>
+        <TELL CR "Eine graue Perle hält am Rand des Untertellers an. Sie entfaltet ein Bein nach dem anderen. Während du deine Füße still hältst, zupft Curl eine Flocke von der Hülse." CR>)>
  <PW-CURL-HOME>
  <RTRUE>>
 
@@ -2184,111 +2184,111 @@
 <ROUTINE PW-CURL-DESC (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <COND (<IN? ,PW-CURL ,GARDEN>
-               <TELL "Curl noses under one of the curlier leaves. It has left a little roof of soil intact on the far side of the new gutter." CR>)
+               <TELL "Curl schnuppert unter einem der stärker eingerollten Blätter. Auf der fernen Seite der neuen Rinne hat sie ein kleines Erddach unversehrt gelassen." CR>)
               (<IN? ,PW-CURL ,PW-PAPER-ROOT-DEN>
-               <TELL "A pair of feelers pokes out of the paper seam. The rest of Curl is tucked tight under cover." CR>)
+               <TELL "Ein Paar Fühler ragt aus der Papiernaht. Der Rest von Curl liegt fest unter dem Schutz verborgen." CR>)
               (<IN? ,PW-CURL ,PW-BEAN-SCREEN-ROOM>
                <COND (<IN? ,PW-SEED-HUSK ,PW-FEEDING-SAUCER>
-                      <TELL "Curl sets its front feet on the chipped lip of the saucer and slips a shred of husk under its feelers." CR>)
-                     (T <TELL "Curl feels its way round the chipped lip of the empty saucer." CR>)>)
-              (T <TELL "Curl the pill bug stops between two pale stones, with one hind foot still held off the grit." CR>)>
+                      <TELL "Curl setzt ihre Vorderfüße auf den angeschlagenen Rand des Untertellers und schiebt einen Fetzen Hülse unter ihre Fühler." CR>)
+                     (T <TELL "Curl tastet sich um den angeschlagenen Rand des leeren Untertellers." CR>)>)
+              (T <TELL "Die Assel Curl hält zwischen zwei hellen Steinen an und hält einen Hinterfuß noch über dem Kies." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-CURL-F ()
  <COND (<AND <VERB? GIVE SHOW> <EQUAL? ,PRSI ,PW-CURL>>
         <COND (<EQUAL? ,PRSO ,PW-SEED-HUSK>
-               <TELL "Curl's feelers lift, then fold in. It will not take anything from between two fingers. Put the husk down where the cover comes low." CR>)
-              (T <TELL "Curl goes still until your hand moves away. It is watching the shadow, not the thing you are holding." CR>)>
+               <TELL "Curls Fühler heben sich und falten sich wieder ein. Sie nimmt nichts zwischen zwei Fingern hervor. Leg die Hülse dort ab, wo der Schutz tief reicht." CR>)
+              (T <TELL "Curl hält still, bis du deine Hand zurückziehst. Sie beobachtet den Schatten, nicht den Gegenstand in deiner Hand." CR>)>
         <RTRUE>)
        (<VERB? EXAMINE>
         <COND (<IN? ,PW-CURL ,PW-PAPER-ROOT-DEN>
-               <TELL "It is a bead with one pair of feelers showing. The feelers turn toward the entrance; the rest of Curl is still choosing not to come out." CR>)
+               <TELL "Sie ist eine Perle, aus der ein Paar Fühler ragt. Die Fühler drehen sich zum Eingang; der Rest von Curl bleibt noch lieber drinnen." CR>)
               (,PW-CURL-CALM
-               <TELL "It walks with more feet than you can count at once. Every few steps, it stops to feel the shade in front of it." CR>)
-              (T <TELL "Tiny plates fit one over the other. Curl tests the air by lifting the part you'd be tempted to call a nose." CR>)>
+               <TELL "Sie läuft auf mehr Füßen, als du auf einmal zählen kannst. Alle paar Schritte hält sie an und ertastet den Schatten vor sich." CR>)
+              (T <TELL "Winzige Platten liegen übereinander. Curl prüft die Luft, indem sie den Teil hebt, den du vielleicht eine Nase nennen würdest." CR>)>
         <RTRUE>)
        (<VERB? TAKE RUB PUSH ATTACK KICK>
         <COND (<IN? ,PW-CURL ,PW-PAPER-ROOT-DEN>
-               <TELL "There is no safe way to coax a pill bug with your fingers. Curl draws in its last two feelers." CR>)
+               <TELL "Es gibt keine sichere Art, eine Assel mit den Fingern hervorzulocken. Curl zieht ihre letzten beiden Fühler ein." CR>)
               (T <MOVE ,PW-CURL ,PW-PAPER-ROOT-DEN>
-                 <TELL "Your shadow crosses its back. Curl folds itself into a bead, then scuttles away under the pots to the paper packet roof." CR>)>
+                 <TELL "Dein Schatten streicht über ihren Rücken. Curl rollt sich zur Kugel zusammen und huscht dann unter den Töpfen zum Dach aus der Papiertüte." CR>)>
         <SETG PW-CURL-CALM <>>
         <SETG PW-CURL-PENDING <>>
         <DISABLE <INT I-PW-CURL-WATCH>>
         <RTRUE>)
        (<VERB? TELL LISTEN>
-        <TELL "Curl neither calls nor answers. When you hold completely still you can hear it pick one foot up off the grit." CR> <RTRUE>)>>
+        <TELL "Curl ruft nicht und antwortet nicht. Wenn du ganz still hältst, hörst du, wie sie einen Fuß vom Kies hebt." CR> <RTRUE>)>>
 
 <ROUTINE PW-POTTED-BRICKS-F ()
  <COND (<VERB? EXAMINE RUB>
-        <TELL "Someone has left finger-wide gaps between the bricks. The room under the roots stays cool, and the children have somewhere to look without shifting a pot." CR> <RTRUE>)
+        <TELL "Jemand hat fingerdicke Lücken zwischen den Ziegeln gelassen. Der Raum unter den Wurzeln bleibt kühl, und die Kinder können hineinschauen, ohne einen Topf zu verschieben." CR> <RTRUE>)
        (<VERB? PUSH>
-        <TELL "A pot might tip if you shifted a brick. You can go around the west side instead." CR> <RTRUE>)>>
+        <TELL "Ein Topf könnte kippen, wenn du einen Ziegel verschiebst. Du kannst stattdessen an der Westseite herumgehen." CR> <RTRUE>)>>
 
 <ROUTINE PW-PEBBLE-PATTERNS-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "The pebbles aren’t a wall. A gray thing could go between two pale ones without ever being out in the sun." CR> <RTRUE>)
+        <TELL "Die Kiesel sind keine Mauer. Ein graues Tierchen könnte zwischen zwei hellen hindurchgehen, ohne je in die Sonne zu geraten." CR> <RTRUE>)
        (<VERB? TOUCH RUB>
-        <TELL "The sides you can see are warm. The cracks in between are still cool enough to make the back of your finger cold." CR> <RTRUE>)>>
+        <TELL "Die sichtbaren Seiten sind warm. Die Ritzen dazwischen sind noch kühl genug, um deinen Fingerknöchel abzukühlen." CR> <RTRUE>)>>
 
 <ROUTINE PW-SEED-SIEVE-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Good seeds have gone down through the holes. What is left is all paper and broken husk." CR> <RTRUE>)
+        <TELL "Die guten Samen sind durch die Löcher gefallen. Übrig sind nur Papier und zerbrochene Hülsen." CR> <RTRUE>)
        (<VERB? SEARCH LOOK-INSIDE>
         <COND (<FSET? ,PW-SEED-HUSK ,INVISIBLE>
                <FCLEAR ,PW-SEED-HUSK ,INVISIBLE>
-               <TELL "A soft seed husk sits on top of the rubbish. It is spongy, almost rotten, the sort of thing a pill bug would eat before a living leaf." CR>)
-              (T <TELL "You find the space where the soft husk lay. The other scraps are as dry as last year's newspaper." CR>)>
+               <TELL "Eine weiche Samenhülse liegt oben auf den Abfällen. Sie ist schwammig, fast verfault: genau das, was eine Assel vor einem lebenden Blatt fressen würde." CR>)
+              (T <TELL "Du findest die Stelle, an der die weiche Hülse lag. Die anderen Reste sind so trocken wie die Zeitung vom letzten Jahr." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-SEED-HUSK-F ()
  <COND (<VERB? EXAMINE RUB>
-        <TELL "One side of the husk is green. It breaks off in flakes instead of snapping; you could leave it for somebody with small enough teeth." CR> <RTRUE>)
+        <TELL "Eine Seite der Hülse ist grün. Sie zerbröckelt in Flocken, statt zu knacken; du könntest sie jemandem mit ausreichend kleinen Zähnen überlassen." CR> <RTRUE>)
        (<VERB? SMELL>
-        <TELL "The husk smells like earth turned up by a very small shoe." CR> <RTRUE>)>>
+        <TELL "Die Hülse riecht nach Erde, die ein sehr kleiner Schuh aufgewühlt hat." CR> <RTRUE>)>>
 
 <ROUTINE PW-PAPER-ROOF-F ()
  <COND (<VERB? EXAMINE LOOK-UNDER>
-        <TELL "The front is all soft folded paper. No light reaches the back except through a tear the size of a pill bug." CR> <RTRUE>)
+        <TELL "Vorn ist nur weich gefaltetes Papier. Nach hinten dringt Licht allein durch einen asselgroßen Riss." CR> <RTRUE>)
        (<VERB? TAKE MOVE>
-        <TELL "You leave the paper over the hole. The roof is small; taking it would still make somebody homeless." CR> <RTRUE>)>>
+        <TELL "Du lässt das Papier über dem Loch. Das Dach ist klein; es wegzunehmen würde trotzdem jemanden obdachlos machen." CR> <RTRUE>)>>
 
 <ROUTINE PW-BEAN-THREAD-F ()
  <COND (<VERB? EXAMINE>
-        <COND (,PW-CURL-SHADE <TELL "The screen slants over the saucer. The shadows of the threads fall right across the food." CR>)
-              (T <TELL "The screen is folded against the wall. The little saucer is in full light; turn the hinge if you want to shade it." CR>)>
+        <COND (,PW-CURL-SHADE <TELL "Der Schirm neigt sich über den Unterteller. Die Schatten der Fäden fallen genau auf das Futter." CR>)
+              (T <TELL "Der Schirm ist an die Wand geklappt. Der kleine Unterteller liegt im vollen Licht; dreh das Scharnier, wenn du ihn beschatten möchtest." CR>)>
         <RTRUE>)
        (<VERB? SPIN TURN>
         <SETG PW-CURL-SHADE <NOT ,PW-CURL-SHADE>>
         <COND (,PW-CURL-SHADE
-               <TELL "You pull the screen low until it lays one stripe of shade across the saucer." CR>
+               <TELL "Du ziehst den Schirm herunter, bis er einen Schattenstreifen über den Unterteller legt." CR>
                <PW-CURL-OFFER>)
-              (T <TELL "You fold the shade back against the wall. The saucer fills with sunlight again." CR>
+              (T <TELL "Du klappst den Schirm zurück an die Wand. Der Unterteller liegt wieder in der Sonne." CR>
                  <COND (<IN? ,PW-CURL ,PW-BEAN-SCREEN-ROOM>
                         <MOVE ,PW-CURL ,PW-PAPER-ROOT-DEN>
                         <SETG PW-CURL-CALM <>>
-                        <TELL "Curl abandons its meal and squeezes through the seam of the paper roof." CR>)>)>
+                        <TELL "Curl lässt ihr Essen stehen und zwängt sich durch die Naht des Papierdachs." CR>)>)>
         <RTRUE>)>>
 
 <ROUTINE PW-FEEDING-SAUCER-F ()
  <COND (<AND <EQUAL? ,PRSI ,PW-FEEDING-SAUCER> <VERB? PUT PUT-ON>>
         <COND (<AND <EQUAL? ,PRSO ,PW-SEED-HUSK> <HELD? ,PRSO>>
                <MOVE ,PW-SEED-HUSK ,PW-FEEDING-SAUCER>
-               <TELL "You put the husk right at the low edge, where it can be reached without climbing the saucer." CR>
-               <COND (<NOT ,PW-CURL-SHADE> <TELL "It is still sitting in full sun." CR>)>
+               <TELL "Du legst die Hülse genau an den niedrigen Rand, wo man sie erreichen kann, ohne auf den Unterteller zu klettern." CR>
+               <COND (<NOT ,PW-CURL-SHADE> <TELL "Sie liegt noch immer in der vollen Sonne." CR>)>
                <PW-CURL-OFFER>)
-              (T <TELL "That will just fill the little saucer. Nothing could eat from it with that in the way." CR>)>
+              (T <TELL "Damit wäre der kleine Unterteller nur ausgefüllt. Mit diesem Hindernis könnte niemand daraus fressen." CR>)>
         <RTRUE>)
        (<VERB? EXAMINE LOOK-ON>
         <COND (<IN? ,PW-SEED-HUSK ,PW-FEEDING-SAUCER>
-               <TELL "The husk rests at the saucer's edge. It is softest where it touches the china." CR> <RTRUE>)
-              (T <TELL "The shallow side has a chipped rim that makes a very small front step." CR> <RTRUE>)>)>>
+               <TELL "Die Hülse ruht am Rand des Untertellers. Dort, wo sie das Porzellan berührt, ist sie am weichsten." CR> <RTRUE>)
+              (T <TELL "Die flache Seite hat einen angeschlagenen Rand, der eine winzige Eingangsstufe bildet." CR> <RTRUE>)>)>>
 
 <ROUTINE PW-STEPPING-STONE-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "One end bridges the soil without knocking it into the gutter. You could cross without putting a foot on any of the roots." CR> <RTRUE>)
+        <TELL "Ein Ende überbrückt die Erde, ohne sie in die Rinne zu stoßen. Du könntest hinübergehen, ohne auf eine der Wurzeln zu treten." CR> <RTRUE>)
        (<VERB? CROSS>
-        <TELL "You go across without scattering the loose earth. Under the far end there are enough small spaces for a bug to go the same way." CR> <RTRUE>)>>
+        <TELL "Du gehst hinüber, ohne die lockere Erde zu verstreuen. Unter dem fernen Ende gibt es genug kleine Zwischenräume, damit ein Käfer denselben Weg nehmen kann." CR> <RTRUE>)>>
 
 ;"Two jobs can be left running in the same air, with different needs."
 <GLOBAL PW-AIR-BREATHING <>>
@@ -2310,7 +2310,7 @@
  <DISABLE <INT I-PW-AIR-TAIL>>
  <SETG PW-AIR-BREATHING <>>
  <COND (<EQUAL? ,HERE ,PW-BELLOWS-LANDING ,PW-AIR-DIAL ,PW-COLD-CRAWL>
-        <TELL CR "The last of the warm air lets go of the pipe. Cold comes back all at once." CR> <RTRUE>)>
+        <TELL CR "Der letzte Rest warmer Luft löst sich vom Rohr. Die Kälte kehrt auf einmal zurück." CR> <RTRUE>)>
  <RFALSE>>
 
 <ROUTINE I-PW-DOUGH-LIFT ()
@@ -2319,12 +2319,12 @@
  <COND (<PW-AIR-FOR-DOUGH?>
         <SETG PW-DOUGH-RISEN T>
         <COND (<EQUAL? ,HERE ,PW-DOUGH-NOOK ,PW-WARM-STEP>
-               <TELL CR "The cloth cover lifts a thumb's width. Underneath, the dough has risen without tearing its skin." CR> <RTRUE>)
+               <TELL CR "Die Stoffabdeckung hebt sich um eine Daumenbreite. Darunter ist der Teig aufgegangen, ohne dass seine Haut gerissen ist." CR> <RTRUE>)
               (<EQUAL? ,HERE ,KITCHEN>
-               <TELL CR "Pip puts his spoon down. “Listen. No flapping. That's a good rise.”" CR> <RTRUE>)>)
+               <TELL CR "Pip legt seinen Löffel hin. „Hör mal. Kein Flattern. So geht er gut auf.“" CR> <RTRUE>)>)
        (T <SETG PW-DOUGH-SANK T>
           <COND (<EQUAL? ,HERE ,PW-DOUGH-NOOK ,PW-WARM-STEP>
-                 <TELL CR "The cover falls slack on the slate. The dough can be coaxed into another rise when the pipe is warm." CR> <RTRUE>)>)>
+                 <TELL CR "Die Abdeckung fällt schlaff auf die Schieferplatte. Wenn das Rohr warm ist, lässt sich der Teig erneut zum Aufgehen bringen." CR> <RTRUE>)>)>
  <RFALSE>>
 
 <ROUTINE I-PW-LINING-SETTLES ()
@@ -2333,118 +2333,118 @@
  <COND (<PW-AIR-FOR-LINING?>
         <SETG PW-LINING-DRY T>
         <COND (<EQUAL? ,HERE ,PW-CLOTH-LOFT ,PW-SEAM-BRIDGE>
-               <TELL CR "A corner of the lining lifts from its own weight and settles back dry. From the stitching room Tansy calls, “Leave it a hand's width, not a mile.”" CR> <RTRUE>)>)
+               <TELL CR "Eine Ecke des Futters hebt sich durch ihr eigenes Gewicht und legt sich trocken wieder hin. Aus der Nähstube ruft Tansy: „Eine Handbreit offen lassen, nicht meilenweit.“" CR> <RTRUE>)>)
        (T <SETG PW-LINING-STICKY T>
           <COND (<EQUAL? ,HERE ,PW-CLOTH-LOFT ,PW-SEAM-BRIDGE>
-                 <TELL CR "Two folds stick together. They will still come apart, but they won't dry unless the warm air has somewhere to go." CR> <RTRUE>)>)>
+                 <TELL CR "Zwei Falten kleben zusammen. Sie lassen sich noch lösen, aber sie trocknen nicht, solange die warme Luft keinen Weg nach draußen hat." CR> <RTRUE>)>)>
  <RFALSE>>
 
 <ROUTINE PW-WARM-STEP-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "The old stones retain their bake heat. A low ledge holds the air under your feet; you can see the dough nook to the west and hear the bellows to the east. The cinder stair goes north.">
-        <COND (<PW-AIR-FOR-DOUGH?> <TELL " The edge of the step feels warm through your shoes.">)
-              (T <TELL " The ledge catches no heat at present.">)>
+        <TELL "Die alten Steine bewahren ihre Backwärme. Ein niedriger Absatz hält die Luft unter deinen Füßen; im Westen siehst du die Teignische und im Osten hörst du den Blasebalg. Die Aschentreppe führt nach Norden.">
+        <COND (<PW-AIR-FOR-DOUGH?> <TELL " Der Rand der Stufe fühlt sich durch deine Schuhe warm an.">)
+              (T <TELL " Der Absatz fängt derzeit keine Wärme auf.">)>
         <CRLF>)>>
 
 <ROUTINE PW-WARM-STONES-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "The stones belong to the old oven. They stay warm after the oven goes quiet, but only the bellows can send that warmth round the corner." CR> <RTRUE>)
+        <TELL "Die Steine gehören zum alten Ofen. Sie bleiben warm, nachdem er still geworden ist, aber nur der Blasebalg kann diese Wärme um die Ecke schicken." CR> <RTRUE>)
        (<VERB? RUB>
-        <COND (,PW-AIR-BREATHING <TELL "You can feel the warm air rising between two stones, separate from their baked warmth." CR>)
-              (T <TELL "The sides are warm to the touch; the air in between is still." CR>)> <RTRUE>)>>
+        <COND (,PW-AIR-BREATHING <TELL "Du spürst, wie warme Luft zwischen zwei Steinen aufsteigt, unabhängig von ihrer Backwärme." CR>)
+              (T <TELL "Die Seiten fühlen sich warm an; die Luft dazwischen steht still." CR>)> <RTRUE>)>>
 
 <ROUTINE PW-WHITE-BELLOWS-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "The bellows pushes air over the outside of the oven stones, safely away from fire. It can give one breath before the lining closes again." CR> <RTRUE>)
+        <TELL "Der Blasebalg schiebt Luft außen über die Ofensteine, sicher vom Feuer entfernt. Er kann einen Atemzug geben, bevor sich das Futter wieder schließt." CR> <RTRUE>)
        (<VERB? MOVE PUSH>
         <COND (,PW-AIR-BREATHING
-               <TELL "You try the handle; there's too much pressure to give it another breath yet." CR>)
+               <TELL "Du probierst den Griff; der Druck ist noch zu hoch für einen weiteren Atemzug." CR>)
               (T <SETG PW-AIR-BREATHING T>
                  <ENABLE <QUEUE I-PW-AIR-TAIL 14>>
-                 <TELL "The white folds open and squeeze shut. A long warm breath takes the clay line." CR>)>
+                 <TELL "Die weißen Falten öffnen sich und drücken sich wieder zusammen. Ein langer warmer Atemzug nimmt den Weg durch die Tonleitung." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-PROOFING-SLATE-F ()
  <COND (<VERB? EXAMINE LOOK-ON>
-        <COND (,PW-DOUGH-RISEN <TELL "The dough has lifted the cloth without tearing its skin. There is no need to prod it again." CR>)
-              (,PW-DOUGH-PENDING <TELL "The slate holds its own heat. The dough moves so slowly you have to turn away and look back to see it." CR>)
-              (,PW-DOUGH-SANK <TELL "The cloth lies slack against the dough. It can rise again if you let it warm up." CR>)
-              (T <TELL "The cold slate holds a ball of dough under a cloth. Pushing the slate a little nearer the air will give it just enough warmth." CR>)>
+        <COND (,PW-DOUGH-RISEN <TELL "Der Teig hat das Tuch gehoben, ohne dass seine Haut gerissen ist. Du musst ihn nicht noch einmal anstupsen." CR>)
+              (,PW-DOUGH-PENDING <TELL "Der Schiefer hält seine eigene Wärme. Der Teig bewegt sich so langsam, dass du wegsehen und wieder hinsehen musst, um es zu bemerken." CR>)
+              (,PW-DOUGH-SANK <TELL "Das Tuch liegt schlaff am Teig. Wenn du ihn warm werden lässt, kann er wieder aufgehen." CR>)
+              (T <TELL "Eine Teigkugel liegt unter einem Tuch auf dem kalten Schiefer. Schiebst du die Platte ein Stück näher an die Luft, bekommt sie gerade genug Wärme." CR>)>
         <RTRUE>)
        (<VERB? PUSH>
-        <COND (,PW-DOUGH-RISEN <TELL "The dough is ready. You leave it the space it has made." CR>)
-              (,PW-DOUGH-PENDING <TELL "The dough is doing what it can. Another push will not make it rise faster." CR>)
+        <COND (,PW-DOUGH-RISEN <TELL "Der Teig ist fertig. Du lässt ihm den Platz, den er sich geschaffen hat." CR>)
+              (,PW-DOUGH-PENDING <TELL "Der Teig tut, was er kann. Ein weiterer Schubs lässt ihn nicht schneller aufgehen." CR>)
               (T <SETG PW-DOUGH-PENDING T>
                  <SETG PW-DOUGH-SANK <>>
                  <ENABLE <QUEUE I-PW-DOUGH-LIFT 4>>
-                 <TELL "You slide the slate a finger nearer the pipe. The cloth barely stirs." CR>)>
+                 <TELL "Du schiebst die Schieferplatte einen Fingerbreit näher ans Rohr. Das Tuch bewegt sich kaum." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-CLAY-PIPE-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "The branches aren't equal: the wide branch takes more air, but leaving both open supplies both rooms gently." CR> <RTRUE>)
+        <TELL "Die Abzweigungen sind ungleich: Die breite nimmt mehr Luft auf, aber wenn beide offen bleiben, werden beide Räume sanft versorgt." CR> <RTRUE>)
        (<VERB? LISTEN RUB>
         <COND (<AND ,PW-DOUGH-PENDING ,PW-LINING-PENDING>
-               <TELL "The low branch breathes against the proofing cloth. The high branch lifts the edge of the sail. You can hear both at once, but they do not keep time together." CR>)
-              (,PW-AIR-BREATHING <TELL "A low sound like blowing across a mug travels where the damper is open." CR>)
-              (T <TELL "Only the far end of the pipe clicks as the clay cools." CR>)> <RTRUE>)>>
+               <TELL "Der niedrige Abzweig atmet gegen das Gärtuch. Der hohe hebt den Rand des Segels. Du hörst beide zugleich, doch sie halten nicht denselben Takt." CR>)
+              (,PW-AIR-BREATHING <TELL "Ein leiser Ton, als würde jemand über eine Tasse blasen, wandert dorthin, wo die Klappe offen ist." CR>)
+              (T <TELL "Nur das ferne Ende des Rohrs knackt, während der Ton abkühlt." CR>)> <RTRUE>)>>
 
 <ROUTINE PW-FORKED-DAMPER-F ()
  <COND (<VERB? EXAMINE>
-        <COND (<EQUAL? ,PW-AIR-ROUTE 1> <TELL "Only the dough branch is open." CR>)
-              (<EQUAL? ,PW-AIR-ROUTE 2> <TELL "Only the loft branch is open." CR>)
-              (T <TELL "Both branches are open. Each gets a little of any warm air from the bellows." CR>)> <RTRUE>)
+        <COND (<EQUAL? ,PW-AIR-ROUTE 1> <TELL "Nur der Abzweig zum Teig ist offen." CR>)
+              (<EQUAL? ,PW-AIR-ROUTE 2> <TELL "Nur der Abzweig zum Boden ist offen." CR>)
+              (T <TELL "Beide Abzweigungen sind offen. Jeder erhält etwas von der warmen Luft des Blasebalgs." CR>)> <RTRUE>)
        (<VERB? SPIN TURN>
         <SETG PW-AIR-ROUTE <MOD <+ ,PW-AIR-ROUTE 1> 3>>
-        <COND (<EQUAL? ,PW-AIR-ROUTE 1> <TELL "The damper favors the dough now. It shuts the drying loft out." CR>)
-              (<EQUAL? ,PW-AIR-ROUTE 2> <TELL "The damper favors the loft now; nothing will get to the dough." CR>)
-              (T <TELL "You center the fork. Both branches can take some of the breath." CR>)>
+        <COND (<EQUAL? ,PW-AIR-ROUTE 1> <TELL "Die Klappe bevorzugt jetzt den Teig. Sie sperrt den Trockenboden aus." CR>)
+              (<EQUAL? ,PW-AIR-ROUTE 2> <TELL "Die Klappe bevorzugt jetzt den Boden; zum Teig gelangt nichts." CR>)
+              (T <TELL "Du stellst die Gabel mittig. Beide Abzweigungen können etwas vom Atemzug aufnehmen." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-HIGH-SHUTTER-F ()
  <COND (<VERB? EXAMINE>
-        <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT> <TELL "It stands open above the cloth. Only the damp goes out; the frame keeps the lining in." CR>)
-              (T <TELL "The shutter closes over the top edge of the cloth. There is no way for damp to leave the loft while it is shut." CR>)> <RTRUE>)
+        <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT> <TELL "Er steht über dem Tuch offen. Nur die Feuchtigkeit entweicht; der Rahmen hält das Futter fest." CR>)
+              (T <TELL "Der Laden schließt über der Oberkante des Tuchs. Solange er geschlossen ist, kann keine Feuchtigkeit vom Boden entweichen." CR>)> <RTRUE>)
        (<VERB? OPEN>
-        <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT> <TELL "It is already open as far as the stop will let it go." CR>)
+        <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT> <TELL "Er ist schon bis zum Anschlag offen." CR>)
               (T <FSET ,PW-HIGH-SHUTTER ,OPENBIT>
-                 <TELL "You open the high shutter. A bright strip of sky appears, well clear of the lining." CR>)>
+                 <TELL "Du öffnest den hohen Laden. Ein heller Streifen Himmel erscheint, weit genug vom Futter entfernt." CR>)>
         <RTRUE>)
        (<VERB? CLOSE>
-        <COND (<NOT <FSET? ,PW-HIGH-SHUTTER ,OPENBIT>> <TELL "The shutter is already shut." CR>)
+        <COND (<NOT <FSET? ,PW-HIGH-SHUTTER ,OPENBIT>> <TELL "Der Laden ist bereits geschlossen." CR>)
               (T <FCLEAR ,PW-HIGH-SHUTTER ,OPENBIT>
-                 <TELL "You close the high shutter. The loft feels snug, but the damp has nowhere to go." CR>)>
+                 <TELL "Du schließt den hohen Laden. Auf dem Boden ist es gemütlich, aber die Feuchtigkeit kann nicht entweichen." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-SAIL-LINING-F ()
  <COND (<VERB? EXAMINE RUB>
-        <COND (,PW-LINING-DRY <TELL "The lining is dry all the way through. Its softest fold lies flat beside the stitches." CR>)
-              (,PW-LINING-PENDING <TELL "The stretched lining feels cool where the damp still has to escape." CR>)
-              (,PW-LINING-STICKY <TELL "Two folds still cling. Leave the frame stretched and give the damp somewhere to go." CR>)
-              (T <TELL "The folds are cool and clinging. Pulling the long edge could spread it across the frame." CR>)> <RTRUE>)
+        <COND (,PW-LINING-DRY <TELL "Das Futter ist durch und durch trocken. Seine weichste Falte liegt flach neben den Stichen." CR>)
+              (,PW-LINING-PENDING <TELL "Das gespannte Futter fühlt sich kühl an, wo die Feuchtigkeit noch entweichen muss." CR>)
+              (,PW-LINING-STICKY <TELL "Zwei Falten kleben noch zusammen. Lass den Rahmen gespannt und gib der Feuchtigkeit einen Ausweg." CR>)
+              (T <TELL "Die Falten sind kühl und kleben zusammen. Wenn du an der langen Kante ziehst, könnte sich der Stoff über den Rahmen spannen." CR>)> <RTRUE>)
        (<VERB? MOVE>
-        <COND (,PW-LINING-DRY <TELL "There is nothing to pull now. The edge will stay straight." CR>)
-              (,PW-LINING-PENDING <TELL "The cloth is already spread. Give the air time to go right through it." CR>)
+        <COND (,PW-LINING-DRY <TELL "Jetzt gibt es nichts mehr zu ziehen. Die Kante bleibt gerade." CR>)
+              (,PW-LINING-PENDING <TELL "Der Stoff ist bereits ausgebreitet. Gib der Luft Zeit, ganz hindurchzuströmen." CR>)
               (T <SETG PW-LINING-PENDING T>
                  <SETG PW-LINING-STICKY <>>
                  <ENABLE <QUEUE I-PW-LINING-SETTLES 6>>
-                 <TELL "You pull the long edge until every wet fold has somewhere to lie." CR>)>
+                 <TELL "Du ziehst die lange Kante, bis jede nasse Falte Platz zum Liegen hat." CR>)>
         <RTRUE>)>>
 
 <ROUTINE PW-THREAD-BRIDGE-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "The seam is wide enough for two people to pass if each lets the other know they are coming." CR> <RTRUE>)
+        <TELL "Die Naht ist breit genug, dass zwei Personen vorbeikommen, wenn sie einander ihr Kommen ankündigen." CR> <RTRUE>)
        (<VERB? LISTEN>
-        <TELL "You hear a spoon on one side and a thimble on the other. They keep different time." CR> <RTRUE>)>>
+        <TELL "Du hörst auf der einen Seite einen Löffel und auf der anderen einen Fingerhut. Sie schlagen in unterschiedlichem Takt." CR> <RTRUE>)>>
 
 
 <ROUTINE PW-STOVE-F ()
  <COND (<AND <EQUAL? ,PRSI ,PW-STOVE> <VERB? PUT PUT-ON>>
         <COND (<EQUAL? ,PRSO ,CARD>
-               <TELL "The stove would scorch the weather card. Pip steers your hand away from the hot iron." CR>)
-              (T <TELL "Pip keeps the stove clear. Only the kettle belongs on that hot iron." CR>)>
+               <TELL "Der Ofen würde die Wetterkarte ansengen. Pip lenkt deine Hand vom heißen Eisen weg." CR>)
+              (T <TELL "Pip hält den Ofen frei. Auf das heiße Eisen gehört nur der Kessel." CR>)>
         <RTRUE>)
        (<VERB? EXAMINE>
-        <TELL "The iron is hot enough to curl the edge of a scrap of paper. The kettle uses the only flat place." CR> <RTRUE>)
+        <TELL "Das Eisen ist heiß genug, die Kante eines Papierfetzens aufzurollen. Der Kessel belegt die einzige ebene Stelle." CR> <RTRUE>)
        (<VERB? RUB>
-        <TELL "Pip holds out a folded cloth. “Careful: the iron stays hot long after the kettle comes off.”" CR> <RTRUE>)>>
+        <TELL "Pip hält dir ein gefaltetes Tuch hin. „Vorsicht: Das Eisen bleibt noch lange heiß, nachdem der Kessel heruntergenommen wurde.“" CR> <RTRUE>)>>

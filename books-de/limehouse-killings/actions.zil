@@ -439,11 +439,11 @@
                   <TELL "Ein Schlüsselloch gibt es nicht. Der Verschluss ist die Namensscheibe. Untersuche das Kästchen und stell die Scheibe auf einen Namen." CR>)>
            <RTRUE>)
           (<VERB? LOOK-INSIDE>
-           <COND (<NOT <FSET? ,LOCKED-BOX ,OPENBIT>> <TELL CTHE ,LOCKED-BOX " ist geschlossen" ,PERIOD>)
+           <COND (<NOT <FSET? ,LOCKED-BOX ,OPENBIT>> <TELL "Das Kästchen ist geschlossen." CR>)
                  (<FIRST? ,LOCKED-BOX>
                   <TELL "Im Kästchen liegt:" CR>
                   <PRINT-CONTENTS ,LOCKED-BOX>)
-                 (T <TELL CTHE ,LOCKED-BOX " ist leer" ,PERIOD>)>
+                 (T <TELL "Das Kästchen ist leer." CR>)>
            <RTRUE>)
           (<VERB? CLOSE>
            <COND (<FSET? ,LOCKED-BOX ,OPENBIT>
@@ -452,19 +452,19 @@
                  (T <TELL "Der Deckel ist bereits geschlossen." CR>)>
            <RTRUE>)
           (<VERB? SMELL>
-           <TELL "Kalter Ruß vom Rost und ein wenig Maschinenöl am Zifferblatt." CR>
+           <TELL "Kalter Ruß vom Kaminrost und ein wenig Maschinenöl an der Drehscheibe." CR>
            <RTRUE>)
           (<VERB? LISTEN>
-           <TELL "Man klopft auf den Deckel und hört zu. Etwas Papier verschiebt sich nach innen, aber nichts klappert." CR>
+           <TELL "Du klopfst auf den Deckel und hältst das Ohr daran. Drinnen raschelt Papier. Es klappert nichts." CR>
            <RTRUE>)
           (<VERB? KNOCK>
-           <TELL "Die Box antwortet mit dem flachen Klopfen von dickem Messing." CR>
+           <TELL "Das dicke Messing gibt einen flachen Ton zurück. Was auch immer im Kästchen steckt, es liegt dicht gepackt." CR>
            <RTRUE>)
           (<VERB? RUB>
-           <TELL "Die Gravuren sind scharf unter der Fingerspitze, und das Zifferblatt ist warm, wo jemand es oft gedreht hat." CR>
+           <TELL "Die Gravuren haben scharfe Kanten. Die Drehscheibe ist dort warm, wo sie immer wieder angefasst wurde." CR>
            <RTRUE>)
           (<VERB? ATTACK BREAK KICK>
-           <TELL "Die Box ist aus massivem Messing und das einzige Schloss ist ihr Zifferblatt." CR>
+           <TELL "Das Kästchen ist aus massivem Messing. Der Verschluss sitzt in der Drehscheibe. Mit Gewalt würdest du bloß alle im Haus alarmieren." CR>
            <RTRUE>)>>
 
 <ROUTINE POISON-BOTTLE-F ()
@@ -479,7 +479,7 @@
                    <SCORE-UPD 10>
                    <CHECK-CASE-PROGRESS>)>
            <RTRUE>)
-           (<VERB? TASTE EAT DRINK>
+           (<VERB? TASTE EAT DRINK DRINK-FROM>
             <TASTE-POISON>
            <RTRUE>)
           (<VERB? SMELL>
@@ -2333,6 +2333,8 @@ had been pressed correctly."
 	<VOC-EXACT "PFLANZTISCH" "TOPFTISCH">
 	<VOC-EXACT "INSPEKTOR" "LESTRADE">
 	<VOC-EXACT "ZEUGENKASTEN" "EINWURF">
+	<VOC-EXACT "Strauß" "STRAUSS">
+	<VOC-EXACT "Straßenreflektor" "REFLEKTOR">
 	<MOVE ,WINNER ,HERE>
 	<TELL "London, November 1888. Lady Ashworth hat dich beauftragt, den Tod ihres Mannes aufzuklären. Jemand hat ihn im Arbeitszimmer erstochen. Die Tür war von innen verriegelt." CR CR>
 	<TELL D ,HERE CR>

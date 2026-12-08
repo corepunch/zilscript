@@ -1,4 +1,4 @@
--- A German typed route. This exercises the ending, not the untranslated side content.
+-- Exercise both German typed endings and the refusal states before a solution.
 local Walk = require("tests.story_walk")
 local hintWalk = Walk.new("books-de.pocket-weather.pocket-weather")
 hintWalk:play({

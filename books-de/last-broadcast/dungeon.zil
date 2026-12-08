@@ -57,7 +57,7 @@
     (TEXT "Eine eiserne Leiter, deren Sprossen hell getragen wurden, wurde an die Wand des Schachtes zwischen der Werkstatt und dem Generatorraum geschraubt.")
     (ACTION LB-LADDER-F)>
 <OBJECT LB-MARKER-TOPIC (IN LOCAL-GLOBALS) (DESC "Dachleuchte")
- (SYNONYM LAMP LAMPS LIGHT LIGHTS MARKER) (ADJECTIVE ROOF MARKER)
+ (SYNONYM LAMP LAMPS LIGHT LIGHTS MARKER DACHLEUCHTE) (ADJECTIVE ROOF MARKER)
  (FLAGS NDESCBIT)>
 
 <OBJECT LB-RELIEF-GRILLE (IN LOCAL-GLOBALS) (DESC "Eisengitter")
@@ -110,98 +110,98 @@
 	(LDESC "Regen trommelt über vier Eisenkojen. Ada Mercer sitzt unter dem Wartungsplan. Eine Treppe führt hinunter in die Halle, ein überdachter Gang im Westen zur Antennenplattform und im Norden liegt die Beweisnische.")
 	(DOWN TO LB-HALL) (WEST TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST LB-COVERED-WALK LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 
-<ROOM LX-SPINE (IN ROOMS) (DESC "Evidence Recess") (FLAGS RLANDBIT ONBIT)
- (LDESC "Regen läuft die rissige Wand entlang, neben einem trockenen Aktenrücken. Der Stockraum ist südlich, Insurance Landing östlich. Jointing Desk liegt westlich, Tool Return Bay südwestlich und Quiet Cut nordöstlich.")
+<ROOM LX-SPINE (IN ROOMS) (DESC "Beweisnische") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Regen läuft die rissige Wand neben einem trockenen Aktenrücken hinab. Im Süden liegt der Schlafraum, im Osten der Versicherungsabsatz, im Westen die Verbindungsstelle, im Südwesten die Werkzeugrückgabe und im Nordosten der stille Gang.")
  (SOUTH TO LB-BUNKROOM)
  (EAST TO LX-TAGSTAMP)
  (WEST TO LX-JOIN)
  (SW TO LX-ROLLUP)
  (NE TO LX-COLDWALK)>
-<ROOM LX-TAGSTAMP (IN ROOMS) (DESC "Versicherungslandung") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein hölzerner Maßstab ragt über den Durchgang hinaus. Sein Stahl-Berichtsstempel hängt über einer schmalen Plattform, wo ein Paket angehoben werden könnte. Der Weg gabelte sich nach Westen zur Evidenz-Rezession und nach Norden zum Zeugenstuhl. Das Ermittlerregal ist im Nordosten.")
+<ROOM LX-TAGSTAMP (IN ROOMS) (DESC "Versicherungsabsatz") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine hölzerne Waage ragt über den Gang. Ihr Stahlstempel hängt über einer schmalen Plattform, auf der ein Paket angehoben werden könnte. Im Westen liegt die Beweisnische, im Norden der Zeugenstuhl und im Nordosten das Ermittlerregal.")
  (WEST TO LX-SPINE)
  (NORTH TO LX-LIFTBENCH)
  (NE TO LX-BOXSLOT)>
 <ROOM LX-LIFTBENCH (IN ROOMS) (DESC "Zeugenstuhl") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Stuhl ist eher zur Wand als zum Tisch gerichtet. Ein gefalteter grüner Handlauf unter seinem Sitz ist mit altem Seil gepolstert. Die Insurance Landing ist im Süden, mit der Transfer Recess im Osten. Die Spitze des Racks ist im Norden.")
+ (LDESC "Ein Stuhl steht mit Blick zur Wand statt zum Tisch. Ein eingeklappter grüner Handlauf unter dem Sitz ist mit altem Seil gepolstert. Im Süden liegt der Versicherungsabsatz, im Osten die Übergabenische und im Norden die Oberseite des Gestells.")
  (SOUTH TO LX-TAGSTAMP)
  (EAST TO LX-ROPECROSS)
  (NORTH TO LX-SOAK)>
-<ROOM LX-ROPECROSS (IN ROOMS) (DESC "Übertragungsausnehmung") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Durchgang verengt sich um eine Kalksäule. Eine Probeschnur sitzt zwischen zwei Haken auf der Innenseite. Der Zeugenstuhl befindet sich im Westen, mit dem Untersuchungsregal im Süden. Das Testregal befindet sich im Osten.")
+<ROOM LX-ROPECROSS (IN ROOMS) (DESC "Übergabenische") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der Gang verengt sich um eine Kalksäule. Eine Beweisschnur liegt zwischen zwei Haken auf der Innenseite. Im Westen steht der Zeugenstuhl, im Süden liegt das Ermittlerregal und im Osten der Prüfständer.")
  (WEST TO LX-LIFTBENCH)
  (SOUTH TO LX-BOXSLOT)
- (EAST TO LX-RETURNKEY IF LX-SERVICE-CUT ELSE "Der Zeugenausschnitt im Test-Rack hält die Trockenpause geschlossen.")>
-<ROOM LX-BOXSLOT (IN ROOMS) (DESC "Shelf des Ermittlers") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Boards halten den nummerierten Siegelkasten trocken. Die Transfermulde befindet sich nördlich neben dem Kontoauszugsraum östlich. Das Verkaufsbüro liegt im Westen und die Versicherung landet im Südwesten.")
+ (EAST TO LX-RETURNKEY IF LX-SERVICE-CUT ELSE "Der Prüftrennschalter am Prüfständer hält die trockene Nische verschlossen.")>
+<ROOM LX-BOXSLOT (IN ROOMS) (DESC "Ermittlerregal") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Bretter halten den nummerierten Siegelkasten trocken. Im Norden liegt die Übergabenische, im Osten der Raum für Sturmberichte, im Westen das Verkaufsbüro und im Südwesten der Versicherungsabsatz.")
  (NORTH TO LX-ROPECROSS)
  (EAST TO LX-SLAT)
  (WEST TO LX-FORM)
  (SW TO LX-TAGSTAMP)>
-<ROOM LX-SLAT (IN ROOMS) (DESC "Sturm-Statement-Raum") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Regen klingt anders über drei dünnen Lamellen anstelle einer Planke. Eine Reihe von Aussagekarten ist flach unter einem alten Messingstall. Das Regal des Ermittlers ist im Westen, mit dem Ruhigen Schnitt im Norden. Das Paketzimmer ist im Süden.")
+<ROOM LX-SLAT (IN ROOMS) (DESC "Raum für Sturmberichte") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Über drei dünnen Latten anstelle einer Planke klingt der Regen anders. Eine Reihe von Aussagekarten liegt flach unter einer alten Messingstrebe. Im Westen liegt das Ermittlerregal, im Norden der stille Gang und im Süden der Paketraum.")
  (WEST TO LX-BOXSLOT)
  (NORTH TO LX-COLDWALK)
  (SOUTH TO LX-UNIONSEAL)>
-<ROOM LX-COLDWALK (IN ROOMS) (DESC "Ruhig geschnitten") (FLAGS RLANDBIT ONBIT)
- (LDESC "Hier können Sie die Wellen hören, ohne ihren ersten Schlag zu hören. Ein schwarzer akustischer Schild ragt vom Türrahmen. Der Storm Statement Room ist im Süden, mit der Post Capstan im Osten. Die Evidence Recess ist im Südwesten.")
+<ROOM LX-COLDWALK (IN ROOMS) (DESC "Stiller Gang") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Hier hörst du die Wellen, ohne ihren ersten Aufprall zu hören. Ein schwarzer Schallschutz ragt aus dem Türrahmen. Im Süden liegt der Raum für Sturmberichte, im Osten die Postwinde und im Südwesten die Beweisnische.")
  (SOUTH TO LX-SLAT)
  (EAST TO LX-RAINCHECK)
  (SW TO LX-SPINE)>
-<ROOM LX-RAINCHECK (IN ROOMS) (DESC "Mail Capstan") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wasser fällt in den Schacht. Eine Handantriebswelle hält ein Seil darüber. Quiet Cut läuft nach Westen und der Hilfslampenschrank ist nach Osten.")
+<ROOM LX-RAINCHECK (IN ROOMS) (DESC "Postwinde") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wasser tropft in den Schacht. Eine Handwinde hält ein Seil darüber. Im Westen liegt der stille Gang, im Osten der Zusatzlampenschrank.")
  (WEST TO LX-COLDWALK)
  (EAST TO LX-LEVER)>
-<ROOM LB-DRIP-STAIR (IN ROOMS) (DESC "Tröpfchen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Regen fällt von einer Schleife im Kupferdraht, bevor er die Station erreicht. Eine Jobbörse hängt an der Landung. Der überdeckte Traufe liegt südlich und die Prüfbank nördlich.")
+<ROOM LB-DRIP-STAIR (IN ROOMS) (DESC "Tropftreppe") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Regen tropft von einer Schlaufe im Kupferdraht, bevor er den Sender erreicht. Auf dem Absatz hängt eine Arbeitstafel. Im Süden liegt der überdachte Dachvorsprung, im Norden der Rückleitungsprüfstand.")
  (SOUTH TO LX-WALKFAST) (NORTH TO LB-RETURN-BENCH)>
-<ROOM LB-RETURN-BENCH (IN ROOMS) (DESC "Rücklaufschienenbank") (FLAGS RLANDBIT ONBIT)
- (LDESC "Pike arbeitet an einer Bank und schüttelt zwischen zwei Kontakten Akten. Eine Federkurbel steht neben ihr. Die Treppe ist nach Süden, eine Tür nach Norden öffnet sich zum ausgeschnittenen Schrank und die Empfängerhaube ist nach Osten.")
+<ROOM LB-RETURN-BENCH (IN ROOMS) (DESC "Rückleitungsprüfstand") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Pike arbeitet an einer Werkbank und schüttelt Feilspäne zwischen zwei Kontakten heraus. Neben ihr steht eine Federkurbel. Im Süden liegt die Treppe, im Norden der Trennschrank und im Osten die Empfängernische.")
  (SOUTH TO LB-DRIP-STAIR) (EAST TO LB-RECEIVER-HOOD) (NORTH TO LB-CUTOUT-CUPBOARD) (GLOBAL LB-BROADCAST)>
-<ROOM LB-CUTOUT-CUPBOARD (IN ROOMS) (DESC "Ausgeschnittener Schrank") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Rückführungspaar der Station endet hier an einem hölzernen, ausgeschnittenen Hebel. Nichts anderes ist damit verbunden. Ein Kabel läuft durch die Wand der Bank hinunter, das andere verschwindet östlich unter dem Boden des Empfängers. Die Bank ist südlich und die Haube ist südöstlich.")
+<ROOM LB-CUTOUT-CUPBOARD (IN ROOMS) (DESC "Trennschrank") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Hier endet das Rückleitungspaar des Senders an einem hölzernen Trennhebel. Sonst ist nichts daran angeschlossen. Ein Kabel führt durch die Wand zur Werkbank, das andere nach Osten unter den Boden der Empfängernische. Die Werkbank liegt im Süden, die Nische im Südosten.")
  (SOUTH TO LB-RETURN-BENCH) (SE TO LB-RECEIVER-HOOD)>
-<ROOM LB-RECEIVER-HOOD (IN ROOMS) (DESC "Empfänger Hood") (FLAGS RLANDBIT ONBIT)
- (LDESC "Zwei Messingglocken stehen über einem einzigen Papierstreifen. Die Terminals daneben sind gestempelt CRANK und RETURN. Die Bank ist westlich und der ausgeschnittene Schrank ist nordwestlich.")
+<ROOM LB-RECEIVER-HOOD (IN ROOMS) (DESC "Empfängernische") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Filz bedeckt die Trennwand so gut, dass du Pikes Feilen nicht hören kannst. Zwei Messingglocken stehen über einem Papierstreifen. Die Anschlüsse daneben sind mit CRANK und RETURN beschriftet. Im Westen liegt der Prüfstand, im Nordwesten der Trennschrank.")
  (WEST TO LB-RETURN-BENCH) (NW TO LB-CUTOUT-CUPBOARD)>
-<ROOM LB-LOW-SIGHT (IN ROOMS) (DESC "Niedrige Sicht") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Brüstungsschnitt ist niedrig genug, um ein Knie gegen den Teer zu legen. Sein schmaler Sichtschlitz blickt über ein Dachtal, genau dort, wo der Wind den Regen antreibt. Wind Screen ist südlich; Watch Recess ist östlich; die Scupper Stage ist nördlich.")
+<ROOM LB-LOW-SIGHT (IN ROOMS) (DESC "Unterer Ausguck") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der Ausschnitt in der Brüstung ist so niedrig, dass du ein Knie auf den Teer setzen musst. Sein schmaler Sichtschlitz blickt über eine Dachkehle, genau dorthin, wo der Wind den Regen hintreibt. Im Süden liegt der Windschutz, im Osten die Wachnische und im Norden der Ablaufsteg.")
  (SOUTH TO LX-LATTICE) (EAST TO LB-WATCH-RECESS) (NORTH TO LB-SCUPPER-STAGE)>
-<ROOM LB-WATCH-RECESS (IN ROOMS) (DESC "Bewachung Recess") (FLAGS RLANDBIT ONBIT)
+<ROOM LB-WATCH-RECESS (IN ROOMS) (DESC "Wachnische") (FLAGS RLANDBIT ONBIT)
  (ACTION LB-WATCH-RECESS-F)
  (WEST TO LB-LOW-SIGHT) (EAST TO LB-GAUGE-WALK) (NORTH TO LB-HIGH-SIGHT)
  (GLOBAL LB-MARKER-TOPIC)>
-<ROOM LB-SCUPPER-STAGE (IN ROOMS) (DESC "Scupper Stage") (FLAGS RLANDBIT ONBIT)
- (LDESC "Zwei gekreuzte Bretter erreichen das Dachtal, ohne die Stiefel hinein zu nehmen. Ein Speichelrad sitzt am anderen Ende in einer Klemme. Man kann sich darüber lehnen, um den Talboden zu sehen. Low Sight ist südlich; High Sight ist östlich.")
+<ROOM LB-SCUPPER-STAGE (IN ROOMS) (DESC "Ablaufsteg") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Zwei gekreuzte Bretter führen über die Dachkehle, ohne dass deine Stiefel hineintreten müssen. Am fernen Ende sitzt ein Ablaufrad in einer Halterung. Du kannst dich darüberbeugen und auf den Boden der Kehle sehen. Im Süden liegt der untere, im Osten der obere Ausguck.")
  (SOUTH TO LB-LOW-SIGHT) (EAST TO LB-HIGH-SIGHT)>
-<ROOM LB-HIGH-SIGHT (IN ROOMS) (DESC "Hohe Sicht") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Tal liegt unter deinen Füßen statt vor deinen Augen. Ein Sichtrahmen wurde in Schulterhöhe an den Stein geschraubt. Der Speichel ist im Westen, die Watch Recess im Süden und das Marker Loft im Osten.")
+<ROOM LB-HIGH-SIGHT (IN ROOMS) (DESC "Oberer Ausguck") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Dachkehle liegt unter deinen Füßen statt vor deinen Augen. Ein Visierrahmen ist auf Schulterhöhe am Stein verschraubt. Im Westen liegt der Ablaufsteg, im Süden die Wachnische und im Osten der Lampenboden.")
  (WEST TO LB-SCUPPER-STAGE) (SOUTH TO LB-WATCH-RECESS) (EAST TO LB-MARKER-LOFT)>
-<ROOM LB-MARKER-LOFT (IN ROOMS) (DESC "Marker Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Dachlampe steht in einem Schieferrahmen. Ihre Klapphaube schwärzt aus dem Tal, ohne die Lampe auszuschalten. High Sight ist nach Westen, der Pegelweg ist nach Süden.")
+<ROOM LB-MARKER-LOFT (IN ROOMS) (DESC "Lampenboden") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine Dachlampe steht in einem Schieferrahmen. Ihre klappbare Haube verdunkelt die Dachkehle, ohne die Lampe zu löschen. Im Westen liegt der obere Ausguck, im Süden der Lichtmesssteg.")
  (WEST TO LB-HIGH-SIGHT) (SOUTH TO LB-GAUGE-WALK)>
-<ROOM LB-GAUGE-WALK (IN ROOMS) (DESC "Beam Gauge Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Wand hier ist quadratisch verkreidet. Ein dünnes Lichtstrahlgerät hat ein Quadrat, das fehlt, wobei genug grauer Himmel zeigt, um zu sehen, dass es absichtlich geschnitten wurde.")
+<ROOM LB-GAUGE-WALK (IN ROOMS) (DESC "Lichtmesssteg") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Wand ist hier mit Kreide in Quadrate geteilt. Einer dünnen Lichtmessblende fehlt ein Quadrat; der graue Himmel dahinter zeigt, dass es absichtlich ausgeschnitten wurde. Im Westen liegt die Wachnische, im Norden der Lampenboden und im Südwesten der Antennenanker.")
  (WEST TO LB-WATCH-RECESS) (NORTH TO LB-MARKER-LOFT) (SW TO LX-CONDOR)>
-<ROOM LB-OIL-STEPS (IN ROOMS) (DESC "Ölstufen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Stiefel hat auf jeder zweiten Lauffläche einen weißen Halbmond Salz gedruckt. Ein Gangplan ist unter einer Blechfalte abgeschnitten. Der Bootshaken-Rack liegt im Westen, der Peg Porch im Süden und der Seam Room im Osten.")
+<ROOM LB-OIL-STEPS (IN ROOMS) (DESC "Ölzeugstufen") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein Stiefel hat auf jeder zweiten Stufe einen weißen Salzhalbmond hinterlassen. Unter einem umgebogenen Blech steckt eine Ausrüstungsliste. Im Westen liegt die Bootshakenablage, im Süden der Garderobenvorraum und im Osten die Flickstube.")
  (WEST TO LX-BOATHOOK) (SOUTH TO LB-PEG-PORCH) (EAST TO LB-SEAM-ROOM)>
-<ROOM LB-PEG-PORCH (IN ROOMS) (DESC "Peg Porch") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Pflocken wurden alle in Schulterhöhe eingetrieben, außer dem letzten, der dort sitzt, wo jemand, der kürzer ist, seinen eigenen Mantel tragen könnte. Die Öltreppe liegt im Norden und der Salzladen im Osten.")
+<ROOM LB-PEG-PORCH (IN ROOMS) (DESC "Garderobenvorraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Alle Haken sitzen auf Schulterhöhe, bis auf den letzten: Er ist so niedrig, dass ein kleinerer Mensch seinen Mantel selbst nehmen konnte. Im Norden liegen die Ölzeugstufen, im Osten der Salzraum.")
  (NORTH TO LB-OIL-STEPS) (EAST TO LB-SALT-STORE)>
-<ROOM LB-SALT-STORE (IN ROOMS) (DESC "Salzlager") (FLAGS RLANDBIT ONBIT)
- (LDESC "Salz hat sich in einem Tablett unter der Arbeitskleidung gestapelt. Peg Porch liegt im Westen, die Nahtkammer im Norden und die Sturmbank im Osten.")
+<ROOM LB-SALT-STORE (IN ROOMS) (DESC "Salzraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Unter der Arbeitskleidung hat sich Salz in einer Schale gesammelt. Im Westen liegt der Garderobenvorraum, im Norden die Flickstube und im Osten die Sturmbank.")
  (WEST TO LB-PEG-PORCH) (NORTH TO LB-SEAM-ROOM) (EAST TO LB-STORM-BENCH)>
-<ROOM LB-SEAM-ROOM (IN ROOMS) (DESC "Nahtraum") (FLAGS RLANDBIT ONBIT)
+<ROOM LB-SEAM-ROOM (IN ROOMS) (DESC "Flickstube") (FLAGS RLANDBIT ONBIT)
  (ACTION LB-SEAM-ROOM-F)
  (WEST TO LB-OIL-STEPS) (SOUTH TO LB-SALT-STORE) (EAST TO LB-ISSUE-LANDING)
  (GLOBAL LB-COAT-TOPIC)>
-<ROOM LB-ISSUE-LANDING (IN ROOMS) (DESC "Ausgabe Landung") (FLAGS RLANDBIT ONBIT)
+<ROOM LB-ISSUE-LANDING (IN ROOMS) (DESC "Kleiderausgabe") (FLAGS RLANDBIT ONBIT)
  (ACTION LB-ISSUE-LANDING-F)
  (WEST TO LB-SEAM-ROOM) (SOUTH TO LB-STORM-BENCH)
  (GLOBAL LB-COAT-TOPIC)>
 <ROOM LB-STORM-BENCH (IN ROOMS) (DESC "Sturmbank") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Wasser neigt sich in eine Aussparung, wo ein geölter Riemen gedehnt wird. Der Salzspeicher befindet sich im Westen, Issue Landing im Norden und das Seeschreiberhaus im Südwesten.")
+ (LDESC "Wasser fällt schräg in eine Nische, in der ein geölter Lederriemen gespannt ist. Im Westen liegt der Salzraum, im Norden die Kleiderausgabe und im Südwesten das Pegelhäuschen.")
  (WEST TO LB-SALT-STORE) (NORTH TO LB-ISSUE-LANDING) (SW TO LX-TIDEHOUSE)>
 
 <ROOM LB-SORTING-BAY (IN ROOMS) (DESC "Sortierbucht") (FLAGS RLANDBIT ONBIT)
@@ -273,7 +273,7 @@
 <OBJECT LB-OFFICE-CLOCK (IN LB-OFFICE) (DESC "Bürouhr") (SYNONYM CLOCK HANDS UHR BÜROUHR) (ADJECTIVE OFFICE ELECTRIC SYNCHRONOUS STOPPED WINDING) (FLAGS NDESCBIT) (INTERACTIONS "COMPARE:LB-CHART") (ACTION LB-OFFICE-CLOCK-F)>
 <OBJECT LB-BODY (IN LB-OFFICE) (DESC "Julian Vanes Leiche") (SYNONYM BODY CORPSE JULIAN WOUND EAR VANE BRUISE CHAIR LEICHE KÖRPER) (ADJECTIVE JULIAN VANE DEAD VANES JULIANS STIFF BLUNT HEAD BRASS) (FLAGS NDESCBIT) (INTERACTIONS "COMPARE:LB-WEIGHT") (ACTION LB-BODY-F)>
 <OBJECT LB-PEN (IN LB-OFFICE) (DESC "Füllfederhalter")
-	(SYNONYM PEN BARREL) (ADJECTIVE FOUNTAIN BLACK CHAINED)
+	(SYNONYM PEN BARREL FÜLLFEDERHALTER FUELLFEDERHALTER STIFT) (ADJECTIVE FOUNTAIN BLACK CHAINED)
 	(FLAGS NDESCBIT) (ACTION LB-PEN-F)>
 <OBJECT LB-RUTH (IN LB-STUDIO) (DESC "Ruth Bell") (SYNONYM BELL RUTH ANNOUNCER WOMAN) (ADJECTIVE RUTH BELL) (FLAGS NDESCBIT ACTORBIT ARTICLEBIT) (INTERACTIONS "TELL:LB-MICROPHONE,LB-BROADCAST,LB-VANE,LB-DISC,LB-TEA-TOPIC;SHOW:LB-DISC,LB-BLUE-CUP;GIVE:LB-BLUE-CUP") (ACTION LB-RUTH-F)>
 <OBJECT LB-MICROPHONE (IN LB-STUDIO) (DESC "Mikrofon") (SYNONYM MICROPHONE MIKE LAMP MIC HEATER MIKROFON) (ADJECTIVE RED STUDIO HEATER WARM SUPPLY TINY) (FLAGS NDESCBIT) (INTERACTIONS "") (ACTION LB-MICROPHONE-F)>
@@ -602,7 +602,7 @@
  (FLAGS NDESCBIT) (ACTION LX-SELECTOR-PROP-F)>
 
 <ROOM LX-ECHO (IN ROOMS) (DESC "Stille Mikrofonkammer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Hier kannst du stehen, ohne deine eigenen Schritte zu hören. Eine Filzhaube sitzt locker um eine Aufnahmesteuerung. Im Norden liegt der Leitungswählerraum, im Osten der Raum mit der Testpfeife und im Süden der Ansaugsumpf.")
+ (LDESC "Hier kannst du stehen, ohne deine eigenen Schritte zu hören. Eine Filzhaube sitzt locker um eine Aufnahmesteuerung. Im Norden liegt der Leitungswählerraum, im Osten der Raum mit der Testpfeife und im Süden der Einlasssumpf.")
  (NORTH TO LX-SELECTOR)
  (EAST TO LX-REED)
  (SOUTH TO LX-SUMP)>
@@ -641,123 +641,123 @@
 
 ;"Cable works"
 
-<ROOM LX-SUMP (IN ROOMS) (DESC "Ansaugsumpf") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Generatorraum liegt im Westen, der Gipslauf im Osten, der Mikrofonwinkel im Norden und der Splice Well im Nordosten.")
+<ROOM LX-SUMP (IN ROOMS) (DESC "Einlasssumpf") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Öl schimmert neben einem verbeulten Sumpfdeckel und einem festgebundenen Scherstift. Der Generatorraum liegt im Westen, der Putzgang im Osten, die stille Mikrofonkammer im Norden und der Muffenschacht im Nordosten.")
  (WEST TO LB-GENERATOR)
  (EAST TO LX-PLASTER)
  (NORTH TO LX-ECHO)
  (NE TO LX-SPLICE)>
 
 <OBJECT LX-SUMP-PROP (IN LX-SUMP) (DESC "Scherstift")
- (SYNONYM PIN SHEAR BOLT) (ADJECTIVE SHEAR)
+ (SYNONYM PIN SHEAR BOLT SCHERSTIFT) (ADJECTIVE SHEAR)
  (FLAGS NDESCBIT READBIT) (ACTION LX-SUMP-PROP-F)>
 
-<ROOM LX-PLASTER (IN ROOMS) (DESC "Gipslauf") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Kalkplättchen fängt sich in einer langen Rinne in der Wand ein. Der Sumpf liegt im Westen, Cable Bend im Norden und Fisherman's Turn im Osten.")
+<ROOM LX-PLASTER (IN ROOMS) (DESC "Putzgang") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein Kalksplitter steckt in einer langen Rille in der Wand. Der Sumpf liegt im Westen, der Kabelknick im Norden und die Fischerkehre im Osten.")
  (WEST TO LX-SUMP)
  (NORTH TO LX-LOOP)
  (EAST TO LX-DRYSTEP)>
 
 <OBJECT LX-PLASTER-PROP (IN LX-PLASTER) (DESC "Kalkflocken")
- (SYNONYM FLAKE PLASTER LIME) (ADJECTIVE LIME)
+ (SYNONYM FLAKE PLASTER LIME KALK KALKSPLITTER) (ADJECTIVE LIME)
  (FLAGS NDESCBIT) (ACTION LX-PLASTER-PROP-F)>
 
-<ROOM LX-LOOP (IN ROOMS) (DESC "Kabelbeugung") (FLAGS RLANDBIT ONBIT)
- (LDESC "Schwitzmäntel drehen sich über Kopf unter einem mechanischen Gelenk. Ein Kabelschuh hat zwei hellpolierte Ränder und einen einzigen rostigen. Der Gipslauf ist im Süden, mit dem Splice Well im Westen.")
+<ROOM LX-LOOP (IN ROOMS) (DESC "Kabelknick") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Über dir führen feuchte Kabelmäntel um ein mechanisches Gelenk. Ein Kabelschuh hat zwei blank polierte und eine rostige Kante. Im Süden liegt der Putzgang, im Westen der Muffenschacht.")
  (SOUTH TO LX-PLASTER)
  (WEST TO LX-SPLICE)>
 
 <OBJECT LX-LOOP-PROP (IN LX-LOOP) (DESC "Kabelschuh")
- (SYNONYM SHOE CABLE JOIN) (ADJECTIVE CABLE)
+ (SYNONYM SHOE CABLE JOIN KABELSCHUH) (ADJECTIVE CABLE)
  (FLAGS NDESCBIT) (ACTION LX-LOOP-PROP-F)>
 
-<ROOM LX-SPLICE (IN ROOMS) (DESC "Splice Well") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Luft riecht bitter um eine alte Servicetür und ihre Feuerzunge. Cable Bend liegt östlich, Dry Relay Cut nördlich und der Einlasssumpf südwestlich.")
+<ROOM LX-SPLICE (IN ROOMS) (DESC "Muffenschacht") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Die Luft um eine alte Wartungstür und ihre Brandfallzunge riecht bitter. Der Kabelknick liegt im Osten, der trockene Relaisgang im Norden und der Einlasssumpf im Südwesten.")
  (EAST TO LX-LOOP)
  (NORTH TO LX-RACK)
  (SW TO LX-SUMP)>
 
 <OBJECT LX-SPLICE-PROP (IN LX-SPLICE) (DESC "Feuerzunge")
- (SYNONYM TONGUE LEVER TAB) (ADJECTIVE FIRE)
+ (SYNONYM TONGUE LEVER TAB BRANDZUNGE) (ADJECTIVE FIRE)
  (FLAGS NDESCBIT) (ACTION LX-SPLICE-PROP-F)>
 
-<ROOM LX-RACK (IN ROOMS) (DESC "Dry Relay Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "Sie können eine Diele zweimal durch das trockene Mauerwerk knarren hören. Ein Kabelanhänger auf Augenhöhe ist an den Ecken gekräuselt. Der Splice Well ist im Süden, mit der Cavity Stair im Osten.")
+<ROOM LX-RACK (IN ROOMS) (DESC "trockener Relaisgang") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Durch das trockene Mauerwerk hörst du eine Diele zweimal knarren. Ein Kabelanhänger auf Augenhöhe ist an den Ecken eingerollt. Im Süden liegt der Muffenschacht, im Osten die Hohlraumtreppe.")
  (SOUTH TO LX-SPLICE)
  (EAST TO LX-WALLCODE)>
 
-<OBJECT LX-RACK-PROP (IN LX-RACK) (DESC "Kabel-Tag")
- (SYNONYM TAG CABLE LABEL) (ADJECTIVE CABLE)
+<OBJECT LX-RACK-PROP (IN LX-RACK) (DESC "Kabelanhänger")
+ (SYNONYM TAG CABLE LABEL KABELANHÄNGER KABELANHAENGER) (ADJECTIVE CABLE)
  (FLAGS NDESCBIT READBIT) (ACTION LX-RACK-PROP-F)>
 
-<ROOM LX-WALLCODE (IN ROOMS) (DESC "Höhlentreppe") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Flug krümmt sich außer Sichtweite unter einem Nagel, der in den Handlauf getrieben wird. Dry Relay Cut läuft nach Westen, Tool Return Bay ist nördlich und Pay Desk nordöstlich.")
+<ROOM LX-WALLCODE (IN ROOMS) (DESC "Hohlraumtreppe") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine Treppe biegt unter einem Nagel im Handlauf aus dem Blick. Der trockene Relaisgang führt nach Westen, die Werkzeugrückgabe liegt im Norden und das Lohnbüro im Nordosten.")
  (WEST TO LX-RACK)
  (NORTH TO LX-ROLLUP)
  (NE TO LX-CHARTROOM)>
 
-<OBJECT LX-WALLCODE-PROP (IN LX-WALLCODE) (DESC "Nagelzeugnis")
- (SYNONYM NAIL PIN WITNESS) (ADJECTIVE NAIL)
+<OBJECT LX-WALLCODE-PROP (IN LX-WALLCODE) (DESC "Messnagel")
+ (SYNONYM NAIL PIN WITNESS MESSNAGEL) (ADJECTIVE NAIL)
  (FLAGS NDESCBIT) (ACTION LX-WALLCODE-PROP-F)>
 
-<ROOM LX-ROLLUP (IN ROOMS) (DESC "Tool Return Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "Trockenpapier stapelt sich gegen das ehemalige Rack. Unter der Reihe ist neben einer leeren rechteckigen Steckdose ein Pflockenrutscher versteckt. Die Cavity Stair steht südlich, mit dem Test Rack im Westen. Die Evidence Recess liegt nordöstlich.")
+<ROOM LX-ROLLUP (IN ROOMS) (DESC "Werkzeugrückgabe") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Trockenes Papier stapelt sich am früheren Gestell. Neben einer leeren rechteckigen Halterung steckt ein Rückgabeschein unter der Reihe. Die Hohlraumtreppe liegt im Süden, der Prüfständer im Westen und die Beweisnische im Nordosten.")
  (SOUTH TO LX-WALLCODE)
  (WEST TO LX-RETURNKEY)
  (NE TO LX-SPINE)>
 
-<OBJECT LX-ROLLUP-PROP (IN LX-ROLLUP) (DESC "Pflocken")
- (SYNONYM SLIP NOTE PEG) (ADJECTIVE PEG)
+<OBJECT LX-ROLLUP-PROP (IN LX-ROLLUP) (DESC "Rückgabeschein")
+ (SYNONYM SLIP NOTE PEG RÜCKGABESCHEIN RUECKGABESCHEIN) (ADJECTIVE PEG)
  (FLAGS NDESCBIT) (ACTION LX-ROLLUP-PROP-F)>
 
 <ROOM LX-RETURNKEY (IN ROOMS) (DESC "Prüfständer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine braune Lasche sitzt lose in einem Gestell für verlorene Ventile. Das Gestell hat einen separaten Zeugenausschnitt, der den Druck von der Büroluke nimmt. Die Tool Return Bay ist im Osten, mit der Transfer Recess im Westen.")
+ (LDESC "Eine braune Lasche sitzt lose in einem Gestell für verlorene Ventile. Ein separater Prüftrennschalter entlastet die Leitung zur Büroluke. Die Werkzeugrückgabe liegt im Osten, die Übergabenische im Westen.")
  (EAST TO LX-ROLLUP)
- (WEST TO LX-ROPECROSS IF LX-SERVICE-CUT ELSE "Der Zeugenausschnitt im Test-Rack hält die Trockenpause geschlossen.")>
+ (WEST TO LX-ROPECROSS IF LX-SERVICE-CUT ELSE "Der Prüftrennschalter am Prüfständer hält die trockene Nische verschlossen.")>
 
-<OBJECT LX-RETURNKEY-PROP (IN LX-RETURNKEY) (DESC "Zeugenausschnitt")
- (SYNONYM CUTOUT KNIFE SWITCH) (ADJECTIVE WITNESS)
+<OBJECT LX-RETURNKEY-PROP (IN LX-RETURNKEY) (DESC "Prüftrennschalter")
+ (SYNONYM CUTOUT KNIFE SWITCH PRÜFTRENNSCHALTER PRUEFTRENNSCHALTER) (ADJECTIVE WITNESS)
  (FLAGS NDESCBIT) (ACTION LX-RETURNKEY-PROP-F)>
 
 ;"The workers' second set of books"
 
-<ROOM LX-CHARTROOM (IN ROOMS) (DESC "Pay Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Neben dem Ledger-Slot steht ein Lohnindex. Die Werkstatt liegt westlich und die nummerierten Schubladen nördlich. Die Höhlentreppe steigt südwestlich in der Nähe des Vervielfältigungsraums südlich ab.")
+<ROOM LX-CHARTROOM (IN ROOMS) (DESC "Lohnbüro") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Neben dem Schlitz für das Lohnbuch steht ein Lohnverzeichnis. Die Werkstatt liegt im Westen, die nummerierten Schubladen im Norden. Im Südwesten führt die Hohlraumtreppe hinab, im Süden liegt der Vervielfältigungsraum.")
  (WEST TO LB-WORKSHOP)
  (NORTH TO LX-FLAPDOOR)
  (SW TO LX-WALLCODE)
  (SOUTH TO LX-PLAIN)>
 
-<OBJECT LX-CHARTROOM-PROP (IN LX-CHARTROOM) (DESC "Lohnindex")
- (SYNONYM INDEX WAGES LIST) (ADJECTIVE WAGES)
+<OBJECT LX-CHARTROOM-PROP (IN LX-CHARTROOM) (DESC "Lohnverzeichnis")
+ (SYNONYM INDEX WAGES LIST LOHNVERZEICHNIS) (ADJECTIVE WAGES)
  (FLAGS NDESCBIT READBIT) (ACTION LX-CHARTROOM-PROP-F)>
 
 <ROOM LX-FLAPDOOR (IN ROOMS) (DESC "Nummerierte Schubladen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Schubladengesichter sind so oft gemalt worden, dass nur ihre unteren Ränder rutschen. Eine falsche Schubladenlippe bewegt sich, wenn der Schrank zittert. Der Pay Desk ist im Süden, mit der Docket Alcove im Osten.")
+ (LDESC "Die Schubladenfronten wurden so oft gestrichen, dass nur ihre unteren Ränder gleiten. Eine falsche Schubladenleiste bewegt sich, wenn der Schrank erzittert. Das Lohnbüro liegt im Süden, die Belegnische im Osten.")
  (SOUTH TO LX-CHARTROOM)
  (EAST TO LX-DESKAPRON)>
 
-<OBJECT LX-FLAPDOOR-PROP (IN LX-FLAPDOOR) (DESC "Schubladenlippe")
- (SYNONYM LIP DRAWER EDGE) (ADJECTIVE DRAWER)
+<OBJECT LX-FLAPDOOR-PROP (IN LX-FLAPDOOR) (DESC "Schubladenleiste")
+ (SYNONYM LIP DRAWER EDGE SCHUBLADENLEISTE) (ADJECTIVE DRAWER)
  (FLAGS NDESCBIT) (ACTION LX-FLAPDOOR-PROP-F)>
 
-<ROOM LX-DESKAPRON (IN ROOMS) (DESC "Docket Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Tuchschürze hängt unter einer abgenutzten Docketpresse. Die nummerierten Schubladen sind nach Westen, die Geschäfte nach Süden und die Besorgungstreppe nach Nordosten.")
+<ROOM LX-DESKAPRON (IN ROOMS) (DESC "Belegnische") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Unter einer abgenutzten Belegpresse hängt eine Stoffschürze. Im Westen liegen die nummerierten Schubladen, im Süden das Lagerbüro und im Nordosten die Botentreppe.")
  (WEST TO LX-FLAPDOOR)
  (SOUTH TO LX-SACK)
  (NE TO LX-WICKETS)>
 
-<OBJECT LX-DESKAPRON-PROP (IN LX-DESKAPRON) (DESC "Docketpresse")
- (SYNONYM PRESS VICE DOCKET) (ADJECTIVE DOCKET)
+<OBJECT LX-DESKAPRON-PROP (IN LX-DESKAPRON) (DESC "Belegpresse")
+ (SYNONYM PRESS VICE DOCKET BELEGPRESSE) (ADJECTIVE DOCKET)
  (FLAGS NDESCBIT) (ACTION LX-DESKAPRON-PROP-F)>
 
-<ROOM LX-SACK (IN ROOMS) (DESC "Büro für Lagerhäuser") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Leinwand-Trennwand hält das Wetter nicht ganz fern. Das Konto eines Küfers sitzt unter seiner unteren Rolle, um es still zu halten. Die Docket Alcove liegt im Norden, mit dem Paketraum im Osten.")
+<ROOM LX-SACK (IN ROOMS) (DESC "Lagerbüro") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine Trennwand aus Segeltuch hält das Wetter nur unvollständig ab. Unter ihrer unteren Rolle liegt die Rechnung eines Küfers als Beschwerung. Die Belegnische liegt im Norden, der Paketraum im Osten.")
  (NORTH TO LX-DESKAPRON)
  (EAST TO LX-UNIONSEAL)>
 
-<OBJECT LX-SACK-PROP (IN LX-SACK) (DESC "Reparaturkonto")
- (SYNONYM ACCOUNT INVOICE SHEET) (ADJECTIVE REPAIR)
+<OBJECT LX-SACK-PROP (IN LX-SACK) (DESC "Reparaturrechnung")
+ (SYNONYM ACCOUNT INVOICE SHEET REPARATURRECHNUNG) (ADJECTIVE REPAIR)
  (FLAGS NDESCBIT READBIT) (ACTION LX-SACK-PROP-F)>
 
 ;"Keep REPAIR here after the earlier repair-account adjective, but below the room GLOBAL byte limit."
@@ -765,245 +765,245 @@
  (SYNONYM GEAR MENDING REPAIR) (ADJECTIVE SHORE SPARE)
  (FLAGS NDESCBIT)>
 
-<ROOM LX-UNIONSEAL (IN ROOMS) (DESC "Paketzimmer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wachsgranulat ist gegen die Wand gerollt und entlang einer dünnen Naht geklebt. Ein alter Paketstempel lehnt sich über die Theke. Das Stores Office ist im Westen, mit dem Sale Forms Office im Süden. Der Storm Statement Room ist im Norden.")
+<ROOM LX-UNIONSEAL (IN ROOMS) (DESC "Paketraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wachskörner sind gegen die Wand gerollt und kleben an einer schmalen Fuge. Ein alter Paketstempel lehnt über dem Tresen. Im Westen liegt das Lagerbüro, im Süden das Verkaufsbüro und im Norden der Raum für Sturmberichte.")
  (WEST TO LX-SACK)
  (SOUTH TO LX-FORM)
  (NORTH TO LX-SLAT)>
 
 <OBJECT LX-UNIONSEAL-PROP (IN LX-UNIONSEAL) (DESC "Paketstempel")
- (SYNONYM STAMP SEAL STEMPEL SIEGEL) (ADJECTIVE PARCEL)
+ (SYNONYM STAMP SEAL STEMPEL SIEGEL PAKETSTEMPEL) (ADJECTIVE PARCEL)
  (FLAGS NDESCBIT) (ACTION LX-UNIONSEAL-PROP-F)>
 
-<ROOM LX-FORM (IN ROOMS) (DESC "Sale Forms Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein feiner Zug öffnet und schließt einen Tintenschachtdeckel. Eine unsignierte Tat wird von der Flasche flach gehalten. Der Paketsaal ist im Norden, mit der Grafenhausveranda im Westen. Das Ermittlerregal ist im Osten.")
+<ROOM LX-FORM (IN ROOMS) (DESC "Verkaufsbüro") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein feiner Luftzug bewegt den Deckel eines Tintenfasses. Eine Flasche hält eine ununterzeichnete Urkunde flach. Im Norden liegt der Paketraum, im Westen die Vorhalle des Kontors und im Osten das Ermittlerregal.")
  (NORTH TO LX-UNIONSEAL)
  (WEST TO LX-ENAMEL)
  (EAST TO LX-BOXSLOT)>
 
-<OBJECT LX-FORM-PROP (IN LX-FORM) (DESC "Nicht unterzeichnete Urkunde")
- (SYNONYM DEED FORM SALE) (ADJECTIVE UNSIGNED)
+<OBJECT LX-FORM-PROP (IN LX-FORM) (DESC "ununterzeichnete Urkunde")
+ (SYNONYM DEED FORM SALE URKUNDE) (ADJECTIVE UNSIGNED)
  (FLAGS NDESCBIT READBIT) (ACTION LX-FORM-PROP-F)>
 
-<ROOM LX-ENAMEL (IN ROOMS) (DESC "Counting House Porch") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Blende hält Regen von den Nagelhaken ab. Ein weißer Emaill-Pay-Tablett ist auf der Außenbank aufgestellt. Der Weg gabelt sich nach Osten zum Sale Forms Office und nach Westen zum Duplicating Room.")
+<ROOM LX-ENAMEL (IN ROOMS) (DESC "Vorhalle des Kontors") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein Windschutz hält den Regen von den Haken fern. Auf dem äußeren Fenstersims steht eine weiße Lohnschale aus Emaille. Der Weg führt nach Osten zum Verkaufsbüro und nach Westen zum Vervielfältigungsraum.")
  (EAST TO LX-FORM)
  (WEST TO LX-PLAIN)>
 
-<OBJECT LX-ENAMEL-PROP (IN LX-ENAMEL) (DESC "Bezahlschale")
- (SYNONYM TRAY ENAMEL WHITE) (ADJECTIVE PAY)
+<OBJECT LX-ENAMEL-PROP (IN LX-ENAMEL) (DESC "Lohnschale")
+ (SYNONYM TRAY ENAMEL WHITE LOHNSCHALE) (ADJECTIVE PAY)
  (FLAGS NDESCBIT) (ACTION LX-ENAMEL-PROP-F)>
 
-<ROOM LX-PLAIN (IN ROOMS) (DESC "Doppelzimmer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Kohlepapier riecht nach Metall und altem Rauch. Eine Messingklemme hält das Duplikat flach an der nächsten Wand. Das Counting House Porch ist im Osten, mit dem Pay Desk im Norden. Das Reliance Shelter ist im Nordosten.")
+<ROOM LX-PLAIN (IN ROOMS) (DESC "Vervielfältigungsraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Kohlepapier riecht nach Metall und altem Rauch. Eine Messingklemme hält den Durchschlag flach an der nächsten Wand. Im Osten liegt die Vorhalle des Kontors, im Norden das Lohnbüro und im Nordosten der Schutzraum Reliance.")
  (EAST TO LX-ENAMEL)
  (NORTH TO LX-CHARTROOM)
  (NE TO LX-CANVAS)>
 
-<OBJECT LX-PLAIN-PROP (IN LX-PLAIN) (DESC "Kohleklemme")
- (SYNONYM CLAMP CARBON CLIP) (ADJECTIVE CARBON)
+<OBJECT LX-PLAIN-PROP (IN LX-PLAIN) (DESC "Messingklemme")
+ (SYNONYM CLAMP CARBON CLIP MESSINGKLEMME) (ADJECTIVE CARBON)
  (FLAGS NDESCBIT) (ACTION LX-PLAIN-PROP-F)>
 
 ;"Island voices"
 
-<ROOM LX-CANVAS (IN ROOMS) (DESC "Reliance Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Sturmverschluss ist halb offen unter der schlaffernden Leinwand eingeklemmt. Der Telegrafenraum liegt südlich, der Anruferstand nördlich, der Trockenrutscher östlich und der Duplizierraum südwestlich. Gefilzte Fußspuren führen nach Westen.")
+<ROOM LX-CANVAS (IN ROOMS) (DESC "Schutzraum Reliance") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Unter der durchhängenden Plane ist ein Sturmladen halb offen verkeilt. Im Süden liegt der Telegrafenraum, im Norden die Telefonzelle, im Osten die trockene Helling und im Südwesten der Vervielfältigungsraum. Filzspuren führen nach Westen.")
  (SOUTH TO LB-TELEGRAPH)
  (NORTH TO LX-QUERY) (WEST TO LB-FELT-LANE)
  (EAST TO LX-DRYSLIP)
  (SW TO LX-PLAIN)>
 
-<OBJECT LX-CANVAS-PROP (IN LX-CANVAS) (DESC "Sturmsperre")
- (SYNONYM SHUTTER CANVAS WINDOW) (ADJECTIVE STORM)
+<OBJECT LX-CANVAS-PROP (IN LX-CANVAS) (DESC "Sturmladen")
+ (SYNONYM SHUTTER CANVAS WINDOW STURMLADEN) (ADJECTIVE STORM)
  (FLAGS NDESCBIT) (ACTION LX-CANVAS-PROP-F)>
 
-<ROOM LX-QUERY (IN ROOMS) (DESC "Callers' Booth") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein gewöhnliches schwarzes Telefon hängt unter einem übergroßen Brett. Ein Creme-Anfrageticket sitzt mit einem Zopf an das Brett gebunden. Das Reliance Shelter ist im Süden, mit dem Second Kettle Room im Osten. Das Covered Eave ist im Nordosten.")
+<ROOM LX-QUERY (IN ROOMS) (DESC "Telefonzelle") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein gewöhnliches schwarzes Telefon hängt unter einer übergroßen Tafel. Ein cremefarbener Anfragezettel ist mit einer Kordel daran befestigt. Im Süden liegt der Schutzraum Reliance, im Osten der zweite Teeraum und im Nordosten der überdachte Dachvorsprung.")
  (SOUTH TO LX-CANVAS)
  (EAST TO LX-KETTLE)
  (NE TO LX-WALKFAST)>
 
-<OBJECT LX-QUERY-PROP (IN LX-QUERY) (DESC "Anfrageticket")
- (SYNONYM TICKET INQUIRY CALLER) (ADJECTIVE INQUIRY)
+<OBJECT LX-QUERY-PROP (IN LX-QUERY) (DESC "Anfragezettel")
+ (SYNONYM TICKET INQUIRY CALLER ANFRAGEZETTEL) (ADJECTIVE INQUIRY)
  (FLAGS NDESCBIT READBIT) (ACTION LX-QUERY-PROP-F)>
 
-<ROOM LX-KETTLE (IN ROOMS) (DESC "Zweiter Kesselsaal") (FLAGS RLANDBIT ONBIT)
- (LDESC "Hier klingt das Dach wie loses Papier. Eine Zinnteetheke hat sieben Dellen und keine Kassenschublade. Der Weg gabelt sich nach Westen zur Callers' Booth und nach Norden zur Seating Gallery.")
+<ROOM LX-KETTLE (IN ROOMS) (DESC "Zweiter Teeraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Hier klingt das Dach wie loses Papier. Eine Teetheke aus Blech hat sieben Dellen und keine Kassenschublade. Im Westen liegt die Telefonzelle, im Norden die Sitzgalerie.")
  (WEST TO LX-QUERY)
  (NORTH TO LX-PAD)>
 
-<OBJECT LX-KETTLE-PROP (IN LX-KETTLE) (DESC "Teezähler")
- (SYNONYM COUNTER TIN TEA) (ADJECTIVE TEA)
+<OBJECT LX-KETTLE-PROP (IN LX-KETTLE) (DESC "Teetheke")
+ (SYNONYM COUNTER TIN TEA TEETHEKE) (ADJECTIVE TEA)
  (FLAGS NDESCBIT) (ACTION LX-KETTLE-PROP-F)>
 
 <ROOM LX-PAD (IN ROOMS) (DESC "Sitzgalerie") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Farbe hat sich von jedem der tiefsitzenden Schraubenköpfe weggezogen, eine befleckte Sitzpolsterung ist in den breitesten Stuhl genäht, der Zweite Kesselraum ist im Süden, die Errandtreppe im Osten.")
+ (LDESC "Um die tief eingelassenen Schraubenköpfe blättert die Farbe ab. Auf dem breitesten Stuhl ist ein fleckiges Sitzkissen festgenäht. Im Süden liegt der zweite Teeraum, im Osten die Botentreppe.")
  (SOUTH TO LX-KETTLE)
  (EAST TO LX-WICKETS)>
 
-<OBJECT LX-PAD-PROP (IN LX-PAD) (DESC "Sitzpolster")
- (SYNONYM PAD SEAT CUSHION) (ADJECTIVE SEAT)
+<OBJECT LX-PAD-PROP (IN LX-PAD) (DESC "Sitzkissen")
+ (SYNONYM PAD SEAT CUSHION SITZKISSEN) (ADJECTIVE SEAT)
  (FLAGS NDESCBIT) (ACTION LX-PAD-PROP-F)>
 
-<ROOM LX-WICKETS (IN ROOMS) (DESC "Errand Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine lange Treppe kommt hinunter zu einer Ein-Personen-Landung. Ein Besorgungshaken ragt an der Seite heraus, die eine Person erreichen kann. Die Seating Gallery ist im Westen, mit dem Clean Rag Room im Süden. Die Docket Alcove ist im Südwesten.")
+<ROOM LX-WICKETS (IN ROOMS) (DESC "Botentreppe") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Eine lange Treppe führt zu einem Absatz, auf dem nur eine Person Platz hat. Ein Botenhaken ragt auf der Seite heraus, die man beim Hinabgehen erreichen kann. Im Westen liegt die Sitzgalerie, im Süden der Tuchraum und im Südwesten die Belegnische.")
  (WEST TO LX-PAD)
  (SOUTH TO LX-WASH)
  (SW TO LX-DESKAPRON)>
 
-<OBJECT LX-WICKETS-PROP (IN LX-WICKETS) (DESC "Besorgungshaken")
- (SYNONYM HOOK PEG ERRAND) (ADJECTIVE ERRAND)
+<OBJECT LX-WICKETS-PROP (IN LX-WICKETS) (DESC "Botenhaken")
+ (SYNONYM HOOK PEG ERRAND BOTENHAKEN) (ADJECTIVE ERRAND)
  (FLAGS NDESCBIT) (ACTION LX-WICKETS-PROP-F)>
 
-<ROOM LX-WASH (IN ROOMS) (DESC "Sauberer Rag Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Nasses Tuch liegt flach über einer schmalen Heizung. Ein sauberes Lappengestell hat die Form einer Krankenhaustuchschiene. Der Weg gabelt sich nach Norden zur Errandtreppe und nach Osten zum Ungebrauchten Umschlagregal. Die Oberseite des Regals ist nach Süden.")
+<ROOM LX-WASH (IN ROOMS) (DESC "Tuchraum") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Nasse Tücher liegen flach über einer schmalen Heizung. Ein Gestell für saubere Tücher sieht aus wie ein Handtuchhalter im Krankenhaus. Im Norden liegt die Botentreppe, im Osten das Umschlagregal und im Süden die Oberseite des Gestells.")
  (NORTH TO LX-WICKETS)
  (EAST TO LX-ENVELOPE)
  (SOUTH TO LX-SOAK)>
 
-<OBJECT LX-WASH-PROP (IN LX-WASH) (DESC "Lappengestell")
- (SYNONYM RACK RAG TOWEL) (ADJECTIVE RAG)
+<OBJECT LX-WASH-PROP (IN LX-WASH) (DESC "Tuchgestell")
+ (SYNONYM RACK RAG TOWEL TUCHGESTELL) (ADJECTIVE RAG)
  (FLAGS NDESCBIT) (ACTION LX-WASH-PROP-F)>
 
-<ROOM LX-ENVELOPE (IN ROOMS) (DESC "Ungenutztes Umschlagregal") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Regal hat Nagelköpfe, auf die Ordner fielen. Ein versiegelter Umschlag wurde am letzten Nagel vorbeigeschoben. Der Clean Rag Room ist im Westen, mit dem Public Listener's Log im Süden.")
+<ROOM LX-ENVELOPE (IN ROOMS) (DESC "Umschlagregal") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Aus dem Regal ragen Nagelköpfe, an denen früher Mappen hingen. Ein versiegelter Umschlag wurde hinter den letzten Nagel geschoben. Im Westen liegt der Tuchraum, im Süden das Hörerprotokoll.")
  (WEST TO LX-WASH)
  (SOUTH TO LX-WITNESSLIST)>
 
-<OBJECT LX-ENVELOPE-PROP (IN LX-ENVELOPE) (DESC "versiegelte Hülle")
- (SYNONYM ENVELOPE LETTER SEAL) (ADJECTIVE SEALED)
+<OBJECT LX-ENVELOPE-PROP (IN LX-ENVELOPE) (DESC "versiegelter Umschlag")
+ (SYNONYM ENVELOPE LETTER SEAL UMSCHLAG) (ADJECTIVE SEALED)
  (FLAGS NDESCBIT) (ACTION LX-ENVELOPE-PROP-F)>
 
-<ROOM LX-WITNESSLIST (IN ROOMS) (DESC "Public Listener's Log") (FLAGS RLANDBIT ONBIT)
- (LDESC "Es gibt einen Hocker anstelle eines Stuhls. Ein Papier-Hörerprotokoll liegt offen an einem Datum, an dem die Leute oft genug Fingerabdrücke trugen. Das Ungenutzte Umschlagsregal ist im Norden, mit dem Dach-Service Riser im Westen.")
+<ROOM LX-WITNESSLIST (IN ROOMS) (DESC "Hörerprotokoll") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Hier steht ein Hocker statt eines Stuhls. Ein Hörerprotokoll aus Papier liegt bei einem Datum aufgeschlagen, dessen Seite von vielen Fingern abgenutzt ist. Im Norden liegt das Umschlagregal, im Westen die Dachwartungstreppe.")
  (NORTH TO LX-ENVELOPE)
- (WEST TO LX-RISER IF LX-RISER-OPEN ELSE "Der Dachservice Fang hält noch diese schmale Treppe.")>
+ (WEST TO LX-RISER IF LX-RISER-OPEN ELSE "Der Verschluss der Dachwartung hält die schmale Treppe noch versperrt.")>
 
-<OBJECT LX-WITNESSLIST-PROP (IN LX-WITNESSLIST) (DESC "Listener Log")
- (SYNONYM LOG PUBLIC LIST) (ADJECTIVE LISTENER)
+<OBJECT LX-WITNESSLIST-PROP (IN LX-WITNESSLIST) (DESC "Hörerprotokoll")
+ (SYNONYM LOG PUBLIC LIST HÖRERPROTOKOLL HOERERPROTOKOLL) (ADJECTIVE LISTENER)
  (FLAGS NDESCBIT READBIT) (ACTION LX-WITNESSLIST-PROP-F)>
 
 ;"Weather and service ledges"
 
-<ROOM LX-WALKFAST (IN ROOMS) (DESC "Gedeckte Traufe") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Regenstreifen ist mit Blei unter dem zitternden Traufen gewickelt. Die Luftplattform ist südlich und Spill Roof östlich. Witness Playback ist Westen, die Anruferkabine südwestlich und die Tropftreppe nördlich.")
+<ROOM LX-WALKFAST (IN ROOMS) (DESC "Überdachter Dachvorsprung") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Unter dem zitternden Dachvorsprung ist eine Regenklampe mit Blei umwickelt. Im Süden liegt die Antennenplattform, im Osten das Rinnendach, im Westen die Zeugenabhöre und im Südwesten die Telefonzelle. Im Norden führt die Tropftreppe hinab.")
  (SOUTH TO LB-PLATFORM)
  (EAST TO LX-ICECHUTE)
  (WEST TO LX-ECHOPORT)
  (SW TO LX-QUERY)
  (NORTH TO LB-DRIP-STAIR)>
 
-<OBJECT LX-WALKFAST-PROP (IN LX-WALKFAST) (DESC "Regenstollen")
- (SYNONYM CLEAT LEAD HOOK) (ADJECTIVE RAIN)
+<OBJECT LX-WALKFAST-PROP (IN LX-WALKFAST) (DESC "Regenklampe")
+ (SYNONYM CLEAT LEAD HOOK REGENKLAMPE) (ADJECTIVE RAIN)
  (FLAGS NDESCBIT) (ACTION LX-WALKFAST-PROP-F)>
 
-<ROOM LX-ICECHUTE (IN ROOMS) (DESC "Spilldach") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wind treibt das Regenwasser über die Rinne und nicht hinein. Ein Regenbecher wurde unter dem Endrohr gebunden. Der Covered Eave ist im Westen, mit dem Windschirm im Norden. Das Hilfslampenkabinett ist im Nordosten.")
+<ROOM LX-ICECHUTE (IN ROOMS) (DESC "Rinnendach") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Der Wind treibt den Regen über die Rinne hinweg, statt hinein. Unter dem Ende des Rohres ist ein Regenbecher festgebunden. Im Westen liegt der überdachte Dachvorsprung, im Norden der Windschutz und im Nordosten der Zusatzlampenschrank.")
  (WEST TO LX-WALKFAST)
  (NORTH TO LX-LATTICE)
  (NE TO LX-LEVER)>
 
-<OBJECT LX-ICECHUTE-PROP (IN LX-ICECHUTE) (DESC "Regentasse")
- (SYNONYM CUP WATER GAUGE) (ADJECTIVE RAIN)
+<OBJECT LX-ICECHUTE-PROP (IN LX-ICECHUTE) (DESC "Regenbecher")
+ (SYNONYM CUP WATER GAUGE REGENBECHER) (ADJECTIVE RAIN)
  (FLAGS NDESCBIT READBIT) (ACTION LX-ICECHUTE-PROP-F)>
 
-<ROOM LX-LATTICE (IN ROOMS) (DESC "Windschutzscheibe") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Bildschirm bewegt sich in einer starren Ebene unter Böen. Sie können den alten Baumwollwindstreifen innen berühren, ohne nass zu werden. Das Spill-Dach ist im Süden, mit dem Aerial-Anker im Osten. Der Low Sight ist im Norden.")
+<ROOM LX-LATTICE (IN ROOMS) (DESC "Windschutz") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Bei Böen bewegt sich der Schirm wie eine starre Fläche. Den alten Windstreifen aus Baumwolle auf seiner Innenseite kannst du berühren, ohne nass zu werden. Im Süden liegt das Rinnendach, im Osten der Antennenanker und im Norden der untere Ausguck.")
  (SOUTH TO LX-ICECHUTE)
  (EAST TO LX-CONDOR)
  (NORTH TO LB-LOW-SIGHT)>
 
-<OBJECT LX-LATTICE-PROP (IN LX-LATTICE) (DESC "Windband")
- (SYNONYM STRIP COTTON RIBBON) (ADJECTIVE WIND)
+<OBJECT LX-LATTICE-PROP (IN LX-LATTICE) (DESC "Windstreifen")
+ (SYNONYM STRIP COTTON RIBBON WINDSTREIFEN) (ADJECTIVE WIND)
  (FLAGS NDESCBIT) (ACTION LX-LATTICE-PROP-F)>
 
 <ROOM LX-CONDOR (IN ROOMS) (DESC "Antennenanker") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Himmel ist ein Bruchteil heller jenseits des oberen Kabels. Eine geteilte Ankerhülse vibriert am Ende der Leitung. Der Windschirm ist im Westen, mit dem Hilfslampenkabinett im Süden. Der Beam Gauge Walk verläuft nordöstlich.")
+ (LDESC "Jenseits des obersten Kabels ist der Himmel ein wenig heller. Eine gespaltene Ankerhülse vibriert am Ende der Leitung. Im Westen liegt der Windschutz, im Süden der Zusatzlampenschrank und im Nordosten der Messsteg.")
  (WEST TO LX-LATTICE)
  (SOUTH TO LX-LEVER)
  (NE TO LB-GAUGE-WALK)>
 
 <OBJECT LX-CONDOR-PROP (IN LX-CONDOR) (DESC "Ankerhülse")
- (SYNONYM SLEEVE ANCHOR FERRULE) (ADJECTIVE ANCHOR)
+ (SYNONYM SLEEVE ANCHOR FERRULE ANKERHÜLSE ANKERHUELSE) (ADJECTIVE ANCHOR)
  (FLAGS NDESCBIT) (ACTION LX-CONDOR-PROP-F)>
 
-<ROOM LX-LEVER (IN ROOMS) (DESC "Hilfslampenschrank") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein gelber Schrank hält Glasreflektoren und ein Flash-Gate. Der Luftanker ist Norden, Slate Walk Osten, die Post Capstan Westen und Spill Roof Südwesten.")
+<ROOM LX-LEVER (IN ROOMS) (DESC "Zusatzlampenschrank") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Ein gelber Schrank enthält Glasreflektoren und eine Signalblende. Der Antennenanker liegt im Norden, der Schiefersteg im Osten, die Postwinde im Westen und das Rinnendach im Südwesten.")
  (NORTH TO LX-CONDOR)
  (EAST TO LX-RAINRAIL)
  (WEST TO LX-RAINCHECK)
  (SW TO LX-ICECHUTE)>
 
-<OBJECT LX-LEVER-PROP (IN LX-LEVER) (DESC "Flash-Gate")
- (SYNONYM GATE SIGNAL ARM) (ADJECTIVE FLASH)
+<OBJECT LX-LEVER-PROP (IN LX-LEVER) (DESC "Signalblende")
+ (SYNONYM GATE SIGNAL ARM SIGNALBLENDE) (ADJECTIVE FLASH)
  (FLAGS NDESCBIT) (ACTION LX-LEVER-PROP-F)>
 
-<ROOM LX-RAINRAIL (IN ROOMS) (DESC "Schieferlauf") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wasser läuft zur Lippe. Ein Schieferband über dem Handlauf trägt einen alten Bruch, der mit Kupferdraht vernäht wurde. Das Hilfslampenkabinett ist im Westen, mit dem Dach Service Riser im Süden.")
+<ROOM LX-RAINRAIL (IN ROOMS) (DESC "Schiefersteg") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Wasser läuft zum Rand. Eine Schieferlasche über dem Geländer trägt einen alten, mit Kupferdraht geflickten Bruch. Im Westen liegt der Zusatzlampenschrank, im Süden die Dachwartungstreppe.")
  (WEST TO LX-LEVER)
  (SOUTH TO LX-RISER)>
 
-<OBJECT LX-RAINRAIL-PROP (IN LX-RAINRAIL) (DESC "Schieferbinde")
- (SYNONYM TIE SLATE WIRE) (ADJECTIVE SLATE)
+<OBJECT LX-RAINRAIL-PROP (IN LX-RAINRAIL) (DESC "Schieferlasche")
+ (SYNONYM TIE SLATE WIRE SCHIEFERLASCHE) (ADJECTIVE SLATE)
  (FLAGS NDESCBIT) (ACTION LX-RAINRAIL-PROP-F)>
 
-<ROOM LX-RISER (IN ROOMS) (DESC "Dachservice Riser") (FLAGS RLANDBIT ONBIT)
- (LDESC "Abgeplatzte Farbe riecht scharf um einen Service-Fang herum. Slate Walk geht weiter nördlich am Rack vorbei im Westen. Das Protokoll des Zuhörers ist östlich.")
+<ROOM LX-RISER (IN ROOMS) (DESC "Dachwartungstreppe") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Um einen Wartungsverschluss riecht abgeplatzte Farbe beißend. Der Schiefersteg führt nach Norden, am Gestell vorbei nach Westen. Im Osten liegt das Hörerprotokoll.")
  (NORTH TO LX-RAINRAIL)
  (WEST TO LX-SOAK)
- (EAST TO LX-WITNESSLIST IF LX-RISER-OPEN ELSE "Der Dachservice Fang hält noch diese schmale Treppe.")>
+ (EAST TO LX-WITNESSLIST IF LX-RISER-OPEN ELSE "Der Verschluss der Dachwartung hält die schmale Treppe noch versperrt.")>
 
-<OBJECT LX-RISER-PROP (IN LX-RISER) (DESC "Service-Fang")
- (SYNONYM CATCH SERVICE LATCH) (ADJECTIVE SERVICE)
+<OBJECT LX-RISER-PROP (IN LX-RISER) (DESC "Wartungsverschluss")
+ (SYNONYM CATCH SERVICE LATCH WARTUNGSVERSCHLUSS) (ADJECTIVE SERVICE)
  (FLAGS NDESCBIT) (ACTION LX-RISER-PROP-F)>
 
-<ROOM LX-SOAK (IN ROOMS) (DESC "Die Spitze des Racks") (FLAGS RLANDBIT ONBIT)
- (LDESC "Nassbretter zwischen Teerabschnitten sind an den Enden unscharf geworden. Ein Isolationsblock hängt an einem Hakenpaar. Der Roof Service Riser ist im Osten, mit dem Clean Rag Room im Norden. Der Witness Chair ist im Süden.")
+<ROOM LX-SOAK (IN ROOMS) (DESC "Oberseite des Gestells") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Nasse Bretter zwischen geteerten Abschnitten sind an den Enden aufgefasert. Ein Isolierklotz hängt an zwei Haken. Im Osten liegt die Dachwartungstreppe, im Norden der Tuchraum und im Süden der Zeugenstuhl.")
  (EAST TO LX-RISER)
  (NORTH TO LX-WASH)
  (SOUTH TO LX-LIFTBENCH)>
 
-<OBJECT LX-SOAK-PROP (IN LX-SOAK) (DESC "Isolationsblock")
- (SYNONYM BLOCK INSULATOR WOOD) (ADJECTIVE INSULATION)
+<OBJECT LX-SOAK-PROP (IN LX-SOAK) (DESC "Isolierklotz")
+ (SYNONYM BLOCK INSULATOR WOOD ISOLIERKLOTZ) (ADJECTIVE INSULATION)
  (FLAGS NDESCBIT) (ACTION LX-SOAK-PROP-F)>
 
 ;"Holding the record"
 
-<OBJECT LX-SPINE-PROP (IN LX-SPINE) (DESC "File Spine")
- (SYNONYM SPINE FILE BINDER) (ADJECTIVE FILE)
+<OBJECT LX-SPINE-PROP (IN LX-SPINE) (DESC "Aktenrücken")
+ (SYNONYM SPINE FILE BINDER AKTENRÜCKEN AKTENRUECKEN) (ADJECTIVE FILE)
  (FLAGS NDESCBIT READBIT) (ACTION LX-SPINE-PROP-F)>
 
-<OBJECT LX-TAGSTAMP-PROP (IN LX-TAGSTAMP) (DESC "Bericht Die")
- (SYNONYM STAMP SCALE STEMPEL) (ADJECTIVE REPORT)
+<OBJECT LX-TAGSTAMP-PROP (IN LX-TAGSTAMP) (DESC "Berichtsstempel")
+ (SYNONYM STAMP SCALE STEMPEL BERICHTSSTEMPEL) (ADJECTIVE REPORT)
  (FLAGS NDESCBIT) (ACTION LX-TAGSTAMP-PROP-F)>
 
-<OBJECT LX-LIFTBENCH-PROP (IN LX-LIFTBENCH) (DESC "gefalteter Handgriff")
- (SYNONYM HANDRAIL RAIL ARM) (ADJECTIVE FOLDED)
+<OBJECT LX-LIFTBENCH-PROP (IN LX-LIFTBENCH) (DESC "Handlauf")
+ (SYNONYM HANDRAIL RAIL ARM HANDLAUF) (ADJECTIVE FOLDED)
  (FLAGS NDESCBIT) (ACTION LX-LIFTBENCH-PROP-F)>
 
-<OBJECT LX-ROPECROSS-PROP (IN LX-ROPECROSS) (DESC "Sicherungskabel")
- (SYNONYM CORD PROOF THREAD) (ADJECTIVE PROOF)
+<OBJECT LX-ROPECROSS-PROP (IN LX-ROPECROSS) (DESC "Beweisschnur")
+ (SYNONYM CORD PROOF THREAD BEWEISSCHNUR) (ADJECTIVE PROOF)
  (FLAGS NDESCBIT) (ACTION LX-ROPECROSS-PROP-F)>
 
-<OBJECT LX-BOXSLOT-PROP (IN LX-BOXSLOT) (DESC "Versiegelungsbehälter")
- (SYNONYM BOX SEAL CONTAINER) (ADJECTIVE SEAL)
+<OBJECT LX-BOXSLOT-PROP (IN LX-BOXSLOT) (DESC "Siegelkasten")
+ (SYNONYM BOX SEAL CONTAINER SIEGELKASTEN) (ADJECTIVE SEAL)
  (FLAGS NDESCBIT) (ACTION LX-BOXSLOT-PROP-F)>
 
-<OBJECT LX-SLAT-PROP (IN LX-SLAT) (DESC "Kontoauszug")
- (SYNONYM CARD STATEMENT OATH) (ADJECTIVE STATEMENT)
+<OBJECT LX-SLAT-PROP (IN LX-SLAT) (DESC "Aussagekarte")
+ (SYNONYM CARD STATEMENT OATH AUSSAGEKARTE) (ADJECTIVE STATEMENT)
  (FLAGS NDESCBIT READBIT) (ACTION LX-SLAT-PROP-F)>
 
-<OBJECT LX-COLDWALK-PROP (IN LX-COLDWALK) (DESC "Akustische Abschirmung")
- (SYNONYM SHIELD ACOUSTIC LINING) (ADJECTIVE ACOUSTIC)
+<OBJECT LX-COLDWALK-PROP (IN LX-COLDWALK) (DESC "Schallschutz")
+ (SYNONYM SHIELD ACOUSTIC LINING SCHALLSCHUTZ) (ADJECTIVE ACOUSTIC)
  (FLAGS NDESCBIT) (ACTION LX-COLDWALK-PROP-F)>
 
-<OBJECT LX-RAINCHECK-PROP (IN LX-RAINCHECK) (DESC "Hand Capstan")
- (SYNONYM CAPSTAN WINCH CRANK) (ADJECTIVE HAND)
+<OBJECT LX-RAINCHECK-PROP (IN LX-RAINCHECK) (DESC "Handwinde")
+ (SYNONYM CAPSTAN WINCH CRANK HANDWINDE) (ADJECTIVE HAND)
  (FLAGS NDESCBIT) (ACTION LX-RAINCHECK-PROP-F)>
 
 ;"Return-line proving bench"
-<OBJECT LB-JOB-BOARD (IN LB-DRIP-STAIR) (DESC "Jobbörse")
- (SYNONYM BOARD JOBS INSTRUCTIONS NOTICE) (ADJECTIVE JOB WOODEN)
+<OBJECT LB-JOB-BOARD (IN LB-DRIP-STAIR) (DESC "Arbeitstafel")
+ (SYNONYM BOARD JOBS INSTRUCTIONS NOTICE ARBEITSTAFEL) (ADJECTIVE JOB WOODEN)
  (FLAGS NDESCBIT READBIT) (ACTION LB-JOB-BOARD-F)>
 
 <OBJECT LB-PIKE (IN LB-RETURN-BENCH) (DESC "Agnes Pike")
@@ -1011,70 +1011,70 @@
  (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
  (INTERACTIONS "TELL:LB-PROVING-CRANK,LB-BROADCAST") (ACTION LB-PIKE-F)>
 <OBJECT LB-PROVING-CRANK (IN LB-RETURN-BENCH) (DESC "Federkurbel")
- (SYNONYM CRANK TIMER HANDLE) (ADJECTIVE SPRING PROVING)
+ (SYNONYM CRANK TIMER HANDLE FEDERKURBEL KURBEL) (ADJECTIVE SPRING PROVING)
  (FLAGS NDESCBIT) (INTERACTIONS "TURN") (ACTION LB-PROVING-CRANK-F)>
 
-<OBJECT LB-RETURN-CUTOUT (IN LB-CUTOUT-CUPBOARD) (DESC "Holzausschnitthebel")
- (SYNONYM LEVER CUTOUT SWITCH CONTACT) (ADJECTIVE WOODEN RETURN TEST)
+<OBJECT LB-RETURN-CUTOUT (IN LB-CUTOUT-CUPBOARD) (DESC "Trennhebel")
+ (SYNONYM LEVER CUTOUT SWITCH CONTACT TRENNHEBEL) (ADJECTIVE WOODEN RETURN TEST)
  (FLAGS NDESCBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-RETURN-CUTOUT-F)>
 
-<OBJECT LB-PROOF-BELLS (IN LB-RECEIVER-HOOD) (DESC "Messingprüfglocken")
- (SYNONYM BELLS BELL TERMINALS GONG) (ADJECTIVE BRASS TEST RETURN)
+<OBJECT LB-PROOF-BELLS (IN LB-RECEIVER-HOOD) (DESC "Prüfglocken")
+ (SYNONYM BELLS BELL TERMINALS GONG PRÜFGLOCKEN PRUEFGLOCKEN GLOCKEN) (ADJECTIVE BRASS TEST RETURN)
  (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "LISTEN") (ACTION LB-PROOF-BELLS-F)>
 <OBJECT LB-PROOF-STRIP (IN LB-RECEIVER-HOOD) (DESC "Papierstreifen")
- (SYNONYM STRIP PAPER TRACE MARKS RECORD) (ADJECTIVE PAPER PROOF TEST)
+ (SYNONYM STRIP PAPER TRACE MARKS RECORD PAPIERSTREIFEN) (ADJECTIVE PAPER PROOF TEST)
  (FLAGS NDESCBIT READBIT) (ACTION LB-PROOF-STRIP-F)>
 
 ;"Roof sightlines: one signal lamp and what rain does to it."
 
-<OBJECT LB-LOW-SLOT (IN LB-LOW-SIGHT) (DESC "Messingsichtschlitz")
- (SYNONYM SLOT WINDOW SLIT APERTURE) (ADJECTIVE BRASS LOW SIGHT)
+<OBJECT LB-LOW-SLOT (IN LB-LOW-SIGHT) (DESC "Sichtschlitz")
+ (SYNONYM SLOT WINDOW SLIT APERTURE SICHTSCHLITZ) (ADJECTIVE BRASS LOW SIGHT)
  (FLAGS NDESCBIT) (ACTION LB-LOW-SLOT-F)>
 
 <OBJECT LB-FEN (IN LB-WATCH-RECESS) (DESC "Mabel Fen")
  (SYNONYM FEN MABEL WATCHER WOMAN) (ADJECTIVE MABEL ROOF)
  (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
  (INTERACTIONS "TELL:LB-MARKER-TOPIC,LB-WATCH-SHEET") (ACTION LB-FEN-F)>
-<OBJECT LB-WATCH-SHEET (IN LB-WATCH-RECESS) (DESC "Beobachtungsblatt")
- (SYNONYM SHEET PAPER REPORT FORM BOX) (ADJECTIVE WATCH PENCIL)
+<OBJECT LB-WATCH-SHEET (IN LB-WATCH-RECESS) (DESC "Wachblatt")
+ (SYNONYM SHEET PAPER REPORT FORM BOX WACHBLATT) (ADJECTIVE WATCH PENCIL)
  (FLAGS NDESCBIT READBIT) (ACTION LB-WATCH-SHEET-F)>
 
-<OBJECT LB-SCUPPER (IN LB-SCUPPER-STAGE) (DESC "Scupperrad")
- (SYNONYM WHEEL SCUPPER DRAIN SLUICE GRATE) (ADJECTIVE SCUPPER DRAIN IRON)
+<OBJECT LB-SCUPPER (IN LB-SCUPPER-STAGE) (DESC "Ablaufrad")
+ (SYNONYM WHEEL SCUPPER DRAIN SLUICE GRATE ABLAUFRAD) (ADJECTIVE SCUPPER DRAIN IRON)
  (FLAGS NDESCBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-SCUPPER-F)>
 
-<OBJECT LB-HIGH-FRAME (IN LB-HIGH-SIGHT) (DESC "Eisenvisierrahmen")
- (SYNONYM FRAME WINDOW SLOT SIGHT) (ADJECTIVE HIGH IRON SIGHT)
+<OBJECT LB-HIGH-FRAME (IN LB-HIGH-SIGHT) (DESC "Visierrahmen")
+ (SYNONYM FRAME WINDOW SLOT SIGHT VISIERRAHMEN) (ADJECTIVE HIGH IRON SIGHT)
  (FLAGS NDESCBIT) (ACTION LB-HIGH-FRAME-F)>
 
-<OBJECT LB-ROOF-HOOD (IN LB-MARKER-LOFT) (DESC "Haube für Schieferlampen")
- (SYNONYM HOOD LAMP MASK SHADE SHUTTER) (ADJECTIVE SLATE LAMP ROOF)
+<OBJECT LB-ROOF-HOOD (IN LB-MARKER-LOFT) (DESC "Lampenhaube")
+ (SYNONYM HOOD LAMP MASK SHADE SHUTTER LAMPENHAUBE) (ADJECTIVE SLATE LAMP ROOF)
  (FLAGS NDESCBIT OPENBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-ROOF-HOOD-F)>
 
-<OBJECT LB-BEAM-GAUGE (IN LB-GAUGE-WALK) (DESC "Lichtstärke")
- (SYNONYM GAUGE BOARD GRID CHALK SQUARE) (ADJECTIVE BEAM CHALKED)
+<OBJECT LB-BEAM-GAUGE (IN LB-GAUGE-WALK) (DESC "Lichtmessblende")
+ (SYNONYM GAUGE BOARD GRID CHALK SQUARE LICHTMESSBLENDE) (ADJECTIVE BEAM CHALKED)
  (FLAGS NDESCBIT READBIT) (ACTION LB-BEAM-GAUGE-F)>
 
 ;"Shore crew fixtures and people."
 
-<OBJECT LB-GEAR-ROSTER (IN LB-OIL-STEPS) (DESC "Getriebeplan")
- (SYNONYM ROSTER LIST ROLL GEAR) (ADJECTIVE WORK GEAR)
+<OBJECT LB-GEAR-ROSTER (IN LB-OIL-STEPS) (DESC "Ausrüstungsliste")
+ (SYNONYM ROSTER LIST ROLL GEAR AUSRÜSTUNGSLISTE AUSRUESTUNGSLISTE) (ADJECTIVE WORK GEAR)
  (FLAGS NDESCBIT READBIT) (ACTION LB-GEAR-ROSTER-F)>
 
-<OBJECT LB-COAT-PEG (IN LB-PEG-PORCH) (DESC "kurzer Messingzapfen")
- (SYNONYM PEG HOOK BRACKET) (ADJECTIVE BRASS SHORT LOW)
+<OBJECT LB-COAT-PEG (IN LB-PEG-PORCH) (DESC "Messinghaken")
+ (SYNONYM PEG HOOK BRACKET MESSINGHAKEN) (ADJECTIVE BRASS SHORT LOW)
  (FLAGS NDESCBIT) (ACTION LB-COAT-PEG-F)>
 
-<OBJECT LB-OILSKIN (IN LB-PEG-PORCH) (DESC "gelbes Ölfell")
- (SYNONYM OILSKIN COAT JACKET CUFF PATCH) (ADJECTIVE YELLOW SALTED SPLIT RAIN)
+<OBJECT LB-OILSKIN (IN LB-PEG-PORCH) (DESC "gelbes Ölzeug")
+ (SYNONYM OILSKIN COAT JACKET CUFF PATCH ÖLZEUG OELZEUG REGENMANTEL) (ADJECTIVE YELLOW SALTED SPLIT RAIN)
  (FLAGS TAKEBIT) (SIZE 1)
- (FDESC "Ein gelbes Ölfell hängt an seinem Kragen am niedrigen Stift.")
- (LDESC "Ein gelbes Ölfell ist hier.")
+ (FDESC "Ein gelbes Ölzeug hängt am Kragen am niedrigen Haken.")
+ (LDESC "Ein gelbes Ölzeug liegt hier.")
  (INTERACTIONS "SHOW:LB-ELLEN,LB-NOLL;GIVE:LB-ELLEN,LB-NOLL;USE-WITH:LB-SALT-BRUSH")
  (ACTION LB-OILSKIN-F)>
 
 <OBJECT LB-SALT-BRUSH (IN LB-SALT-STORE) (DESC "Rosshaarbürste")
- (SYNONYM BRUSH BRISTLES HORSEHAIR) (ADJECTIVE SALT HORSEHAIR SOFT)
+ (SYNONYM BRUSH BRISTLES HORSEHAIR ROSSHAARBÜRSTE ROSSHAARBUERSTE BÜRSTE BUERSTE) (ADJECTIVE SALT HORSEHAIR SOFT)
  (FLAGS TAKEBIT TOOLBIT) (SIZE 0)
  (LDESC "Neben der Salzschale liegt eine Rosshaarbürste.")
  (INTERACTIONS "USE-ON:LB-OILSKIN")
@@ -1087,7 +1087,7 @@
  (ACTION LB-ELLEN-F)>
 
 <OBJECT LB-SEAM-BLOCK (IN LB-SEAM-ROOM) (DESC "Nahtblock")
- (SYNONYM BLOCK WOOD REST ANVIL) (ADJECTIVE SEAM OAK)
+ (SYNONYM BLOCK WOOD REST ANVIL NAHTBLOCK) (ADJECTIVE SEAM OAK)
  (FLAGS NDESCBIT) (ACTION LB-SEAM-BLOCK-F)>
 
 <OBJECT LB-NOLL (IN LB-ISSUE-LANDING) (DESC "Hugh Noll")
@@ -1096,13 +1096,13 @@
  (INTERACTIONS "TELL:LB-COAT-TOPIC;SHOW:LB-OILSKIN;GIVE:LB-OILSKIN")
  (ACTION LB-NOLL-F)>
 
-<OBJECT LB-ISSUE-RACK (IN LB-ISSUE-LANDING) (DESC "Emission Rack")
- (SYNONYM RACK STAND ISSUE) (ADJECTIVE ISSUE WOODEN)
+<OBJECT LB-ISSUE-RACK (IN LB-ISSUE-LANDING) (DESC "Ausgabegestell")
+ (SYNONYM RACK STAND ISSUE AUSGABEGESTELL) (ADJECTIVE ISSUE WOODEN)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
  (ACTION LB-ISSUE-RACK-F)>
 
-<OBJECT LB-WEATHER-STRAP (IN LB-STORM-BENCH) (DESC "geöltes Prüfband")
- (SYNONYM STRAP SAMPLE LEATHER) (ADJECTIVE OILED TEST WEATHER)
+<OBJECT LB-WEATHER-STRAP (IN LB-STORM-BENCH) (DESC "geölter Lederriemen")
+ (SYNONYM STRAP SAMPLE LEATHER LEDERRIEMEN) (ADJECTIVE OILED TEST WEATHER)
  (FLAGS NDESCBIT) (ACTION LB-WEATHER-STRAP-F)>
 
 ;"Storm warehouse fixtures and tools."
