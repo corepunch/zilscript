@@ -1,0 +1,1148 @@
+;"Orte, Ausgänge, Raumbeschreibungen und Raumaktionen."
+
+;"Brücke und Relaisstation."
+<ROOM BRIDGE (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR MD-PASSENGER-TOPIC) (ACTION BRIDGE-F)
+ (DESC "Meridian-Brücke")
+ (EAST TO RELAY IF RESCUED ELSE "Die Fahrgäste hängen noch über dem Fluss.")
+ (DOWN TO MD-FOIL-LANDING)
+ (WEST TO MD-RIVER-STAIRS IF MD-RELAY ELSE "Die Flusstreppe ist hinter dem Relaisschloss versiegelt.")>
+
+<ROOM RELAY (IN ROOMS) (FLAGS RLANDBIT ONBIT) (GLOBAL RAIN CITY RIVER BRIDGE-SPAN STATION STATION-DOOR) (ACTION RELAY-F)
+ (DESC "Relaisstation")
+ (SOUTH TO MD-CRADLE-FOOT)
+ (WEST TO BRIDGE)
+ (OUT TO BRIDGE)
+ (UP TO MD-FEEDER-LANDING IF MD-CLEAR ELSE "Die Versorgungstreppe öffnet sich, sobald die Höhen die Freigabe erteilen.")>
+
+;"Flussufer."
+<ROOM MD-RIVER-STAIRS (IN ROOMS) (DESC "Flusstreppe") (FLAGS RLANDBIT ONBIT)
+ (GLOBAL MD-UNDERBRIDGE-DOOR)
+ (ACTION MD-RIVER-STAIRS-LOOK-F)
+ (EAST TO BRIDGE)
+ (WEST TO MD-QUAY)
+ (NORTH TO MD-FLOOD-YARD)
+ (SE TO MD-HANDWHEEL-ARCH IF MD-UNDERBRIDGE-OPEN ELSE "Die schwere Unterbrückentür wird noch von der anderen Seite gehalten.")
+ (DOWN TO MD-X-TIDE-ARCADE)>
+
+<ROOM MD-FLOOD-YARD (IN ROOMS) (DESC "Schleusengehöft") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-FLOOD-YARD-LOOK-F)
+ (SOUTH TO MD-RIVER-STAIRS)
+ (WEST TO MD-PUMP-STORE)
+ (NORTH TO MD-FERRY-LANDING IF MD-PLATFORM ELSE "Die Plattform ist zu niedrig, um den Fähranleger zu erreichen.")>
+
+<ROOM MD-PUMP-STORE (IN ROOMS) (DESC "Pumpenlager") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-PUMP-STORE-LOOK-F)
+ (EAST TO MD-FLOOD-YARD)
+ (SOUTH TO MD-X-PUMP-WALK IF MD-X-RIVER-OPEN ELSE "Der rote Fußriegel hält den Pumpengang noch.")>
+
+<ROOM MD-FERRY-LANDING (IN ROOMS) (DESC "Fähranleger") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-FERRY-LOOK-F)
+ (SOUTH TO MD-FLOOD-YARD IF MD-PLATFORM ELSE "Die Plattform ist noch unten. Kehren Sie über das Signalhaus und den Kai zurück.")
+ (WEST TO MD-SIGNAL-CABIN)>
+
+<ROOM MD-SIGNAL-CABIN (IN ROOMS) (DESC "Signalhaus") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-SIGNAL-CABIN-LOOK-F)
+ (EAST TO MD-FERRY-LANDING)
+ (SOUTH TO MD-QUAY)>
+
+<ROOM MD-QUAY (IN ROOMS) (DESC "Kaiüberdachung") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-QUAY-LOOK-F)
+ (NORTH TO MD-SIGNAL-CABIN)
+ (EAST TO MD-RIVER-STAIRS)
+ (WEST TO MD-FOOTWAY)>
+
+<ROOM MD-FOOTWAY (IN ROOMS) (DESC "Fußwegebogen") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-FOOTWAY-LOOK-F)
+ (EAST TO MD-QUAY)
+ (WEST TO MD-TRIAGE)
+ (DOWN TO MD-X-COVERED-CUT)>
+
+<ROOM MD-TRIAGE (IN ROOMS) (DESC "Triagepunkt") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-TRIAGE-LOOK-F)
+ (EAST TO MD-FOOTWAY)
+ (NORTH TO MD-AMBULANCE-BAY)
+ (WEST TO MD-MARKET-ARCADE)
+ (UP TO MD-HEIGHTS-STEPS IF MD-ROOFS ELSE "Das Rettungsteam in den Höhen benötigt Berichte vom Klinik- und Marktdach.")
+ (SOUTH TO MD-X-JUNCTION-SHELTER IF MD-X-CIVIC-OPEN ELSE "Der Unterstandsriegel ist noch unten.")>
+
+;"Stadtbezirke."
+<ROOM MD-AMBULANCE-BAY (IN ROOMS) (DESC "Krankenwagenhof") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-BAY-LOOK-F)
+ (SOUTH TO MD-TRIAGE)
+ (NORTH TO MD-RECEIVING-RAMP IF MD-RAMP ELSE "Die Annahmerampe ist unten.")
+ (EAST TO MD-X-RAIN-PORCH)>
+
+<ROOM MD-RECEIVING-RAMP (IN ROOMS) (DESC "Annahmerampe") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-RECEIVING-RAMP-LOOK-F)
+ (SOUTH TO MD-AMBULANCE-BAY)
+ (NORTH TO MD-SWITCH-HALL)>
+
+<ROOM MD-SWITCH-HALL (IN ROOMS) (DESC "Schalthalle") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-SWITCH-HALL-LOOK-F)
+ (SOUTH TO MD-RECEIVING-RAMP)
+ (WEST TO MD-LINEN-STORE)
+ (NORTH TO MD-CLINIC-WARD)>
+
+<ROOM MD-LINEN-STORE (IN ROOMS) (DESC "Wäschelager") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-LINEN-STORE-LOOK-F)
+ (EAST TO MD-SWITCH-HALL)>
+
+<ROOM MD-CLINIC-WARD (IN ROOMS) (DESC "Isolierstation") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-WARD-LOOK-F)
+ (SOUTH TO MD-SWITCH-HALL)
+ (NORTH TO MD-CLINIC-STAIRS)>
+
+<ROOM MD-CLINIC-STAIRS (IN ROOMS) (DESC "Klinikdachtreppe") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-CLINIC-STAIRS-LOOK-F)
+ (SOUTH TO MD-CLINIC-WARD)
+ (NORTH TO MD-CLINIC-ROOF)>
+
+<ROOM MD-CLINIC-ROOF (IN ROOMS) (DESC "Klinikdach") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-CLINIC-ROOF-LOOK-F)
+ (SOUTH TO MD-CLINIC-STAIRS)
+ (WEST TO MD-X-ROOF-ANNEX IF MD-X-CLINIC-OPEN ELSE "Der Dachschieber hält den Übergang noch geschlossen.")>
+
+<ROOM MD-MARKET-ARCADE (IN ROOMS) (DESC "Marktarkade") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-MARKET-ARCADE-LOOK-F)
+ (EAST TO MD-TRIAGE)
+ (NORTH TO MD-SERVICE-COURT)
+ (UP TO MD-X-SIGN-RAIL)>
+
+<ROOM MD-SERVICE-COURT (IN ROOMS) (DESC "Servicehof") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-COURT-LOOK-F)
+ (SOUTH TO MD-MARKET-ARCADE)
+ (WEST TO MD-TOOL-STALL)
+ (NORTH TO MD-STOCK-PASSAGE IF MD-CART ELSE "Der Karren versperrt den Durchgang.")>
+
+<ROOM MD-TOOL-STALL (IN ROOMS) (DESC "Werkzeugstand") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-TOOL-STALL-LOOK-F)
+ (EAST TO MD-SERVICE-COURT)>
+
+<ROOM MD-STOCK-PASSAGE (IN ROOMS) (DESC "Lagergang") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-STOCK-LOOK-F)
+ (SOUTH TO MD-SERVICE-COURT)
+ (NORTH TO MD-MARKET-HALL)>
+
+<ROOM MD-MARKET-HALL (IN ROOMS) (DESC "Markthalle") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-MARKET-LOOK-F)
+ (SOUTH TO MD-STOCK-PASSAGE)
+ (WEST TO MD-COLD-STORE)
+ (NORTH TO MD-MARKET-ROOF)>
+
+<ROOM MD-COLD-STORE (IN ROOMS) (DESC "Kühlhaus") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-COLD-STORE-LOOK-F)
+ (EAST TO MD-MARKET-HALL)
+ (SOUTH TO MD-X-COLD-GALLERY IF MD-X-MARKET-OPEN ELSE "Der bemalte Riegel hält noch den Kühlhausübergang.")>
+
+<ROOM MD-MARKET-ROOF (IN ROOMS) (DESC "Marktdach") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-MARKET-ROOF-LOOK-F)
+ (SOUTH TO MD-MARKET-HALL)>
+
+;"Meridian-Höhen."
+<ROOM MD-HEIGHTS-STEPS (IN ROOMS) (DESC "Höhenstufen") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-HEIGHTS-STEPS-LOOK-F)
+ (DOWN TO MD-TRIAGE)
+ (NORTH TO MD-BOOSTER-GALLERY)
+ (UP TO MD-X-BELL-SHELF)>
+
+<ROOM MD-BOOSTER-GALLERY (IN ROOMS) (DESC "Verstärkergalerie") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-BOOSTER-GALLERY-LOOK-F)
+ (SOUTH TO MD-HEIGHTS-STEPS)
+ (NORTH TO MD-ACCUMULATOR)
+ (EAST TO MD-LOOKOUT)>
+
+<ROOM MD-ACCUMULATOR (IN ROOMS) (DESC "Akkumulatorhalle") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-ACCUMULATOR-LOOK-F)
+ (SOUTH TO MD-BOOSTER-GALLERY)
+ (NORTH TO MD-LOOKOUT)>
+
+<ROOM MD-LOOKOUT (IN ROOMS) (DESC "Höhenaussichtspunkt") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-LOOKOUT-LOOK-F)
+ (SOUTH TO MD-ACCUMULATOR)
+ (WEST TO MD-BOOSTER-GALLERY)
+ (NORTH TO MD-TRANSFER-HOUSE)>
+
+<ROOM MD-TRANSFER-HOUSE (IN ROOMS) (DESC "Umspannhaus") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-TRANSFER-HOUSE-LOOK-F)
+ (SOUTH TO MD-LOOKOUT)
+ (EAST TO MD-LINE-WALK)>
+
+<ROOM MD-LINE-WALK (IN ROOMS) (DESC "Leitungsgang") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-LINE-WALK-LOOK-F)
+ (WEST TO MD-TRANSFER-HOUSE)
+ (EAST TO MD-FEEDER-LANDING IF MD-LATCH ELSE "Der Inspektionsriegel hält den Versorgungsweg geschlossen.")
+ (UP TO MD-X-COUNTER-LANDING IF MD-X-HEIGHTS-OPEN ELSE "Die Torsperre hält die Leitungsgang-Abkürzung noch geschlossen.")>
+
+<ROOM MD-FEEDER-LANDING (IN ROOMS) (DESC "Versorgungsebene") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-FEEDER-LOOK-F)
+ (WEST TO MD-LINE-WALK)
+ (DOWN TO RELAY IF MD-CLEAR ELSE "Die Relaisstufen sind gesperrt. Das Handset-Licht blinkt.")>
+
+;"Flussroute."
+<ROOM MD-X-TIDE-ARCADE (IN ROOMS)
+ (DESC "Gezeitenarkade") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-TIDE-ARCADE-LOOK-F)
+ (EAST TO MD-X-NET-LOFT)
+ (NORTH TO MD-X-DROWNED-READING-ROOM)
+ (UP TO MD-RIVER-STAIRS)>
+
+<ROOM MD-X-NET-LOFT (IN ROOMS)
+ (DESC "Netzboden") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-NET-LOFT-LOOK-F)
+ (WEST TO MD-X-TIDE-ARCADE)
+ (NORTH TO MD-X-EEL-STEPS)>
+
+<ROOM MD-X-DROWNED-READING-ROOM (IN ROOMS)
+ (DESC "Versunkener Lesesaal") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-DROWNED-READING-ROOM-LOOK-F)
+ (SOUTH TO MD-X-TIDE-ARCADE)
+ (EAST TO MD-X-EEL-STEPS)
+ (NORTH TO MD-X-ROPEWALK)>
+
+<ROOM MD-X-EEL-STEPS (IN ROOMS)
+ (DESC "Aaltreppe") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-EEL-STEPS-LOOK-F)
+ (SOUTH TO MD-X-NET-LOFT)
+ (WEST TO MD-X-DROWNED-READING-ROOM)
+ (NORTH TO MD-X-SLUICE-KITCHEN) (EAST TO MD-FLOOD-RAIL)>
+
+<ROOM MD-X-ROPEWALK (IN ROOMS)
+ (DESC "Reeperbahn") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-ROPEWALK-LOOK-F)
+ (SOUTH TO MD-X-DROWNED-READING-ROOM)
+ (EAST TO MD-X-SLUICE-KITCHEN)
+ (NORTH TO MD-X-MARKER-BALCONY)>
+
+<ROOM MD-X-SLUICE-KITCHEN (IN ROOMS)
+ (DESC "Schleusenküche") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-SLUICE-KITCHEN-LOOK-F)
+ (SOUTH TO MD-X-EEL-STEPS)
+ (WEST TO MD-X-ROPEWALK)
+ (NORTH TO MD-X-PUMP-WALK) (EAST TO MD-MASONS-STOOP)>
+
+<ROOM MD-X-MARKER-BALCONY (IN ROOMS)
+ (DESC "Markierungsbalkon") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-MARKER-BALCONY-LOOK-F)
+ (SOUTH TO MD-X-ROPEWALK)
+ (EAST TO MD-X-PUMP-WALK)>
+
+<ROOM MD-X-PUMP-WALK (IN ROOMS)
+ (DESC "Pumpengang") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-PUMP-WALK-LOOK-F)
+ (SOUTH TO MD-X-SLUICE-KITCHEN)
+ (WEST TO MD-X-MARKER-BALCONY)
+ (NORTH TO MD-PUMP-STORE IF MD-X-RIVER-OPEN ELSE "Der rote Fußriegel hält den Pumpengang noch.")>
+
+;"Klinikroute."
+<ROOM MD-X-RAIN-PORCH (IN ROOMS)
+ (DESC "Regenvorhalle") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-RAIN-PORCH-LOOK-F)
+ (EAST TO MD-X-NIGHT-PHARMACY)
+ (NORTH TO MD-X-CHILDRENS-HALL)
+ (WEST TO MD-AMBULANCE-BAY)>
+
+<ROOM MD-X-NIGHT-PHARMACY (IN ROOMS)
+ (DESC "Nachtapotheke") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-NIGHT-PHARMACY-LOOK-F)
+ (WEST TO MD-X-RAIN-PORCH)
+ (NORTH TO MD-X-TOY-REPAIR-ROOM)>
+
+<ROOM MD-X-CHILDRENS-HALL (IN ROOMS)
+ (DESC "Kindersaal") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-CHILDRENS-HALL-LOOK-F)
+ (SOUTH TO MD-X-RAIN-PORCH)
+ (EAST TO MD-X-TOY-REPAIR-ROOM)
+ (NORTH TO MD-X-QUIET-STAIR)>
+
+<ROOM MD-X-TOY-REPAIR-ROOM (IN ROOMS)
+ (DESC "Spielzeugreparaturraum") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-TOY-REPAIR-ROOM-LOOK-F)
+ (SOUTH TO MD-X-NIGHT-PHARMACY)
+ (WEST TO MD-X-CHILDRENS-HALL)
+ (NORTH TO MD-X-RECOVERY-NOOK) (EAST TO MD-PEG-LANDING)>
+
+<ROOM MD-X-QUIET-STAIR (IN ROOMS)
+ (DESC "Stille Treppe") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-QUIET-STAIR-LOOK-F)
+ (SOUTH TO MD-X-CHILDRENS-HALL)
+ (EAST TO MD-X-RECOVERY-NOOK)
+ (NORTH TO MD-X-BOILER-WALK)>
+
+<ROOM MD-X-RECOVERY-NOOK (IN ROOMS)
+ (DESC "Genesungsecke") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-RECOVERY-NOOK-LOOK-F)
+ (SOUTH TO MD-X-TOY-REPAIR-ROOM)
+ (WEST TO MD-X-QUIET-STAIR)
+ (NORTH TO MD-X-ROOF-ANNEX) (DOWN TO MD-COMMON-LANDING)>
+
+<ROOM MD-X-BOILER-WALK (IN ROOMS)
+ (DESC "Kesselgang") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-BOILER-WALK-LOOK-F)
+ (SOUTH TO MD-X-QUIET-STAIR)
+ (EAST TO MD-X-ROOF-ANNEX)>
+
+<ROOM MD-X-ROOF-ANNEX (IN ROOMS)
+ (DESC "Dachanbau") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-ROOF-ANNEX-LOOK-F)
+ (SOUTH TO MD-X-RECOVERY-NOOK)
+ (WEST TO MD-X-BOILER-WALK)
+ (EAST TO MD-CLINIC-ROOF IF MD-X-CLINIC-OPEN ELSE "Der Dachschieber hält den Übergang noch geschlossen.")>
+
+;"Marktroute."
+<ROOM MD-X-SIGN-RAIL (IN ROOMS)
+ (DESC "Schildergeländer") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-SIGN-RAIL-LOOK-F)
+ (EAST TO MD-X-DYERS-BALCONY)
+ (NORTH TO MD-X-INVOICE-BRIDGE)
+ (DOWN TO MD-MARKET-ARCADE)>
+
+<ROOM MD-X-DYERS-BALCONY (IN ROOMS)
+ (DESC "Färberbalkon") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-DYERS-BALCONY-LOOK-F)
+ (WEST TO MD-X-SIGN-RAIL)
+ (NORTH TO MD-X-PIGEON-EAVES)>
+
+<ROOM MD-X-INVOICE-BRIDGE (IN ROOMS)
+ (DESC "Rechnungsbrücke") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-INVOICE-BRIDGE-LOOK-F)
+ (SOUTH TO MD-X-SIGN-RAIL)
+ (EAST TO MD-X-PIGEON-EAVES)
+ (NORTH TO MD-X-PACKING-NURSERY)>
+
+<ROOM MD-X-PIGEON-EAVES (IN ROOMS)
+ (DESC "Taubentraufe") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-PIGEON-EAVES-LOOK-F)
+ (SOUTH TO MD-X-DYERS-BALCONY)
+ (WEST TO MD-X-INVOICE-BRIDGE)
+ (NORTH TO MD-X-BAKERY-FLUE)>
+
+<ROOM MD-X-PACKING-NURSERY (IN ROOMS)
+ (DESC "Packstube") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-PACKING-NURSERY-LOOK-F)
+ (SOUTH TO MD-X-INVOICE-BRIDGE)
+ (EAST TO MD-X-BAKERY-FLUE)
+ (NORTH TO MD-X-BROKERS-LANDING)>
+
+<ROOM MD-X-BAKERY-FLUE (IN ROOMS)
+ (DESC "Bäckereikamin") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-BAKERY-FLUE-LOOK-F)
+ (SOUTH TO MD-X-PIGEON-EAVES)
+ (WEST TO MD-X-PACKING-NURSERY)
+ (NORTH TO MD-X-COLD-GALLERY)>
+
+<ROOM MD-X-BROKERS-LANDING (IN ROOMS)
+ (DESC "Maklerpodest") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-BROKERS-LANDING-LOOK-F)
+ (SOUTH TO MD-X-PACKING-NURSERY)
+ (EAST TO MD-X-COLD-GALLERY)>
+
+<ROOM MD-X-COLD-GALLERY (IN ROOMS)
+ (DESC "Kühlgalerie") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-COLD-GALLERY-LOOK-F)
+ (SOUTH TO MD-X-BAKERY-FLUE)
+ (WEST TO MD-X-BROKERS-LANDING)
+ (NORTH TO MD-COLD-STORE IF MD-X-MARKET-OPEN ELSE "Der bemalte Riegel hält den Kühlhausübergang noch gesperrt.")>
+
+;"Civic route."
+<ROOM MD-X-COVERED-CUT (IN ROOMS)
+ (DESC "Gedeckter Durchgang") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-COVERED-CUT-LOOK-F)
+ (EAST TO MD-X-NOTICE-VAULT)
+ (NORTH TO MD-X-LISTENING-POST)
+ (UP TO MD-FOOTWAY)>
+
+<ROOM MD-X-NOTICE-VAULT (IN ROOMS)
+ (DESC "Aushanggewölbe") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-NOTICE-VAULT-LOOK-F)
+ (WEST TO MD-X-COVERED-CUT)
+ (NORTH TO MD-X-POCKET-GARDEN)>
+
+<ROOM MD-X-LISTENING-POST (IN ROOMS)
+ (DESC "Lauschposten") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-LISTENING-POST-LOOK-F)
+ (SOUTH TO MD-X-COVERED-CUT)
+ (EAST TO MD-X-POCKET-GARDEN)
+ (NORTH TO MD-X-TEA-CORNER)>
+
+<ROOM MD-X-POCKET-GARDEN (IN ROOMS)
+ (DESC "Taschengarten") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-POCKET-GARDEN-LOOK-F)
+ (SOUTH TO MD-X-NOTICE-VAULT)
+ (WEST TO MD-X-LISTENING-POST)
+ (NORTH TO MD-X-COAT-RAMP)>
+
+<ROOM MD-X-TEA-CORNER (IN ROOMS)
+ (DESC "Tee-Ecke") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-TEA-CORNER-LOOK-F)
+ (SOUTH TO MD-X-LISTENING-POST)
+ (EAST TO MD-X-COAT-RAMP)
+ (NORTH TO MD-X-JUNCTION-SHELTER)>
+
+<ROOM MD-X-COAT-RAMP (IN ROOMS)
+ (DESC "Mantelrampe") (FLAGS RLANDBIT ONBIT) (ACTION MD-COAT-RAMP-F)
+ (SOUTH TO MD-X-POCKET-GARDEN)
+ (WEST TO MD-X-TEA-CORNER)
+ (EAST TO MD-SORTING-LOFT)
+ (DOWN TO MD-RETURN-NOOK)>
+
+<ROOM MD-SORTING-LOFT (IN ROOMS) (DESC "Sortierboden")
+ (FLAGS RLANDBIT ONBIT) (ACTION MD-SORTING-LOFT-F)
+ (WEST TO MD-X-COAT-RAMP)
+ (SOUTH TO MD-DRYING-BRIDGE)>
+
+<ROOM MD-DRYING-BRIDGE (IN ROOMS) (DESC "Trockenbrücke")
+ (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-DRYING-BRIDGE-LOOK-F)
+ (NORTH TO MD-SORTING-LOFT)
+ (WEST TO MD-RETURN-NOOK)>
+
+<ROOM MD-RETURN-NOOK (IN ROOMS) (DESC "Rückgabenische")
+ (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-RETURN-NOOK-LOOK-F)
+ (EAST TO MD-DRYING-BRIDGE)
+ (UP TO MD-X-COAT-RAMP)>
+
+<ROOM MD-X-JUNCTION-SHELTER (IN ROOMS)
+ (DESC "Kreuzungsunterstand") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-JUNCTION-SHELTER-LOOK-F)
+ (SOUTH TO MD-X-TEA-CORNER)
+ (NORTH TO MD-TRIAGE IF MD-X-CIVIC-OPEN ELSE "Die Unterstandsschranke ist noch unten.")>
+
+;"Heights route."
+<ROOM MD-X-BELL-SHELF (IN ROOMS)
+ (DESC "Glockenablage") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-BELL-SHELF-LOOK-F)
+ (EAST TO MD-X-SURVEY-LOFT)
+ (NORTH TO MD-X-INSULATOR-MAZE)
+ (DOWN TO MD-HEIGHTS-STEPS)>
+
+<ROOM MD-X-SURVEY-LOFT (IN ROOMS)
+ (DESC "Vermessungsboden") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-SURVEY-LOFT-LOOK-F)
+ (WEST TO MD-X-BELL-SHELF)
+ (NORTH TO MD-X-WATCH-ALCOVE)>
+
+<ROOM MD-X-INSULATOR-MAZE (IN ROOMS)
+ (DESC "Isolatorlabyrinth") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-INSULATOR-MAZE-LOOK-F)
+ (SOUTH TO MD-X-BELL-SHELF)
+ (EAST TO MD-X-WATCH-ALCOVE)
+ (NORTH TO MD-X-LIGHTNING-CLOISTER)>
+
+<ROOM MD-X-WATCH-ALCOVE (IN ROOMS)
+ (DESC "Wachtnische") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-WATCH-ALCOVE-LOOK-F)
+ (SOUTH TO MD-X-SURVEY-LOFT)
+ (WEST TO MD-X-INSULATOR-MAZE)
+ (NORTH TO MD-X-SIREN-LANDING)>
+
+<ROOM MD-X-LIGHTNING-CLOISTER (IN ROOMS)
+ (DESC "Blitzkreuzgang") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-LIGHTNING-CLOISTER-LOOK-F)
+ (SOUTH TO MD-X-INSULATOR-MAZE)
+ (EAST TO MD-X-SIREN-LANDING)
+ (NORTH TO MD-X-COUNTER-LANDING)>
+
+<ROOM MD-X-SIREN-LANDING (IN ROOMS)
+ (DESC "Sirenenpodest") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-SIREN-LANDING-LOOK-F)
+ (SOUTH TO MD-X-WATCH-ALCOVE)
+ (WEST TO MD-X-LIGHTNING-CLOISTER)>
+
+<ROOM MD-X-COUNTER-LANDING (IN ROOMS)
+ (DESC "Gegenpodest") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-X-COUNTER-LANDING-LOOK-F)
+ (SOUTH TO MD-X-LIGHTNING-CLOISTER)
+ (DOWN TO MD-LINE-WALK IF MD-X-HEIGHTS-OPEN ELSE "Der Torriegel hält die Linienwegabkürzung noch geschlossen.")>
+
+<ROUTINE ROOM-BEG ()
+ <COND (<SCENE-REACTION> <RTRUE>) (<AND <VERB? LEAP> <NOT ,PRSO>>
+        <COND (<EQUAL? ,HERE ,BRIDGE> <MSG-LEAP-BRIDGE>)
+              (T <MSG-LEAP-IDLE>)>)
+       (<AND <VERB? SWIM> <NOT ,PRSO>> <PERFORM ,V?SWIM ,RIVER> <RTRUE>)>>
+
+<ROUTINE BRIDGE-F (RARG)
+ <COND (<EQUAL? .RARG ,M-BEG> <ROOM-BEG>)
+       (<EQUAL? .RARG ,M-ENTER>
+        <COND (<AND <MD-BRIDGE-CALL-AVAILABLE?> <0? ,MD-BRIDGE-CALL>>
+               <ENABLE <QUEUE I-MD-BRIDGE-CALL 3>>)>
+        <RFALSE>)
+       (<EQUAL? .RARG ,M-LOOK>
+        <TELL "Regen peitscht die Brücke. ">
+        <COND (,RESCUED
+               <TELL CTHE ,STATION " liegt " DIR ,P?EAST ".">)
+              (T <TELL "Die Ruine schneidet " THE ,STATION " nach " DIR ,P?EAST " ab.">)>
+        <TELL " Eine Treppe führt " DIR ,P?DOWN " unter den Brückenbogen.">
+        <COND (,MD-RELAY <TELL " Die Flusstreppe nach " DIR ,P?WEST " ist frei.">)>
+        <CRLF> <RTRUE>)>>
+
+<ROUTINE RELAY-F (RARG)
+ <COND (<EQUAL? .RARG ,M-BEG> <ROOM-BEG>)
+       (<EQUAL? .RARG ,M-LOOK>
+        <TELL CA ,CONSOLE " erleuchtet den Betonkorridor. " CA ,MD-INSPECTION-LAMP " und " A ,SUPPLIES " flankieren die Brückentür " DIR ,P?WEST ". Ein Gang führt " DIR ,P?SOUTH " zum Hebewerk.">
+        <COND (,MD-CLEAR <TELL " Die Stufen " DIR ,P?UP " zum Relais sind frei.">)
+              (T <TELL " Ein Tor versperrt die Treppe " DIR ,P?UP ".">)>
+        <CRLF> <RTRUE>)>>
+
+<ROUTINE MD-FERRY-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL CTHE ,MD-FERRY-LINE " hebt und senkt sich zu Ihren Füßen. ">
+        <COND (,MD-FERRY <TELL "Das Boot ist leer. ">)
+              (,MD-LINE <TELL "Die Leine hält " THE ,MD-DECKHAND "s Fähre längsseits. ">)
+              (T <TELL CA ,MD-DECKHAND " sitzt an Bord fest. ">)>
+        <TELL "Die Signalkabine ist " DIR ,P?WEST ".">
+        <COND (,MD-PLATFORM <TELL " Die Plattform führt " DIR ,P?SOUTH " zum Schleusengehöft.">)
+              (T <TELL " Die Plattform " DIR ,P?SOUTH " liegt zu niedrig zum Überqueren.">)>
+        <CRLF>)>>
+
+<ROUTINE MD-TRIAGE-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL CA ,MD-INCIDENT-BOARD " zeigt zur Klinik " DIR ,P?NORTH ". Die Marktplane beginnen " DIR ,P?WEST ", gegenüber dem Fußweg " DIR ,P?EAST ".">
+        <COND (,MD-X-CIVIC-OPEN <TELL " Der Unterstand öffnet sich " DIR ,P?SOUTH ".">)
+              (T <TELL " Eine Schranke sperrt den Unterstand " DIR ,P?SOUTH " ab.">)>
+        <COND (,MD-ROOFS <TELL " Stufen führen " DIR ,P?UP " zu den Höhen.">)
+              (T <TELL " Die Höhenstufen " DIR ,P?UP " sind geschlossen.">)>
+        <CRLF>)>>
+
+<ROUTINE MD-BAY-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL CA ,MD-INTERCOM " und " A ,MD-HAND-PUMP " flankieren die Empfangsrampe " DIR ,P?NORTH>
+        <COND (<NOT ,MD-RAMP> <TELL ", die zu niedrig hängt zum Überqueren">)>
+        <TELL ". Ein überdachter Weg führt " DIR ,P?EAST " zur Regenveranda. Der Triagepunkt ist " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-WARD-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <COND (,MD-CLINIC <TELL "Wasser kriecht über die leere Station. ">)
+              (T <TELL CTHE ,MD-PATIENTS " warten neben " THE ,MD-WARD-TROLLEY ", während Wasser über die Station kriecht. ">)>
+        <TELL "Die Dachtreppe ist " DIR ,P?NORTH " und der Schaltraum " DIR ,P?SOUTH "." CR> <RTRUE>)>>
+
+<ROUTINE MD-COURT-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <COND (,MD-CART <TELL CTHE ,MD-MARKET-CART " ist frei vom Vorratsgang " DIR ,P?NORTH ". ">)
+              (T <TELL CTHE ,MD-MARKET-CART " versperrt den Vorratsgang " DIR ,P?NORTH ". ">)>
+        <TELL "Der Werkzeugstand ist " DIR ,P?WEST " und die Galerie " DIR ,P?SOUTH "." CR> <RTRUE>)>>
+
+<ROUTINE MD-MARKET-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <COND (,MD-MARKET <TELL "Die hohen Stände sind leer über " THE ,MD-RESCUE-BENCH ". ">)
+              (T <TELL "Händler rufen von den hohen Ständen über " THE ,MD-RESCUE-BENCH ". ">)>
+        <TELL "Das Kühlhaus ist " DIR ,P?WEST ", das Dach " DIR ,P?NORTH " und der Vorratsgang " DIR ,P?SOUTH "." CR> <RTRUE>)>>
+
+<ROUTINE MD-FEEDER-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL CA ,MD-FEEDER-HANDSET " hängt über den Relaistreppen. Der Linienweg ist " DIR ,P?WEST ". ">
+        <COND (,MD-CLEAR <TELL "Die Stufen " DIR ,P?DOWN " zum Relais sind frei.">)
+              (T <TELL "Die Relaistreppen " DIR ,P?DOWN " sind geschlossen.">)>
+        <CRLF> <RTRUE>)>>
+
+<ROUTINE MD-STOCK-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <COND (,MD-AWNING <TELL CTHE ,MD-AWNING-STRAP " ist zurückgebunden. ">)
+              (T <TELL CA ,MD-AWNING-STRAP " schnappt im Wind. ">)>
+        <TELL "Die Markthalle ist " DIR ,P?NORTH " und der Servicehof " DIR ,P?SOUTH "." CR> <RTRUE>)>>
+
+<ROUTINE MD-COAT-RAMP-F (CTX)
+ <COND (<EQUAL? .CTX ,M-ENTER> <MD-ARM-COAT-VOICES> <RFALSE>)
+       (<EQUAL? .CTX ,M-LOOK>
+        <TELL "Mäntel hängen über " A ,MD-X-TAGS " und " A ,MD-X-RUG ".">
+        <COND (,MD-DRIP-RUG-UP <TELL " " CTHE ,MD-DRYING-GRILLE " ist freigelegt.">)>
+        <TELL " Der Taschengarten ist " DIR ,P?SOUTH ", die Tee-Ecke " DIR ,P?WEST ", der Sortierboden " DIR ,P?EAST " und die Rückgabenische " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-SORTING-LOFT-F (CTX)
+ <COND (<EQUAL? .CTX ,M-ENTER> <MD-ARM-COAT-VOICES> <RFALSE>)
+       (<EQUAL? .CTX ,M-LOOK>
+        <TELL "Ein schräger Sortiertisch fängt das Licht neben " THE ,MD-SORTING-HOOKS ". Die Mantelrampe ist " DIR ,P?WEST " und die Trockenbrücke " DIR ,P?SOUTH "." CR>)>>
+
+;"The old inspection hoist is a real moving place, not a second parser."
+<ROOM MD-CRADLE-FOOT (IN ROOMS) (DESC "Unteres Hubpodest") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO RELAY) (EAST TO MD-PIN-LOCKER) (DOWN TO MD-CABLE-WELL)
+ (IN TO MD-INSPECTION-CRADLE IF MD-CAGE-LOW ELSE "Keine Kabine liegt an diesem Podest. Zieh die Rufkette.")
+ (ACTION MD-CRADLE-FOOT-F)>
+
+<ROOM MD-PIN-LOCKER (IN ROOMS) (DESC "Stiftschrank") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-CRADLE-FOOT) (DOWN TO MD-CABLE-WELL)
+ (ACTION MD-PIN-LOCKER-LOOK-F)>
+
+<ROOM MD-CABLE-WELL (IN ROOMS) (DESC "Kabelschacht") (FLAGS RLANDBIT ONBIT)
+ (UP TO MD-CRADLE-FOOT) (NE TO MD-PIN-LOCKER) (WEST TO MD-HOIST-STAIR)
+ (ACTION MD-CABLE-WELL-LOOK-F)>
+
+<ROOM MD-HOIST-STAIR (IN ROOMS) (DESC "Gegengewichtstreppe") (FLAGS RLANDBIT ONBIT)
+ (EAST TO MD-CABLE-WELL) (UP TO MD-SIGHT-SHELF)
+ (ACTION MD-HOIST-STAIR-LOOK-F)>
+
+<ROOM MD-INSPECTION-CRADLE (IN ROOMS) (DESC "Inspektionskabine") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-CRADLE-FOOT IF MD-CAGE-LOW ELSE "Das untere Podest liegt nicht auf Höhe der Kabine.")
+ (EAST TO MD-CRADLE-HEAD IF MD-CAGE-HIGH ELSE "Das obere Podest liegt nicht auf Höhe der Kabine.")
+ (OUT PER MD-CRADLE-OUT)
+ (ACTION MD-CRADLE-ROOM-F)>
+
+<ROOM MD-CRADLE-HEAD (IN ROOMS) (DESC "Oberes Hubpodest") (FLAGS RLANDBIT ONBIT)
+ (EAST TO MD-BEAM-WALK) (NORTH TO MD-SIGHT-SHELF)
+ (IN TO MD-INSPECTION-CRADLE IF MD-CAGE-HIGH ELSE "Hier liegt keine Kabine an. Zieh die Rücklaufkette, um die Kabine zu rufen.")
+ (ACTION MD-CRADLE-HEAD-F)>
+
+<ROOM MD-BEAM-WALK (IN ROOMS) (DESC "Trägergang") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-CRADLE-HEAD) (NORTH TO MD-SIGNAL-BALCONY)
+ (ACTION MD-BEAM-WALK-LOOK-F)>
+
+<ROOM MD-SIGNAL-BALCONY (IN ROOMS) (DESC "Signalbalkon") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-BEAM-WALK) (WEST TO MD-SIGHT-SHELF)
+ (ACTION MD-SIGNAL-BALCONY-LOOK-F)>
+
+<ROOM MD-SIGHT-SHELF (IN ROOMS) (DESC "Aussichtsablage") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-CRADLE-HEAD) (EAST TO MD-SIGNAL-BALCONY) (DOWN TO MD-HOIST-STAIR)
+ (ACTION MD-SIGHT-SHELF-LOOK-F)>
+
+<ROUTINE MD-CRADLE-FOOT-F (CTX)
+ <COND (<EQUAL? .CTX ,M-LOOK>
+        <TELL CA ,MD-LOW-CALL " hängt neben der Hebewerksschiene.">
+        <COND (,MD-CAGE-LOW <TELL " Die Kabine ist angedockt; Sie können " DIR ,P?IN " gehen.">)
+              (,MD-CAGE-PHASE <TELL " Der Aufzug bewegt sich über dir.">)>
+        <TELL " Das Relais liegt " DIR ,P?NORTH ", das Stiftfach " DIR ,P?EAST " und der Kabelschacht " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-CRADLE-HEAD-F (CTX)
+ <COND (<EQUAL? .CTX ,M-LOOK>
+        <TELL CA ,MD-HIGH-CALL " hängt neben dem Aufzugschacht.">
+        <COND (,MD-CAGE-HIGH <TELL " Die Gondel ist angedockt; du kannst " DIR ,P?IN " gehen.">)
+              (T <TELL " Der Aufzugschacht ist leer.">)>
+        <TELL " Der Trägergang liegt " DIR ,P?EAST " und das Sichtgestell " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-CRADLE-ROOM-F (CTX)
+ <COND (<EQUAL? .CTX ,M-LOOK>
+        <TELL "Von beiden Seiten der schmalen Gondel erreichst du " THE ,MD-CAGE-KEEPER ", " D ,MD-TOOL-CUP " und " D ,MD-CAGE-CONTROL ".">
+        <COND (,MD-CAGE-LOW <TELL " Die untere Schwelle liegt " DIR ,P?WEST ".">)
+              (,MD-CAGE-HIGH <TELL " Die obere Schwelle liegt " DIR ,P?EAST ".">)
+              (T <TELL " Stein gleitet auf beiden Seiten vorbei.">)>
+        <CRLF> <RTRUE>)>>
+
+<ROUTINE MD-CRADLE-OUT ()
+ <COND (,MD-CAGE-LOW ,MD-CRADLE-FOOT)
+       (,MD-CAGE-HIGH ,MD-CRADLE-HEAD)
+       (T <TELL "Erst wenn eine der Schwellen auf Fußhöhe ist." CR> <RFALSE>)>>
+
+;"The rehearsal has a quiet way through on either side of the bell bench."
+<ROOM MD-PEG-LANDING (IN ROOMS) (DESC "Pflockanlegestelle") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-PEG-LANDING-LOOK-F)
+ (EAST TO MD-BELL-BENCH) (WEST TO MD-X-TOY-REPAIR-ROOM)>
+
+<ROOM MD-BELL-BENCH (IN ROOMS) (DESC "Glockenbank") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-BELL-BENCH-LOOK-F)
+ (WEST TO MD-PEG-LANDING) (NORTH TO MD-FELT-CUPBOARD)
+ (EAST TO MD-ECHO-WASH) (SOUTH TO MD-RAMP-GALLERY)>
+
+<ROOM MD-FELT-CUPBOARD (IN ROOMS) (DESC "Filzschrank") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-FELT-CUPBOARD-LOOK-F)
+ (SOUTH TO MD-BELL-BENCH)>
+
+<ROOM MD-ECHO-WASH (IN ROOMS) (DESC "Waschnische") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-ECHO-WASH-LOOK-F)
+ (WEST TO MD-BELL-BENCH) (SOUTH TO MD-REHEARSAL-TURN)>
+
+<ROOM MD-RAMP-GALLERY (IN ROOMS) (DESC "Rampengang") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-RAMP-GALLERY-LOOK-F)
+ (NORTH TO MD-BELL-BENCH) (EAST TO MD-REHEARSAL-TURN)>
+
+<ROOM MD-REHEARSAL-TURN (IN ROOMS) (DESC "Probenwendung") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-REHEARSAL-TURN-LOOK-F)
+ (WEST TO MD-RAMP-GALLERY) (NORTH TO MD-ECHO-WASH) (SOUTH TO MD-COMMON-LANDING)>
+
+<ROOM MD-COMMON-LANDING (IN ROOMS) (DESC "Probenanlegestelle") (FLAGS RLANDBIT ONBIT)
+ (ACTION MD-COMMON-LANDING-LOOK-F)
+ (NORTH TO MD-REHEARSAL-TURN) (UP TO MD-X-RECOVERY-NOOK)>
+
+;"The wall and drainage route are continuous even if the player follows them on foot."
+<ROOM MD-FLOOD-RAIL (IN ROOMS) (DESC "Flutschienen-Weg") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-X-EEL-STEPS) (EAST TO MD-REACH-GALLERY) (SOUTH TO MD-STICK-RACK)
+ (ACTION MD-FLOOD-RAIL-LOOK-F)>
+
+<ROOM MD-STICK-RACK (IN ROOMS) (DESC "Stockgestell") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO MD-FLOOD-RAIL) (EAST TO MD-COUNTERPOOL)
+ (ACTION MD-STICK-RACK-LOOK-F)>
+
+<ROOM MD-REACH-GALLERY (IN ROOMS) (DESC "Reichgalerie") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-FLOOD-RAIL) (SOUTH TO MD-COUNTERPOOL) (NORTH TO MD-MASONS-STOOP)
+ (ACTION MD-REACH-GALLERY-F)>
+
+<ROOM MD-COUNTERPOOL (IN ROOMS) (DESC "Gegenbeckenstufen") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-STICK-RACK) (NORTH TO MD-REACH-GALLERY) (SOUTH TO MD-BASKET-PIER)
+ (ACTION MD-COUNTERPOOL-LOOK-F)>
+
+<ROOM MD-BASKET-PIER (IN ROOMS) (DESC "Korbpier") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO MD-COUNTERPOOL) (EAST TO MD-SILT-GARDEN)
+ (ACTION MD-BASKET-PIER-LOOK-F)>
+
+<ROOM MD-SILT-GARDEN (IN ROOMS) (DESC "Schlickgarten") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-BASKET-PIER) (NORTH TO MD-SIGNAL-APRON)
+ (ACTION MD-SILT-GARDEN-LOOK-F)>
+
+<ROOM MD-SIGNAL-APRON (IN ROOMS) (DESC "Signalvorplatz") (FLAGS RLANDBIT ONBIT)
+ (GLOBAL MD-TURN-GATE)
+ (SOUTH TO MD-SILT-GARDEN)
+ (NORTH TO MD-TURN-ARCH IF MD-LOW-WALK-OPEN ELSE "Das Drehtor ist von der anderen Seite verriegelt. Benutze den Signalarm, um dem Wächter mitzuteilen, dass jemand hier ist.")
+ (ACTION MD-SIGNAL-APRON-LOOK-F)>
+
+<ROOM MD-TURN-ARCH (IN ROOMS) (DESC "Drehbogen") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-MASONS-STOOP)
+ (SOUTH TO MD-SIGNAL-APRON IF MD-LOW-WALK-OPEN ELSE "Der Wächter hat das Tor vorerst verriegelt gelassen. Das Maurerportal liegt im Westen.")
+ (ACTION MD-TURN-ARCH-LOOK-F)>
+
+<ROOM MD-MASONS-STOOP (IN ROOMS) (DESC "Maurerportal") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-X-SLUICE-KITCHEN) (SOUTH TO MD-REACH-GALLERY) (EAST TO MD-TURN-ARCH)
+ (ACTION MD-MASONS-STOOP-LOOK-F)>
+
+<ROUTINE MD-REACH-GALLERY-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Die Mauer teilt den Regen entzwei. Sprühnebel hängt jenseits der Reichschiene. Der Flutschienen-Weg liegt " DIR ,P?WEST ", die Gegenbeckenstufen " DIR ,P?SOUTH " und das Maurerportal " DIR ,P?NORTH "." CR>
+        <RTRUE>)
+       (<EQUAL? .CONTEXT ,M-ENTER>
+        <MD-START-DRIFT> <RFALSE>)>>
+
+;"The dry way below the bridge. It never bypasses clearing the relay."
+<ROOM MD-FOIL-LANDING (IN ROOMS) (DESC "Folienanlegestelle") (FLAGS RLANDBIT ONBIT)
+ (UP TO BRIDGE) (EAST TO MD-HANDOVER-PORCH)
+ (ACTION MD-FOIL-LANDING-LOOK-F)>
+
+<ROOM MD-HANDOVER-PORCH (IN ROOMS) (DESC "Übergabeveranda") (FLAGS RLANDBIT ONBIT)
+ (GLOBAL DISTANT-TRAM)
+ (WEST TO MD-FOIL-LANDING) (NORTH TO MD-COT-ROOM) (SOUTH TO MD-SILL-BALCONY)
+ (ACTION MD-HANDOVER-PORCH-LOOK-F)>
+
+<ROOM MD-COT-ROOM (IN ROOMS) (DESC "Bettraum") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-WOOL-STORE) (EAST TO MD-PUMP-SHELF) (SOUTH TO MD-HANDOVER-PORCH)
+ (ACTION MD-COT-LOOK-F)>
+
+<ROOM MD-WOOL-STORE (IN ROOMS) (DESC "Wolllager") (FLAGS RLANDBIT ONBIT)
+ (EAST TO MD-COT-ROOM) (NORTH TO MD-NARROW-STEPS)
+ (ACTION MD-WOOL-STORE-LOOK-F)>
+
+<ROOM MD-NARROW-STEPS (IN ROOMS) (DESC "Enge Stufen") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-WOOL-STORE) (SE TO MD-PUMP-SHELF) (NORTH TO MD-TRESTLE-NOOK)
+ (ACTION MD-NARROW-STEPS-LOOK-F)>
+
+<ROOM MD-PUMP-SHELF (IN ROOMS) (DESC "Pumpengestell") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-COT-ROOM) (NW TO MD-NARROW-STEPS)
+ (NORTH TO MD-VALVE-PORCH)
+ (ACTION MD-PUMP-SHELF-LOOK-F)>
+
+<ROOM MD-SILL-BALCONY (IN ROOMS) (DESC "Schwellenbalkon") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO MD-HANDOVER-PORCH) (EAST TO MD-REFLECTION-RUN)
+ (ACTION MD-SILL-BALCONY-LOOK-F)>
+
+<ROOM MD-REFLECTION-RUN (IN ROOMS) (DESC "Spiegelgang") (FLAGS RLANDBIT ONBIT)
+ (WEST TO MD-SILL-BALCONY) (NORTH TO MD-CANVAS-WALL)
+ (ACTION MD-REFLECTION-RUN-LOOK-F)>
+
+<ROOM MD-CANVAS-WALL (IN ROOMS) (DESC "Zelttuchwand") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-REFLECTION-RUN) (WEST TO MD-VALVE-PORCH) (NW TO MD-BOOT-END)
+ (ACTION MD-CANVAS-WALL-LOOK-F)>
+
+<ROOM MD-VALVE-PORCH (IN ROOMS) (DESC "Ventilveranda") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-PUMP-SHELF) (EAST TO MD-CANVAS-WALL) (NORTH TO MD-BOOT-END)
+ (ACTION MD-VALVE-PORCH-LOOK-F)>
+
+<ROOM MD-BOOT-END (IN ROOMS) (DESC "Stiefelende") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-VALVE-PORCH) (SE TO MD-CANVAS-WALL) (WEST TO MD-TRESTLE-NOOK)
+ (EAST TO MD-HANDWHEEL-ARCH)
+ (ACTION MD-BOOT-END-LOOK-F)>
+
+<ROOM MD-TRESTLE-NOOK (IN ROOMS) (DESC "Bocknische") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO MD-NARROW-STEPS) (EAST TO MD-BOOT-END)
+ (ACTION MD-TRESTLE-NOOK-LOOK-F)>
+
+<ROOM MD-HANDWHEEL-ARCH (IN ROOMS) (DESC "Handradbogen") (FLAGS RLANDBIT ONBIT)
+ (GLOBAL DISTANT-TRAM)
+ (WEST TO MD-BOOT-END)
+ (NW TO MD-RIVER-STAIRS IF MD-UNDERBRIDGE-OPEN ELSE "Der trockene Ausweg hat noch seine Stange quer. Lies den eckigen Stiel, wenn du die Entriegelung suchst.")
+ (ACTION MD-HANDWHEEL-LOOK-F)>
+
+<ROUTINE MD-HANDWHEEL-LOOK-F (RARG)
+ <COND (<EQUAL? .RARG ,M-LOOK>
+        <TELL CA ,MD-DOOR-STEM " ragt aus " THE ,MD-UNDERBRIDGE-DOOR " hervor. Das Stiefelende liegt " DIR ,P?WEST " und die Flusstreppe " DIR ,P?NW ".">
+        <COND (<NOT ,MD-UNDERBRIDGE-OPEN> <TELL " Die Tür ist verbarrikadiert.">)>
+        <CRLF> <RTRUE>)>>
+
+<ROUTINE MD-COT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <COND (<IN? ,WINNER ,MD-RESCUE-COT> <TELL "Du liegst auf " THE ,MD-RESCUE-COT ". ">)
+              (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL> <TELL CA ,MD-RESCUE-COT " steht quer über " A ,MD-SUPPLY-WELL ". ">)
+              (T <TELL CTHE ,MD-RESCUE-COT " steht frei von " THE ,MD-SUPPLY-WELL ". ">)>
+        <TELL "Das Wolllager liegt " DIR ,P?WEST ", das Pumpengestell " DIR ,P?EAST " und die Übergabeveranda " DIR ,P?SOUTH "." CR> <RTRUE>)>>
+
+;"Room overviews with visible landmarks and object references."
+<ROUTINE MD-RIVER-STAIRS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ein Papierbecher treibt an der untersten Stufe und " THE ,MD-FLOOD-GAUGE " vorbei. Die Brücke liegt " DIR ,P?EAST ", der Kai " DIR ,P?WEST ", der Schleusenhof " DIR ,P?NORTH " und die Gezeitenarkade " DIR ,P?DOWN ". " CTHE ,MD-UNDERBRIDGE-DOOR " liegt " DIR ,P?SE "." CR>)>>
+
+<ROUTINE MD-FLOOD-YARD-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Gischt bricht unter " THE ,MD-YARD-WHEEL ".">
+        <COND (,MD-PLATFORM <TELL " Der Steg führt " DIR ,P?NORTH " zur Fähre.">)
+              (T <TELL " Der Steg " DIR ,P?NORTH " liegt unterhalb des Anlegers.">)>
+        <TELL " Das Pumpenlager öffnet sich " DIR ,P?WEST ". Die Flusstreppe liegt " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-PUMP-STORE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-PUMP-CHEST " klopft unter dem Kaidamm. Der Hof liegt " DIR ,P?EAST ". Das Wartungstor führt " DIR ,P?SOUTH " zum Pumpenweg." CR>)>>
+
+<ROUTINE MD-SIGNAL-CABIN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Die Kabine blickt auf zwei dunkle Bezirke. " CTHE ,MD-CLINIC-LEVER " und " D ,MD-MARKET-LEVER " stehen nebeneinander. Der Fähranlegesteg liegt " DIR ,P?EAST " und das Kaiunterstand " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-QUAY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Regen tickt auf dem Schutzdach über " THE ,MD-MANIFEST ". Die Signalkabine liegt " DIR ,P?NORTH ", die Flusstreppe " DIR ,P?EAST " und der Fußweg " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-FOOTWAY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Das Pflaster neigt sich unter " A ,MD-DETOUR-BOARD ". Der Kai liegt " DIR ,P?EAST ", die Kreuzung " DIR ,P?WEST " und der überdachte Durchgang " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-RECEIVING-RAMP-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Die Einladerampe hat Platz für zwei Tragen. " CTHE ,MD-RAMP-RAIL " rasselt unter den Füßen. Die Rampe steigt " DIR ,P?NORTH " zur Schalterhalle hoch und fällt " DIR ,P?SOUTH " zur Bucht ab." CR>)>>
+
+<ROUTINE MD-SWITCH-HALL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Notlicht fällt auf " A ,MD-WARD-CARD ". Das Wäschelager liegt " DIR ,P?WEST ", der Krankensaal " DIR ,P?NORTH " und die Rampe " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-LINEN-STORE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-SUPPLY-CABINET " steht über der Klinikwäsche. Die Schalterhalle liegt " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-CLINIC-STAIRS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-WARD-REPEATER " sitzt auf halber Treppenhöhe. Wasser sickert vom Krankensaal " DIR ,P?SOUTH ". Ein Luftzug kommt vom Dach herab " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-CLINIC-ROOF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Das Marktdach wirkt nah jenseits der Brüstung. " CA ,MD-ROOF-PLATE " ist an der Wand verschraubt. Die Treppe führt " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-MARKET-ARCADE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Böen schütteln Wasser von den Marktdächern. " CA ,MD-LOAD-BOARD " hängt am Eingang des Diensthofs " DIR ,P?NORTH ". Die Arkade öffnet sich zur Kreuzung " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-TOOL-STALL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Unter dem Markisendach sind die Werkzeuge trocken. Regen spritzt auf den Diensthof " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-COLD-STORE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Das Eis taut um " THE ,MD-BATTERY-LOCKER " herum. Die Markthalle liegt " DIR ,P?EAST " und die Kältegalerie " DIR ,P?SOUTH " hinter einem bemalten Riegel." CR>)>>
+
+<ROUTINE MD-MARKET-ROOF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CTHE ,MD-ROOF-BEACON " bietet etwas Schutz vor dem Wind. Die Markthalle liegt " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-HEIGHTS-STEPS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Die letzte warme Luft steigt an " A ,MD-CIRCUIT-LEDGER " vorbei hoch. Die Galerie liegt " DIR ,P?NORTH ", die Kreuzung " DIR ,P?DOWN " und das Glockengestell " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-BOOSTER-GALLERY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CTHE ,MD-BOOSTER-MOUNT " ist auf Augenhöhe. " DIR ,P?NORTH " sickert Licht aus der Akkumulatorhalle. Der Aussichtspunkt öffnet sich " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-ACCUMULATOR-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CTHE ,MD-BUFFER-SOCKET " leuchtet in der dunklen Halle. Wind bläst vom Aussichtspunkt " DIR ,P?NORTH " herein. Die Halle verengt sich " DIR ,P?SOUTH " zum Verstärker." CR>)>>
+
+<ROUTINE MD-LOOKOUT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Beide Bezirksdächer sind neben " THE ,MD-CROSSOVER-HORN " sichtbar. Die Akkumulatorhalle liegt " DIR ,P?SOUTH ", die Verstärkergalerie " DIR ,P?WEST " und das Übergabehaus " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-TRANSFER-HOUSE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Der Boden vibriert unter " A ,MD-TRANSFER-DRUM ". Der Aussichtspunkt liegt " DIR ,P?SOUTH " und der Leitungsweg " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-LINE-WALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Du befindest dich über dem Brückenzugang. " CA ,MD-INSPECTION-LATCH " sichert die Einspeisungsanlegestelle " DIR ,P?EAST ". Das Übergabehaus liegt " DIR ,P?WEST " und die Gegenstationsanlegestelle " DIR ,P?UP " durch eine Luke." CR>)>>
+
+<ROUTINE MD-X-TIDE-ARCADE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Eine Kette tickt gegen " A ,MD-X-BOLLARD ". Der Netzspeicher liegt " DIR ,P?EAST ", der Ertrunkene Lesesaal " DIR ,P?NORTH " und die Flusstreppe " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-X-NET-LOFT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Netze hängen über " A ,MD-X-FRAME " und " A ,MD-X-SCOOP ". Die Gezeitenarkade liegt " DIR ,P?WEST " und die Aaltreppe " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-DROWNED-READING-ROOM-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-SLATE " hängt in der alten Fährbibliothek. Wasser leckt gegen die Aaltreppe " DIR ,P?EAST ". Die Arkade öffnet sich " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-X-EEL-STEPS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Schwarzes Wasser steigt die Stufen unter " A ,MD-X-POINTER " und " A ,MD-X-LADDER " hoch. Der Netzspeicher liegt " DIR ,P?SOUTH ", der Lesesaal " DIR ,P?WEST ", die Schleusenkuche " DIR ,P?NORTH " und der Flutschienen-Weg " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-X-ROPEWALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Bindfaden ringelt sich unter " A ,MD-X-CRADLE " neben " A ,MD-X-MAT ". Der Lesesaal liegt " DIR ,P?SOUTH ", die Küche " DIR ,P?EAST " und der Markierungsbalkon " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-SLUICE-KITCHEN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-KETTLE " und " A ,MD-X-TIN " stehen am Fenster. Die Aaltreppe liegt " DIR ,P?SOUTH ", der Seilweg " DIR ,P?WEST ", der Pumpenweg " DIR ,P?NORTH " und das Maurerportal " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-X-MARKER-BALCONY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-VANE " schneidet eine rote Linie durch den Regen. " CA ,MD-X-CLAPPER " hängt darunter. Der Balkon verbindet sich mit dem Pumpenweg " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-X-PUMP-WALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Der letzte Bogen federt unter den Füßen. " CA ,MD-X-FOOTBOLT " sichert das Pumpenlager " DIR ,P?NORTH ". " CA ,MD-X-BASKET " hängt über dem Sprühnebel. Die Küche liegt " DIR ,P?SOUTH " und der Markierungsbalkon " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-X-RAIN-PORCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Nasse Stiefelabdrücke führen an " A ,MD-X-SCRAPER " und " A ,MD-X-BOWL " vorbei zur Apotheke " DIR ,P?EAST ". Ein Streifen abgewetzter Farbe führt " DIR ,P?NORTH " in den Kindersaal." CR>)>>
+
+<ROUTINE MD-X-NIGHT-PHARMACY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-PHARMSTAMP " liegt neben " A ,MD-X-ORDERS ". Die Regenveranda liegt " DIR ,P?WEST " und der Spielzeugwerkstattraum " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-CHILDRENS-HALL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-NURSEBUTTON " sitzt unter " THE ,MD-X-HEIGHTMARKS ". Regenveranda liegt " DIR ,P?SOUTH ", Spielzeugreparaturraum " DIR ,P?EAST " und Stille Treppe " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-TOY-REPAIR-ROOM-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-TOYTRAM " und " A ,MD-X-SPRINGTIN " teilen sich die Reparaturbank. Eine Reihe Haken beginnt " DIR ,P?EAST ". Der Gang nach " DIR ,P?NORTH " führt zur Erholungsecke." CR>)>>
+
+<ROUTINE MD-X-QUIET-STAIR-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Die Treppe ist still zwischen den Stockwerken. " CA ,MD-X-PLAN " hängt unter " A ,MD-X-HOOD ". Kinderhalle liegt " DIR ,P?SOUTH ", Erholungsecke " DIR ,P?EAST " und Kesselgang " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-RECOVERY-NOOK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-HUMMINGMUG " sitzt neben " A ,MD-X-BEDROLL ". Spielzeugreparaturraum liegt " DIR ,P?SOUTH ", Stille Treppe " DIR ,P?WEST ", Dachanbau " DIR ,P?NORTH " und Probepodest " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-X-BOILER-WALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Heiße Ziegel nehmen dem Gang die Kälte. " CA ,MD-X-GONG " hängt an " A ,MD-X-RIBBON ". Stille Treppe liegt " DIR ,P?SOUTH " und Dachanbau " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-X-ROOF-ANNEX-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Der Wind lässt hinter dem Anbau nach. " CA ,MD-X-SLIDER " und " A ,MD-X-FOLDED " stehen am Klinikkreuzweg " DIR ,P?EAST ". Erholungsecke liegt " DIR ,P?SOUTH " und Kesselgang " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-X-SIGN-RAIL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CTHE ,MD-X-PRICEWHEEL " und " D ,MD-X-SHOPSIGN " drehen sich im Wind über der Arkade. Färberbalkon liegt " DIR ,P?EAST ", Rechnungsbrücke " DIR ,P?NORTH " und die Arkade " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-X-DYERS-BALCONY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Nasse Wolle hängt über " A ,MD-X-CORKTRAY " auf " THE ,MD-X-DYERACK ". Schildschiene liegt " DIR ,P?WEST " und Taubentraufe " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-INVOICE-BRIDGE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-CARBONBOOK " ist an einem Pfosten angekettet. Schildschiene liegt " DIR ,P?SOUTH ", Taubentraufe " DIR ,P?EAST " und Packkammer " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-PIGEON-EAVES-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-BIRDBOWL " sitzt neben " A ,MD-X-FLUTE ". Färberbalkon liegt " DIR ,P?SOUTH ", Rechnungsbrücke " DIR ,P?WEST " und Bäckereiabzug " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-PACKING-NURSERY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Kleine Kisten umgeben " A ,MD-X-SIEVE " und " D ,MD-X-REEL ". Rechnungsbrücke liegt " DIR ,P?SOUTH ", Bäckereiabzug " DIR ,P?EAST " und Maklerpodest " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-BAKERY-FLUE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Die Wärme der Bäckerei verweilt bei " A ,MD-X-PEEL " und " D ,MD-X-TIMER ". Taubentraufe liegt " DIR ,P?SOUTH ", Packkammer " DIR ,P?WEST " und Kältegalerie " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-BROKERS-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-WHISTLE " hängt über " A ,MD-X-BARROW ". Kalte Luft strömt aus der Galerie nach " DIR ,P?EAST ". Kisten säumen den Weg " DIR ,P?SOUTH " zur Packkammer." CR>)>>
+
+<ROUTINE MD-X-COLD-GALLERY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-COLDCATCH " bewacht den Kühllagerraum " DIR ,P?NORTH ". Frosttuch ist daneben gestapelt. Bäckereiabzug liegt " DIR ,P?SOUTH " und Maklerpodest " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-X-COVERED-CUT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-DRIPCAN " klingt unter " A ,MD-X-WALLCHART ". Mitteilungsgewölbe liegt " DIR ,P?EAST ", Horchposten " DIR ,P?NORTH " und Fußwegbogen " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-X-NOTICE-VAULT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-PLEDGE " und eine Lupe stehen über dem Wasserspiegel. Bedeckter Einschnitt liegt " DIR ,P?WEST " und Taschengarten " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-LISTENING-POST-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-TRUMPET " und " A ,MD-X-GAUGEDRUM " stehen sich an den Stufen gegenüber. Bedeckter Einschnitt liegt " DIR ,P?SOUTH ", Taschengarten " DIR ,P?EAST " und Teeecke " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-POCKET-GARDEN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Regen fällt durch ein Himmelsquadrat auf " A ,MD-X-PLANTER " und " A ,MD-X-PINWHEEL ". Mitteilungsgewölbe liegt " DIR ,P?SOUTH ", Horchposten " DIR ,P?WEST " und Mantelrampe " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-TEA-CORNER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-THERMOS " und " A ,MD-X-CUP " stehen in einer trockenen Fensternische. Horchposten liegt " DIR ,P?SOUTH ", Mantelrampe " DIR ,P?EAST " und Kreuzungsunterstand " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-DRYING-BRIDGE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-WET-CLOTHESLINE " hängt über dem Wäschebrunnen des Unterstands. Sortierspeicher liegt " DIR ,P?NORTH " und Rückgabeecke " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-RETURN-NOOK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Messing " D ,MD-RETURN-CLIPS " säumen die alte Mantelluke. Trocknungsbrücke liegt " DIR ,P?EAST " und Mantelrampe " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-X-JUNCTION-SHELTER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Eine gelbe " D ,MD-X-SHELTERBAR " bewacht die Triagekreuzung " DIR ,P?NORTH ". " CA ,MD-X-TALLY " sitzt darunter. Teeecke liegt " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-X-BELL-SHELF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-PEGBELL " und " A ,MD-X-BAFFLE " passen unter das niedrige Dach. Vermessungsspeicher liegt " DIR ,P?EAST ", Isolatorlabyrinth " DIR ,P?NORTH " und Höhenstufen " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-X-SURVEY-LOFT-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-PRISM " und " A ,MD-X-SURVEYTAB " teilen das Fenster. Ein niedriger Gang führt " DIR ,P?WEST " unter dem Glockenregal. Beobachtungsnische öffnet sich nach " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-INSULATOR-MAZE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-COMB " und " A ,MD-X-SPARKJAR " stehen zwischen leeren Halterungen. Glockenregal liegt " DIR ,P?SOUTH ", Beobachtungsnische " DIR ,P?EAST " und Blitzkreuzgang " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-WATCH-ALCOVE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-CHRONOMETER " hängt über einem umgekehrten " D ,MD-X-SIGNALCUP ". Vermessungsspeicher liegt " DIR ,P?SOUTH ", Isolatorlabyrinth " DIR ,P?WEST " und Sirenenpodest " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-LIGHTNING-CLOISTER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-MONITOR " steht in " A ,MD-X-SHIELD ". Isolatorlabyrinth liegt " DIR ,P?SOUTH ", Sirenenpodest " DIR ,P?EAST " und Zählerpodest " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-X-SIREN-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Reflexionen kreuzen sich neben " A ,MD-X-SHUTTERFLAG " und " A ,MD-X-REED ". Beobachtungsnische liegt " DIR ,P?SOUTH " und Blitzkreuzgang " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-X-COUNTER-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-X-CAPSTAN " ist neben " THE ,MD-X-DOG " verstaut.">
+        <COND (,MD-X-HEIGHTS-OPEN <TELL " Die Luke zum Liniengang steht offen " DIR ,P?DOWN ".">)
+              (T <TELL " " CTHE ,MD-X-DOG " hält die Luke " DIR ,P?DOWN " geschlossen.">)>
+        <TELL " Der Kreuzgang öffnet sich nach " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-PIN-LOCKER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Kreideumrisse markieren drei Stellen auf dem Hinterbrett. Das untere Podest liegt " DIR ,P?WEST " und der Kabelschacht " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-CABLE-WELL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Alte Fettspuren führen vom Seilscheibenrahmen weg. Das untere Podest liegt " DIR ,P?UP ", der Stiftschrank " DIR ,P?NE " und die Gegengewichtstreppe " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-HOIST-STAIR-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ein glatter Handlauf biegt um den Gegengewichtschlitz. Kabelschacht liegt " DIR ,P?EAST " und Visierregal " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-BEAM-WALK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Es ist gerade genug Platz, sich seitlich beim Seilring zu drehen. Das obere Hebezeugpodest liegt " DIR ,P?WEST " und Signalbalkon " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-SIGNAL-BALCONY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-HOIST-BELL " hängt über einem schmalen " D ,MD-INSPECTION-BENCH ". Trägergang liegt " DIR ,P?SOUTH " und Visierregal " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-SIGHT-SHELF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ein niedriges " D ,MD-HOIST-SIGHT " blickt auf die Wiegenführung. Das obere Podest liegt " DIR ,P?SOUTH ", Signalbalkon " DIR ,P?EAST " und die Gegengewichtstreppe " DIR ,P?DOWN "." CR>)>>
+
+<ROUTINE MD-PEG-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Eine Reihe " D ,MD-PEG-HOOKS " neigt sich auf Kinderhöhe. Spielzeugreparaturraum liegt " DIR ,P?WEST " und Glockenbank " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-BELL-BENCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ein Schraubstock hält " A ,MD-BELL-MOULD ". Hakenpodest liegt " DIR ,P?WEST ", Filzschrank " DIR ,P?NORTH ", Waschnische " DIR ,P?EAST " und Rampengalerie " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-FELT-CUPBOARD-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Graue Filzrollen lehnen über " A ,MD-FELT-CUTTER ". Glockenbank liegt " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-ECHO-WASH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-ENAMEL-SINK " steht unter dem tropfenden Rohr. Glockenbank liegt " DIR ,P?WEST " und Probewende " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-RAMP-GALLERY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-GREEN-STRIPE " führt entlang der Rampe. Glockenbank liegt " DIR ,P?NORTH " und Probewende " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-REHEARSAL-TURN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ein Vorhang streift Ihren Ärmel an der Wende. Rampengalerie liegt " DIR ,P?WEST ", Waschnische " DIR ,P?NORTH " und Probepodest " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-COMMON-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Das Geländer endet in einem Blechvogel neben einem niedrigen " D ,MD-REHEARSAL-HOOK ". Probewende liegt " DIR ,P?NORTH " und Erholungsecke " DIR ,P?UP "." CR>)>>
+
+<ROUTINE MD-FLOOD-RAIL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Die letzte Stadtschiene geht an der letzten Stadtlampe vorbei. Rote Kordel markiert die Innenseite. Aaltreppe liegt " DIR ,P?WEST ", Reichgalerie " DIR ,P?EAST " und Stockgestell " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-STICK-RACK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Die Decke berührt fast das Stangengestell. Flutschienenpfad liegt " DIR ,P?NORTH " und Gegenbeckenstufen " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-COUNTERPOOL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ein Rückstrom trägt Blätter unter die Stufen. Reichgalerie liegt " DIR ,P?NORTH ", Stockgestell " DIR ,P?WEST " und Korbpier " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-BASKET-PIER-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-SILT-BASKET " hängt unter dem Auslass. Gegenbeckenstufen liegt " DIR ,P?NORTH " und Schlickgarten " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-SILT-GARDEN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ein Zwiebelschössling steht in " A ,MD-BOOT-PLANTER ". Korbpier liegt " DIR ,P?WEST " und Signalschürze " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-SIGNAL-APRON-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-SIGNAL-ARM " biegt sich über den Pier.">
+        <COND (,MD-LOW-WALK-OPEN <TELL " Das offene Tor führt " DIR ,P?NORTH " zum Bogengang.">)
+              (T <TELL " Ein verriegeltes Tor sperrt den Bogengang nach " DIR ,P?NORTH ".">)>
+        <TELL " Der Pier verengt sich " DIR ,P?SOUTH " in Richtung Schlickgarten." CR>)>>
+
+<ROUTINE MD-TURN-ARCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Der Bogen verengt sich auf eine Schulterbreite. Maurerstufe liegt " DIR ,P?WEST " und Signalschürze " DIR ,P?SOUTH " jenseits von " THE ,MD-TURN-GATE "." CR>)>>
+
+<ROUTINE MD-MASONS-STOOP-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Ein Daumenabdruckstein markiert die Wende. Reichgalerie liegt " DIR ,P?SOUTH ", Bogengang " DIR ,P?EAST " und Schleusenküche " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-FOIL-LANDING-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Der Sturm ist hauptsächlich ein Geräusch über uns. " CA ,MD-WARM-FOIL " fängt das Licht. Die Brücke liegt " DIR ,P?UP " und Übergabeveranda " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-HANDOVER-PORCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-HANDOVER-SLATE " hängt neben den nassen Mänteln. Der Feldbettraum öffnet sich " DIR ,P?NORTH ". Flusslicht strömt vom Balkon nach " DIR ,P?SOUTH "." CR>)>>
+
+<ROUTINE MD-WOOL-STORE-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Gefaltete Decken halten den Gang frei. Feldbettraum liegt " DIR ,P?EAST " und Enge Treppe " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-NARROW-STEPS-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Weiße Schuhabdrücke markieren den Wendeort. Wolllager liegt " DIR ,P?SOUTH ", Pumpenregal " DIR ,P?SE " und Bocknische " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-PUMP-SHELF-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-GREASE-CARD " hängt neben der Pumpe. Das Rohr führt " DIR ,P?NORTH " zur Ventilveranda. Licht aus dem Feldbettraum erreicht Sie von " DIR ,P?WEST "." CR>)>>
+
+<ROUTINE MD-SILL-BALCONY-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-BALCONY-TILE " markiert die niedrige Fensterbank. Übergabeveranda liegt " DIR ,P?NORTH " und Spiegelungslauf " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-REFLECTION-RUN-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Streifen von Flusslicht brechen auf " A ,MD-RUN-SLATE ". Fensterbankbalkon liegt " DIR ,P?WEST " und Leinwandwand " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-CANVAS-WALL-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Eine hängende Leinwand bricht den Wind. Ein " D ,MD-LOW-CANVAS " ist hineingenäht. Ventilveranda liegt " DIR ,P?WEST ", Spiegelungslauf " DIR ,P?SOUTH " und Stiefelende " DIR ,P?NW "." CR>)>>
+
+<ROUTINE MD-VALVE-PORCH-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-WHITE-VALVE " sitzt unter dem Bogen. Pumpenregal liegt " DIR ,P?SOUTH ", Leinwandwand " DIR ,P?EAST " und Stiefelende " DIR ,P?NORTH "." CR>)>>
+
+<ROUTINE MD-BOOT-END-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL "Nasse Stiefelabdrücke umgeben " A ,MD-DRY-PRINT ". Ventilveranda liegt " DIR ,P?SOUTH ", Leinwandwand " DIR ,P?SE ", Bocknische " DIR ,P?WEST " und Handradbogen " DIR ,P?EAST "." CR>)>>
+
+<ROUTINE MD-TRESTLE-NOOK-LOOK-F (CONTEXT)
+ <COND (<EQUAL? .CONTEXT ,M-LOOK>
+        <TELL CA ,MD-ROUND-BENCH " streckt sich über ein Brückenbein. Enge Treppe liegt " DIR ,P?SOUTH " und Stiefelende " DIR ,P?EAST "." CR>)>>

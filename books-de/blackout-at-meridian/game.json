@@ -1,0 +1,15 @@
+{
+  "id": "books-de.blackout-at-meridian",
+  "title": "Stromausfall in Meridian",
+  "shortDescription": "Rette eine Stadt, die im Dunkeln versinkt.",
+  "description": "Eine Straßenbahn hängt über dem Fluss. Rette die Passagiere, entscheide, wohin Meridians Rettungsteam zuerst eilt, und bringe Klinik und Markt in Sicherheit, bevor du den Strom wiederherstellen kannst.",
+  "author": "AdventureArena",
+  "year": 2026,
+  "rating": 0,
+  "reviewCount": 0,
+  "reviews": [],
+  "startFile": "blackout-at-meridian.zil",
+  "ruleset": "superhero-percentile",
+  "genre": "Superhelden-Rollenspiel",
+  "statusLine": "moves"
+}
