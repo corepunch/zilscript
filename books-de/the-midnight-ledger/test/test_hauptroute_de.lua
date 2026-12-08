@@ -62,7 +62,7 @@ local function loesung()
 	})
 	assert(env.REG_READ, "Schichtregister muss gelesen sein.")
 	walk:play({
-		{ "untersuche taxator orr", expect = "fünf vor zwölf" },
+		{ "untersuche taxator orr", expect = "11:55" },
 		"süd",
 	})
 

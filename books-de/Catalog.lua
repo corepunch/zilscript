@@ -3,6 +3,23 @@ local Library = require("apps.adventure-arena.Library")
 -- Register a story after its German prose, vocabulary and playtests are ready.
 return {
 	{
+		id = Library.storyId("de", "blackwood-horror"),
+		collection = "Arena-Originale",
+		difficulty = "Mittel",
+		title = "Sanatorium",
+		shortDescription = "Untersuche ein verlassenes Sanatorium, das 1952 auf Anordnung geschlossen wurde.",
+		description = "Die Tore des Blackwood-Sanatoriums stehen offen. Eine korrodierte Messingtafel besagt, dass die Einrichtung 1952 auf Anordnung geschlossen wurde. Im Inneren führt eine zerbrochene Treppe zu verlassenen Stationen, einem Operationssaal und den Räumen, in denen das Personal seine Aufzeichnungen hinterließ.\n\nDurchsuche das Gebäude und rekonstruiere, was mit den Patienten geschah. Die Notizen beschreiben eine Behandlung, die niemals hätte durchgeführt werden dürfen. Die Spuren an den Wänden deuten darauf hin, dass ihre Folgen noch immer hier sind.",
+		author = "Studio Null",
+		year = 2024,
+		rating = 0,
+		reviewCount = 0,
+		reviews = {},
+		startFile = "blackwood-horror.zil",
+		genre = "Psychologischer Horror",
+		categories = { "Horror" },
+		cover = "apps/adventure-arena/assets/sanitarium.jpg",
+	},
+	{
 		id = Library.storyId("de", "last-broadcast"),
 		featuredOrder = 2,
 		statusLine = "moves",
