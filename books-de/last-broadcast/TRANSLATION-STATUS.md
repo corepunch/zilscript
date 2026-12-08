@@ -1,15 +1,14 @@
 # Die letzte Sendung
 
-The German draft solves the main case in 73 typed steps and 71 numbered
-selections. Thirteen story tests pass. They cover the coast, monitoring
-circuit, cable way, payroll, second listener, maintenance and roof paths,
-evidence and sealing, return line, roof watch, fountain pen and repaired
-oilskin. The central clues and reconstruction were compared with the English
-source. Both input modes reach the same result.
+Im Katalog: `books-de/Catalog.lua`.
 
-The storm store, sorting bay, drain and net arch with the portable crossplate,
-the relief-parcel and family-name route from the felt passage to the boat
-room, and the teacup scene still need prose, vocabulary, companion choices,
-and walkthroughs. Check unreviewed alternate evidence and object responses
-against the original clues, and verify those routes' effects on the ending.
-The draft remains outside the German catalog pending those checks.
+Der deutsche Entwurf löst den Hauptfall in 73 Texteingaben und 71 nummerierten
+Auswahlen. Fünfzehn Spieltests bestehen. Sie decken die Küste, den
+Überwachungskreis, den Seilweg, die Lohnabrechnung, den zweiten Hörer, die
+Wartungs- und Dachwege, Beweise und Versiegelung, die Rückkehrlinie, die
+Dachwacht, den Füllfederhalter und das geflickte Ölzeug ab.
+
+Die Sturmkammer, die Sortiernische, der Abfluss und der Netzbogen mit der
+tragbaren Querplatte, der Hilfspaket- und Familiennameweg vom Filzgang bis
+zum Bootsraum sowie die Teekanneszene wurden übersetzt und getestet.
+Begleiterauswahlen `LB-STORM-CHOICES` und `LB-RELIEF-CHOICES` ergänzt.

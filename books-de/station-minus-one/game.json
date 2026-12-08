@@ -1,0 +1,14 @@
+{
+  "id": "books-de.station-minus-one",
+  "title": "Der Bahnhof bei minus eins",
+  "shortDescription": "Ein leerer Bahnhof. Ein Zug, der gestern kommen sollte. Noch eine Haltestelle, die du ändern kannst.",
+  "description": "Ein Zug ruft von der falschen Seite von Mitternacht an einem geschlossenen Bahnhof an. Folge den letzten Notizen des Nachtoperateurs unter einem gefrorenen Mond und entscheide, ob die Ankunft in den Fahrplan gehört.",
+  "author": "AdventureArena",
+  "year": 2026,
+  "rating": 0,
+  "reviewCount": 0,
+  "reviews": [],
+  "startFile": "station-minus-one.zil",
+  "genre": "Science Fiction",
+  "statusLine": "moves"
+}
