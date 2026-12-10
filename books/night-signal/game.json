@@ -1,0 +1,14 @@
+{
+  "id": "books.night-signal",
+  "title": "Bridge Warning",
+  "shortDescription": "A storm, a dead radio station, and a bus heading down the valley road.",
+  "author": "Studio Null",
+  "year": 2026,
+  "rating": 0,
+  "reviewCount": 0,
+  "startFile": "night-signal.zil",
+  "reviews": [],
+  "genre": "Adventure",
+  "statusLine": "moves",
+  "description": "A storm took out the bridge and the valley radio station. A bus is on its way. Restore the station through twenty connected locations, then send the warning. A voice-first parser adventure for teenagers."
+}

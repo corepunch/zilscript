@@ -1,0 +1,64 @@
+{
+  "manifest": {
+    "manifestVersion": "1.0",
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "name": "Bridge Warning",
+          "summary": "A voice adventure about a storm, a dead radio station, and one last warning.",
+          "description": "A bridge has washed out, and a bus is heading for it. Explore twenty connected locations, repair the radio station, and warn the driver. Speak your next move to play. Hints and saves are built in.",
+          "examplePhrases": [
+            "Alexa, open Bridge Warning",
+            "Alexa, ask Bridge Warning to continue",
+            "Alexa, ask Bridge Warning for a hint"
+          ],
+          "smallIconUri": "file://assets/images/radio-tower-108.png",
+          "largeIconUri": "file://assets/images/radio-tower-512.png",
+          "keywords": [
+            "interactive fiction",
+            "voice adventure",
+            "puzzle",
+            "mystery"
+          ]
+        },
+        "de-DE": {
+          "name": "Bus retten",
+          "summary": "Ein Sprachabenteuer um einen Sturm, einen ausgefallenen Sender und eine letzte Warnung.",
+          "description": "Eine Brücke ist eingestürzt, und ein Bus fährt darauf zu. Erkunde zwanzig verbundene Orte, repariere die Funkstation und warne den Fahrer. Sag, was du als Nächstes tust. Tipps und automatische Spielstände helfen dir weiter.",
+          "examplePhrases": [
+            "Alexa, öffne Bus retten",
+            "Alexa, sage Bus retten, ich möchte weiterspielen",
+            "Alexa, frage Bus retten nach einem Tipp"
+          ],
+          "smallIconUri": "file://assets/images/radio-tower-108.png",
+          "largeIconUri": "file://assets/images/radio-tower-512.png",
+          "keywords": [
+            "Sprachspiel",
+            "Abenteuer",
+            "Rätsel",
+            "Funk"
+          ]
+        }
+      },
+      "isAvailableWorldwide": false,
+      "distributionCountries": [
+        "US",
+        "DE"
+      ],
+      "category": "GAMES",
+      "testingInstructions": "en-US: Open Bridge Warning. Say listen to the radio, go west, and pick up the crank. Say hint and repeat. Stop, reopen and check inventory. de-DE: Öffne Bus retten. Sag höre das Funkgerät, geh nach Westen und nimm die Kurbel. Sag Tipp und Wiederholen. Beende, öffne erneut und frag nach deinem Inventar."
+    },
+    "apis": {
+      "custom": {
+        "interfaces": []
+      }
+    },
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "usesPersonalInfo": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "containsAds": false
+    }
+  }
+}

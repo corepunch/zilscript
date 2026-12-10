@@ -1191,6 +1191,25 @@ function TAKE_OUTPUT()
 	return io_flush()
 end
 
+local function output_cue(kind, value, style)
+	if type(_G.outputCue) == "function" then
+		_G.outputCue(kind, #table.concat(output_buffer), value, style)
+	end
+end
+
+-- Audio hosts can voice the dialogue differently. The parser still prints it.
+function STORY_SPEECH(style, text)
+	if type(style) == "number" then style = mem:string(style) end
+	if type(text) == "number" then text = mem:string(text) end
+	output_cue("speech", #text, style)
+	io_write(text)
+end
+
+function STORY_SOUND(name)
+	if type(name) == "number" then name = mem:string(name) end
+	output_cue("sound", name)
+end
+
 local function is_control_signal(signal, kind)
 	if kind then
 		return signal == ZIL_CONTROL_SIGNALS[kind]

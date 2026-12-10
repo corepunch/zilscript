@@ -1,0 +1,41 @@
+listen to the radio
+west
+take the crank
+north
+east
+north
+listen to the receiver
+east
+south
+south
+east
+north
+take the rope
+east
+take the fuse
+south
+down
+south
+west
+turn the socket
+put the crank in the socket
+turn the crank
+north
+west
+take the coil
+up
+west
+east
+fit the fuse in the panel
+east
+fit the coil in the socket
+north
+push the plank
+south
+east
+tie the rope to the antenna
+pull the rope
+west
+west
+talk to Mina
+press the microphone

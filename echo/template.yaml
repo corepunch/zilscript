@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Adventure Arena Alexa development skill
+Parameters:
+  AlexaSkillId:
+    Type: String
+    Default: ''
+    AllowedPattern: '^(amzn1\.ask\.skill\.[0-9a-f-]+)?$'
+Conditions:
+  AlexaLinked: !Not [!Equals [!Ref AlexaSkillId, '']]
+Resources:
+  Saves:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: player
+          AttributeType: S
+      KeySchema:
+        - AttributeName: player
+          KeyType: HASH
+  AdventureArena:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: nodejs24.x
+      Handler: index.handler
+      CodeUri: build/lambda/
+      # Lambda allocates CPU with memory. ZIL compilation needs a full vCPU.
+      MemorySize: 2048
+      Timeout: 7
+      Environment:
+        Variables:
+          ALEXA_SKILL_ID: !Ref AlexaSkillId
+          SAVES_TABLE: !Ref Saves
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+              Resource: !GetAtt Saves.Arn
+  AlexaInvoke:
+    Type: AWS::Lambda::Permission
+    Condition: AlexaLinked
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !Ref AdventureArena
+      Principal: alexa-appkit.amazon.com
+      EventSourceToken: !Ref AlexaSkillId
+Outputs:
+  SkillEndpoint:
+    Value: !GetAtt AdventureArena.Arn

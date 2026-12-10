@@ -1,0 +1,517 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "bus retten",
+      "intents": [
+        {
+          "name": "ContinueIntent",
+          "samples": [
+            "weiter",
+            "weiterspielen",
+            "spiel weiter",
+            "mit meiner geschichte weitermachen"
+          ]
+        },
+        {
+          "name": "RestartIntent",
+          "samples": [
+            "von vorne",
+            "noch mal von vorne",
+            "neu anfangen",
+            "starte die geschichte neu"
+          ]
+        },
+        {
+          "name": "LookIntent",
+          "samples": [
+            "schau dich um",
+            "sieh dich um",
+            "wo bin ich",
+            "was sehe ich"
+          ]
+        },
+        {
+          "name": "InventoryIntent",
+          "samples": [
+            "inventar",
+            "was habe ich dabei",
+            "was trage ich bei mir",
+            "was habe ich eingesammelt"
+          ]
+        },
+        {
+          "name": "MoveIntent",
+          "slots": [
+            {
+              "name": "direction",
+              "type": "Direction"
+            }
+          ],
+          "samples": [
+            "geh nach {direction}",
+            "gehe nach {direction}",
+            "geh {direction}",
+            "nach {direction}",
+            "{direction}"
+          ]
+        },
+        {
+          "name": "ClimbUpIntent",
+          "samples": [
+            "steig die leiter hinauf",
+            "kletter die leiter rauf",
+            "die leiter hinauf",
+            "geh die leiter hoch"
+          ]
+        },
+        {
+          "name": "ClimbDownIntent",
+          "samples": [
+            "steig die leiter hinunter",
+            "kletter die leiter runter",
+            "die leiter hinunter",
+            "geh die leiter runter"
+          ]
+        },
+        {
+          "name": "DestinationIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "geh ins {target}",
+            "geh in den {target}",
+            "geh in die {target}",
+            "geh in das {target}",
+            "geh zum {target}",
+            "geh zur {target}",
+            "geh zu {target}",
+            "gehe zum {target}",
+            "gehe zur {target}",
+            "gehe ins {target}",
+            "bring mich zu {target}",
+            "bring mich zum {target}",
+            "bring mich zur {target}"
+          ]
+        },
+        {
+          "name": "CommandIntent",
+          "slots": [
+            {
+              "name": "command",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "versuche {command}",
+            "mein befehl ist {command}"
+          ]
+        },
+        {
+          "name": "ExamineIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "untersuche {target}",
+            "betrachte {target}",
+            "schau dir {target} an"
+          ]
+        },
+        {
+          "name": "TakeIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "nimm {target}",
+            "hebe {target} auf",
+            "steck {target} ein",
+            "sammle {target} ein",
+            "heb {target} auf",
+            "heb {target}"
+          ]
+        },
+        {
+          "name": "OpenIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "öffne {target}",
+            "mach {target} auf"
+          ]
+        },
+        {
+          "name": "ReadIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "lies {target}",
+            "lese {target}",
+            "was steht auf {target}",
+            "was steht auf der {target}"
+          ]
+        },
+        {
+          "name": "AMAZON.CancelIntent"
+        },
+        {
+          "name": "AMAZON.FallbackIntent"
+        },
+        {
+          "name": "AMAZON.HelpIntent"
+        },
+        {
+          "name": "AMAZON.NoIntent"
+        },
+        {
+          "name": "AMAZON.RepeatIntent"
+        },
+        {
+          "name": "AMAZON.StopIntent"
+        },
+        {
+          "name": "AMAZON.YesIntent"
+        },
+        {
+          "name": "HintIntent",
+          "samples": [
+            "tipp",
+            "ein tipp",
+            "gib mir einen tipp",
+            "einen tipp",
+            "hinweis",
+            "kann ich einen tipp haben"
+          ]
+        },
+        {
+          "name": "HintCommandIntent",
+          "samples": [
+            "welchen befehl soll ich sagen",
+            "was soll ich sagen",
+            "wie lautet der genaue befehl",
+            "sag mir den befehl"
+          ]
+        },
+        {
+          "name": "HintActionIntent",
+          "samples": [
+            "was mache ich damit",
+            "was soll ich damit machen",
+            "wie benutze ich das",
+            "wie mache ich das",
+            "gib mir einen genaueren tipp",
+            "erklär den tipp genauer",
+            "was mache ich mit {target}",
+            "was soll ich mit {target} machen",
+            "wie benutze ich {target}"
+          ],
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ]
+        },
+        {
+          "name": "HintLocationIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "wo finde ich {target}",
+            "wo kann ich {target} finden",
+            "wo ist {target}",
+            "wo soll ich suchen",
+            "wo muss ich suchen"
+          ]
+        },
+        {
+          "name": "BroadcastIntent",
+          "samples": [
+            "sende",
+            "warne den fahrer",
+            "sprich ins mikrofon",
+            "sprich in das mikrofon",
+            "sende die warnung"
+          ]
+        },
+        {
+          "name": "ListenIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "höre {target}",
+            "hör {target}",
+            "lausche {target}",
+            "ich hör mal am {target}",
+            "ich höre mal am {target}",
+            "lausche am {target}",
+            "hör am {target}"
+          ]
+        },
+        {
+          "name": "TurnIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "drehe {target}",
+            "dreh {target}"
+          ]
+        },
+        {
+          "name": "PullIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "ziehe {target}",
+            "zieh am {target}",
+            "ziehe am {target}",
+            "zieh {target}"
+          ]
+        },
+        {
+          "name": "PushIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "drücke {target}",
+            "drück {target}"
+          ]
+        },
+        {
+          "name": "TieIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "binde {target}"
+          ]
+        },
+        {
+          "name": "PutIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "stecke {target}",
+            "setz {target}",
+            "setze {target}",
+            "steck {target}",
+            "setz {target} ein"
+          ]
+        },
+        {
+          "name": "UseIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "benutze {target}",
+            "verwende {target}"
+          ]
+        },
+        {
+          "name": "TalkIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "sprich mit {target}",
+            "rede mit {target}"
+          ]
+        },
+        {
+          "name": "ProgressIntent",
+          "samples": [
+            "was fehlt noch",
+            "was ist noch zu tun",
+            "fortschritt"
+          ]
+        },
+        {
+          "name": "WaveIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "schwenke {target}",
+            "schwenk {target}"
+          ]
+        },
+        {
+          "name": "WearIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "trage {target}"
+          ]
+        },
+        {
+          "name": "ShowIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "zeige {target}",
+            "zeig {target}"
+          ]
+        },
+        {
+          "name": "SwitchIntent",
+          "slots": [
+            {
+              "name": "target",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "schalte {target}",
+            "schalt {target}"
+          ]
+        }
+      ],
+      "types": [
+        {
+          "name": "Direction",
+          "values": [
+            {
+              "name": {
+                "value": "norden"
+              }
+            },
+            {
+              "name": {
+                "value": "nordosten"
+              }
+            },
+            {
+              "name": {
+                "value": "osten"
+              }
+            },
+            {
+              "name": {
+                "value": "südosten"
+              }
+            },
+            {
+              "name": {
+                "value": "süden"
+              }
+            },
+            {
+              "name": {
+                "value": "südwesten"
+              }
+            },
+            {
+              "name": {
+                "value": "westen"
+              }
+            },
+            {
+              "name": {
+                "value": "nordwesten"
+              }
+            },
+            {
+              "name": {
+                "value": "hinauf",
+                "synonyms": [
+                  "hoch",
+                  "nach oben",
+                  "oben"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "hinab",
+                "synonyms": [
+                  "runter",
+                  "nach unten",
+                  "unten"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "hinein",
+                "synonyms": [
+                  "rein"
+                ]
+              }
+            },
+            {
+              "name": {
+                "value": "hinaus",
+                "synonyms": [
+                  "raus"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

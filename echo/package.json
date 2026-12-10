@@ -1,0 +1,17 @@
+{
+  "name": "zilscript-echo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1187.0",
+    "ask-sdk-core": "2.14.0",
+    "wasmoon": "1.16.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
