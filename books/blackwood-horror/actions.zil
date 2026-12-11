@@ -103,7 +103,7 @@ searched, as Zork I hides the grating under the leaves."
                   <TELL " The heavy door north stands open on darkness.">)
                  (T
                   <TELL " Chains hold the door north shut.">)>
-           <TELL " The entrance hall is back to the west. A narrow visiting passage opens east." CR>)>>
+           <TELL " The entrance hall is back to the west." CR>)>>
 
 <ROUTINE BASEMENT-CORRIDOR-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -157,7 +157,7 @@ player never stands in the dark."
                   <TELL " Meltwater runs down the medicine cabinet.">)
                  (T
                   <TELL " Frost seals the medicine cabinet.">)>
-           <TELL " The linen landing is east, and the flooded chamber is west." CR>)>>
+           <TELL " The flooded chamber is west." CR>)>>
 
 <ROUTINE FLOODING-CHAMBER-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -168,20 +168,6 @@ player never stands in the dark."
                   <TELL " Rust seals the metal door east.">)>
            <TELL " The passage narrows north. The corridor is south." CR>)>>
 
-<ROUTINE OVERGROWN-GARDEN-FCN (RARG)
-    <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "A dead oak stands above waist-high weeds.">
-           <COND (<IN? ,PATIENT-189 ,OVERGROWN-GARDEN>
-                  <TELL " Patient 189 stands among the dead roses.">)>
-           <TELL " A faint path runs north to the chapel.">
-           <COND (,CHAPEL-UNLOCKED
-                  <TELL " Its oak door stands open.">)
-                 (T
-                  <TELL " Its oak door is locked.">)>
-           <COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT>
-                  <TELL " An open shutter leads east into the testimony room.">)
-                 (T <TELL " A shutter blocks the way east.">)>
-           <TELL " The cafeteria is south, the rain porch west. Steps beside a sundial go down." CR>)>>
 
 <ROUTINE OAK-DESK-DESC-F (RARG)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
@@ -196,7 +182,7 @@ player never stands in the dark."
                  (T <TELL " Above it, the portrait hangs swung aside on its hinge, showing ">
                     <COND (<FSET? ,WALL-SAFE ,OPENBIT> <TELL "an open">) (T <TELL "a">)>
                     <TELL " wall safe hidden behind it.">)>
-           <TELL " A felt-lined door leads west into the administrative wing." CR>)>>
+           <TELL " A felt-lined door leads west to the observation deck, and stairs lead north to the staff quarters." CR>)>>
 
 ; === ACTION HANDLERS ===
 
@@ -231,9 +217,7 @@ player never stands in the dark."
 
 <ROUTINE CHILD-DRAWING-F ()
          <COND (<VERB? EXAMINE READ>
-                <TELL "A child's crayon drawing is pinned to the bedframe: a yellow sun above a stick figure with outstretched arms, and the word “HOME” pressed so hard into the paper that the crayon tore through in places." CR>
-                <COND (,BH-VISIT-HEARD
-                       <TELL "The stick figure's palms are flat. You recognize the way they would rest on the pine sill while someone waited on the other side." CR>)>
+                <TELL “A child's crayon drawing is pinned to the bedframe: a yellow sun above a stick figure with outstretched arms, and the word “HOME” pressed so hard into the paper that the crayon tore through in places.” CR>
                 <RTRUE>)
                (<VERB? TAKE MOVE>
                 <TELL "The brittle paper would crumble if you tried to remove it from the rusted pin." CR>
@@ -881,14 +865,6 @@ ajar, so examining it swings the door wide, as opening it does."
           (<VERB? RUB>
            <TELL "The pages are ruled in neat columns, pressed hard enough to dent." CR>)>>
 
-<ROUTINE SCATTERED-PAPERS-F ()
-         <COND (<VERB? EXAMINE READ SEARCH>
-                <TELL "You sort through the papers. Most are mundane: supply orders, staff schedules, building maintenance. One memo catches your eye: “All staff reminded - Subject 189 is NOT to be released under any circumstances. Chapel is OFF LIMITS.”" CR>
-                <RTRUE>)
-          (<VERB? SMELL>
-           <TELL "Damp paper and old ink." CR>)
-          (<VERB? KICK>
-           <TELL "The papers lift and settle again with a wet slap." CR>)>>
 
 <ROUTINE MASSIVE-DESK-F ()
          <COND (<VERB? EXAMINE LOOK-INSIDE>
@@ -1072,56 +1048,6 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
           (<VERB? RUB>
            <TELL "The surface is cracked into tiny squares. Someone has rubbed one face in the back row nearly away." CR>)>>
 
-<ROUTINE COUNTER-F ()
-         <COND (<VERB? EXAMINE LOOK-INSIDE READ>
-                <TELL "The serving counter is thick with dust. Old menus are still posted on the wall: “Monday - Mystery Meat”.">
-                <COND (<IN? ,BELL ,SERVING-COUNTER> <TELL " A bell for summoning kitchen staff sits on the counter.">)>
-                <CRLF>
-                <RTRUE>)
-          (<VERB? RUB>
-           <TELL "Your finger leaves a track in the dust. Underneath, the counter is scored with knife marks." CR>)
-          (<VERB? LOOK-UNDER>
-           <TELL "Under the counter, a stack of tin plates and a dead rat." CR>)
-          (<VERB? SMELL>
-           <TELL "Old grease and dust." CR>)
-          (<VERB? KNOCK>
-           <TELL "The counter booms. In the empty kitchen behind it, something rolls a little way and stops." CR>)>>
-
-<ROUTINE BELL-F ()
-         <COND (<VERB? RING PUSH>
-                <TELL "You ring the bell. The tinny sound carries through the empty rooms. No one comes." CR>
-                <RTRUE>)
-               (<VERB? EXAMINE>
-                <TELL "Years of thumbs have polished the small button bright. A little hammer waits under " THE ,DETAIL-BRASS-DOME ,PERIOD>
-                <RTRUE>)
-               (<VERB? LISTEN>
-                <TELL "The bell makes a clear ringing sound when struck." CR>
-                <RTRUE>)
-               (<VERB? SHAKE>
-                <TELL "You shake the bell. It rings with a cheerful tone that seems out of place in this dead building." CR>
-                <RTRUE>)
-          (<VERB? RUB>
-           <TELL "The brass is cold and greenish, except for the button, worn bright." CR>)>>
-
-<ROUTINE DEAD-GARDEN-F ()
-         <COND (<VERB? EXAMINE SEARCH>
-                <TELL "The dead roses still cling to their stems. Fallen petals hang from the thorns like scraps of brown paper. Among the weeds, you can see broken stone benches and a crumbling fountain." CR>
-                <RTRUE>)
-               (<AND <VERB? DIG>
-                     <IN? ,COAL-SHOVEL ,WINNER>>
-                <TELL "You dig into the dead earth with the shovel. The soil is dry and lifeless. After a few moments, you give up—nothing but rocks and roots here." CR>
-                <RTRUE>)
-               (<AND <VERB? DIG>
-                     <NOT <IN? ,COAL-SHOVEL ,WINNER>>>
-                <TELL "You'd need a shovel or similar tool to dig here." CR>
-                <RTRUE>)
-               (<VERB? SMELL>
-                <TELL "The garden smells of decay and rot, with an underlying odor of something else—something chemical and wrong." CR>
-                <RTRUE>)
-          (<VERB? RUB>
-           <TELL "A thorn pricks your thumb. One bead of blood, very red against all that grey." CR>)
-          (<VERB? TAKE>
-           <TELL "The rose crumbles to brown dust in your fingers." CR>)>>
 
 <ROUTINE CHAPEL-DOOR-F ()
          <COND (<VERB? THROUGH> <DO-WALK ,P?NORTH> <RTRUE>)
@@ -1163,8 +1089,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
 <ROUTINE BLACKWOOD-AT-HAND? (OBJ)
     <AND <HELD? .OBJ> <ACCESSIBLE? .OBJ>>>
 
-<ROUTINE PATIENT-189-RESOLUTION-F ("AUX" (PROOF <AND ,BLACKWOOD-STATEMENT-SHOWN
-                                                    <BLACKWOOD-AT-HAND? ,BLACKWOOD-WITNESS-STATEMENT>>))
+<ROUTINE PATIENT-189-RESOLUTION-F ()
     <COND (<NOT <IN? ,PATIENT-189 ,CHAPEL>>
            <TELL "Patient 189 drifts back a pace for each one you take, always toward the chapel door. Whatever is to be done will be done at the altar." CR>
            <RTRUE>)
@@ -1173,22 +1098,14 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
                 <BLACKWOOD-AT-HAND? ,SYRINGE>>
            <TELL "You hold out the relic. Patient 189 stills completely. You draw the serum into the syringe and step forward—every instinct screaming—and inject it." CR>
            <TELL "The green light in its eyes gutters. Patient 189 shudders, mouth opening in a soundless cry. The green flames around the chapel gutter and die." CR>
-           <TELL "Then it speaks, in a voice like someone remembering how: “I remember... who I was.”" CR>
-           <COND (.PROOF
-                  <TELL "It puts a finger on the line in Vale's statement where you asked to go home. The two of you remember it together: waiting in this room for a witness who was locked out. You take its hand. It folds into your shadow, and for the first time since 1947 you are whole." CR>)
-                 (<G? ,PATIENT-LORE 4>
+           <TELL “Then it speaks, in a voice like someone remembering how: “I remember... who I was.”” CR>
+           <COND (<G? ,PATIENT-LORE 4>
                   <TELL "It looks into you, and the missing years return—not as a story you learned, but as your own memory: the straps, Mordecai's voice, the name Patient 189 replacing yours. The figure is not your double. It is the pain they cut away from you and locked here. When you take its hand, it folds into your shadow, and for the first time since 1947 you are whole." CR>)
                  (<G? ,PATIENT-LORE 2>
                   <TELL "It looks at you with recognition—not as a stranger, but as someone who understands what it endured. It crumbles to ash." CR>)
                  (T
                   <TELL "Its eyes pass over you without recognition. You freed it, but it never knew you. It crumbles to ash." CR>)>
            <TELL "The candles go out. In the silence, you hear your own breathing where the voice used to be. The air suddenly smells like rain and grass—ordinary, living air. You're free." CR>
-           <COND (.PROOF
-                  <TELL "At the gates, you unfold Vale's statement. Below her signature you write the name you remember, and beneath it, what they did after you said no. This time there will be a copy outside Blackwood." CR>)>
-           <COND (,BH-PUBLIC
-                  <TELL "You leave the copy in the night shelter, beside the other names, where the first person down the road will see it. The departure record and the film disagree with Mordecai in ways he cannot explain away. Someone has to answer for the people besides you." CR>)>
-           <COND (,BH-VISIT-HEARD
-                  <TELL "On your way out you put a palm on the sill, flat the way the child drew it. There is no answer. You keep it there for the length of a held door." CR>)>
            <SETG GAME-WON T>
            <SETG PATIENT-STATE 3>
            <SCORE-UPD 5> ;"rooms 43 + things 20 + this = SCORE-MAX"
@@ -1221,12 +1138,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
-    <COND (<AND <NOT ,BLACKWOOD-STATEMENT-SHOWN>
-                <EQUAL? ,HERE ,RECORDS-ANNEX ,INTAKE-OFFICE ,INDEX-ROOM ,READING-ROOM
-                    ,LINEN-LANDING ,SERVICE-SWITCHROOM ,CABLE-GALLERY ,LISTENING-ROOM
-                    ,NIGHT-OFFICE ,TESTIMONY-ROOM>>
-           <BLACKWOOD-INVESTIGATION-HINT>)
-          (<NOT ,CHAINS-CUT-FLAG>
+    <COND (<NOT ,CHAINS-CUT-FLAG>
            <SHOW-HINT 1
               "The chained morgue door is meant to be opened."
               "The operating theater contains a cutting instrument."
@@ -1256,8 +1168,6 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
               "Examine the wooden box beneath it."
               "The scalpel can pry the rusted clasp apart."
               "OPEN BOX">)
-          (<AND ,BLACKWOOD-TRANSFER-READ <NOT ,BLACKWOOD-STATEMENT-SHOWN>>
-           <BLACKWOOD-INVESTIGATION-HINT>)
           (<NOT ,GAME-WON>
            <SHOW-HINT 6
               "Three objects connect Mordecai's experiment to Patient 189."
@@ -1345,17 +1255,9 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
 <ROUTINE V-LISTEN-AROUND ()
     <COND (,GAME-WON
            <TELL "For the first time, the building is quiet: no whispers, no footsteps, only wind moving through broken glass." CR>)
-          (<EQUAL? ,HERE ,BH-BOUNDARY-BELL>
-           <PERFORM ,V?LISTEN ,BH-BOUNDARY-BELL-PROP>)
-          (<EQUAL? ,HERE ,BH-VISIT-SILL>
-           <PERFORM ,V?LISTEN ,BH-VISIT-PINE>)
-          (<EQUAL? ,HERE ,BH-VISIT-BENCH>
-           <PERFORM ,V?LISTEN ,BH-VISIT-SEAT>)
-          (<EQUAL? ,HERE ,BH-VISIT-HINGE>
-           <PERFORM ,V?LISTEN ,BH-VISIT-LEAF>)
           (<EQUAL? ,HERE ,BOILER-ROOM>
            <TELL "Water ticks in the pipes and coal shifts softly in the bin." CR>)
-          (<EQUAL? ,HERE ,OVERGROWN-GARDEN ,SANITARIUM-GATE>
+          (<EQUAL? ,HERE ,SANITARIUM-GATE>
            <TELL "The crows make no sound. Far off, branches scrape against stone." CR>)
           (T
            <TELL "Beyond your breathing, the sanitarium answers with a distant creak and something that might be a footstep." CR>)>
@@ -1384,14 +1286,14 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
 <ROUTINE CHAPEL-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
            <COND (,GAME-WON
-                  <TELL "The candles are dark and the altar bare. Gray light falls across the pews. The garden is south." CR>)
+                  <TELL "The candles are dark and the altar bare. Gray light falls across the pews. The staff quarters are south." CR>)
                  (<AND <IN? ,WOODEN-BOX ,CHAPEL> <FSET? ,WOODEN-BOX ,OPENBIT> <FSET? ,WOODEN-BOX ,NDESCBIT>>
                   <TELL "Green candles burn around the altar. An open box sits at its foot">
                   <COND (<IN? ,PATIENT-189 ,CHAPEL>
                          <SETG PATIENT-STATE 1>
                          <TELL ", beneath a motionless figure.">)
                         (T <TELL ", and the place before it stands empty.">)>
-                  <TELL " The garden is back outside to the south." CR>)
+                  <TELL " The staff quarters are back to the south." CR>)
                  (T
                   <TELL "Green candlelight makes your hands look dead. Rotten pews face a stone altar." CR>
                   <COND (<NOT <IN? ,PATIENT-189 ,CHAPEL>>
@@ -1401,7 +1303,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
                          <TELL "Something is standing at the altar, perfectly still.">)
                         (T
                          <TELL "A figure stands motionless at the altar, its eyes glowing faintly as they follow you.">)>
-                  <TELL " The garden is back outside to the south." CR>)>
+                  <TELL " The staff quarters are back to the south." CR>)>
            <RTRUE>)>>
 
 <ROUTINE TOPIC-CHAPEL-F ()
@@ -1536,9 +1438,7 @@ lost name."
                 <V-INJECT>
                 <RTRUE>)
                (<VERB? GREET-OBJECT>
-                <COND (,BH-VISIT-HEARD
-                       <TELL "You show your open hand. Patient 189 holds up its palm at the same height. Neither of you closes the distance." CR>)
-                      (T <TELL "You raise a hand. Patient 189 inclines its head, waiting for words you do not yet have." CR>)>
+                <TELL "You raise a hand. Patient 189 inclines its head, waiting for words you do not yet have." CR>
                 <RTRUE>)
                (<VERB? EXAMINE>
                 <TELL "PATIENT 189 stands impossibly still. Its skin is pale as death, its eyes glowing faintly green.">
@@ -1613,9 +1513,7 @@ lost name."
                 <TELL "You reach toward Patient 189, but stop yourself. The air around it feels wrong—cold and electric." CR>
                 <RTRUE>)
                (<VERB? GIVE SHOW>
-                <COND (<AND <VERB? SHOW> <EQUAL? ,PRSO ,BLACKWOOD-WITNESS-STATEMENT>>
-                       <BLACKWOOD-SHOW-STATEMENT>)
-                      (<EQUAL? ,PRSO ,ANCIENT-RELIC>
+                <COND (<EQUAL? ,PRSO ,ANCIENT-RELIC>
                        <PATIENT-189-RESOLUTION-F>)
                       (T
                        <TELL "Patient 189 shows no interest in that. It simply watches you with those glowing eyes." CR>
@@ -1873,10 +1771,10 @@ lost name."
 <ROUTINE CORRIDOR-DOOR-F ()
          <COND (<VERB? THROUGH> <DO-WALK ,P?NORTH> <RTRUE>)
           (<VERB? EXAMINE>
-                <TELL "A heavy wooden door leading to the administrative wing. It hangs open, as if someone left in a hurry." CR>
+                <TELL "A heavy wooden door leading to the director's office. It hangs open, as if someone left in a hurry." CR>
                 <RTRUE>)
                (<VERB? OPEN>
-                <TELL "The door is already open. The administrative wing lies to the north." CR>
+                <TELL "The door is already open. The director's office lies to the north." CR>
                 <RTRUE>)
                (<VERB? CLOSE>
                 <TELL "The warped door will not fit its frame. It remains open." CR>
@@ -1895,22 +1793,6 @@ lost name."
                (<VERB? CLOSE>
                 <TELL "The warped door will not fit its frame. It remains open." CR>
                 <RTRUE>)>>
-
-<ROUTINE GARDEN-DOOR-F ()
-         <COND (<VERB? THROUGH> <DO-WALK ,P?NORTH> <RTRUE>)
-          (<VERB? EXAMINE>
-                <TELL "A wooden door with a cracked window pane. Through it you can see the overgrown garden beyond." CR>
-                <RTRUE>)
-               (<VERB? OPEN>
-                <TELL "The door swings open. The garden lies to the north." CR>
-                <RTRUE>)
-               (<VERB? CLOSE>
-                <TELL "The warped door will not fit its frame. It remains open." CR>
-                <RTRUE>)
-          (<VERB? KNOCK>
-           <TELL "The cracked pane buzzes in its frame." CR>)
-          (<VERB? LOOK-INSIDE>
-           <TELL "Through the cracked pane, the dead garden lies grey in the dark." CR>)>>
 
 <ROUTINE ESCAPE-DOOR-F ()
          <COND (<VERB? THROUGH> <DO-WALK ,P?EAST> <RTRUE>)
@@ -1956,16 +1838,6 @@ lost name."
           (<VERB? LOOK-UNDER>
            <TELL "Under the lowest tier there is only dust and darkness." CR>)>>
 
-<ROUTINE GARDEN-BENCHES-F ()
-    <COND (<VERB? EXAMINE>
-           <TELL "Broken stone benches, half-consumed by ivy and moss, stand around a crumbling fountain choked with dead leaves. Whatever respite this garden once offered ended decades ago." CR>)
-          (<VERB? CLIMB-ON>
-           <TELL "You perch on the least broken bench. The cold of the stone comes straight through your clothes, and you stand again." CR>)
-          (<VERB? RUB>
-           <TELL "The stone is cold and furred with moss." CR>)
-          (<VERB? LOOK-UNDER>
-           <TELL "Under the nearest bench, ivy has grown over a broken teacup." CR>)>>
-
 ; === LOCAL-GLOBALS ACTION HANDLERS ===
 
 <ROUTINE SANITARIUM-BUILDING-F ()
@@ -1978,7 +1850,7 @@ lost name."
           (<VERB? THROUGH>
            <COND (<EQUAL? ,HERE ,SANITARIUM-GATE> <DO-WALK ,P?NORTH>)
                  (<EQUAL? ,HERE ,SANITARIUM-ENTRANCE> <TELL "You are already inside. The operating theater is north through the sagging door." CR>)
-                 (T <TELL "There is no entrance on this side. The cafeteria is back to the south." CR>)>
+                 (T <TELL "There is no entrance on this side. The gates are to the south." CR>)>
            <RTRUE>)
           (<VERB? LISTEN>
            <TELL "Nothing moves behind the windows. Then, very faintly, somewhere deep inside, a door closes." CR>)
@@ -2152,19 +2024,7 @@ lost name."
                   <COND (<IN? ,PATIENT-189 ,HERE>
                          <TELL "Patient 189's gaze sharpens. Something you uncovered elsewhere has reached it; recognition flickers behind the green light." CR>
                          <SET SPOKE T>)>)>
-           <COND (<AND <IN? ,PATIENT-189 ,CHAPEL>
-                       <EQUAL? ,HERE ,OVERGROWN-GARDEN>>
-                  <MOVE ,PATIENT-189 ,OVERGROWN-GARDEN>
-                  <TELL "Bare feet whisper over stone behind you. Patient 189 has followed you into the garden." CR>
-                  <SET SPOKE T>)
-                 (<AND <IN? ,PATIENT-189 ,OVERGROWN-GARDEN>
-                       <EQUAL? ,HERE ,CHAPEL>>
-                  <MOVE ,PATIENT-189 ,CHAPEL>
-                  <TELL "Patient 189 glides past you and resumes its place before the altar." CR>
-                  <SET SPOKE T>)
-                 (<AND <IN? ,PATIENT-189 ,OVERGROWN-GARDEN>
-                       <NOT <EQUAL? ,HERE ,OVERGROWN-GARDEN ,CHAPEL>>>
-                  <MOVE ,PATIENT-189 ,CHAPEL>)>)>
+)>
     .SPOKE>
 
 ; === SCORING ===
@@ -2224,9 +2084,6 @@ test of whether the points were given; the VALUE, zeroed, is."
 <ROUTINE CROSS-LINING-F ()
     <COND (<VERB? EXAMINE>
            <COND (<IN? ,ANCIENT-RELIC ,WOODEN-BOX> <TELL "A fringe of green velvet curls up over the tips of the cross. It has lain in exactly that position for a long time." CR>) (T <TELL "Deep in the hollow the velvet is still green. All around it, the exposed cloth has faded to grey." CR>)>)>>
-
-<ROUTINE DETAIL-MEMO-F ()
-    <COND (<VERB? READ> <TELL "All staff reminded - Subject 189 is NOT to be released under any circumstances. Chapel is OFF LIMITS." CR>)>>
 
 <ROUTINE DETAIL-NAMEPLATE-F ()
     <COND (<VERB? READ> <TELL "Dr. Heinrich Mordecai - Director 1935-1952." CR>)>>
@@ -2403,40 +2260,11 @@ test of whether the points were given; the VALUE, zeroed, is."
           (<VERB? RUB>
            <TELL "The wool is dry and soft, the only dry thing you have touched in this building." CR>)>>
 
-<ROUTINE CAFETERIA-FURNITURE-F ()
-    <COND (<VERB? EXAMINE>
-           <TELL "Wooden chairs stand upside down on the long tables, their legs in the air, waiting for a floor to be mopped." CR>)
-          (<VERB? TAKE MOVE PUSH>
-           <TELL "You lift one chair down. It is so quiet afterward that you put it back exactly as it was." CR>)
-          (<VERB? LOOK-UNDER>
-           <TELL "Under the tables there is only dust and one glass marble, which you leave where it lies." CR>)>>
-
-<ROUTINE GARDEN-PATH-F ()
-    <COND (<VERB? EXAMINE FOLLOW>
-           <TELL "Flat stones, mostly buried in weeds, run in a crooked line toward the chapel to the north. The weeds along it have been pressed down, as if someone walks it often." CR>)
-          (<VERB? SEARCH LOOK-UNDER>
-           <TELL "Between the stones you find only weeds and wet earth, and one print of a bare foot, narrow and long." CR>)>>
-
-<ROUTINE CHAPEL-EXTERIOR-F ()
-    <COND (<VERB? EXAMINE>
-           <TELL "A small chapel of grey stone, with a slate roof and one narrow window. The window glows faintly green from inside.">
-           <COND (,CHAPEL-UNLOCKED <TELL " Its door stands open." CR>)
-                 (T <TELL " Its oak door is locked." CR>)>)
-          (<VERB? LISTEN>
-           <TELL "From the chapel comes nothing at all. Even the wind seems to go around it." CR>)
-          (<VERB? THROUGH>
-           <DO-WALK ,P?NORTH>)>>
-
 ;"Investigation and witness actions."
 <GLOBAL BLACKWOOD-TRANSFER-READ <>>
 <GLOBAL BLACKWOOD-ASH-IDENTIFIED <>>
 <GLOBAL BLACKWOOD-RETURN-KNOWN <>>
 <GLOBAL BLACKWOOD-ORDER-READ <>>
-<GLOBAL BLACKWOOD-RETURN-SET <>>
-<GLOBAL BLACKWOOD-MONITOR-SET <>>
-<GLOBAL BLACKWOOD-REEL-HEARD <>>
-<GLOBAL BLACKWOOD-VALE-IDENTIFIED <>>
-<GLOBAL BLACKWOOD-STATEMENT-SHOWN <>>
 
 <ROUTINE BLACKWOOD-TRANSFER-F ()
 	<COND (<VERB? READ EXAMINE>
@@ -2469,7 +2297,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 <ROUTINE BLACKWOOD-RECEIPT-F ()
 	<COND (<VERB? READ EXAMINE>
 		<SETG BLACKWOOD-RETURN-KNOWN T>
-		<TELL "ASH was sent to the chapel with the witness return set to HOLD. Vale has scratched an instruction on the back: 'Switchroom beyond hydrotherapy. Turn the return selector one click back from HOLD, then open the service hatch. Follow the return line.' The seal on the receipt names Mordecai as the person who received the patient." CR>)>>
+		<TELL "The ward receipt confirms Patient 189 was sent to the chapel under alias ASH. Vale has scratched a note on the back: 'Mordecai received the patient himself at the chapel door. I witnessed the transfer. He signed for the patient as the responsible physician.' The seal bears Mordecai's name." CR>)>>
 
 <ROUTINE BLACKWOOD-BLOTTER-F ()
 	<COND (<VERB? EXAMINE SEARCH LOOK-UNDER MOVE>
@@ -2484,912 +2312,22 @@ test of whether the points were given; the VALUE, zeroed, is."
 		<SETG BLACKWOOD-ORDER-READ T>
 		<TELL "Mordecai's order calls the transfer voluntary. A second hand has corrected the carbon: 'I heard the refusal. The patient asked to leave twice. I kept a separate statement.' It is signed A. Vale, night duty. The date matches the transfer." CR>)>>
 
-<ROUTINE BLACKWOOD-SERVICE-TAG-F ()
-	<COND (<VERB? READ EXAMINE>
-		<TELL "The tag tells laundry staff to keep clear of the north switchroom. The service hatch there is tied to the return selector. Only the wing's ward receipt tells staff which setting will release it." CR>)>>
 
-<ROUTINE BLACKWOOD-SWITCHROOM-F (RARG)
-	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "This is the service switchroom. The return selector clicks slightly whenever the pipes shudder.">
-		<COND (<FSET? ,BLACKWOOD-SERVICE-HATCH ,OPENBIT> <TELL " The open service hatch leads east to the cable gallery.">)
-		      (T <TELL " A service hatch is shut in the east wall.">)>
-		<TELL " The linen landing is back south." CR>)>>
-
-<ROUTINE BLACKWOOD-SELECTOR-F ()
-	<COND (<VERB? EXAMINE>
-		<COND (,BLACKWOOD-RETURN-SET <TELL "The selector rests at RETURN. You can open " THE ,BLACKWOOD-SERVICE-HATCH ,PERIOD>)
-		      (T <TELL "The pointer is at HOLD. The positions around it have worn blank. The ward receipt would tell you where to turn it." CR>)>)
-	      (<VERB? TURN TURN-BARE MOVE PUSH>
-		<COND (,BLACKWOOD-RETURN-SET <TELL "The selector is already at RETURN." CR>)
-		      (<NOT ,BLACKWOOD-RETURN-KNOWN>
-			<TELL "It could go either way from HOLD. You stop before moving it. There should be a record of the setting on " THE ,BLACKWOOD-WARD-RECEIPT ,PERIOD>)
-		      (T
-			<SETG BLACKWOOD-RETURN-SET T>
-			<TELL "You turn it one click back from HOLD, as Vale wrote. The pointer settles above the ghost of the word RETURN. The latch in the service hatch lifts." CR>)>)>>
-
-<ROUTINE BLACKWOOD-HATCH-F ()
-	<COND (<VERB? EXAMINE>
-		<COND (<EQUAL? ,HERE ,CABLE-GALLERY> <TELL "The hatch lies flat in a recess. The service switchroom is west." CR>)
-		      (<FSET? ,BLACKWOOD-SERVICE-HATCH ,OPENBIT> <TELL "The hatch lies flat in a recess. The cable gallery is east." CR>)
-		      (,BLACKWOOD-RETURN-SET <TELL "The latch is up. The hatch will open now." CR>)
-		      (T <TELL "A linkage from the return selector holds the hatch shut." CR>)>)
-	      (<VERB? OPEN MOVE PUSH>
-		<COND (<FSET? ,BLACKWOOD-SERVICE-HATCH ,OPENBIT> <TELL CTHE ,BLACKWOOD-SERVICE-HATCH " is already open" ,PERIOD>)
-		      (<NOT ,BLACKWOOD-RETURN-SET> <TELL "The hatch will not move. Set the return selector first." CR>)
-		      (T
-			<FSET ,BLACKWOOD-SERVICE-HATCH ,OPENBIT>
-			<TELL "You fold the hatch into its recess. The cable gallery is open to the east." CR>)>)
-	      (<VERB? CLOSE>
-		<COND (<FSET? ,BLACKWOOD-SERVICE-HATCH ,OPENBIT> <TELL "A stop holds the folded hatch in its recess." CR>)
-		      (T <TELL "The hatch is already shut." CR>)>)>>
-
-<ROUTINE BLACKWOOD-JUNCTION-F ()
-	<COND (<VERB? READ EXAMINE>
-		<TELL "A warning on the junction label reads: 'Return feeds the chapel by default. For witness playback, pull the monitor lever and turn the reel in the listening room.' Someone has worn the word 'chapel' almost away with a thumbnail." CR>)>>
-
-<ROUTINE BLACKWOOD-MONITOR-F ()
-	<COND (<VERB? EXAMINE>
-		<COND (,BLACKWOOD-MONITOR-SET <TELL "The lever points to LISTENING ROOM." CR>)
-		      (T <TELL "The lever points to CHAPEL. It has a pull grip. The junction label gives the playback procedure." CR>)>)
-	      (<VERB? MOVE PUSH TURN TURN-BARE>
-		<COND (,BLACKWOOD-MONITOR-SET <TELL "The return is already feeding the listening room." CR>)
-		      (T
-			<SETG BLACKWOOD-MONITOR-SET T>
-			<TELL "The lever settles into its catch. A faint click comes from the listening room to the north." CR>)>)>>
-
-<ROUTINE BLACKWOOD-REEL-F ()
-	<COND (<VERB? EXAMINE>
-		<TELL "The witness reel is threaded. There is a crank for turning it by hand." CR>)
-	      (<VERB? LISTEN TURN TURN-BARE MOVE>
-		<COND (<NOT ,BLACKWOOD-MONITOR-SET>
-			<TELL "You hear the chapel return, a low and steady hum. The monitor lever in the cable gallery must be set for playback." CR>)
-		      (T
-			<SETG BLACKWOOD-REEL-HEARD T>
-			<TELL "A woman's voice: 'A. Vale, night duty. I asked you to listen for two sets of footsteps. One set meant it was just him. You heard two that night. I was the second.' There is a pause. 'If he takes this reel, look for my witness statement under TWO SETS in the night staff's register.'" CR>)>)>>
-
-<ROUTINE BLACKWOOD-ROSTER-F ()
-	<COND (<VERB? READ EXAMINE>
-		<SETG BLACKWOOD-VALE-IDENTIFIED T>
-		<TELL "Ada Vale had night duty on 1 November. On the following night's roster her name is struck out. No other member of the staff is listed as a witness to a chapel transfer." CR>)>>
-
-<ROUTINE BLACKWOOD-DUTY-F ()
-	<COND (<VERB? READ EXAMINE>
-		<TELL "Vale wrote: 'If I disappear from the roster, I still signed the statement. Match my correction on the carbon order against the voice on the reel. The register in the next room has a row for each phrase. I never wrote the phrases here.'" CR>)>>
-
-<ROUTINE BLACKWOOD-TESTIMONY-ROOM-F (RARG)
-	<COND (<EQUAL? .RARG ,M-LOOK>
-		<TELL "You are in the testimony room. The witness register lies open, its outer pages curled from the damp.">
-		<COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT> <TELL " An open shutter leads west to the garden.">)
-		      (T <TELL " A latched shutter closes off the garden to the west.">)>
-		<TELL " The night office is south." CR>)>>
-
-;"The garden is declared in the original dungeon, before the shutter object."
-<ROUTINE BLACKWOOD-GARDEN-PASSAGE ()
-	<COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT> ,TESTIMONY-ROOM)
-	      (T
-		<TELL "The shutter on the east side of the garden opens only from inside." CR>
-		<RFALSE>)>>
-
-<ROUTINE BLACKWOOD-REGISTER-F ()
-	<COND (<VERB? READ EXAMINE>
-		<TELL "Each row is filed under a witness's phrase. The entries list names and dates but no patient numbers. Vale's duty notebook explains how to identify the right statement." CR>)
-	      (<VERB? SEARCH LOOK-INSIDE OPEN>
-		<COND (<NOT ,BLACKWOOD-REEL-HEARD>
-			<TELL "None of the phrases means anything to you yet. A witness recording might tell you what to look for." CR>)
-		      (<NOT ,BLACKWOOD-VALE-IDENTIFIED>
-			<TELL "There are two TWO SETS entries. The shift roster in the night office would identify which Vale was on duty." CR>)
-		      (<NOT ,BLACKWOOD-ORDER-READ>
-			<TELL "You find Vale's name, but the register lists several chapel visits. The carbon order kept in the reading room would give you the date of the one she disputed." CR>)
-		      (<FSET? ,BLACKWOOD-WITNESS-STATEMENT ,INVISIBLE>
-			<FCLEAR ,BLACKWOOD-WITNESS-STATEMENT ,INVISIBLE>
-			<THIS-IS-IT ,BLACKWOOD-WITNESS-STATEMENT>
-			<TELL "You find TWO SETS, Ada Vale, 1 November. The slot looks empty until you reach all the way to the back. You draw out a folded witness statement." CR>)
-		      (T <TELL "The slot for Vale's statement is empty now." CR>)>)>>
-
-<ROUTINE BLACKWOOD-STATEMENT-F ()
-	<COND (<VERB? READ EXAMINE>
-		<TELL "Vale wrote down the patient's words: 'I said I wanted to go home. I heard you come back for me.' Below, in Vale's hand: 'If the patient ever makes it out, let them sign their own name. Let them see this first.' Her signature is still legible." CR>)>>
-
-<ROUTINE BLACKWOOD-SHOW-STATEMENT ()
-	<COND (<NOT <EQUAL? ,HERE ,CHAPEL>>
-		<TELL "Patient 189 looks past the statement toward the chapel. Try showing it at the altar, where Vale saw the patient." CR>)
-	      (,BLACKWOOD-STATEMENT-SHOWN
-		<TELL "Patient 189 keeps one finger under the words 'go home'." CR>)
-	      (T
-		<SETG BLACKWOOD-STATEMENT-SHOWN T>
-		<TELL "You show Patient 189 the witness statement. Its finger hovers over the line 'I heard you come back for me.' For the first time, it looks straight at you. 'Two sets,' it says. Then it folds the paper back into your hand." CR>)>>
-
-<ROUTINE BLACKWOOD-SHUTTER-F ()
-	<COND (<VERB? EXAMINE>
-		<COND (<EQUAL? ,HERE ,OVERGROWN-GARDEN>
-			<COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT> <TELL "The open shutter leads east into the testimony room." CR>)
-			      (T <TELL "The shutter has no latch on the garden side." CR>)>)
-		      (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT> <TELL "The shutter is propped open on the garden to the west." CR>)
-		      (T <TELL "The bottom edge is low enough to step through once you lift the latch from this side." CR>)>)
-	      (<VERB? OPEN MOVE PUSH>
-		<COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT> <TELL "The garden shutter is already open." CR>)
-		      (<EQUAL? ,HERE ,OVERGROWN-GARDEN> <TELL "The shutter opens only from inside." CR>)
-		      (T
-			<FSET ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT>
-			<TELL "You lift the latch and prop the shutter open. You can step west into the garden." CR>)>)
-	      (<VERB? CLOSE>
-		<COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT> <TELL "The crooked frame would be hard to unlatch again. You leave it propped open." CR>)
-		      (T <TELL "The shutter is already closed." CR>)>)>>
-
-<ROUTINE BLACKWOOD-INVESTIGATION-HINT ()
-	<COND (<NOT ,BLACKWOOD-TRANSFER-READ>
-		<SHOW-HINT 13 "The transfer has a trail outside the patient file."
-			"The records annex is north of reception."
-			"Start with the transfer slip." "READ TRANSFER SLIP">)
-	      (<NOT ,BLACKWOOD-ASH-IDENTIFIED>
-		<SHOW-HINT 7 "The slip bears a mark that stood in for a name."
-			"Follow the transfer record to intake in the annex."
-			"Read the ledger with the slip's date in mind." "READ ADMISSION LEDGER">)
-	      (<NOT ,BLACKWOOD-RETURN-KNOWN>
-		<SHOW-HINT 8 "The ward kept a receipt under an alias."
-			"Look in the index room east of intake."
-			"Search the cards, then read the receipt." "SEARCH CARD INDEX; READ WARD RECEIPT">)
-	      (<NOT ,BLACKWOOD-REEL-HEARD>
-		<SHOW-HINT 9 "The receipt tells you how to follow the witness return."
-			"Go east from hydrotherapy and north into the service switchroom."
-			"Set the return, open the hatch, and route playback to the listening room."
-			"TURN RETURN SELECTOR; OPEN SERVICE HATCH; EAST; PULL MONITOR LEVER; NORTH; TURN WITNESS REEL">)
-	      (<NOT ,BLACKWOOD-ORDER-READ>
-		<SHOW-HINT 10 "Vale said to compare the recording with a disputed order."
-			"Go to the reading room north of the operating theater."
-			"Lift the blotter and read the carbon underneath." "SEARCH READING BLOTTER; READ CARBON ORDER">)
-	      (<NOT ,BLACKWOOD-VALE-IDENTIFIED>
-		<SHOW-HINT 11 "The name in the recording was abbreviated."
-			"Go to the night office east of the staff quarters."
-			"The names for that night are on the roster." "READ SHIFT ROSTER">)
-	      (T
-		<SHOW-HINT 12 "The witness meant for the patient to see her account."
-			"Search the register north of the night office."
-			"Take Vale's statement to the altar before giving the dose."
-			"SEARCH WITNESS REGISTER; TAKE WITNESS STATEMENT; SHOW WITNESS STATEMENT TO PATIENT">)>>
-
-;"District mechanisms and choices."
-<GLOBAL BH-COPY <>>
-<GLOBAL BH-CORROBORATED <>>
-<GLOBAL BH-DISPATCH <>>
-<GLOBAL BH-NEGATIVE <>>
-<GLOBAL BH-PUBLIC <>>
-
-<ROUTINE BH-TICKET-LODGE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The rail has been polished where hundreds of coins would pass over it. One letter remains dark." CR> <RTRUE>)
-       (<VERB? RUB>
-        <TELL "Under the grime you make out EXIT, not ENTRY. This was where people waited to leave." CR> <RTRUE>)>>
-
-<ROUTINE BH-VEHICLE-WASH-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The sloping base of the trough ends in a seam that will lift." CR> <RTRUE>)
-       (<VERB? SEARCH>
-        <TELL "You lever the seam with a thumb. Beneath it, a stamped metal label records the transfer van as unloaded on the very night its travel sheet says loaded." CR> <RTRUE>)>>
-
-<ROUTINE BH-COVERED-WALK-PROP-F ()
- <COND (<EQUAL? ,PRSO ,BH-COVERED-WALK-PROP>
-        <COND (<VERB? EXAMINE>
-               <TELL "The hood swung forward to keep rain off the ticket checker. It can be drawn clear. The red lining is thick enough to muffle a bell." CR>)
-              (<VERB? LOOK-INSIDE LOOK-UNDER SEARCH>
-               <TELL "Nell's name is stitched inside between two little red knots" ,PERIOD>)
-              (<VERB? MOVE TAKE>
-               <COND (<HELD? ,BH-COVERED-WALK-PROP>
-                      <TELL "You've already got the hood." CR>)
-                     (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
-                      <COND (<ITAKE>
-                             <TELL "You pull the hood free. The branch taps the clapper again, faint as a spoon against a cup." CR>)>)
-                     (<IN? ,BH-COVERED-WALK-PROP ,BH-VISIT-LEAF>
-                      <COND (<ITAKE> <TELL "You draw the hood clear. The wooden heel goes straight back onto the iron." CR>)>)
-                     (<ITAKE>
-                      <TELL "The fabric comes away in one piece. It is lined in bright red and bears a sewn name: Nell. Somebody made a cheerful thing for a place no one liked." CR>)>
-               <RTRUE>)>)>>
-
-<ROUTINE BH-WAITING-SHELTER-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "One end of the front bench has been carved with a shallow cup just large enough for a walking stick." CR> <RTRUE>)
-       (<VERB? TOUCH FIDDLE RUB>
-        <TELL "The edge has been rounded and carefully sanded. The same little cup has been made in the other bench. The seats were adapted by someone who expected a patient to use them again." CR> <RTRUE>)>>
-
-<ROUTINE BH-LAMP-NICHE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The lantern has a thumb catch where fresh wick could be fed through." CR> <RTRUE>)
-       (<VERB? OPEN>
-        <TELL "A punched ticket is bent around the thumb catch. Its number is 189. Someone kept the return half instead of burning it." CR> <RTRUE>)>>
-
-<ROUTINE BH-STILE-YARD-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The counter records transfers, not admissions. Three figures have been punched in by hand." CR> <RTRUE>)
-       (<VERB? READ>
-        <TELL "The last three marks show two arrivals and no release. Another reader has scratched an arrow toward the porter's dispatch book." CR> <RTRUE>)>>
-
-<ROUTINE BH-PORTER-S-BOOTH-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The left columns are times. Next to them someone has sketched where the vans waited." CR> <RTRUE>)
-       (<VERB? READ>
-        <COND (T <SETG BH-DISPATCH T> <TELL "The porter recorded the patient at the wash until midnight. The director's copy says the van was a mile away by eleven." CR>)> <RTRUE>)>>
-
-<ROUTINE BH-STABLE-STORE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "This tag says HOLD FOR SISTER. One corner bears a triangle impressed by a tracing press." CR> <RTRUE>)
-       (<AND <VERB? TAKE> <NOT <IN? ,BH-STABLE-STORE-PROP ,WINNER>>>
-        <TELL "The tag shifts in the light. This side was worn on a jacket, rather than nailed to the lodge door." CR> <RFALSE>)>>
-
-<ROUTINE BH-BOUNDARY-BELL-DESC (CTX)
- <COND (<EQUAL? .CTX ,M-OBJDESC>
-        <TELL "Buddleia has grown into the mouth of " THE ,BH-BOUNDARY-BELL-PROP ". ">
-        <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
-               <TELL "A strip of red lining shows where the canvas hood cushions the clapper" ,PERIOD>)
-              (T <TELL "Its longest branch brushes the clapper in the wind" ,PERIOD>)>)
-       (T <RFALSE>)>>
-
-;"Our dispatcher calls the container of PRSO without an M-CONT argument.
-  The hood is still visible and removable; its folded lining is not inspectable
-  as a pocket until the player frees it."
-<ROUTINE BH-BOUNDARY-BELL-CONT ()
- <COND (<AND <EQUAL? ,PRSO ,BH-COVERED-WALK-PROP>
-             <IN? ,PRSO ,BH-BOUNDARY-BELL-PROP>
-             <VERB? LOOK-INSIDE LOOK-UNDER SEARCH>>
-        <TELL "The hood is folded tight around the clapper. Pull it free if you want to look underneath" ,PERIOD>)
-       (T <RFALSE>)>>
-
-<ROUTINE BH-BOUNDARY-BELL-PROP-F ()
- <COND (<AND <EQUAL? ,PRSI ,BH-BOUNDARY-BELL-PROP> <VERB? PUT PUT-ON>>
-        <COND (<NOT <EQUAL? ,PRSO ,BH-COVERED-WALK-PROP>>
-               <TELL "You need something soft enough to wrap around the clapper." CR>)
-              (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
-               <TELL "The hood is already wrapped around the clapper." CR>)
-              (<NOT <HELD? ,BH-COVERED-WALK-PROP>>
-               <TELL "You'll need to pick up the hood first." CR>)
-              (T <MOVE ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
-                 <TELL "You fold the hood around the clapper. The branch still moves, but the bell can't ring." CR>)>
-        <RTRUE>)
-       (<EQUAL? ,PRSO ,BH-BOUNDARY-BELL-PROP>
-        <COND (<VERB? EXAMINE>
-               <TELL "The bell hangs over the last stretch of wall. The tongue is barely clear of the budding branch. ">
-               <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
-                      <TELL "The hood is tucked between the tongue and the rim." CR>)
-                     (T <TELL "A fold of thick cloth between the tongue and the rim would keep them from touching." CR>)>)
-              (<VERB? LISTEN>
-               <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
-                      <TELL "With the bell muffled, you hear three small knocks from below the wall. Then a child's voice, too low to make out. The pause after it is long enough for someone to answer." CR>)
-                     (T <TELL "Two soft ringing strokes carry inland. You hear nothing back. Perhaps the tree has been calling with that bell for years." CR>)>)>)>>
-
-<ROUTINE BH-WOOD-PILE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The bottom block was cut from the old gatepost; a different stain appears at one edge." CR> <RTRUE>)
-       (<VERB? MOVE>
-        <TELL "You shift the block. On the cut end is a check mark and the same triangle printed on the admissions slip. It was a muster symbol, not a surname." CR> <RTRUE>)>>
-
-<ROUTINE BH-LAUNDRY-PORCH-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The peg is bent toward the passage to the sewing room." CR> <RTRUE>)
-       (<VERB? TOUCH FIDDLE RUB>
-        <TELL "It comes away in your fingers and leaves a comma of clean brass. The point that looked broken is a throat for a removable work tag." CR> <RTRUE>)>>
-
-<ROUTINE BH-DYE-ROOM-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The green deposit has formed around a dry bloom of leaves, not the ring the dye would have made." CR> <RTRUE>)
-       (<VERB? SMELL>
-        <TELL "It smells of crushed stems. Someone used a dye vat to hide a pot they had been growing." CR> <RTRUE>)>>
-
-<ROUTINE BH-SEWING-ROOM-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The wooden frame holds a strip of patient labels, each one long enough for a name." CR> <RTRUE>)
-       (<VERB? SEARCH>
-        <TELL "Under the blank tab lie two pinholes and the stencil for a new label. A strip for Patient 189 was stitched here while another name still stood beneath it." CR> <RTRUE>)>>
-
-<ROUTINE BH-PRESS-ROOM-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The press accepts a removable departure token against one nicked corner. You could mark a copy without using the original ledger." CR> <RTRUE>)
-       (<VERB? PUSH>
-        <COND (,BH-COPY <TELL "Your copy is already marked: HOLD PENDING A SECOND SIGNATURE." CR>) (<NOT <AND ,BH-DISPATCH <IN? ,BH-STABLE-STORE-PROP ,WINNER>>> <TELL "The stamp could mean several things. Find the porter’s entry and bring the departure token from the stable store." CR>) (T <SETG BH-COPY T> <TELL "The tag fits the nick in the press. A clean impression comes out. The triangle stood for hold pending a second signature, not discharged." CR>)> <RTRUE>)>>
-
-<ROUTINE BH-IRONING-BAY-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The wool side was turned out, though nothing about it would help a press." CR> <RTRUE>)
-       (<VERB? RUB>
-        <TELL "A grease mark becomes letters when rubbed: ASK VALE. A worker left instructions a letter at a time and sent the cloth to the ward." CR> <RTRUE>)>>
-
-<ROUTINE BH-REPAIR-ALCOVE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "A little bag was stitched onto the back of the cushion so it could be unpicked without ruining the seat." CR> <RTRUE>)
-       (<VERB? SEARCH>
-        <TELL "You lift the seam just far enough to see the corner of a hospital visiting pass. A second name has been written on it in a different hand." CR> <RTRUE>)>>
-
-<ROUTINE BH-SOAP-VAULT-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The mould is made of heavy iron. Its lozenge stamp is missing one point." CR> <RTRUE>)
-       (<VERB? MOVE>
-        <TELL "It lifts half an inch and the water runs. On its underside, small initials line up with the two marks in the visiting pass." CR> <RTRUE>)>>
-
-<ROUTINE BH-BUTTON-SHOP-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The button has been flattened to fit beneath a tight sleeve. It has two incised lines, like a split V." CR> <RTRUE>)
-       (<AND <VERB? TAKE> <NOT <IN? ,BH-BUTTON-SHOP-PROP ,WINNER>>>
-        <TELL "The flattened face still holds a scrap of Vale's blue thread." CR> <RFALSE>)>>
-
-<ROUTINE BH-DRYING-RIG-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "It is a copy of the release tally, made before the original was filed." CR> <RTRUE>)
-       (<VERB? READ>
-        <TELL "The original tells the complete number of people who should have gone home. The later ledger is four names short." CR> <RTRUE>)>>
-
-<ROUTINE BH-LOCKERS-LANDING-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "One corner is bent for prying. A thread from the groove runs into the crease." CR> <RTRUE>)
-       (<VERB? OPEN>
-        <TELL "The flat tin that kept the panel from closing has kept its note dry: do not burn the names, even if he asks." CR> <RTRUE>)>>
-
-<ROUTINE BH-EXAMINATION-ANNEX-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The lamp hood has a scale, but no bulb. The numbers mark distance from a face." CR> <RTRUE>)
-       (<VERB? TURN-BARE TURN SPIN>
-        <TELL "One notch illuminates a blind panel. Behind it the board bears ordinary visual-test letters, not the names heard on the treatment records." CR> <RTRUE>)>>
-
-<ROUTINE BH-HEARING-CORRIDOR-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The tube branches just before a sound trap built into the stair wall." CR> <RTRUE>)
-       (<VERB? LISTEN>
-        <TELL "The straight branch carries rain. In the echo branch, somebody taps the three measured bars of a night watchman's round." CR> <RTRUE>)>>
-
-<ROUTINE BH-LENS-ROOM-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The lens has two small stops. A pull on the fitted hood uncovers a line of primer." CR> <RTRUE>)
-       (<VERB? TURN-BARE TURN SPIN>
-        <TELL "The focused line is an arrow, and its tip lies below the drawn eye. The apparatus was set to watch the door, not the person in the chair." CR> <RTRUE>)>>
-
-<ROUTINE BH-PROOF-CHAMBER-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The head rest has been patched with a gentle layer of felt to meet someone smaller than the clamp." CR> <RTRUE>)
-       (<VERB? MOVE>
-        <TELL "You lift it. The fresh strip of felt covers an ink-stamped sealer's mark. The equipment was modified after it was inspected." CR> <RTRUE>)>>
-
-<ROUTINE BH-NEGATIVE-STORE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "A wide interlock is meant to let one drawer open while keeping the others shut." CR> <RTRUE>)
-       (<VERB? OPEN>
-        <COND (T <SETG BH-NEGATIVE T> <TELL "A small frame has stuck to the runner: it shows a man leaning through the return doorway after the staff stopped recording." CR>)> <RTRUE>)>>
-
-<ROUTINE BH-FILM-BATH-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The little stirrer only reaches one side of the tray. Several scratches stop short of the end." CR> <RTRUE>)
-       (<VERB? SEARCH>
-        <TELL "A single stroke folds into a V. This tray kept tests separated by the staff member who was actually present." CR> <RTRUE>)>>
-
-<ROUTINE BH-TRACE-ALCOVE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The board is hinged between the poured floor and the older wall. The small curve in pencil survives where the paper was tucked." CR> <RTRUE>)
-       (<VERB? MOVE>
-        <TELL "It opens on a blind space just wide enough for a witness's hand and a pencil. Someone accustomed to not being seen built this." CR> <RTRUE>)>>
-
-<ROUTINE BH-STILL-ROOM-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The scale is marked twice, once in degrees and again in elapsed breaths." CR> <RTRUE>)
-       (<VERB? READ>
-        <TELL "The last warm reading was written after the patient's file says they stopped breathing. The new number is written by the same hand." CR> <RTRUE>)>>
-
-<ROUTINE BH-TANG-LANDING-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The coil is stretched just tight enough to respond to a light knock." CR> <RTRUE>)
-       (<VERB? KNOCK>
-        <TELL "One strike makes the low note on Vale's recording. The second rises as the air leaves it. The witness signal was audible outside the treatment room." CR> <RTRUE>)>>
-
-<ROUTINE BH-SEALED-RECORDS-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "A proof is filed loose without its carrier. The slanted tear would match an old photograph." CR> <RTRUE>)
-       (<VERB? SEARCH>
-        <COND (,BH-CORROBORATED <TELL "The film and vellum match. You have a second record of the return doorway." CR>) (<NOT ,BH-NEGATIVE> <TELL "The torn edge is only half an image. The other half is somewhere in this building." CR>) (T <SETG BH-CORROBORATED T> <TELL "You bring the film proof up into the opening. The shadow in the return doorway belongs to the man who claimed to be on the discharge van." CR>)> <RTRUE>)>>
-
-<ROUTINE BH-SUNDIAL-WALK-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The dial plate rotates on a small brass pin. There are no graduated hours." CR> <RTRUE>)
-       (<VERB? TURN-BARE TURN SPIN>
-        <TELL "Turned toward the broken side of the wall, it points up the path to the night shelter. This was a direction marker, not a clock." CR> <RTRUE>)>>
-
-<ROUTINE BH-CLOISTER-SEAT-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Most chalk would wipe straight off. This line is protected below the rounded edge." CR> <RTRUE>)
-       (<VERB? RUB>
-        <TELL "A readable line says give me ten more minutes. Someone added one more tally after the sentence stops." CR> <RTRUE>)>>
-
-<ROUTINE BH-SEED-HOUSE-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The half lid covers the dry end of the tray. A folded sleeve catches in its closing lip." CR> <RTRUE>)
-       (<VERB? OPEN>
-        <TELL "In the sleeve are instructions for starting sweet peas outside the garden wall. The paper leaves room for a new address." CR> <RTRUE>)>>
-
-<ROUTINE BH-RAIN-COURT-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The chain is knotted at a height that can be reached with a short arm." CR> <RTRUE>)
-       (<VERB? MOVE>
-        <TELL "The lower fountain pipe rings once. The bell there answers so lightly that the last drop can be heard." CR> <RTRUE>)>>
-
-<ROUTINE BH-LETTER-BENCH-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "A room number appears where the return address should be. Only a patient's initials were allowed on the outer face." CR> <RTRUE>)
-       (<AND <VERB? TAKE> <NOT <IN? ,BH-LETTER-BENCH-PROP ,WINNER>>>
-        <TELL "The top edge of the envelope is already slit. A small sketch of the sundial was meant as a map to the shelter." CR> <RFALSE>)>>
-
-<ROUTINE BH-EVENING-ROOM-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The little ceramic holder has two handles to let it be passed without touching hot metal." CR> <RTRUE>)
-       (<VERB? TOUCH FIDDLE RUB>
-        <TELL "The handles are cold. You can see where both sides of the holder have been repaired and smoothed by different hands." CR> <RTRUE>)>>
-
-<ROUTINE BH-NIGHT-SHELTER-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Most entries are only first names. The holes in the lower margin are meant for a release copy." CR> <RTRUE>)
-       (<VERB? READ>
-        <COND (,BH-PUBLIC <TELL "Your copy is lodged where a visitor will see it before signing." CR>) (<NOT <AND ,BH-COPY ,BH-CORROBORATED>> <TELL "Vale wanted two independent records kept together. The entries stop where the corroboration should begin." CR>) (T <SETG BH-PUBLIC T> <TELL "After the last date the other names stop, but somebody has fitted two blank pages. You put the marked copy where people will see it, not behind a locked door." CR>)> <RTRUE>)>>
-
-<ROUTINE BH-CHAPEL-PATH-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The knot is split so that one side can be opened without disturbing the other." CR> <RTRUE>)
-       (<VERB? MOVE>
-        <TELL "The dark wing is visible beyond the lifted line. Enough people carried things out this way that the grass remains worn even after the paths vanished." CR> <RTRUE>)>>
-
-<ROUTINE BH-TIN-SHED-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "A heavy little pin has held the latch crooked. It would lift if pulled toward the outer rim." CR> <RTRUE>)
-       (<VERB? OPEN>
-        <TELL "The pin comes away with a string loop. The person who last set it up made it easy to operate in mittens." CR> <RTRUE>)>>
-
-<ROUTINE BH-BACK-WALL-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Fingerprints on the brace cover only the middle strip, not the nails." CR> <RTRUE>)
-       (<VERB? SEARCH>
-        <TELL "Someone has cut a handhole on the outside. Anyone who could climb the wall was meant to be able to help the next person over it." CR> <RTRUE>)>>
-
-<ROUTINE BH-DISTRICT-CHOICES ()
- <COND
-  (<EQUAL? ,HERE ,BH-TICKET-LODGE>
-   <CHOICE "bh-ticket-lodge.observe" "Examine the brass rail" "examine brass rail" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-ticket-lodge.act" "Rub the brass rail" "rub brass rail" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-ticket-lodge.east" "Go east to Vehicle Wash" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-ticket-lodge.south" "Go south to Waiting Shelter" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-ticket-lodge.north" "Go north to Sanitarium Gate" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-VEHICLE-WASH>
-   <CHOICE "bh-vehicle-wash.observe" "Examine the metal trough" "examine metal trough" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-vehicle-wash.act" "Search the metal trough" "search metal trough" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-vehicle-wash.west" "Go west to Ticket Lodge" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-vehicle-wash.east" "Go east to Covered Walk" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-vehicle-wash.south" "Go south to Lamp Niche" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-COVERED-WALK>
-   <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-COVERED-WALK>
-          <CHOICE "bh-covered-walk.observe" "Examine the canvas hood" "examine canvas hood" ,CHOICE-INVESTIGATE 72>
-          <CHOICE "bh-covered-walk.act" "Pull the canvas hood off the hook" "pull canvas hood" ,CHOICE-PROGRESS 85>)>
-   <CHOICE "bh-covered-walk.west" "Go west to Vehicle Wash" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-covered-walk.south" "Go south to Stile Yard" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-WAITING-SHELTER>
-   <CHOICE "bh-waiting-shelter.observe" "Examine the oak bench" "examine oak bench" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-waiting-shelter.act" "Feel the oak bench" "touch oak bench" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-waiting-shelter.east" "Go east to Lamp Niche" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-waiting-shelter.north" "Go north to Ticket Lodge" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-waiting-shelter.south" "Go south to Porter's Booth" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-LAMP-NICHE>
-   <CHOICE "bh-lamp-niche.observe" "Examine the glass lantern" "examine glass lantern" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-lamp-niche.act" "Open the glass lantern" "open glass lantern" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-lamp-niche.west" "Go west to Waiting Shelter" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-lamp-niche.east" "Go east to Stile Yard" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-lamp-niche.north" "Go north to Vehicle Wash" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-STILE-YARD>
-   <CHOICE "bh-stile-yard.observe" "Examine the iron counter" "examine iron counter" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-stile-yard.act" "Read the iron counter" "read iron counter" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-stile-yard.west" "Go west to Lamp Niche" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-stile-yard.north" "Go north to Covered Walk" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-stile-yard.south" "Go south to Boundary Bell" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-PORTER-S-BOOTH>
-   <CHOICE "bh-porter-s-booth.observe" "Examine the small book" "examine small book" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-porter-s-booth.act" "Read the small book" "read small book" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-porter-s-booth.east" "Go east to Stable Store" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-porter-s-booth.north" "Go north to Waiting Shelter" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-porter-s-booth.south" "Go south to Wood Pile" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-STABLE-STORE>
-   <COND (<IN? ,BH-STABLE-STORE-PROP ,HERE>
-   <CHOICE "bh-stable-store.observe" "Examine the iron tag" "examine iron tag" ,CHOICE-INVESTIGATE 72>
-          )>
-   <COND (<IN? ,BH-STABLE-STORE-PROP ,HERE>
-   <CHOICE "bh-stable-store.act" "Take the iron tag" "take iron tag" ,CHOICE-PROGRESS 85>
-          )>
-   <CHOICE "bh-stable-store.west" "Go west to Porter's Booth" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-stable-store.east" "Go east to Boundary Bell" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-stable-store.down" "Go down to Sewing Room" "down" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-BOUNDARY-BELL>
-   <CHOICE "bh-boundary-bell.observe" "Examine the boundary bell" "examine boundary bell" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-boundary-bell.act" "Listen to the boundary bell" "listen to boundary bell" ,CHOICE-PROGRESS 85>
-   <COND (<IN? ,BH-COVERED-WALK-PROP ,BH-BOUNDARY-BELL-PROP>
-          <CHOICE "bh-boundary-bell.unmuffle" "Take the hood off the bell" "take canvas hood" ,CHOICE-INTERACT 71>)
-         (<HELD? ,BH-COVERED-WALK-PROP>
-          <CHOICE "bh-boundary-bell.muffle" "Muffle the bell with the canvas hood" "put canvas hood on boundary bell" ,CHOICE-INTERACT 71>)>
-   <CHOICE "bh-boundary-bell.west" "Go west to Stable Store" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-boundary-bell.north" "Go north to Stile Yard" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-boundary-bell.ne" "Go northeast to Wood Pile" "ne" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-WOOD-PILE>
-   <CHOICE "bh-wood-pile.observe" "Examine the wooden block" "examine wooden block" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-wood-pile.act" "Move the wooden block" "move wooden block" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-wood-pile.north" "Go north to Porter's Booth" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-wood-pile.sw" "Go southwest to Boundary Bell" "sw" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-wood-pile.down" "Go down to Back Wall" "down" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-LAUNDRY-PORCH>
-   <CHOICE "bh-laundry-porch.observe" "Examine the bent peg" "examine bent peg" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-laundry-porch.act" "Feel the bent peg" "touch bent peg" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-laundry-porch.east" "Go east to Dye Room" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-laundry-porch.south" "Go south to Press Room" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-laundry-porch.down" "Go down to Staff Quarters" "down" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-DYE-ROOM>
-   <CHOICE "bh-dye-room.observe" "Examine the green vat" "examine green vat" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-dye-room.act" "Smell the green vat" "smell green vat" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-dye-room.west" "Go west to Laundry Porch" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-dye-room.east" "Go east to Sewing Room" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-SEWING-ROOM>
-   <CHOICE "bh-sewing-room.observe" "Examine the wooden frame" "examine wooden frame" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-sewing-room.act" "Search the wooden frame" "search wooden frame" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-sewing-room.west" "Go west to Dye Room" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-sewing-room.south" "Go south to Repair Alcove" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-sewing-room.up" "Go up to Stable Store" "up" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-PRESS-ROOM>
-   <CHOICE "bh-press-room.observe" "Examine the narrow press" "examine narrow press" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-press-room.act" "Push the narrow press" "push narrow press" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-press-room.east" "Go east to Ironing Bay" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-press-room.north" "Go north to Laundry Porch" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-press-room.south" "Go south to Soap Vault" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-IRONING-BAY>
-   <CHOICE "bh-ironing-bay.observe" "Examine the white cloth" "examine white cloth" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-ironing-bay.act" "Rub the white cloth" "rub white cloth" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-ironing-bay.west" "Go west to Press Room" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-ironing-bay.east" "Go east to Repair Alcove" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-ironing-bay.south" "Go south to Button Shop" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-REPAIR-ALCOVE>
-   <CHOICE "bh-repair-alcove.observe" "Examine the red cushion" "examine red cushion" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-repair-alcove.act" "Search the red cushion" "search red cushion" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-repair-alcove.west" "Go west to Ironing Bay" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-repair-alcove.north" "Go north to Sewing Room" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-repair-alcove.south" "Go south to Drying Rig" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-SOAP-VAULT>
-   <CHOICE "bh-soap-vault.observe" "Examine the iron mould" "examine iron mould" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-soap-vault.act" "Pull the iron mould" "pull iron mould" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-soap-vault.east" "Go east to Button Shop" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-soap-vault.north" "Go north to Press Room" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-soap-vault.south" "Go south to Lockers Landing" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-BUTTON-SHOP>
-   <COND (<IN? ,BH-BUTTON-SHOP-PROP ,HERE>
-   <CHOICE "bh-button-shop.observe" "Examine the brass button" "examine brass button" ,CHOICE-INVESTIGATE 72>
-          )>
-   <COND (<IN? ,BH-BUTTON-SHOP-PROP ,HERE>
-   <CHOICE "bh-button-shop.act" "Take the brass button" "take brass button" ,CHOICE-PROGRESS 85>
-          )>
-   <CHOICE "bh-button-shop.west" "Go west to Soap Vault" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-button-shop.east" "Go east to Drying Rig" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-button-shop.north" "Go north to Ironing Bay" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-DRYING-RIG>
-   <CHOICE "bh-drying-rig.observe" "Examine the canvas proof" "examine canvas proof" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-drying-rig.act" "Read the canvas proof" "read canvas proof" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-drying-rig.west" "Go west to Button Shop" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-drying-rig.north" "Go north to Repair Alcove" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-drying-rig.ne" "Go northeast to Lockers Landing" "ne" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-LOCKERS-LANDING>
-   <CHOICE "bh-lockers-landing.observe" "Examine the bent panel" "examine bent panel" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-lockers-landing.act" "Open the bent panel" "open bent panel" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-lockers-landing.north" "Go north to Soap Vault" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-lockers-landing.sw" "Go southwest to Drying Rig" "sw" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-lockers-landing.up" "Go up to Hearing Corridor" "up" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-EXAMINATION-ANNEX>
-   <CHOICE "bh-examination-annex.observe" "Examine the metal hood" "examine metal hood" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-examination-annex.act" "Turn the metal hood" "turn metal hood" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-examination-annex.east" "Go east to Hearing Corridor" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-examination-annex.south" "Go south to Proof Chamber" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-examination-annex.down" "Go down to Observation Deck" "down" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-HEARING-CORRIDOR>
-   <CHOICE "bh-hearing-corridor.observe" "Examine the speaking tube" "examine speaking tube" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-hearing-corridor.act" "Listen to the speaking tube" "listen to speaking tube" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-hearing-corridor.west" "Go west to Examination Annex" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-hearing-corridor.east" "Go east to Lens Room" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-hearing-corridor.down" "Go down to Lockers Landing" "down" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-LENS-ROOM>
-   <CHOICE "bh-lens-room.observe" "Examine the glass lens" "examine glass lens" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-lens-room.act" "Turn the glass lens" "turn glass lens" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-lens-room.west" "Go west to Hearing Corridor" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-lens-room.south" "Go south to Film Bath" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-PROOF-CHAMBER>
-   <CHOICE "bh-proof-chamber.observe" "Examine the leather rest" "examine leather rest" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-proof-chamber.act" "Pull the leather rest" "pull leather rest" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-proof-chamber.east" "Go east to Negative Store" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-proof-chamber.north" "Go north to Examination Annex" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-proof-chamber.south" "Go south to Trace Alcove" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-NEGATIVE-STORE>
-   <CHOICE "bh-negative-store.observe" "Examine the black drawer" "examine black drawer" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-negative-store.act" "Open the black drawer" "open black drawer" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-negative-store.west" "Go west to Proof Chamber" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-negative-store.east" "Go east to Film Bath" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-FILM-BATH>
-   <CHOICE "bh-film-bath.observe" "Examine the narrow tray" "examine narrow tray" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-film-bath.act" "Search the narrow tray" "search narrow tray" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-film-bath.west" "Go west to Negative Store" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-film-bath.north" "Go north to Lens Room" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-film-bath.south" "Go south to Tang Landing" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-TRACE-ALCOVE>
-   <CHOICE "bh-trace-alcove.observe" "Examine the green board" "examine green board" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-trace-alcove.act" "Move the green board" "move green board" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-trace-alcove.east" "Go east to Still Room" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-trace-alcove.north" "Go north to Proof Chamber" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-trace-alcove.south" "Go south to Sealed Records" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-STILL-ROOM>
-   <CHOICE "bh-still-room.observe" "Examine the warm card" "examine warm card" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-still-room.act" "Read the warm card" "read warm card" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-still-room.west" "Go west to Trace Alcove" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-still-room.east" "Go east to Tang Landing" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-TANG-LANDING>
-   <CHOICE "bh-tang-landing.observe" "Examine the iron wire" "examine iron wire" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-tang-landing.act" "Knock on the iron wire" "knock on iron wire" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-tang-landing.west" "Go west to Still Room" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-tang-landing.north" "Go north to Film Bath" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-tang-landing.ne" "Go northeast to Sealed Records" "ne" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-SEALED-RECORDS>
-   <CHOICE "bh-sealed-records.observe" "Examine the torn sleeve" "examine torn sleeve" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-sealed-records.act" "Search the torn sleeve" "search torn sleeve" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-sealed-records.north" "Go north to Trace Alcove" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-sealed-records.sw" "Go southwest to Tang Landing" "sw" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-sealed-records.up" "Go up to Evening Room" "up" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-SUNDIAL-WALK>
-   <CHOICE "bh-sundial-walk.observe" "Examine the carved sundial" "examine carved sundial" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-sundial-walk.act" "Turn the carved sundial" "turn carved sundial" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-sundial-walk.east" "Go east to Cloister Seat" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-sundial-walk.south" "Go south to Rain Court" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-sundial-walk.up" "Go up to Overgrown Garden" "up" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-CLOISTER-SEAT>
-   <CHOICE "bh-cloister-seat.observe" "Examine the wooden seat" "examine wooden seat" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-cloister-seat.act" "Rub the wooden seat" "rub wooden seat" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-cloister-seat.west" "Go west to Sundial Walk" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-cloister-seat.east" "Go east to Seed House" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-SEED-HOUSE>
-   <CHOICE "bh-seed-house.observe" "Examine the green tray" "examine green tray" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-seed-house.act" "Open the green tray" "open green tray" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-seed-house.west" "Go west to Cloister Seat" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-seed-house.south" "Go south to Evening Room" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-RAIN-COURT>
-   <CHOICE "bh-rain-court.observe" "Examine the iron chain" "examine iron chain" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-rain-court.act" "Pull the iron chain" "pull iron chain" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-rain-court.east" "Go east to Letter Bench" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-rain-court.north" "Go north to Sundial Walk" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-rain-court.south" "Go south to Night Shelter" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-LETTER-BENCH>
-   <COND (<IN? ,BH-LETTER-BENCH-PROP ,HERE>
-   <CHOICE "bh-letter-bench.observe" "Examine the yellow envelope" "examine yellow envelope" ,CHOICE-INVESTIGATE 72>
-          )>
-   <COND (<IN? ,BH-LETTER-BENCH-PROP ,HERE>
-   <CHOICE "bh-letter-bench.act" "Take the yellow envelope" "take yellow envelope" ,CHOICE-PROGRESS 85>
-          )>
-   <CHOICE "bh-letter-bench.west" "Go west to Rain Court" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-letter-bench.east" "Go east to Evening Room" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-EVENING-ROOM>
-   <CHOICE "bh-evening-room.observe" "Examine the white holder" "examine white holder" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-evening-room.act" "Feel the white holder" "touch white holder" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-evening-room.west" "Go west to Letter Bench" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-evening-room.north" "Go north to Seed House" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-evening-room.south" "Go south to Tin Shed" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-evening-room.down" "Go down to Sealed Records" "down" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-NIGHT-SHELTER>
-   <CHOICE "bh-night-shelter.observe" "Examine the wooden board" "examine wooden board" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-night-shelter.act" "Read the wooden board" "read wooden board" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-night-shelter.east" "Go east to Chapel Path" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-night-shelter.north" "Go north to Rain Court" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-night-shelter.south" "Go south to Back Wall" "south" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-CHAPEL-PATH>
-   <CHOICE "bh-chapel-path.observe" "Examine the garden hitch" "examine garden hitch" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-chapel-path.act" "Pull the garden hitch" "pull garden hitch" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-chapel-path.west" "Go west to Night Shelter" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-chapel-path.east" "Go east to Tin Shed" "east" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-TIN-SHED>
-   <CHOICE "bh-tin-shed.observe" "Examine the rusty latch" "examine rusty latch" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-tin-shed.act" "Open the rusty latch" "open rusty latch" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-tin-shed.west" "Go west to Chapel Path" "west" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-tin-shed.north" "Go north to Evening Room" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-tin-shed.ne" "Go northeast to Back Wall" "ne" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)
-  (<EQUAL? ,HERE ,BH-BACK-WALL>
-   <CHOICE "bh-back-wall.observe" "Examine the wooden brace" "examine wooden brace" ,CHOICE-INVESTIGATE 72>
-   <CHOICE "bh-back-wall.act" "Search the wooden brace" "search wooden brace" ,CHOICE-PROGRESS 85>
-   <CHOICE "bh-back-wall.north" "Go north to Night Shelter" "north" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-back-wall.sw" "Go southwest to Tin Shed" "sw" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move">
-   <CHOICE "bh-back-wall.up" "Go up to Wood Pile" "up" ,CHOICE-RETURN 68>
-   <CHOICE-DETAILS "group" "move"> <RTRUE>)>>
-
-;"Reader choices."
 <ROUTINE SUGGEST-ACTIONS ()
  <COND (<EQUAL? ,HERE ,SANITARIUM-GATE>
         <CHOICE "sanitarium.enter" "Enter the sanitarium" "north" ,CHOICE-PROGRESS 100>
         <CHOICE-DETAILS "group" "move">
-        <CHOICE "sanitarium.road" "Follow the service road to the ticket lodge" "south" ,CHOICE-INVESTIGATE 78>
-        <CHOICE-DETAILS "group" "move">
         <CHOICE "sanitarium.plaque" "Read the loose brass plaque" "read brass plaque" ,CHOICE-INVESTIGATE 75>)
        (<EQUAL? ,HERE ,STAFF-QUARTERS>
-        <CHOICE "staff.laundry" "Climb to the laundry porch" "up" ,CHOICE-INVESTIGATE 77>
+        <COND (<NOT ,CHAPEL-UNLOCKED>
+               <CHOICE "staff.chapel" "Try the chapel door to the north" "open chapel door" ,CHOICE-PROGRESS 98>)
+              (T
+               <CHOICE "staff.chapel" "Go north to the chapel" "north" ,CHOICE-PROGRESS 90>)>
         <CHOICE-DETAILS "group" "move">
-        <CHOICE "staff.cafeteria" "Walk to the cafeteria" "west" ,CHOICE-PROGRESS 85>
-        <CHOICE-DETAILS "group" "move">
-        <CHOICE "staff.night" "Visit the night office" "east" ,CHOICE-INVESTIGATE 80>
-        <CHOICE-DETAILS "group" "move">
-        <CHOICE "staff.admin" "Return to administration" "south" ,CHOICE-RETURN 70>
+        <CHOICE "staff.office" "Return to the director's office" "south" ,CHOICE-RETURN 70>
         <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,OBSERVATION-DECK>
-        <CHOICE "deck.ladder" "Climb to the examination annex" "up" ,CHOICE-INVESTIGATE 75>
-        <CHOICE-DETAILS "group" "move">
-        <CHOICE "deck.office" "Enter the administrative wing" "north" ,CHOICE-PROGRESS 90>
+        <CHOICE "deck.office" "Enter the director's office" "north" ,CHOICE-PROGRESS 90>
         <CHOICE-DETAILS "group" "move">
         <CHOICE "deck.stairs" "Try the stairs back to the theater" "west" ,CHOICE-RETURN 70>
-        <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,OVERGROWN-GARDEN>
-        <CHOICE "garden.lower" "Follow the steps to the sundial" "down" ,CHOICE-INVESTIGATE 75>
-        <CHOICE-DETAILS "group" "move">
-        <CHOICE "garden.chapel" "Try the chapel to the north" "north" ,CHOICE-PROGRESS 88>
-        <CHOICE-DETAILS "group" "move">
-        <CHOICE "garden.shutter" "Try the shutter in the east wall" "east" ,CHOICE-INVESTIGATE 80>
-        <CHOICE-DETAILS "group" "move">
-        <CHOICE "garden.cafe" "Return to the cafeteria" "south" ,CHOICE-RETURN 70>
-        <CHOICE-DETAILS "group" "move">
-        <COND (<NOT ,CHAPEL-UNLOCKED>
-               <CHOICE "garden.latch" "Test the lock on the chapel door" "open chapel door" ,CHOICE-PROGRESS 98>)>)
-       (T <BH-DISTRICT-CHOICES>)>>
-
-;"The weighted leaf always leaves a way around it. A material isolator changes
-  what travels through the building, not where the player may go."
-<GLOBAL BH-VISIT-HEARD <>>
-
-<ROUTINE BH-VISIT-QUIET? ()
- <OR <IN? ,BH-VISIT-CLOG ,BH-VISIT-LEAF>
-     <IN? ,BH-COVERED-WALK-PROP ,BH-VISIT-LEAF>>>
-
-<ROUTINE BH-VISIT-NAILS-F ()
- <COND (<VERB? EXAMINE RUB>
-        <TELL "The heads are flat on the ward side. On the visiting side each one has been turned under, so a hand trailing here would never snag." CR>)
-       (<VERB? LISTEN>
-        <TELL "There is a fine, short answer each time the loose leaf settles, too regular to be a footfall." CR>)>>
-
-<ROUTINE BH-VISIT-OAK-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "The oak is worn beside the cobbles, not above them. Somebody sitting could hold on while someone unsteady took the next step." CR>)
-       (<VERB? TOUCH RUB TAKE>
-        <TELL "You close a hand over it. From this height you can hear a sound under the usual rattle: two unhurried strokes." CR>)>>
-
-<ROUTINE BH-VISIT-SHELF-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-UNDER>
-        <TELL "The maker left a child's reach between them. Beneath the lowest are two small unpainted footprints, close enough for one person waiting." CR>)
-       (<VERB? RUB>
-        <TELL "The two worn edges are rounded in opposite directions, as if someone removed a shoe and someone else lifted it away." CR>)>>
-
-<ROUTINE BH-VISIT-CLOG-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "The sole is hard at the toe, but the back is only felt. You could put the padded end between things that knock without needing to jam them together." CR>)
-       (<AND <VERB? TAKE MOVE> <IN? ,BH-VISIT-CLOG ,BH-VISIT-LEAF>>
-        <COND (<ITAKE> <TELL "The felt draws out a little at a time. The wooden heel falls sharply onto the stop." CR>)>
-        <RTRUE>)
-       (<VERB? RUB SMELL LOOK-INSIDE>
-        <TELL "The inside smells of paste and of skin dried after rain. One small seam has been repaired with a thinner thread than the others." CR>)>>
-
-<ROUTINE BH-VISIT-SEAT-F ()
- <COND (<VERB? EXAMINE LOOK-UNDER>
-        <TELL "Under the bench, someone cut away the old kickboard. Two skirts or two pairs of trousers could hang here without brushing." CR>)
-       (<VERB? SIT SIT-ON CLIMB-ON>
-        <TELL "You sit at the join. The bench holds your weight on both sides of the wall, even though the wall can never let you see both seats at once." CR>)
-       (<VERB? LISTEN>
-        <COND (<BH-VISIT-QUIET?> <TELL "The wall no longer shakes the bench. The smaller sound is east, where the pine sill meets the hinge." CR>)
-              (T <TELL "Every time the leaf goes back against its heel, the bench answers with a harder noise. Listen closer to the sill, or pad the heel." CR>)>)>>
-
-<ROUTINE BH-VISIT-LEAF-DESC (CTX)
- <COND (<NOT <EQUAL? .CTX ,M-OBJDESC>> <RFALSE>)
-       (<BH-VISIT-QUIET?>
-        <TELL "The heel of the wooden partition now drops onto "
-              THE <FIRST? ,BH-VISIT-LEAF> " instead of the iron stop." CR>)
-       (T <TELL "The heel of the wooden partition rests directly on a bare iron stop." CR>)>
- <RTRUE>>
-
-<ROUTINE BH-VISIT-LEAF-F ()
- <COND (<EQUAL? ,PRSI ,BH-VISIT-LEAF>
-        <COND (<VERB? PUT PUT-ON PUT-UNDER>
-               <COND (<BH-VISIT-QUIET?>
-                      <TELL "Something is already taking the heel's weight. Pull it out before trying another pad." CR>)
-                     (<NOT <EQUAL? ,PRSO ,BH-VISIT-CLOG ,BH-COVERED-WALK-PROP>>
-                      <TELL "Something hard would make the same noise. You need felt or thick fabric between the heel and the stop." CR>)
-                     (<NOT <HELD? ,PRSO>>
-                      <TELL "Bring the material to the stop in your hand." CR>)
-                     (T <MOVE ,PRSO ,BH-VISIT-LEAF>
-                        <TELL "You guide the heel down onto " THE ,PRSO ". The iron stops speaking for the whole passage." CR>)>)>)
-       (<VERB? EXAMINE LOOK-UNDER>
-        <TELL "A turned iron foot pulls this leaf back whenever you let go. The heel and its stop are both exposed; you could slip something soft between them." CR>)
-       (<VERB? OPEN CLOSE PUSH MOVE>
-        <TELL "The weight brings it back as soon as you let go. The sill is reachable around it, not through it." CR>)
-       (<VERB? LISTEN KNOCK>
-        <COND (<BH-VISIT-QUIET?> <TELL "The heel meets cloth with no more sound than a hand inside a pocket." CR>)
-              (T <TELL "The spring-bright crack fills the room. For a second there is no smaller sound at all." CR>)>)>>
-
-<ROUTINE BH-VISIT-PINE-F ()
- <COND (<VERB? EXAMINE LOOK-UNDER>
-        <TELL "Two pairs of hollows face each other where the varnish has been rubbed through. One pair is small enough that an adult would have to put both hands in the same hollow." CR>)
-       (<VERB? LISTEN TOUCH RUB>
-        <COND (<NOT <BH-VISIT-QUIET?>>
-               <TELL "The iron stop takes the movement first and carries it into the sill. Something much smaller follows, but the wood shakes too hard to separate it." CR>)
-              (,BH-VISIT-HEARD
-               <TELL "Two unhurried strokes. A pause long enough to let someone choose whether to answer. That is all." CR>)
-              (T <SETG BH-VISIT-HEARD T>
-                 <TELL "With the iron quiet, the two strokes come clearly through the pine. The second is a little softer. You knew how to wait for it before you knew why. Someone could lay a hand here without knocking to be let out. You cannot remember which side of the sill your hand was on." CR>)>)
-       (<VERB? KNOCK>
-        <TELL "Your knock stays on your side. The deep sound you want is carried by the grain, not by striking it harder." CR>)>>
-
-<ROUTINE BH-VISIT-MAT-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-UNDER>
-        <TELL "One corner of the rectangle is rounded off. Each of the little marks there would let a person without much reach find the stone beyond the mat." CR>)
-       (<VERB? RUB>
-        <TELL "One grain rolls under your thumb until it comes to rest in the dip made by many feet." CR>)>>
+        <CHOICE-DETAILS "group" "move">)>>

@@ -1918,81 +1918,12 @@ coat, and the pages in his handwriting."
 ;"Optional field routes."
 
 ;"Adventure-specific optional routes. Each repair is monotone and cannot make the original route unwinnable."
-<GLOBAL WT-DOUBLE-MOULD-DONE <>>
-<GLOBAL WT-PEG-GAUGE-DONE <>>
-<GLOBAL WT-ADJUSTABLE-RAMP-DONE <>>
-<GLOBAL WT-SPRING-CATCH-DONE <>>
 
 <ROUTINE WT-SCARRED-CLAMP-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SCARRED-CLAMP> <TELL "Tolliver sägte eine Seite der Klemme so niedrig, dass ein Lehrling sie erreichen konnte. Seit Jahren ist sie nicht mehr so geschlossen worden." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-SCARRED-CLAMP>
         <TELL "Pip dreht die Klemme eine halbe Umdrehung. Der Draht reibt nicht länger an der Schramme." CR> <RTRUE>)>>
 
-<ROUTINE WT-PAINT-STIRRER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PAINT-STIRRER> <TELL "Das eine Ende hat genau die Farbe der Fenster des alten Ladens. Das andere ist unlackiert, damit die Hände das Holz dort anfassen können." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-PAINT-STIRRER>
-        <TELL "Pip zieht den Rührer an den Rand und schiebt die Späne mit dem unlackierten Ende zurück." CR> <RTRUE>)>>
-
-<ROUTINE WT-DOUBLE-MOULD-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-DOUBLE-MOULD> <TELL "Die Probeente aus Zinn gleicht der Holzente auf der Werkbank, doch ihr linkes Rad braucht die flachere Bohrung. Ein einzelner Kratzer kennzeichnet die betreffende Seite." CR> <RTRUE>)
-       (<VERB? SEARCH LOOK-INSIDE LOOK-UNDER> <THIS-IS-IT ,WT-DOUBLE-MOULD>
-        <COND (,WT-DOUBLE-MOULD-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-DOUBLE-MOULD-DONE T>)>
-        <TELL "Pip bürstet die Stelle sauber. Unten im flacheren Abdruck steht eingeritzt: LINKE ENTENSEITE." CR> <RTRUE>)>>
-
-<ROUTINE WT-LEATHER-GUARD-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-LEATHER-GUARD> <TELL "Der Schutz trägt dieselben drei Stiche wie Pips Schürze. Tolliver hat ihn eigens für einen kleinen Finger zugeschnitten." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-LEATHER-GUARD>
-        <TELL "Pip streicht das Leder glatt. Es bedeckt den Splitter mit einer Krümmung, die wie ein Lächeln aussieht." CR> <RTRUE>)>>
-
-<ROUTINE WT-BENT-CALIPER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BENT-CALIPER> <TELL "Der Messzirkel misst den Sitz des Rads. Die linke Vertiefung ist flacher als die rechte." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-BENT-CALIPER>
-        <TELL "Pip stellt den Zirkel links um eine Kerbe enger. Jetzt wird die Ente nicht mehr einseitig schleifen." CR> <RTRUE>)>>
-
-<ROUTINE WT-PEG-GAUGE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PEG-GAUGE> <TELL "Die Lehre hält beim neuen Maß an. Wäre das linke Rad wieder falsch eingestellt, würde sein Rand am Gestell klemmen." CR> <RTRUE>)
-       (<VERB? PUSH> <THIS-IS-IT ,WT-PEG-GAUGE>
-        <COND (<NOT ,WT-DOUBLE-MOULD-DONE> <TELL "Untersuche die Abdrücke für das linke Rad und stelle dann den Messzirkel am Rahmenbrett ein. Ohne Angabe der Seite nützt das Maß nichts." CR> <RTRUE>)>
-        <COND (,WT-PEG-GAUGE-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-PEG-GAUGE-DONE T>)>
-        <TELL "Pip drückt die Lehre bis zur flachen Markierung. Darüber bleibt ein schmaler waldgrüner Streifen sichtbar." CR> <RTRUE>)>>
-
-<ROUTINE WT-PAPER-PATTERN-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PAPER-PATTERN> <TELL "Tollivers Schürze hat denselben Schnitt. Dieses Muster ist so schmal, dass gerade sein Mittelfinger darauf Platz hätte." CR> <RTRUE>)
-       (<VERB? READ> <THIS-IS-IT ,WT-PAPER-PATTERN>
-        <TELL "An der kurzen Seite steht eine kleine Bleistiftnotiz: PLATZ FÜR EIN WEITERES PAAR HÄNDE LASSEN." CR> <RTRUE>)>>
-
-<ROUTINE WT-BLUE-COUNTERWEIGHT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BLUE-COUNTERWEIGHT> <TELL "Das Gegengewicht ist schwerer, als es aussieht. Hebe es nur so weit, dass zwischen den Trockenleinen ein kleiner Spalt entsteht." CR> <RTRUE>)
-       (<VERB? RAISE> <THIS-IS-IT ,WT-BLUE-COUNTERWEIGHT>
-        <TELL "Der erste Faden hebt sich, ohne dass ein Farbtropfen herunterfällt." CR> <RTRUE>)>>
-
-<ROUTINE WT-ADJUSTABLE-RAMP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-ADJUSTABLE-RAMP> <TELL "Die Rampe braucht das Maß vom Achsschlitz. Ist sie falsch eingestellt, rollt die Ente zum Rand." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-ADJUSTABLE-RAMP>
-        <COND (<NOT ,WT-PEG-GAUGE-DONE> <TELL "Markiere zuerst die Tiefe im Achsschlitz. Die beiden Räder sitzen unterschiedlich tief auf ihrer Achse." CR> <RTRUE>)>
-        <COND (,WT-ADJUSTABLE-RAMP-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-ADJUSTABLE-RAMP-DONE T>)>
-        <TELL "Die Ente rollt gerade die erste Schräge hinab, einen Zoll tief. Die Rampe ist flach genug, dass sie sicher auf dem Regal bleibt." CR> <RTRUE>)>>
-
-<ROUTINE WT-DIVIDERS-COMB-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-DIVIDERS-COMB> <TELL "Die Zähne stehen weiter auseinander als nötig. Jemand hat Platz für Muster gelassen, die noch nicht gezeichnet wurden." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-DIVIDERS-COMB>
-        <TELL "Pip richtet den Kamm gerade und legt ihn so zurück, dass sich die nächste Schublade sanft schließt." CR> <RTRUE>)>>
-
-<ROUTINE WT-SPRING-CATCH-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SPRING-CATCH> <TELL "Der helle Zahn hält die Ente zwischen den Tests sicher auf dem Regal. Vor dem Lösen müssen Rampe und Radmaß stimmen." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-SPRING-CATCH>
-        <COND (<NOT ,WT-ADJUSTABLE-RAMP-DONE> <TELL "Stelle vor dem Freigeben der Ente die verstellbare Rampe auf die Achstiefe ein." CR> <RTRUE>)>
-        <COND (,WT-SPRING-CATCH-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-SPRING-CATCH-DONE T> <MOVE ,WT-TIN-DUCK ,WT-DUCK-TEST-TRACK> <FSET ,WT-TIN-DUCK ,TOUCHBIT>)>
-        <TELL "Pip löst die Sperre, und die Zinnente rollt sechs Zoll weit, ohne umzukippen. Für einen ersten Ausflug sind sechs Zoll offenbar eine beträchtliche Strecke." CR> <RTRUE>)>>
-
-<ROUTINE WT-FELT-BRUSH-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-FELT-BRUSH> <TELL "In der Mitte zeigen die Borsten in zwei Richtungen. Früher bürstete Pip gegen den Strich, wenn niemand zusah." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-FELT-BRUSH>
-        <TELL "Pip streicht die Borsten in Strichrichtung glatt. So liegt die Bürste besser in der Hand." CR> <RTRUE>)>>
-<GLOBAL WT-KEEPER-LOG-DONE <>>
-<GLOBAL WT-TILTED-MIRROR-DONE <>>
-<GLOBAL WT-STRANDED-CHAIN-DONE <>>
-<GLOBAL WT-DOUBLE-CATCH-DONE <>>
 
 <ROUTINE WT-LACED-RUNG-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-LACED-RUNG> <TELL "Ein alter Draht bindet die gesprungene Sprosse an den stabilsten Balken. Sie wird halten, wenn Pip sein Gewicht nahe ihrer Mitte lässt." CR> <RTRUE>)
@@ -2004,614 +1935,58 @@ coat, and the pages in his handwriting."
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-YELLOW-LENS>
         <TELL "Pip dreht die trübe Seite zum Platz. Aus zwei grellen Punkten wird ein weicher Lichtkreis." CR> <RTRUE>)>>
 
-<ROUTINE WT-SEED-TRAY-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SEED-TRAY> <TELL "Die Schale hat eine hohe Rückwand. Sie fängt die Samen auf, die sonst hinunterrollen und den Lampenmechanismus blockieren würden." CR> <RTRUE>)
-       (<VERB? PUSH> <THIS-IS-IT ,WT-SEED-TRAY>
-        <TELL "Pip schiebt die Schale über den letzten Nagelkopf. Die Samen rutschen raschelnd zum höheren Ende." CR> <RTRUE>)>>
-
-<ROUTINE WT-KEEPER-LOG-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-KEEPER-LOG> <TELL "Heute Nacht blinken die Lampen von unten nach oben; erst wenn sie stillstehen, zeigt der Spiegel geradeaus. Ein Strich mit der Feder bildet einen Pfeil zurück zum Platz." CR> <RTRUE>)
-       (<VERB? READ> <THIS-IS-IT ,WT-KEEPER-LOG>
-        <COND (,WT-KEEPER-LOG-DONE <TELL "Pip hat hier schon gelesen. ">) (T <SETG WT-KEEPER-LOG-DONE T>)>
-        <TELL "Das Buch liegt aufgeschlagen da. Tollivers letzte Schicht beginnt mit den Worten: KEIN FLUTLICHT. ICH WILL NICHT ALLE AUF EINMAL WECKEN." CR> <RTRUE>)>>
-
-<ROUTINE WT-MILKY-PANE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-MILKY-PANE> <TELL "Der Rand der Scheibe ist trocken. Ihre milchige Seite sollte zum hellen Licht zeigen, damit es draußen gedämpft bleibt." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-MILKY-PANE>
-        <TELL "Pip reibt einen fingernagelbreiten Streifen Reif vom Rand und lässt die intakte Seite unangetastet." CR> <RTRUE>)>>
-
-<ROUTINE WT-TILTED-MIRROR-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-TILTED-MIRROR> <TELL "Lies das Wärterprotokoll und richte dann den Spiegel über der ersten niedrigen Lampe aus. Vor der Morgendämmerung soll der Platz nicht aussehen, als wäre es schon hell." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-TILTED-MIRROR>
-        <COND (<NOT ,WT-KEEPER-LOG-DONE> <TELL "Lies zuerst das Wärterprotokoll. Darin steht, welcher Lampe das Signal gilt und warum die hohen Häuser dunkel bleiben sollen." CR> <RTRUE>)>
-        <COND (,WT-TILTED-MIRROR-DONE <TELL "Er ist bereits eingestellt. ">) (T <SETG WT-TILTED-MIRROR-DONE T>)>
-        <TELL "Ein Lichtdreieck fällt auf die niedrige Lampe. Die hohen Fenster bleiben dunkel." CR> <RTRUE>)>>
-
-<ROUTINE WT-WICK-DRUM-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WICK-DRUM> <TELL "Der Kerzendocht reicht für die ganze Nacht, solange nichts davon in die falsche Maschine gerät." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-WICK-DRUM>
-        <TELL "Pip löst behutsam eine Windung. Der frische Docht biegt sich weich, ohne zu reißen." CR> <RTRUE>)>>
-
-<ROUTINE WT-SPRUNG-SHUTTER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SPRUNG-SHUTTER> <TELL "Würde man den Verschluss von Hand schließen, klemmte der alte Papierrand ein. Hebt man zuerst die Sperre, geschieht das nicht." CR> <RTRUE>)
-       (<VERB? CLOSE> <THIS-IS-IT ,WT-SPRUNG-SHUTTER>
-        <TELL "Eine Feder zittert zweimal. Pip hält das alte Papier mit einem Finger frei, bis der Luftzug aufhört." CR> <RTRUE>)>>
-
-<ROUTINE WT-STRANDED-CHAIN-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-STRANDED-CHAIN> <TELL "Senke diese Lampe erst, wenn der Spiegel den Fuß des Platzes beleuchtet. So bleibt die erste Stufe sichtbar, ohne die oberen Räume zu erhellen." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-STRANDED-CHAIN>
-        <COND (<NOT ,WT-TILTED-MIRROR-DONE> <TELL "Richte zuerst den Signalspiegel über der niedrigen Lampe aus, bevor du sie an ihrer Kette herablässt." CR> <RTRUE>)>
-        <COND (,WT-STRANDED-CHAIN-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-STRANDED-CHAIN-DONE T>)>
-        <TELL "Pip senkt sie vorsichtig um einen Zoll. Ein schmaler Lichtkreis schließt sich um die Markierung im Kopfsteinpflaster." CR> <RTRUE>)>>
-
-<ROUTINE WT-CEDAR-PLUG-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CEDAR-PLUG> <TELL "Die Rillen des Pfropfens entsprechen der Form eines abgewinkelten Schwalbenflügels. Als die Kälte kam, versuchte der Schwarm, hier hindurchzugelangen." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-CEDAR-PLUG>
-        <TELL "Pip wischt etwas Wurmmehl heraus und lässt den Pfropfen an seinem Platz." CR> <RTRUE>)>>
-
-<ROUTINE WT-DOUBLE-CATCH-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-DOUBLE-CATCH> <TELL "Sobald die niedrige Lampe ihre Markierung beleuchtet, reicht diese Sperre den Schein von Lampe zu Lampe weiter, ohne die hohen Fenster grell zu beleuchten." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-DOUBLE-CATCH>
-        <COND (<NOT ,WT-STRANDED-CHAIN-DONE> <TELL "Lass zuerst die Kette an der niedrigen Lampenplattform herab." CR> <RTRUE>)>
-        <COND (,WT-DOUBLE-CATCH-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-DOUBLE-CATCH-DONE T>)>
-        <TELL "Die Sperre klickt zweimal. Eine Lampe nach der anderen blinkt auf, als öffnete sie widerwillig ein Auge." CR> <RTRUE>)>>
-
-<ROUTINE WT-CHINA-CUP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CHINA-CUP> <TELL "Die ersten Tropfen ziehen einzelne Ringe. Der letzte fällt zu langsam, um einen neuen Ring zu bilden." CR> <RTRUE>)
-       (<VERB? LISTEN> <THIS-IS-IT ,WT-CHINA-CUP>
-        <TELL "Pip legt einen Finger auf den Rand und spürt das dritte Klopfen durch das Porzellan." CR> <RTRUE>)>>
-<GLOBAL WT-CHALK-ROUTE-DONE <>>
-<GLOBAL WT-BLUE-LEDGER-DONE <>>
-<GLOBAL WT-RED-LEVER-DONE <>>
-<GLOBAL WT-WOODEN-MOUTH-DONE <>>
 
 <ROUTINE WT-HINGED-SLOT-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-HINGED-SLOT> <TELL "Ein Stück Draht repariert die Feder, ohne die abgeplatzte Aufschrift RÜCKSENDUNG zu verdecken." CR> <RTRUE>)
        (<VERB? OPEN> <THIS-IS-IT ,WT-HINGED-SLOT>
         <TELL "Der Schlitz knarrt auf und bleibt einen Finger breit geöffnet." CR> <RTRUE>)>>
 
-<ROUTINE WT-CHALK-ROUTE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CHALK-ROUTE> <TELL "Ein dicker Pfeil bedeutet: zum Platz bringen. Ein dünner Pfeil bedeutet: zum Spielzeug zurückbringen, das den Brief geschrieben hat, unabhängig davon, ob es noch an derselben Adresse wohnt." CR> <RTRUE>)
-       (<VERB? READ> <THIS-IS-IT ,WT-CHALK-ROUTE>
-        <COND (,WT-CHALK-ROUTE-DONE <TELL "Sie ist bereits markiert. ">) (T <SETG WT-CHALK-ROUTE-DONE T>)>
-        <TELL "Pip findet unter einer Schramme einen dünnen Pfeil und fährt ihn mit einer sauberen Fingerspitze nach." CR> <RTRUE>)>>
-
-<ROUTINE WT-RED-SPOOL-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-RED-SPOOL> <TELL "Der Faden verläuft über die ganze Theke bis zu einem Umschlag. Der gespaltene Rand kann ihm wohl kaum eine Richtung weisen." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-RED-SPOOL>
-        <TELL "Pip löst eine Windung von der gespaltenen Stelle und legt das unbeschädigte Ende unter den Rand." CR> <RTRUE>)>>
-
-<ROUTINE WT-BLUE-LEDGER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BLUE-LEDGER> <TELL "Ein Verzeichnis der Nachsendeadressen. Manche sind durchgestrichen. Auch Spielzeuge, die weggezogen sind, freuen sich vielleicht noch über Post." CR> <RTRUE>)
-       (<VERB? READ> <THIS-IS-IT ,WT-BLUE-LEDGER>
-        <COND (<NOT ,WT-CHALK-ROUTE-DONE> <TELL "Die Einträge verschwimmen. Ohne zu wissen, welches Zeichen eine Rücksendung bedeutet, ist das Buch nur eine Liste von Namen." CR> <RTRUE>)>
-        <COND (,WT-BLUE-LEDGER-DONE <TELL "Es ist bereits gelesen. ">) (T <SETG WT-BLUE-LEDGER-DONE T>)>
-        <TELL "Pip liest: ROTER FUCHS, KEINE NEUE ADRESSE. ZURÜCK AN ABSENDER? Das Fragezeichen scheint viel später mit Bleistift hinzugefügt worden zu sein." CR> <RTRUE>)>>
-
-<ROUTINE WT-THIN-FLAP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-THIN-FLAP> <TELL "Unter der Klappe schimmert ein Flicken in einem anderen Rotton. Jemand hat die Stelle ausgebessert, nachdem das erste Adressschild abgefallen war." CR> <RTRUE>)
-       (<VERB? RAISE> <THIS-IS-IT ,WT-THIN-FLAP>
-        <TELL "Pip dreht die Klappe gerade weit genug, um die verblassten, sorgfältig geschriebenen Buchstaben der alten Adresse zu erkennen." CR> <RTRUE>)>>
-
-<ROUTINE WT-BLANK-SLIDER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BLANK-SLIDER> <TELL "Der Name eines Gastwirts wurde abgekratzt, doch die Form eines Buchstabens ist neben dem Schlitz noch sichtbar." CR> <RTRUE>)
-       (<VERB? PUSH> <THIS-IS-IT ,WT-BLANK-SLIDER>
-        <TELL "Pip drückt den leeren Schieber auf die abgenutzte Stelle. Für einen Augenblick sieht es aus, als wäre der fehlende Buchstabe zurückgekehrt." CR> <RTRUE>)>>
-
-<ROUTINE WT-STAMP-PAD-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-STAMP-PAD> <TELL "Nur ganz rechts in der Ecke ist das Stempelkissen noch feucht. Wer in die Mitte drückt, bekommt keinen lesbaren Abdruck." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-STAMP-PAD>
-        <TELL "Pip drückt leicht darauf. Am Handballen bleibt eine blaue Mondsichel zurück." CR> <RTRUE>)>>
-
-<ROUTINE WT-BRASS-GUIDE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BRASS-GUIDE> <TELL "Die Führung hat drei Schlitze und eine glatte Stelle. Eines Tages gibt es vielleicht ein Paket, das in keinen der Schlitze passt." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-BRASS-GUIDE>
-        <TELL "Pip dreht die Führung um. Auf der glatten Seite ist viel mehr Platz." CR> <RTRUE>)>>
-
-<ROUTINE WT-RED-LEVER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-RED-LEVER> <TELL "Ziehe den Hebel erst, wenn das Register unzustellbarer Briefe den Absender nennt: Der Brief des roten Fuchses ist eine Rücksendung, die noch ein Ziel braucht." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-RED-LEVER>
-        <COND (<NOT ,WT-BLUE-LEDGER-DONE> <TELL "Sieh dir den dünnen Pfeil an der Schneetreppe an und lies das blaue Register, um herauszufinden, wohin die Antwort geschickt wurde." CR> <RTRUE>)>
-        <COND (,WT-RED-LEVER-DONE <TELL "Er ist bereits eingestellt. ">) (T <SETG WT-RED-LEVER-DONE T>)>
-        <TELL "Pip zieht den Hebel während der Pause. Auf dem Rad ersetzt ein F aus Messing das R, und der Brief des Fuchses bleibt auf der Route." CR> <RTRUE>)>>
-
-<ROUTINE WT-COOL-GLUEPOT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-COOL-GLUEPOT> <TELL "Gekochter Mehlkleister taugt nichts mehr, wenn er nach Essig riecht. Dieser duftet noch nach Weizen." CR> <RTRUE>)
-       (<VERB? SMELL> <THIS-IS-IT ,WT-COOL-GLUEPOT>
-        <TELL "Der frische Geruch erinnert Pip an das Mittagessen, das schon sehr lange zurückliegt." CR> <RTRUE>)>>
-
-<ROUTINE WT-WOODEN-MOUTH-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOODEN-MOUTH> <TELL "Der Schlitz führt nur dann zum Fuchs, wenn seine Post an der Nachsendeuhr auf Weiterleitung gestellt wurde." CR> <RTRUE>)
-       (<VERB? PUSH> <THIS-IS-IT ,WT-WOODEN-MOUTH>
-        <COND (<NOT ,WT-RED-LEVER-DONE> <TELL "Stelle den roten Hebel auf Weiterleitung, bevor du den Brief in den Versandschlitz steckst." CR> <RTRUE>)>
-        <COND (,WT-WOODEN-MOUTH-DONE <TELL "Er ist bereits eingestellt. ">) (T <SETG WT-WOODEN-MOUTH-DONE T>)>
-        <TELL "Der Brief gleitet außer Reichweite und fällt in den schmalen Kasten. Irgendwo tief darunter meldet eine Holzklappe die Zustellung." CR> <RTRUE>)>>
-
-<ROUTINE WT-ROLLER-FRAME-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-ROLLER-FRAME> <TELL "Der Rahmen hat an einer Seite eine zusätzliche Kerbe, damit auch Papier trocknen kann, das für die alte Form zu breit ist." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-ROLLER-FRAME>
-        <TELL "Pip tastet die breite Kerbe ab. Hier ist Platz für einen Bogen, den noch niemand zugeschnitten hat." CR> <RTRUE>)>>
-<GLOBAL WT-CHECKED-LEDGER-DONE <>>
-<GLOBAL WT-CAST-SOCKET-DONE <>>
-<GLOBAL WT-SHORT-JACK-DONE <>>
-<GLOBAL WT-SIDE-BOLT-DONE <>>
 
 <ROUTINE WT-RUNG-CRADLE-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-RUNG-CRADLE> <TELL "Hinter der Halterung liegt eine stumpfe Stufe, die Hufe von den Metallspänen fernhält. Der untere Weg ist für lockere Gelenke markiert." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,WT-RUNG-CRADLE>
         <TELL "Pip drückt die Halterung flach an die Wand und macht ihre stumpfste Kante zu einem Tritt." CR> <RTRUE>)>>
 
-<ROUTINE WT-WHISKER-BRUSH-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WHISKER-BRUSH> <TELL "Jemand hat mit dieser Bürste Wolle aus einem Beingelenk gezupft, statt sie abzuschaben." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-WHISKER-BRUSH>
-        <TELL "Pip löst eine kleine graue Locke aus der Bürste und hängt sie an den Nagel." CR> <RTRUE>)>>
-
-<ROUTINE WT-CHECKED-LEDGER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CHECKED-LEDGER> <TELL "Ein Kasten um den Namen des Zinnmaultiers bedeutet, dass die anderen Beine bleiben sollen. Das Ersatzbein muss nur Gewicht tragen, nicht gleich aussehen." CR> <RTRUE>)
-       (<VERB? READ> <THIS-IS-IT ,WT-CHECKED-LEDGER>
-        <COND (,WT-CHECKED-LEDGER-DONE <TELL "Es ist bereits gelesen. ">) (T <SETG WT-CHECKED-LEDGER-DONE T>)>
-        <TELL "Zwei Beine tragen vorne das Gewicht; die hintere Halterung muss seitlich sitzen. Daneben steht handschriftlich: LASS ES SCHIEF SEIN, WENN ES LAUFEN KANN." CR> <RTRUE>)>>
-
-<ROUTINE WT-WOBBLE-FRAME-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOBBLE-FRAME> <TELL "Das Gewicht des dritten Beins verlagert sich zur Seite. Beobachte, wie weit das Gestell nachgibt, bevor die andere Seite es auffangen muss." CR> <RTRUE>)
-       (<VERB? PUSH> <THIS-IS-IT ,WT-WOBBLE-FRAME>
-        <TELL "Pip drückt das lose Ende. Es kommt erst zur Ruhe, als beide unteren Schuhe aufliegen." CR> <RTRUE>)>>
-
-<ROUTINE WT-CAST-SOCKET-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-CAST-SOCKET> <TELL "Drehe die Fassung so, dass der im Verzeichnis markierte Schlitz zur Seite zeigt. Dann kann das neue Bein das Maultier tragen, und die alten Beine haben genug Platz." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-CAST-SOCKET>
-        <COND (<NOT ,WT-CHECKED-LEDGER-DONE> <TELL "Lies das geprüfte Verzeichnis. Die Maße stehen mit Bleistift neben dem Kasten, nicht auf der Fassung." CR> <RTRUE>)>
-        <COND (,WT-CAST-SOCKET-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-CAST-SOCKET-DONE T>)>
-        <TELL "Die Fassung dreht sich gerade so weit, dass der seitliche Schlitz hell genug ist, um hindurchzusehen." CR> <RTRUE>)>>
-
-<ROUTINE WT-PIVOT-PIN-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PIVOT-PIN> <TELL "Ein gebrochenes Ende ist glatt wie Knochen. Die Kerbe sieht neu aus, ist aber schon länger als einen Winter dort." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-PIVOT-PIN>
-        <TELL "Pip schiebt den Stift halb zurück. Er verhindert, dass das Gelenk an seiner äußeren Kante wackelt." CR> <RTRUE>)>>
-
-<ROUTINE WT-FELT-FILTER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-FELT-FILTER> <TELL "Hebt man den Filter gerade hoch, kommt der Metallstaub mit. Lose gelassen schwimmt er auf und treibt den Staub weiter hinein." CR> <RTRUE>)
-       (<VERB? RAISE> <THIS-IS-IT ,WT-FELT-FILTER>
-        <TELL "Pip hebt ihn, bis die ersten Tropfen klar ablaufen. Der Rest wird Zeit brauchen." CR> <RTRUE>)>>
-
-<ROUTINE WT-WOOL-PAD-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOOL-PAD> <TELL "Der runde Flicken ist weicher als der Rest. Er wurde zugeschnitten, um einem Gelenk Platz zu lassen, nicht um einen Fleck zu verbergen." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-WOOL-PAD>
-        <TELL "Pip ertastet eine dicke Naht und fährt mit dem Daumen um den freien Platz für das Gelenk." CR> <RTRUE>)>>
-
-<ROUTINE WT-SHORT-JACK-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SHORT-JACK> <TELL "Ein kurzer Wagenheber mit flacher Auflage. Bei richtigem Winkel könnte der Huf das Gewicht tragen." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-SHORT-JACK>
-        <COND (<NOT ,WT-CAST-SOCKET-DONE> <TELL "Der Wagenheber wackelt im falschen Winkel. Das Gewicht würde sofort abrutschen." CR> <RTRUE>)>
-        <COND (,WT-SHORT-JACK-DONE <TELL "Er ist bereits eingestellt. ">) (T <SETG WT-SHORT-JACK-DONE T>)>
-        <TELL "Pip lässt das Gewicht vorsichtig auf das Ersatzbein sinken. Der kurze Huf berührt den Boden, bevor die Rückseite des Wagenhebers auf den Brettern aufliegt." CR> <RTRUE>)>>
-
-<ROUTINE WT-COUNTER-MAT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-COUNTER-MAT> <TELL "Der Rand ist vom Rollen abgenutzt, nicht vom Laufen. Kleine Räder benutzten diese Stelle, bevor hier die neuen Hufe ausprobiert wurden." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-COUNTER-MAT>
-        <TELL "Pip zieht die Matte über die engste Ecke. Unter dem flachen kleinen Taschenmesser bleibt sie liegen." CR> <RTRUE>)>>
-
-<ROUTINE WT-SIDE-BOLT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SIDE-BOLT> <TELL "Wenn der erste Schritt Gewicht trägt, öffne die niedrige Seite. Ein gut repariertes Maultier darf das hohe Tor ablehnen." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-SIDE-BOLT>
-        <COND (<NOT ,WT-SHORT-JACK-DONE> <TELL "Senke zuerst den Wagenheber auf dem Maultierübungsplatz, bevor du das Übungstor öffnest." CR> <RTRUE>)>
-        <COND (,WT-SIDE-BOLT-DONE <TELL "Er ist bereits geöffnet. ">) (T <SETG WT-SIDE-BOLT-DONE T> <MOVE ,WT-TIN-MULE ,WT-KNEE-HIGH-GATE> <FSET ,WT-TIN-MULE ,TOUCHBIT>)>
-        <TELL "Pip zieht den Riegel auf. Das reparierte Maultier geht mit einem bewusst weiten Schritt hindurch." CR> <RTRUE>)>>
-
-<ROUTINE WT-PASTE-JAR-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PASTE-JAR> <TELL "Der feuchte Kleister riecht am Rand sauer und darunter etwas milder. Die Arbeit kann heute warten, bis der Kleister sich gesetzt hat." CR> <RTRUE>)
-       (<VERB? SMELL> <THIS-IS-IT ,WT-PASTE-JAR>
-        <TELL "Pip schnuppert und stellt den Topf zurück, ohne das Wasser darin aufzuwirbeln." CR> <RTRUE>)>>
-<GLOBAL WT-NOTCHED-CAST-LIST-DONE <>>
-<GLOBAL WT-HIDDEN-PULLEY-DONE <>>
-<GLOBAL WT-DIMMER-TONGUE-DONE <>>
-<GLOBAL WT-PADDED-CLEAT-DONE <>>
 
 <ROUTINE WT-WOVEN-HASP-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOVEN-HASP> <TELL "Die Zunge besteht aus Wolle statt aus Eisen. Wer die Kiste verschließen wollte, rechnete damit, dass der Deckel etwas nachgibt." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,WT-WOVEN-HASP>
         <TELL "Pip hebt die Zunge. Der Deckel öffnet sich einen Spalt und duftet nach Zimt." CR> <RTRUE>)>>
 
-<ROUTINE WT-WOODEN-SLIPPER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOODEN-SLIPPER> <TELL "Spuren auf dem Spann zeigen, dass dieser Schuh von innen neu besohlt wurde. Jemand hat die erste Sohle durchgetanzt." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-WOODEN-SLIPPER>
-        <TELL "Das Holz ist kalt; das Seidenfutter bewahrt noch die Form des fehlenden Fußes." CR> <RTRUE>)>>
-
-<ROUTINE WT-NOTCHED-CAST-LIST-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-NOTCHED-CAST-LIST> <TELL "Die fehlende Rolle ist der Fuchs. Beim letzten Mal hob sich der Vorhang von der Seite, damit niemand im vollen Licht auftreten musste." CR> <RTRUE>)
-       (<VERB? READ> <THIS-IS-IT ,WT-NOTCHED-CAST-LIST>
-        <COND (,WT-NOTCHED-CAST-LIST-DONE <TELL "Sie ist bereits gelesen. ">) (T <SETG WT-NOTCHED-CAST-LIST-DONE T>)>
-        <TELL "Der fast abgeriebene Satz des Fuchses lautet: WENN DU MIR EIN WENIG DUNKEL LÄSST, KANN ICH ANFANGEN." CR> <RTRUE>)>>
-
-<ROUTINE WT-PAPER-CONE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PAPER-CONE> <TELL "Der gefaltete Karton lenkt das Flüstern an den Vorhängen entlang. So hallt es nicht im Dachgebälk." CR> <RTRUE>)
-       (<VERB? LISTEN> <THIS-IS-IT ,WT-PAPER-CONE>
-        <TELL "Pip hört ein leises Knarren. Ein Stift rutscht im alten Holz vor und zurück." CR> <RTRUE>)>>
-
-<ROUTINE WT-IRON-COSTUME-HOOK-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-IRON-COSTUME-HOOK> <TELL "Das Fuchskostüm hing hier so oft, dass der Haken an einer Stelle blank ist. Auch ein geflicktes Kostüm kann wieder auf die Bühne." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-IRON-COSTUME-HOOK>
-        <TELL "Pip fährt über die glatte Stelle. Ein loser Faden bleibt am Ärmel hängen." CR> <RTRUE>)>>
-
-<ROUTINE WT-HIDDEN-PULLEY-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-HIDDEN-PULLEY> <TELL "Eine kleine Rolle hinter der Vorhangstange. Das Seil ist noch für einen schnellen Lichtwechsel eingefädelt." CR> <RTRUE>)
-       (<VERB? SPIN TURN> <THIS-IS-IT ,WT-HIDDEN-PULLEY>
-        <COND (<NOT ,WT-NOTCHED-CAST-LIST-DONE> <TELL "Der Vorhang schwingt, doch es ist nicht zu erkennen, wohin das Licht fallen soll. Hinter der Bühne muss stehen, wie dieses Zeichen gemeint war." CR> <RTRUE>)>
-        <COND (,WT-HIDDEN-PULLEY-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-HIDDEN-PULLEY-DONE T>)>
-        <TELL "Der rote Stoff läuft quer herüber, lässt aber hinter der Bühne ein wenig Dunkelheit." CR> <RTRUE>)>>
-
-<ROUTINE WT-EMBROIDERED-TAIL-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-EMBROIDERED-TAIL> <TELL "An einem Ende der Stickerei sitzen drei Reparaturknoten. Als der Faden riss, verließ der Fuchs die Bühne auf einem anderen Weg." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-EMBROIDERED-TAIL>
-        <TELL "Pip stellt sich mit beiden Füßen über den gestickten Schwanz, als ließe er sich so für den Fuchs warm halten." CR> <RTRUE>)>>
-
-<ROUTINE WT-BACKED-CUE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-BACKED-CUE> <TELL "Der nächste Satz soll aus den Kulissen kommen. So kann ihn jemand hören, der sich noch nicht zeigen möchte." CR> <RTRUE>)
-       (<VERB? READ> <THIS-IS-IT ,WT-BACKED-CUE>
-        <TELL "Mit Bleistift steht dort: LASS EINEN FUSSBREIT IM SCHATTEN." CR> <RTRUE>)>>
-
-<ROUTINE WT-DIMMER-TONGUE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-DIMMER-TONGUE> <TELL "Stelle dies erst ein, wenn die Kulissen wie auf der Besetzungsliste stehen. Der Fuchs braucht genug Licht zum Sehen, aber nicht genug, um gesehen zu werden." CR> <RTRUE>)
-       (<VERB? PUSH> <THIS-IS-IT ,WT-DIMMER-TONGUE>
-        <COND (<NOT ,WT-HIDDEN-PULLEY-DONE> <TELL "Stelle zuerst die versteckte Rolle so ein, dass ein dunkler Eingang bleibt." CR> <RTRUE>)>
-        <COND (,WT-DIMMER-TONGUE-DONE <TELL "Sie ist bereits eingestellt. ">) (T <SETG WT-DIMMER-TONGUE-DONE T>)>
-        <TELL "Pip schiebt die Zunge in die linke Kerbe. Der Boden leuchtet sanft, außerhalb des Blickfelds des Publikums." CR> <RTRUE>)>>
-
-<ROUTINE WT-SOFT-STOPPER-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SOFT-STOPPER> <TELL "Dieser Stopfen dämpft den Beifall. Wer hinter der Bühne lauscht, hört auch ein leises Klatschen." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-SOFT-STOPPER>
-        <TELL "Pip drückt die Wolle fest, und das Klopfen der Fingerknöchel verstummt." CR> <RTRUE>)>>
-
-<ROUTINE WT-PADDED-CLEAT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-PADDED-CLEAT> <TELL "Befestige das Seil, sobald die Bühne ohne grelles Licht zu sehen ist. Wenn alles bereit ist, mache den Vorhang für morgen auch für eine kleinere Hand leicht bedienbar." CR> <RTRUE>)
-       (<VERB? MOVE> <THIS-IS-IT ,WT-PADDED-CLEAT>
-        <COND (<NOT ,WT-DIMMER-TONGUE-DONE> <TELL "Stelle die Verdunkelungszunge auf der Halblichtbühne ein. Der Vorhang allein kann das Licht nicht sanft machen." CR> <RTRUE>)>
-        <COND (,WT-PADDED-CLEAT-DONE <TELL "Sie ist bereits befestigt. ">) (T <SETG WT-PADDED-CLEAT-DONE T>)>
-        <TELL "Die Schnur hebt sich gleichmäßig und zieht den alten Vorhang an seinen Platz. Am Bühnenrand ist gerade Platz für einen hölzernen Fuchs." CR> <RTRUE>)>>
-
-<ROUTINE WT-VELVET-SCRAP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-VELVET-SCRAP> <TELL "Der Samt ist darunter noch tiefgrün. Die abgewetzte Seite trägt die Spuren vieler Jahre, in denen Kinder sich neugierig nach vorn lehnten." CR> <RTRUE>)
-       (<VERB? RUB> <THIS-IS-IT ,WT-VELVET-SCRAP>
-        <TELL "Pip klappt den grünen Samt in den Schatten zurück und lässt einen Sitzplatz frei." CR> <RTRUE>)>>
 
 <ROUTINE WT-BENCH-ROUNDS ()
  <COND (,REPAIR-BOOK-OPEN <TELL "Schließe das Reparaturbuch, bevor du die Werkbank verlässt." CR> <RFALSE>)
        (T <RETURN ,WT-LAMP-PLATFORM>)>>
 
-<ROUTINE WT-ROUNDS-EPILOGUE ()
- <COND (,WT-SPRING-CATCH-DONE <TELL "Über der Werkbank rollt die Probeente aus Zinn auf ihren neu ausbalancierten Rädern. Am Rand hält sie inne, fasst Mut und dreht zu einer zweiten Runde um." CR>)>
- <COND (,WT-DOUBLE-CATCH-DONE <TELL "Die Laternen erwachen der Reihe nach, erst tief beim Pflaster und dann hoch über dem Platz. Der Bäcker an der Ecke hebt erleichtert und zum Gruß einen hölzernen Laib zu Pip empor." CR>)>
- <COND (,WT-WOODEN-MOUTH-DONE <TELL "Die Nachtpost stellt vor Sonnenaufgang einen Brief zu. Nutmeg kann die Neuigkeit riechen, bevor sie bei ihr ankommt: Zeder und der feine holzige Duft eines Papierumschlags." CR>)>
- <COND (,WT-SIDE-BOLT-DONE <TELL "Im Licht der Schrottplatzlaterne verlässt ein schiefes Zinnmaultier den Hof aus eigener Kraft. Es läuft nicht geradeaus. Einmal schwenkt es seinen schiefen Kopf und geht weiter." CR>)>
- <COND (,WT-PADDED-CLEAT-DONE <TELL "Tolliver erkennt das Stück roten Vorhang, bevor er Pip sieht. „Ich weiß noch, wo wir den aufgehängt haben“, sagt er. Das alte Theater bekommt einen weiteren Abend." CR>)>>
+<ROUTINE WT-ROUNDS-EPILOGUE () <RTRUE>>
 
 <ROUTINE WT-ROUNDS-CHOICES ()
  <COND
        (<EQUAL? ,HERE ,WT-LAMP-PLATFORM>
         <CHOICE "wt.1.1.inspect" "verkratzte Klemme untersuchen" "untersuche klemme" ,CHOICE-INVESTIGATE 92>
         <CHOICE "wt.1.1.action" "verkratzte Klemme drehen" "drehe klemme" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.1.north" "Weiter: Spanegasse" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.1.east" "Weiter: Entengerüst" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.1.south" "Weiter: Farbtrockenbucht" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.1.west" "Weiter: Entenfreigabe" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "wt.1.1.down" "Weiter: Werkbankoberfläche" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-TAPER-ALLEY>
-        <CHOICE "wt.1.2.inspect" "Farbrührer untersuchen" "untersuche farbrührer" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.2.action" "Farbrührer ziehen" "ziehe farbrührer" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.2.south" "Weiter: Lampenplattform" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.2.north" "Weiter: Wachsabdrücke" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.2.west" "Weiter: Schleifnische" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-WAX-IMPRESSIONS>
-        <CHOICE "wt.1.3.inspect" "Doppelform untersuchen" "untersuche doppelform" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.3.action" "Doppelform durchsuchen" "durchsuche doppelform" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.3.south" "Weiter: Spanegasse" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.3.east" "Weiter: Fingerspitzenlauf" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-FINGERTIP-RAIL>
-        <CHOICE "wt.1.4.inspect" "Lederschutz untersuchen" "untersuche lederschutz" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.4.action" "Lederschutz berühren" "berühre lederschutz" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.4.west" "Weiter: Wachsabdrücke" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.4.south" "Weiter: Entengerüst" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-DUCK-FRAMING-BOARD>
-        <CHOICE "wt.1.5.inspect" "gebogener Messzirkel untersuchen" "untersuche messzirkel" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.5.action" "gebogener Messzirkel drehen" "drehe messzirkel" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.5.north" "Weiter: Fingerspitzenlauf" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.5.west" "Weiter: Lampenplattform" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.5.east" "Weiter: Achsschlitz" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-AXLE-SLOT>
-        <CHOICE "wt.1.6.inspect" "Stiftlehre untersuchen" "untersuche stiftlehre" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.6.action" "Stiftlehre drücken" "drücke stiftlehre" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.6.west" "Weiter: Entengerüst" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.6.south" "Weiter: Schürzenbiegung" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-APRON-TURN>
-        <CHOICE "wt.1.7.inspect" "Papierschnittmuster untersuchen" "untersuche papierschnittmuster" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.7.action" "Papierschnittmuster lesen" "lies papierschnittmuster" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.7.north" "Weiter: Achsschlitz" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.7.west" "Weiter: Farbtrockenbucht" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-PAINT-DRYING-BAY>
-        <CHOICE "wt.1.8.inspect" "blaues Gegengewicht untersuchen" "untersuche gegengewicht" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.8.action" "blaues Gegengewicht anheben" "hebe gegengewicht" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.8.east" "Weiter: Schürzenbiegung" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.8.north" "Weiter: Lampenplattform" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.8.south" "Weiter: Ententeststrecke" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-DUCK-TEST-TRACK>
-        <CHOICE "wt.1.9.inspect" "verstellbare Rampe untersuchen" "untersuche rampe" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.9.action" "verstellbare Rampe drehen" "drehe rampe" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.9.north" "Weiter: Farbtrockenbucht" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.9.west" "Weiter: Musterschrank" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-PATTERN-CUPBOARD>
-        <CHOICE "wt.1.10.inspect" "Trennkamm untersuchen" "untersuche trennkamm" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.10.action" "Trennkamm ziehen" "ziehe trennkamm" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.10.east" "Weiter: Ententeststrecke" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.10.north" "Weiter: Entenfreigabe" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-DUCK-RELEASE-BAY>
-        <CHOICE "wt.1.11.inspect" "Federklinke untersuchen" "untersuche federklinke" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.11.action" "Federklinke ziehen" "ziehe federklinke" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.11.south" "Weiter: Musterschrank" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.11.east" "Weiter: Lampenplattform" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.11.north" "Weiter: Schleifnische" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-SANDING-POCKET>
-        <CHOICE "wt.1.12.inspect" "Filzpinsel untersuchen" "untersuche filzpinsel" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.1.12.action" "Filzpinsel berühren" "berühre filzpinsel" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.1.12.south" "Weiter: Entenfreigabe" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.1.12.east" "Weiter: Spanegasse" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WT-LADDER-OF-AMBER>
         <CHOICE "wt.2.1.inspect" "umschnürte Sprosse untersuchen" "untersuche sprosse" ,CHOICE-INVESTIGATE 92>
         <CHOICE "wt.2.1.action" "umschnürte Sprosse ziehen" "ziehe sprosse" ,CHOICE-EXPERIMENT 86>
         <CHOICE "wt.2.1.north" "Weiter: Bemalte Laternenstufe" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.1.east" "Weiter: Blaue Dochtkiste" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.1.nw" "Weiter: Laternensegen" "nordwesten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "wt.2.1.down" "Weiter: Uhrenplatz" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WT-PAINTED-LANTERN-STEP>
         <CHOICE "wt.2.2.inspect" "gelbe Linse untersuchen" "untersuche linse" ,CHOICE-INVESTIGATE 92>
         <CHOICE "wt.2.2.action" "gelbe Linse drehen" "drehe linse" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.2.south" "Weiter: Bernsteinleiter" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.2.up" "Weiter: Spatzensims" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-SPARROW-LEDGE>
-        <CHOICE "wt.2.3.inspect" "Samentablett untersuchen" "untersuche samentablett" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.3.action" "Samentablett drücken" "drücke samentablett" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.3.down" "Weiter: Bemalte Laternenstufe" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.3.east" "Weiter: Ruhe des Wärters" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-KEEPER-S-REST>
-        <CHOICE "wt.2.4.inspect" "Wärterprotokoll untersuchen" "untersuche wärterprotokoll" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.4.action" "Wärterprotokoll lesen" "lies wärterprotokoll" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.4.west" "Weiter: Spatzensims" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.4.down" "Weiter: Buntglasgalerie" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-STAINED-PANE-GALLERY>
-        <CHOICE "wt.2.5.inspect" "milchige Scheibe untersuchen" "untersuche scheibe" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.5.action" "milchige Scheibe berühren" "berühre scheibe" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.5.up" "Weiter: Ruhe des Wärters" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.5.east" "Weiter: Signalspiegel" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-SIGNAL-MIRROR>
-        <CHOICE "wt.2.6.inspect" "geneigter Spiegel untersuchen" "untersuche spiegel" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.6.action" "geneigter Spiegel drehen" "drehe spiegel" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.6.west" "Weiter: Buntglasgalerie" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.6.south" "Weiter: Blaue Dochtkiste" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-BLUE-WICK-BOX>
-        <CHOICE "wt.2.7.inspect" "Dochttrommel untersuchen" "untersuche dochttrommel" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.7.action" "Dochttrommel drehen" "drehe dochttrommel" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.7.north" "Weiter: Signalspiegel" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.7.south" "Weiter: Querzugplatz" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.7.west" "Weiter: Bernsteinleiter" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-CROSS-DRAFT-STOP>
-        <CHOICE "wt.2.8.inspect" "Gefederte Klappe untersuchen" "untersuche klappe" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.8.action" "Gefederte Klappe schließen" "schließe klappe" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.8.north" "Weiter: Blaue Dochtkiste" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.8.west" "Weiter: Niedrige Lampenplattform" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-LOW-LAMP-PLATFORM>
-        <CHOICE "wt.2.9.inspect" "geflochtene Kette untersuchen" "untersuche kette" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.9.action" "geflochtene Kette ziehen" "ziehe kette" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.9.east" "Weiter: Querzugplatz" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.9.north" "Weiter: Schwalbenglas" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-SWALLOW-GLASS>
-        <CHOICE "wt.2.10.inspect" "Zedernpfropfen untersuchen" "untersuche zedernpfropfen" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.10.action" "Zedernpfropfen berühren" "berühre zedernpfropfen" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.10.south" "Weiter: Niedrige Lampenplattform" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.10.west" "Weiter: Laternensegen" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-LANTERN-BLESSING>
-        <CHOICE "wt.2.11.inspect" "Doppelverschluss untersuchen" "untersuche doppelverschluss" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.11.action" "Doppelverschluss ziehen" "ziehe doppelverschluss" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.11.east" "Weiter: Schwalbenglas" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.11.south" "Weiter: Giebelbecher" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.2.11.se" "Weiter: Bernsteinleiter" "südosten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-GABLE-CUP>
-        <CHOICE "wt.2.12.inspect" "Porzellanbecher untersuchen" "untersuche porzellanbecher" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.2.12.action" "Porzellanbecher anhören" "höre porzellanbecher" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.2.12.north" "Weiter: Laternensegen" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "wt.2.2.south" "Weiter: Bernsteinleiter" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WT-WARM-POST-STEP>
         <CHOICE "wt.3.1.inspect" "Klappschlitz untersuchen" "untersuche klappschlitz" ,CHOICE-INVESTIGATE 92>
         <CHOICE "wt.3.1.action" "Klappschlitz öffnen" "öffne klappschlitz" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.1.west" "Weiter: Schneetreppe" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.1.north" "Weiter: Leere Namenstafel" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.1.east" "Weiter: Weiterleitungsuhr" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.1.up" "Weiter: Briefkastenecke" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-SNOW-STAIRS>
-        <CHOICE "wt.3.2.inspect" "Kreideweg untersuchen" "untersuche kreideweg" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.2.action" "Kreideweg lesen" "lies kreideweg" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.2.east" "Weiter: Warme Poststufe" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.2.west" "Weiter: Schnurtresen" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-TWINE-COUNTER>
-        <CHOICE "wt.3.3.inspect" "rote Spule untersuchen" "untersuche spule" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.3.action" "rote Spule drehen" "drehe spule" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.3.east" "Weiter: Schneetreppe" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.3.north" "Weiter: Regal unzustellbarer Briefe" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-DEAD-LETTER-SHELF>
-        <CHOICE "wt.3.4.inspect" "blaues Verzeichnis untersuchen" "untersuche verzeichnis" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.4.action" "blaues Verzeichnis lesen" "lies verzeichnis" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.4.south" "Weiter: Schnurtresen" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.4.north" "Weiter: Sortierbank" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-SORTING-BENCH>
-        <CHOICE "wt.3.5.inspect" "dünne Lasche untersuchen" "untersuche lasche" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.5.action" "dünne Lasche anheben" "hebe lasche" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.5.south" "Weiter: Regal unzustellbarer Briefe" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.5.east" "Weiter: Leere Namenstafel" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-EMPTY-NAMEBOARD>
-        <CHOICE "wt.3.6.inspect" "unbeschrifteter Schieber untersuchen" "untersuche schieber" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.6.action" "unbeschrifteter Schieber drücken" "drücke schieber" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.6.west" "Weiter: Sortierbank" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.6.east" "Weiter: Antworttreppe" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.6.north" "Weiter: Papiermühlenschwelle" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.6.south" "Weiter: Warme Poststufe" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-REPLY-STAIR>
-        <CHOICE "wt.3.7.inspect" "Stempelkissen untersuchen" "untersuche stempelkissen" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.7.action" "Stempelkissen berühren" "berühre stempelkissen" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.7.west" "Weiter: Leere Namenstafel" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.7.south" "Weiter: Paketbiegung" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-PARCEL-BEND>
-        <CHOICE "wt.3.8.inspect" "Messingführung untersuchen" "untersuche messingführung" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.8.action" "Messingführung drehen" "drehe messingführung" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.8.north" "Weiter: Antworttreppe" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.8.south" "Weiter: Weiterleitungsuhr" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-FORWARDING-CLOCK>
-        <CHOICE "wt.3.9.inspect" "roter Hebel untersuchen" "untersuche hebel" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.9.action" "roter Hebel ziehen" "ziehe hebel" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.9.north" "Weiter: Paketbiegung" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.9.east" "Weiter: Leimküche" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.9.west" "Weiter: Warme Poststufe" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-GLUE-KITCHEN>
-        <CHOICE "wt.3.10.inspect" "kühler Leimtopf untersuchen" "untersuche leimtopf" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.10.action" "kühler Leimtopf riechen" "rieche leimtopf" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.10.west" "Weiter: Weiterleitungsuhr" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.10.north" "Weiter: Nachtversand" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-NIGHT-DISPATCH>
-        <CHOICE "wt.3.11.inspect" "hölzerner Mund untersuchen" "untersuche mund" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.11.action" "hölzerner Mund drücken" "drücke mund" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.11.south" "Weiter: Leimküche" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.11.nw" "Weiter: Papiermühlenschwelle" "nordwesten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-PAPER-MILL-SILL>
-        <CHOICE "wt.3.12.inspect" "Walzenrahmen untersuchen" "untersuche walzenrahmen" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.3.12.action" "Walzenrahmen drehen" "drehe walzenrahmen" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.3.12.se" "Weiter: Nachtversand" "südosten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.3.12.south" "Weiter: Leere Namenstafel" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "wt.3.1.up" "Weiter: Briefkasten-Ecke" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WT-SWARF-STOOP>
         <CHOICE "wt.4.1.inspect" "Sprossenwiege untersuchen" "untersuche sprossenwiege" ,CHOICE-INVESTIGATE 92>
         <CHOICE "wt.4.1.action" "Sprossenwiege drücken" "drücke sprossenwiege" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.1.east" "Weiter: Haken für Einzelteile" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.1.nw" "Weiter: Wollkiste" "nordwesten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.1.south" "Weiter: Erste Schrittbiegung" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.1.sw" "Weiter: Pinselspüle" "südwesten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "wt.4.1.up" "Weiter: Schrottplatz" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-ODD-PARTS-HOOK>
-        <CHOICE "wt.4.2.inspect" "Schnurrhaarbürste untersuchen" "untersuche schnurrhaarbürste" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.2.action" "Schnurrhaarbürste berühren" "berühre schnurrhaarbürste" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.2.west" "Weiter: Spänestufe" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.2.north" "Weiter: Rollenbuch" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-BROKEN-TROT-LEDGER>
-        <CHOICE "wt.4.3.inspect" "geprüftes Verzeichnis untersuchen" "untersuche verzeichnis" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.3.action" "geprüftes Verzeichnis lesen" "lies verzeichnis" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.3.south" "Weiter: Haken für Einzelteile" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.3.east" "Weiter: Reifengasse" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-CROOKED-HOOP-ALLEY>
-        <CHOICE "wt.4.4.inspect" "Wackelrahmen untersuchen" "untersuche wackelrahmen" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.4.action" "Wackelrahmen drücken" "drücke wackelrahmen" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.4.west" "Weiter: Rollenbuch" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.4.up" "Weiter: Achsenzelt" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-BENT-AXLE-TENT>
-        <CHOICE "wt.4.5.inspect" "gegossene Fassung untersuchen" "untersuche fassung" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.5.action" "gegossene Fassung drehen" "drehe fassung" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.5.down" "Weiter: Reifengasse" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.5.west" "Weiter: Drehregal" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-PIVOTING-RACK>
-        <CHOICE "wt.4.6.inspect" "Drehstift untersuchen" "untersuche drehstift" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.6.action" "Drehstift ziehen" "ziehe drehstift" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.6.east" "Weiter: Achsenzelt" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.6.west" "Weiter: Lampenölabfluss" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-LAMP-OIL-DRAIN>
-        <CHOICE "wt.4.7.inspect" "Filzfilter untersuchen" "untersuche filzfilter" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.7.action" "Filzfilter anheben" "hebe filzfilter" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.7.east" "Weiter: Drehregal" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.7.down" "Weiter: Wollkiste" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-WOOL-CRATE>
-        <CHOICE "wt.4.8.inspect" "Wollpolster untersuchen" "untersuche wollpolster" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.8.action" "Wollpolster berühren" "berühre wollpolster" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.8.up" "Weiter: Lampenölabfluss" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.8.south" "Weiter: Maultierübungsplatz" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.8.se" "Weiter: Spänestufe" "südosten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-MULE-TRIAL-PEN>
-        <CHOICE "wt.4.9.inspect" "kurzer Wagenheber untersuchen" "untersuche wagenheber" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.9.action" "kurzer Wagenheber drehen" "drehe wagenheber" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.9.north" "Weiter: Wollkiste" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.9.west" "Weiter: Erste Schrittbiegung" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-FIRST-STEP-BEND>
-        <CHOICE "wt.4.10.inspect" "Abdeckmatte untersuchen" "untersuche abdeckmatte" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.10.action" "Abdeckmatte ziehen" "ziehe abdeckmatte" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.10.east" "Weiter: Maultierübungsplatz" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.10.up" "Weiter: Kniehohes Tor" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.10.north" "Weiter: Spänestufe" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-KNEE-HIGH-GATE>
-        <CHOICE "wt.4.11.inspect" "Seitenriegel untersuchen" "untersuche seitenriegel" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.11.action" "Seitenriegel ziehen" "ziehe seitenriegel" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.11.down" "Weiter: Erste Schrittbiegung" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.11.west" "Weiter: Pinselspüle" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-BRUSH-RINSE>
-        <CHOICE "wt.4.12.inspect" "Pastenglas untersuchen" "untersuche pastenglas" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.4.12.action" "Pastenglas riechen" "rieche pastenglas" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.4.12.east" "Weiter: Kniehohes Tor" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.4.12.ne" "Weiter: Spänestufe" "nordosten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WT-RAFTER-NOOK>
         <CHOICE "wt.5.1.inspect" "geflochtene Schließe untersuchen" "untersuche schliesse" ,CHOICE-INVESTIGATE 92>
         <CHOICE "wt.5.1.action" "geflochtene Schließe anheben" "hebe schliesse" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.1.south" "Weiter: Kostümschwelle" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.1.north" "Weiter: Beifallsrolle" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.1.east" "Weiter: Soufflierplatz" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.1.west" "Weiter: Sitzkissen" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.1.down" "Weiter: Lagerboden" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-COSTUME-SILL>
-        <CHOICE "wt.5.2.inspect" "Holzschuh untersuchen" "untersuche holzschuh" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.2.action" "Holzschuh berühren" "berühre holzschuh" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.2.north" "Weiter: Sparrennische" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.2.east" "Weiter: Namen am Balken" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-NAMES-ON-THE-BEAM>
-        <CHOICE "wt.5.3.inspect" "eingekerbte Besetzungsliste untersuchen" "untersuche besetzungsliste" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.3.action" "eingekerbte Besetzungsliste lesen" "lies besetzungsliste" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.3.west" "Weiter: Kostümschwelle" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.3.up" "Weiter: Klangschwelle" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-SOUNDING-SILL>
-        <CHOICE "wt.5.4.inspect" "Papierkegel untersuchen" "untersuche papierkegel" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.4.action" "Papierkegel anhören" "höre papierkegel" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.4.down" "Weiter: Namen am Balken" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.4.west" "Weiter: Tänzerhaken" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-DANCER-S-HOOK>
-        <CHOICE "wt.5.5.inspect" "eiserner Kostümhaken untersuchen" "untersuche kostümhaken" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.5.action" "eiserner Kostümhaken berühren" "berühre kostümhaken" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.5.east" "Weiter: Klangschwelle" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.5.north" "Weiter: Kulissenzug" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-WING-PULLEY>
-        <CHOICE "wt.5.6.inspect" "versteckte Rolle untersuchen" "untersuche rolle" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.6.action" "versteckte Rolle drehen" "drehe rolle" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.6.south" "Weiter: Tänzerhaken" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.6.east" "Weiter: Fuchsschwanzmatte" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-FOXTAIL-MAT>
-        <CHOICE "wt.5.7.inspect" "bestickter Schwanz untersuchen" "untersuche schwanz" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.7.action" "bestickter Schwanz berühren" "berühre schwanz" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.7.west" "Weiter: Kulissenzug" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.7.down" "Weiter: Soufflierplatz" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-CORNER-PROMPT>
-        <CHOICE "wt.5.8.inspect" "Hinweiskarte untersuchen" "untersuche hinweiskarte" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.8.action" "Hinweiskarte lesen" "lies hinweiskarte" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.8.up" "Weiter: Fuchsschwanzmatte" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.8.north" "Weiter: Halblichtbühne" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.8.west" "Weiter: Sparrennische" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-HALF-LIGHT-STAGE>
-        <CHOICE "wt.5.9.inspect" "Verdunkelungszunge untersuchen" "untersuche verdunkelungszunge" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.9.action" "Verdunkelungszunge drücken" "drücke verdunkelungszunge" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.9.south" "Weiter: Soufflierplatz" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.9.west" "Weiter: Beifallsrolle" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-ROLL-OF-APPLAUSE>
-        <CHOICE "wt.5.10.inspect" "weicher Stopfen untersuchen" "untersuche stopfen" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.10.action" "weicher Stopfen berühren" "berühre stopfen" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.10.east" "Weiter: Halblichtbühne" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.10.west" "Weiter: Vorhangrücklauf" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.10.south" "Weiter: Sparrennische" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-CURTAIN-RETURN>
-        <CHOICE "wt.5.11.inspect" "gepolsterte Klampe untersuchen" "untersuche klampe" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.11.action" "gepolsterte Klampe ziehen" "ziehe klampe" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.11.east" "Weiter: Beifallsrolle" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.11.south" "Weiter: Sitzkissen" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
-       (<EQUAL? ,HERE ,WT-SEAT-CUSHION>
-        <CHOICE "wt.5.12.inspect" "Samtstück untersuchen" "untersuche samtstück" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "wt.5.12.action" "Samtstück berühren" "berühre samtstück" ,CHOICE-EXPERIMENT 86>
-        <CHOICE "wt.5.12.north" "Weiter: Vorhangrücklauf" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "wt.5.12.east" "Weiter: Sparrennische" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "wt.5.1.down" "Weiter: Vorratsboden" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,WORKBENCH-TOP>
         <COND (<NOT ,REPAIR-BOOK-OPEN> <CHOICE "wt.anchor.wt-lamp-platform" "Weiter: Lampenplattform" "oben" ,CHOICE-RETURN 54> <CHOICE-DETAILS "group" "move">)>)
        (<EQUAL? ,HERE ,CLOCK-SQUARE>
@@ -2623,24 +1998,6 @@ coat, and the pages in his handwriting."
        (<EQUAL? ,HERE ,STORAGE-LOFT>
         <CHOICE "wt.anchor.wt-rafter-nook" "Weiter: Sparrennische" "oben" ,CHOICE-RETURN 54> <CHOICE-DETAILS "group" "move">)>>
 
-<ROUTINE WT-TIN-DUCK-F ()
- <COND (<VERB? EXAMINE>
-        <COND (,WT-SPRING-CATCH-DONE <TELL "Das Zinnmodell ruht gerade auf zwei Rädern. Rechts ragt die Achse weiter heraus; links reicht sie für das neue Rad genau aus." CR>)
-              (T <TELL "Das Probemodell besteht ganz aus Zinn, anders als die schiefe Holzente auf der Werkbank. Ein einzelner Kratzer links weist auf die Form für das fehlende Rad." CR>)>
-        <RTRUE>)
-       (<VERB? PUSH>
-        <COND (,WT-SPRING-CATCH-DONE <TELL "Pip gibt der Zinnente einen kleinen Schubs. Sie folgt der Bahn und kommt von selbst zurück, noch immer aufrecht." CR>)
-              (T <TELL "Die geschlossene Sperre bietet ihr einen sicheren Warteplatz. Benutze die Radform, bevor du die Bahn ausprobierst." CR>)>
-        <RTRUE>)
-       (<VERB? KNOCK> <TELL "Ein leises, hohles Klonk. Eine Holzente würde sanfter antworten." CR> <RTRUE>)>>
-
-<ROUTINE WT-TIN-MULE-F ()
- <COND (<VERB? EXAMINE>
-        <COND (,WT-SIDE-BOLT-DONE <TELL "Sein vierter Huf zeigt noch immer nach außen. Gerade in diesem seltsamen Winkel kann er etwas Gewicht tragen." CR>)
-              (T <TELL "Das Zinnmaultier steht still, während der Wagenheber es trägt. Seine zerkratzte Seite zeigt dasselbe eingerahmte Zeichen wie der Name im Verzeichnis." CR>)>
-        <RTRUE>)
-       (<VERB? RUB> <TELL "Pip krault es zwischen den Ohren, wo nichts geschliffen oder geradegerichtet werden muss. Das Maultier neigt den Kopf zu Pips Hand." CR> <RTRUE>)
-       (<VERB? LISTEN> <TELL "Drei schwere Tritte und ein leichter vierter sind zu hören. Der helle Klang gehört zu einem anderen Metall, nicht zu einem anderen Tier." CR> <RTRUE>)>>
 
 ;"Book state."
 
@@ -3825,31 +3182,16 @@ coat, and the pages in his handwriting."
             <SCENE "heart.silent"
                    "In der riesigen, stillen Herzkammer warten Spielzeuge im Schatten.">)>)>>
 
-;"The tray changes thresholds with the weight itself. It gives Purl a choice."
-<ROUTINE WT-BENCH-RAISED? () <IN? ,WT-BRASS-REEL ,WT-COUNTER-CUP>>
+;"The tray changes thresholds with the weight itself."
+<ROUTINE WT-BENCH-RAISED? () <RFALSE>>
 
-<ROUTINE WT-BENCH-TO-WINDOW ()
- <COND (<WT-BENCH-RAISED?> <RETURN ,WT-PORTER-WINDOW>)
-       (T <TELL "Die Lieferschwelle liegt über der Bank. Mit der Gegengewichtsschale lässt sich die Bank anheben." CR> <RFALSE>)>>
+<ROUTINE WT-BENCH-TO-REST () <RETURN ,WT-GROUND-REST>>
 
-<ROUTINE WT-WINDOW-TO-BENCH ()
- <COND (<WT-BENCH-RAISED?> <RETURN ,WT-PORTER-BENCH>)
-       (T <TELL "Die nahe Bankkante liegt weit unter der Schwelle. Nimm den Weg über die Ersatzschürze und die Seitentür." CR> <RFALSE>)>>
-
-<ROUTINE WT-BENCH-TO-REST ()
- <COND (<NOT <WT-BENCH-RAISED?>> <RETURN ,WT-GROUND-REST>)
-       (T <TELL "Pip sieht den Teppich, aber von der angehobenen Bank ist es zu weit hinunter. Der Pfotendurchgang führt außen herum." CR> <RFALSE>)>>
-
-<ROUTINE WT-REST-TO-BENCH ()
- <COND (<NOT <WT-BENCH-RAISED?>> <RETURN ,WT-PORTER-BENCH>)
-       (T <TELL "Die Bank ist für Pip außer Reichweite. Der niedrige Pfotendurchgang bleibt offen." CR> <RFALSE>)>>
+<ROUTINE WT-REST-TO-BENCH () <RETURN ,WT-PORTER-BENCH>>
 
 <ROUTINE WT-PORTER-BENCH-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "An der schwenkbaren Bank hängt eine Gegengewichtsschale. Die Treppe liegt im Süden, der Pfotendurchgang im Westen.">
-        <COND (<WT-BENCH-RAISED?> <TELL " Die Bank reicht bis zur hohen Lieferschwelle im Nordosten. Der Teppich im Osten ist zu weit unten.">)
-              (T <TELL " Die Bank reicht zum Ruheplatz im Osten. Die Lieferschwelle im Nordosten ist zu hoch.">)>
-        <CRLF>)>>
+        <TELL "An der schwenkbaren Bank hängt eine Gegengewichtsschale. Die Bank reicht zum Ruheplatz im Osten." CR>)>>
 
 <ROUTINE WT-PORTER-TRAY-F ()
  <COND (<VERB? EXAMINE>
@@ -3860,77 +3202,31 @@ coat, and the pages in his handwriting."
         <TELL "Die Bank kippt unter Pips Hand und kommt zur Ruhe, sobald Pip loslässt. Sie braucht ein Gewicht, das in der Schale bleiben kann." CR> <RTRUE>)>>
 
 <ROUTINE WT-COUNTER-CUP-F ()
- <COND (<AND <EQUAL? ,PRSI ,WT-COUNTER-CUP> <VERB? PUT PUT-ON>>
-        <COND (<AND <EQUAL? ,PRSO ,WT-BRASS-REEL> <HELD? ,PRSO>>
-               <MOVE ,WT-BRASS-REEL ,WT-COUNTER-CUP>
-               <TELL "Die Messingspule sitzt in der Schale. Die nahe Kante steigt sanft, bis die Latten die hohe Schwelle erreichen." CR>
-               <COND (<IN? ,WT-PURL ,WT-PORTER-BENCH>
-                      <TELL "Purl legt beide Pfoten flach auf. „Ich kann hier oben Dinge abliefern. Das heißt nicht, dass ich hier oben bleiben möchte.“" CR>)>)
-              (T <TELL "Das sitzt nicht sicher in der runden Schale. Man könnte es zu leicht im Spalt verlieren." CR>)>
-        <RTRUE>)
-       (<VERB? EXAMINE>
-        <COND (<WT-BENCH-RAISED?> <TELL "Die Spule liegt dicht an der Innenwand. Die Schale hält das entfernte Ende unten." CR>)
-              (T <TELL "Der runde Boden ist so breit wie eine Spule. Ein eckiger Gegenstand müsste auf seiner Kante stehen." CR>)>
-        <RTRUE>)>>
-
-<ROUTINE WT-BRASS-REEL-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Sie ist schwerer als eine leere Spule. Ihr flacher Rand würde in einer runden Schale aufliegen, statt wegzurollen." CR> <RTRUE>)
-       (<VERB? RUB> <TELL "Die Schnur liegt in ihrer abgenutzten Rille; keine lose Schlaufe kann eine Pfote einfangen." CR> <RTRUE>)
-       (<AND <VERB? TAKE> <IN? ,WT-BRASS-REEL ,WT-COUNTER-CUP>>
-        <MOVE ,WT-BRASS-REEL ,WINNER>
-        <TELL "Pip hebt die Spule heraus. Die Bank sinkt, bis ihre nahe Kante wieder den Teppich erreicht." CR> <RTRUE>)>>
+        <TELL "Der runde Boden ist so breit wie eine Spule. Ein eckiger Gegenstand müsste auf seiner Kante stehen." CR> <RTRUE>)>>
 
 <ROUTINE WT-PURL-DESC (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
                <TELL "Purl hat eine Papierpfote unter den Teppich gesteckt. Die andere liegt noch draußen, als hätte er sich noch nicht ganz entschieden, mit der Arbeit aufzuhören." CR>)
-              (<WT-BENCH-RAISED?>
-               <TELL "Purl hält sich mit einer flachen Pfote an der hohen Kante fest und schaut zum Teppich, ohne sich hinüberzulehnen." CR>)
               (T <TELL "Purl wiegt sich am Ende der Latten auf den Fersen." CR>)>
         <RTRUE>)>>
 
 <ROUTINE WT-PURL-F ()
- <COND (<AND <VERB? SHOW> <EQUAL? ,PRSI ,WT-PURL> <EQUAL? ,PRSO ,WT-BRASS-REEL>>
-        <TELL "Purl tippt mit einem Papierzeigefinger auf den runden Boden. „Das ist ein gutes Gewicht. Nur ein Teil der Bank muss tiefer sinken, wenn du es hineinlegst.“" CR> <RTRUE>)
-       (<AND <VERB? GIVE GIVE-TO> <EQUAL? ,PRSI ,WT-PURL> <EQUAL? ,PRSO ,WT-BRASS-REEL>>
-        <TELL "Purl hebt beide Pfoten. „Ich habe heute genug getragen. Wenn es die Bank bewegen soll, leg es selbst in die Schale.“" CR> <RTRUE>)
-       (<VERB? EXAMINE>
+ <COND (<VERB? EXAMINE>
         <TELL "Purl ist aus einer alten Lieferliste gefaltet. Ein halbes Dutzend Namen steht auf seinem weißen Rücken; eine Falte läuft genau durch seinen eigenen." CR> <RTRUE>)
        (<VERB? TAKE RUB>
         <TELL "Purl macht einen halben Schritt zurück. „Ich kann ein Paket tragen. Ich möchte nicht das Paket sein.“" CR> <RTRUE>)
        (<VERB? TELL>
         <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
                <TELL "Purl blickt zum Fenster und schiebt auch die zweite Pfote unter den Teppich. „Das kann bis morgen warten. Briefe gibt es dann immer noch.“" CR>)
-              (<WT-BENCH-RAISED?>
-               <TELL "Purl klammert sich weiter an die Latten. „Für die Briefe ist die Schwelle gut. Mir wäre fester Boden lieber, ohne den Spalt darunter.“" CR>)
               (T <MOVE ,WT-PURL ,WT-GROUND-REST>
                  <TELL "Purl setzt erst einen Fuß auf den Teppich, dann den anderen. „Ich darf hier aufhören, ohne jemandem etwas schuldig zu bleiben.“ Aus eigener Kraft geht er zum Kleiderhaken." CR>)>
         <RTRUE>)>>
 
-<ROUTINE WT-PAW-SILL-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Auf der Schwelle ist ein breiter Platz für ein Paket und ein schmaler für die Zehen dessen, der es hindurchreicht." CR> <RTRUE>)
-       (<VERB? RUB> <TELL "Die Schwelle ist an einer kalten, halbmondförmigen Stelle abgewetzt. Hier ruhte eine Papierpfote, während jemand auf Antwort wartete." CR> <RTRUE>)>>
-
 <ROUTINE WT-COAT-PEG-F ()
  <COND (<VERB? EXAMINE RUB>
         <TELL "Der Haken ist stark genug für einen Papiermantel. Sein Ende ist weich, weil jemand es umgefaltet hat, damit der Mantel nicht reißt." CR> <RTRUE>)>>
-
-<ROUTINE WT-AIRY-APRON-F ()
- <COND (<VERB? EXAMINE LOOK-UNDER>
-        <TELL "Unter der Schürze wird das Licht honigfarben. Für ein Kind oder einen Papierhasen ist hier Platz, doch auf dem Boden ist nichts versteckt." CR> <RTRUE>)
-       (<VERB? RUB> <TELL "Die neueren Stiche sind schwer zu erkennen, bis Pip den Saum von unten abreibt." CR> <RTRUE>)>>
-
-<ROUTINE WT-PAW-RIDGES-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Die Spuren führen am Boden um den Drehpunkt herum. Jemand hat sie ausgetreten, um größeren Füßen Platz zu lassen." CR> <RTRUE>)
-       (<VERB? RUB> <TELL "Die Rillen fühlen sich an wie die Innenseite der abgenutzten gelben Stiftschale zu Hause." CR> <RTRUE>)>>
-
-<ROUTINE WT-SHORT-STEP-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Jemand hat eine kleinere Stufe in die große geschnitten, ohne den Platz für einen großen Fuß wegzunehmen." CR> <RTRUE>)
-       (<VERB? RUB> <TELL "Die kleinere Stufe ist an ihrer Innenseite bis ganz nach oben glatt poliert." CR> <RTRUE>)>>
 
 <ROUTINE V-SHOW ()
  <TELL "Pip zeigt " THE ,PRSI ": " THE ,PRSO ". Der Gegenstand bleibt bei Pip." CR>

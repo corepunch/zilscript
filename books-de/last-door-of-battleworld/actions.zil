@@ -196,31 +196,19 @@
                      "Der Versandhof liegt nördlich der Reparaturwerkstatt."
                      "Lies die Fahrgasttafel, um Namen für das Dorf zu registrieren."
                      "LIES FAHRGASTTAFEL">)
-                 (<NOT ,BW-SURVEY-READ>
-                  <SHOW-HINT 4
-                     "Zwei Routen führen vom Dorf weg, aber du kennst den Unterschied nicht."
-                     "Die Vermessungsstation liegt nördlich jenseits der trockenen Kreuzung."
-                     "Lege die Gangway nieder und lies die Vermessungskarte."
-                     "SCHIEB GANGWAY dann LIES VERMESSUNGSKARTE">)
-                 (<NOT ,BW-SIGNAL-PINNED>
-                  <SHOW-HINT 5
-                     "Die Torhauslever haben nichts anzuzeigen."
-                     "Eine Signalflagge ist im Leuchtraketen-Spind auf der Klippe gespeichert."
-                     "Nimm die Flagge nördlich durch die Klippe und den Signalboden, dann befestige sie am Mast."
-                     "ÖFFNE LEUCHTRAKETEN-SPIND; NIMM SIGNALFLAGGE; LEG SIGNALFLAGGE IN SIGNALMAST">)
                  (<NOT ,BW-SIGNAL-ROUTE>
-                  <SHOW-HINT 6
+                  <SHOW-HINT 4
                      "Die Besatzung wartet auf eine Richtungsanweisung."
                      "Das Torhaus hat zwei Hebel: Kamm und Kanal."
                      "Zieh den Hebel für welche Route du bevorzugst."
                      "ZIEH KAMMHEBEL oder ZIEH KANALHEBEL">)
                  (<NOT ,BW-RATIONS-READY>
-                  <SHOW-HINT 7
+                  <SHOW-HINT 5
                      "Die Familien brauchen Essen für den Übergang."
                      "Die Dorfgemeinschaft, Kornkammer und der Versammlungsraum liegen nördlich des Dorfes."
                      "Ordne Familien auf der Tafel zu, fülle Getreidesäcke, dann öffne die Rationentruhe."
                      "LIES FAMILIENTAFEL; ZIEH GETREIDESCHAUFEL; ÖFFNE RATIONENTRUHE">)
-                 (T <SHOW-HINT 8
+                 (T <SHOW-HINT 6
                      "Alle müssen erfasst sein."
                      "Der Musterungshof und das Empfangshaus liegen am nördlichen Ende der Route."
                      "Lies die Musterungsrolle, dann öffne das Empfangstor."
@@ -507,8 +495,6 @@
          <COND (<NOT ,BW-PLAN-READ> <MSG-BW-REVERSE-BLOCK>)
                (,BW-WON <RTRUE>)
                (<NOT ,BW-EVAC-ROUTE> <MSG-BW-EVACUATION-BLOCK>)
-               (<NOT ,BW-RETURN-READY>
-                <TELL "Der Konverter könnte Energie zurückschicken, aber der Rückführkreis ist noch nicht bereit." CR>)
                (T <SETG BW-WON 3>
                   <COND (,BW-BELL-RUNG <MSG-VILLAGE-FAREWELL>)>
                   <MSG-BW-EVACUATION-END>
@@ -521,25 +507,12 @@
   stay usable independently of the hero's power checks."
 
 <GLOBAL BW-PASSENGERS-READ <>>
-<GLOBAL BW-CISTERN-SET <>>
-<GLOBAL BW-PLANK-DOWN <>>
-<GLOBAL BW-SURVEY-READ <>>
-<GLOBAL BW-VANE-READ <>>
-<GLOBAL BW-SIGNAL-PINNED <>>
 <GLOBAL BW-SIGNAL-ROUTE <>>
 <GLOBAL BW-FAMILIES-MATCHED <>>
-<GLOBAL BW-SCREEN-SET <>>
-<GLOBAL BW-FERRY-SET <>>
 <GLOBAL BW-GRAIN-READY <>>
 <GLOBAL BW-RATIONS-READY <>>
 <GLOBAL BW-MUSTER-ROUTE <>>
 <GLOBAL BW-EVAC-ROUTE <>>
-<GLOBAL BW-DOCK-READ <>>
-<GLOBAL BW-BRAKE-SET <>>
-<GLOBAL BW-RETURN-CHART-READ <>>
-<GLOBAL BW-ECHO-HEARD <>>
-<GLOBAL BW-BALLAST-LINKED <>>
-<GLOBAL BW-RETURN-READY <>>
 
 <ROUTINE BWX-PASSENGERS-F ()
  <COND (<VERB? READ EXAMINE>
@@ -549,64 +522,6 @@
                <TELL "Alle Ruderbootpassagiere stehen auf der Tafel. Eine von ihnen, Ren, hat darum gebeten, bei ihrem Großvater zu bleiben. Schreib ihre Namen für das Dorf ab. Der Kamm ist zu Fuß schneller. Die Kanalfähre kann Menschen befördern, die Rast brauchen." CR>)
               (T <TELL "Hier ist Platz für die Leute vom Rettungsboot. Bring sie ans Ufer und ihre Namen können hier eingetragen werden." CR>)>)>>
 
-<ROUTINE BWX-WATER-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Das Wasserrad speist den Kanal. Seine Schaufeln sind trocken oberhalb einer Niedrigwassermarke." CR>)
-       (<VERB? MOVE PUSH TURN BW-TURN USE>
-        <COND (,BW-CISTERN-SET <TELL "Das Rad ist geöffnet verriegelt. Wasser fließt noch zum Kanal." CR>)
-              (T <SETG BW-CISTERN-SET T>
-                 <SCORE-UPD 3>
-                 <TELL "Wasser steigt über die alte Gezeitenmarke und ergießt sich in den Kanal. Weit unten erhebt sich eine Fähre aus dem Schlamm." CR>)>)>>
-
-<ROUTINE BWX-PLANK-F ()
- <COND (<VERB? EXAMINE>
-        <COND (,BW-PLANK-DOWN <TELL "Die Gangway liegt eben über der Lücke." CR>)
-              (T <TELL "Die Gangway ruht auf einem Drehpunkt, ihr fernes Ende hängt über der Lücke." CR>)>)
-       (<VERB? PUSH MOVE BW-PULL BW-TURN USE>
-        <COND (,BW-PLANK-DOWN <TELL "Die Gangway liegt bereits unten." CR>)
-              (T <SETG BW-PLANK-DOWN T>
-                 <SCORE-UPD 3>
-                 <TELL "Die Gangway kippt und liegt auf dem fernen Stein auf. Die Vermessungsstation liegt nördlich." CR>)>)>>
-
-<ROUTINE BWX-SURVEY-F ()
- <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,BW-SURVEY-READ> <SCORE-UPD 2>)>
-        <SETG BW-SURVEY-READ T>
-        <TELL "Die Vermessungskarte hat zwei Linien. Der blaue Kammpfad dient Menschen, die im Wind gehen können. Der bernsteinfarbene Kanalpfad erlaubt ihnen zu fahren, aber seine Fähre liegt zu tief, bis die Zisterne sich füllt. Das Torhaussignal sagt der Besatzung, welche Linie sie bedienen soll." CR>)>>
-
-<ROUTINE BWX-VANE-F ()
- <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,BW-VANE-READ> <SCORE-UPD 2>)>
-        <SETG BW-VANE-READ T>
-        <TELL "Die Wetterfahne senkt sich, wenn die Böen von unten kommen. Der Windschutz am Mühlenweg sollte ins Tal zeigen, damit die Kammüberquerung ruhig bleibt." CR>)>>
-
-<ROUTINE BWX-FLARE-F ()
- <COND (<VERB? EXAMINE LOOK-INSIDE>
-        <COND (<FSET? ,BWX-FLARE-LOCKER ,OPENBIT>
-               <TELL "Der Spind ist offen. Suche nach einer Flagge mit einer Schlaufe zum Befestigen an " THE ,BWX-SIGNAL-MAST ,PERIOD>)
-              (T <TELL "Der Leuchtraketen-Spind hat einen losen Deckel. Du kannst ihn von Hand öffnen." CR>)>)
-       (<VERB? OPEN>
-        <FSET ,BWX-FLARE-LOCKER ,OPENBIT>
-        <COND (<IN? ,BWX-SIGNAL-FLAG ,BWX-FLARE-LOCKER>
-               <TELL "Im Spind liegt eine gefaltete Signalflagge." CR>)
-              (T <TELL "Die Signalflagge ist nicht im Spind." CR>)>)>>
-
-<ROUTINE BWX-FLAG-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Eine Seite ist blau, die andere bernsteinfarben. Eine genähte Schlaufe passt an " THE ,BWX-SIGNAL-MAST ,PERIOD>)>>
-
-<ROUTINE BWX-MAST-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSO ,BWX-SIGNAL-FLAG> <EQUAL? ,PRSI ,BWX-SIGNAL-MAST>>
-        <COND (,BW-SIGNAL-PINNED <TELL "Die Flagge ist bereits befestigt." CR>)
-              (<IN? ,BWX-SIGNAL-FLAG ,WINNER>
-               <SETG BW-SIGNAL-PINNED T>
-               <SCORE-UPD 3>
-               <REMOVE ,BWX-SIGNAL-FLAG>
-               <TELL "Die Schlaufe greift ein. Vom Torhaus aus kannst du jede Seite derselben Flagge hochklappen." CR>)
-              (T <TELL "Du musst die Signalflagge in der Hand haben." CR>)>)
-       (<VERB? EXAMINE LOOK-INSIDE>
-        <COND (,BW-SIGNAL-PINNED <TELL "Die Flagge ist befestigt. Die beiden Hebel im Torhaus entscheiden, welche Seite die Besatzung sieht." CR>)
-              (T <TELL "Es gibt eine leere Halterung. Leg die Signalflagge in " THE ,BWX-SIGNAL-MAST ,PERIOD>)>)>>
 
 <ROUTINE BWX-ROUTE-LEVER-F ("AUX" ROUTE)
  <SET ROUTE <COND (<EQUAL? ,PRSO ,BWX-RIDGE-LEVER> 1) (T 2)>>
@@ -616,22 +531,14 @@
               (T <TELL "Der Kanalhebel ist mit SCHILFPFAD in bernsteinfarbenen Buchstaben gestempelt." CR>)>)
        (<VERB? MOVE PUSH BW-PULL BW-TURN USE>
         <COND (,BW-EVAC-ROUTE <TELL "Das Empfangstor ist offen. Die Leute sind bereits auf der Route, der sie zugestimmt haben." CR>)
-              (<NOT ,BW-SURVEY-READ> <TELL "Der Hebel verbindet sich mit einem Pfad unten, aber du weißt nicht, welchen er bedient." CR>)
               (<NOT ,BW-PASSENGERS-READ> <TELL "Die Besatzung hat keinen Ort, wohin sie Leute schicken kann. Noch sind keine Namen auf der Tafel." CR>)
-              (<NOT ,BW-SIGNAL-PINNED> <TELL "Der Hebel zieht an einem leeren Kabel. Es ist keine Flagge am Mast." CR>)
               (<EQUAL? .ROUTE ,BW-SIGNAL-ROUTE> <TELL "Diese Route wird bereits angezeigt." CR>)
               (T <SETG BW-SIGNAL-ROUTE .ROUTE>
                  <COND (<EQUAL? .ROUTE 1>
                         <TELL "Die Flagge zeigt Blau. Die Versandbesatzung macht sich auf den Weg zum Mühlenweg jenseits der Dorfgemeinschaft. Die Lagerstufen sind unter dir offen." CR>)
                        (T <TELL "Die Flagge zeigt Bernstein. Die Versandbesatzung nimmt den Kanalpfad bei der Dorfgemeinschaft. Die Lagerstufen sind unter dir offen." CR>)>)>)>>
 
-<ROUTINE BW-RIDGE-PATH ()
- <COND (<EQUAL? ,BW-SIGNAL-ROUTE 1> ,BWX-MILL-WALK)
-       (T <TELL "Der Mühlenweg ist leer. Es wurde keine Besatzung auf diesen Weg geschickt." CR> <RFALSE>)>>
 
-<ROUTINE BW-CANAL-PATH ()
- <COND (<EQUAL? ,BW-SIGNAL-ROUTE 2> ,BWX-REED-PATH)
-       (T <TELL "Der Schilfpfad ist leer. Es wurde keine Besatzung auf diesen Weg geschickt." CR> <RFALSE>)>>
 
 <ROUTINE BWX-FAMILY-F ()
  <COND (<VERB? READ EXAMINE>
@@ -641,25 +548,6 @@
                <TELL "Du ordnest die Familien den Namen auf der Fahrgasttafel zu. Ren hat einen Kreis um sich und ihren Großvater gezeichnet. Du lässt ihre Namen zusammen für " THE ,BWX-MUSTER-ROLL ,PERIOD>)
               (T <TELL "Die Familientafel hat Lücken neben mehreren Namen. Die Fahrgasttafel im Versandhof sagt dir, wer vom Rettungsboot gekommen ist." CR>)>)>>
 
-<ROUTINE BWX-SCREEN-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Windschutz dreht sich auf seinem Fuß. Eine Seite ist glatt, die andere fängt die Böen." CR>)
-       (<VERB? PUSH MOVE BW-TURN USE>
-        <COND (<NOT ,BW-VANE-READ>
-               <TELL "Der Wind könnte jede Seite treffen. Du hast keine Ahnung, woher die Böen kommen." CR>)
-              (,BW-SCREEN-SET <TELL "Der Schutz schirmt den Weg bereits ab." CR>)
-              (T <SETG BW-SCREEN-SET T>
-                 <SCORE-UPD 3>
-                 <TELL "Du stellst den Schutz zum Tal hin. In der Stille dahinter nimmt Ren ihren Großvater beim Arm und die beiden gehen durch." CR>)>)>>
-
-<ROUTINE BWX-FERRY-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Fährenkette läuft zu einer Anlegestelle hinunter. Ihre Glieder sind schlaff." CR>)
-       (<VERB? PUSH MOVE BW-PULL USE>
-        <COND (<NOT ,BW-CISTERN-SET>
-               <TELL "Die Fähre gräbt sich in den Schlamm. Das Wasser ist zu niedrig, um sie zu heben." CR>)
-              (,BW-FERRY-SET <TELL "Die Fähre ist bereits an der Anlegestelle vertäut." CR>)
-              (T <SETG BW-FERRY-SET T>
-                 <SCORE-UPD 3>
-                 <TELL "Die Fähre drückt sich an die Anlegestelle. Rens Großvater setzt sich in den Bug und hält einen Platz an seiner Seite frei." CR>)>)>>
 
 <ROUTINE BWX-GRAIN-F ()
  <COND (<VERB? EXAMINE> <TELL "Trockenes Getreide füllt einen langen Trog. Eine Schaufel liegt an einem Ende, neben einer Reihe leerer Mehlsäcke." CR>)
@@ -683,14 +571,9 @@
 <ROUTINE BWX-MUSTER-F ()
  <COND (<VERB? READ EXAMINE>
         <COND (<NOT ,BW-RATIONS-READY> <TELL "Die Rolle hat Namen, aber die Reisenden haben noch kein Essen für den Übergang." CR>)
-              (<EQUAL? ,BW-SIGNAL-ROUTE 1>
-               <COND (,BW-SCREEN-SET <SETG BW-MUSTER-ROUTE 1>
-                      <TELL "Alle sind auf der Kammliste erfasst. Das Empfangstor kann öffnen." CR>)
-                     (T <TELL "Die Kammläufer warten auf den Windschutz am Mühlenweg." CR>)>)
-              (<EQUAL? ,BW-SIGNAL-ROUTE 2>
-               <COND (,BW-FERRY-SET <SETG BW-MUSTER-ROUTE 2>
-                      <TELL "Alle sind auf der Fährliste erfasst. Das Empfangstor kann öffnen." CR>)
-                     (T <TELL "Die Kanalgruppe wartet auf die Fähre am Schilfpfad." CR>)>)
+              (,BW-SIGNAL-ROUTE
+               <SETG BW-MUSTER-ROUTE ,BW-SIGNAL-ROUTE>
+               <TELL "Alle sind erfasst. Das Empfangstor kann öffnen." CR>)
               (T <TELL "Der Musterungsraum wartet auf das Torhaussignal." CR>)>)>>
 
 <ROUTINE BWX-RECEIVE-F ()
@@ -710,72 +593,6 @@
                         <TELL "Die Kammbesatzung bringt die letzten Läufer unter Dach. Ren tippt auf den Stiefel ihres Großvaters, um ihm zu zeigen, dass sie es geschafft haben." CR>)
                        (T <TELL "Die Fährbesatzung bringt ihre Passagiere unter Dach. Ren bringt ihren Großvater zum Lachen, indem sie ihn Kapitän nennt." CR>)>
                  <TELL "Die Leute sind bereit für einen Weg nach Hause. Nimm die Treppe hinunter zum Markt zum Webstuhl oder zum Weltschiff." CR>)>)>>
-
-<ROUTINE BWX-DOCK-F ()
- <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,BW-DOCK-READ> <SCORE-UPD 2>)>
-        <SETG BW-DOCK-READ T>
-        <TELL "Die Tafel warnt, dass der Konverter das Deck einmal pro Zyklus schaukelt. Drück die Brückenbremse, wenn das Deck auf deiner Seite sinkt. Eine Rückkehrkarte im Kartengewölbe zeigt, wohin Energie gehen kann." CR>)>>
-
-<ROUTINE BWX-BRAKE-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Brückenbremse hat einen Zahn, der das Gewicht des Decks tragen muss. Das Deck hebt und senkt sich in einem langsamen Zyklus." CR>)
-       (<VERB? PUSH MOVE BW-TURN USE>
-        <COND (<NOT ,BW-DOCK-READ> <TELL "Das Deck hebt sich unter der Bremse. Du weißt nicht, wann es sinkt." CR>)
-              (,BW-BRAKE-SET <TELL "Die Bremse hält das Deck eben." CR>)
-              (T <SETG BW-BRAKE-SET T>
-                 <SCORE-UPD 3>
-                 <TELL "Du wartest auf das Senken. Die Bremse nimmt das Gewicht des Decks auf, und der Weg nördlich zum Frachtraum kommt auf gleiches Niveau." CR>)>)>>
-
-<ROUTINE BWX-DRAWER-F ()
- <COND (<VERB? EXAMINE> <TELL "Ein Diagramm auf der Frachtschublade zeigt einen Schunt, der zwei Kontakte überbrückt. Die Schublade kann ganz herausgezogen werden." CR>)
-       (<VERB? OPEN>
-        <FSET ,BWX-CARGO-DRAWER ,OPENBIT>
-        <COND (<IN? ,BWX-BRASS-SHUNT ,BWX-CARGO-DRAWER>
-               <TELL "Ein Messing-Schunt sitzt in einem Ausschnitt der Schublade." CR>)
-              (T <TELL "Der Ausschnitt des Schunts ist leer." CR>)>)>>
-
-<ROUTINE BWX-SHUNT-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Schunt verbindet zwei Kontakte genau in der Breite der Lücke in " THE ,BWX-BALLAST-SOCKET ,PERIOD>)>>
-
-<ROUTINE BWX-CHART-F ()
- <COND (<VERB? READ EXAMINE>
-        <SETG BW-RETURN-CHART-READ T>
-        <TELL "Zwei Leitungen führen zurück nach Kampfwelt. Beide können Energie zurücksenden, aber nur die, die eine aktive Antwort empfängt, ist sicher. Horch am Echogitter, um zu hören, welche Route die Menschen benutzen." CR>)>>
-
-<ROUTINE BWX-GRILLE-F ()
- <COND (<VERB? EXAMINE LISTEN>
-        <COND (<NOT ,BW-EVAC-ROUTE> <TELL "Das Gitter wiederholt deine Schritte. Es wird eine Antwort weiterleiten, wenn das Empfangstor offen ist und die Leute in Sicherheit sind." CR>)
-              (T <SETG BW-ECHO-HEARD T>
-                 <SCORE-UPD 3>
-                 <COND (,BW-KLAW-FREE <TELL "Klaw tippt eine Note neben dem offenen Prisma. Eine Antwort kommt durch das Gitter. ">)>
-                 <COND (<EQUAL? ,BW-EVAC-ROUTE 1>
-                        <TELL "Drei lebhafte Schritte antworten vom Kamm. Das ist die Leitung, die das aktive Signal trägt." CR>)
-                       (T <TELL "Zwei bedächtige Schläge antworten von der Kanalfähre. Das ist die Leitung, die das aktive Signal trägt." CR>)>)>)>>
-
-<ROUTINE BWX-BALLAST-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSO ,BWX-BRASS-SHUNT> <EQUAL? ,PRSI ,BWX-BALLAST-SOCKET>>
-        <COND (,BW-BALLAST-LINKED <TELL "Der Ballastkreis ist bereits verbunden." CR>)
-              (<IN? ,BWX-BRASS-SHUNT ,WINNER>
-               <SETG BW-BALLAST-LINKED T>
-               <SCORE-UPD 3>
-               <REMOVE ,BWX-BRASS-SHUNT>
-               <TELL "Der Schunt überbrückt die Lücke. Die helle Linie führt weiter nördlich zur Rückkehrstation." CR>)
-              (T <TELL "Halte den Messing-Schunt in der Hand, bevor du ihn einsteckst." CR>)>)
-       (<VERB? EXAMINE LOOK-INSIDE>
-        <COND (,BW-BALLAST-LINKED <TELL "Im verbundenen Anschluss leuchtet ein gleichmäßiges Licht." CR>)
-              (T <TELL "Eine Lücke unterbricht den Rückführkreis. Zwei Kontakte warten auf eine Brücke." CR>)>)>>
-
-<ROUTINE BWX-DIAL-F ()
- <COND (<VERB? EXAMINE> <TELL "Das Zifferblatt hat zwei Positionen. Ein verblasstes Etikett steht VERBINDE MIT AKTIVER LEITUNG." CR>)
-       (<VERB? TURN BW-TURN MOVE USE>
-        <COND (,BW-RETURN-READY <TELL "Das Zifferblatt ist bereits auf die aktive Leitung eingestellt." CR>)
-              (<NOT ,BW-RETURN-CHART-READ> <TELL "Das Zifferblatt klickt zwischen zwei Positionen, aber du weißt nicht, welche Leitung sicher ist." CR>)
-              (<NOT ,BW-BALLAST-LINKED> <TELL "Das Zifferblatt hat keinen Strom. Der Rückführkreis ist irgendwo hinter dir unterbrochen." CR>)
-              (<NOT ,BW-ECHO-HEARD> <TELL "Das Zifferblatt ist aktiv, aber du weißt nicht, welche Leitung die Menschen benutzen." CR>)
-              (T <SETG BW-RETURN-READY T>
-                 <COND (<EQUAL? ,BW-EVAC-ROUTE 1> <TELL "Du verbindest den Konverter mit der aktiven Kammleitung." CR>)
-                       (T <TELL "Du verbindest den Konverter mit der aktiven Kanalleitung." CR>)>
-                 <TELL "Der Konverter liegt durch den westlichen Durchgang." CR>)>)>>
 
 <ROUTINE MSG-BW-EVACUATION-BLOCK ()
  <COND (<NOT ,BW-SIGNAL-ROUTE>
@@ -797,83 +614,28 @@
         <CHOICE "bw.shop.dispatch" "Geh zum Versandhof" "north" ,CHOICE-PROGRESS 97>)
        (<EQUAL? ,HERE ,VILLAGE>
         <CHOICE "bw.village.commons" "Geh zur Dorfgemeinschaft" "north" ,CHOICE-PROGRESS 96>)
-       (<EQUAL? ,HERE ,BW-WORLDSHIP>
-        <CHOICE "bw.ship.dock" "Erforsche den Rückführkreis vom Kai" "east" ,CHOICE-PROGRESS 92>)
-       (<EQUAL? ,HERE ,BW-CONVERTER>
-        <CHOICE "bw.converter.station" "Überprüfe die Rückkehrstation" "east" ,CHOICE-INVESTIGATE 90>)
        (<EQUAL? ,HERE ,BWX-DISPATCH-YARD>
         <COND (<NOT ,BW-PASSENGERS-READ>
                <CHOICE "bw.dispatch.names" "Schreib die Namen der geretteten Passagiere ab" "lies fahrgasttafel" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.dispatch.cistern" "Geh zur Regenzisterne" "north" ,CHOICE-PROGRESS 91>
         <CHOICE "bw.dispatch.shop" "Kehre zur Reparaturwerkstatt zurück" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-RAIN-CISTERN>
-        <COND (<NOT ,BW-CISTERN-SET>
-               <CHOICE "bw.cistern.water" "Hebe das Wasser für die Fähre an" "dreh wasserrad" ,CHOICE-INTERACT 100>)>
-        <CHOICE "bw.cistern.crossing" "Geh zur trockenen Kreuzung" "north" ,CHOICE-PROGRESS 91>
-        <CHOICE "bw.cistern.dispatch" "Geh zurück zum Versand" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-DRY-CROSSING>
-        <COND (,BW-PLANK-DOWN <CHOICE "bw.crossing.survey" "Überquere zur Vermessungsstation" "north" ,CHOICE-PROGRESS 100>)
-              (T <CHOICE "bw.crossing.plank" "Lege die Gangway nieder" "schieb gangway" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.crossing.cistern" "Geh zurück zur Zisterne" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-SURVEY-STATION>
-        <COND (<NOT ,BW-SURVEY-READ>
-               <CHOICE "bw.survey.chart" "Lies, wie sich die zwei Routen unterscheiden" "lies vermessungskarte" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.survey.bluff" "Erklimme die Leuchtfeuer-Klippe" "north" ,CHOICE-PROGRESS 91>
-        <CHOICE "bw.survey.crossing" "Geh zurück zur Kreuzung" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-BEACON-BLUFF>
-        <COND (<NOT ,BW-VANE-READ>
-               <CHOICE "bw.bluff.wind" "Finde heraus, woher die Böen kommen" "untersuche wetterfahne" ,CHOICE-INVESTIGATE 100>)>
-        <CHOICE "bw.bluff.flare" "Erklimme den Leuchtraketen-Hof" "north" ,CHOICE-PROGRESS 91>
-        <CHOICE "bw.bluff.survey" "Geh zurück zur Vermessungsstation" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-FLARE-COURT>
-        <COND (<NOT <FSET? ,BWX-FLARE-LOCKER ,OPENBIT>>
-               <CHOICE "bw.flare.open" "Öffne den Leuchtraketen-Spind" "öffne leuchtraketen-spind" ,CHOICE-PROGRESS 100>)
-              (<IN? ,BWX-SIGNAL-FLAG ,BWX-FLARE-LOCKER>
-               <CHOICE "bw.flare.take" "Nimm die zweiseitige Flagge" "nimm signalflagge" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.flare.loft" "Geh zum Signalboden" "north" ,CHOICE-PROGRESS 91>
-        <CHOICE "bw.flare.bluff" "Geh zurück zur Leuchtfeuer-Klippe" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-SIGNAL-LOFT>
-        <COND (<AND <NOT ,BW-SIGNAL-PINNED> <IN? ,BWX-SIGNAL-FLAG ,WINNER>>
-               <CHOICE "bw.loft.fit" "Befestige die Flagge am Mast" "leg signalflagge in signalmast" ,CHOICE-PROGRESS 100>)
-              (<NOT ,BW-SIGNAL-PINNED>
-               <CHOICE "bw.loft.mast" "Finde heraus, was zum Mast passt" "untersuche signalmast" ,CHOICE-INVESTIGATE 99>)>
-        <CHOICE "bw.loft.gatehouse" "Geh zu den Torhauslever" "north" ,CHOICE-PROGRESS 91>
-        <CHOICE "bw.loft.flare" "Geh zurück zum Leuchtraketen-Hof" "south" ,CHOICE-RETURN 82>)
        (<EQUAL? ,HERE ,BWX-GATEHOUSE>
-        <COND (<AND <NOT ,BW-EVAC-ROUTE> ,BW-PASSENGERS-READ ,BW-SURVEY-READ ,BW-SIGNAL-PINNED>
+        <COND (<AND <NOT ,BW-EVAC-ROUTE> ,BW-PASSENGERS-READ>
                <COND (<NOT <EQUAL? ,BW-SIGNAL-ROUTE 1>>
                       <CHOICE "bw.gatehouse.ridge" "Schick die Besatzung zum Kamm zum Wandern" "zieh kammhebel" ,CHOICE-PROGRESS 98>)>
                <COND (<NOT <EQUAL? ,BW-SIGNAL-ROUTE 2>>
                       <CHOICE "bw.gatehouse.canal" "Schick die Besatzung zum Kanal für eine Fähre" "zieh kanalhebel" ,CHOICE-PROGRESS 97>)>)>
         <COND (,BW-SIGNAL-ROUTE
-               <CHOICE "bw.gatehouse.camp" "Nimm die Stufen hinunter ins Lager" "down" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.gatehouse.loft" "Geh zurück zum Signalboden" "south" ,CHOICE-RETURN 82>)
+               <CHOICE "bw.gatehouse.camp" "Nimm die Stufen hinunter ins Lager" "down" ,CHOICE-PROGRESS 100>)>)
        (<EQUAL? ,HERE ,BWX-COMMONS>
         <COND (<NOT ,BW-FAMILIES-MATCHED>
                <CHOICE "bw.commons.names" "Ordne die Familien der Passagierliste zu" "lies familientafel" ,CHOICE-PROGRESS 100>)>
-        <COND (<EQUAL? ,BW-SIGNAL-ROUTE 1>
-               <CHOICE "bw.commons.ridge" "Folge dem blauen Signal zum Mühlenweg" "north" ,CHOICE-PROGRESS 98>)
-              (<EQUAL? ,BW-SIGNAL-ROUTE 2>
-               <CHOICE "bw.commons.canal" "Folge dem bernsteinfarbenen Signal zum Schilfpfad" "east" ,CHOICE-PROGRESS 98>)>
-        <CHOICE "bw.commons.village" "Geh zurück zum Dorf" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-MILL-WALK>
-        <COND (<NOT ,BW-SCREEN-SET>
-               <CHOICE "bw.walk.screen" "Versuche, den Windschutz einzustellen" "schieb windschutz" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.walk.granary" "Geh östlich zur Kornkammer" "east" ,CHOICE-PROGRESS 93>
-        <CHOICE "bw.walk.commons" "Geh zurück zur Dorfgemeinschaft" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-REED-PATH>
-        <COND (<NOT ,BW-FERRY-SET>
-               <CHOICE "bw.reeds.chain" "Bring die Fähre durch ihre Kette heran" "zieh faehrenkette" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.reeds.granary" "Geh nördlich zur Kornkammer" "north" ,CHOICE-PROGRESS 93>
-        <CHOICE "bw.reeds.commons" "Geh zurück zur Dorfgemeinschaft" "west" ,CHOICE-RETURN 82>)
+        <CHOICE "bw.commons.village" "Geh zurück zum Dorf" "south" ,CHOICE-RETURN 82>
+        <CHOICE "bw.commons.granary" "Geh nördlich zur Kornkammer" "north" ,CHOICE-PROGRESS 93>)
        (<EQUAL? ,HERE ,BWX-GRANARY>
         <COND (<NOT ,BW-GRAIN-READY>
                <CHOICE "bw.granary.sacks" "Fülle Mehlsäcke für den Übergang" "zieh getreideschaufel" ,CHOICE-PROGRESS 100>)>
         <CHOICE "bw.granary.assembly" "Geh nördlich zum Versammlungsraum" "north" ,CHOICE-PROGRESS 93>
-        <COND (<EQUAL? ,BW-SIGNAL-ROUTE 1>
-               <CHOICE "bw.granary.walk" "Geh zurück zum Mühlenweg" "west" ,CHOICE-RETURN 82>)
-              (<EQUAL? ,BW-SIGNAL-ROUTE 2>
-               <CHOICE "bw.granary.reeds" "Geh zurück zum Schilfpfad" "south" ,CHOICE-RETURN 82>)>)
+        <CHOICE "bw.granary.commons" "Geh zurück zur Dorfgemeinschaft" "south" ,CHOICE-RETURN 82>)
        (<EQUAL? ,HERE ,BWX-ASSEMBLY-ROOM>
         <COND (<NOT ,BW-RATIONS-READY>
                <CHOICE "bw.assembly.rations" "Versuche, die Rationen der Familien auszuteilen" "öffne rationentruhe" ,CHOICE-PROGRESS 100>)>
@@ -889,49 +651,7 @@
                <CHOICE "bw.receiving.gate" "Versuche, das Empfangstor zu öffnen" "öffne empfangstor" ,CHOICE-PROGRESS 100>)>
         <CHOICE "bw.receiving.market" "Nimm die Treppe hinunter zum Markt" "down" ,CHOICE-PROGRESS 94>
         <CHOICE "bw.receiving.muster" "Geh zurück zum Musterungshof" "west" ,CHOICE-RETURN 92>)
-       (<EQUAL? ,HERE ,BWX-DOCK-LANDING>
-        <COND (<NOT ,BW-DOCK-READ>
-               <CHOICE "bw.dock.slate" "Lies die Warnung auf der Kai-Tafel" "lies kai-tafel" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.dock.walk" "Geh zum Gegengewichtsweg" "north" ,CHOICE-PROGRESS 93>
-        <CHOICE "bw.dock.gallery" "Kehre zur Klangkammer zurück" "west" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-COUNTERWEIGHT-WALK>
-        <COND (,BW-BRAKE-SET <CHOICE "bw.counterweight.hold" "Überquere zum Frachtraum" "north" ,CHOICE-PROGRESS 100>)
-              (T <CHOICE "bw.counterweight.brake" "Versuche, das bewegliche Deck zu sichern" "schieb brueckenbremse" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.counterweight.dock" "Geh zurück zur Kai-Anlegestelle" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-CARGO-HOLD>
-        <COND (<NOT <FSET? ,BWX-CARGO-DRAWER ,OPENBIT>>
-               <CHOICE "bw.cargo.drawer" "Öffne die Frachtschublade" "öffne frachtschublade" ,CHOICE-PROGRESS 100>)
-              (<IN? ,BWX-BRASS-SHUNT ,BWX-CARGO-DRAWER>
-               <CHOICE "bw.cargo.shunt" "Nimm den Messing-Verbinder" "nimm messing-schunt" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.cargo.maps" "Geh zum Kartengewölbe" "north" ,CHOICE-PROGRESS 93>
-        <CHOICE "bw.cargo.walk" "Geh zurück zum Gegengewichtsweg" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-MAP-VAULT>
-        <COND (<NOT ,BW-RETURN-CHART-READ>
-               <CHOICE "bw.maps.chart" "Lies, wie Energie zum Planeten zurückkehren kann" "lies rueckkehrkarte" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.maps.echo" "Geh zur Echohalle" "north" ,CHOICE-PROGRESS 93>
-        <CHOICE "bw.maps.cargo" "Geh zurück zum Frachtraum" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-ECHO-HALL>
-        <COND (<NOT ,BW-ECHO-HEARD>
-               <CHOICE "bw.echo.listen" "Horch auf eine Antwort von der Empfangsbesatzung" "horch auf echogitter" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.echo.ballast" "Geh zum Ballastgang" "north" ,CHOICE-PROGRESS 93>
-        <CHOICE "bw.echo.maps" "Geh zurück zum Kartengewölbe" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-BALLAST-WALK>
-        <COND (<AND <NOT ,BW-BALLAST-LINKED> <IN? ,BWX-BRASS-SHUNT ,WINNER>>
-               <CHOICE "bw.ballast.fit" "Verbinde die zwei Kontakte mit dem Schunt" "steck messing-schunt in ballast-steckdose" ,CHOICE-PROGRESS 100>)
-              (<NOT ,BW-BALLAST-LINKED>
-               <CHOICE "bw.ballast.socket" "Untersuche die Lücke im Rückführkreis" "untersuche ballast-steckdose" ,CHOICE-INVESTIGATE 98>)>
-        <CHOICE "bw.ballast.station" "Geh zur Rückkehrstation" "north" ,CHOICE-PROGRESS 93>
-        <CHOICE "bw.ballast.echo" "Geh zurück zur Echohalle" "south" ,CHOICE-RETURN 82>)
-       (<EQUAL? ,HERE ,BWX-RETURN-STATION>
-        <COND (<NOT ,BW-RETURN-READY>
-               <CHOICE "bw.station.dial" "Versuche, das Zifferblatt auf die aktive Rückführleitung einzustellen" "dreh rueckkehrzifferblatt" ,CHOICE-PROGRESS 100>)>
-        <CHOICE "bw.station.converter" "Geh westlich zum Konverterraum" "west" ,CHOICE-PROGRESS 93>
-        <COND (,BW-BRAKE-SET
-               <CHOICE "bw.station.ballast" "Geh zurück zum Ballastgang" "south" ,CHOICE-RETURN 82>)>)>
- <COND (<AND <NOT ,BW-SIGNAL-PINNED> <IN? ,BWX-SIGNAL-FLAG ,HERE>>
-        <CHOICE "bw.flag.retake" "Heb die Signalflagge wieder auf" "nimm signalflagge" ,CHOICE-PROGRESS 100>)>
- <COND (<AND <NOT ,BW-BALLAST-LINKED> <IN? ,BWX-BRASS-SHUNT ,HERE>>
-        <CHOICE "bw.shunt.retake" "Heb den Messing-Schunt wieder auf" "nimm messing-schunt" ,CHOICE-PROGRESS 100>)>>
+       (T <RFALSE>)>>
 
 ;"District scenes."
 
@@ -939,14 +659,7 @@
   The three optional discoveries change the return epilogue but never block
   the original finale. Rooms and object declarations live in dungeon.zil."
 
-<GLOBAL BWD-DRAIN-LOW <>>
-<GLOBAL BWD-RIDGE-SENT <>>
-<GLOBAL BWD-MATCHED <>>
-<GLOBAL BWD-WRAPPED <>>
-<GLOBAL BWD-BEDDING-SENT <>>
-<GLOBAL BWD-REPEAT-HEARD <>>
-<GLOBAL BWD-SAMPLE-PRINTED <>>
-<GLOBAL BWD-WITNESS-SENT <>>
+
 
 <ROUTINE BWD-HINGE-F ()
  <COND (<VERB? EXAMINE> <TELL "Der untere Stift ist zu einem hellen Halbmond abgenutzt. Die Tür ist weg; ihr Scharnier bewegt sich noch, wenn die Unterkünfte atmen." CR>)
@@ -958,83 +671,14 @@
        (<VERB? RUB> <TELL "Der höchste Nagel hat einen Draht darum. Jemand hat ein Kind lang nach der Flut an dieser Wand gemessen." CR>)
        (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
 
-<ROUTINE BWD-SLUICE-F ()
- <COND (<VERB? EXAMINE RUB KNOCK>
-        <COND (,BWD-DRAIN-LOW
-               <TELL "Die blaue Kerbe markiert eine sichere Tiefe. Der Schwimmer ist darunter gefallen; die Tritte an der Überquerung sind frei." CR>)
-              (<VERB? RUB KNOCK>
-               <TELL "Der Schwimmer zittert, ohne zu fallen. Wasser muss tatsächlich den Entwässerungsschacht verlassen." CR>)
-              (T <TELL "Eine blaue Kerbe markiert eine sichere Tiefe. Der Messingschwimmer liegt über der Kerbe. Das Pumpen des Entwässerungsschachts würde die Überquerung freimachen." CR>)>)
-       (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
-
-<ROUTINE BWD-COUNTER-F ()
- <COND (<VERB? EXAMINE> <TELL "Ein flacher Kreis ist in den Filz geschnitten. Jemand hat hier oft genug eine heiße Tasse gestellt, um ihre Form in den Stein zu brennen." CR>)
-       (<VERB? RUB> <TELL "Der Filz ist nur an den Rändern feucht. Dies wäre immer noch ein guter Ort zum Ausruhen." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
-
 <ROUTINE BWD-DRAIN-F ()
  <COND (<VERB? EXAMINE> <TELL "Ein gebogenes Rohr führt zu einem Kanal weiter den Hang hinunter. Der Kolben ist steif vor Nichtbenutzung." CR>)
        (<VERB? PUSH MOVE USE RPG-POWER>
-        <COND (,BWD-DRAIN-LOW <TELL "Im Entwässerungsschacht fließt nur noch ein Rinnsal." CR>)
-              (T <SETG BWD-DRAIN-LOW T>
-                 <SCORE-UPD 3>
-                 <TELL "Der Kolben hustet. Wasser gleitet unter die blaue Marke und du hörst die Bretter an der Überquerung sich setzen." CR>)>)
+        <TELL "Der Kolben hustet. Wasser gleitet unter die blaue Marke und du hörst den Kanal unten frei werden." CR>)
        (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
 
-<ROUTINE BWD-BENCH-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Rille nimmt einen feinen Faden auf. Ein Warnsignal braucht eine Note, die fein genug ist, um durch den geschlitzten Rotor zu gehen." CR>)
-       (<VERB? RUB> <TELL "Ein Daumennagel greift in die Rille. Wer auch immer das getan hat, musste die Note wieder und wieder hören." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
-
-<ROUTINE BWD-MEASURE-F ()
- <COND (<VERB? EXAMINE> <TELL "Über der blauen Linie ist sicherer Tritt. Darunter ist die Überquerung zu tief, um den nächsten Tritt zu sehen. Der Entwässerungsschacht steuert dieses Wasser." CR>)
-       (<VERB? RUB> <TELL "Dein Finger zeichnet eine Reihe kleiner Rillen nach: Menschen haben das Wasser hier getestet, nicht vom trockenen Ende." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
-
-<ROUTINE BWD-CABINET-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Schrank hat einen Federverschluss, kein Schloss. Etwas Kleines rasselt darin." CR>)
-       (<VERB? OPEN> <COND (<FSET? ,BWD-CABINET-PROP ,OPENBIT>
-               <TELL "Es ist bereits offen." CR>)
-              (T <FSET ,BWD-CABINET-PROP ,OPENBIT>
-                 <COND (<IN? ,BWD-REED ,BWD-CABINET-PROP> <TELL "Du fängst die Feder mit deinem Daumen. Drinnen liegt ein kleines Keramik-Schilfrohr in einer Filzrille." CR>)
-                       (T <TELL "Du öffnest es. Es ist leer." CR>)>)>)
-       (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
-
-<ROUTINE BWD-TELLTALE-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Streifen hebt sich zweimal. Zwei kurze Töne bedeuteten Zuflucht, kein Befehl zu laufen. Der Rotor wurde geschnitten, um diese Warnung zu machen." CR>)
-       (<VERB? LISTEN> <TELL "Klick, Klick. Es ist dasselbe Intervall wie zwei Schritte, mit reichlich Platz für einen langsameren dritten." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
-
-<ROUTINE BWD-RAG-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Stäbe schützen einen Entwässerungskanal, keine Tür. Hinter dem Gitter stößt der Kanal auf den alten Rotor." CR>)
-       (<VERB? PULL BW-PULL MOVE> <TELL "Das Gitter ist von unten festgesteckt. Du richtest einen durchnässten Streifen auf, anstatt ihn den Entwässerungsschacht hinunterzuschicken." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest an Ort und Stelle." CR>)>>
 <ROUTINE BWD-ROTOR-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,BWD-ROTOR-PROP>>
-        <COND (<NOT <EQUAL? ,PRSO ,BWD-REED>> <TELL "Das passt nicht. Ein Rohrblatt würde in den nahen Schlitz passen. Dieser Schlitz ertönt am Ende eines Impulses; ein nackter Rotor rasselt nur." CR>)
-              (<NOT <IN? ,BWD-REED ,WINNER>> <TELL "Halte es in der Hand, bevor du es einsetzt." CR>)
-
-              (T <MOVE ,BWD-REED ,BWD-ROTOR-PROP> <TELL "Das Rohrblatt berührt beide Wände des Schlitzes. Der nächste Windstoß lässt es summen." CR>)>)
-       (<AND <EQUAL? ,PRSO ,BWD-ROTOR-PROP> <VERB? EXAMINE LOOK-INSIDE>> <TELL "Ein Rohrblatt würde in den nahen Schlitz passen. Dieser Schlitz ertönt am Ende eines Impulses; ein nackter Rotor rasselt nur." CR>)
-       (<AND <EQUAL? ,PRSO ,BWD-ROTOR-PROP> <VERB? OPEN USE>> <TELL "Ein Rohrblatt würde in den nahen Schlitz passen. Dieser Schlitz ertönt am Ende eines Impulses; ein nackter Rotor rasselt nur." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-WIND-F ()
- <COND (<VERB? EXAMINE> <TELL "Zwei Papierlagen falten die Echos nach innen. Du kannst den Rotor von dieser Nische aus hören, ohne dass der Sturm ihn übertönt." CR>)
-       (<VERB? LISTEN> <TELL "Das Geräusch in den Falten ist der Rotor, getrennt vom Rauschen des Windes." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-LOOKOUT-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Kurbel lässt Wind in den Rotor. Ein Etikett lautet KAMMWARNUNG." CR>)
-       (<VERB? TURN BW-TURN MOVE PUSH USE>
-        <COND (,BWD-RIDGE-SENT <TELL "Die Unterkünfte unten kennen das Signal jetzt. Sie antworten mit zwei Klopfzeichen." CR>)
-              (<NOT <IN? ,BWD-REED ,BWD-ROTOR-PROP>>
-               <TELL "Der nackte Rotor klappert. Ohne ein Rohrblatt erzeugt er Lärm, kein Signal." CR>)
-              (<NOT ,BWD-DRAIN-LOW>
-               <TELL "Der Rotor summt, aber der überflutete Kanal verschluckt den Klang, bevor er irgendwo ankommt." CR>)
-              (T <SETG BWD-RIDGE-SENT T>
-                 <SCORE-UPD 3>
-                 <TELL "Zwei kurze Töne tragen den Kamm hinunter. Für einen Moment bleibt die Antwort aus. Dann kommen sie zurück, der zweite Schlag von einer kleineren Hand gemacht." CR>)>)
+ <COND (<AND <EQUAL? ,PRSO ,BWD-ROTOR-PROP> <VERB? EXAMINE LOOK-INSIDE USE>> <TELL "Kleine Schlitze im Rotor fangen das Geräusch des Sturms ein. Jeder Impuls kommt in einem gleichmäßigen Takt." CR>)
        (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
 
 <ROUTINE BWD-CHALK-F ()
@@ -1042,119 +686,13 @@
        (<VERB? READ> <TELL "Die ersten Namen haben einen roten Faden über sich. Die Markierungen sind nach Haushalt sortiert." CR>)
        (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
 
-<ROUTINE BWD-WARM-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Oberseite ist zu heiß, die Seiten genau richtig. Die Markierungen in Kniehöhe stammen von Kindern, die ihre Hände wärmen." CR>)
-       (<VERB? RUB> <TELL "Die Wärme dringt unter deine Fingernägel. Draußen scheint der Regen nicht ganz so laut." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
 <ROUTINE BWD-TALLY-F ()
  <COND (<VERB? READ EXAMINE> <TELL "Der Zähler lautet REN + GROSSVATER: ROTER VOGEL. Jeder Haushalt hat ein Symbol neben seinem Namen." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-SLEEP-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,BWD-SLEEP-PROP>>
-        <COND (<NOT <EQUAL? ,PRSO ,BWD-TAG>> <TELL "Das passt nicht. Der Deckel schließt sich über einer ordentlichen flachen Kerbe. Ein Roter-Vogel-Etikett würde dort einrasten, ohne das Leinen zu zerreißen." CR>)
-              (<NOT <IN? ,BWD-TAG ,WINNER>> <TELL "Halte es in der Hand, bevor du es einsetzt." CR>)
-              (,BWD-MATCHED <TELL "Das Bettzeug dieses Haushalts ist bereits zugeordnet." CR>)
-              (T <SETG BWD-MATCHED T> <SCORE-UPD 3> <MOVE ,BWD-TAG ,BWD-SLEEP-PROP> <TELL "Das Etikett rastet ein. Unter dem Griff des Korbs findest du eine Decke, die an eine kleinere genäht ist. In der Flickkapelle kann der Quiltrahmen sie zusammenhalten." CR>)>)
-       (<AND <EQUAL? ,PRSO ,BWD-SLEEP-PROP> <VERB? EXAMINE LOOK-INSIDE>> <TELL "Der Deckel schließt sich über einer ordentlichen flachen Kerbe. Ein Roter-Vogel-Etikett würde dort einrasten, ohne das Leinen zu zerreißen." CR>)
-       (<AND <EQUAL? ,PRSO ,BWD-SLEEP-PROP> <VERB? OPEN USE>> <TELL "Der Deckel schließt sich über einer ordentlichen flachen Kerbe. Ein Roter-Vogel-Etikett würde dort einrasten, ohne das Leinen zu zerreißen." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-SILL-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Markierungen enden an Rens Kinn. Die letzte wurde hinzugefügt, während ihr Großvater nah genug saß, um das Band straff zu halten." CR>)
-       (<VERB? RUB> <TELL "Jemand hat den letzten Knoten locker gelassen. Es kann noch eine weitere Markierung geben, wenn sie nach Hause kommen." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-BREAD-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Klammer kann Brot mit einer Hand halten, so wie ein Nachbar eine Tür halten würde. Die Bissspuren sind klein." CR>)
-       (<VERB? PUSH MOVE> <TELL "Die Klammer öffnet sich. Du lässt das Brot dort, wo die nächste Person es erreichen kann." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-ROOK-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Schnur ist an der Roter-Vogel-Schlaufe abgenutzt. Familien hängten ihre Bettzeugetiketten hier auf, damit sie einen Korb mit beiden Händen tragen konnten." CR>)
-       (<VERB? PULL BW-PULL MOVE> <TELL "Die Schnur springt zurück. Nur das daran befestigte Etikett sollte sich lösen." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-APRON-F ()
- <COND (<VERB? EXAMINE> <TELL "Das unterste Glied hängt in der Regenrinne, damit Wasser nicht auf die Fenster trommelt. Eine Schlaufe darüber wurde mit einem krummen Drahtstück repariert." CR>)
-       (<VERB? LISTEN> <TELL "Zwischen den Tropfen hörst du jemanden, der nur die Menschen zählt, die tatsächlich angekommen sind." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-QUEUE-F ()
- <COND (<VERB? EXAMINE> <TELL "Das Geländer ist an der Ecke abgenutzt, wo Familien warten. Markierungen für den nächsten Platz sind in Kreide eingeritzt, leicht zu verwischen." CR>)
-       (<VERB? RUB> <TELL "Eine niedrige Kerbe ist tief genug, damit ein Kind drei Finger hineinbeugen kann." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-CHAPEL-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Spitze ist stumpf, damit sie dickes Leinen nicht aufreißt. Ein Etikett auf einer losen Decke kann genäht werden, ohne das Ganze aufzutrennen." CR>)
-       (<VERB? RUB> <TELL "Die Nadel wippt im Korken. Wer sie dort ließ, stellte sie dahin, wo der nächste Arbeiter sich keinen Finger stechen konnte." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-QUILT-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Quiltrahmen kann die Decken eines Haushalts zusammenhalten. Er ist locker und wartet." CR>)
-       (<VERB? PULL BW-PULL MOVE USE>
-        <COND (,BWD-WRAPPED <TELL "Die richtigen Bündel sind gebunden. Der Raum riecht nach sauberem Leinen." CR>)
-              (<NOT ,BWD-MATCHED> <TELL "Du könntest hier zwei beliebige Decken zusammenbinden, aber welche gehören zusammen?" CR>)
-              (T <SETG BWD-WRAPPED T>
-                 <SCORE-UPD 3>
-                 <TELL "Du ziehst den losen Teil heraus. Eine größere Steppdecke faltet sich um eine kleinere, ohne deren Ecke zu verdecken. Sie können beide tragen, ohne voneinander loszulassen." CR>)>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-PLAY-F ()
- <COND (<VERB? EXAMINE> <TELL "Das überfüllte Quadrat hat einen zusätzlichen Fußabdruck. Sie müssen jemandem einen Zug gegeben haben, der zu spät erschien." CR>)
-       (<VERB? RUB> <TELL "Kreide löst sich auf deiner Handfläche. Du setzt deinen eigenen kleinen Strich neben das hinzugefügte Quadrat." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-RIVER-F ()
- <COND (<VERB? EXAMINE> <TELL "Ein eiserner Haken hängt an einem Seil, das durch die Wand zur Flussüberquerung führt." CR>)
-       (<VERB? PULL BW-PULL MOVE USE>
-        <COND (,BWD-BEDDING-SENT <TELL "Du hörst die Träger auf dem geschützten Weg. Sie haben, was sie gekommen sind zu holen." CR>)
-              (<NOT ,BWD-WRAPPED> <TELL "Niemand sollte bei diesem Regen für lose Decken herauskommen. Die Bündel sind noch nicht gebunden." CR>)
-              (T <SETG BWD-BEDDING-SENT T>
-                 <SCORE-UPD 3>
-                 <TELL "Ein Haken antwortet deinem von flussabwärts. Jemand nimmt das Bettzeug auf. Ren hält die kleinere Ecke, während ihr Großvater das Gewicht trägt." CR>)>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-WAKE-F ()
- <COND (<VERB? EXAMINE> <TELL "Das Geländer ist verdoppelt, wo sich eine Stelle auf dem Deck früher bewegte. Eine Besatzung, die hierher laufen musste, wollte etwas, das stehen bleibt." CR>)
-       (<VERB? RUB> <TELL "Das nächste Zittern hält sich ans Deck. Das Geländer hält deine Finger ruhig." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-LENS-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Pupille ist eine winzige Uhr. Sie zeichnet eine Veränderung nach der anderen auf, ob jemand zugestimmt hat oder nicht." CR>)
-       (<VERB? LISTEN> <TELL "Die Pupille wippt dreimal und setzt sich zurück. Das Geräusch könnte eine Erinnerung sein, außer dass es nie atmet." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-CHEST-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Umschlag hält einen leeren Streifen davon ab, sich in trockener Luft zu wölben. Es gibt eine Daumenlasche zum Öffnen." CR>)
-       (<VERB? OPEN> <COND (<FSET? ,BWD-CHEST-PROP ,OPENBIT>
-               <TELL "Es ist bereits geöffnet." CR>)
-              (T <FSET ,BWD-CHEST-PROP ,OPENBIT>
-                 <COND (<IN? ,BWD-SAMPLE ,BWD-CHEST-PROP> <TELL "Die Hülle öffnet sich entlang ihrer Naht. Ein leerer Streifen liegt flach darin." CR>)
-                       (T <TELL "Du öffnest es. Es ist leer." CR>)>)>)
        (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
 
 <ROUTINE BWD-HALL-F ()
  <COND (<VERB? EXAMINE> <TELL "Ein langer Schatten erscheint jedes Mal an derselben Stelle. Es ist die Länge eines einzelnen Drucks, nicht die Länge einer Stimme." CR>)
        (<VERB? RUB> <TELL "Eine Reihe identischer Hügel drückt zurück. Eine Hand am anderen Ende würde nicht genau dieselbe Markierung zweimal hinterlassen." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-PRINT-F ()
- <COND (<VERB? EXAMINE> <TELL "Das Gestell lädt eine Aufnahme einen Streifen nach dem anderen. Ein leerer Streifen geht durch das Druckbett weiter hinten, nicht hier." CR>)
-       (<VERB? PUSH MOVE> <TELL "Eine leere Klammer rückt vor. Ihr Klicken ist viel lauter als das Papier, das sie nicht getragen hat." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-WHISPER-F ()
- <COND (<VERB? EXAMINE> <TELL "Das Horn dreht sich zu seiner Quelle hin, nicht in einen Raum hinaus. Seine Messinglippe ist glatt von vielen Ohren." CR>)
-       (<VERB? LISTEN>
-        <SETG BWD-REPEAT-HEARD T>
-        <TELL "Du hältst den Atem durch zwei Impulse. Dieselbe Menge antwortet jedes Mal, genau im gleichen Takt. Niemand holt Atem am anderen Ende." CR>)
-       (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
-
-<ROUTINE BWD-CLOAK-F ()
- <COND (<VERB? EXAMINE> <TELL "Im umgeschlagenen Aufschlag befindet sich eine reparierte Naht und ein kleiner Daumenabdruck im Staub. Es gehörte jemandem, der zurückzukommen erwartete." CR>)
-       (<VERB? RUB> <TELL "Deine Finger finden die Stelle, an der ein Ellbogen war. Keine gedruckte Antwort könnte dir das sagen." CR>)
        (<VERB? TAKE> <TELL "Es ist fest verankert." CR>)>>
 
 <ROUTINE BWD-CUSTODY-F ()

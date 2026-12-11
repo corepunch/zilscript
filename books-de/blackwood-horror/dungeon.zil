@@ -37,10 +37,9 @@
 ; === RÄUME ===
 
 <ROOM SANITARIUM-GATE
- (SOUTH TO BH-TICKET-LODGE)
       (IN ROOMS)
       (DESC "Tor des Sanatoriums")
-      (LDESC "Eine Messingtafel hängt schief an den verrosteten Toren des Blackwood-Sanatoriums. Krähen drängen sich lautlos auf der abgestorbenen Eiche. Kies führt unter den schwarzen Fenstern des Gebäudes nach Norden. Der Dienstweg verläuft südlich zu einem Kassenhäuschen.")
+      (LDESC "Eine Messingtafel hängt schief an den verrosteten Toren des Blackwood-Sanatoriums. Krähen drängen sich lautlos auf der abgestorbenen Eiche. Kies führt unter den schwarzen Fenstern des Gebäudes nach Norden.")
       (NORTH TO SANITARIUM-ENTRANCE)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL SANITARIUM-BUILDING DEAD-OAK-TREE)>
@@ -79,7 +78,6 @@
       (IN ROOMS)
       (DESC "Patientenstation")
       (ACTION PATIENT-WARD-FCN)
-      (EAST TO BH-VISIT-APRON)
       (WEST TO SANITARIUM-ENTRANCE)
       (NORTH TO MORGUE IF CHAINS-CUT-FLAG ELSE "Die schwere Tür am anderen Ende ist noch immer mit Ketten verschlossen.")
       (FLAGS RLANDBIT ONBIT)>
@@ -138,7 +136,6 @@
       (DESC "Hydrotherapieraum")
       (ACTION HYDROTHERAPY-ROOM-FCN)
       (WEST TO FLOODING-CHAMBER)
-      (EAST TO LINEN-LANDING)
       (FLAGS RLANDBIT)>
 
 <ROOM ISOLATION-WARD
@@ -169,378 +166,38 @@
       (VALUE 5)>
 
 <ROOM OBSERVATION-DECK
- (UP TO BH-EXAMINATION-ANNEX)
       (IN ROOMS)
       (DESC "Beobachtungsraum")
-      (LDESC "Ein schmaler Schreibtisch steht unter dem Einwegspiegel. Steintreppen führen westlich hinunter, eine Tür führt nördlich in den Verwaltungsflügel, und eine Leiter steigt zum Untersuchungsanbau hinauf.")
+      (LDESC "Ein schmaler Schreibtisch steht unter dem Einwegspiegel. Steintreppen führen westlich zum Elektroschocksaal hinunter. Eine filzgefütterte Tür führt nördlich in das Direktionsbüro.")
       (WEST PER UNLIT-STAIRWAY)
-      (NORTH TO ADMINISTRATIVE-WING)
+      (NORTH TO DIRECTORS-OFFICE)
       (FLAGS RLANDBIT ONBIT)>
 
-<ROOM ADMINISTRATIVE-WING
-      (IN ROOMS)
-      (DESC "Verwaltungsflügel")
-      (LDESC "Feuchte Akten quellen aus umgeworfenen Schränken. Das Direktionsbüro liegt östlich, die Personalunterkünfte nördlich. Papier führt zurück südlich zum Beobachtungsraum.")
-      (SOUTH TO OBSERVATION-DECK)
-      (EAST TO DIRECTORS-OFFICE)
-      (NORTH TO STAFF-QUARTERS)
-      (FLAGS RLANDBIT ONBIT)
-      (GLOBAL FILING-CABINETS)>
 
 <ROOM DIRECTORS-OFFICE
       (IN ROOMS)
       (DESC "Direktionsbüro")
       (ACTION DIRECTORS-OFFICE-FCN)
-      (WEST TO ADMINISTRATIVE-WING)
+      (WEST TO OBSERVATION-DECK)
+      (NORTH TO STAFF-QUARTERS)
       (FLAGS RLANDBIT ONBIT)>
 
 <ROOM STAFF-QUARTERS
- (UP TO BH-LAUNDRY-PORCH)
       (IN ROOMS)
       (DESC "Personalunterkünfte")
-      (LDESC "Abgezogene Eisenbetten stehen einer Reihe Spinde gegenüber. Die Kantine liegt westlich, das Nachtbüro östlich und der Verwaltungsflügel südlich. Ausgetretene Treppen führen zur Waschküchen-Veranda hinauf.")
-      (SOUTH TO ADMINISTRATIVE-WING)
-      (WEST TO CAFETERIA)
-      (EAST TO NIGHT-OFFICE)
-      (FLAGS RLANDBIT ONBIT)>
-
-<ROOM CAFETERIA
-      (IN ROOMS)
-      (DESC "Speisesaal")
-      (LDESC "Staub bedeckt die Ausgabetheke, und Stühle sind auf den Tischen gestapelt. Durch eine gesprungene Scheibe in der nördlichen Tür sieht man den Garten. Die Personalunterkünfte liegen östlich.")
-      (EAST TO STAFF-QUARTERS)
-      (NORTH TO OVERGROWN-GARDEN)
-      (FLAGS RLANDBIT ONBIT)>
-
-<ROOM OVERGROWN-GARDEN
- (DOWN TO BH-SUNDIAL-WALK)
-      (IN ROOMS)
-      (DESC "Verwilderter Garten")
-      (ACTION OVERGROWN-GARDEN-FCN)
-      (WEST TO BH-VISIT-PORCH)
-      (SOUTH TO CAFETERIA)
-      (EAST PER BLACKWOOD-GARDEN-PASSAGE)
+      (LDESC "Abgezogene Eisenbetten stehen einer Reihe Spinde gegenüber. Das Direktionsbüro liegt südlich. Eine Tür führt nördlich zur Kapelle.")
+      (SOUTH TO DIRECTORS-OFFICE)
       (NORTH TO CHAPEL IF CHAPEL-UNLOCKED ELSE "Die Kapellentür ist verschlossen.")
-      (FLAGS RLANDBIT ONBIT)
-      (GLOBAL SANITARIUM-BUILDING DEAD-OAK-TREE BLACKWOOD-GARDEN-SHUTTER)>
+      (FLAGS RLANDBIT ONBIT)>
 
 <ROOM CHAPEL
       (IN ROOMS)
       (DESC "Kapelle")
       (ACTION CHAPEL-FCN)
-      (SOUTH TO OVERGROWN-GARDEN)
+      (SOUTH TO STAFF-QUARTERS)
       (FLAGS RLANDBIT ONBIT)
       (VALUE 15)
       (GLOBAL TOPIC-MORDECAI TOPIC-TREATMENT TOPIC-IDENTITY TOPIC-SANITARIUM TOPIC-CHAPEL)>
-
-; === Dienststraße, Werkräume und Gärten ===
-
-<ROOM BH-VISIT-APRON
- (IN ROOMS) (DESC "Besuchsvorplatz") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Glas endet an einer Reihe freier Nagelköpfe. Das letzte Bett kann den schmalen Besuchsgang direkt einsehen. Die Station liegt westlich, ein gepflasterter Eingang nördlich und ein kleines Schuhzimmer östlich.")
- (WEST TO PATIENT-WARD) (NORTH TO BH-VISIT-COBBLES) (EAST TO BH-VISIT-SHOES)>
-
-<ROOM BH-VISIT-COBBLES
- (IN ROOMS) (DESC "Gepflasterter Eingang") (FLAGS RLANDBIT ONBIT)
- (LDESC "Kantauf-gestellte Kieselsteine würden unter harten Schuhen raspeln. An einem Ende ist ein Eichenholzstreifen bis zur Tiefe einer Handbreite abgenutzt. Der Vorplatz liegt südlich; die Lauschbank östlich.")
- (SOUTH TO BH-VISIT-APRON) (EAST TO BH-VISIT-BENCH)>
-
-<ROOM BH-VISIT-SHOES
- (IN ROOMS) (DESC "Schuhraum") (FLAGS RLANDBIT ONBIT)
- (LDESC "Zwei Schuhregale stehen in Kinderhöhe. Der Vorplatz liegt westlich, die Lauschbank nördlich. Ein schmales Wandblatt hängt quer über dem östlichen Durchgang.")
- (WEST TO BH-VISIT-APRON) (NORTH TO BH-VISIT-BENCH) (EAST TO BH-VISIT-HINGE)>
-
-<ROOM BH-VISIT-BENCH
- (IN ROOMS) (DESC "Lauschbank") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Bank sitzt quer zur Wand statt ihr zugewandt. Der Anstrich darunter ist bis auf den Putz abgerieben, wo jemand mit beiden Beinen seitwärts sitzen könnte. Der gepflasterte Eingang liegt westlich, das Schuhzimmer südlich und die Trennwand südöstlich.")
- (WEST TO BH-VISIT-COBBLES) (SOUTH TO BH-VISIT-SHOES) (SE TO BH-VISIT-HINGE)>
-
-<ROOM BH-VISIT-HINGE
- (IN ROOMS) (DESC "Gewichtete Trennwand") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Trennwand hat einen blassen Bogen über den Boden gezogen. Du kannst östlich an ihrem Fuß vorbeigehen zur Stillen Schwelle. Das Schuhzimmer liegt westlich, die Lauschbank nordwestlich.")
- (WEST TO BH-VISIT-SHOES) (NW TO BH-VISIT-BENCH) (EAST TO BH-VISIT-SILL)>
-
-<ROOM BH-VISIT-SILL
- (IN ROOMS) (DESC "Stille Schwelle") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Kiefernschwelle ragt gerade weit genug heraus, damit zwei Handflächen von entgegengesetzten Seiten auf demselben Stück Holz ruhen können. Die gewichtete Trennwand liegt westlich und eine überdachte Veranda östlich.")
- (WEST TO BH-VISIT-HINGE) (EAST TO BH-VISIT-PORCH)>
-
-<ROOM BH-VISIT-PORCH
- (IN ROOMS) (DESC "Regenvorbau") (FLAGS RLANDBIT ONBIT)
- (LDESC "Regen von den offenen Traufen klopft auf den Naturstein in den Umrissen einer Fußmatte, die jemand mitgenommen hat. Die Schwelle liegt westlich und der verwilderte Garten östlich.")
- (WEST TO BH-VISIT-SILL) (EAST TO OVERGROWN-GARDEN)>
-
-<ROOM BH-TICKET-LODGE
- (IN ROOMS) (DESC "Kassenhäuschen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der alte Weg weitet sich unter einem Kassendach. Eine geprägte Messingleiste läuft durch das kleine Schalterfenster. Der Weg gabelt sich östlich zur Fahrzeugwaschanlage und südlich zum Warteschuppen. Das Tor des Sanatoriums steht nördlich.")
- (EAST TO BH-VEHICLE-WASH)
- (SOUTH TO BH-WAITING-SHELTER)
- (NORTH TO SANITARIUM-GATE)>
-
-<ROOM BH-VEHICLE-WASH
- (IN ROOMS) (DESC "Fahrzeugwaschplatz") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Abfluss hat Blätter genau in der Form eines Rades gesammelt. Eine Metallrinne ist seitlich angeschweißt. Das Kassenhäuschen liegt westlich, der überdachte Gang östlich. Die Lampennische liegt südlich.")
- (WEST TO BH-TICKET-LODGE)
- (EAST TO BH-COVERED-WALK)
- (SOUTH TO BH-LAMP-NICHE)>
-
-<ROOM BH-COVERED-WALK
- (IN ROOMS) (DESC "Überdachter Gang") (FLAGS RLANDBIT ONBIT)
- (LDESC "Unter dem Vordach hängt ein verrosteter Haken hoch genug für eine Schaffnerhand. Der Fahrzeugwaschplatz liegt westlich, der Stileinhof südlich.")
- (WEST TO BH-VEHICLE-WASH)
- (SOUTH TO BH-STILE-YARD)>
-
-<ROOM BH-WAITING-SHELTER
- (IN ROOMS) (DESC "Warteschuppen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Zwischen den Sitzbänken ist Platz, um einen Rollstuhl zu wenden. Die nähere Eichenbank hat eine handbreite kahle Stelle an einem Ende. Die Lampennische liegt östlich, das Kassenhäuschen nördlich. Die Pförtnerkabine liegt südlich.")
- (EAST TO BH-LAMP-NICHE)
- (NORTH TO BH-TICKET-LODGE)
- (SOUTH TO BH-PORTER-S-BOOTH)>
-
-<ROOM BH-LAMP-NICHE
- (IN ROOMS) (DESC "Lampennische") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ruß zeichnet ein langes Rechteck über einer quadratischen Glaslaterne. Der Warteschuppen liegt westlich, der Stileinhof östlich. Der Fahrzeugwaschplatz liegt nördlich.")
- (WEST TO BH-WAITING-SHELTER)
- (EAST TO BH-STILE-YARD)
- (NORTH TO BH-VEHICLE-WASH)>
-
-<ROOM BH-STILE-YARD
- (IN ROOMS) (DESC "Stileinhof") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Pfosten des Grenzüberstiegs ist glatt bis auf einen eisernen Zähler, der in das Holz eingelassen ist. Die Lampennische liegt westlich, der überdachte Gang nördlich. Die Grenzglocke liegt südlich.")
- (WEST TO BH-LAMP-NICHE)
- (NORTH TO BH-COVERED-WALK)
- (SOUTH TO BH-BOUNDARY-BELL)>
-
-<ROOM BH-PORTER-S-BOOTH
- (IN ROOMS) (DESC "Pförtnerkabine") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein kleines Buch liegt offen unter einem Stein, damit die Seiten nicht aufschlagen. Der Stallspeicher liegt östlich, der Warteschuppen nördlich. Der Holzstoß liegt südlich.")
- (EAST TO BH-STABLE-STORE)
- (NORTH TO BH-WAITING-SHELTER)
- (SOUTH TO BH-WOOD-PILE)>
-
-<ROOM BH-STABLE-STORE
- (IN ROOMS) (DESC "Stallspeicher") (FLAGS RLANDBIT ONBIT)
- (LDESC "Jemand hat eine Garnrolle auf dem Haken gelassen, der darunter eine Delle hat. Die Pförtnerkabine liegt westlich, die Grenzglocke östlich. Die Näherei liegt unten.")
- (WEST TO BH-PORTER-S-BOOTH)
- (EAST TO BH-BOUNDARY-BELL)
- (DOWN TO BH-SEWING-ROOM)>
-
-<ROOM BH-BOUNDARY-BELL
- (IN ROOMS) (DESC "Grenzglocke") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Hecke hängt über die Grenzmauer. Der Stallspeicher liegt westlich, der Stileinhof nördlich und der Holzstoß nordöstlich.")
- (WEST TO BH-STABLE-STORE)
- (NORTH TO BH-STILE-YARD)
- (NE TO BH-WOOD-PILE)>
-
-<ROOM BH-WOOD-PILE
- (IN ROOMS) (DESC "Holzstoß") (FLAGS RLANDBIT ONBIT)
- (LDESC "Regendunkles Holz liegt unter dem schmalen Vordach, von einem Holzklotz freigehalten. Die Pförtnerkabine liegt nördlich, die Grenzglocke südwestlich. Die Hintermauer liegt unten.")
- (NORTH TO BH-PORTER-S-BOOTH)
- (SW TO BH-BOUNDARY-BELL)
- (DOWN TO BH-BACK-WALL)>
-
-<ROOM BH-LAUNDRY-PORCH
- (IN ROOMS) (DESC "Wäschevorbau") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein trockener Hemdfetzen liegt steif über einem verbogenen Haken. Die Färberei liegt östlich, der Pressraum südlich. Die Personalunterkünfte liegen unten.")
- (EAST TO BH-DYE-ROOM)
- (SOUTH TO BH-PRESS-ROOM)
- (DOWN TO STAFF-QUARTERS)>
-
-<ROOM BH-DYE-ROOM
- (IN ROOMS) (DESC "Färberei") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wasser ist weiß um die Öffnung eines grünen Bottichs angetrocknet. Der Wäschevorbau liegt westlich, die Näherei östlich.")
- (WEST TO BH-LAUNDRY-PORCH)
- (EAST TO BH-SEWING-ROOM)>
-
-<ROOM BH-SEWING-ROOM
- (IN ROOMS) (DESC "Näherei") (FLAGS RLANDBIT ONBIT)
- (LDESC "Drei Pedalrillen zeichnen sich im Boden ab. Am nächsten Tisch hält ein Holzrahmen eine einzelne leere Einlage. Die Färberei liegt westlich, der Reparaturalkoven südlich. Der Stallspeicher liegt oben.")
- (WEST TO BH-DYE-ROOM)
- (SOUTH TO BH-REPAIR-ALCOVE)
- (UP TO BH-STABLE-STORE)>
-
-<ROOM BH-PRESS-ROOM
- (IN ROOMS) (DESC "Pressraum") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Tretwerk einer schmalen Presse wurde halb bis zum Boden gedrückt und hält ihre Backen offen. Der Bügelraum liegt östlich, der Wäschevorbau nördlich. Die Seifenkammer liegt südlich.")
- (EAST TO BH-IRONING-BAY)
- (NORTH TO BH-LAUNDRY-PORCH)
- (SOUTH TO BH-SOAP-VAULT)>
-
-<ROOM BH-IRONING-BAY
- (IN ROOMS) (DESC "Bügelraum") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Falte im weißen Stoff folgt einer geraden Salzlinie. Der Pressraum liegt westlich, der Reparaturalkoven östlich. Die Knopfwerkstatt liegt südlich.")
- (WEST TO BH-PRESS-ROOM)
- (EAST TO BH-REPAIR-ALCOVE)
- (SOUTH TO BH-BUTTON-SHOP)>
-
-<ROOM BH-REPAIR-ALCOVE
- (IN ROOMS) (DESC "Reparaturalkoven") (FLAGS RLANDBIT ONBIT)
- (LDESC "Zwei gerade Nadeln und eine Stickprobe liegen neben einem Handarbeitsschemel. Der Schemel hat ein rotes Kissen. Der Bügelraum liegt westlich, die Näherei nördlich. Das Trockengestell liegt südlich.")
- (WEST TO BH-IRONING-BAY)
- (NORTH TO BH-SEWING-ROOM)
- (SOUTH TO BH-DRYING-RIG)>
-
-<ROOM BH-SOAP-VAULT
- (IN ROOMS) (DESC "Seifenkammer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein leeres Seifengestell wirft einen blassen Leiterschatten auf die Ziegelsteine. Eine verdrehte Eisenform blockiert den Abfluss. Die Knopfwerkstatt liegt östlich, der Pressraum nördlich. Der Spindflur liegt südlich.")
- (EAST TO BH-BUTTON-SHOP)
- (NORTH TO BH-PRESS-ROOM)
- (SOUTH TO BH-LOCKERS-LANDING)>
-
-<ROOM BH-BUTTON-SHOP
- (IN ROOMS) (DESC "Knopfwerkstatt") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein kleiner Rahmen für Abdrücke liegt unter Ringen, nach Größe geordnet. Die Seifenkammer liegt westlich, das Trockengestell östlich. Der Bügelraum liegt nördlich.")
- (WEST TO BH-SOAP-VAULT)
- (EAST TO BH-DRYING-RIG)
- (NORTH TO BH-IRONING-BAY)>
-
-<ROOM BH-DRYING-RIG
- (IN ROOMS) (DESC "Trockengestell") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eiserne Arme öffnen sich wie Rippen von der Wand. Ein Leinwandabzug hängt an ihrem äußersten Haken. Die Knopfwerkstatt liegt westlich, der Reparaturalkoven nördlich. Der Spindflur liegt nordöstlich.")
- (WEST TO BH-BUTTON-SHOP)
- (NORTH TO BH-REPAIR-ALCOVE)
- (NE TO BH-LOCKERS-LANDING)>
-
-<ROOM BH-LOCKERS-LANDING
- (IN ROOMS) (DESC "Spindflur") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warme Luft von den unteren Türen hat eine dünne gebogene Platte nach außen gewölbt. Die Seifenkammer liegt nördlich, das Trockengestell südwestlich. Der Hörkorridor liegt oben.")
- (NORTH TO BH-SOAP-VAULT)
- (SW TO BH-DRYING-RIG)
- (UP TO BH-HEARING-CORRIDOR)>
-
-<ROOM BH-EXAMINATION-ANNEX
- (IN ROOMS) (DESC "Untersuchungsanbau") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die lange Untersuchungsliege hat ein großzügiges Fenster. Trotzdem hat jemand eine Metallhaube angebracht, um das Licht zu bündeln. Der Hörkorridor verläuft östlich, die Prüfkammer südlich. Der Beobachtungsraum liegt unten.")
- (EAST TO BH-HEARING-CORRIDOR)
- (SOUTH TO BH-PROOF-CHAMBER)
- (DOWN TO OBSERVATION-DECK)>
-
-<ROOM BH-HEARING-CORRIDOR
- (IN ROOMS) (DESC "Hörkorridor") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Wand dieses Korridorabschnitts ist mit weißen Putzknöpfen bedeckt und mit einem Sprachrohr ausgestattet. Der Untersuchungsanbau liegt westlich, das Linsenzimmer östlich. Der Spindflur liegt unten.")
- (WEST TO BH-EXAMINATION-ANNEX)
- (EAST TO BH-LENS-ROOM)
- (DOWN TO BH-LOCKERS-LANDING)>
-
-<ROOM BH-LENS-ROOM
- (IN ROOMS) (DESC "Linsenzimmer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein breiter geregelter Rahmen hält eine einzelne Glaslinse, die in keinen anderen Halter passt. Der Hörkorridor verläuft westlich, das Entwicklungsbad südlich.")
- (WEST TO BH-HEARING-CORRIDOR)
- (SOUTH TO BH-FILM-BATH)>
-
-<ROOM BH-PROOF-CHAMBER
- (IN ROOMS) (DESC "Prüfkammer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Kopfklemme steht in Armreichweite neben einer runden weichen Lederauflage. Das Negativlager liegt östlich, der Untersuchungsanbau nördlich. Der Spurenalkoven liegt südlich.")
- (EAST TO BH-NEGATIVE-STORE)
- (NORTH TO BH-EXAMINATION-ANNEX)
- (SOUTH TO BH-TRACE-ALCOVE)>
-
-<ROOM BH-NEGATIVE-STORE
- (IN ROOMS) (DESC "Negativlager") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die schwarze Schublade ist verzogen, wo ihre Zunge den lichtdichten Kasten trifft. Die Prüfkammer liegt westlich, das Entwicklungsbad östlich.")
- (WEST TO BH-PROOF-CHAMBER)
- (EAST TO BH-FILM-BATH)>
-
-<ROOM BH-FILM-BATH
- (IN ROOMS) (DESC "Entwicklungsbad") (FLAGS RLANDBIT ONBIT)
- (LDESC "Trockene gelbe Ringe umkreisen eine schmale Schale auf einem gewölbten Granitfelsvorsprung. Das Negativlager liegt westlich, das Linsenzimmer nördlich. Der Treppenabsatz liegt südlich.")
- (WEST TO BH-NEGATIVE-STORE)
- (NORTH TO BH-LENS-ROOM)
- (SOUTH TO BH-TANG-LANDING)>
-
-<ROOM BH-TRACE-ALCOVE
- (IN ROOMS) (DESC "Spurenalkoven") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Boden gibt vor einer scharnierten, frühlingsgrün gestrichenen grünen Platte leicht nach. Das Destillierzimmer liegt östlich, die Prüfkammer nördlich. Die versiegelten Akten liegen südlich.")
- (EAST TO BH-STILL-ROOM)
- (NORTH TO BH-PROOF-CHAMBER)
- (SOUTH TO BH-SEALED-RECORDS)>
-
-<ROOM BH-STILL-ROOM
- (IN ROOMS) (DESC "Destillierzimmer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Trockene Luft strömt aus dem eng sitzenden Schrank, in dem einst Instrumente kühlten. Jemand hat eine warme Karte an seinen Griff geklemmt. Der Spurenalkoven liegt westlich, der Treppenabsatz östlich.")
- (WEST TO BH-TRACE-ALCOVE)
- (EAST TO BH-TANG-LANDING)>
-
-<ROOM BH-TANG-LANDING
- (IN ROOMS) (DESC "Treppenabsatz") (FLAGS RLANDBIT ONBIT)
- (LDESC "Hier herrscht eine Stille, ungewohnt nach dem Rohrlärm. Eine kleine Klammer hält einen Eisendraht. Das Destillierzimmer liegt westlich, das Entwicklungsbad nördlich. Die versiegelten Akten liegen nordöstlich.")
- (WEST TO BH-STILL-ROOM)
- (NORTH TO BH-FILM-BATH)
- (NE TO BH-SEALED-RECORDS)>
-
-<ROOM BH-SEALED-RECORDS
- (IN ROOMS) (DESC "Versiegelte Akten") (FLAGS RLANDBIT ONBIT)
- (LDESC "Zwei Regale bleiben. Das obere trägt eine dicke, zerrissene Hülle, einmal quer eingedrückt. Der Spurenalkoven liegt nördlich, der Treppenabsatz südwestlich. Das Abendzimmer liegt oben.")
- (NORTH TO BH-TRACE-ALCOVE)
- (SW TO BH-TANG-LANDING)
- (UP TO BH-EVENING-ROOM)>
-
-<ROOM BH-SUNDIAL-WALK
- (IN ROOMS) (DESC "Sonnenuhrweg") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Efeublatt liegt trocken auf einem breiten Stein. Eine gemeißelte Sonnenuhr steht schief daneben. Der Kreuzgangsitz liegt östlich, der Regenhof südlich. Der verwilderte Garten liegt oben.")
- (EAST TO BH-CLOISTER-SEAT)
- (SOUTH TO BH-RAIN-COURT)
- (UP TO OVERGROWN-GARDEN)>
-
-<ROOM BH-CLOISTER-SEAT
- (IN ROOMS) (DESC "Kreuzgangsitz") (FLAGS RLANDBIT ONBIT)
- (LDESC "Dunkle Kreide schimmert unter der Holzsitzfläche. Die Schrift zeigt zur Unterseite hin, vor Regen geschützt. Der Sonnenuhrweg verläuft westlich, das Saathaus östlich.")
- (WEST TO BH-SUNDIAL-WALK)
- (EAST TO BH-SEED-HOUSE)>
-
-<ROOM BH-SEED-HOUSE
- (IN ROOMS) (DESC "Saathaus") (FLAGS RLANDBIT ONBIT)
- (LDESC "Saatgutbehälter stehen in einem grünen Tablett unter der letzten unversehrten Scheibe des Daches. Der Weg gabelt sich westlich zum Kreuzgangsitz und südlich zum Abendzimmer.")
- (WEST TO BH-CLOISTER-SEAT)
- (SOUTH TO BH-EVENING-ROOM)>
-
-<ROOM BH-RAIN-COURT
- (IN ROOMS) (DESC "Regenhof") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Eisenkette hängt vom kurzen Regenrohr, ihr alter Bleimantel über das Mauerwerk gespritzt. Die Briefbank liegt östlich, der Sonnenuhrweg nördlich. Der Nachtunterstand liegt südlich.")
- (EAST TO BH-LETTER-BENCH)
- (NORTH TO BH-SUNDIAL-WALK)
- (SOUTH TO BH-NIGHT-SHELTER)>
-
-<ROOM BH-LETTER-BENCH
- (IN ROOMS) (DESC "Briefbank") (FLAGS RLANDBIT ONBIT)
- (LDESC "Unter dem Schutz einer Latte zieht sich eine schwarze Reihe alter Buchstaben quer über die Rückseite der Bank. Der Regenhof liegt westlich, das Abendzimmer östlich.")
- (WEST TO BH-RAIN-COURT)
- (EAST TO BH-EVENING-ROOM)>
-
-<ROOM BH-EVENING-ROOM
- (IN ROOMS) (DESC "Abendzimmer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Rost steht von den benachbarten kahlen Wänden ab. Eine weiße Halterung ruht auf der warmen Seite davon. Die Briefbank liegt westlich, das Saathaus nördlich. Der Blechschuppen liegt südlich. Die versiegelten Akten liegen unten.")
- (WEST TO BH-LETTER-BENCH)
- (NORTH TO BH-SEED-HOUSE)
- (SOUTH TO BH-TIN-SHED)
- (DOWN TO BH-SEALED-RECORDS)>
-
-<ROOM BH-NIGHT-SHELTER
- (IN ROOMS) (DESC "Nachtunterstand") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Bleistift ist mit einer langen Schnur an ein Holzbrett gebunden, lang genug für ein Kind, um ihn zu erreichen. Der Kapellenweg liegt östlich, der Regenhof nördlich. Die Hintermauer liegt südlich.")
- (EAST TO BH-CHAPEL-PATH)
- (NORTH TO BH-RAIN-COURT)
- (SOUTH TO BH-BACK-WALL)>
-
-<ROOM BH-CHAPEL-PATH
- (IN ROOMS) (DESC "Kapellenweg") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Fleck heller Lichtflächen unterbricht eine Reihe dunklen Efeus. Die Gartenanlegestelle ist hinter ihrem Pfosten leicht zu übersehen. Der Weg gabelt sich westlich zum Nachtunterstand und östlich zum Blechschuppen.")
- (WEST TO BH-NIGHT-SHELTER)
- (EAST TO BH-TIN-SHED)>
-
-<ROOM BH-TIN-SHED
- (IN ROOMS) (DESC "Blechschuppen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wind zieht einen Rechenstiel über den rostigen Riegel einer niedrigen Tür. Der Kapellenweg liegt westlich, das Abendzimmer nördlich. Die Hintermauer liegt nordöstlich.")
- (WEST TO BH-CHAPEL-PATH)
- (NORTH TO BH-EVENING-ROOM)
- (NE TO BH-BACK-WALL)>
-
-<ROOM BH-BACK-WALL
- (IN ROOMS) (DESC "Hintermauer") (FLAGS RLANDBIT ONBIT)
- (LDESC "Nahe der beeften Grenze ist die Mitte einer Holzstrebe weiß von Handgriffen. Der Nachtunterstand liegt nördlich, der Blechschuppen südwestlich. Der Holzstoß liegt oben.")
- (NORTH TO BH-NIGHT-SHELTER)
- (SW TO BH-TIN-SHED)
- (UP TO BH-WOOD-PILE)>
 
 ; === OBJEKTE ===
 
@@ -1643,39 +1300,6 @@
 	(IN ROOMS) (DESC "Lesezimmer") (FLAGS RLANDBIT ONBIT)
 	(LDESC "Dies ist das Lesezimmer für das Personal. Die Lesunterlage liegt flach bis auf eine erhabene Naht entlang einer Kante. Das Indexzimmer liegt nördlich, das Aktenbüro westlich und der Operationssaal südlich.")
 	(NORTH TO INDEX-ROOM) (WEST TO RECORDS-ANNEX) (SOUTH TO OPERATING-THEATER)>
-
-<ROOM LINEN-LANDING
-	(IN ROOMS) (DESC "Wäscheflur") (FLAGS RLANDBIT)
-	(LDESC "Dies ist der Wäscheflur. Der alte Geruch heißer Baumwolle hängt noch in der Luft. Ein Serviceschild schwingt im Zugwind aus dem Schaltkabinenraum nördlich. Die Hydrotherapie liegt zurück westlich.")
-	(NORTH TO SERVICE-SWITCHROOM) (WEST TO HYDROTHERAPY-ROOM)>
-
-<ROOM SERVICE-SWITCHROOM
-	(IN ROOMS) (DESC "Schaltkabinenraum") (FLAGS RLANDBIT)
-	(ACTION BLACKWOOD-SWITCHROOM-F)
-	(SOUTH TO LINEN-LANDING)
-	(EAST TO CABLE-GALLERY IF BLACKWOOD-SERVICE-HATCH IS OPEN ELSE "Die Serviceluke in der Ostwand ist geschlossen.")>
-
-<ROOM CABLE-GALLERY
-	(IN ROOMS) (DESC "Kabelgang") (FLAGS RLANDBIT)
-	(LDESC "Dies ist der Kabelgang. Ein Emailleverbindungsetikett hängt über einem Überwachungshebel. Man kann die Rohre des Krankenhauses hier deutlich hören und fast nichts anderes. Das Abhörzimmer liegt nördlich, und der Schaltkabinenraum liegt durch die Luke westlich.")
-	(GLOBAL BLACKWOOD-SERVICE-HATCH)
-	(NORTH TO LISTENING-ROOM) (WEST TO SERVICE-SWITCHROOM)>
-
-<ROOM LISTENING-ROOM
-	(IN ROOMS) (DESC "Abhörzimmer") (FLAGS RLANDBIT)
-	(LDESC "Du bist in einem schmalen Abhörzimmer. Wenn du dein Gewicht verlagern, macht der Boden kein Geräusch. Eine Zeugenspule ist bereit zu drehen. Der Kabelgang liegt zurück südlich.")
-	(SOUTH TO CABLE-GALLERY)>
-
-<ROOM NIGHT-OFFICE
-	(IN ROOMS) (DESC "Nachtbüro") (FLAGS RLANDBIT ONBIT)
-	(LDESC "Dies ist das Nachtbüro. Ein Schichtplan rollt sich auf sich selbst zusammen, und die Ränder eines Dienstnotizbuchs sind von Benutzung dunkel. Das Zeugenzimmer liegt nördlich, und die Personalunterkünfte liegen westlich.")
-	(NORTH TO TESTIMONY-ROOM) (WEST TO STAFF-QUARTERS)>
-
-<ROOM TESTIMONY-ROOM
-	(IN ROOMS) (DESC "Zeugenzimmer") (FLAGS RLANDBIT ONBIT)
-	(ACTION BLACKWOOD-TESTIMONY-ROOM-F)
-	(SOUTH TO NIGHT-OFFICE)
-	(WEST TO OVERGROWN-GARDEN IF BLACKWOOD-GARDEN-SHUTTER IS OPEN ELSE "Der Gartenladen ist verriegelt.")>
 
 <OBJECT BLACKWOOD-TRANSFER-SLIP
 	(IN RECORDS-ANNEX) (DESC "Übergabeschein") (SYNONYM SCHEIN) (ADJECTIVE ÜBERGABE)
