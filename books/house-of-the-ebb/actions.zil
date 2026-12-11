@@ -146,27 +146,27 @@
  <COND
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-SIGHT-CARD>>
    <COND (,EBB-SIGHT-SHARED
-          <TELL "Kit presses his thumb against his forefinger, leaving a seam no wider than the crease on the old card. "One light. You can be sure about that without being sure about everything else."" CR>)
-         (T <TELL ""There was a second light," Kit says. He turns one hand halfway over, as if he were still holding the card. "I couldn't tell if it was mine. Try it in the sight hood, the way we used to."" CR>)>
+          <TELL "Kit presses his thumb against his forefinger, leaving a seam no wider than the crease on the old card. “One light. You can be sure about that without being sure about everything else.”" CR>)
+         (T <TELL "“There was a second light,” Kit says. He turns one hand halfway over, as if he were still holding the card. “I couldn't tell if it was mine. Try it in the sight hood, the way we used to.”" CR>)>
    <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,ETALLY>>
    <COND (,TALLY-READ
-          <TELL "Kit makes the sound he used to make when a knot wouldn't come undone. "I thought you'd say I was there when the keeper asked. I couldn't answer for you." He gives you a little time before he looks at you again." CR>)
-         (T <TELL "Kit rolls the seam of his sleeve between two fingers. "Read what was written before you ask me what was meant."" CR>)>
+          <TELL "Kit makes the sound he used to make when a knot wouldn't come undone. “I thought you'd say I was there when the keeper asked. I couldn't answer for you.” He gives you a little time before he looks at you again." CR>)
+         (T <TELL "Kit rolls the seam of his sleeve between two fingers. “Read what was written before you ask me what was meant.”" CR>)>
    <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<VERB? EXAMINE TELL>
    <COND (<AND ,LENS-READY <FSET? ,EBELL ,TOUCHBIT>>
-          <TELL "Kit looks at the lamps ashore. "Don't tell them I wasn't scared," he says. "I was. I went anyway."" CR>)
+          <TELL "Kit looks at the lamps ashore. “Don't tell them I wasn't scared,” he says. “I was. I went anyway.”" CR>)
          (<AND ,LENS-READY <FSET? ,EBRAKE ,TOUCHBIT>>
-          <TELL "He listens without looking up. "You don't have to wait for somebody ashore to answer. I can hear you from here."" CR>)
-         (,LENS-READY <TELL "Kit's coat is soaked through, though the gallery has a roof. "You don't have to make it pretty," he says. "You only have to say what happened." You cannot remember him coming up the stairs." CR>)
-    (,TALLY-READ <TELL "Kit still looks nineteen, in his old oilskin coat. "They don't erase everyone's name," he says. "Just the ones they think nobody will ask for."" CR>)
-    (T <TELL "Kit still looks nineteen, in his old oilskin coat, rain beaded on the collar. "You promised you wouldn't disappear on me again," he says. Strange: you had always remembered that promise as one he made to you." CR>)>)
+          <TELL "He listens without looking up. “You don't have to wait for somebody ashore to answer. I can hear you from here.”" CR>)
+         (,LENS-READY <TELL "Kit's coat is soaked through, though the gallery has a roof. “You don't have to make it pretty,” he says. “You only have to say what happened.” You cannot remember him coming up the stairs." CR>)
+    (,TALLY-READ <TELL "Kit still looks nineteen, in his old oilskin coat. “They don't erase everyone's name,” he says. “Just the ones they think nobody will ask for.”" CR>)
+    (T <TELL "Kit still looks nineteen, in his old oilskin coat, rain beaded on the collar. “You promised you wouldn't disappear on me again,” he says. Strange: you had always remembered that promise as one he made to you." CR>)>)
   (<VERB? RUB> <TELL "You reach for his sleeve. He moves at just that moment, as he always did, and your hand closes on cold air." CR>)
   (<VERB? LISTEN> <TELL "Under the rain you can hear the buckle on his boot, and nothing else. Not even his breathing." CR>)
   (<VERB? SMELL> <TELL "Wet oilskin and seawater, as though he has just come in off the boat." CR>)
   (<VERB? KISS> <TELL "He ducks his head away, embarrassed, like when he was small." CR>)
-  (<VERB? HELLO> <TELL ""Hello yourself," Kit says, as though you had only been gone an hour." CR>)
+  (<VERB? HELLO> <TELL "“Hello yourself,” Kit says, as though you had only been gone an hour." CR>)
   (<VERB? FOLLOW> <TELL "He is right beside you. He always has been, tonight." CR>)
   (<VERB? TAKE PUSH MOVE> <TELL "You put a hand out to steer him, and somehow he is already a step to one side." CR>)
   (<VERB? ATTACK KICK> <TELL "You haven't hit your brother since you were twelve, and you're not starting tonight." CR>)>>
@@ -192,10 +192,10 @@
 
 <ROUTINE ETALLY-F ()
  <COND
-  (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,TALLY-READ> <SCORE-UPD 3>)> <SETG TALLY-READ T> <TELL "The sheet records the ferry's last crossing. Three names went out on the boat, and only two were counted back. The keeper did not count the third; he struck the line out instead. In the margin, in your own handwriting, are the words "I said the third was never there." Under the struck line, the initials K. R. can still be made out." CR>)
+  (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,TALLY-READ> <SCORE-UPD 3>)> <SETG TALLY-READ T> <TELL "The sheet records the ferry's last crossing. Three names went out on the boat, and only two were counted back. The keeper did not count the third; he struck the line out instead. In the margin, in your own handwriting, are the words “I said the third was never there.” Under the struck line, the initials K. R. can still be made out." CR>)
   (<VERB? LOOK-BEHIND LOOK-UNDER>
    <COND (<NOT ,TALLY-READ> <SCORE-UPD 3>)> <SETG TALLY-READ T>
-   <TELL "You lift a loose corner without pulling out the pins. On the back the keeper's first two entries stand out like seams. Under the hard stroke through the third you feel the two small letters he wrote first: K. R. The margin has the marks of a different hand. You know its first looping I; you were old enough to write it and old enough to know what you meant: "I said the third was never there."" CR>)
+   <TELL "You lift a loose corner without pulling out the pins. On the back the keeper's first two entries stand out like seams. Under the hard stroke through the third you feel the two small letters he wrote first: K. R. The margin has the marks of a different hand. You know its first looping I; you were old enough to write it and old enough to know what you meant: “I said the third was never there.”" CR>)
   (<VERB? RUB> <TELL "Under your fingertip the struck-out line is rough, where someone scrubbed at it with vinegar to lift the ink." CR>)
   (<VERB? SMELL> <TELL "Vinegar, strongest of all on the third line." CR>)
   (<VERB? TAKE MOVE> <TELL "It is pinned fast to its board, and you don't want to carry it." CR>)
@@ -251,14 +251,14 @@
   (<VERB? RING> <COND (<NOT ,LENS-READY> <TELL "Not into a dark sea. Light the missing berth with the lens first; the lantern room is back to the west." CR>)
     (T <COND (<NOT ,EBB-ENDING> <SCORE-UPD 6>)> <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <EBB-DRIFT-CODA>
        <COND (<FSET? ,EBELL ,TOUCHBIT> <TELL "You leave out the words you used to make a frightened boy sound like a different boy." CR CR>)>
-       <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, "Kit Rook was aboard! I let you write him out." You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
+       <TELL "The first note is ugly. The second wakes a light across the water. Between the second note and the third you shout, “Kit Rook was aboard! I let you write him out.” You stay on the gallery until the first lantern ashore turns this way. Someone on shore will have to open the tally and find the space where his name was scraped away." CR CR "THE END: THE SHORE HEARS" CR> <FINISH>)>)
   (<VERB? RUB> <TELL "The brass is wet and cold, and it hums under your hand with the wind." CR>)
   (<VERB? LISTEN> <TELL "Even unrung, the bell gives off a faint, high note as the wind crosses its mouth." CR>)
   (<VERB? KNOCK>
    <TELL "You tap it with a knuckle. It answers with a small sound, too small to carry, that dies away into the rain." CR>
    <COND (<AND ,LENS-READY <NOT <FSET? ,EBELL ,TOUCHBIT>>>
           <FSET ,EBELL ,TOUCHBIT> <FCLEAR ,EBRAKE ,TOUCHBIT>
-          <TELL "Kit takes his hand off the brake. "It doesn't have to go so far that they all hear," he says. "One person turning round would do."" CR>)>
+          <TELL "Kit takes his hand off the brake. “It doesn't have to go so far that they all hear,” he says. “One person turning round would do.”" CR>)>
    <RTRUE>)>>
 
 <ROUTINE EBRAKE-F ()
@@ -272,7 +272,7 @@
    <COND (<NOT ,LENS-READY> <TELL "The cold runs from the brass into your fingers." CR>)
          (<FSET? ,EBRAKE ,TOUCHBIT> <TELL "Kit keeps his hand by yours. The brass is still cold." CR>)
          (T <FSET ,EBRAKE ,TOUCHBIT> <FCLEAR ,EBELL ,TOUCHBIT>
-            <TELL "You put a finger against the brake without drawing it. Kit puts his hand near yours, not on it. "If you want to say it to me first, I'll stay," he says." CR>)>
+            <TELL "You put a finger against the brake without drawing it. Kit puts his hand near yours, not on it. “If you want to say it to me first, I'll stay,” he says." CR>)>
    <RTRUE>)
   (<VERB? LISTEN> <TELL "The clapper just brushes the brake in the wind. There is a sound of teeth almost closing." CR>)>>
 
@@ -307,7 +307,7 @@
 <ROUTINE EBAG-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Kit's old canvas kit bag, the one he took on the ferry. It is soaked dark, though it has been under a roof since you arrived." CR>)
-  (<VERB? OPEN SEARCH LOOK-INSIDE TAKE MOVE> <COND (<IN? ,EKIT ,HALL> <TELL "Kit puts his hand flat on the bag before you can touch it. "Not yet," he says." CR>)
+  (<VERB? OPEN SEARCH LOOK-INSIDE TAKE MOVE> <COND (<IN? ,EKIT ,HALL> <TELL "Kit puts his hand flat on the bag before you can touch it. “Not yet,” he says." CR>)
     (T <TELL "You glance toward the door, half expecting Kit to stop you. He doesn't, and still you leave the bag alone. It is his to open." CR>)>)
   (<VERB? SMELL> <TELL "Wet canvas and seawater." CR>)
   (<VERB? LISTEN> <TELL "Water drips from the strap, but you never hear it hit the floor." CR>)>>
@@ -461,8 +461,8 @@
                <TELL "Kit hands the card back, taking care not to fold it on the old crease." CR>)
               (<AND ,EBB-SIGHT-SAW-NORMAL ,EBB-SIGHT-SAW-REFLECTION>
                <SETG EBB-SIGHT-SHARED T>
-               <TELL "You hold the card so Kit can see the one little hole. He turns half away, then looks back. "I thought the spare light meant they had sent another boat. I kept a place for it." He moves his hand a little way along the bench, leaving the space between you." CR>)
-              (T <TELL ""I used to think there were two holes." Kit catches the card by its edge, then lets it go. "Put it in the hood and look with the flap both ways. I want you to see why."" CR>)>)
+               <TELL "You hold the card so Kit can see the one little hole. He turns half away, then looks back. “I thought the spare light meant they had sent another boat. I kept a place for it.” He moves his hand a little way along the bench, leaving the space between you." CR>)
+              (T <TELL "“I used to think there were two holes.” Kit catches the card by its edge, then lets it go. “Put it in the hood and look with the flap both ways. I want you to see why.”" CR>)>)
        (<AND <EQUAL? ,PRSO ,EBB-SIGHT-CARD> <VERB? EXAMINE READ>>
         <TELL "A white ticket with a single pinhole and a dark crease. Pencilled across the top: WHITE EDGE FIRST. DO NOT COUNT A LIGHT UNTIL YOU KNOW WHERE IT IS." CR>)
        (<AND <EQUAL? ,PRSO ,EBB-SIGHT-CARD> <VERB? RUB>>

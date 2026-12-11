@@ -1783,7 +1783,7 @@ pantry charcoal restores a step, and the third taste ends the story."
                   <SETG GAME-WON T>
                   <SETG GAME-ENDED T>
                   <TELL CR "Im Morgengrauen lichtet sich der Nebel. Auf der Themse zeichnen sich die ersten Schiffe ab. Hudson bringt ungefragt Tee für vier. Lady Ashworth wird aussagen. Noch bevor die Kutsche Moriarty abgeholt hat, bietet dir Lestrade den nächsten unmöglichen Fall an." CR>
-GELÖST" CR>
+                  <TELL CR "GELÖST" CR>
                   <FINISH>)
                  (T
                   <TELL "Damit könntest du etwas beweisen. Für den Auftakt der Anklage eignen sich der Brief und das Gift besser." CR>

@@ -723,29 +723,29 @@
 
 <ROUTINE PW-CRACKED-SAUCER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CRACKED-SAUCER>
-        <TELL “Children used the rings to compare how much landed at different levels. The lower channel ends directly above the saucer.”>
-        <COND (,PW-SAUCER-TILTED <TELL “ The crack faces uphill, above the bottom of the bowl.”>)
-              (T <TELL “ The crack faces downhill; even a single drop would run out.”>)>
+        <TELL "Children used the rings to compare how much landed at different levels. The lower channel ends directly above the saucer.">
+        <COND (,PW-SAUCER-TILTED <TELL " The crack faces uphill, above the bottom of the bowl.">)
+              (T <TELL " The crack faces downhill; even a single drop would run out.">)>
         <CRLF> <RTRUE>)
        (<VERB? LOOK-INSIDE SEARCH>
         <COND (,PW-SAUCER-WATER
-               <TELL “One drop rolls around the white bowl. A moth with a ruff like a wool scarf has unrolled its tongue to drink.” CR>)
+               <TELL "One drop rolls around the white bowl. A moth with a ruff like a wool scarf has unrolled its tongue to drink." CR>)
               (,PW-WET-BRICK
-               <TELL “The saucer is empty, but there is a dark streak from the crack to the brick below.” CR>)
-              (T <TELL “Only dust in the bottom. The crack reaches all the way to the rim.” CR>)>
+               <TELL "The saucer is empty, but there is a dark streak from the crack to the brick below." CR>)
+              (T <TELL "Only dust in the bottom. The crack reaches all the way to the rim." CR>)>
         <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-CRACKED-SAUCER>
-        <COND (,PW-SAUCER-TILTED <TELL “The crack already faces uphill. You leave it there.” CR>)
+        <COND (,PW-SAUCER-TILTED <TELL "The crack already faces uphill. You leave it there." CR>)
               (T <SETG PW-SAUCER-TILTED T>
-                 <TELL “You turn the crack uphill. This time the saucer holds enough for one thirsty moth.” CR>)>
+                 <TELL "You turn the crack uphill. This time the saucer holds enough for one thirsty moth." CR>)>
         <RTRUE>)
        (<VERB? PUSH>
         <COND (,PW-SAUCER-TILTED
                <SETG PW-SAUCER-TILTED <>>
                <COND (,PW-SAUCER-WATER <SETG PW-SAUCER-WATER <>> <SETG PW-WET-BRICK T>
-                      <TELL “You press on the cracked edge. The test drop runs out onto a patch of moss.” CR>)
-                     (T <TELL “The saucer rocks back. Its cracked edge is downhill again.” CR>)>)
-              (T <TELL “You press the cracked edge against the brick. It can go no lower; turn the saucer to lift the crack.” CR>)>
+                      <TELL "You press on the cracked edge. The test drop runs out onto a patch of moss." CR>)
+                     (T <TELL "The saucer rocks back. Its cracked edge is downhill again." CR>)>)
+              (T <TELL "You press the cracked edge against the brick. It can go no lower; turn the saucer to lift the crack." CR>)>
         <RTRUE>)>>
 <GLOBAL PW-GLASS-BOB-DONE <>>
 
@@ -890,10 +890,10 @@
  <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT>
         <SETG PW-LINING-DRY T>
         <COND (<EQUAL? ,HERE ,PW-CLOTH-LOFT>
-               <TELL CR “A corner of the lining lifts from its own weight and settles back dry.” CR> <RTRUE>)>)
+               <TELL CR "A corner of the lining lifts from its own weight and settles back dry." CR> <RTRUE>)>)
        (T <SETG PW-LINING-STICKY T>
           <COND (<EQUAL? ,HERE ,PW-CLOTH-LOFT>
-                 <TELL CR “Two folds stick together. They will still come apart, but they won't dry unless the warm air has somewhere to go.” CR> <RTRUE>)>)>
+                 <TELL CR "Two folds stick together. They will still come apart, but they won't dry unless the warm air has somewhere to go." CR> <RTRUE>)>)>
  <RFALSE>>
 
 <ROUTINE PW-HIGH-SHUTTER-F ()

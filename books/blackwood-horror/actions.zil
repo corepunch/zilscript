@@ -217,7 +217,7 @@ player never stands in the dark."
 
 <ROUTINE CHILD-DRAWING-F ()
          <COND (<VERB? EXAMINE READ>
-                <TELL “A child's crayon drawing is pinned to the bedframe: a yellow sun above a stick figure with outstretched arms, and the word “HOME” pressed so hard into the paper that the crayon tore through in places.” CR>
+                <TELL "A child's crayon drawing is pinned to the bedframe: a yellow sun above a stick figure with outstretched arms, and the word “HOME” pressed so hard into the paper that the crayon tore through in places." CR>
                 <RTRUE>)
                (<VERB? TAKE MOVE>
                 <TELL "The brittle paper would crumble if you tried to remove it from the rusted pin." CR>
@@ -1098,7 +1098,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
                 <BLACKWOOD-AT-HAND? ,SYRINGE>>
            <TELL "You hold out the relic. Patient 189 stills completely. You draw the serum into the syringe and step forward—every instinct screaming—and inject it." CR>
            <TELL "The green light in its eyes gutters. Patient 189 shudders, mouth opening in a soundless cry. The green flames around the chapel gutter and die." CR>
-           <TELL “Then it speaks, in a voice like someone remembering how: “I remember... who I was.”” CR>
+           <TELL "Then it speaks, in a voice like someone remembering how: “I remember... who I was.”" CR>
            <COND (<G? ,PATIENT-LORE 4>
                   <TELL "It looks into you, and the missing years return—not as a story you learned, but as your own memory: the straps, Mordecai's voice, the name Patient 189 replacing yours. The figure is not your double. It is the pain they cut away from you and locked here. When you take its hand, it folds into your shadow, and for the first time since 1947 you are whole." CR>)
                  (<G? ,PATIENT-LORE 2>

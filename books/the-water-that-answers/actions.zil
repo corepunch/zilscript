@@ -577,5 +577,5 @@
        (.CONTEXT <RFALSE>)
        (<AND <EQUAL? ,PRSO ,WT-RISA> <VERB? TELL HELLO EXAMINE>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
-        <TELL ""I don't cross a name out because I haven't seen the person yet. If the tally board is up, I can go put the cup out the minute it reads ASHORE."" CR>
+        <TELL "“I don't cross a name out because I haven't seen the person yet. If the tally board is up, I can go put the cup out the minute it reads ASHORE.”" CR>
         <RTRUE>)>>

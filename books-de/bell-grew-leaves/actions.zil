@@ -212,7 +212,7 @@
        (<VERB? LOOK-UNDER>
         <COND (<IN? ,WICK ,STORE> <TELL "Auf dem Regal darunter liegt ein kurzer Schilfdocht, sorgfältig abgelegt, als sollte gerade du ihn finden." CR>)
               (T <TELL "Auf dem staubigen Regal ist eine saubere Stelle in Form eines Dochts, wo er früher lag." CR>)>
-        <TELL "In die Unterkante der Tafel ist ein schiefes Blatt geritzt. Deine Mutter hat es dir gezeigt, bevor sie zur Backstube hinunterging. „Meines ist beim ersten Mal zurückgefallen", sagte sie. „Ich kümmere mich ums Brot. Ich stehe nicht im Durchgang und zähle deine."" CR>)
+        <TELL "In die Unterkante der Tafel ist ein schiefes Blatt geritzt. Deine Mutter hat es dir gezeigt, bevor sie zur Backstube hinunterging. „Meines ist beim ersten Mal zurückgefallen“, sagte sie. „Ich kümmere mich ums Brot. Ich stehe nicht im Durchgang und zähle deine.“" CR>)
        (<VERB? MOVE SPIN>
         <TELL "Die Tafel ist fest an der Wand befestigt. Die Bilder liest man von links nach rechts; man dreht sie nicht wie ein Rad." CR>)
        (<VERB? KNOCK>
@@ -682,10 +682,10 @@
 <ROUTINE BL-MOTHER-F ()
  <COND (<EQUAL? ,PRSI ,BL-MOTHER>
         <COND (<VERB? GIVE>
-               <TELL "Sie zeigt dir ihre weißen Handflächen. „Lass es einen Moment dort. Ich bin mit dem Aufräumen noch nicht fertig."" CR>)
+               <TELL "Sie zeigt dir ihre weißen Handflächen. „Lass es einen Moment dort. Ich bin mit dem Aufräumen noch nicht fertig.“" CR>)
               (T <RFALSE>)>)
        (<VERB? HELLO TELL EXAMINE>
-        <TELL "„Ich wünschte, ich hätte es größer gebacken", sagt sie und schiebt das Mehl zu einer dünnen Linie. „Ihr beide könnt es teilen. Behalte die Kruste für dich. Sag Oma nicht, dass ich das gesagt habe. Sie behauptet sonst wieder, sie könne noch eine Walnuss beißen."" CR>)>>
+        <TELL "„Ich wünschte, ich hätte es größer gebacken“, sagt sie und schiebt das Mehl zu einer dünnen Linie. „Ihr beide könnt es teilen. Behalte die Kruste für dich. Sag Oma nicht, dass ich das gesagt habe. Sie behauptet sonst wieder, sie könne noch eine Walnuss beißen.“" CR>)>>
 
 <ROUTINE BL-SUPPER-LOAF-F ()
  <COND (<VERB? DESTROY SPLIT-BREAD>
@@ -716,26 +716,26 @@
  <MOVE ,BL-LOAF-HEART ,BL-GRAN>
  <FCLEAR ,BL-SUPPER-SPARROW ,INVISIBLE>
  <FCLEAR ,BL-SUPPER-CRUMBS ,INVISIBLE>
- <TELL "Oma hört auf, an ihrer Socke zu ziehen. „Das Stück genügt." Sie isst es in kleinen Zupfen und lässt den letzten für einen Spatz, der ihren Fuß beobachtet hat." CR>>
+ <TELL "Oma hört auf, an ihrer Socke zu ziehen. „Das Stück genügt.“ Sie isst es in kleinen Zupfen und lässt den letzten für einen Spatz, der ihren Fuß beobachtet hat." CR>>
 
 <ROUTINE BL-GRAN-F ()
  <COND (<EQUAL? ,PRSI ,BL-GRAN>
         <COND (<VERB? GIVE>
                <COND (<EQUAL? ,PRSO ,BL-LOAF-HEART> <BL-BAKE-SHARE>)
                      (<EQUAL? ,PRSO ,BL-SUPPER-LOAF>
-                      <TELL "„Gib mir nicht das Ganze. Siehst du, wo es im Ofen aufgeplatzt ist? Brich es dort."" CR>)
+                      <TELL "„Gib mir nicht das Ganze. Siehst du, wo es im Ofen aufgeplatzt ist? Brich es dort.“" CR>)
                      (<EQUAL? ,PRSO ,BL-LOAF-HEEL>
-                      <TELL "Oma klopft auf ihr Zahnfleisch. „Morgen früh säße ich noch hier und versuchte, damit fertig zu werden."" CR>)
-                     (T <TELL "Oma hält den Stiefel hoch, den sie noch nicht anziehen konnte. „Beide Hände besetzt."" CR>)>)
+                      <TELL "Oma klopft auf ihr Zahnfleisch. „Morgen früh säße ich noch hier und versuchte, damit fertig zu werden.“" CR>)
+                     (T <TELL "Oma hält den Stiefel hoch, den sie noch nicht anziehen konnte. „Beide Hände besetzt.“" CR>)>)
               (T <RFALSE>)>)
        (<AND <VERB? TELL> <EQUAL? ,PRSI ,BL-SUPPER-LOAF ,BL-BREAD-TOPIC ,BL-LOAF-HEEL ,BL-LOAF-HEART>>
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
-               <TELL "Oma zeigt auf die drei Krümel auf ihrem Knie. „Frag den mit den Federn. Zusammen haben wir es aufgegessen."" CR>)
-              (T <TELL "„Wenn es in der Mitte ein weiches Stück hat, genügt das", sagt Oma. „Ich lasse nicht zu, dass du auf die gute Kruste verzichtest."" CR>)>)
+               <TELL "Oma zeigt auf die drei Krümel auf ihrem Knie. „Frag den mit den Federn. Zusammen haben wir es aufgegessen.“" CR>)
+              (T <TELL "„Wenn es in der Mitte ein weiches Stück hat, genügt das“, sagt Oma. „Ich lasse nicht zu, dass du auf die gute Kruste verzichtest.“" CR>)>)
        (<VERB? HELLO TELL EXAMINE>
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
-               <TELL "„Ich habe dir wirklich etwas aufgehoben", sagt sie. Auf ihrem Knie liegen drei Krümel und die schwache Spur von Spatzenfüßen." CR>)
-              (T <TELL "„Kannst du ihr Brot da oben riechen?", fragt sie. „Sag es mir nicht, wenn nicht. Ich möchte es lieber weiterriechen."" CR>)>)>>
+               <TELL "„Ich habe dir wirklich etwas aufgehoben“, sagt sie. Auf ihrem Knie liegen drei Krümel und die schwache Spur von Spatzenfüßen." CR>)
+              (T <TELL "„Kannst du ihr Brot da oben riechen?“, fragt sie. „Sag es mir nicht, wenn nicht. Ich möchte es lieber weiterriechen.“" CR>)>)>>
 
 <ROUTINE BL-SILL-WICKET-F ()
  <COND (<EQUAL? ,PRSI ,BL-SILL-WICKET>

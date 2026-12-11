@@ -154,7 +154,7 @@
 
 <ROUTINE SHIFT-LOG-F ()
  <COND (<VERB? EXAMINE READ>
-  <TELL "The night operator's last entry is in pencil: "Yesterday's test train ran empty, and an empty run can leave a reflection on the rail, an echo that looks like a train arriving. To tell the difference, seat the ceramic puck in the gauge cradle and push the calibration stud. A reflection weighs nothing. I didn't build this station to wave at ghosts."" CR>)
+  <TELL "The night operator's last entry is in pencil: “Yesterday's test train ran empty, and an empty run can leave a reflection on the rail, an echo that looks like a train arriving. To tell the difference, seat the ceramic puck in the gauge cradle and push the calibration stud. A reflection weighs nothing. I didn't build this station to wave at ghosts.”" CR>)
        (<VERB? TAKE>
   <TELL "The logbook is chained to the table leg. It belongs to the station, not to whoever is on shift." CR>)
        (<VERB? SMELL>
@@ -437,7 +437,7 @@
        (,SN-CALLED <TELL "The old call is out. If someone is there, you can answer independently at the far end of the signal walk." CR>)
        (T <SETG SN-CALLED T> <SCORE-UPD 5> <FCLEAR ,SN-NELLA-VOICE ,INVISIBLE>
         <TELL "The handle swings all the way to the tunnel. A low note goes away. It comes back at a different strength, followed by the sound a child makes into cupped hands." CR CR
-              ""Not your fingers, love. The whole mitten," says a woman. Cloth rustles against the mouthpiece. "Nella Vale, driver. Your board has us down as cancelled. Has it got anything down for us after that?"" CR>)>>
+              "“Not your fingers, love. The whole mitten,” says a woman. Cloth rustles against the mouthpiece. “Nella Vale, driver. Your board has us down as cancelled. Has it got anything down for us after that?”" CR>)>>
 
 <ROUTINE SN-DO-ANSWER ()
  <COND (<NOT ,SN-CALLED> <TELL "Nothing but the bell on the modern line. The Old Call Box must send its call before this key can answer anyone." CR>)
@@ -460,9 +460,9 @@
         <DISABLE <INT I-SN-WINDOW>> <RFALSE>)>
  <SETG SN-VOICES-HEARD <+ ,SN-VOICES-HEARD 1>>
  <COND (<EQUAL? ,SN-VOICES-HEARD 1>
-        <TELL CR "From the slit in the blind a child asks, "Will I need my penny again?"" CR>
+        <TELL CR "From the slit in the blind a child asks, “Will I need my penny again?”" CR>
         <QUEUE I-SN-WINDOW 3>)
-       (T <TELL CR "A woman answers the child: "Leave it in the change pocket. The brass will sing for both of us." Two notes sound against the sill. A pause keeps them apart." CR>
+       (T <TELL CR "A woman answers the child: “Leave it in the change pocket. The brass will sing for both of us.” Two notes sound against the sill. A pause keeps them apart." CR>
           <DISABLE <INT I-SN-WINDOW>>)>
  <RTRUE>>
 
@@ -665,32 +665,32 @@
 <ROUTINE SN-NELLA-VOICE-F ()
  <COND (<EQUAL? ,PRSI ,SN-NELLA-VOICE>
         <COND (<VERB? GIVE SN-SHOW>
-               <TELL ""Can't see a thing through copper," says Nella. "If it's the call ticket, read me the dates."" CR>)
+               <TELL "“Can't see a thing through copper,” says Nella. “If it's the call ticket, read me the dates.”" CR>)
               (T <RFALSE>)>)
        (<VERB? TELL HELLO>
         <COND (<EQUAL? ,PRSI ,SN-CALL-STOP ,SN-DRAWER-PROP>
                <COND (<HELD? ,SN-DRAWER-PROP>
                       <COND (,SN-TICKET-DATED
-                             <TELL "You read the two dates aloud. Something clicks in her cab. "Same serial? That's ours, then." Nella lowers her voice. "Please don't let them file the second date as a different train."" CR>)
-                            (T <TELL "You tell her the call was cancelled. "Look at both ends," says Nella. "If the dates are blank, run it through the press. They can't call us two trains if the serial's the same."" CR>)>)
-                     (T <TELL "Two knocks carry down the wire. "I made that call yesterday. You've heard it today. Ask the archive for the blue call ticket. See whether they left room for both."" CR>)>)
+                             <TELL "You read the two dates aloud. Something clicks in her cab. “Same serial? That's ours, then.” Nella lowers her voice. “Please don't let them file the second date as a different train.”" CR>)
+                            (T <TELL "You tell her the call was cancelled. “Look at both ends,” says Nella. “If the dates are blank, run it through the press. They can't call us two trains if the serial's the same.”" CR>)>)
+                     (T <TELL "Two knocks carry down the wire. “I made that call yesterday. You've heard it today. Ask the archive for the blue call ticket. See whether they left room for both.”" CR>)>)
               (<EQUAL? ,PRSI ,SN-CALL-PASSENGERS>
                <COND (,SN-ANSWERED
-                      <TELL ""Two taps," Nella tells someone in the cab. "That's a person, not a relay." You hear a small shoe come down flat. "There. You can take your mitten off the glass now."" CR>)
-                     (T <TELL ""Two passengers. One's keeping a mitten against the glass so the frost won't cover the number." Nella muffles the mouthpiece. "It's all right. You can use the other hand."" CR>)>)
+                      <TELL "“Two taps,” Nella tells someone in the cab. “That's a person, not a relay.” You hear a small shoe come down flat. “There. You can take your mitten off the glass now.”" CR>)
+                     (T <TELL "“Two passengers. One's keeping a mitten against the glass so the frost won't cover the number.” Nella muffles the mouthpiece. “It's all right. You can use the other hand.”" CR>)>)
               (<NOT ,PRSI>
-               <TELL ""Still here," says Nella. A paper cup crumples against the mouthpiece. "You want to know about the stop or the passengers?"" CR>)
-              (T <TELL ""Hold that thought," says Nella. Something clinks against the cab floor. "I can talk about the stop or the passengers, while the line's clear."" CR>)>)
+               <TELL "“Still here,” says Nella. A paper cup crumples against the mouthpiece. “You want to know about the stop or the passengers?”" CR>)
+              (T <TELL "“Hold that thought,” says Nella. Something clinks against the cab floor. “I can talk about the stop or the passengers, while the line's clear.”" CR>)>)
        (<VERB? EXAMINE>
         <TELL "There is no face in the dark window, only a voice coming out of the mouthpiece. Ask Nella about the stop or the passengers." CR>)
        (<VERB? LISTEN>
-        <TELL "Paper crackles on the other end. "You did write your name on it," says Nella to someone out of earshot. "Here. I've still got the wrapper."" CR>
+        <TELL "Paper crackles on the other end. “You did write your name on it,” says Nella to someone out of earshot. “Here. I've still got the wrapper.”" CR>
         <COND (,SN-CISTERN-DRAINED
-               <TELL "There's no second knock underneath her words now. "Whatever you got to stop rattling," she says, "leave it that way."" CR>)>
+               <TELL "There's no second knock underneath her words now. “Whatever you got to stop rattling,” she says, “leave it that way.”" CR>)>
         <COND (<EQUAL? ,SN-GOODBYE-CHOICE 1>
-               <TELL ""She has her word ready," Nella says. "I haven't told her what to do with it."" CR>)
+               <TELL "“She has her word ready,” Nella says. “I haven't told her what to do with it.”" CR>)
               (<EQUAL? ,SN-GOODBYE-CHOICE 2>
-               <TELL ""She showed me the way you did it," says Nella. The wrapper goes quiet. "Palm flat. None of us has to speak."" CR>)>)
+               <TELL "“She showed me the way you did it,” says Nella. The wrapper goes quiet. “Palm flat. None of us has to speak.”" CR>)>)
        (<VERB? TAKE>
         <TELL "The signal carries her voice, not the rest of her." CR>)>>
 
@@ -930,7 +930,7 @@
 <ROUTINE SN-CLAIM-INVITE ()
  <SETG SN-CLAIM-OFFERED T>
  <COND (,SN-CLAIM-PENDING <SETG SN-CLAIM-PENDING <>> <DISABLE <INT I-SN-CLAIM-OFFER>>)>
- <TELL "Venn puts a thumb over the word PIECES. "I'll enter the number. You don't have to tell me their names. If you've found a heel tag, hold up the back so I can see what it counted."" CR>>
+ <TELL "Venn puts a thumb over the word PIECES. “I'll enter the number. You don't have to tell me their names. If you've found a heel tag, hold up the back so I can see what it counted.”" CR>>
 
 <ROUTINE I-SN-CLAIM-OFFER ()
  <SETG SN-CLAIM-PENDING <>>
@@ -945,21 +945,21 @@
                <COND (<NOT <HELD? ,PRSO>>
                       <TELL "Venn shows you her empty palm without drawing it closer." CR>)
                      (<VERB? SN-SHOW>
-                      <TELL "Venn puts the frayed end of her cuff against the glass. "Same blue underneath. If you can spare that piece, I can turn this sleeve down again."" CR>)
+                      <TELL "Venn puts the frayed end of her cuff against the glass. “Same blue underneath. If you can spare that piece, I can turn this sleeve down again.”" CR>)
                      (T <MOVE ,PRSO ,SN-CLAIM-PORTER>
-                        <TELL "Venn takes the twill through the hand slot. She lays the cross-stitched cuff flat beside it. "I can leave the other sleeve alone now."" CR>)>)
+                        <TELL "Venn takes the twill through the hand slot. She lays the cross-stitched cuff flat beside it. “I can leave the other sleeve alone now.”" CR>)>)
               (T
-               <TELL "Venn glances at what you're showing her. "Nothing to enter there."" CR>)>)
+               <TELL "Venn glances at what you're showing her. “Nothing to enter there.”" CR>)>)
        (<EQUAL? ,PRSI ,SN-CLAIM-PORTER> <RFALSE>)
        (<VERB? EXAMINE>
         <TELL "On the underside of her cuff somebody has cross-stitched a mark where she can stop winding it. ">
         <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
                <TELL "The seam she is holding shut with one finger is already more blue than grey." CR>)
               (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
-              (T <TELL "She notices what you're looking at. "Only got one sleeve left that fits," she says." CR>)>)
+              (T <TELL "She notices what you're looking at. “Only got one sleeve left that fits,” she says." CR>)>)
        (<VERB? TELL HELLO>
         <COND (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
-              (T <TELL "Venn sets the pen on the counter. "If there's something to enter, leave it in the cubby and I'll handle it."" CR>)>)
+              (T <TELL "Venn sets the pen on the counter. “If there's something to enter, leave it in the cubby and I'll handle it.”" CR>)>)
        (<VERB? TAKE ATTACK RUB>
         <TELL "Your hand meets glass. Venn's doesn't." CR>)>>
 
@@ -1035,7 +1035,7 @@
         <SETG SN-GOODBYE-CHOICE 1>
         <TELL "Nella nods, but does not ask the child to practice the word again." CR>)
        (T <SETG SN-GOODBYE-CHOICE 1> <SETG SN-GOODBYE-WORD-HEARD T>
-          <TELL ""One word, then," says Nella, and stops there. The child tries a longer breath first. "Home," she says, not quite to you and not quite to herself. "That's all I want to say when we get there."" CR>)>>
+          <TELL "“One word, then,” says Nella, and stops there. The child tries a longer breath first. “Home,” she says, not quite to you and not quite to herself. “That's all I want to say when we get there.”" CR>)>>
 
 <ROUTINE V-SN-SAY-PANE ()
  <COND (<AND <EQUAL? ,HERE ,SN-GOODBYE-PANE>
@@ -1054,7 +1054,7 @@
                <TELL "You need the paper in your hand to hold it up to the light." CR>)
               (T <SETG SN-GOODBYE-TICKET-SEEN T>
                  <COND (,SN-TICKET-DATED
-                        <TELL "Nella reads one date and then the other. She puts her finger by the pencilled words to cover the glare. You can read her lips: "You did leave the cups out." She turns her own hand to show the child where to look. The ticket stays with you." CR>)
+                        <TELL "Nella reads one date and then the other. She puts her finger by the pencilled words to cover the glare. You can read her lips: “You did leave the cups out.” She turns her own hand to show the child where to look. The ticket stays with you." CR>)
                        (T <TELL "Nella recognizes her pencilled line about the tea things. She touches that part of the glass. The child peers over her arm, interested in the handwriting rather than the cancellation stamp." CR>)>)>)
        (<AND <VERB? WAVE> <OR <EQUAL? ,PRSO ,SN-GOODBYE-NELLA>
                              <EQUAL? ,PRSI ,SN-GOODBYE-NELLA>>>
@@ -1067,12 +1067,12 @@
               (<NOT <FSET? ,SN-GOODBYE-SASH ,OPENBIT>>
                <TELL "Nella can see your lips move, but all you hear on this side is your own voice. She touches the low sash, then holds her palm where you can see it." CR>)
               (<EQUAL? ,SN-GOODBYE-CHOICE 1>
-               <TELL ""Home," Nella repeats, not as an order. "She chose it. Let her have it when there's room to hear it."" CR>)
+               <TELL "“Home,” Nella repeats, not as an order. “She chose it. Let her have it when there's room to hear it.”" CR>)
               (<EQUAL? ,SN-GOODBYE-CHOICE 2>
-               <TELL ""You don't have to say it now," Nella tells the child. "Keep your hand there if you like."" CR>)
+               <TELL "“You don't have to say it now,” Nella tells the child. “Keep your hand there if you like.”" CR>)
               (,SN-GOODBYE-TICKET-SEEN
-               <TELL ""I wasn't asking for a name on the call ticket," Nella says. "Just somewhere to put a cup." She looks down. "Would you like to ask her about saying goodbye?"" CR>)
-              (T <TELL ""Last thing I need is another instruction," Nella says. Her thumb works the loose buckle without looking. "Ask about goodbye if you want to hear her word, or give her a wave. You don't have to decide the berth in here."" CR>)>)
+               <TELL "“I wasn't asking for a name on the call ticket,” Nella says. “Just somewhere to put a cup.” She looks down. “Would you like to ask her about saying goodbye?”" CR>)
+              (T <TELL "“Last thing I need is another instruction,” Nella says. Her thumb works the loose buckle without looking. “Ask about goodbye if you want to hear her word, or give her a wave. You don't have to decide the berth in here.”" CR>)>)
        (<VERB? LISTEN>
         <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT>
                <TELL "The loose buckle makes a thin sound against the glass. Nella lets it ring instead of fastening it for her." CR>)
@@ -1127,8 +1127,8 @@
 <ROUTINE SN-GOODBYE-CODA ()
  <COND (<EQUAL? ,SN-GOODBYE-CHOICE 1>
         <COND (<EQUAL? ,STATION-END 1>
-               <TELL "At the bottom step, the child tries the one word she chose for arriving. "Home." Nella waits for her to finish before lifting the bag." CR>)
-              (T <TELL "Just before the rail cools, a voice finds the gap after the answering note. "Home," says the child, as if this will now be true on that side instead." CR>)>)
+               <TELL "At the bottom step, the child tries the one word she chose for arriving. “Home.” Nella waits for her to finish before lifting the bag." CR>)
+              (T <TELL "Just before the rail cools, a voice finds the gap after the answering note. “Home,” says the child, as if this will now be true on that side instead." CR>)>)
        (<EQUAL? ,SN-GOODBYE-CHOICE 2>
         <COND (<EQUAL? ,STATION-END 1>
                <TELL "Through a clearing in the carriage window, you get the same small flat hand. The child puts it down only when she can reach the bottom step." CR>)

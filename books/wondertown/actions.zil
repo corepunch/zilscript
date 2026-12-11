@@ -3181,7 +3181,7 @@ coat, and the pages in his handwriting."
 
 <ROUTINE WT-COUNTER-CUP-F ()
  <COND (<VERB? EXAMINE>
-        <TELL “The round base is the width of a reel. A square thing would have to sit on its edge.” CR> <RTRUE>)>>
+        <TELL "The round base is the width of a reel. A square thing would have to sit on its edge." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-PURL-DESC (CONTEXT)
@@ -3193,14 +3193,14 @@ coat, and the pages in his handwriting."
 
 <ROUTINE WT-PURL-F ()
  <COND (<VERB? EXAMINE>
-        <TELL “Purl is folded from an old delivery list. Half a dozen names run across his white back, and there is one fold right through his own.” CR> <RTRUE>)
+        <TELL "Purl is folded from an old delivery list. Half a dozen names run across his white back, and there is one fold right through his own." CR> <RTRUE>)
        (<VERB? TAKE RUB>
-        <TELL “Purl takes half a step back. “I can carry a parcel. I don't want to be the parcel.”” CR> <RTRUE>)
+        <TELL "Purl takes half a step back. “I can carry a parcel. I don't want to be the parcel.”" CR> <RTRUE>)
        (<VERB? TELL>
         <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
-               <TELL “Purl glances toward the window, then tucks his second paw under the carpet. “It can wait till morning. There'll still be letters.”” CR>)
+               <TELL "Purl glances toward the window, then tucks his second paw under the carpet. “It can wait till morning. There'll still be letters.”" CR>)
               (T <MOVE ,WT-PURL ,WT-GROUND-REST>
-                 <TELL “Purl puts one foot on the carpet, then the other. “I can stop here without falling short of anything.” He goes off toward the peg under his own power.” CR>)>
+                 <TELL "Purl puts one foot on the carpet, then the other. “I can stop here without falling short of anything.” He goes off toward the peg under his own power." CR>)>
         <RTRUE>)>>
 
 <ROUTINE WT-COAT-PEG-F ()

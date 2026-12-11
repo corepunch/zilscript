@@ -948,4 +948,4 @@
        (<VERB? EXAMINE>
         <TELL "Das Eisen ist heiß genug, die Kante eines Papierfetzens aufzurollen. Der Kessel belegt die einzige ebene Stelle." CR> <RTRUE>)
        (<VERB? RUB>
-        <TELL "Pip hält dir ein gefaltetes Tuch hin. „Vorsicht: Das Eisen bleibt noch lange heiß, nachdem der Kessel heruntergenommen wurde."" CR> <RTRUE>)>>
+        <TELL "Pip hält dir ein gefaltetes Tuch hin. „Vorsicht: Das Eisen bleibt noch lange heiß, nachdem der Kessel heruntergenommen wurde.“" CR> <RTRUE>)>>

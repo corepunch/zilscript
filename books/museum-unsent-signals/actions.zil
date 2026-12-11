@@ -64,7 +64,7 @@
 
 <ROUTINE MUSEUM-PLAQUE-F ()
  <COND (<VERB? EXAMINE READ>
-  <TELL "The plaque gives the museum's one rule in raised letters: NOTHING HERE WAS EVER SENT. PLEASE LET IT REST. Taped underneath is a strip of paper in the caretaker's handwriting: "The wooden spool in Dead Letters was filed as blank. But someone handled it every day for forty years. Please check it before we switch the relay off."" CR>)
+  <TELL "The plaque gives the museum's one rule in raised letters: NOTHING HERE WAS EVER SENT. PLEASE LET IT REST. Taped underneath is a strip of paper in the caretaker's handwriting: “The wooden spool in Dead Letters was filed as blank. But someone handled it every day for forty years. Please check it before we switch the relay off.”" CR>)
        (<VERB? RUB>
   <TELL "The raised letters are worn almost flat where visitors have traced them. The caretaker's tape is new and still a little sticky." CR>)
        (<VERB? TAKE MOVE>
@@ -87,7 +87,7 @@
   <TELL "The cases are locked, and the empty one is waiting for a decision, not a spool. Whatever happens to the " D ,PRSO " tonight happens in the signal booth." CR>)
        (<EQUAL? ,PRSI ,GLASS-CASES> <RFALSE>)
        (<VERB? EXAMINE LOOK-INSIDE SEARCH>
-  <TELL "Each case holds one unsent message with a small card. A wax cylinder: an apology, recorded twice. A phone tape: a proposal, never played. Near the floor, a dozen recordings that begin "Never mind." One case stands empty, and its card says only BLANK: that's where the wooden spool came from." CR>)
+  <TELL "Each case holds one unsent message with a small card. A wax cylinder: an apology, recorded twice. A phone tape: a proposal, never played. Near the floor, a dozen recordings that begin “Never mind.” One case stands empty, and its card says only BLANK: that's where the wooden spool came from." CR>)
        (<VERB? OPEN>
   <TELL "The cases are locked, and the keys went home with the caretaker. Only the spool marked for review is out." CR>)
        (<VERB? RUB>
@@ -236,11 +236,11 @@
         <COND (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
                <TELL "The speaker clicks once and goes quiet. The basin is empty." CR>)
               (<NOT ,LENS-READ>
-               <TELL "A woman's voice says, "I made it." Then comes a long silence, and the spool runs out. The small address indicator on the desk blinks and asks for the kind of address: public or private? You can't tell yet. The relay staff must have marked their spools somehow; the inspection lens in Dead Letters might show more if you tilt it toward the light." CR>)
+               <TELL "A woman's voice says, “I made it.” Then comes a long silence, and the spool runs out. The small address indicator on the desk blinks and asks for the kind of address: public or private? You can't tell yet. The relay staff must have marked their spools somehow; the inspection lens in Dead Letters might show more if you tilt it toward the light." CR>)
               (,SIGNAL-HEARD
-               <TELL "The woman says, "I made it." This time you know how much of the message is the minute after she stops." CR>)
+               <TELL "The woman says, “I made it.” This time you know how much of the message is the minute after she stops." CR>)
               (T <SETG SIGNAL-HEARD T> <SCORE-UPD 5>
-                 <TELL "A woman's voice says, "I made it." Then, for a whole minute, you hear nothing but her breathing, slow and steady, as if she is waiting for someone to answer. The address indicator matches the three cuts on the spool to the private return register: this was never a public announcement. She was talking to one person, whoever used to wait up for her. Below the basin, both sending keys light up. One offers an uncertain private reply; the other shares only silence with the room. Neither will send her voice." CR>)>)
+                 <TELL "A woman's voice says, “I made it.” Then, for a whole minute, you hear nothing but her breathing, slow and steady, as if she is waiting for someone to answer. The address indicator matches the three cuts on the spool to the private return register: this was never a public announcement. She was talking to one person, whoever used to wait up for her. Below the basin, both sending keys light up. One offers an uncertain private reply; the other shares only silence with the room. Neither will send her voice." CR>)>)
        (<VERB? MUSEUM-PLAY>
         <PERFORM ,V?PUSH ,AUDITION-STUD> <RTRUE>)
        (<VERB? LISTEN>
@@ -274,7 +274,7 @@
         <COND (<ROUTING-READY>
           <SETG MUSEUM-END 1> <SCORE-UPD 12>
           <MS-DISTRICT-CODA>
-          <TELL "You type four words into the return register, "Nobody had to wait," and press the key. The indicator takes an unreasonably long time to answer. Then it prints RECEIVED, and under it a second line that someone must have typed by hand: I STILL LEFT THE LIGHT ON." CR CR "ENDING: PRIVATE RETURN" CR>
+          <TELL "You type four words into the return register, “Nobody had to wait,” and press the key. The indicator takes an unreasonably long time to answer. Then it prints RECEIVED, and under it a second line that someone must have typed by hand: I STILL LEFT THE LIGHT ON." CR CR "ENDING: PRIVATE RETURN" CR>
           <FINISH>)>
         <RTRUE>)
        (<VERB? LISTEN>
@@ -290,7 +290,7 @@
         <COND (<ROUTING-READY>
           <SETG MUSEUM-END 2> <SCORE-UPD 12>
           <MS-DISTRICT-CODA>
-          <TELL "You press the key and send the minute without the voice. Across the dome, every speaker announces nothing at all. You had expected complaints asking what went wrong. Instead, the night dispatcher sends one short message: "Please wait to reset. Someone is still listening."" CR CR "ENDING: A MINUTE FOR THE LIVING" CR>
+          <TELL "You press the key and send the minute without the voice. Across the dome, every speaker announces nothing at all. You had expected complaints asking what went wrong. Instead, the night dispatcher sends one short message: “Please wait to reset. Someone is still listening.”" CR CR "ENDING: A MINUTE FOR THE LIVING" CR>
           <FINISH>)>
         <RTRUE>)
        (<VERB? LISTEN>
@@ -302,7 +302,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,ADMISSIONS> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "The museum is closing for good. The relay goes dark at dawn. "You don't have to make everything speak," the caretaker told you." CR CR>
+ <TELL "The museum is closing for good. The relay goes dark at dawn. “You don't have to make everything speak,” the caretaker told you." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -392,7 +392,7 @@
 
 <ROUTINE MS-TRANSFER-WRAPPER-F ()
  <COND (<VERB? EXAMINE> <TELL "Three previous labels have been carefully lifted without peeling the paper underneath." CR>)
-       (<VERB? READ> <TELL ""A recording has an owner, not a date." The next line stops at DELETE, as if there should be another word." CR>)
+       (<VERB? READ> <TELL "“A recording has an owner, not a date.” The next line stops at DELETE, as if there should be another word." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-TRANSFER-WRAPPER>> <TELL "You leave the transfer wrapper in its place. Three previous labels have been carefully lifted without peeling the paper underneath." CR>)>>
 
 <ROUTINE MS-ISOLATION-STUD-F ()
@@ -536,19 +536,19 @@
                <TELL "The scraper stops for a moment when she sees the wooden spool in your hand. Then it goes on." CR>)>)
        (<AND <VERB? SHOW> <EQUAL? ,PRSI ,MS-MIRA>>
         <COND (<NOT <EQUAL? ,PRSO ,MESSAGE-SPOOL>>
-               <TELL "Mira keeps one finger on the tape she is lifting. "If it's not the last spool, leave it where it belongs. I'm trying to get one table empty before they come for it."" CR>)
+               <TELL "Mira keeps one finger on the tape she is lifting. “If it's not the last spool, leave it where it belongs. I'm trying to get one table empty before they come for it.”" CR>)
               (,MS-MIRA-BENCH
-               <TELL ""I remember the fold," Mira says. "I didn't say I remembered who made it." She folds her own scrap of tape so none of the sticky side shows." CR>)
+               <TELL "“I remember the fold,” Mira says. “I didn't say I remembered who made it.” She folds her own scrap of tape so none of the sticky side shows." CR>)
               (T <SETG MS-MIRA-BENCH T> <SCORE-UPD 5>
-                 <TELL "Mira puts down her scraper and looks at the folded end without touching it. "My sister used to fold our tickets like that. Then she'd sit in the Quiet Hall with her hands flat on the bench, so I wouldn't think she was waiting for me to say something." Mira puts her own hand flat on the table. "I kept getting up to fetch a glass of water." She takes up her scraper again. "Don't ask me if this one was hers. I only know the fold."" CR>)>)
+                 <TELL "Mira puts down her scraper and looks at the folded end without touching it. “My sister used to fold our tickets like that. Then she'd sit in the Quiet Hall with her hands flat on the bench, so I wouldn't think she was waiting for me to say something.” Mira puts her own hand flat on the table. “I kept getting up to fetch a glass of water.” She takes up her scraper again. “Don't ask me if this one was hers. I only know the fold.”" CR>)>)
        (<VERB? HELLO>
-        <TELL ""Evening." She pulls the last bit of tape up with both thumbs. "Sorry. It had forty years to get good at sticking."" CR>)
+        <TELL "“Evening.” She pulls the last bit of tape up with both thumbs. “Sorry. It had forty years to get good at sticking.”" CR>)
        (<VERB? TELL>
         <COND (<EQUAL? ,PRSI ,MS-LOAN-TOPIC>
-               <TELL "Mira brushes the last grey crumbs into her palm. "The loan came back in time. The table is what's left of the evening." She goes back to her scraping." CR>)
+               <TELL "Mira brushes the last grey crumbs into her palm. “The loan came back in time. The table is what's left of the evening.” She goes back to her scraping." CR>)
               (<EQUAL? ,PRSI ,MS-RETURN-SLIP>
-               <TELL ""A tick for the thing. A blank for the borrower." Mira taps the unprinted edge with a knuckle. "An empty line can be work done properly."" CR>)
-              (T <TELL ""Was it the loan you wanted, or the slip? I can tell you about either one."" CR>)>)
+               <TELL "“A tick for the thing. A blank for the borrower.” Mira taps the unprinted edge with a knuckle. “An empty line can be work done properly.”" CR>)
+              (T <TELL "“Was it the loan you wanted, or the slip? I can tell you about either one.”" CR>)>)
        (T <RFALSE>)>
  <RTRUE>>
 
@@ -565,7 +565,7 @@
         <TELL "CUSTODY DRAWER: FIT ONE CLOSED LOAN CASE. The drawer's weight turns the public label. The borrower has no field. The small print says not to force the lid against the wall." CR>
         <RTRUE>)
        (<VERB? TAKE>
-        <TELL "Mira has it clipped in place. "Leave it there for the morning packers, please."" CR> <RTRUE>)>>
+        <TELL "Mira has it clipped in place. “Leave it there for the morning packers, please.”" CR> <RTRUE>)>>
 
 <ROUTINE MS-PUBLIC-NICHE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>

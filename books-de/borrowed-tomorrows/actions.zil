@@ -96,7 +96,7 @@
  <SETG COMPACT-ROOM-LISTS T>
  <SETG HERE ,LENDING> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "„Bis morgen", sagte die Bäckerin, als sie heute früh den ersten Stuhl auf den Markt stellte. Du hast versprochen, das Morgen aus der Bibliothek zu holen, für alle. Damals war der Ofen noch warm und das Versprechen leicht. Jetzt rufst du nach der Bibliothekarin. Nicht einmal ein Echo antwortet." CR CR>
+ <TELL "„Bis morgen“, sagte die Bäckerin, als sie heute früh den ersten Stuhl auf den Markt stellte. Du hast versprochen, das Morgen aus der Bibliothek zu holen, für alle. Damals war der Ofen noch warm und das Versprechen leicht. Jetzt rufst du nach der Bibliothekarin. Nicht einmal ein Echo antwortet." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -310,24 +310,24 @@
         <TELL "Das Messing ist warm von der Sonne und glatt von den vielen Händen." CR>)>>
 <ROUTINE BT-IVO-HEARS-LEAF ()
  <COND (<NOT <HELD? ,LEAF>>
-        <TELL "Ivo schaut auf deine leeren Hände. „Bring es her, dann kann ich zuhören", sagt er." CR>)
+        <TELL "Ivo schaut auf deine leeren Hände. „Bring es her, dann kann ich zuhören“, sagt er." CR>)
        (,WIDE-LOAN
-        <TELL "Ivo wartet, bis du das Wort aussprichst. Er legt eine Hand in die freie Stelle neben deinem Namen und zieht sie wieder fort, damit du den Platz siehst. „Sagst du es genauso langsam, wenn es alle hören können? Dann weiß ich, wann ich antworten soll."" CR>)
+        <TELL "Ivo wartet, bis du das Wort aussprichst. Er legt eine Hand in die freie Stelle neben deinem Namen und zieht sie wieder fort, damit du den Platz siehst. „Sagst du es genauso langsam, wenn es alle hören können? Dann weiß ich, wann ich antworten soll.“" CR>)
        (T
-        <TELL "Ivo legt den Kopf schief, bis du das Wort sagst. Er beugt sich vor, um das kleine Kästchen zu sehen, und richtet sich wieder auf. „Ich hab dich gehört", sagt er. „Da ist aber nur Platz für deinen Namen. Wolltest du nur für dich lesen?"" CR>)>
+        <TELL "Ivo legt den Kopf schief, bis du das Wort sagst. Er beugt sich vor, um das kleine Kästchen zu sehen, und richtet sich wieder auf. „Ich hab dich gehört“, sagt er. „Da ist aber nur Platz für deinen Namen. Wolltest du nur für dich lesen?“" CR>)>
  <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
  <RTRUE>>
 
 <ROUTINE LEAF-F ()
  <COND
        (<AND <VERB? GIVE> <EQUAL? ,PRSO ,LEAF> <EQUAL? ,PRSI ,BT-EDDA>>
-        <TELL "Edda hebt die Finger, ohne nach dem Blatt zu greifen. „Ich habe um einen Nachmittag gebeten. Die anderen sollen dafür nicht ihr Abendessen verlieren. Kannst du die Bank festhalten?" Du behältst das Blatt." CR>
+        <TELL "Edda hebt die Finger, ohne nach dem Blatt zu greifen. „Ich habe um einen Nachmittag gebeten. Die anderen sollen dafür nicht ihr Abendessen verlieren. Kannst du die Bank festhalten?“ Du behältst das Blatt." CR>
         <RTRUE>)
        (<AND <VERB? GIVE> <EQUAL? ,PRSO ,LEAF> <EQUAL? ,PRSI ,BT-IVO>>
         <COND (,WIDE-LOAN
-               <TELL "Ivo hält eine Ecke fest, als du das Blatt hinhältst. „Ich kann tragen helfen", sagt er. „Schreib aber meinen Namen nicht über deinen." Er lässt die Ecke los. Du behältst das Blatt." CR>)
+               <TELL "Ivo hält eine Ecke fest, als du das Blatt hinhältst. „Ich kann tragen helfen“, sagt er. „Schreib aber meinen Namen nicht über deinen.“ Er lässt die Ecke los. Du behältst das Blatt." CR>)
               (T
-               <TELL "Ivo steckt beide Hände in die Taschen. „Dann wäre es nur für mich, oder?" Seine Hände bleiben in den Taschen. Das Blatt bleibt bei dir." CR>)>
+               <TELL "Ivo steckt beide Hände in die Taschen. „Dann wäre es nur für mich, oder?“ Seine Hände bleiben in den Taschen. Das Blatt bleibt bei dir." CR>)>
         <RTRUE>)
        (<VERB? LOOK-BEHIND>
         <COND (,WIDE-LOAN <TELL "Die Rückseite ist blassgolden. Ihre Falten sehen aus wie Straßen auf einem Stadtplan." CR>)
@@ -371,7 +371,7 @@
  <SETG PUBLISHED-LOAN T>
  <SCORE-UPD 12>
  <BT-DISTRICT-CODA>
- <TELL "Am Leserahmen sprichst du das einzige Wort auf dem Blatt so deutlich aus, wie du kannst: MORGEN. Das breite Papier leuchtet. Unten auf dem Markt rufen hundert Stimmen ihre Namen zurück, eine nach der anderen, bis alle freie Fläche neben deinem Namen beschrieben ist. Ein Karrenrad beendet seine Drehung. Die Schatten werden länger. Die Bäckerin stellt ihren Stuhl zwischen die Stände. „Bis morgen", ruft sie wieder. Diesmal antwortet ihr der ganze Platz." CR CR
+ <TELL "Am Leserahmen sprichst du das einzige Wort auf dem Blatt so deutlich aus, wie du kannst: MORGEN. Das breite Papier leuchtet. Unten auf dem Markt rufen hundert Stimmen ihre Namen zurück, eine nach der anderen, bis alle freie Fläche neben deinem Namen beschrieben ist. Ein Karrenrad beendet seine Drehung. Die Schatten werden länger. Die Bäckerin stellt ihren Stuhl zwischen die Stände. „Bis morgen“, ruft sie wieder. Diesmal antwortet ihr der ganze Platz." CR CR
        "ENDE – PLATZ FÜR ALLE NAMEN" CR>
  <FINISH> <RTRUE>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
@@ -476,18 +476,18 @@
        (<VERB? EXAMINE READ>
         <TELL "Das Ahornholz ist auf beiden Seiten glatt gerieben. Es steht kein Name darauf. Zwei helle Spuren am Rand verraten, dass man es oft aus einem Schlitz gehoben hat." CR>)
        (<AND <VERB? GIVE> <EQUAL? ,PRSI ,BT-IVO>>
-        <TELL "Ivo dreht die leeren Handflächen nach oben. „Wenn ich es behalte, muss die nächste Person mich darum bitten. Das Gestell kann es halten, wo wir beide drankommen."" CR>
+        <TELL "Ivo dreht die leeren Handflächen nach oben. „Wenn ich es behalte, muss die nächste Person mich darum bitten. Das Gestell kann es halten, wo wir beide drankommen.“" CR>
         <RTRUE>)>>
 
 <ROUTINE BT-IVO-F ()
  <COND (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>> <BT-IVO-HEARS-LEAF>)
        (<VERB? TELL EXAMINE>
         <COND (<HELD? ,BT-OPEN-TAG>
-               <TELL "Ivo betrachtet die beiden blanken Stellen am Rand. „Da greifst du hin, wenn du es aus dem Gestell ziehst. In den unteren Schlitzen steckt kein Papier von anderen Leuten."" CR>)
-              (,ON-LOAN <TELL "Ivo hält seinen Ärmel hoch. „Heute früh konnte ich ihn ganz schreiben. Jetzt bleibt der letzte Buchstabe nicht mehr an seiner Stelle."" CR>)
-              (T <TELL "Ivo hält den Ärmel hoch. „Das I und das v kann ich blind. Beim o freue ich mich immer zu früh." Langsam zeichnet er einen runden Buchstaben." CR>)>)
+               <TELL "Ivo betrachtet die beiden blanken Stellen am Rand. „Da greifst du hin, wenn du es aus dem Gestell ziehst. In den unteren Schlitzen steckt kein Papier von anderen Leuten.“" CR>)
+              (,ON-LOAN <TELL "Ivo hält seinen Ärmel hoch. „Heute früh konnte ich ihn ganz schreiben. Jetzt bleibt der letzte Buchstabe nicht mehr an seiner Stelle.“" CR>)
+              (T <TELL "Ivo hält den Ärmel hoch. „Das I und das v kann ich blind. Beim o freue ich mich immer zu früh.“ Langsam zeichnet er einen runden Buchstaben." CR>)>)
        (<VERB? HELLO>
-        <TELL "„Hallo." Ivo hebt den Ärmel, damit du siehst, wo das Rad anfängt." CR>)
+        <TELL "„Hallo.“ Ivo hebt den Ärmel, damit du siehst, wo das Rad anfängt." CR>)
        (<VERB? LISTEN>
         <TELL "Leise sagt er immer wieder den letzten Buchstaben. Er klingt nicht wütend. So könnte man auch pfeifen üben." CR>)>>
 
@@ -567,7 +567,7 @@
 
 <ROUTINE BT-REPAIR-TALLY-F ()
  <COND (<VERB? EXAMINE> <TELL "Wer zuletzt hier geflickt hat, machte einen Strich für die Arbeit. Das Namensfeld blieb leer." CR>)
-       (<VERB? READ> <TELL "„Ein Blatt geflickt. Es gehört weiterhin allen." Unter der Zeile ist Platz für einen weiteren Strich." CR>)
+       (<VERB? READ> <TELL "„Ein Blatt geflickt. Es gehört weiterhin allen.“ Unter der Zeile ist Platz für einen weiteren Strich." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-REPAIR-TALLY>> <TELL "Du lässt die Flickliste hängen. Der letzte Strich steht neben einem leeren Namensfeld." CR>)>>
 
 <ROUTINE BT-MOON-HOOK-F ()
@@ -592,7 +592,7 @@
 
 <ROUTINE BT-NIGHT-LIST-F ()
  <COND (<VERB? EXAMINE> <TELL "Zwei ganz verschiedene Hände haben den Titel geschrieben: WAS EIN FENSTER SEHEN KANN." CR>)
-       (<VERB? READ> <TELL "„Behalte neues Licht nicht für dich, wenn ein Fenster noch danach sucht." Hinter dem Wort neues wechselt die Handschrift." CR>)
+       (<VERB? READ> <TELL "„Behalte neues Licht nicht für dich, wenn ein Fenster noch danach sucht.“ Hinter dem Wort neues wechselt die Handschrift." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-NIGHT-LIST>> <TELL "Du lässt die Nachtliste liegen. WAS EIN FENSTER SEHEN KANN steht darauf, in zwei verschiedenen Handschriften." CR>)>>
 
 <ROUTINE BT-DISTRICT-CHOICES ()
@@ -783,18 +783,18 @@
 <ROUTINE BT-EDDA-STITCH ()
  <COND (<IN? ,BT-EDDA ,BT-LAST-FITTING>
         <MOVE ,BT-RED-BOOT ,BT-EDDA>
-        <TELL "Edda schiebt den Stiefel ans Arbeitsende und zieht zwei schnelle Stiche durch die Stelle, wo der Kleber halten sollte. „Das hält bis zu seiner Tür." Sie prüft die Sohle einmal. „Ich wollte eigentlich den Nachmittag ausleihen. Was ich wollte, war, mit ihm noch bei Tageslicht nach Hause zu gehen." Vorsichtig legt sie den Stiefel ab." CR>)>
+        <TELL "Edda schiebt den Stiefel ans Arbeitsende und zieht zwei schnelle Stiche durch die Stelle, wo der Kleber halten sollte. „Das hält bis zu seiner Tür.“ Sie prüft die Sohle einmal. „Ich wollte eigentlich den Nachmittag ausleihen. Was ich wollte, war, mit ihm noch bei Tageslicht nach Hause zu gehen.“ Vorsichtig legt sie den Stiefel ab." CR>)>
  <RTRUE>>
 
 <ROUTINE BT-EDDA-F ()
  <COND (<VERB? EXAMINE TELL>
         <COND (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>>
-               <TELL "„Wenn ich deinen ganzen Nachmittag nehme, kann jemand anderes seinen nicht beenden", sagt Edda. Sie schiebt einen nassen Lockensträhnen von der Stiefelabsatz. „Kannst du stattdessen eine Hand halten?"" CR>)
-              (T <TELL "„Ich habe meinen Namen für mehr Nachmittag eingetragen", sagt Edda. Sie klemmt die rote Sohle mit dem Daumen fest. „Dazu braucht man beim Nähen zwei Hände und noch eine dritte, damit die Bank ruhig bleibt. Wenn du Zeit hast, am kurzen Ende zu sitzen, würde das reichen."" CR>)>
+               <TELL "„Wenn ich deinen ganzen Nachmittag nehme, kann jemand anderes seinen nicht beenden“, sagt Edda. Sie schiebt einen nassen Lockensträhnen von der Stiefelabsatz. „Kannst du stattdessen eine Hand halten?“" CR>)
+              (T <TELL "„Ich habe meinen Namen für mehr Nachmittag eingetragen“, sagt Edda. Sie klemmt die rote Sohle mit dem Daumen fest. „Dazu braucht man beim Nähen zwei Hände und noch eine dritte, damit die Bank ruhig bleibt. Wenn du Zeit hast, am kurzen Ende zu sitzen, würde das reichen.“" CR>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <RTRUE>)
        (<VERB? HELLO>
-        <TELL "„Hallo", sagt Edda. Den Stiefel legt sie dabei nicht ab." CR>)>>
+        <TELL "„Hallo“, sagt Edda. Den Stiefel legt sie dabei nicht ab." CR>)>>
 
 <ROUTINE BT-RED-BOOT-F ()
  <COND (<VERB? EXAMINE>

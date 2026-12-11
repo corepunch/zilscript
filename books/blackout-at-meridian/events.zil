@@ -116,7 +116,7 @@
  <COND (<NOT <IN? ,MD-EDDA ,MD-BELL-BENCH>> <RFALSE>)>
  <MOVE ,MD-EDDA ,MD-COMMON-LANDING>
  <COND (<EQUAL? ,HERE ,MD-BELL-BENCH ,MD-COMMON-LANDING>
-        <TELL CR “Edda tests the ramp with the flat of her boot. “I'll wait by the curtain. If you find a note we can bear, try it there.” She takes the turn, leaving the bench empty.” CR>
+        <TELL CR "Edda tests the ramp with the flat of her boot. “I'll wait by the curtain. If you find a note we can bear, try it there.” She takes the turn, leaving the bench empty." CR>
         <RTRUE>)
        (T <RFALSE>)>>
 

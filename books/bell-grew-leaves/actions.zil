@@ -212,7 +212,7 @@
        (<VERB? LOOK-UNDER>
         <COND (<IN? ,WICK ,STORE> <TELL "On the shelf underneath lies a short reed wick, set there carefully, as if someone meant you to find it." CR>)
               (T <TELL "There's a clean, wick-shaped patch on the dusty shelf where the wick used to lie." CR>)>
-        <TELL "A crooked leaf is scratched into the bottom edge of the tile. Your mother showed it to you before she went down to the bakehouse. "Mine folded back the first time," she said. "I'll see to the bread. I won't stand in the doorway and count yours."" CR>)
+        <TELL "A crooked leaf is scratched into the bottom edge of the tile. Your mother showed it to you before she went down to the bakehouse. “Mine folded back the first time,” she said. “I'll see to the bread. I won't stand in the doorway and count yours.”" CR>)
        (<VERB? MOVE SPIN>
         <TELL "The tile is fixed firmly to the wall. The painted pictures must be read from left to right, not turned like a wheel." CR>)
        (<VERB? KNOCK>
@@ -681,10 +681,10 @@
 <ROUTINE BL-MOTHER-F ()
  <COND (<EQUAL? ,PRSI ,BL-MOTHER>
         <COND (<VERB? GIVE>
-               <TELL "She shows you her white palms. "Leave it there a moment. I haven't finished cleaning up."" CR>)
+               <TELL "She shows you her white palms. “Leave it there a moment. I haven't finished cleaning up.”" CR>)
               (T <RFALSE>)>)
        (<VERB? HELLO TELL EXAMINE>
-        <TELL ""I wish I'd baked it bigger," she says, pushing the flour into a thin line. "The two of you can share it. Keep the crust for yourself. Don't tell Gran I said that. She'll insist she can still bite a walnut."" CR>)>>
+        <TELL "“I wish I'd baked it bigger,” she says, pushing the flour into a thin line. “The two of you can share it. Keep the crust for yourself. Don't tell Gran I said that. She'll insist she can still bite a walnut.”" CR>)>>
 
 <ROUTINE BL-SUPPER-LOAF-F ()
  <COND (<VERB? DESTROY SPLIT-BREAD>
@@ -715,26 +715,26 @@
  <MOVE ,BL-LOAF-HEART ,BL-GRAN>
  <FCLEAR ,BL-SUPPER-SPARROW ,INVISIBLE>
  <FCLEAR ,BL-SUPPER-CRUMBS ,INVISIBLE>
- <TELL "Gran stops tugging at her sock. "That bit'll do." She eats it in little pinches and leaves the last one for a sparrow that's been watching her foot." CR>>
+ <TELL "Gran stops tugging at her sock. “That bit'll do.” She eats it in little pinches and leaves the last one for a sparrow that's been watching her foot." CR>>
 
 <ROUTINE BL-GRAN-F ()
  <COND (<EQUAL? ,PRSI ,BL-GRAN>
         <COND (<VERB? GIVE>
                <COND (<EQUAL? ,PRSO ,BL-LOAF-HEART> <BL-BAKE-SHARE>)
                      (<EQUAL? ,PRSO ,BL-SUPPER-LOAF>
-                      <TELL ""Don't give me the whole thing. See where it burst in the oven? Break it there."" CR>)
+                      <TELL "“Don't give me the whole thing. See where it burst in the oven? Break it there.”" CR>)
                      (<EQUAL? ,PRSO ,BL-LOAF-HEEL>
-                      <TELL "Gran taps her gums. "I'd still be here at breakfast, trying to get through that."" CR>)
-                     (T <TELL "Gran holds up the boot she hasn't managed to put on yet. "Both hands spoken for."" CR>)>)
+                      <TELL "Gran taps her gums. “I'd still be here at breakfast, trying to get through that.”" CR>)
+                     (T <TELL "Gran holds up the boot she hasn't managed to put on yet. “Both hands spoken for.”" CR>)>)
               (T <RFALSE>)>)
        (<AND <VERB? TELL> <EQUAL? ,PRSI ,BL-SUPPER-LOAF ,BL-BREAD-TOPIC ,BL-LOAF-HEEL ,BL-LOAF-HEART>>
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
-               <TELL "Gran points to the three crumbs on her knee. "Ask the one with the feathers. Between us, we finished it."" CR>)
-              (T <TELL ""If it's got a soft bit in the middle, that'll do," says Gran. "I won't hear of you giving up the good crust."" CR>)>)
+               <TELL "Gran points to the three crumbs on her knee. “Ask the one with the feathers. Between us, we finished it.”" CR>)
+              (T <TELL "“If it's got a soft bit in the middle, that'll do,” says Gran. “I won't hear of you giving up the good crust.”" CR>)>)
        (<VERB? HELLO TELL EXAMINE>
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
-               <TELL ""I did save you a bit," she says. On her knee there are three crumbs and the faint mark of a sparrow's feet." CR>)
-              (T <TELL ""Can you smell their bread up there?" she asks. "Don't tell me if you can't. I'd sooner keep on smelling it."" CR>)>)>>
+               <TELL "“I did save you a bit,” she says. On her knee there are three crumbs and the faint mark of a sparrow's feet." CR>)
+              (T <TELL "“Can you smell their bread up there?” she asks. “Don't tell me if you can't. I'd sooner keep on smelling it.”" CR>)>)>>
 
 <ROUTINE BL-SILL-WICKET-F ()
  <COND (<EQUAL? ,PRSI ,BL-SILL-WICKET>

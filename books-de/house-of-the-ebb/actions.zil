@@ -146,27 +146,27 @@
  <COND
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-SIGHT-CARD>>
    <COND (,EBB-SIGHT-SHARED
-          <TELL "Kit drückt seinen Daumen gegen seinen Zeigefinger und hinterlässt eine Naht, die nicht breiter ist als die Falte auf der alten Karte. „Ein Licht. Man kann sicher darüber sein, ohne über alles sicher zu sein."" CR>)
-         (T <TELL "„Es gab ein zweites Licht," sagt Kit. Er dreht eine Hand halb um, als würde er noch immer die Karte halten. „Ich konnte nicht sagen, ob es meins war. Probier es in der Sichthaube, so wie wir es früher taten."" CR>)>
+          <TELL "Kit drückt seinen Daumen gegen seinen Zeigefinger und hinterlässt eine Naht, die nicht breiter ist als die Falte auf der alten Karte. „Ein Licht. Man kann sicher darüber sein, ohne über alles sicher zu sein.“" CR>)
+         (T <TELL "„Es gab ein zweites Licht,“ sagt Kit. Er dreht eine Hand halb um, als würde er noch immer die Karte halten. „Ich konnte nicht sagen, ob es meins war. Probier es in der Sichthaube, so wie wir es früher taten.“" CR>)>
    <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,ETALLY>>
    <COND (,TALLY-READ
-          <TELL "Kit macht das Geräusch, das er früher machte, wenn ein Knoten sich nicht lösen wollte. „Ich dachte, du würdest sagen, ich sei dabei gewesen, als der Wärter fragte. Ich konnte nicht für dich antworten." Er lässt dir etwas Zeit, bevor er dich wieder ansieht." CR>)
-         (T <TELL "Kit rollt den Saum seines Ärmels zwischen zwei Fingern. „Lies, was geschrieben wurde, bevor du mich fragst, was gemeint war."" CR>)>
+          <TELL "Kit macht das Geräusch, das er früher machte, wenn ein Knoten sich nicht lösen wollte. „Ich dachte, du würdest sagen, ich sei dabei gewesen, als der Wärter fragte. Ich konnte nicht für dich antworten.“ Er lässt dir etwas Zeit, bevor er dich wieder ansieht." CR>)
+         (T <TELL "Kit rollt den Saum seines Ärmels zwischen zwei Fingern. „Lies, was geschrieben wurde, bevor du mich fragst, was gemeint war.“" CR>)>
    <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
   (<VERB? EXAMINE TELL>
    <COND (<AND ,LENS-READY <FSET? ,EBELL ,TOUCHBIT>>
-          <TELL "Kit schaut auf die Lichter am Ufer. „Erzähl ihnen nicht, dass ich keine Angst hatte," sagt er. „Ich hatte Angst. Ich bin trotzdem gegangen."" CR>)
+          <TELL "Kit schaut auf die Lichter am Ufer. „Erzähl ihnen nicht, dass ich keine Angst hatte,“ sagt er. „Ich hatte Angst. Ich bin trotzdem gegangen.“" CR>)
          (<AND ,LENS-READY <FSET? ,EBRAKE ,TOUCHBIT>>
-          <TELL "Er hört zu, ohne aufzusehen. „Du musst nicht warten, bis jemand am Ufer antwortet. Ich kann dich von hier aus hören."" CR>)
-         (,LENS-READY <TELL "Kits Mantel ist durchnässt, obwohl die Galerie ein Dach hat. „Du musst es nicht schön machen," sagt er. „Du musst nur sagen, was passiert ist." Du kannst dich nicht daran erinnern, wie er die Treppe hinaufkam." CR>)
-    (,TALLY-READ <TELL "Kit sieht noch neunzehn aus, in seinem alten Ölzeugmantel. „Sie löschen nicht jeden Namen," sagt er. „Nur die, von denen sie denken, dass niemand danach fragen wird."" CR>)
-    (T <TELL "Kit sieht noch neunzehn aus, in seinem alten Ölzeugmantel, Regen auf dem Kragen. „Du hast versprochen, dass du nicht wieder von mir verschwindest," sagt er. Seltsam: Du hattest dieses Versprechen immer als eines erinnert, das er dir gegeben hatte." CR>)>)
+          <TELL "Er hört zu, ohne aufzusehen. „Du musst nicht warten, bis jemand am Ufer antwortet. Ich kann dich von hier aus hören.“" CR>)
+         (,LENS-READY <TELL "Kits Mantel ist durchnässt, obwohl die Galerie ein Dach hat. „Du musst es nicht schön machen,“ sagt er. „Du musst nur sagen, was passiert ist.“ Du kannst dich nicht daran erinnern, wie er die Treppe hinaufkam." CR>)
+    (,TALLY-READ <TELL "Kit sieht noch neunzehn aus, in seinem alten Ölzeugmantel. „Sie löschen nicht jeden Namen,“ sagt er. „Nur die, von denen sie denken, dass niemand danach fragen wird.“" CR>)
+    (T <TELL "Kit sieht noch neunzehn aus, in seinem alten Ölzeugmantel, Regen auf dem Kragen. „Du hast versprochen, dass du nicht wieder von mir verschwindest,“ sagt er. Seltsam: Du hattest dieses Versprechen immer als eines erinnert, das er dir gegeben hatte." CR>)>)
   (<VERB? RUB> <TELL "Du streckst die Hand nach seinem Ärmel aus. Er bewegt sich genau in diesem Moment, wie er es immer tat, und deine Hand schließt sich auf kalter Luft." CR>)
   (<VERB? LISTEN> <TELL "Unter dem Regen hörst du die Schnalle an seinem Stiefel, und sonst nichts. Nicht einmal seinen Atem." CR>)
   (<VERB? SMELL> <TELL "Nasses Ölzeug und Meerwasser, als wäre er gerade vom Boot hereingekommen." CR>)
   (<VERB? KISS> <TELL "Er weicht verlegen aus, wie damals als er klein war." CR>)
-  (<VERB? HELLO> <TELL "„Hallo selbst," sagt Kit, als wärst du nur eine Stunde weg gewesen." CR>)
+  (<VERB? HELLO> <TELL "„Hallo selbst,“ sagt Kit, als wärst du nur eine Stunde weg gewesen." CR>)
   (<VERB? FOLLOW> <TELL "Er ist direkt neben dir. Er war es heute Nacht immer." CR>)
   (<VERB? TAKE PUSH MOVE> <TELL "Du streckst die Hand aus, um ihn zu lenken, und irgendwie ist er schon einen Schritt zur Seite." CR>)
   (<VERB? ATTACK KICK> <TELL "Du hast deinen Bruder seit du zwölf warst nicht mehr geschlagen, und heute Nacht fängst du nicht damit an." CR>)>>
@@ -192,10 +192,10 @@
 
 <ROUTINE ETALLY-F ()
  <COND
-  (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,TALLY-READ> <SCORE-UPD 3>)> <SETG TALLY-READ T> <TELL "Das Blatt verzeichnet die letzte Überfahrt der Fähre. Drei Namen fuhren mit dem Boot hinaus, und nur zwei wurden wieder gezählt. Der Wärter zählte den dritten nicht; stattdessen strich er die Zeile durch. Am Rand stehen in deiner eigenen Handschrift die Worte „Ich habe gesagt, der dritte war niemals dort." Unter der durchgestrichenen Zeile sind die Initialen K. R. noch erkennbar." CR>)
+  (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,TALLY-READ> <SCORE-UPD 3>)> <SETG TALLY-READ T> <TELL "Das Blatt verzeichnet die letzte Überfahrt der Fähre. Drei Namen fuhren mit dem Boot hinaus, und nur zwei wurden wieder gezählt. Der Wärter zählte den dritten nicht; stattdessen strich er die Zeile durch. Am Rand stehen in deiner eigenen Handschrift die Worte „Ich habe gesagt, der dritte war niemals dort.“ Unter der durchgestrichenen Zeile sind die Initialen K. R. noch erkennbar." CR>)
   (<VERB? LOOK-BEHIND LOOK-UNDER>
    <COND (<NOT ,TALLY-READ> <SCORE-UPD 3>)> <SETG TALLY-READ T>
-   <TELL "Du hebst eine lose Ecke an, ohne die Nägel herauszuziehen. Auf der Rückseite stechen die ersten zwei Einträge des Wärters hervor. Unter dem harten Strich durch den dritten fühlst du die zwei kleinen Buchstaben, die er zuerst schrieb: K. R. Am Rand sind die Spuren einer anderen Hand. Du erkennst ihr erstes verschnörkeltes I; du warst alt genug, um es zu schreiben, und alt genug zu wissen, was du meintest: „Ich habe gesagt, der dritte war niemals dort."" CR>)
+   <TELL "Du hebst eine lose Ecke an, ohne die Nägel herauszuziehen. Auf der Rückseite stechen die ersten zwei Einträge des Wärters hervor. Unter dem harten Strich durch den dritten fühlst du die zwei kleinen Buchstaben, die er zuerst schrieb: K. R. Am Rand sind die Spuren einer anderen Hand. Du erkennst ihr erstes verschnörkeltes I; du warst alt genug, um es zu schreiben, und alt genug zu wissen, was du meintest: „Ich habe gesagt, der dritte war niemals dort.“" CR>)
   (<VERB? RUB> <TELL "Unter deiner Fingerspitze ist die durchgestrichene Zeile rau, wo jemand mit Essig daran geschrubbt hat, um die Tinte zu heben." CR>)
   (<VERB? SMELL> <TELL "Essig, am stärksten auf der dritten Zeile." CR>)
   (<VERB? TAKE MOVE> <TELL "Es ist fest an sein Brett genagelt, und du willst es nicht tragen." CR>)
@@ -251,14 +251,14 @@
   (<VERB? RING> <COND (<NOT ,LENS-READY> <TELL "Nicht ins dunkle Meer. Leuchte den fehlenden Liegeplatz zuerst mit der Linse aus; die Laternenkammer liegt zurück im Westen." CR>)
     (T <COND (<NOT ,EBB-ENDING> <SCORE-UPD 6>)> <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <EBB-DRIFT-CODA>
        <COND (<FSET? ,EBELL ,TOUCHBIT> <TELL "Du lässt die Worte weg, mit denen du aus einem verängstigten Jungen einen anderen Jungen gemacht hast." CR CR>)>
-       <TELL "Der erste Ton ist hässlich. Der zweite weckt ein Licht jenseits des Wassers. Zwischen dem zweiten und dem dritten Ton rufst du: „Kit Rook war an Bord! Ich habe dich ihn herausschreiben lassen." Du bleibst auf der Galerie, bis die erste Lampe am Ufer sich hierher dreht. Jemand am Ufer wird das Zählbuch öffnen müssen, um die Stelle zu finden, wo sein Name abgekratzt wurde." CR CR "ENDE: DAS UFER HÖRT" CR> <FINISH>)>)
+       <TELL "Der erste Ton ist hässlich. Der zweite weckt ein Licht jenseits des Wassers. Zwischen dem zweiten und dem dritten Ton rufst du: „Kit Rook war an Bord! Ich habe dich ihn herausschreiben lassen.“ Du bleibst auf der Galerie, bis die erste Lampe am Ufer sich hierher dreht. Jemand am Ufer wird das Zählbuch öffnen müssen, um die Stelle zu finden, wo sein Name abgekratzt wurde." CR CR "ENDE: DAS UFER HÖRT" CR> <FINISH>)>)
   (<VERB? RUB> <TELL "Das Messing ist nass und kalt, und es summt unter deiner Hand im Wind." CR>)
   (<VERB? LISTEN> <TELL "Selbst ungeläutet gibt die Glocke einen leisen, hohen Ton ab, wenn der Wind über ihre Mündung streicht." CR>)
   (<VERB? KNOCK>
    <TELL "Du tippst mit einem Knöchel dagegen. Es antwortet mit einem kleinen Ton, zu klein um zu tragen, der im Regen erstirbt." CR>
    <COND (<AND ,LENS-READY <NOT <FSET? ,EBELL ,TOUCHBIT>>>
           <FSET ,EBELL ,TOUCHBIT> <FCLEAR ,EBRAKE ,TOUCHBIT>
-          <TELL "Kit nimmt die Hand von der Bremse. „Es muss nicht so weit gehen, dass sie alle es hören," sagt er. „Eine Person, die sich umdreht, würde genügen."" CR>)>
+          <TELL "Kit nimmt die Hand von der Bremse. „Es muss nicht so weit gehen, dass sie alle es hören,“ sagt er. „Eine Person, die sich umdreht, würde genügen.“" CR>)>
    <RTRUE>)>>
 
 <ROUTINE EBRAKE-F ()
@@ -272,7 +272,7 @@
    <COND (<NOT ,LENS-READY> <TELL "Die Kälte fließt vom Messing in deine Finger." CR>)
          (<FSET? ,EBRAKE ,TOUCHBIT> <TELL "Kit hält seine Hand bei deiner. Das Messing ist noch kalt." CR>)
          (T <FSET ,EBRAKE ,TOUCHBIT> <FCLEAR ,EBELL ,TOUCHBIT>
-            <TELL "Du legst einen Finger an die Bremse, ohne sie zu ziehen. Kit legt seine Hand nah an deine, nicht darauf. „Wenn du es zuerst mir sagen willst, bleibe ich," sagt er." CR>)>
+            <TELL "Du legst einen Finger an die Bremse, ohne sie zu ziehen. Kit legt seine Hand nah an deine, nicht darauf. „Wenn du es zuerst mir sagen willst, bleibe ich,“ sagt er." CR>)>
    <RTRUE>)
   (<VERB? LISTEN> <TELL "Der Klöppel streift die Bremse gerade im Wind. Es klingt wie Zähne, die sich beinahe schließen." CR>)>>
 
@@ -307,7 +307,7 @@
 <ROUTINE EBAG-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Kits alte Leinwand-Segeltuchtasche, die er auf der Fähre hatte. Sie ist dunkel durchnässt, obwohl sie seit deiner Ankunft unter einem Dach war." CR>)
-  (<VERB? OPEN SEARCH LOOK-INSIDE TAKE MOVE> <COND (<IN? ,EKIT ,HALL> <TELL "Kit legt die Hand flach auf die Tasche, bevor du sie berühren kannst. „Noch nicht," sagt er." CR>)
+  (<VERB? OPEN SEARCH LOOK-INSIDE TAKE MOVE> <COND (<IN? ,EKIT ,HALL> <TELL "Kit legt die Hand flach auf die Tasche, bevor du sie berühren kannst. „Noch nicht,“ sagt er." CR>)
     (T <TELL "Du gleitest kurz zur Tür, halb erwartest du, dass Kit dich aufhält. Er tut es nicht, und trotzdem lässt du die Tasche in Ruhe. Es ist seine, um sie zu öffnen." CR>)>)
   (<VERB? SMELL> <TELL "Nasse Leinwand und Meerwasser." CR>)
   (<VERB? LISTEN> <TELL "Wasser tropft vom Riemen, aber du hörst es nie auf den Boden treffen." CR>)>>
@@ -461,8 +461,8 @@
                <TELL "Kit gibt die Karte zurück und achtet darauf, sie nicht an der alten Falte zu knicken." CR>)
               (<AND ,EBB-SIGHT-SAW-NORMAL ,EBB-SIGHT-SAW-REFLECTION>
                <SETG EBB-SIGHT-SHARED T>
-               <TELL "Du hältst die Karte so, dass Kit das eine kleine Loch sehen kann. Er dreht sich halb weg, dann schaut er zurück. „Ich dachte, das Ersatzlicht bedeutete, sie hätten ein weiteres Boot geschickt. Ich habe ihm einen Platz freigehalten." Er bewegt seine Hand ein kleines Stück entlang der Bank und lässt den Platz zwischen euch." CR>)
-              (T <TELL "„Ich dachte früher, es gäbe zwei Löcher." Kit fängt die Karte an ihrer Kante, dann lässt er sie los. „Steck sie in die Haube und schau mit der Klappe in beide Richtungen. Ich möchte, dass du siehst, warum."" CR>)>)
+               <TELL "Du hältst die Karte so, dass Kit das eine kleine Loch sehen kann. Er dreht sich halb weg, dann schaut er zurück. „Ich dachte, das Ersatzlicht bedeutete, sie hätten ein weiteres Boot geschickt. Ich habe ihm einen Platz freigehalten.“ Er bewegt seine Hand ein kleines Stück entlang der Bank und lässt den Platz zwischen euch." CR>)
+              (T <TELL "„Ich dachte früher, es gäbe zwei Löcher.“ Kit fängt die Karte an ihrer Kante, dann lässt er sie los. „Steck sie in die Haube und schau mit der Klappe in beide Richtungen. Ich möchte, dass du siehst, warum.“" CR>)>)
        (<AND <EQUAL? ,PRSO ,EBB-SIGHT-CARD> <VERB? EXAMINE READ>>
         <TELL "Eine weiße Karte mit einem einzelnen Nadelloch und einer dunklen Falte. Auf der Vorderseite steht mit Bleistift: WEISSE KANTE ZUERST. ZÄHLE EIN LICHT ERST, WENN DU WEISST, WO ES IST." CR>)
        (<AND <EQUAL? ,PRSO ,EBB-SIGHT-CARD> <VERB? RUB>>
