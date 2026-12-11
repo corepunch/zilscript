@@ -2268,11 +2268,6 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
 <GLOBAL BLACKWOOD-ASH-IDENTIFIED <>>
 <GLOBAL BLACKWOOD-RETURN-KNOWN <>>
 <GLOBAL BLACKWOOD-ORDER-READ <>>
-<GLOBAL BLACKWOOD-RETURN-SET <>>
-<GLOBAL BLACKWOOD-MONITOR-SET <>>
-<GLOBAL BLACKWOOD-REEL-HEARD <>>
-<GLOBAL BLACKWOOD-VALE-IDENTIFIED <>>
-<GLOBAL BLACKWOOD-STATEMENT-SHOWN <>>
 
 <ROUTINE BLACKWOOD-TRANSFER-F ()
 	<COND (<VERB? READ EXAMINE>
@@ -2319,7 +2314,6 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
 	<COND (<VERB? READ EXAMINE>
 		<SETG BLACKWOOD-ORDER-READ T>
 		<TELL "Mordecais Anordnung nennt die Verlegung freiwillig. Eine zweite Hand hat die Kohle korrigiert: »Ich habe die Ablehnung gehört. Der Patient bat zweimal zu gehen. Ich habe eine separate Aussage aufbewahrt.« Unterzeichnet A. Vale, Nachtdienst. Das Datum stimmt mit der Verlegung überein." CR>)>>
-<GLOBAL BH-PUBLIC <>>
 
 <ROUTINE SUGGEST-ACTIONS ()
  <COND (<EQUAL? ,HERE ,SANITARIUM-GATE>
