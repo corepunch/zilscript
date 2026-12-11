@@ -65,8 +65,7 @@
  (FLAGS NDESCBIT) (ACTION LB-RELIEF-GRILLE-F)>
 
 <ROOM LB-LANDING (IN ROOMS) (DESC "Saint Bride Landing")
- (EAST TO LX-EBB)
-	(LDESC "Rain drives across the landing past a salt-crusted station clock. A light swings in the station doorway north. No mail boat is coming. The Ebb Steps descend to the east.")
+	(LDESC "Rain drives across the landing past a salt-crusted station clock. A light swings in the station doorway north. No mail boat is coming.")
 	(NORTH TO LB-HALL) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-HALL (IN ROOMS) (DESC "Station Hall")
 	(LDESC "Wet coats drip beneath the appeal board. Vane's office lies north, the studio east and the kitchen west. Stairs climb to the bunkroom, and the landing stage is out to the south.")
@@ -75,8 +74,7 @@
 	(ACTION LB-OFFICE-F)
 	(SOUTH TO LB-HALL) (DOWN TO LB-PASSAGE IF LB-HATCH IS OPEN ELSE "The hatch is bolted shut; its square spindle takes a spanner.") (GLOBAL LB-HATCH LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-STUDIO (IN ROOMS) (DESC "Broadcast Studio")
- (NORTH TO LX-DUBBING)
-	(LDESC "Brown felt muffles the storm. Ruth Bell murmurs beside a ledge near the microphone. A glass-panelled door opens east into the control room, Dubbing Walk runs north, and the hall is west.")
+	(LDESC "Brown felt muffles the storm. Ruth Bell murmurs beside a ledge near the microphone. A glass-panelled door opens east into the control room, and the hall is west.")
 	(WEST TO LB-HALL) (EAST TO LB-CONTROL) (GLOBAL LB-VANE LB-BROADCAST LB-DOORS LB-TEA-TOPIC) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-CONTROL (IN ROOMS) (ACTION LB-CONTROL-LOOK) (DESC "Control Room")
 	(WEST TO LB-STUDIO) (NORTH TO LB-CUTTING) (SOUTH TO LB-WORKSHOP) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
@@ -85,12 +83,10 @@
 <ROOM LB-ARCHIVE (IN ROOMS) (ACTION LB-ARCHIVE-LOOK) (DESC "Record Archive")
 	(WEST TO LB-CUTTING) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-WORKSHOP (IN ROOMS) (DESC "Service Workshop")
- (EAST TO LX-CHARTROOM)
-	(LDESC "Solder and oil hang in the air above the workbench. A step north leads into the control room. An iron ladder descends to the generator, and Pay Desk is east.")
+	(LDESC "Solder and oil hang in the air above the workbench. A step north leads into the control room. An iron ladder descends to the generator.")
 	(NORTH TO LB-CONTROL) (DOWN TO LB-GENERATOR) (GLOBAL LB-LADDER) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-GENERATOR (IN ROOMS) (DESC "Generator Room")
- (EAST TO LX-SUMP)
-	(LDESC "The diesel generator thumps beside a paper-drum recorder. An iron ladder climbs to the workshop. The cable passage begins north, with the intake sump to the east.")
+	(LDESC "The diesel generator thumps beside a paper-drum recorder. An iron ladder climbs to the workshop. The cable passage begins north.")
 	(UP TO LB-WORKSHOP) (NORTH TO LB-PASSAGE) (GLOBAL LB-LADDER) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-PASSAGE (IN ROOMS) (DESC "Cable Passage")
 	(ACTION LB-PASSAGE-F)
@@ -98,173 +94,34 @@
 <ROOM LB-KITCHEN (IN ROOMS) (ACTION LB-KITCHEN-LOOK) (DESC "Station Kitchen")
 	(EAST TO LB-HALL) (WEST TO LB-TELEGRAPH) (GLOBAL LB-VANE LB-BROADCAST LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-TELEGRAPH (IN ROOMS) (DESC "Telegraph Room")
- (NORTH TO LX-CANVAS)
-	(LDESC "The brass sounder clicks among glass batteries. Tomas Vale is hunched at the key. An iron stair climbs through a trapdoor to the roof. The kitchen is east and Reliance Shelter north.")
+	(LDESC "The brass sounder clicks among glass batteries. Tomas Vale is hunched at the key. An iron stair climbs through a trapdoor to the roof. The kitchen is east.")
 	(EAST TO LB-KITCHEN) (UP TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST LB-RELIEF-TOPIC) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-PLATFORM (IN ROOMS) (DESC "Aerial Platform")
- (NORTH TO LX-WALKFAST)
-	(LDESC "The gale sings in the aerial wires. A green signal lamp shines on the wet iron. The telegraph room is down the iron stair. A covered walk east reaches the bunkroom, and the eave is north.")
+	(LDESC "The gale sings in the aerial wires. A green signal lamp shines on the wet iron. The telegraph room is down the iron stair. A covered walk east reaches the bunkroom.")
 	(DOWN TO LB-TELEGRAPH) (EAST TO LB-BUNKROOM) (GLOBAL LB-COVERED-WALK) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-BUNKROOM (IN ROOMS) (DESC "Staff Bunkroom")
- (NORTH TO LX-SPINE)
 	(LDESC "Rain drums above four iron bunks. Ada Mercer sits beneath the maintenance roster. Stairs descend to the hall, a covered walk west reaches the aerial, and Evidence Recess is north.")
-	(DOWN TO LB-HALL) (WEST TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST LB-COVERED-WALK LB-DOORS) (FLAGS RLANDBIT ONBIT)>
+	(DOWN TO LB-HALL) (WEST TO LB-PLATFORM) (NORTH TO LX-SPINE) (GLOBAL LB-VANE LB-BROADCAST LB-COVERED-WALK LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 
 <ROOM LX-SPINE (IN ROOMS) (DESC "Evidence Recess") (FLAGS RLANDBIT ONBIT)
- (LDESC "Rain runs down the cracked wall beside a dry file spine. The bunkroom is south, Insurance Landing east. Jointing Desk lies west, Tool Return Bay southwest and Quiet Cut northeast.")
- (SOUTH TO LB-BUNKROOM)
- (EAST TO LX-TAGSTAMP)
- (WEST TO LX-JOIN)
- (SW TO LX-ROLLUP)
- (NE TO LX-COLDWALK)>
-<ROOM LX-TAGSTAMP (IN ROOMS) (DESC "Insurance Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wooden scale projects out over the passage. Its steel report die hangs above a narrow platform where a packet could be raised. The way forks west to the Evidence Recess and north to the Witness Chair. Investigator's Shelf is to the northeast.")
- (WEST TO LX-SPINE)
- (NORTH TO LX-LIFTBENCH)
- (NE TO LX-BOXSLOT)>
-<ROOM LX-LIFTBENCH (IN ROOMS) (DESC "Witness Chair") (FLAGS RLANDBIT ONBIT)
- (LDESC "One chair faces the wall rather than the table. A folded green handrail under its seat is padded with old rope. The Insurance Landing is to the south, with the Transfer Recess to the east. The Top of the Rack is to the north.")
- (SOUTH TO LX-TAGSTAMP)
- (EAST TO LX-ROPECROSS)
- (NORTH TO LX-SOAK)>
-<ROOM LX-ROPECROSS (IN ROOMS) (DESC "Transfer Recess") (FLAGS RLANDBIT ONBIT)
- (LDESC "The passage narrows around a pillar of lime. A proof cord sits between two hooks on the inner side. The Witness Chair is to the west, with Investigator's Shelf to the south. The Test Rack is to the east.")
- (WEST TO LX-LIFTBENCH)
- (SOUTH TO LX-BOXSLOT)
- (EAST TO LX-RETURNKEY IF LX-SERVICE-CUT ELSE "The witness cutout in the Test Rack holds the dry recess shut.")>
-<ROOM LX-BOXSLOT (IN ROOMS) (DESC "Investigator's Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "Boards keep the numbered seal box dry. The transfer recess is north beside the statement room east. The sales office is west, and the insurance landing southwest.")
- (NORTH TO LX-ROPECROSS)
- (EAST TO LX-SLAT)
- (WEST TO LX-FORM)
- (SW TO LX-TAGSTAMP)>
-<ROOM LX-SLAT (IN ROOMS) (DESC "Storm Statement Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rain sounds different above three thin slats in place of a plank. A row of statement cards is flat beneath an old brass stay. Investigator's Shelf is to the west, with the Quiet Cut to the north. The Parcel Room is to the south.")
- (WEST TO LX-BOXSLOT)
- (NORTH TO LX-COLDWALK)
- (SOUTH TO LX-UNIONSEAL)>
-<ROOM LX-COLDWALK (IN ROOMS) (DESC "Quiet Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here you can hear the waves without hearing their first strike. A black acoustic shield projects from the doorframe. The Storm Statement Room is to the south, with the Mail Capstan to the east. The Evidence Recess is to the southwest.")
- (SOUTH TO LX-SLAT)
- (EAST TO LX-RAINCHECK)
- (SW TO LX-SPINE)>
-<ROOM LX-RAINCHECK (IN ROOMS) (DESC "Mail Capstan") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water drops into the shaft. A hand capstan holds a rope above it. Quiet Cut runs west, and the auxiliary lamp cabinet is east.")
- (WEST TO LX-COLDWALK)
- (EAST TO LX-LEVER)>
-<ROOM LB-DRIP-STAIR (IN ROOMS) (DESC "Drip Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "Rain falls from a loop in the copper wire before it reaches the station. A job board hangs on the landing. The covered eave lies south and the proving bench north.")
- (SOUTH TO LX-WALKFAST) (NORTH TO LB-RETURN-BENCH)>
-<ROOM LB-RETURN-BENCH (IN ROOMS) (DESC "Return-Line Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Pike works at a bench, shaking filings from between two contacts. A spring crank stands beside her. The stair is south, a doorway north opens to the cutout cupboard, and the receiver hood is east.")
- (SOUTH TO LB-DRIP-STAIR) (EAST TO LB-RECEIVER-HOOD) (NORTH TO LB-CUTOUT-CUPBOARD) (GLOBAL LB-BROADCAST)>
-<ROOM LB-CUTOUT-CUPBOARD (IN ROOMS) (DESC "Cutout Cupboard") (FLAGS RLANDBIT ONBIT)
- (LDESC "The station's return pair ends here at a wooden cutout lever. Nothing else is connected to it. One cable runs down through the bench wall; the other disappears east under the receiver floor. The bench is south and the hood is southeast.")
- (SOUTH TO LB-RETURN-BENCH) (SE TO LB-RECEIVER-HOOD)>
-<ROOM LB-RECEIVER-HOOD (IN ROOMS) (DESC "Receiver Hood") (FLAGS RLANDBIT ONBIT)
- (LDESC "Felt covers the partition so well that you cannot make out Pike's filing from here. Two brass bells stand above a single paper strip. The terminals beside them are stamped CRANK and RETURN. The bench is west and the cutout cupboard is northwest.")
- (WEST TO LB-RETURN-BENCH) (NW TO LB-CUTOUT-CUPBOARD)>
-<ROOM LB-LOW-SIGHT (IN ROOMS) (DESC "Low Sight") (FLAGS RLANDBIT ONBIT)
- (LDESC "The parapet cut is low enough to make you put a knee against the tar. Its narrow sight slot looks across a roof valley, exactly where wind drives the rain. Wind Screen is south; Watch Recess is east; the Scupper Stage is north.")
- (SOUTH TO LX-LATTICE) (EAST TO LB-WATCH-RECESS) (NORTH TO LB-SCUPPER-STAGE)>
+ (LDESC "Rain runs down the cracked wall beside a dry file spine. The bunkroom is south.")
+ (SOUTH TO LB-BUNKROOM)>
+
 <ROOM LB-WATCH-RECESS (IN ROOMS) (DESC "Watch Recess") (FLAGS RLANDBIT ONBIT)
  (ACTION LB-WATCH-RECESS-F)
- (WEST TO LB-LOW-SIGHT) (EAST TO LB-GAUGE-WALK) (NORTH TO LB-HIGH-SIGHT)
+ (EAST TO LB-GAUGE-WALK)
  (GLOBAL LB-MARKER-TOPIC)>
-<ROOM LB-SCUPPER-STAGE (IN ROOMS) (DESC "Scupper Stage") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two crossed planks reach the roof valley without taking your boots into it. A scupper wheel sits in a clamp at the far end. You can lean over it to see the valley floor. Low Sight is south; High Sight is east.")
- (SOUTH TO LB-LOW-SIGHT) (EAST TO LB-HIGH-SIGHT)>
-<ROOM LB-HIGH-SIGHT (IN ROOMS) (DESC "High Sight") (FLAGS RLANDBIT ONBIT)
- (LDESC "The valley is below your feet instead of in front of your eyes. A sight frame has been screwed to the stone at shoulder height. The scupper is west, the Watch Recess south, and the Marker Loft east.")
- (WEST TO LB-SCUPPER-STAGE) (SOUTH TO LB-WATCH-RECESS) (EAST TO LB-MARKER-LOFT)>
-<ROOM LB-MARKER-LOFT (IN ROOMS) (DESC "Marker Loft") (FLAGS RLANDBIT ONBIT)
- (LDESC "A roof lamp stands in a frame of slate. Its hinged hood blacks out the valley without putting the lamp out. High Sight is west; the gauge walk is south.")
- (WEST TO LB-HIGH-SIGHT) (SOUTH TO LB-GAUGE-WALK)>
 <ROOM LB-GAUGE-WALK (IN ROOMS) (DESC "Beam Gauge Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The wall here is chalked off in squares. A thin beam gauge has a square missing, with enough grey sky showing to see that it was cut deliberately. Watch Recess is west, Marker Loft north, and Aerial Anchor southwest.")
- (WEST TO LB-WATCH-RECESS) (NORTH TO LB-MARKER-LOFT) (SW TO LX-CONDOR)>
-<ROOM LB-OIL-STEPS (IN ROOMS) (DESC "Oil Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "A boot has printed a white half-moon of salt on every second tread. A gear roster is clipped under a fold of tin. Boat-hook Rack is west, the Peg Porch south, and the Seam Room east.")
- (WEST TO LX-BOATHOOK) (SOUTH TO LB-PEG-PORCH) (EAST TO LB-SEAM-ROOM)>
-<ROOM LB-PEG-PORCH (IN ROOMS) (DESC "Peg Porch") (FLAGS RLANDBIT ONBIT)
- (LDESC "The pegs have all been driven in at shoulder height, except the last, which sits where somebody shorter could take their own coat. The Oil Steps are north and the Salt Store east.")
- (NORTH TO LB-OIL-STEPS) (EAST TO LB-SALT-STORE)>
-<ROOM LB-SALT-STORE (IN ROOMS) (DESC "Salt Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "Salt has piled in a tray under the work clothes. Peg Porch is west, the seam room north, and the storm bench east.")
- (WEST TO LB-PEG-PORCH) (NORTH TO LB-SEAM-ROOM) (EAST TO LB-STORM-BENCH)>
-<ROOM LB-SEAM-ROOM (IN ROOMS) (DESC "Seam Room") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-SEAM-ROOM-F)
- (WEST TO LB-OIL-STEPS) (SOUTH TO LB-SALT-STORE) (EAST TO LB-ISSUE-LANDING)
- (GLOBAL LB-COAT-TOPIC)>
-<ROOM LB-ISSUE-LANDING (IN ROOMS) (DESC "Issue Landing") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-ISSUE-LANDING-F)
- (WEST TO LB-SEAM-ROOM) (SOUTH TO LB-STORM-BENCH)
- (GLOBAL LB-COAT-TOPIC)>
-<ROOM LB-STORM-BENCH (IN ROOMS) (DESC "Storm Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water slants into a recess where an oiled strap is stretched. The salt store is west, Issue Landing north, and the sea recorder house southwest.")
- (WEST TO LB-SALT-STORE) (NORTH TO LB-ISSUE-LANDING) (SW TO LX-TIDEHOUSE)>
-
-<ROOM LB-SORTING-BAY (IN ROOMS) (DESC "Sorting Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "Net floats have been sorted by how far they still sit out of water. A chalk tally is scratched on the highest crate. Coil Steps are west, the Runnel Lip north, and the Tool Peg east.")
- (WEST TO LX-STEPS) (NORTH TO LB-RUNNEL-LIP) (EAST TO LB-TOOL-PEG)>
+ (LDESC "The wall here is chalked off in squares. A thin beam gauge has a square missing, with enough grey sky showing to see that it was cut deliberately. Watch Recess is west.")
+ (WEST TO LB-WATCH-RECESS)>
 <ROOM LB-RUNNEL-LIP (IN ROOMS) (DESC "Runnel Lip") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-RUNNEL-LIP-F)
- (SOUTH TO LB-SORTING-BAY) (EAST TO LB-NEAR-SOCKET)>
-<ROOM LB-TOOL-PEG (IN ROOMS) (DESC "Tool Peg") (FLAGS RLANDBIT ONBIT)
- (LDESC "The nail in the wall has a clean face where the door used to knock against it. A long-handled reach hook was left there. Sorting Bay is west, the Near Socket north, and Store Stairs east.")
- (WEST TO LB-SORTING-BAY) (NORTH TO LB-NEAR-SOCKET) (EAST TO LB-STORE-STAIRS)>
-<ROOM LB-NEAR-SOCKET (IN ROOMS) (DESC "Near Socket") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-SOCKET-LOOK)
- (WEST TO LB-RUNNEL-LIP) (SOUTH TO LB-TOOL-PEG) (EAST PER LB-BOARD-EAST)>
-<ROOM LB-STORE-STAIRS (IN ROOMS) (DESC "Store Stairs") (FLAGS RLANDBIT ONBIT)
- (LDESC "Halfway up, the stairs widen enough for a long object to turn. The rail is carved with a handspan where planks used to hit it. The Tool Peg is west, the Far Socket north, and the Net Arch east.")
- (WEST TO LB-TOOL-PEG) (NORTH TO LB-FAR-SOCKET) (EAST TO LB-NET-ARCH)>
-<ROOM LB-FAR-SOCKET (IN ROOMS) (DESC "Far Socket") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-SOCKET-LOOK)
- (WEST PER LB-BOARD-WEST) (SOUTH TO LB-STORE-STAIRS) (NORTH TO LB-STRAINER-LANDING)>
+ (ACTION LB-RUNNEL-LIP-F)>
 <ROOM LB-STRAINER-LANDING (IN ROOMS) (DESC "Strainer Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water goes under the paving through a hinged iron strainer. The spaces between the bars are narrow enough to stop a board without stopping the current. A counterweight hangs slack. Far Socket is south; Net Arch is southeast.")
- (SOUTH TO LB-FAR-SOCKET) (SE TO LB-NET-ARCH)>
+ (LDESC "Water goes under the paving through a hinged iron strainer. The spaces between the bars are narrow enough to stop a board without stopping the current. A counterweight hangs slack. Net Arch is southeast.")
+ (SE TO LB-NET-ARCH)>
 <ROOM LB-NET-ARCH (IN ROOMS) (DESC "Net Arch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A rolled seine has been tied to the underside of the arch in a sailor's knot. From here you can get above the water without using the crossing. Store Stairs are west, Strainer Landing northwest and Fisherman's Turn north.")
- (WEST TO LB-STORE-STAIRS) (NW TO LB-STRAINER-LANDING) (NORTH TO LX-DRYSTEP)>
-
-;"New rooms come before fixtures so the native ZIP exits retain byte destinations.
-  The shelter relief rooms:"
-<ROOM LB-FELT-LANE (IN ROOMS) (DESC "Felt Lane") (FLAGS RLANDBIT ONBIT)
- (LDESC "Narrow offcuts have been tacked over the boards to make them less slippery. A faint set of small footprints stops at a place where somebody was lifted. Reliance Shelter is east, Exchange Counter west and Washer Steps south.")
- (EAST TO LX-CANVAS) (WEST TO LB-EXCHANGE) (SOUTH TO LB-WASHER-STEPS)>
-<ROOM LB-EXCHANGE (IN ROOMS) (DESC "Exchange Counter") (FLAGS RLANDBIT ONBIT) (ACTION LB-EXCHANGE-LOOK)
- (EAST TO LB-FELT-LANE) (WEST TO LB-PEEP-GRILLE) (NORTH TO LB-DRYING-GALLERY) (GLOBAL LB-RELIEF-TOPIC)>
-<ROOM LB-PEEP-GRILLE (IN ROOMS) (DESC "Peep Grille") (FLAGS RLANDBIT ONBIT)
- (LDESC "The relief store is visible through a breast-high iron grille. There is just room to pass a card, not a wrist. Through it you can see the far store door. Exchange Counter is east and the Side Entry north.")
- (EAST TO LB-EXCHANGE) (NORTH TO LB-SIDE-ENTRY) (GLOBAL LB-RELIEF-GRILLE)>
-<ROOM LB-DRYING-GALLERY (IN ROOMS) (DESC "Drying Gallery") (FLAGS RLANDBIT ONBIT)
- (LDESC "Shirts have been hung wrong side out. They drip into saucers set beneath the hems, each saucer quietly displaying a different family crest. Exchange Counter is south and the Side Entry west.")
- (SOUTH TO LB-EXCHANGE) (WEST TO LB-SIDE-ENTRY)>
-<ROOM LB-SIDE-ENTRY (IN ROOMS) (DESC "Side Entry") (FLAGS RLANDBIT ONBIT)
- (LDESC "A little door opens into Parcel Store to the west. Its latch has been put low so the children can run dry blankets out. The Drying Gallery lies east and the Peep Grille south.")
- (WEST TO LB-PARCEL-STORE) (EAST TO LB-DRYING-GALLERY) (SOUTH TO LB-PEEP-GRILLE)>
-<ROOM LB-PARCEL-STORE (IN ROOMS) (DESC "Parcel Store") (FLAGS RLANDBIT ONBIT)
- (LDESC "The exchange counter is visible through a grille in the south wall, out of reach. The side entry is east and the attic turn is west.")
- (EAST TO LB-SIDE-ENTRY) (WEST TO LB-ATTIC-TURN) (GLOBAL LB-RELIEF-GRILLE)>
-<ROOM LB-ATTIC-TURN (IN ROOMS) (DESC "Attic Turn") (FLAGS RLANDBIT ONBIT)
- (LDESC "The stair runs round a chimney, not straight up. At the turn someone has taped a torn strip of measurement marks to the bricks. The Parcel Store is east and the Loft Hatch is south.")
- (EAST TO LB-PARCEL-STORE) (SOUTH TO LB-LOFT-HATCH)>
-<ROOM LB-LOFT-HATCH (IN ROOMS) (DESC "Loft Hatch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A floor hatch nearly touches the chimney when it stands open. A short flight leads down to the Sling Floor. Move north for the Attic Turn.")
- (NORTH TO LB-ATTIC-TURN) (DOWN TO LB-SLING-FLOOR)>
-<ROOM LB-WASHER-STEPS (IN ROOMS) (DESC "Washer Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The steps were made for women carrying pails, not barrels. There is a small rubbed patch on one wall where a shoulder always goes. Felt Lane is north; the Boiler Walk is west.")
- (NORTH TO LB-FELT-LANE) (WEST TO LB-BOILER-WALK)>
-<ROOM LB-BOILER-WALK (IN ROOMS) (DESC "Boiler Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Rain from a broken gutter drops into a copper basin on the sill. Its round dent makes every fifth drop particularly loud. Washer Steps are east; the Sling Floor is west.")
- (EAST TO LB-WASHER-STEPS) (WEST TO LB-SLING-FLOOR)>
-<ROOM LB-SLING-FLOOR (IN ROOMS) (DESC "Sling Floor") (FLAGS RLANDBIT ONBIT)
- (LDESC "A broad floor lets two carriers turn a stretcher without setting it down. The loft stairs rise from here. Boiler Walk is east, and the Boat Room opens west.")
- (EAST TO LB-BOILER-WALK) (UP TO LB-LOFT-HATCH) (WEST TO LB-BOAT-ROOM)>
-<ROOM LB-BOAT-ROOM (IN ROOMS) (DESC "Boat Room") (FLAGS RLANDBIT ONBIT) (ACTION LB-BOAT-ROOM-LOOK)
- (EAST TO LB-SLING-FLOOR) (GLOBAL LB-RELIEF-TOPIC)>
+ (LDESC "A rolled seine has been tied to the underside of the arch in a sailor's knot. From here you can get above the water without using the crossing. Strainer Landing is northwest.")
+ (NW TO LB-STRAINER-LANDING)>
 
 <OBJECT LB-CASEBOOK (IN ADVENTURER) (DESC "casebook") (SYNONYM CASEBOOK NOTEBOOK CASE BOOK NOTE NOTES COLUMNS) (ADJECTIVE MY) (FLAGS TAKEBIT) (SIZE 0) (INTERACTIONS "") (ACTION LB-CASEBOOK-F)>
 <OBJECT LB-STATION-CLOCK (IN LB-LANDING) (DESC "station clock") (SYNONYM CLOCK TIME SALT POST) (ADJECTIVE STATION SPRING RUNNING SALT-CRUSTED) (FLAGS NDESCBIT) (INTERACTIONS "") (ACTION LB-STATION-CLOCK-F)>
@@ -474,562 +331,9 @@
     (TEXT "Saint Bride station is a squat stone house with an aerial mast on its roof, every window lit. Its door stands open to the north, and the hall light swings just inside.")
     (ACTION LB-STATION-F)>
 
-;"===== Additional authored districts ====="
-
-;"Shore works"
-
-<ROOM LX-EBB (IN ROOMS) (DESC "Ebb Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The steps run down to the flat black sheet of the tide. A calf-high tide marker stands right against the bottom rail. The way forks west to the Saint Bride Landing and east to the Boat-hook Rack. The East Breakwater is to the south.")
- (WEST TO LB-LANDING)
- (EAST TO LX-BOATHOOK)
- (SOUTH TO LX-CREEK)>
-
-<OBJECT LX-EBB-PROP (IN LX-EBB) (DESC "tide marker")
- (SYNONYM MARKER TIDE STAFF) (ADJECTIVE TIDE)
- (FLAGS NDESCBIT READBIT) (ACTION LX-EBB-PROP-F)>
-
-<ROOM LX-BOATHOOK (IN ROOMS) (DESC "Boat-hook Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tarred hook hangs on a shelf clear of the waves. The dry slip is north and the ebb steps west. Oil Steps rise east, and Lamp Cut runs south.")
- (WEST TO LX-EBB)
- (NORTH TO LX-DRYSLIP)
- (SOUTH TO LX-MORTAR)
- (EAST TO LB-OIL-STEPS)>
-
-<OBJECT LX-BOATHOOK-PROP (IN LX-BOATHOOK) (DESC "tarred hook")
- (SYNONYM HOOK BOAT BOAT-HOOK GAFF) (ADJECTIVE TARRED BOAT)
- (FLAGS NDESCBIT) (ACTION LX-BOATHOOK-PROP-F)>
-
-<ROOM LX-DRYSLIP (IN ROOMS) (DESC "Dry Slip") (FLAGS RLANDBIT ONBIT)
- (LDESC "Under the slipway you can smell water draining out of sandstone. A cradle block holds the empty ways apart. The Boat-hook Rack is to the south, with the East Breakwater to the east. The Reliance Shelter is to the west.")
- (SOUTH TO LX-BOATHOOK)
- (EAST TO LX-CREEK)
- (WEST TO LX-CANVAS)>
-
-<OBJECT LX-DRYSLIP-PROP (IN LX-DRYSLIP) (DESC "cradle block")
- (SYNONYM BLOCK CRADLE WEDGE) (ADJECTIVE CRADLE)
- (FLAGS NDESCBIT) (ACTION LX-DRYSLIP-PROP-F)>
-
-<ROOM LX-CREEK (IN ROOMS) (DESC "East Breakwater") (FLAGS RLANDBIT ONBIT)
- (LDESC "Spray bursts past a speaking port in the wall. Dry Slip is west and the sea recorder house south. The ebb steps climb north, and Dubbing Walk runs east.")
- (WEST TO LX-DRYSLIP)
- (SOUTH TO LX-TIDEHOUSE)
- (NORTH TO LX-EBB)
- (EAST TO LX-DUBBING)>
-
-<OBJECT LX-CREEK-PROP (IN LX-CREEK) (DESC "weighted flap")
- (SYNONYM FLAP PORT COVER) (ADJECTIVE WEIGHTED SPEAKING)
- (DESCFCN LX-CREEK-PROP-F) (ACTION LX-CREEK-PROP-F)>
-
-<ROOM LX-TIDEHOUSE (IN ROOMS) (DESC "Sea Recorder House") (FLAGS RLANDBIT ONBIT)
- (LDESC "A punched tide chart trails off a clicking roller. Breakwater is north, Coil Steps south and the storm bench northeast.")
- (NORTH TO LX-CREEK)
- (SOUTH TO LX-STEPS)
- (NE TO LB-STORM-BENCH)>
-
-<OBJECT LX-TIDEHOUSE-PROP (IN LX-TIDEHOUSE) (DESC "punched chart")
- (SYNONYM CHART ROLL PRINT) (ADJECTIVE PUNCHED)
- (FLAGS NDESCBIT READBIT) (ACTION LX-TIDEHOUSE-PROP-F)>
-
-<ROOM LX-STEPS (IN ROOMS) (DESC "Coil Steps") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rain looks almost horizontal from this stair. A wire drum is tied outside the rail where it can drain. The way forks north to the Sea Recorder House and west to the Lamp Cut. The Sorting Bay is to the east.")
- (NORTH TO LX-TIDEHOUSE)
- (WEST TO LX-MORTAR)
- (EAST TO LB-SORTING-BAY)>
-
-<OBJECT LX-STEPS-PROP (IN LX-STEPS) (DESC "wire drum")
- (SYNONYM DRUM REEL SPINDLE) (ADJECTIVE WIRE)
- (FLAGS NDESCBIT) (ACTION LX-STEPS-PROP-F)>
-
-<ROOM LX-MORTAR (IN ROOMS) (DESC "Lamp Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "Cold air moves sideways through a gap shaped like a rifle sight. A lamp niche halfway down is stained dark above its opening. The Coil Steps are to the east, with Fisherman's Turn to the west. The Boat-hook Rack is to the north.")
- (EAST TO LX-STEPS)
- (WEST TO LX-DRYSTEP)
- (NORTH TO LX-BOATHOOK)>
-
-<OBJECT LX-MORTAR-PROP (IN LX-MORTAR) (DESC "lamp niche")
- (SYNONYM NICHE SHELF LAMP) (ADJECTIVE LAMP)
- (FLAGS NDESCBIT) (ACTION LX-MORTAR-PROP-F)>
-
-<ROOM LX-DRYSTEP (IN ROOMS) (DESC "Fisherman's Turn") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ropes make deep grey loops in the stone where the fishermen have leaned over. A brass mooring eye still carries a fleck of green paint. The Lamp Cut is to the east, with the Plaster Run and south under the Net Arch to the west.")
- (EAST TO LX-MORTAR)
- (WEST TO LX-PLASTER)
- (SOUTH TO LB-NET-ARCH)>
-
-<OBJECT LX-DRYSTEP-PROP (IN LX-DRYSTEP) (DESC "mooring eye")
- (SYNONYM EYE RING MOORING) (ADJECTIVE MOORING)
- (FLAGS NDESCBIT) (ACTION LX-DRYSTEP-PROP-F)>
-
-;"Parts of a borrowed voice"
-
-<ROOM LX-DUBBING (IN ROOMS) (DESC "Dubbing Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The engine knocks under the stone floor. An ebonite jack sits in a recess. The studio is south, the rush basket room north, the breakwater west and the line selector east.")
- (SOUTH TO LB-STUDIO)
- (NORTH TO LX-RUSH)
- (WEST TO LX-CREEK)
- (EAST TO LX-SELECTOR)>
-
-<OBJECT LX-DUBBING-PROP (IN LX-DUBBING) (DESC "ebonite jack")
- (SYNONYM JACK SOCKET CONTACT) (ADJECTIVE EBONITE)
- (FLAGS NDESCBIT) (ACTION LX-DUBBING-PROP-F)>
-
-<ROOM LX-RUSH (IN ROOMS) (DESC "Rush Basket Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "One lamp makes upright shadows out of a dozen flat pieces of rush. A wicker muffler has lost all its stuffing at one edge. The Dubbing Walk runs south, with the Blank-Groove Bench to the east.")
- (SOUTH TO LX-DUBBING)
- (EAST TO LX-SILENCE)>
-
-<OBJECT LX-RUSH-PROP (IN LX-RUSH) (DESC "wicker muffler")
- (SYNONYM MUFFLER BASKET MAT) (ADJECTIVE WICKER)
- (FLAGS NDESCBIT) (ACTION LX-RUSH-PROP-F)>
-
-<ROOM LX-SILENCE (IN ROOMS) (DESC "Blank-Groove Bench") (FLAGS RLANDBIT ONBIT)
- (LDESC "You hear the bench ticking down from some remembered heat. A plain lacquer coupon sits captive under a small sprung finger. The Rush Basket Room is to the west, with the Line Selector Room to the south.")
- (WEST TO LX-RUSH)
- (SOUTH TO LX-SELECTOR)>
-
-<OBJECT LX-SILENCE-PROP (IN LX-SILENCE) (DESC "lacquer coupon")
- (SYNONYM COUPON SAMPLE LACQUER) (ADJECTIVE LACQUER)
- (FLAGS NDESCBIT) (ACTION LX-SILENCE-PROP-F)>
-
-<ROOM LX-SELECTOR (IN ROOMS) (DESC "Line Selector Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tin monitor selector hangs high on the damp wall. Dubbing Walk runs west between Blank-Groove Bench north and Dead Microphone Nook south.")
- (NORTH TO LX-SILENCE)
- (SOUTH TO LX-ECHO)
- (WEST TO LX-DUBBING)>
-
-<OBJECT LX-SELECTOR-PROP (IN LX-SELECTOR) (DESC "monitor selector")
- (SYNONYM SELECTOR DIAL MONITOR) (ADJECTIVE MONITOR)
- (FLAGS NDESCBIT) (ACTION LX-SELECTOR-PROP-F)>
-
-<ROOM LX-ECHO (IN ROOMS) (DESC "Dead Microphone Nook") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can stand here without hearing your own footsteps. A felt hood sits loose around a recording control. The Line Selector Room is to the north, with the Test Whistle Room to the east. The Intake Sump is to the south.")
- (NORTH TO LX-SELECTOR)
- (EAST TO LX-REED)
- (SOUTH TO LX-SUMP)>
-
-<OBJECT LX-ECHO-PROP (IN LX-ECHO) (DESC "felt hood")
- (SYNONYM HOOD FELT COVER) (ADJECTIVE FELT)
- (FLAGS NDESCBIT) (ACTION LX-ECHO-PROP-F)>
-
-<ROOM LX-REED (IN ROOMS) (DESC "Test Whistle Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Where the floor bends a whistle hangs exactly over the wall bracket. Its ivory slide has turned yellow. The Dead Microphone Nook is to the west, with the Jointing Desk to the north.")
- (WEST TO LX-ECHO)
- (NORTH TO LX-JOIN)>
-
-<OBJECT LX-REED-PROP (IN LX-REED) (DESC "test whistle")
- (SYNONYM WHISTLE SLIDE PITCH) (ADJECTIVE TEST)
- (FLAGS NDESCBIT) (ACTION LX-REED-PROP-F)>
-
-<ROOM LX-JOIN (IN ROOMS) (DESC "Jointing Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "A solder stump shines beside a ribbon of grease paper. The test whistle room is south, Witness Playback north and Evidence Recess east.")
- (SOUTH TO LX-REED)
- (NORTH TO LX-ECHOPORT)
- (EAST TO LX-SPINE)>
-
-<OBJECT LX-JOIN-PROP (IN LX-JOIN) (DESC "solder stump")
- (SYNONYM STUMP SOLDER BLOB) (ADJECTIVE SOLDER)
- (FLAGS NDESCBIT) (ACTION LX-JOIN-PROP-F)>
-
-<ROOM LX-ECHOPORT (IN ROOMS) (DESC "Witness Playback") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two listening cups swing freely on hooks where an editing chair has been pushed away. The left witness cup faces out. The Jointing Desk is to the south, with the Covered Eave to the east.")
- (SOUTH TO LX-JOIN)
- (EAST TO LX-WALKFAST)>
-
-<OBJECT LX-ECHOPORT-PROP (IN LX-ECHOPORT) (DESC "witness cup")
- (SYNONYM CUP EARPIECE HEADPHONE) (ADJECTIVE WITNESS)
- (FLAGS NDESCBIT) (ACTION LX-ECHOPORT-PROP-F)>
-
-;"Cable works"
-
-<ROOM LX-SUMP (IN ROOMS) (DESC "Intake Sump") (FLAGS RLANDBIT ONBIT)
- (LDESC "Oil glimmers beside a dented sump lid and a taped shear pin. The generator room is west, Plaster Run east, the microphone nook north and Splice Well northeast.")
- (WEST TO LB-GENERATOR)
- (EAST TO LX-PLASTER)
- (NORTH TO LX-ECHO)
- (NE TO LX-SPLICE)>
-
-<OBJECT LX-SUMP-PROP (IN LX-SUMP) (DESC "shear pin")
- (SYNONYM PIN SHEAR BOLT) (ADJECTIVE SHEAR)
- (FLAGS NDESCBIT READBIT) (ACTION LX-SUMP-PROP-F)>
-
-<ROOM LX-PLASTER (IN ROOMS) (DESC "Plaster Run") (FLAGS RLANDBIT ONBIT)
- (LDESC "A flake of lime catches in a long groove in the wall. The sump is west, Cable Bend north and Fisherman's Turn east.")
- (WEST TO LX-SUMP)
- (NORTH TO LX-LOOP)
- (EAST TO LX-DRYSTEP)>
-
-<OBJECT LX-PLASTER-PROP (IN LX-PLASTER) (DESC "lime flake")
- (SYNONYM FLAKE PLASTER LIME) (ADJECTIVE LIME)
- (FLAGS NDESCBIT) (ACTION LX-PLASTER-PROP-F)>
-
-<ROOM LX-LOOP (IN ROOMS) (DESC "Cable Bend") (FLAGS RLANDBIT ONBIT)
- (LDESC "Sweating sheaths turn overhead under a mechanical joint. A cable shoe has two bright polished edges and a single rusty one. The Plaster Run is to the south, with the Splice Well to the west.")
- (SOUTH TO LX-PLASTER)
- (WEST TO LX-SPLICE)>
-
-<OBJECT LX-LOOP-PROP (IN LX-LOOP) (DESC "cable shoe")
- (SYNONYM SHOE CABLE JOIN) (ADJECTIVE CABLE)
- (FLAGS NDESCBIT) (ACTION LX-LOOP-PROP-F)>
-
-<ROOM LX-SPLICE (IN ROOMS) (DESC "Splice Well") (FLAGS RLANDBIT ONBIT)
- (LDESC "The air smells bitter around an old service door and its fire tongue. Cable Bend is east, Dry Relay Cut north and the intake sump southwest.")
- (EAST TO LX-LOOP)
- (NORTH TO LX-RACK)
- (SW TO LX-SUMP)>
-
-<OBJECT LX-SPLICE-PROP (IN LX-SPLICE) (DESC "fire tongue")
- (SYNONYM TONGUE LEVER TAB) (ADJECTIVE FIRE)
- (FLAGS NDESCBIT) (ACTION LX-SPLICE-PROP-F)>
-
-<ROOM LX-RACK (IN ROOMS) (DESC "Dry Relay Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can hear a floorboard creak twice through the dry masonry. A cable tag at your eye level is curled at the corners. The Splice Well is to the south, with the Cavity Stair to the east.")
- (SOUTH TO LX-SPLICE)
- (EAST TO LX-WALLCODE)>
-
-<OBJECT LX-RACK-PROP (IN LX-RACK) (DESC "cable tag")
- (SYNONYM TAG CABLE LABEL) (ADJECTIVE CABLE)
- (FLAGS NDESCBIT READBIT) (ACTION LX-RACK-PROP-F)>
-
-<ROOM LX-WALLCODE (IN ROOMS) (DESC "Cavity Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "A flight curves out of sight below a nail driven into the handrail. Dry Relay Cut runs west, Tool Return Bay is north and Pay Desk northeast.")
- (WEST TO LX-RACK)
- (NORTH TO LX-ROLLUP)
- (NE TO LX-CHARTROOM)>
-
-<OBJECT LX-WALLCODE-PROP (IN LX-WALLCODE) (DESC "nail witness")
- (SYNONYM NAIL PIN WITNESS) (ADJECTIVE NAIL)
- (FLAGS NDESCBIT) (ACTION LX-WALLCODE-PROP-F)>
-
-<ROOM LX-ROLLUP (IN ROOMS) (DESC "Tool Return Bay") (FLAGS RLANDBIT ONBIT)
- (LDESC "Dry paper piles up against the former rack. A peg slip has been tucked underneath the row beside an empty rectangular socket. The Cavity Stair stands to the south, with the Test Rack to the west. The Evidence Recess is to the northeast.")
- (SOUTH TO LX-WALLCODE)
- (WEST TO LX-RETURNKEY)
- (NE TO LX-SPINE)>
-
-<OBJECT LX-ROLLUP-PROP (IN LX-ROLLUP) (DESC "peg slip")
- (SYNONYM SLIP NOTE PEG) (ADJECTIVE PEG)
- (FLAGS NDESCBIT) (ACTION LX-ROLLUP-PROP-F)>
-
-<ROOM LX-RETURNKEY (IN ROOMS) (DESC "Test Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "A brown lug sits loose in a rack for lost valves. The rack has a separate witness cutout that takes pressure off the office hatch line. The Tool Return Bay is to the east, with the Transfer Recess to the west.")
- (EAST TO LX-ROLLUP)
- (WEST TO LX-ROPECROSS IF LX-SERVICE-CUT ELSE "The witness cutout in the Test Rack holds the dry recess shut.")>
-
-<OBJECT LX-RETURNKEY-PROP (IN LX-RETURNKEY) (DESC "witness cutout")
- (SYNONYM CUTOUT KNIFE SWITCH) (ADJECTIVE WITNESS)
- (FLAGS NDESCBIT) (ACTION LX-RETURNKEY-PROP-F)>
-
-;"The workers' second set of books"
-
-<ROOM LX-CHARTROOM (IN ROOMS) (DESC "Pay Desk") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wages index stands beside the ledger slot. The workshop lies west and the numbered drawers north. The cavity stair descends southwest near the duplicating room south.")
- (WEST TO LB-WORKSHOP)
- (NORTH TO LX-FLAPDOOR)
- (SW TO LX-WALLCODE)
- (SOUTH TO LX-PLAIN)>
-
-<OBJECT LX-CHARTROOM-PROP (IN LX-CHARTROOM) (DESC "wages index")
- (SYNONYM INDEX WAGES LIST) (ADJECTIVE WAGES)
- (FLAGS NDESCBIT READBIT) (ACTION LX-CHARTROOM-PROP-F)>
-
-<ROOM LX-FLAPDOOR (IN ROOMS) (DESC "Numbered Drawers") (FLAGS RLANDBIT ONBIT)
- (LDESC "The drawer faces have been painted so often only their lower edges will slide. A false drawer lip moves when the cabinet shivers. The Pay Desk is to the south, with the Docket Alcove to the east.")
- (SOUTH TO LX-CHARTROOM)
- (EAST TO LX-DESKAPRON)>
-
-<OBJECT LX-FLAPDOOR-PROP (IN LX-FLAPDOOR) (DESC "drawer lip")
- (SYNONYM LIP DRAWER EDGE) (ADJECTIVE DRAWER)
- (FLAGS NDESCBIT) (ACTION LX-FLAPDOOR-PROP-F)>
-
-<ROOM LX-DESKAPRON (IN ROOMS) (DESC "Docket Alcove") (FLAGS RLANDBIT ONBIT)
- (LDESC "A cloth apron hangs under a worn docket press. The numbered drawers are west, the stores office south, and the errand stair northeast.")
- (WEST TO LX-FLAPDOOR)
- (SOUTH TO LX-SACK)
- (NE TO LX-WICKETS)>
-
-<OBJECT LX-DESKAPRON-PROP (IN LX-DESKAPRON) (DESC "docket press")
- (SYNONYM PRESS VICE DOCKET) (ADJECTIVE DOCKET)
- (FLAGS NDESCBIT) (ACTION LX-DESKAPRON-PROP-F)>
-
-<ROOM LX-SACK (IN ROOMS) (DESC "Stores Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A canvas partition doesn't quite keep the weather out. A cooper's account sits under its bottom roll to keep it still. The Docket Alcove is to the north, with the Parcel Room to the east.")
- (NORTH TO LX-DESKAPRON)
- (EAST TO LX-UNIONSEAL)>
-
-<OBJECT LX-SACK-PROP (IN LX-SACK) (DESC "repair account")
- (SYNONYM ACCOUNT INVOICE SHEET) (ADJECTIVE REPAIR)
- (FLAGS NDESCBIT READBIT) (ACTION LX-SACK-PROP-F)>
-
-;"Keep REPAIR here after the earlier repair-account adjective, but below the room GLOBAL byte limit."
-<OBJECT LB-COAT-TOPIC (IN LOCAL-GLOBALS) (DESC "shore gear")
- (SYNONYM GEAR MENDING REPAIR) (ADJECTIVE SHORE SPARE)
- (FLAGS NDESCBIT)>
-
-<ROOM LX-UNIONSEAL (IN ROOMS) (DESC "Parcel Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wax granules have rolled against the wall and stuck along a thin seam. An old parcel stamp leans over the counter. The Stores Office is to the west, with the Sale Forms Office to the south. The Storm Statement Room is to the north.")
- (WEST TO LX-SACK)
- (SOUTH TO LX-FORM)
- (NORTH TO LX-SLAT)>
-
-<OBJECT LX-UNIONSEAL-PROP (IN LX-UNIONSEAL) (DESC "parcel stamp")
- (SYNONYM STAMP SEAL DIE) (ADJECTIVE PARCEL)
- (FLAGS NDESCBIT) (ACTION LX-UNIONSEAL-PROP-F)>
-
-<ROOM LX-FORM (IN ROOMS) (DESC "Sale Forms Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A fine draught opens and closes an inkwell lid. An unsigned deed is held flat by the bottle. The Parcel Room is to the north, with the Counting House Porch to the west. Investigator's Shelf is to the east.")
- (NORTH TO LX-UNIONSEAL)
- (WEST TO LX-ENAMEL)
- (EAST TO LX-BOXSLOT)>
-
-<OBJECT LX-FORM-PROP (IN LX-FORM) (DESC "unsigned deed")
- (SYNONYM DEED FORM SALE) (ADJECTIVE UNSIGNED)
- (FLAGS NDESCBIT READBIT) (ACTION LX-FORM-PROP-F)>
-
-<ROOM LX-ENAMEL (IN ROOMS) (DESC "Counting House Porch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A baffle keeps rain off the nail hooks. A white enamel pay tray is set on the outside sill. The way forks east to the Sale Forms Office and west to the Duplicating Room.")
- (EAST TO LX-FORM)
- (WEST TO LX-PLAIN)>
-
-<OBJECT LX-ENAMEL-PROP (IN LX-ENAMEL) (DESC "pay tray")
- (SYNONYM TRAY ENAMEL WHITE) (ADJECTIVE PAY)
- (FLAGS NDESCBIT) (ACTION LX-ENAMEL-PROP-F)>
-
-<ROOM LX-PLAIN (IN ROOMS) (DESC "Duplicating Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Carbon paper smells of metal and old smoke. A brass carbon clamp holds the duplicate flat against the nearest wall. The Counting House Porch is to the east, with the Pay Desk to the north. The Reliance Shelter is to the northeast.")
- (EAST TO LX-ENAMEL)
- (NORTH TO LX-CHARTROOM)
- (NE TO LX-CANVAS)>
-
-<OBJECT LX-PLAIN-PROP (IN LX-PLAIN) (DESC "carbon clamp")
- (SYNONYM CLAMP CARBON CLIP) (ADJECTIVE CARBON)
- (FLAGS NDESCBIT) (ACTION LX-PLAIN-PROP-F)>
-
-;"Island voices"
-
-<ROOM LX-CANVAS (IN ROOMS) (DESC "Reliance Shelter") (FLAGS RLANDBIT ONBIT)
- (LDESC "A storm shutter is wedged halfway open under the sagging canvas. The telegraph room lies south, the callers' booth north, the dry slip east and the duplicating room southwest. Felt footprints lead west.")
- (SOUTH TO LB-TELEGRAPH)
- (NORTH TO LX-QUERY) (WEST TO LB-FELT-LANE)
- (EAST TO LX-DRYSLIP)
- (SW TO LX-PLAIN)>
-
-<OBJECT LX-CANVAS-PROP (IN LX-CANVAS) (DESC "storm shutter")
- (SYNONYM SHUTTER CANVAS WINDOW) (ADJECTIVE STORM)
- (FLAGS NDESCBIT) (ACTION LX-CANVAS-PROP-F)>
-
-<ROOM LX-QUERY (IN ROOMS) (DESC "Callers' Booth") (FLAGS RLANDBIT ONBIT)
- (LDESC "An ordinary black telephone hangs under an oversized board. A cream inquiry ticket sits tied to the board with braid. The Reliance Shelter is to the south, with the Second Kettle Room to the east. The Covered Eave is to the northeast.")
- (SOUTH TO LX-CANVAS)
- (EAST TO LX-KETTLE)
- (NE TO LX-WALKFAST)>
-
-<OBJECT LX-QUERY-PROP (IN LX-QUERY) (DESC "inquiry ticket")
- (SYNONYM TICKET INQUIRY CALLER) (ADJECTIVE INQUIRY)
- (FLAGS NDESCBIT READBIT) (ACTION LX-QUERY-PROP-F)>
-
-<ROOM LX-KETTLE (IN ROOMS) (DESC "Second Kettle Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Here the roof sounds like loose paper. A tin tea counter has seven dents and no cash drawer. The way forks west to the Callers' Booth and north to the Seating Gallery.")
- (WEST TO LX-QUERY)
- (NORTH TO LX-PAD)>
-
-<OBJECT LX-KETTLE-PROP (IN LX-KETTLE) (DESC "tea counter")
- (SYNONYM COUNTER TIN TEA) (ADJECTIVE TEA)
- (FLAGS NDESCBIT) (ACTION LX-KETTLE-PROP-F)>
-
-<ROOM LX-PAD (IN ROOMS) (DESC "Seating Gallery") (FLAGS RLANDBIT ONBIT)
- (LDESC "Paint has pulled away from each of the deep-set screw heads. A stained seat pad is stitched into the widest chair. The Second Kettle Room is to the south, with the Errand Stair to the east.")
- (SOUTH TO LX-KETTLE)
- (EAST TO LX-WICKETS)>
-
-<OBJECT LX-PAD-PROP (IN LX-PAD) (DESC "seat pad")
- (SYNONYM PAD SEAT CUSHION) (ADJECTIVE SEAT)
- (FLAGS NDESCBIT) (ACTION LX-PAD-PROP-F)>
-
-<ROOM LX-WICKETS (IN ROOMS) (DESC "Errand Stair") (FLAGS RLANDBIT ONBIT)
- (LDESC "A long stair comes down to a one-person landing. An errand hook sticks out on the side a person going down can reach. The Seating Gallery is to the west, with the Clean Rag Room to the south. The Docket Alcove is to the southwest.")
- (WEST TO LX-PAD)
- (SOUTH TO LX-WASH)
- (SW TO LX-DESKAPRON)>
-
-<OBJECT LX-WICKETS-PROP (IN LX-WICKETS) (DESC "errand hook")
- (SYNONYM HOOK PEG ERRAND) (ADJECTIVE ERRAND)
- (FLAGS NDESCBIT) (ACTION LX-WICKETS-PROP-F)>
-
-<ROOM LX-WASH (IN ROOMS) (DESC "Clean Rag Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wet cloth lies flat over a narrow heater. A clean rag rack has the shape of a hospital towel rail. The way forks north to the Errand Stair and east to the Unused Envelope Shelf. The Top of the Rack is to the south.")
- (NORTH TO LX-WICKETS)
- (EAST TO LX-ENVELOPE)
- (SOUTH TO LX-SOAK)>
-
-<OBJECT LX-WASH-PROP (IN LX-WASH) (DESC "rag rack")
- (SYNONYM RACK RAG TOWEL) (ADJECTIVE RAG)
- (FLAGS NDESCBIT) (ACTION LX-WASH-PROP-F)>
-
-<ROOM LX-ENVELOPE (IN ROOMS) (DESC "Unused Envelope Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "The shelf has nail heads where folders used to drop. A sealed envelope has been pushed past the last nail. The Clean Rag Room is to the west, with the Public Listener's Log to the south.")
- (WEST TO LX-WASH)
- (SOUTH TO LX-WITNESSLIST)>
-
-<OBJECT LX-ENVELOPE-PROP (IN LX-ENVELOPE) (DESC "sealed envelope")
- (SYNONYM ENVELOPE LETTER SEAL) (ADJECTIVE SEALED)
- (FLAGS NDESCBIT) (ACTION LX-ENVELOPE-PROP-F)>
-
-<ROOM LX-WITNESSLIST (IN ROOMS) (DESC "Public Listener's Log") (FLAGS RLANDBIT ONBIT)
- (LDESC "There is a stool instead of a chair. A paper listener log lies open at a date people used often enough to wear fingerprints into it. The Unused Envelope Shelf is to the north, with the Roof Service Riser to the west.")
- (NORTH TO LX-ENVELOPE)
- (WEST TO LX-RISER IF LX-RISER-OPEN ELSE "The roof service catch still holds this narrow stair.")>
-
-<OBJECT LX-WITNESSLIST-PROP (IN LX-WITNESSLIST) (DESC "listener log")
- (SYNONYM LOG PUBLIC LIST) (ADJECTIVE LISTENER)
- (FLAGS NDESCBIT READBIT) (ACTION LX-WITNESSLIST-PROP-F)>
-
-;"Weather and service ledges"
-
-<ROOM LX-WALKFAST (IN ROOMS) (DESC "Covered Eave") (FLAGS RLANDBIT ONBIT)
- (LDESC "A rain cleat is wrapped with lead under the trembling eave. The aerial platform is south and Spill Roof east. Witness Playback is west, the callers' booth southwest, and the drip stair north.")
- (SOUTH TO LB-PLATFORM)
- (EAST TO LX-ICECHUTE)
- (WEST TO LX-ECHOPORT)
- (SW TO LX-QUERY)
- (NORTH TO LB-DRIP-STAIR)>
-
-<OBJECT LX-WALKFAST-PROP (IN LX-WALKFAST) (DESC "rain cleat")
- (SYNONYM CLEAT LEAD HOOK) (ADJECTIVE RAIN)
- (FLAGS NDESCBIT) (ACTION LX-WALKFAST-PROP-F)>
-
-<ROOM LX-ICECHUTE (IN ROOMS) (DESC "Spill Roof") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wind drives the rain water across the gutter rather than into it. A rain cup has been tied under the end pipe. The Covered Eave is to the west, with the Wind Screen to the north. The Auxiliary Lamp Cabinet is to the northeast.")
- (WEST TO LX-WALKFAST)
- (NORTH TO LX-LATTICE)
- (NE TO LX-LEVER)>
-
-<OBJECT LX-ICECHUTE-PROP (IN LX-ICECHUTE) (DESC "rain cup")
- (SYNONYM CUP WATER GAUGE) (ADJECTIVE RAIN)
- (FLAGS NDESCBIT READBIT) (ACTION LX-ICECHUTE-PROP-F)>
-
-<ROOM LX-LATTICE (IN ROOMS) (DESC "Wind Screen") (FLAGS RLANDBIT ONBIT)
- (LDESC "The screen moves in a rigid plane under gusts. You can touch the old cotton wind strip on the inside without getting wet. The Spill Roof is to the south, with the Aerial Anchor to the east. The Low Sight is to the north.")
- (SOUTH TO LX-ICECHUTE)
- (EAST TO LX-CONDOR)
- (NORTH TO LB-LOW-SIGHT)>
-
-<OBJECT LX-LATTICE-PROP (IN LX-LATTICE) (DESC "wind strip")
- (SYNONYM STRIP COTTON RIBBON) (ADJECTIVE WIND)
- (FLAGS NDESCBIT) (ACTION LX-LATTICE-PROP-F)>
-
-<ROOM LX-CONDOR (IN ROOMS) (DESC "Aerial Anchor") (FLAGS RLANDBIT ONBIT)
- (LDESC "The sky is a fraction lighter beyond the top cable. A split anchor sleeve vibrates at the end of the line. The Wind Screen is to the west, with the Auxiliary Lamp Cabinet to the south. The Beam Gauge Walk runs northeast.")
- (WEST TO LX-LATTICE)
- (SOUTH TO LX-LEVER)
- (NE TO LB-GAUGE-WALK)>
-
-<OBJECT LX-CONDOR-PROP (IN LX-CONDOR) (DESC "anchor sleeve")
- (SYNONYM SLEEVE ANCHOR FERRULE) (ADJECTIVE ANCHOR)
- (FLAGS NDESCBIT) (ACTION LX-CONDOR-PROP-F)>
-
-<ROOM LX-LEVER (IN ROOMS) (DESC "Auxiliary Lamp Cabinet") (FLAGS RLANDBIT ONBIT)
- (LDESC "A yellow cabinet holds glass reflectors and a flash gate. The aerial anchor is north, Slate Walk east, the mail capstan west and Spill Roof southwest.")
- (NORTH TO LX-CONDOR)
- (EAST TO LX-RAINRAIL)
- (WEST TO LX-RAINCHECK)
- (SW TO LX-ICECHUTE)>
-
-<OBJECT LX-LEVER-PROP (IN LX-LEVER) (DESC "flash gate")
- (SYNONYM GATE SIGNAL ARM) (ADJECTIVE FLASH)
- (FLAGS NDESCBIT) (ACTION LX-LEVER-PROP-F)>
-
-<ROOM LX-RAINRAIL (IN ROOMS) (DESC "Slate Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water runs toward the lip. A slate tie above the handrail carries an old fracture sewn up with copper wire. The Auxiliary Lamp Cabinet is to the west, with the Roof Service Riser to the south.")
- (WEST TO LX-LEVER)
- (SOUTH TO LX-RISER)>
-
-<OBJECT LX-RAINRAIL-PROP (IN LX-RAINRAIL) (DESC "slate tie")
- (SYNONYM TIE SLATE WIRE) (ADJECTIVE SLATE)
- (FLAGS NDESCBIT) (ACTION LX-RAINRAIL-PROP-F)>
-
-<ROOM LX-RISER (IN ROOMS) (DESC "Roof Service Riser") (FLAGS RLANDBIT ONBIT)
- (LDESC "Chipped paint smells sharp around a service catch. Slate Walk continues north past the rack to the west. The listener's log is east.")
- (NORTH TO LX-RAINRAIL)
- (WEST TO LX-SOAK)
- (EAST TO LX-WITNESSLIST IF LX-RISER-OPEN ELSE "The roof service catch still holds this narrow stair.")>
-
-<OBJECT LX-RISER-PROP (IN LX-RISER) (DESC "service catch")
- (SYNONYM CATCH SERVICE LATCH) (ADJECTIVE SERVICE)
- (FLAGS NDESCBIT) (ACTION LX-RISER-PROP-F)>
-
-<ROOM LX-SOAK (IN ROOMS) (DESC "Top of the Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wet boards between tar sections have grown fuzzy at the ends. An insulation block hangs from a pair of hooks. The Roof Service Riser is to the east, with the Clean Rag Room to the north. The Witness Chair is to the south.")
- (EAST TO LX-RISER)
- (NORTH TO LX-WASH)
- (SOUTH TO LX-LIFTBENCH)>
-
-<OBJECT LX-SOAK-PROP (IN LX-SOAK) (DESC "insulation block")
- (SYNONYM BLOCK INSULATOR WOOD) (ADJECTIVE INSULATION)
- (FLAGS NDESCBIT) (ACTION LX-SOAK-PROP-F)>
-
-;"Holding the record"
-
 <OBJECT LX-SPINE-PROP (IN LX-SPINE) (DESC "file spine")
  (SYNONYM SPINE FILE BINDER) (ADJECTIVE FILE)
  (FLAGS NDESCBIT READBIT) (ACTION LX-SPINE-PROP-F)>
-
-<OBJECT LX-TAGSTAMP-PROP (IN LX-TAGSTAMP) (DESC "report die")
- (SYNONYM DIE STAMP SCALE) (ADJECTIVE REPORT)
- (FLAGS NDESCBIT) (ACTION LX-TAGSTAMP-PROP-F)>
-
-<OBJECT LX-LIFTBENCH-PROP (IN LX-LIFTBENCH) (DESC "folded handrail")
- (SYNONYM HANDRAIL RAIL ARM) (ADJECTIVE FOLDED)
- (FLAGS NDESCBIT) (ACTION LX-LIFTBENCH-PROP-F)>
-
-<OBJECT LX-ROPECROSS-PROP (IN LX-ROPECROSS) (DESC "proof cord")
- (SYNONYM CORD PROOF THREAD) (ADJECTIVE PROOF)
- (FLAGS NDESCBIT) (ACTION LX-ROPECROSS-PROP-F)>
-
-<OBJECT LX-BOXSLOT-PROP (IN LX-BOXSLOT) (DESC "seal box")
- (SYNONYM BOX SEAL CONTAINER) (ADJECTIVE SEAL)
- (FLAGS NDESCBIT) (ACTION LX-BOXSLOT-PROP-F)>
-
-<OBJECT LX-SLAT-PROP (IN LX-SLAT) (DESC "statement card")
- (SYNONYM CARD STATEMENT OATH) (ADJECTIVE STATEMENT)
- (FLAGS NDESCBIT READBIT) (ACTION LX-SLAT-PROP-F)>
-
-<OBJECT LX-COLDWALK-PROP (IN LX-COLDWALK) (DESC "acoustic shield")
- (SYNONYM SHIELD ACOUSTIC LINING) (ADJECTIVE ACOUSTIC)
- (FLAGS NDESCBIT) (ACTION LX-COLDWALK-PROP-F)>
-
-<OBJECT LX-RAINCHECK-PROP (IN LX-RAINCHECK) (DESC "hand capstan")
- (SYNONYM CAPSTAN WINCH CRANK) (ADJECTIVE HAND)
- (FLAGS NDESCBIT) (ACTION LX-RAINCHECK-PROP-F)>
-
-;"Return-line proving bench"
-<OBJECT LB-JOB-BOARD (IN LB-DRIP-STAIR) (DESC "job board")
- (SYNONYM BOARD JOBS INSTRUCTIONS NOTICE) (ADJECTIVE JOB WOODEN)
- (FLAGS NDESCBIT READBIT) (ACTION LB-JOB-BOARD-F)>
-
-<OBJECT LB-PIKE (IN LB-RETURN-BENCH) (DESC "Agnes Pike")
- (SYNONYM PIKE AGNES FITTER WOMAN) (ADJECTIVE AGNES STATION)
- (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
- (INTERACTIONS "TELL:LB-PROVING-CRANK,LB-BROADCAST") (ACTION LB-PIKE-F)>
-<OBJECT LB-PROVING-CRANK (IN LB-RETURN-BENCH) (DESC "spring crank")
- (SYNONYM CRANK TIMER HANDLE) (ADJECTIVE SPRING PROVING)
- (FLAGS NDESCBIT) (INTERACTIONS "TURN") (ACTION LB-PROVING-CRANK-F)>
-
-<OBJECT LB-RETURN-CUTOUT (IN LB-CUTOUT-CUPBOARD) (DESC "wooden cutout lever")
- (SYNONYM LEVER CUTOUT SWITCH CONTACT) (ADJECTIVE WOODEN RETURN TEST)
- (FLAGS NDESCBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-RETURN-CUTOUT-F)>
-
-<OBJECT LB-PROOF-BELLS (IN LB-RECEIVER-HOOD) (DESC "brass test bells")
- (SYNONYM BELLS BELL TERMINALS GONG) (ADJECTIVE BRASS TEST RETURN)
- (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "LISTEN") (ACTION LB-PROOF-BELLS-F)>
-<OBJECT LB-PROOF-STRIP (IN LB-RECEIVER-HOOD) (DESC "paper strip")
- (SYNONYM STRIP PAPER TRACE MARKS RECORD) (ADJECTIVE PAPER PROOF TEST)
- (FLAGS NDESCBIT READBIT) (ACTION LB-PROOF-STRIP-F)>
-
-;"Roof sightlines: one signal lamp and what rain does to it."
-
-<OBJECT LB-LOW-SLOT (IN LB-LOW-SIGHT) (DESC "brass sight slot")
- (SYNONYM SLOT WINDOW SLIT APERTURE) (ADJECTIVE BRASS LOW SIGHT)
- (FLAGS NDESCBIT) (ACTION LB-LOW-SLOT-F)>
 
 <OBJECT LB-FEN (IN LB-WATCH-RECESS) (DESC "Mabel Fen")
  (SYNONYM FEN MABEL WATCHER WOMAN) (ADJECTIVE MABEL ROOF)
@@ -1039,77 +343,9 @@
  (SYNONYM SHEET PAPER REPORT FORM BOX) (ADJECTIVE WATCH PENCIL)
  (FLAGS NDESCBIT READBIT) (ACTION LB-WATCH-SHEET-F)>
 
-<OBJECT LB-SCUPPER (IN LB-SCUPPER-STAGE) (DESC "scupper wheel")
- (SYNONYM WHEEL SCUPPER DRAIN SLUICE GRATE) (ADJECTIVE SCUPPER DRAIN IRON)
- (FLAGS NDESCBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-SCUPPER-F)>
-
-<OBJECT LB-HIGH-FRAME (IN LB-HIGH-SIGHT) (DESC "iron sight frame")
- (SYNONYM FRAME WINDOW SLOT SIGHT) (ADJECTIVE HIGH IRON SIGHT)
- (FLAGS NDESCBIT) (ACTION LB-HIGH-FRAME-F)>
-
-<OBJECT LB-ROOF-HOOD (IN LB-MARKER-LOFT) (DESC "slate lamp hood")
- (SYNONYM HOOD LAMP MASK SHADE SHUTTER) (ADJECTIVE SLATE LAMP ROOF)
- (FLAGS NDESCBIT OPENBIT) (INTERACTIONS "OPEN;CLOSE") (ACTION LB-ROOF-HOOD-F)>
-
 <OBJECT LB-BEAM-GAUGE (IN LB-GAUGE-WALK) (DESC "beam gauge")
  (SYNONYM GAUGE BOARD GRID CHALK SQUARE) (ADJECTIVE BEAM CHALKED)
  (FLAGS NDESCBIT READBIT) (ACTION LB-BEAM-GAUGE-F)>
-
-;"Shore crew fixtures and people."
-
-<OBJECT LB-GEAR-ROSTER (IN LB-OIL-STEPS) (DESC "gear roster")
- (SYNONYM ROSTER LIST ROLL GEAR) (ADJECTIVE WORK GEAR)
- (FLAGS NDESCBIT READBIT) (ACTION LB-GEAR-ROSTER-F)>
-
-<OBJECT LB-COAT-PEG (IN LB-PEG-PORCH) (DESC "short brass peg")
- (SYNONYM PEG HOOK BRACKET) (ADJECTIVE BRASS SHORT LOW)
- (FLAGS NDESCBIT) (ACTION LB-COAT-PEG-F)>
-
-<OBJECT LB-OILSKIN (IN LB-PEG-PORCH) (DESC "yellow oilskin")
- (SYNONYM OILSKIN COAT JACKET CUFF PATCH) (ADJECTIVE YELLOW SALTED SPLIT RAIN)
- (FLAGS TAKEBIT) (SIZE 1)
- (FDESC "A yellow oilskin hangs by its collar on the low peg.")
- (LDESC "A yellow oilskin is here.")
- (INTERACTIONS "SHOW:LB-ELLEN,LB-NOLL;GIVE:LB-ELLEN,LB-NOLL;USE-WITH:LB-SALT-BRUSH")
- (ACTION LB-OILSKIN-F)>
-
-<OBJECT LB-SALT-BRUSH (IN LB-SALT-STORE) (DESC "horsehair brush")
- (SYNONYM BRUSH BRISTLES HORSEHAIR) (ADJECTIVE SALT HORSEHAIR SOFT)
- (FLAGS TAKEBIT TOOLBIT) (SIZE 0)
- (LDESC "A horsehair brush lies beside the salt tray.")
- (INTERACTIONS "USE-ON:LB-OILSKIN")
- (ACTION LB-SALT-BRUSH-F)>
-
-<OBJECT LB-ELLEN (IN LB-SEAM-ROOM) (DESC "Ellen Gill")
- (SYNONYM ELLEN GILL MENDER WOMAN) (ADJECTIVE ELLEN SHORE)
- (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
- (INTERACTIONS "TELL:LB-COAT-TOPIC;SHOW:LB-OILSKIN;GIVE:LB-OILSKIN")
- (ACTION LB-ELLEN-F)>
-
-<OBJECT LB-SEAM-BLOCK (IN LB-SEAM-ROOM) (DESC "seam block")
- (SYNONYM BLOCK WOOD REST ANVIL) (ADJECTIVE SEAM OAK)
- (FLAGS NDESCBIT) (ACTION LB-SEAM-BLOCK-F)>
-
-<OBJECT LB-NOLL (IN LB-ISSUE-LANDING) (DESC "Hugh Noll")
- (SYNONYM NOLL HUGH MESSENGER RUNNER MAN) (ADJECTIVE HUGH SHORE)
- (FLAGS NDESCBIT ACTORBIT ARTICLEBIT)
- (INTERACTIONS "TELL:LB-COAT-TOPIC;SHOW:LB-OILSKIN;GIVE:LB-OILSKIN")
- (ACTION LB-NOLL-F)>
-
-<OBJECT LB-ISSUE-RACK (IN LB-ISSUE-LANDING) (DESC "issue rack")
- (SYNONYM RACK STAND ISSUE) (ADJECTIVE ISSUE WOODEN)
- (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
- (ACTION LB-ISSUE-RACK-F)>
-
-<OBJECT LB-WEATHER-STRAP (IN LB-STORM-BENCH) (DESC "oiled test strap")
- (SYNONYM STRAP SAMPLE LEATHER) (ADJECTIVE OILED TEST WEATHER)
- (FLAGS NDESCBIT) (ACTION LB-WEATHER-STRAP-F)>
-
-;"Storm warehouse fixtures and tools."
-
-<OBJECT LB-SORTING-TALLY (IN LB-SORTING-BAY) (DESC "chalk tally")
- (SYNONYM TALLY CHALK MARK CRATE) (ADJECTIVE CHALK SORTING HIGH)
- (FLAGS NDESCBIT READBIT) (ACTION LB-SORTING-TALLY-F)>
 
 <OBJECT LB-RUNNEL-PROP (IN LB-RUNNEL-LIP) (DESC "white runnel")
  (SYNONYM RUNNEL CHANNEL STREAM WATER MOUTH) (ADJECTIVE WHITE FAST RAIN)
@@ -1121,28 +357,7 @@
  (FLAGS TAKEBIT) (SIZE 2)
  (FDESC "A red stripe on a fat cork board cuts across the pale waterline. This end is still in reach.")
  (LDESC "A cork board with a red stripe is here.")
- (INTERACTIONS "PUT:LB-NEAR-SILL,LB-FAR-SILL;USE-WITH:LB-REACH-HOOK")
  (ACTION LB-DRIFT-BOARD-F)>
-
-<OBJECT LB-REACH-HOOK (IN LB-TOOL-PEG) (DESC "long reach hook")
- (SYNONYM HOOK POLE GAFF STAVE TOOL) (ADJECTIVE LONG REACH WOODEN)
- (FLAGS TAKEBIT TOOLBIT) (SIZE 1)
- (FDESC "A reach hook hangs on the nail.") (LDESC "A long reach hook lies here.")
- (INTERACTIONS "USE-ON:LB-DRIFT-BOARD") (ACTION LB-REACH-HOOK-F)>
-
-<OBJECT LB-NEAR-SILL (IN LB-NEAR-SOCKET) (DESC "near socket")
- (SYNONYM SOCKET SILL GAP CUT GROOVE) (ADJECTIVE NEAR RED STONE CROSSING)
- (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
- (INTERACTIONS "PUT:LB-DRIFT-BOARD") (ACTION LB-SILL-F)>
-
-<OBJECT LB-STAIR-RAIL (IN LB-STORE-STAIRS) (DESC "store stair rail")
- (SYNONYM RAIL RAILING HANDSPAN) (ADJECTIVE STAIR STORE CARVED)
- (FLAGS NDESCBIT) (ACTION LB-STAIR-RAIL-F)>
-
-<OBJECT LB-FAR-SILL (IN LB-FAR-SOCKET) (DESC "far socket")
- (SYNONYM SOCKET SILL GAP CUT GROOVE) (ADJECTIVE FAR RED STONE CROSSING)
- (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
- (INTERACTIONS "PUT:LB-DRIFT-BOARD") (ACTION LB-SILL-F)>
 
 <OBJECT LB-DRAIN-STRAINER (IN LB-STRAINER-LANDING) (DESC "hinged strainer")
  (SYNONYM STRAINER GRATING GRILLE BARS WEIGHT) (ADJECTIVE HINGED IRON DRAIN)
@@ -1153,7 +368,6 @@
  (SYNONYM SEINE NET ROLL KNOT) (ADJECTIVE ROLLED HEAVY SALTED)
  (FLAGS NDESCBIT) (ACTION LB-SEINE-ROLL-F)>
 
-;"The cup that belongs to neither column in the casebook."
 <OBJECT LB-BLUE-CUP (IN LB-KITCHEN) (DESC "blue cup")
  (SYNONYM CUP MUG CHINA HANDLE) (ADJECTIVE BLUE CHIPPED TEA)
  (FLAGS TAKEBIT) (SIZE 0)
@@ -1163,59 +377,3 @@
  (SYNONYM LEDGE SHELF REST) (ADJECTIVE FELT FELT-LINED STUDIO)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT SEARCHBIT) (CAPACITY 8)
  (INTERACTIONS "PUT:LB-BLUE-CUP") (ACTION LB-STUDIO-LEDGE-F)>
-
-;"Relief rooms. The family's name strip is a separate piece of cloth."
-<OBJECT LB-BESS (IN LB-EXCHANGE) (DESC "Bess Dunn")
- (SYNONYM BESS DUNN SEAMSTRESS WOMAN) (ADJECTIVE BESS)
- (FLAGS ACTORBIT ARTICLEBIT NDESCBIT) (ACTION LB-BESS-F)>
-<OBJECT LB-LEN (IN LB-BOAT-ROOM) (DESC "Len Sayer")
- (SYNONYM LEN SAYER CARRIER BOATMAN MAN) (ADJECTIVE LEN)
- (FLAGS ACTORBIT ARTICLEBIT NDESCBIT) (ACTION LB-LEN-F)>
-<OBJECT LB-PACKING-LESSON (IN LB-EXCHANGE) (DESC "packing lesson")
- (SYNONYM LESSON INSTRUCTIONS TICKET SIGN) (ADJECTIVE PACKING)
- (FLAGS READBIT NDESCBIT) (ACTION LB-PACKING-LESSON-F)>
-
-<OBJECT LB-RELIEF-SHELF (IN LB-PARCEL-STORE) (DESC "low shelf")
- (SYNONYM SHELF RACK) (ADJECTIVE LOW WOODEN) (CAPACITY 15)
- (FLAGS CONTBIT OPENBIT SURFACEBIT) (DESCFCN LB-RELIEF-SHELF-F) (ACTION LB-RELIEF-SHELF-F)>
-<OBJECT LB-WOOL-PARCEL (IN LB-RELIEF-SHELF) (DESC "wool parcel")
- (SYNONYM PARCEL BUNDLE BLANKET WOOL) (ADJECTIVE WOOL)
- (SIZE 2) (CAPACITY 4)
- (FLAGS TAKEBIT CONTBIT OPENBIT SEARCHBIT) (ACTION LB-WOOL-PARCEL-F)>
-<OBJECT LB-NAME-STRIP (IN LB-WOOL-PARCEL) (DESC "embroidered strip")
- (SYNONYM STRIP LABEL EMBROIDERY CLOTH) (ADJECTIVE RED EMBROIDERED)
- (SIZE 0) (FLAGS TAKEBIT READBIT) (ACTION LB-NAME-STRIP-F)>
-<OBJECT LB-LOAD-SLING (IN LB-BOAT-ROOM) (DESC "carrying sling")
- (SYNONYM SLING STRAP NET) (ADJECTIVE CARRYING)
- (CAPACITY 6) (FLAGS CONTBIT OPENBIT SURFACEBIT)
- (DESCFCN LB-LOAD-SLING-F) (ACTION LB-LOAD-SLING-F)>
-<OBJECT LB-RELIEF-BASIN (IN LB-BOILER-WALK) (DESC "copper basin")
- (SYNONYM BASIN COPPER BOWL) (ADJECTIVE COPPER)
- (FLAGS NDESCBIT) (ACTION LB-RELIEF-BASIN-F)>
-<OBJECT LB-RELIEF-HATCH (IN LB-LOFT-HATCH) (DESC "standing hatch")
- (SYNONYM HATCH DOOR TRAPDOOR) (ADJECTIVE STANDING)
- (FLAGS NDESCBIT) (ACTION LB-RELIEF-HATCH-F)>
-
-<OBJECT LB-FELT-FOOTPRINTS (IN LB-FELT-LANE) (DESC "felt footprints")
- (SYNONYM FOOTPRINTS TRACKS FELT OFFCUTS) (FLAGS NDESCBIT PLURALBIT)
- (ACTION LB-FELT-FOOTPRINTS-F)>
-<OBJECT LB-DRYING-SAUCERS (IN LB-DRYING-GALLERY) (DESC "saucers")
- (SYNONYM SAUCERS DISHES CRESTS CHINA) (FLAGS NDESCBIT PLURALBIT)
- (ACTION LB-DRYING-SAUCERS-F)>
-<OBJECT LB-LOW-DOOR (IN LB-SIDE-ENTRY) (DESC "low door")
- (SYNONYM DOOR LATCH DOORWAY) (ADJECTIVE LOW)
- (FLAGS NDESCBIT) (ACTION LB-LOW-DOOR-F)>
-<OBJECT LB-MEASUREMENTS (IN LB-ATTIC-TURN) (DESC "pencil marks")
- (SYNONYM MARKS MEASUREMENTS STRIP MEASURES) (ADJECTIVE PENCIL) (FLAGS NDESCBIT READBIT)
- (ACTION LB-MEASUREMENTS-F)>
-<OBJECT LB-WASHER-WALL (IN LB-WASHER-STEPS) (DESC "shoulder patch")
- (SYNONYM SHOULDER WALL BRICK) (FLAGS NDESCBIT)
- (ACTION LB-WASHER-WALL-F)>
-<OBJECT LB-STRETCHER (IN LB-SLING-FLOOR) (DESC "stretcher")
- (SYNONYM STRETCHER LITTER CANVAS) (FLAGS NDESCBIT)
- (ACTION LB-STRETCHER-F)>
-
-
-<OBJECT LX-BOATHOOK-RACK (IN LX-BOATHOOK) (DESC "boat-hook rack")
- (SYNONYM RACK UPRIGHT SHELF LASHING ROPE) (ADJECTIVE BOAT-HOOK)
- (FLAGS NDESCBIT) (ACTION LX-BOATHOOK-RACK-F)>
