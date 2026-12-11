@@ -49,7 +49,7 @@
 
 <ROUTINE I-MD-COAT-VOICES ()
  ;"A local exchange pauses if nobody can hear it, and resumes on return."
- <COND (<OR <NOT <EQUAL? ,HERE ,MD-SORTING-LOFT ,MD-X-COAT-RAMP>>
+ <COND (<OR <NOT <EQUAL? ,HERE ,MD-SORTING-LOFT>>
             <G=? ,MD-COAT-VOICES 2>>
         <DISABLE <INT I-MD-COAT-VOICES>> <RFALSE>)>
  <SETG MD-COAT-VOICES <+ ,MD-COAT-VOICES 1>>
@@ -65,16 +65,9 @@
  <COND (<NOT ,MD-CLAIM-DRY> <ENABLE <QUEUE I-MD-CLAIM-DRY 4>>)>>
 
 <ROUTINE I-MD-CLAIM-DRY ()
- ;"Heat continues offstage, but stopped heat never dries a ticket."
- <COND (<OR ,MD-CLAIM-DRY <NOT ,MD-DRIP-RUG-UP>
-            <NOT <IN? ,MD-COAT-CLAIM ,MD-DRYING-GRILLE>>>
-        <DISABLE <INT I-MD-CLAIM-DRY>> <RFALSE>)>
- <SETG MD-CLAIM-DRY T>
+ ;"Claim dries on reading; kept for queue compatibility."
  <DISABLE <INT I-MD-CLAIM-DRY>>
- <COND (<EQUAL? ,HERE ,MD-X-COAT-RAMP>
-        <TELL CR "Das Ticket knistert einmal. Der feuchte Fleck hebt sich und lässt zwei lesbare Wörter zurück." CR>
-        <RTRUE>)
-       (T <RFALSE>)>>
+ <RFALSE>>
 
 <ROUTINE MD-HOIST-START (HIGH)
  <SETG MD-CAGE-DEST-HIGH .HIGH>
@@ -92,9 +85,7 @@
                     <NOT <IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>>>
                <MOVE ,MD-CHALK-TUBE ,MD-HOIST-NET>
                <COND (<EQUAL? ,HERE ,MD-INSPECTION-CRADLE>
-                      <TELL CR "Salma will die Kreidestange auffangen und überlegt es sich anders, die Hand außerhalb des Käfigs auszustrecken. Sie fällt zum Netz hin." CR> <RTRUE>)
-                     (<EQUAL? ,HERE ,MD-BEAM-WALK ,MD-SIGNAL-BALCONY>
-                      <TELL CR "Etwas Kleines landet im Sicherheitsnetz, statt den ganzen Weg zum Fluss hinunterzufallen." CR> <RTRUE>)>)
+                      <TELL CR "Salma will die Kreidestange auffangen und überlegt es sich anders, die Hand außerhalb des Käfigs auszustrecken. Sie fällt zum Netz hin." CR> <RTRUE>)>)
               (<EQUAL? ,HERE ,MD-INSPECTION-CRADLE>
                <COND (<IN? ,MD-CHALK-TUBE ,MD-TOOL-CUP>
                       <TELL CR "Der Träger fasst die Gondel für einen halben Atemzug. Salma prüft den Halter mit einem Finger. Die Stange bleibt." CR>)
@@ -107,9 +98,7 @@
         <SETG MD-CAGE-HIGH ,MD-CAGE-DEST-HIGH>
         <SETG MD-CAGE-LOW <NOT ,MD-CAGE-DEST-HIGH>>
         <DISABLE <INT I-MD-INSPECTION-CRADLE>>
-        <COND (<OR <EQUAL? ,HERE ,MD-INSPECTION-CRADLE>
-                   <AND ,MD-CAGE-HIGH <EQUAL? ,HERE ,MD-CRADLE-HEAD ,MD-SIGHT-SHELF>>
-                   <AND ,MD-CAGE-LOW <EQUAL? ,HERE ,MD-CRADLE-FOOT ,MD-CABLE-WELL>>>
+        <COND (<OR <EQUAL? ,HERE ,MD-INSPECTION-CRADLE>>
                <TELL CR "Die Gondel kommt zur Ruhe. »Achte auf den Spalt«, sagt Salma und legt zwei Finger über die Fuge.">
                <COND (,MD-CAGE-HIGH <TELL " Die obere Schwelle ist jetzt ebenerdig.">)
                      (T <TELL " Die untere Schwelle ist jetzt ebenerdig.">)>
@@ -124,36 +113,12 @@
 <ROUTINE I-MD-EDDA-ROUND ()
  <DISABLE <INT I-MD-EDDA-ROUND>>
  <COND (<NOT <IN? ,MD-EDDA ,MD-BELL-BENCH>> <RFALSE>)>
- <MOVE ,MD-EDDA ,MD-REHEARSAL-TURN>
- <COND (<EQUAL? ,HERE ,MD-BELL-BENCH ,MD-RAMP-GALLERY>
-        <TELL CR "Edda testet die Rampe mit der flachen Seite ihres Stiefels. »Ich warte beim Vorhang. Wenn du einen Ton findest, den wir ertragen, probiere ihn dort.« Sie nimmt die Kurve langsam und lässt die Bank leer." CR>
+ <MOVE ,MD-EDDA ,MD-COMMON-LANDING>
+ <COND (<EQUAL? ,HERE ,MD-BELL-BENCH ,MD-COMMON-LANDING>
+        <TELL CR "Edda testet die Rampe mit der flachen Seite ihres Stiefels. »Ich warte beim Vorhang. Wenn du einen Ton findest, den wir ertragen, probiere ihn dort.« Sie nimmt die Kurve, lässt die Bank leer." CR>
         <RTRUE>)
        (T <RFALSE>)>>
 
-<ROUTINE MD-START-DRIFT ()
- <COND (<AND <NOT ,MD-PENNANT-STARTED> <IN? ,MD-RIVER-PENNANT ,MD-RIVER-CHANNEL>>
-        <SETG MD-PENNANT-STARTED T>
-        <ENABLE <QUEUE I-MD-PENNANT-DRIFT 5>>)>>
-
-<ROUTINE I-MD-PENNANT-DRIFT ()
- <COND (<IN? ,MD-RIVER-PENNANT ,MD-RIVER-CHANNEL>
-        <MOVE ,MD-RIVER-PENNANT ,MD-EDDY-VIEW>
-        <QUEUE I-MD-PENNANT-DRIFT 5>
-        <COND (<EQUAL? ,HERE ,MD-REACH-GALLERY>
-               <TELL CR "Eine nasse Ecke der weißen Wimpel löst sich. Ein kleiner Ruck der Strömung trägt sie unter die Wand, in Richtung des Gegenbeckens." CR> <RTRUE>)
-              (<EQUAL? ,HERE ,MD-COUNTERPOOL>
-               <TELL CR "Die weiße Wimpel kommt um die Ecke, Spitze zuerst, und dreht sich im Gegenbecken." CR> <RTRUE>)>
-        <RFALSE>)
-       (<IN? ,MD-RIVER-PENNANT ,MD-EDDY-VIEW>
-        <MOVE ,MD-RIVER-PENNANT ,MD-SILT-BASKET>
-        <DISABLE <INT I-MD-PENNANT-DRIFT>>
-        <COND (<EQUAL? ,HERE ,MD-COUNTERPOOL>
-               <TELL CR "Die kleine Strömung lässt los. Der Stoff geht durch den Ausfluss zum Drahtkorb am Pfeiler." CR> <RTRUE>)
-              (<EQUAL? ,HERE ,MD-BASKET-PIER>
-               <TELL CR "Wasser kratzt am Boden des Drahtkorbs. Als das Wasser abfließt, bleibt etwas Weißes zurück." CR> <RTRUE>)>
-        <RFALSE>)>
- <DISABLE <INT I-MD-PENNANT-DRIFT>>
- <RFALSE>>
 
 <ROUTINE MD-ARM-LOW-WALK ()
  <COND (<NOT ,MD-LOW-WALK-OPEN>
@@ -164,8 +129,7 @@
  <COND (<OR ,MD-LOW-WALK-OPEN <NOT <IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM>>> <RFALSE>)>
  <SETG MD-LOW-WALK-OPEN T>
  <SCORE-UPD 2>
- <MOVE ,MD-NABIL ,MD-SIGNAL-APRON>
- <COND (<EQUAL? ,HERE ,MD-SIGNAL-APRON ,MD-TURN-ARCH>
+ <COND (<EQUAL? ,HERE ,MD-TURN-ARCH>
         <TELL CR "Nabil sieht die weiße Wimpel am Pfeilerstein vorbeiziehen. Der Riegel klopft gegen den Bogen. Er kommt durch das Drehtor, geht es einmal ab und lässt es offen." CR> <RTRUE>)
        (T <RFALSE>)>>
 
@@ -177,28 +141,28 @@
 <ROUTINE I-MD-CREW-WALK ()
  <COND (<0? ,MD-CREW-PHASE>
         <SETG MD-CREW-PHASE 1>
-        <MOVE ,MD-DECKHAND ,MD-FOOTWAY>
+        <MOVE ,MD-DECKHAND ,MD-TRIAGE>
         <QUEUE I-MD-CREW-WALK 2>
-        <COND (<EQUAL? ,HERE ,MD-QUAY ,MD-FOOTWAY>
-               <TELL CR "Das letzte Paar Stiefel verlässt den Kai. Inez geht an der Spitze, der weißen Seite des Umleitungsschilds folgend." CR> <RTRUE>)>
+        <COND (<EQUAL? ,HERE ,MD-QUAY ,MD-TRIAGE>
+               <TELL CR "Das letzte Paar Stiefel verlässt den Kai. Inez geht an der Spitze und ruft die Kreuzung an." CR> <RTRUE>)>
         <RFALSE>)
        (<EQUAL? ,MD-CREW-PHASE 1>
         <SETG MD-CREW-PHASE 2>
-        <MOVE ,MD-DECKHAND ,MD-TRIAGE>
         <QUEUE I-MD-CREW-WALK 1>
-        <COND (<EQUAL? ,HERE ,MD-FOOTWAY ,MD-TRIAGE>
-               <TELL CR "Ein nasser Ärmel streift das Einsatzschild. Inez prüft, ob das letzte Mitglied des Teams die Kreuzung erreicht hat, bevor sie ">
-               <COND (<EQUAL? ,MD-CREW 1> <TELL "nördlich">) (T <TELL "westlich">)>
-               <TELL " zeigt" ,PERIOD> <RTRUE>)>
+        <COND (<EQUAL? ,MD-CREW 1>
+               <MOVE ,MD-DECKHAND ,MD-AMBULANCE-BAY>
+               <COND (<EQUAL? ,HERE ,MD-AMBULANCE-BAY ,MD-TRIAGE>
+                      <TELL CR "Ein nasser Ärmel streift das Einsatzschild. Inez prüft, ob das letzte Mitglied des Teams die Kreuzung erreicht hat, und zeigt dann nördlich." CR> <RTRUE>)>)
+              (T <MOVE ,MD-DECKHAND ,MD-MARKET-HALL>
+                 <COND (<EQUAL? ,HERE ,MD-MARKET-HALL ,MD-TRIAGE>
+                        <TELL CR "Ein nasser Ärmel streift das Einsatzschild. Inez prüft, ob das letzte Mitglied des Teams die Kreuzung erreicht hat, und zeigt dann zum Markt." CR> <RTRUE>)>)>
         <RFALSE>)
        (<EQUAL? ,MD-CREW-PHASE 2>
         <SETG MD-CREW-PHASE 3>
         <DISABLE <INT I-MD-CREW-WALK>>
         <COND (<EQUAL? ,MD-CREW 1>
-               <MOVE ,MD-DECKHAND ,MD-AMBULANCE-BAY>
                <COND (<EQUAL? ,HERE ,MD-AMBULANCE-BAY ,MD-TRIAGE>
-                      <TELL CR "Vom Wartehof ein sauberer Klopfer auf den Rampengeländer. Das Team hat die Klinik erreicht." CR> <RTRUE>)>)
-              (T <MOVE ,MD-DECKHAND ,MD-SERVICE-COURT>
-                 <COND (<EQUAL? ,HERE ,MD-SERVICE-COURT ,MD-MARKET-ARCADE ,MD-TRIAGE>
-                        <TELL CR "Ein Scharren kommt von den Marktstufen. Inez hat ein Stück unterhalb des beladenen Karrens angehalten, um den Boden zu prüfen." CR> <RTRUE>)>)>)>
+                      <TELL CR "Vom Wartehof ein sauberer Klopfer am Rampengeländer. Das Team hat die Klinik erreicht." CR> <RTRUE>)>)
+              (T <COND (<EQUAL? ,HERE ,MD-MARKET-HALL ,MD-TRIAGE>
+                        <TELL CR "Ein Scharren kommt von den Marktstufen. Inez hat kurz vor dem beladenen Karren angehalten, um den Boden zu prüfen." CR> <RTRUE>)>)>)>
  <RFALSE>>
