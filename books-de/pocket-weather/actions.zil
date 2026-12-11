@@ -825,7 +825,7 @@
         <CHOICE "pw.7.1.action" "Den hohen Laden öffnen" "öffne hohen laden" ,CHOICE-EXPERIMENT 86>
         <CHOICE "pw.7.1.south" "Weiter: Dampfwaage" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>>
 
-<ROUTINE SUGGEST-ACTIONS () <PW-ROUNDS-CHOICES>>
+<ROUTINE SUGGEST-ACTIONS () <PW-MAIN-CHOICES> <PW-ROUNDS-CHOICES>>
 
 ;"Book state."
 
