@@ -716,222 +716,33 @@
         <CHOICE "bwd.nails.inspect" "Die Flutmarkierungen untersuchen" "untersuche flutmarkierungen" ,CHOICE-INVESTIGATE 84>
         <CHOICE "bwd.nails.test" "Die Flutmarkierungen ertasten" "berühre flutmarkierungen" ,CHOICE-INTERACT 95>
         <CHOICE "bwd.nails.west" "Gehe nach Westen zur Scharniermündung" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.nails.north" "Gehe nach Norden zum Schleusensims" "norden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.nails.east" "Gehe nach Osten zur Drahtbank" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-SLUICE>
-        <CHOICE "bwd.sluice.inspect" "Die Schleusenanzeige untersuchen" "untersuche schleusenanzeige" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.sluice.test" "Den Wasserstand ertasten" "berühre schleusenanzeige" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.sluice.south" "Gehe nach Süden zur Nagelflur" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.sluice.east" "Gehe nach Osten zur Messnische" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.sluice.west" "Gehe nach Westen zum Einlasstresen" "westen" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-COUNTER>
-        <CHOICE "bwd.counter.inspect" "Den Einlasstresen untersuchen" "untersuche einlasstresen" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.counter.test" "Die trockene Kante des Tresens ertasten" "berühre einlasstresen" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.counter.east" "Gehe nach Osten zum Schleusensims" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.counter.south" "Gehe nach Süden zur Ablaufgrube" "süden" ,CHOICE-RETURN 66>)
+        <CHOICE "bwd.nails.north" "Gehe nach Norden zum Windrotor" "norden" ,CHOICE-RETURN 66>)
        (<EQUAL? ,HERE ,BWD-DRAIN>
         <CHOICE "bwd.drain.inspect" "Die Kolbenpumpe untersuchen" "untersuche kolbenpumpe" ,CHOICE-INVESTIGATE 84>
-        <COND (<NOT ,BWD-DRAIN-LOW> <CHOICE "bwd.drain.test" "Die Ablaufpumpe betätigen" "drücke kolbenpumpe" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.drain.up" "Gehe nach oben zur Scharniermündung" "oben" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.drain.north" "Gehe nach Norden zum Einlasstresen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-BENCH>
-        <CHOICE "bwd.bench.inspect" "Die Drahtbank untersuchen" "untersuche drahtbank" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.bench.test" "Ertaste, wo der Draht verlief" "berühre drahtbank" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.bench.west" "Gehe nach Westen zur Nagelflur" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.bench.north" "Gehe nach Norden zur Messnische" "norden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.bench.east" "Gehe nach Osten zum Rohrblattschrank" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-MEASURE>
-        <CHOICE "bwd.measure.inspect" "Den Tiefenpflock untersuchen" "untersuche tiefenpflock" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.measure.test" "Den Verschleiß des Tiefenpflocks ertasten" "berühre tiefenpflock" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.measure.west" "Gehe nach Westen zum Schleusensims" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.measure.south" "Gehe nach Süden zur Drahtbank" "süden" ,CHOICE-RETURN 66>
-        <COND (,BWD-DRAIN-LOW <CHOICE "bwd.measure.north" "Gehe nach Norden zum Lumpengitter" "norden" ,CHOICE-RETURN 66>)>)
-       (<EQUAL? ,HERE ,BWD-CABINET>
-        <CHOICE "bwd.cabinet.inspect" "Den Rohrblattschrank untersuchen" "untersuche rohrblattschrank" ,CHOICE-INVESTIGATE 84>
-        <COND (<NOT <FSET? ,BWD-CABINET-PROP ,OPENBIT>> <CHOICE "bwd.cabinet.test" "Den Federriegel öffnen" "öffne rohrblattschrank" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.cabinet.west" "Gehe nach Westen zur Drahtbank" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.cabinet.north" "Gehe nach Norden zum Druckanzeiger" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-TELLTALE>
-        <CHOICE "bwd.telltale.inspect" "Den Druckstreifen untersuchen" "untersuche druckstreifen" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.telltale.test" "Nach der alten Warnung lauschen" "lausche druckstreifen" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.telltale.south" "Gehe nach Süden zum Rohrblattschrank" "süden" ,CHOICE-RETURN 66>
-        <COND (,BWD-DRAIN-LOW <CHOICE "bwd.telltale.west" "Gehe nach Westen zum Lumpengitter" "westen" ,CHOICE-RETURN 66>)>
-        <CHOICE "bwd.telltale.north" "Gehe nach Norden zum Windrotor" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-RAG>
-        <CHOICE "bwd.rag.inspect" "Das Lumpengitter untersuchen" "untersuche lumpengitter" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.rag.test" "Versuche, das Gitter freizumachen" "ziehe lumpengitter" ,CHOICE-INTERACT 95>
-        <COND (,BWD-DRAIN-LOW <CHOICE "bwd.rag.south" "Gehe nach Süden zur Messnische" "süden" ,CHOICE-RETURN 66>)>
-        <COND (,BWD-DRAIN-LOW <CHOICE "bwd.rag.east" "Gehe nach Osten zum Druckanzeiger" "osten" ,CHOICE-RETURN 66>)>
-        <CHOICE "bwd.rag.north" "Gehe nach Norden zur Windstillen Ausbuchtung" "norden" ,CHOICE-RETURN 66>)
+        <CHOICE "bwd.drain.test" "Die Ablaufpumpe betätigen" "drücke kolbenpumpe" ,CHOICE-PROGRESS 95>
+        <CHOICE "bwd.drain.up" "Gehe nach oben zur Scharniermündung" "oben" ,CHOICE-RETURN 66>)
        (<EQUAL? ,HERE ,BWD-ROTOR>
         <CHOICE "bwd.rotor.inspect" "Den Windrotor untersuchen" "untersuche windrotor" ,CHOICE-INVESTIGATE 84>
-        <COND (<IN? ,BWD-REED ,WINNER> <CHOICE "bwd.rotor.test" "Das Rohrblatt in den Windrotor einsetzen" "setze keramisches rohrblatt in windrotor ein" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.rotor.south" "Gehe nach Süden zum Druckanzeiger" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.rotor.west" "Gehe nach Westen zur Windstillen Ausbuchtung" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.rotor.north" "Gehe nach Norden zum Linienausguck" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-WIND>
-        <CHOICE "bwd.wind.inspect" "Den Papierwindsack untersuchen" "untersuche papierwindsack" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.wind.test" "Neben dem Windsack lauschen" "lausche papierwindsack" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.wind.south" "Gehe nach Süden zum Lumpengitter" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.wind.east" "Gehe nach Osten zum Windrotor" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-LOOKOUT>
-        <CHOICE "bwd.lookout.inspect" "Die Schutzkurbel untersuchen" "untersuche schutzkurbel" ,CHOICE-INVESTIGATE 84>
-        <COND (<AND <NOT ,BWD-RIDGE-SENT> ,BWD-DRAIN-LOW <IN? ,BWD-REED ,BWD-ROTOR-PROP>> <CHOICE "bwd.lookout.test" "Die Warnung den Kamm hinunterschicken" "drehe schutzkurbel" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.lookout.south" "Gehe nach Süden zum Windrotor" "süden" ,CHOICE-RETURN 66>)
+        <CHOICE "bwd.rotor.south" "Gehe nach Süden zur Nagelflur" "süden" ,CHOICE-RETURN 66>)
        (<EQUAL? ,HERE ,BWD-CHALK>
         <CHOICE "bwd.chalk.inspect" "Die Kreidetafel untersuchen" "untersuche kreidetafel" ,CHOICE-INVESTIGATE 84>
         <CHOICE "bwd.chalk.test" "Die Kreidetafel lesen" "lies kreidetafel" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.chalk.west" "Gehe nach Westen zur Wärmebank" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.chalk.north" "Gehe nach Norden zum Bettenkorb" "norden" ,CHOICE-RETURN 66>
+        <CHOICE "bwd.chalk.north" "Gehe nach Norden zur Bettenregistratur" "norden" ,CHOICE-RETURN 66>
         <CHOICE "bwd.chalk.east" "Gehe nach Osten zum Dorf" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-WARM>
-        <CHOICE "bwd.warm.inspect" "Den Wärmstein untersuchen" "examine stone warmer" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.warm.test" "Die Hände wärmen" "touch stone warmer" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.warm.east" "Nach Osten zum Kreidehof gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.warm.north" "Nach Norden zu den Brotstufen gehen" "norden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.warm.west" "Nach Westen zur Vogelkolonie gehen" "westen" ,CHOICE-RETURN 66>)
        (<EQUAL? ,HERE ,BWD-TALLY>
-        <CHOICE "bwd.tally.inspect" "Die Bettenregistratur untersuchen" "examine bedding tally" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.tally.test" "Die Haushaltsbettenregistratur lesen" "read bedding tally" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.tally.south" "Nach Süden zum Kreidehof gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.tally.east" "Nach Osten zum Bettenkorb gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.tally.west" "Nach Westen zu den Brotstufen gehen" "westen" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-SLEEP>
-        <CHOICE "bwd.sleep.inspect" "Den Bettenkorb untersuchen" "examine bedding basket" ,CHOICE-INVESTIGATE 84>
-        <COND (<AND <NOT ,BWD-MATCHED> <IN? ,BWD-TAG ,WINNER>> <CHOICE "bwd.sleep.test" "Das Etikett dem Bettenkorb zuordnen" "fit red bird tag in bedding basket" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.sleep.west" "Nach Westen zur Bettenregistratur gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.sleep.north" "Nach Norden zum Kindersims gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-SILL>
-        <CHOICE "bwd.sill.inspect" "Das Messband untersuchen" "examine measuring ribbon" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.sill.test" "Den Knoten am Messband ertasten" "touch measuring ribbon" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.sill.south" "Nach Süden zum Bettenkorb gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.sill.sw" "Die Stufen hinunter zum Spielhof gehen" "unten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-BREAD>
-        <CHOICE "bwd.bread.inspect" "Die Brotklammer untersuchen" "examine bread clamp" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.bread.test" "Die einhändige Brotklammer ausprobieren" "push bread clamp" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.bread.south" "Nach Süden zur Wärmebank gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.bread.east" "Nach Osten zur Bettenregistratur gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.bread.north" "Nach Norden zum Warteschlangen-Unterstand gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-ROOK>
-        <CHOICE "bwd.rook.inspect" "Die Nestschnur untersuchen" "examine nest cord" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.rook.test" "Prüfen, wie die Nestschnur befestigt ist" "pull nest cord" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.rook.east" "Nach Osten zur Wärmebank gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.rook.north" "Nach Norden zur Regenschürze gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-APRON>
-        <CHOICE "bwd.apron.inspect" "Die Schürzenkette untersuchen" "examine apron chain" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.apron.test" "Jenseits des Regens lauschen" "listen to apron chain" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.apron.south" "Nach Süden zur Vogelkolonie gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.apron.east" "Nach Osten zum Warteschlangen-Unterstand gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.apron.north" "Nach Norden zum Flussfenster gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-QUEUE>
-        <CHOICE "bwd.queue.inspect" "Das Warteschlangengeländer untersuchen" "examine queue rail" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.queue.test" "Den kindergroßen Griff ertasten" "touch queue rail" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.queue.south" "Nach Süden zu den Brotstufen gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.queue.west" "Nach Westen zur Regenschürze gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.queue.east" "Nach Osten zur Flickkapelle gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.queue.north" "Nach Norden zum Spielhof gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-CHAPEL>
-        <CHOICE "bwd.chapel.inspect" "Die Flicknadel untersuchen" "examine mending needle" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.chapel.test" "Den Griff der Flicknadel berühren" "touch mending needle" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.chapel.west" "Nach Westen zum Warteschlangen-Unterstand gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.chapel.north" "Nach Norden zum Quilttisch gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-QUILT>
-        <CHOICE "bwd.quilt.inspect" "Den Quiltrahmen untersuchen" "examine quilt frame" ,CHOICE-INVESTIGATE 84>
-        <COND (<AND ,BWD-MATCHED <NOT ,BWD-WRAPPED>> <CHOICE "bwd.quilt.test" "Die Decken zusammenfalten" "pull quilt frame" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.quilt.south" "Nach Süden zur Flickkapelle gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.quilt.west" "Nach Westen zum Spielhof gehen" "westen" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-PLAY>
-        <CHOICE "bwd.play.inspect" "Die Hüpfkästchenlinie untersuchen" "examine hopscotch line" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.play.test" "Die Kreide am hinzugefügten Feld berühren" "touch hopscotch line" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.play.ne" "Die Stufen zum Kindersims hochsteigen" "oben" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.play.south" "Nach Süden zum Warteschlangen-Unterstand gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.play.east" "Nach Osten zum Quilttisch gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.play.west" "Nach Westen zum Flussfenster gehen" "westen" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-RIVER>
-        <CHOICE "bwd.river.inspect" "Den Mannschaftshaken untersuchen" "examine crew hook" ,CHOICE-INVESTIGATE 84>
-        <COND (<AND ,BWD-WRAPPED <NOT ,BWD-BEDDING-SENT>> <CHOICE "bwd.river.test" "Die Träger in Sicherheit rufen" "pull crew hook" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.river.south" "Nach Süden zur Regenschürze gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.river.east" "Nach Osten zum Spielhof gehen" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-WAKE>
-        <CHOICE "bwd.wake.inspect" "Das Wachweg-Geländer untersuchen" "examine wake handrail" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.wake.test" "Sich am Geländer festhalten" "touch wake handrail" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.wake.north" "Nach Norden zur Linsentreppe gehen" "norden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.wake.east" "Nach Osten zur Vorratswiege gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.wake.down" "Hinunter zur Klangangalerie gehen" "unten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-LENS>
-        <CHOICE "bwd.lens.inspect" "Das Glasauge untersuchen" "examine glass eye" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.lens.test" "Der kleinen Uhr lauschen" "listen to glass eye" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.lens.south" "Nach Süden zum Wachweg gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.lens.north" "Nach Norden zur Tintenlosen Halle gehen" "norden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.lens.east" "Nach Osten zur Druckwarteschlange gehen" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-CHEST>
-        <CHOICE "bwd.chest.inspect" "Die Papierhülle untersuchen" "examine paper sleeve" ,CHOICE-INVESTIGATE 84>
-        <COND (<NOT <FSET? ,BWD-CHEST-PROP ,OPENBIT>> <CHOICE "bwd.chest.test" "Die Hülle an ihrer Naht öffnen" "open paper sleeve" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.chest.west" "Nach Westen zum Wachweg gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.chest.north" "Nach Norden zur Druckwarteschlange gehen" "norden" ,CHOICE-RETURN 66>)
+        <CHOICE "bwd.tally.inspect" "Die Bettenregistratur untersuchen" "untersuche bettenregistratur" ,CHOICE-INVESTIGATE 84>
+        <CHOICE "bwd.tally.test" "Die Haushaltsbettenregistratur lesen" "lies bettenregistratur" ,CHOICE-INTERACT 95>
+        <CHOICE "bwd.tally.south" "Gehe nach Süden zum Kreidehof" "süden" ,CHOICE-RETURN 66>)
        (<EQUAL? ,HERE ,BWD-HALL>
-        <CHOICE "bwd.hall.inspect" "Das Drucklineal untersuchen" "examine pressure ruler" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.hall.test" "Die Eindrücke auf dem Lineal ertasten" "touch pressure ruler" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.hall.south" "Nach Süden zur Linsentreppe gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.hall.east" "Nach Osten zum Horchstand gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.hall.north" "Nach Norden zur Verwahrschublade gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-PRINT>
-        <CHOICE "bwd.print.inspect" "Das Druckgestell untersuchen" "examine printing rack" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.print.test" "Sehen, was eine leere Klammer bewirkt" "push printing rack" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.print.west" "Nach Westen zur Linsentreppe gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.print.south" "Nach Süden zur Vorratswiege gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.print.north" "Nach Norden zum Horchstand gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-WHISPER>
-        <CHOICE "bwd.whisper.inspect" "Das kupferne Hörrohr untersuchen" "examine copper ear trumpet" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.whisper.test" "Durch das gebogene Horn lauschen" "listen to copper ear trumpet" ,CHOICE-PROGRESS 95>
-        <CHOICE "bwd.whisper.west" "Nach Westen zur Tintenlosen Halle gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.whisper.south" "Nach Süden zur Druckwarteschlange gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.whisper.north" "Nach Norden zum Stimmregister gehen" "norden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.whisper.east" "Nach Osten zur Manteltasche gehen" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-CLOAK>
-        <CHOICE "bwd.cloak.inspect" "Den Dirigentenkragen untersuchen" "examine conductor sleeve" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.cloak.test" "Den reparierten Ärmel ertasten" "touch conductor sleeve" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.cloak.west" "Nach Westen zum Horchstand gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.cloak.north" "Nach Norden zum Druckbett gehen" "norden" ,CHOICE-RETURN 66>)
+        <CHOICE "bwd.hall.inspect" "Das Drucklineal untersuchen" "untersuche drucklineal" ,CHOICE-INVESTIGATE 84>
+        <CHOICE "bwd.hall.test" "Die Eindrücke auf dem Lineal ertasten" "berühre drucklineal" ,CHOICE-INTERACT 95>
+        <CHOICE "bwd.hall.down" "Gehe nach unten zur Klangkammer" "unten" ,CHOICE-RETURN 66>
+        <CHOICE "bwd.hall.north" "Gehe nach Norden zur Verwahrschublade" "norden" ,CHOICE-RETURN 66>)
        (<EQUAL? ,HERE ,BWD-CUSTODY>
-        <CHOICE "bwd.custody.inspect" "Die Verwahrplatte untersuchen" "examine custody plate" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.custody.test" "Die Verwahrregeln des Originals lesen" "read custody plate" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.custody.south" "Nach Süden zur Tintenlosen Halle gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.custody.east" "Nach Osten zum Stimmregister gehen" "osten" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.custody.north" "Nach Norden zum Kontrollabschnittskäfig gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-REGISTER>
-        <CHOICE "bwd.register.inspect" "Das Stimmregister untersuchen" "examine voice register" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.register.test" "Die Markierungen im Stimmregister lesen" "read voice register" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.register.south" "Nach Süden zum Horchstand gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.register.west" "Nach Westen zur Verwahrschublade gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.register.east" "Nach Osten zum Druckbett gehen" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-REDACTOR>
-        <CHOICE "bwd.redactor.inspect" "Das Druckbett untersuchen" "examine printing bed" ,CHOICE-INVESTIGATE 84>
-        <COND (<AND ,BWD-REPEAT-HEARD <NOT ,BWD-SAMPLE-PRINTED> <IN? ,BWD-SAMPLE ,WINNER>> <CHOICE "bwd.redactor.test" "Eine Probe der identischen Markierungen drucken" "fit blank strip in printing bed" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.redactor.south" "Nach Süden zur Manteltasche gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.redactor.west" "Nach Westen zum Stimmregister gehen" "westen" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.redactor.north" "Nach Norden zur Serviceklappe gehen" "norden" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-COUNTERFOIL>
-        <CHOICE "bwd.counterfoil.inspect" "Die Kontrollabschnittsrolle untersuchen" "examine counterfoil spool" ,CHOICE-INVESTIGATE 84>
-        <CHOICE "bwd.counterfoil.test" "Auf das wiederholte Intervall lauschen" "listen to counterfoil spool" ,CHOICE-INTERACT 95>
-        <CHOICE "bwd.counterfoil.south" "Nach Süden zur Verwahrschublade gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.counterfoil.east" "Nach Osten zur Serviceklappe gehen" "osten" ,CHOICE-RETURN 66>)
-       (<EQUAL? ,HERE ,BWD-SERVICE>
-        <CHOICE "bwd.service.inspect" "Den Servicerufer untersuchen" "examine service speaker" ,CHOICE-INVESTIGATE 84>
-        <COND (<AND ,BWD-SAMPLE-PRINTED <NOT ,BWD-WITNESS-SENT> <IN? ,BWD-SAMPLE ,WINNER>> <CHOICE "bwd.service.test" "Den Beweis an die Mannschaft unten senden" "use service speaker" ,CHOICE-PROGRESS 95>)>
-        <CHOICE "bwd.service.south" "Nach Süden zum Druckbett gehen" "süden" ,CHOICE-RETURN 66>
-        <CHOICE "bwd.service.west" "Nach Westen zum Kontrollabschnittskäfig gehen" "westen" ,CHOICE-RETURN 66>)
-       (T <RFALSE>)>
-<COND (<OR <IN? ,BWD-REED ,HERE>
-            <AND <EQUAL? ,HERE ,BWD-CABINET> <FSET? ,BWD-CABINET-PROP ,OPENBIT> <IN? ,BWD-REED ,BWD-CABINET-PROP>>>
-        <CHOICE "bwd.reed.take" "Das Keramikrohr aufheben" "take ceramic reed" ,CHOICE-PROGRESS 100>)>
- <COND (<OR <IN? ,BWD-TAG ,HERE> <AND <EQUAL? ,HERE ,BWD-ROOK> <IN? ,BWD-TAG ,BWD-ROOK-PROP>>>
-        <CHOICE "bwd.tag.take" "Das Rotvogelschild ablösen" "take red bird tag" ,CHOICE-PROGRESS 100>)>
- <COND (<OR <IN? ,BWD-SAMPLE ,HERE>
-            <AND <EQUAL? ,HERE ,BWD-CHEST> <FSET? ,BWD-CHEST-PROP ,OPENBIT> <IN? ,BWD-SAMPLE ,BWD-CHEST-PROP>>>
-        <COND (,BWD-SAMPLE-PRINTED
-               <CHOICE "bwd.sample.retake" "Den bedruckten Streifen aufheben" "take printed strip" ,CHOICE-PROGRESS 100>)
-              (T <CHOICE "bwd.sample.take" "Den leeren Streifen aufheben" "take blank strip" ,CHOICE-PROGRESS 100>)>)>>
+        <CHOICE "bwd.custody.inspect" "Die Verwahrplatte untersuchen" "untersuche verwahrplatte" ,CHOICE-INVESTIGATE 84>
+        <CHOICE "bwd.custody.test" "Die Verwahrregeln des Originals lesen" "lies verwahrplatte" ,CHOICE-INTERACT 95>
+        <CHOICE "bwd.custody.south" "Gehe nach Süden zur Tintenlosen Halle" "süden" ,CHOICE-RETURN 66>)
+       (T <RFALSE>)>>
 
 ;"Descriptions and dialogue."
 
@@ -962,8 +773,7 @@
 
 <ROUTINE MSG-CAMP ()
  <TELL "Ms. Marvel leitet das Lager auf einer halben Schulhoffläche. Ein Messingfunkfeuer knistert neben ihr. Die Brücke liegt im Norden und der geschützte Kamm im Süden." CR>
- <COND (,BW-SIGNAL-ROUTE <TELL "Die Stufen zum Torhaus sind offen." CR>)>
- <COND (,BWD-RIDGE-SENT <TELL "Zwei leise Klopfzeichen kommen unter dem Kammunterstand hervor, und Ms. Marvel antwortet vom Hof." CR>)>>
+ <COND (,BW-SIGNAL-ROUTE <TELL "Die Stufen zum Torhaus sind offen." CR>)>>
 
 <ROUTINE MSG-SPAN ()
  <TELL "Ein kleines Boot hängt unterhalb der zerstörten Brücke. Seine Passagiere sitzen sehr still. Eine Handwinde hält das Seil. Das Boot versperrt den Weg nach Norden zum Markt. Das Lager liegt im Süden." CR>>
@@ -1244,9 +1054,9 @@
  <TELL "Galactus' Schiff summt wie ein singendes Glas. ">
  <COND (,BW-KLAW-FREE <TELL "Klaw steht neben dem offenen Prisma. ">)
        (T <TELL "Klaw ist in einem klaren Prisma gefangen. ">)>
- <TELL "Die Konverterkammer liegt im Norden, der Dock-Anlegesteg im Osten und der Turm im Süden. Eine Leiter führt hinauf zum Aktendeck." CR>>
+ <TELL "Die Konverterkammer liegt im Norden, der Turm im Süden. Eine Leiter führt hinauf zum Aktendeck." CR>>
 <ROUTINE MSG-BW-CONVERTER ()
- <TELL "Riesige Rohre summen in der Konverterkammer. Dooms Pläne liegen neben einem Hebel. Die Klangkammer liegt im Süden und die Rückkehrstation im Osten." CR>>
+ <TELL "Riesige Rohre summen in der Konverterkammer. Dooms Pläne liegen neben einem Hebel. Die Klangkammer liegt im Süden." CR>>
 <ROUTINE MSG-BW-KLAW ()
  <COND (,BW-KLAW-FREE <TELL "»Galactus hat den Konverter gebaut, um den Planeten auszusaugen«, sagt Klaw. »Doom wollte diese Kraft stehlen. Ihr könnt sie zurückschicken.«" CR>)
        (T <TELL "Klaw besteht aus Klang. Im Prisma kann er kaum piepsen. »Doom hat mich eingesperrt. Bitte öffnet die Verriegelung!«" CR>)>>
@@ -1282,7 +1092,7 @@
         <CHOICE "bw.ship.tower" "Zum Turm zurückkehren" "süden" ,CHOICE-RETURN 80>)
        (<EQUAL? ,HERE ,BW-CONVERTER>
         <COND (<NOT ,BW-PLAN-READ> <CHOICE "bw.converter.plans" "Dooms Pläne lesen" "read plans" ,CHOICE-INVESTIGATE 99>)
-              (,BW-RETURN-READY <CHOICE "bw.converter.reverse" "Die gestohlene Energie zurückgeben" "turn lever" ,CHOICE-PROGRESS 100>)>
+              (T <CHOICE "bw.converter.reverse" "Die gestohlene Energie zurückgeben" "turn lever" ,CHOICE-PROGRESS 100>)>
         <CHOICE "bw.converter.gallery" "Zur Klangkammer zurückkehren" "süden" ,CHOICE-RETURN 80>)>>
 
 ;"Opening and rule overrides."
@@ -1320,140 +1130,3 @@
  <SHEET-IDENTITY .NAME <TAKE-OUTPUT>>
  <RTRUE>>
 
-;"The old parcel shelf: a high hatch and a lower return, with one real toy."
-
-<SYNTAX ROLL OBJECT (HELD CARRIED ON-GROUND IN-ROOM) = V-BW-ROLL>
-<ROUTINE V-BW-ROLL () <COND (<NOT <PRE-MOVE>> <V-MOVE>)>>
-
-
-<ROUTINE BW-COUNTER-SHELF-F (R)
- <COND (<AND <EQUAL? .R ,M-BEG> <VERB? TAKE>
-             <EQUAL? ,PRSO ,BW-TIN-HORSE> <IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
-             <NOT <FSET? ,BW-PARCEL-HATCH ,OPENBIT>>>
-        <TELL "Die Stäbe stehen zu eng beieinander. Das Pferd ist außer Reichweite." CR>)
-       (<EQUAL? .R ,M-LOOK>
-        <TELL "Eine Paketluke ist mit einer Schale auf einem Schiebearm verbunden.">
-        <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT> <TELL " Die Luke steht offen.">)>
-        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
-               <TELL " Ein Blechpferd ist darin.">)>
-        <TELL " Der Paketbogen liegt im Westen. Marken säumen einen Durchgang im Osten, und Treppen führen hinunter zur Rückgabeschale." CR>)>>
-
-<ROUTINE BW-SHORT-BENCH-F (R)
- <COND (<AND <EQUAL? .R ,M-BEG> <VERB? TAKE> <EQUAL? ,PRSO ,BW-TIN-HORSE>
-             <IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>>
-        <TELL "Er ist auf dem Weg, es zurückzugeben. Kein Grund, es wieder mitzunehmen." CR>)
-       (<EQUAL? .R ,M-LOOK>
-        <TELL "Die kurze Bank war für zwei Personen und ein Paket gedacht. Tavi ">
-        <COND (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>
-               <TELL "hat die andere Hälfte für seinen Nachbarn freigelassen. Er hält eine Hand auf dem Blechpferd, wo es auf der Bank steht.">)
-              (T <TELL "sitzt an einem Ende mit seinem zusammengefalteten Mantel auf dem Schoß. Er wird ihn noch nicht anziehen.">)>
-        <TELL " Der Dorfplatz liegt im Osten, die alten Marken im Norden und die Rückgabeschale im Westen." CR>)>>
-
-<ROUTINE BW-PARCEL-SCALE-F ()
- <COND (<VERB? EXAMINE LOOK-ON SEARCH>
-        <COND (<IN? ,BW-PARCEL-WEIGHT ,BW-PARCEL-SCALE>
-               <TELL "Das kleine Eisengewicht und die Messing-Gegenwaage gleichen sich aus. Niemand dachte daran, das Gewicht mitzunehmen, als sie die Station schlossen." CR>)
-              (T <TELL "Ohne das quadratische Gewicht ist die Schale zu leicht, um ihren Anschlag zu berühren." CR>)>)
-       (<VERB? TOUCH FIDDLE RUB> <TELL "Die Kanten sind kalt, außer dort, wo ein Daumen die Schale festgehalten hat." CR>)>>
-
-<ROUTINE BW-PARCEL-WEIGHT-F ()
- <COND (<VERB? EXAMINE> <TELL "Auf der Unterseite befindet sich ein erhabenes Quadrat von der Größe des Sitzes in der Waagschale der Luke." CR>)
-       (<AND <EQUAL? ,PRSO ,BW-PARCEL-WEIGHT> <VERB? TAKE>
-             <IN? ,BW-PARCEL-WEIGHT ,BW-HATCH-DISH> <FSET? ,BW-PARCEL-HATCH ,OPENBIT>>
-        <TELL "Schließt zuerst die Luke. Sie wird hart fallen, wenn ihr das Gewicht jetzt hebt." CR>)>>
-
-<ROUTINE BW-PARCEL-HATCH-F ()
- <COND (<EQUAL? ,PRSI ,BW-PARCEL-HATCH>
-        <COND (<VERB? PUT PUT-ON> <TELL "Das Regal wird hinter der Luke schmaler. Besser keine weiteren Pakete nach dem Pferd hineinschicken." CR>)>)
-       (<VERB? EXAMINE LOOK-INSIDE SEARCH>
-        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
-               <TELL "Das Blechpferd ist auf das schräge Bett gerollt. Sein nahes Rad fängt das Licht auf, zu weit hinten, um es durch die Stäbe zu berühren." CR>)
-              (T <TELL "Auf dem schrägen Bett ist nichts mehr." CR>)>
-        <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT> <TELL "Das Gewicht auf der Schale hält die Luke offen." CR>)
-              (T <TELL "Die Luke ist schwer. Der Arm der Schale hebt sie, wenn ein Gewicht das ferne Ende nach unten zieht." CR>)>)
-       (<VERB? OPEN PULL RAISE>
-        <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT> <TELL "Sie ist bereits offen." CR>)
-              (<NOT <IN? ,BW-PARCEL-WEIGHT ,BW-HATCH-DISH>>
-               <TELL "Ihr hebt eine Ecke an, aber das volle Gewicht des Verschlusses drückt zurück. Die Waagschale auf ihrem Arm steigt leer auf." CR>)
-              (T <FSET ,BW-PARCEL-HATCH ,OPENBIT>
-                 <TELL "Die Schale sinkt und die Luke hebt sich frei. Die Öffnung ist breit genug für beide Hände." CR>)>)
-       (<VERB? CLOSE LOWER>
-        <COND (<NOT <FSET? ,BW-PARCEL-HATCH ,OPENBIT>> <TELL "Die Luke ist bereits geschlossen." CR>)
-              (T <FCLEAR ,BW-PARCEL-HATCH ,OPENBIT> <TELL "Ihr führt die Luke auf ihr Lager. Die flache Schale kommt frei." CR>)>)>>
-
-<ROUTINE BW-HATCH-DISH-F ()
- <COND (<EQUAL? ,PRSI ,BW-HATCH-DISH>
-        <COND (<VERB? PUT PUT-ON BW-FIT>
-               <COND (<EQUAL? ,PRSO ,BW-PARCEL-WEIGHT>
-                      <MOVE ,PRSO ,BW-HATCH-DISH>
-                      <TELL "Das erhabene Quadrat passt in die Schale. Es senkt sich ein wenig und nimmt das Spiel im Lukenarm auf." CR>)
-                     (T <TELL "Das wird nicht flach in der quadratischen Vertiefung sitzen. Ihr behaltet es in der Hand." CR>)>)>)
-       (<VERB? EXAMINE TOUCH FIDDLE RUB SEARCH>
-        <TELL "Die Schale hat eine quadratische Vertiefung, die genau in der Form des alten Paketgewichts poliert ist." CR>)>>
-
-<ROUTINE BW-TIN-HORSE-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Ein Rad wurde mit einer Drahtschlaufe repariert. Zwei verschiedene Hände haben die Mähne bemalt: ein ordentlicher Strich und drei kleine Tupfer über die Kante." CR>)
-       (<VERB? WIND TURN BW-TURN MOVE BW-ROLL TOUCH FIDDLE RUB>
-        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
-               <COND (<FSET? ,BW-PARCEL-HATCH ,OPENBIT>
-                      <TELL "Eine leichte Berührung dreht seine Räder. Besser aufheben, bevor es wieder rollt." CR>)
-                     (T <TELL "Ihr könnt das kleine Drahtrad sehen, aber eure Finger kommen nicht durch die Stäbe." CR>)>)
-              (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH> <TELL "Tavi bewegt seine Hand auf die andere Seite des Pferdes, damit es nicht von der Bank rollt." CR>)
-              (T <TELL "Ein Rad klickt bei jeder Umdrehung. Ihr wisst, wann seine schlechte Seite kommt, ohne hinschauen zu müssen." CR>)>)>>
-
-<ROUTINE BW-PARCEL-TRAY-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE LOOK-ON>
-        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-TRAY>
-               <TELL "Das Blechpferd ruht auf dem Filz und zeigt zum falschen Ende der Schale." CR>)
-              (T <TELL "Ein Paket, das hier landet, würde gerade weit genug laufen, um auf die Filzrolle zu treffen, und nicht über die ferne Kante fallen." CR>)>)
-       (<VERB? TOUCH FIDDLE RUB KNOCK> <TELL "Ihr hört das Rauschen des Filzes, wo ihr einen Holzknall erwarten würdet." CR>)>>
-
-<ROUTINE BW-PARCEL-SLIDER-F ()
- <COND (<VERB? EXAMINE SEARCH>
-        <TELL "Der Schieber läuft die Länge des Regals. Wenn ihr ihn zu euch zieht, kippt das hohe Paketbett in die Rückgabeschale." CR>)
-       (<VERB? PULL MOVE>
-        <COND (<IN? ,BW-TIN-HORSE ,BW-PARCEL-HATCH>
-               <MOVE ,BW-TIN-HORSE ,BW-PARCEL-TRAY>
-               <TELL "Das Brett kommt mit einem trockenen Schaben auf euch zu. Klick, klick, klick: Das kleine Pferd rollt das leere Paketbett hinunter und stoppt auf dem Filz." CR>)
-              (T <TELL "Das Brett senkt sich und kehrt zurück. Auf dem Paketbett ist nichts mehr, das herausgekippt werden könnte." CR>)>)
-       (<VERB? PUSH>
-        <TELL "Es geht bündig mit der Wand. Der Griff bleibt heraus, damit ihr das Brett zu euch ziehen könnt." CR>)>>
-
-<ROUTINE BW-LOAN-ARROW-F ()
- <COND (<VERB? EXAMINE READ>
-        <TELL "Der Pfeil ist auf der Unterseite jeder Stufe aufgemalt, damit eine Person, die mit einem Paket hinunterkommt, ihn lesen kann. Unter der Spitze: RÜCKGABEN." CR>)
-       (<VERB? TOUCH FIDDLE RUB>
-        <TELL "Die weißen Kanten fühlen sich an wie Salz auf einem Mantelärmel." CR>)>>
-
-<ROUTINE BW-CLAIM-CLIPS-F ()
- <COND (<VERB? EXAMINE READ SEARCH>
-        <TELL "Unter einem Eintrag in der Liste hat jemand ein kleines Pferd mit vier ungleichmäßigen Beinen hinzugefügt. Der Name daneben ist TAVI. Ein Pfeil zeigt den Durchgang zur Bank hinunter." CR>)
-       (<VERB? TOUCH FIDDLE RUB PULL>
-        <TELL "Eine leere Klammer schnappt zu. Die Menschen nahmen die Marken diesmal mit, anstatt sie für den nächsten Zug zurückzulassen." CR>)>>
-
-<ROUTINE BW-TAVI-RETURN ()
- <MOVE ,BW-TIN-HORSE ,BW-TAVI-BENCH>
- <TELL "Tavi dreht das Pferd um, damit es auf eigenen Rädern vor ihm steht. »Lina hat es mir nur bis zum Abendessen geliehen. Sie wird wissen, warum ich zu spät bin, wenn sie das Rad sieht.« Er zieht endlich seinen Mantel an." CR>>
-
-<ROUTINE BW-TAVI-F ()
- <COND (<AND <EQUAL? ,PRSI ,BW-TAVI> <VERB? GIVE>>
-        <COND (<EQUAL? ,PRSO ,BW-TIN-HORSE> <BW-TAVI-RETURN>)
-              (T <TELL "Tavi prüft eure Hand, dann den Boden hinter euch. »Nicht meins. Ich warte auf etwas, das ich geliehen habe.«" CR>)>)
-       (<VERB? OPEN CLOSE SEARCH>
-        <TELL "Tavi bewegt seine Hände näher zusammen. »Was macht ihr da?«" CR>)
-       (<VERB? EXAMINE TALK TELL ASK HELLO ANSWER LISTEN>
-        <COND (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>
-               <TELL "»Glaubt ihr, sie wird es vor dem Abendessen rennen lassen wollen?« Tavi rollt das Pferd über ein Knie und stoppt es, bevor es die Kante erreicht." CR>)
-              (T <TELL "»Lina hat mich ihr Pferd nehmen lassen, während sie gepackt hat. Es ist das alte Paketregal hinuntergegangen.« Tavi drückt die Ecken seines Mantels zusammen. »Ich möchte nicht, dass sie denkt, ich habe aufgehört zu suchen.«" CR>)>
-        <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
-
-<ROUTINE BW-TAVI-BENCH-F ()
- <COND (<AND <EQUAL? ,PRSI ,BW-TAVI-BENCH> <EQUAL? ,PRSO ,BW-TIN-HORSE>
-             <VERB? PUT PUT-ON BW-FIT>> <BW-TAVI-RETURN>)
-       (<VERB? EXAMINE>
-        <TELL "Alter Filz auf dem Sitz hält kleine runde Dinge am Rollen. Am anderen Ende ist noch Platz." CR>)
-       (<VERB? SIT ENTER BOARD CLIMB-ON>
-        <COND (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>
-               <TELL "Tavi rückt beiseite, um eine freie Stelle im Filz zu lassen, eine Handbreit vom Pferd entfernt." CR>)
-              (T <TELL "Der Junge rückt seine Füße, damit ihr euch setzen könnt. Einen Moment lang beobachtet ihr beide den Durchgang, falls jemand suchen kommt." CR>)>)>>

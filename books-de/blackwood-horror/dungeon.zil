@@ -732,8 +732,8 @@
 <OBJECT CORRIDOR-DOOR
         (IN OBSERVATION-DECK)
         (SYNONYM TUR TURE TUER)
-        (ADJECTIVE NORD VERWALTUNG SCHWER HOLZERN VERZOGEN)
-        (DESC "Tür zum Verwaltungsflügel")
+        (ADJECTIVE NORD SCHWER HOLZERN VERZOGEN)
+        (DESC "Tür zum Direktionsbüro")
         (INTERACTIONS "")
         (ACTION CORRIDOR-DOOR-F)
         (FLAGS NDESCBIT)>
@@ -1141,23 +1141,11 @@
     (FLAGS NDESCBIT) (INTERACTIONS "")
     (TEXT "Weißer Kalk verstopft alle bis auf ein Loch. Das freie Loch zeigt direkt nach unten auf die Wasserlinie.")>
 
-<OBJECT DETAIL-MEMO (IN ADMINISTRATIVE-WING) (DESC "Memo")
-    (SYNONYM MEMO MEMORANDUM) (ADJECTIVE PERSONAL GETIPPT)
-    (FLAGS NDESCBIT READBIT) (INTERACTIONS "")
-    (TEXT "Die Schreibkraft hat das Wort NICHT nachgebessert. Das O hat ein winziges Loch direkt durch das Papier gestanzt.")
-    (ACTION DETAIL-MEMO-F)>
-
 <OBJECT DETAIL-NAMEPLATE (IN DIRECTORS-OFFICE) (DESC "Namensschild")
     (SYNONYM NAMENSSCHILD SCHILD) (ADJECTIVE MESSING PORTRAT)
     (FLAGS NDESCBIT READBIT) (INTERACTIONS "")
     (TEXT "Das Schlussdatum ist tiefer eingeritzt als der Rest. Es wurde hinzugefügt, nachdem die Platte bereits am Rahmen verschraubt war.")
     (ACTION DETAIL-NAMEPLATE-F)>
-
-<OBJECT DETAIL-BRASS-DOME (IN BELL) (DESC "Messingdom")
-    (SYNONYM DOM RIM) (ADJECTIVE MESSING GLOCKE)
-    (SIZE 0) (FLAGS NDESCBIT) (INTERACTIONS "")
-    (TEXT "Ein heller Kratzer auf der Innenseite zeigt, wo der Hammer auftrifft. Der Rest des Messings ist grün geworden.")
-    (ACTION DETAIL-BRASS-DOME-F)>
 
 <OBJECT DETAIL-CARVED-SYMBOLS (IN CHAPEL) (DESC "geschnitzte Symbole")
     (SYNONYM SYMBOLE SCHNITTE MARKIERUNGEN SYMBOL) (ADJECTIVE GESCHNITZT SELTSAM)
@@ -1213,17 +1201,6 @@
     (SYNONYM TEPPICH LAUFER) (ADJECTIVE ABGENUTZT PERSISCH)
     (FLAGS NDESCBIT) (ACTION OFFICE-RUG-F)>
 
-<OBJECT CAFETERIA-FURNITURE (IN CAFETERIA) (DESC "gestapelte Stühle")
-    (SYNONYM STUHLE STUHL TISCHE TISCH) (ADJECTIVE GESTAPELT KANTINE)
-    (FLAGS NDESCBIT PLURALBIT) (ACTION CAFETERIA-FURNITURE-F)>
-
-<OBJECT GARDEN-PATH (IN OVERGROWN-GARDEN) (DESC "Steinweg")
-    (SYNONYM WEG WEGE PFLASTERSTEINE) (ADJECTIVE STEIN GARTEN)
-    (FLAGS NDESCBIT) (ACTION GARDEN-PATH-F)>
-
-<OBJECT CHAPEL-EXTERIOR (IN OVERGROWN-GARDEN) (DESC "steinerne Kapelle")
-    (SYNONYM KAPELLE) (ADJECTIVE KLEIN STEIN)
-    (FLAGS NDESCBIT) (ACTION CHAPEL-EXTERIOR-F)>
 
 ;"Aufnahme, Wirtschaftsflügel und Nachtpersonal führten verschiedene Unterlagen."
 

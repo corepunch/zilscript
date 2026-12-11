@@ -103,7 +103,7 @@ durchsucht werden, so wie Zork I das Gitterrost unter den Blättern versteckt."
                   <TELL " Die schwere Tür nördlich steht offen auf Dunkelheit.">)
                  (T
                   <TELL " Ketten halten die Tür nördlich verschlossen.">)>
-           <TELL " Die Eingangshalle liegt zurück westlich. Ein schmaler Besuchsgang öffnet sich östlich." CR>)>>
+           <TELL " Die Eingangshalle liegt zurück westlich." CR>)>>
 
 <ROUTINE BASEMENT-CORRIDOR-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -157,7 +157,7 @@ der Spieler nie im Dunkeln steht."
                   <TELL " Schmelzwasser läuft am Medizinschrank herunter.">)
                  (T
                   <TELL " Frost versiegelt den Medizinschrank.">)>
-           <TELL " Der Wäschegangabsatz liegt östlich und die überflutete Kammer westlich." CR>)>>
+           <TELL " Die überflutete Kammer liegt westlich." CR>)>>
 
 <ROUTINE FLOODING-CHAMBER-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
@@ -168,20 +168,6 @@ der Spieler nie im Dunkeln steht."
                   <TELL " Rost versiegelt die Metalltür östlich.">)>
            <TELL " Der Gang wird nördlich enger. Der Flur liegt südlich." CR>)>>
 
-<ROUTINE OVERGROWN-GARDEN-FCN (RARG)
-    <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "Eine tote Eiche überragt hüfthohe Wildkräuter.">
-           <COND (<IN? ,PATIENT-189 ,OVERGROWN-GARDEN>
-                  <TELL " Patient 189 steht unter den toten Rosen.">)>
-           <TELL " Ein schwacher Pfad führt nördlich zur Kapelle.">
-           <COND (,CHAPEL-UNLOCKED
-                  <TELL " Ihre Eichentür steht offen.">)
-                 (T
-                  <TELL " Ihre Eichentür ist verschlossen.">)>
-           <COND (<FSET? ,BLACKWOOD-GARDEN-SHUTTER ,OPENBIT>
-                  <TELL " Ein offener Fensterladen führt östlich in den Zeugenraum.">)
-                 (T <TELL " Ein Fensterladen versperrt den Weg östlich.">)>
-           <TELL " Die Kantine liegt südlich, die Regenveranda westlich. Stufen neben einer Sonnenuhr führen hinunter." CR>)>>
 
 <ROUTINE OAK-DESK-DESC-F (RARG)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
@@ -196,7 +182,7 @@ der Spieler nie im Dunkeln steht."
                  (T <TELL " Darüber hängt das Porträt auf seinem Scharnier zur Seite geschwungen und zeigt ">
                     <COND (<FSET? ,WALL-SAFE ,OPENBIT> <TELL "einen offenen">) (T <TELL "einen">)>
                     <TELL " dahinter verborgenen Wandtresor.">)>
-           <TELL " Eine filzgefütterte Tür führt westlich in den Verwaltungsflügel." CR>)>>
+           <TELL " Eine filzgefütterte Tür führt westlich zum Beobachtungsraum, und Treppen führen nördlich zu den Personalunterkünften." CR>)>>
 
 ; === AKTIONSHANDLER ===
 
@@ -232,8 +218,6 @@ der Spieler nie im Dunkeln steht."
 <ROUTINE CHILD-DRAWING-F ()
          <COND (<VERB? EXAMINE READ>
                 <TELL "Eine Kinderzeichnung in Wachsmalkreide ist am Bettrahmen angesteckt: eine gelbe Sonne über einer Strichfigur mit ausgestreckten Armen und das Wort »HEIM«, so fest ins Papier gedrückt, dass die Wachsmalkreide an einigen Stellen durchgerissen hat." CR>
-                <COND (,BH-VISIT-HEARD
-                       <TELL "Die Handflächen der Strichfigur sind flach. Du erkennst, wie sie auf dem Kiefernsims geruht haben müssten, während jemand auf der anderen Seite wartete." CR>)>
                 <RTRUE>)
                (<VERB? TAKE MOVE>
                 <TELL "Das spröde Papier würde zerbröseln, wenn du versuchtest, es von dem rostigen Stecknadel zu entfernen." CR>
@@ -881,14 +865,6 @@ sodass das Untersuchen die Tür weit öffnet, wie das Öffnen es tut."
           (<VERB? RUB>
            <TELL "Die Seiten sind in sauberen Spalten gedruckt, hart genug gedrückt, um Dellen zu hinterlassen." CR>)>>
 
-<ROUTINE SCATTERED-PAPERS-F ()
-         <COND (<VERB? EXAMINE READ SEARCH>
-                <TELL "Du sortierst die Papiere durch. Die meisten sind alltäglich: Lieferaufträge, Personaldienstpläne, Gebäudewartung. Ein Memo erregt deine Aufmerksamkeit: »Alle Mitarbeiter werden erinnert -- Proband 189 darf unter keinen Umständen entlassen werden. Kapelle ist GESPERRT.«" CR>
-                <RTRUE>)
-          (<VERB? SMELL>
-           <TELL "Feuchtes Papier und alte Tinte." CR>)
-          (<VERB? KICK>
-           <TELL "Die Papiere heben sich und legen sich wieder mit einem nassen Klatschen hin." CR>)>>
 
 <ROUTINE MASSIVE-DESK-F ()
          <COND (<VERB? EXAMINE LOOK-INSIDE>
@@ -1072,56 +1048,6 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
           (<VERB? RUB>
            <TELL "Die Oberfläche ist in winzige Quadrate gerissen. Jemand hat ein Gesicht in der hinteren Reihe fast weggewischt." CR>)>>
 
-<ROUTINE COUNTER-F ()
-         <COND (<VERB? EXAMINE LOOK-INSIDE READ>
-                <TELL "Die Ausgabetheke ist dick mit Staub bedeckt. Alte Speisepläne hängen noch an der Wand: »Montag - Rätselfleisch«.">
-                <COND (<IN? ,BELL ,SERVING-COUNTER> <TELL " Eine Klingel zum Herbeirufen des Küchenpersonals steht auf dem Tresen.">)>
-                <CRLF>
-                <RTRUE>)
-          (<VERB? RUB>
-           <TELL "Dein Finger hinterlässt eine Spur im Staub. Darunter ist der Tresen mit Messerschnitten gekerbt." CR>)
-          (<VERB? LOOK-UNDER>
-           <TELL "Unter dem Tresen ein Stapel Zinnplatten und eine tote Ratte." CR>)
-          (<VERB? SMELL>
-           <TELL "Altes Fett und Staub." CR>)
-          (<VERB? KNOCK>
-           <TELL "Der Tresen dröhnt. In der leeren Küche dahinter rollt etwas ein kurzes Stück und hält an." CR>)>>
-
-<ROUTINE BELL-F ()
-         <COND (<VERB? RING PUSH>
-                <TELL "Du läutest die Klingel. Der blecherne Klang trägt sich durch die leeren Räume. Niemand kommt." CR>
-                <RTRUE>)
-               (<VERB? EXAMINE>
-                <TELL "Jahre von Daumen haben den kleinen Knopf blank poliert. Ein kleiner Hammer wartet unter " THE ,DETAIL-BRASS-DOME ,PERIOD>
-                <RTRUE>)
-               (<VERB? LISTEN>
-                <TELL "Die Klingel macht ein klares Klingelgeräusch, wenn sie geschlagen wird." CR>
-                <RTRUE>)
-               (<VERB? SHAKE>
-                <TELL "Du schüttelst die Klingel. Sie läutet mit einem fröhlichen Ton, der in diesem toten Gebäude fehl am Platz wirkt." CR>
-                <RTRUE>)
-          (<VERB? RUB>
-           <TELL "Das Messing ist kalt und grünlich, außer dem Knopf, der blank abgenutzt ist." CR>)>>
-
-<ROUTINE DEAD-GARDEN-F ()
-         <COND (<VERB? EXAMINE SEARCH>
-                <TELL "Die toten Rosen klammern sich noch an ihre Stiele. Abgefallene Blütenblätter hängen an den Dornen wie Fetzen braunen Papiers. Zwischen den Unkräutern erkennst du zerbrochene Steinbänke und einen bröckelnden Brunnen." CR>
-                <RTRUE>)
-               (<AND <VERB? DIG>
-                     <IN? ,COAL-SHOVEL ,WINNER>>
-                <TELL "Du gräbst mit der Schaufel in die tote Erde. Der Boden ist trocken und leblos. Nach einigen Momenten gibst du auf -- hier sind nur Steine und Wurzeln." CR>
-                <RTRUE>)
-               (<AND <VERB? DIG>
-                     <NOT <IN? ,COAL-SHOVEL ,WINNER>>>
-                <TELL "Du bräuchtest eine Schaufel oder ein ähnliches Werkzeug, um hier zu graben." CR>
-                <RTRUE>)
-               (<VERB? SMELL>
-                <TELL "Der Garten riecht nach Verfall und Fäulnis, mit einem zugrunde liegenden Geruch nach etwas anderem -- etwas Chemischem und Falschem." CR>
-                <RTRUE>)
-          (<VERB? RUB>
-           <TELL "Ein Dorn sticht deinen Daumen. Ein Blutstropfen, sehr rot vor all dem Grau." CR>)
-          (<VERB? TAKE>
-           <TELL "Die Rose zerfällt zu braunem Staub in deinen Fingern." CR>)>>
 
 <ROUTINE CHAPEL-DOOR-F ()
          <COND (<VERB? THROUGH> <DO-WALK ,P?NORTH> <RTRUE>)
@@ -1221,12 +1147,7 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
-    <COND (<AND <NOT ,BLACKWOOD-STATEMENT-SHOWN>
-                <EQUAL? ,HERE ,RECORDS-ANNEX ,INTAKE-OFFICE ,INDEX-ROOM ,READING-ROOM
-                    ,LINEN-LANDING ,SERVICE-SWITCHROOM ,CABLE-GALLERY ,LISTENING-ROOM
-                    ,NIGHT-OFFICE ,TESTIMONY-ROOM>>
-           <BLACKWOOD-INVESTIGATION-HINT>)
-          (<NOT ,CHAINS-CUT-FLAG>
+    <COND (<NOT ,CHAINS-CUT-FLAG>
            <SHOW-HINT 1
               "Die gekettetete Leichenhallentür soll geöffnet werden."
               "Das Operationstheater enthält ein Schneidinstrument."
@@ -1256,8 +1177,6 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
               "Untersuche die Holzschatulle darunter."
               "Das Skalpell kann den verrosteten Verschluss aufhebeln."
               "ÖFFNE SCHATULLE">)
-          (<AND ,BLACKWOOD-TRANSFER-READ <NOT ,BLACKWOOD-STATEMENT-SHOWN>>
-           <BLACKWOOD-INVESTIGATION-HINT>)
           (<NOT ,GAME-WON>
            <SHOW-HINT 6
               "Drei Gegenstände verbinden Mordecais Experiment mit Patient 189."
@@ -1345,17 +1264,9 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
 <ROUTINE V-LISTEN-AROUND ()
     <COND (,GAME-WON
            <TELL "Zum ersten Mal ist das Gebäude still: kein Flüstern, keine Schritte, nur der Wind, der durch zerbrochenes Glas weht." CR>)
-          (<EQUAL? ,HERE ,BH-BOUNDARY-BELL>
-           <PERFORM ,V?LISTEN ,BH-BOUNDARY-BELL-PROP>)
-          (<EQUAL? ,HERE ,BH-VISIT-SILL>
-           <PERFORM ,V?LISTEN ,BH-VISIT-PINE>)
-          (<EQUAL? ,HERE ,BH-VISIT-BENCH>
-           <PERFORM ,V?LISTEN ,BH-VISIT-SEAT>)
-          (<EQUAL? ,HERE ,BH-VISIT-HINGE>
-           <PERFORM ,V?LISTEN ,BH-VISIT-LEAF>)
           (<EQUAL? ,HERE ,BOILER-ROOM>
            <TELL "Wasser tickt in den Rohren und Kohle verschiebt sich sanft im Behälter." CR>)
-          (<EQUAL? ,HERE ,OVERGROWN-GARDEN ,SANITARIUM-GATE>
+          (<EQUAL? ,HERE ,SANITARIUM-GATE>
            <TELL "Die Krähen machen keinen Laut. Weit entfernt kratzen Äste an Stein." CR>)
           (T
            <TELL "Jenseits deines Atems antwortet das Sanatorium mit einem fernen Knarren und etwas, das vielleicht ein Schritt ist." CR>)>
@@ -1384,14 +1295,14 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
 <ROUTINE CHAPEL-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
            <COND (,GAME-WON
-                  <TELL "Die Kerzen sind dunkel und der Altar leer. Graues Licht fällt über die Bänke. Der Garten liegt südlich." CR>)
+                  <TELL "Die Kerzen sind dunkel und der Altar leer. Graues Licht fällt über die Bänke. Die Personalunterkünfte liegen südlich." CR>)
                  (<AND <IN? ,WOODEN-BOX ,CHAPEL> <FSET? ,WOODEN-BOX ,OPENBIT> <FSET? ,WOODEN-BOX ,NDESCBIT>>
                   <TELL "Grüne Kerzen brennen um den Altar. Eine offene Schatulle steht an seinem Fuß">
                   <COND (<IN? ,PATIENT-189 ,CHAPEL>
                          <SETG PATIENT-STATE 1>
                          <TELL ", unter einer regungslosen Gestalt.">)
                         (T <TELL ", und der Platz davor steht leer.">)>
-                  <TELL " Der Garten liegt draußen zurück südlich." CR>)
+                  <TELL " Die Personalunterkünfte liegen südlich." CR>)
                  (T
                   <TELL "Grünes Kerzenlicht lässt deine Hände tot aussehen. Faule Bänke stehen einem Steinaltar gegenüber." CR>
                   <COND (<NOT <IN? ,PATIENT-189 ,CHAPEL>>
@@ -1401,7 +1312,7 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
                          <TELL "Etwas steht vollkommen still am Altar.">)
                         (T
                          <TELL "Eine Gestalt steht regungslos am Altar, ihre Augen leuchten schwach, während sie dir folgen.">)>
-                  <TELL " Der Garten liegt draußen zurück südlich." CR>)>
+                  <TELL " Die Personalunterkünfte liegen südlich." CR>)>
            <RTRUE>)>>
 
 <ROUTINE TOPIC-CHAPEL-F ()
@@ -1873,10 +1784,10 @@ verlorenen Namen."
 <ROUTINE CORRIDOR-DOOR-F ()
          <COND (<VERB? THROUGH> <DO-WALK ,P?NORTH> <RTRUE>)
           (<VERB? EXAMINE>
-                <TELL "Eine schwere Holztür, die zum Verwaltungsflügel führt. Sie hängt offen, als hätte jemand in Eile das Gebäude verlassen." CR>
+                <TELL "Eine schwere Holztür, die zum Direktionsbüro führt. Sie hängt offen, als hätte jemand in Eile das Gebäude verlassen." CR>
                 <RTRUE>)
                (<VERB? OPEN>
-                <TELL "Die Tür steht bereits offen. Der Verwaltungsflügel liegt nördlich." CR>
+                <TELL "Die Tür steht bereits offen. Das Direktionsbüro liegt nördlich." CR>
                 <RTRUE>)
                (<VERB? CLOSE>
                 <TELL "Die verzogene Tür passt nicht in ihren Rahmen. Sie bleibt offen." CR>
@@ -1896,21 +1807,6 @@ verlorenen Namen."
                 <TELL "Die verzogene Tür passt nicht in ihren Rahmen. Sie bleibt offen." CR>
                 <RTRUE>)>>
 
-<ROUTINE GARDEN-DOOR-F ()
-         <COND (<VERB? THROUGH> <DO-WALK ,P?NORTH> <RTRUE>)
-          (<VERB? EXAMINE>
-                <TELL "Eine Holztür mit einer zerbrochenen Fensterscheibe. Durch sie siehst du den verwilderten Garten dahinter." CR>
-                <RTRUE>)
-               (<VERB? OPEN>
-                <TELL "Die Tür schwingt auf. Der Garten liegt nördlich." CR>
-                <RTRUE>)
-               (<VERB? CLOSE>
-                <TELL "Die verzogene Tür passt nicht in ihren Rahmen. Sie bleibt offen." CR>
-                <RTRUE>)
-          (<VERB? KNOCK>
-           <TELL "Die zerbrochene Scheibe summt in ihrem Rahmen." CR>)
-          (<VERB? LOOK-INSIDE>
-           <TELL "Durch die zerbrochene Scheibe liegt der tote Garten grau im Dunkeln." CR>)>>
 
 <ROUTINE ESCAPE-DOOR-F ()
          <COND (<VERB? THROUGH> <DO-WALK ,P?EAST> <RTRUE>)
@@ -1956,15 +1852,6 @@ verlorenen Namen."
           (<VERB? LOOK-UNDER>
            <TELL "Unter dem untersten Rang ist nur Staub und Dunkelheit." CR>)>>
 
-<ROUTINE GARDEN-BENCHES-F ()
-    <COND (<VERB? EXAMINE>
-           <TELL "Zerbrochene Steinbänke, halb von Efeu und Moos verschluckt, stehen um einen bröckelnden Brunnen, der mit toten Blättern verstopft ist. Welche Erholung dieser Garten einst bot, endete vor Jahrzehnten." CR>)
-          (<VERB? CLIMB-ON>
-           <TELL "Du hockst auf der am wenigsten zerbrochenen Bank. Die Kälte des Steins dringt geradewegs durch deine Kleidung, und du stehst wieder auf." CR>)
-          (<VERB? RUB>
-           <TELL "Der Stein ist kalt und mit Moos bewachsen." CR>)
-          (<VERB? LOOK-UNDER>
-           <TELL "Unter der nächsten Bank hat Efeu über einer zerbrochenen Teetasse gewachsen." CR>)>>
 
 ; === LOKALE-GLOBALS-AKTIONSHANDLER ===
 
@@ -1978,7 +1865,7 @@ verlorenen Namen."
           (<VERB? THROUGH>
            <COND (<EQUAL? ,HERE ,SANITARIUM-GATE> <DO-WALK ,P?NORTH>)
                  (<EQUAL? ,HERE ,SANITARIUM-ENTRANCE> <TELL "Du bist bereits drinnen. Das Operationstheater liegt nördlich durch die absackende Tür." CR>)
-                 (T <TELL "Auf dieser Seite gibt es keinen Eingang. Die Kantine liegt zurück südlich." CR>)>
+                 (T <TELL "Auf dieser Seite gibt es keinen Eingang. Das Tor liegt südlich." CR>)>
            <RTRUE>)
           (<VERB? LISTEN>
            <TELL "Hinter den Fenstern bewegt sich nichts. Dann, sehr schwach, irgendwo tief innen, schließt sich eine Tür." CR>)
@@ -2152,19 +2039,7 @@ verlorenen Namen."
                   <COND (<IN? ,PATIENT-189 ,HERE>
                          <TELL "Patient 189s Blick schärft sich. Etwas, das du anderswo aufgedeckt hast, hat es erreicht; Wiedererkennung flackert hinter dem grünen Licht." CR>
                          <SET SPOKE T>)>)>
-           <COND (<AND <IN? ,PATIENT-189 ,CHAPEL>
-                       <EQUAL? ,HERE ,OVERGROWN-GARDEN>>
-                  <MOVE ,PATIENT-189 ,OVERGROWN-GARDEN>
-                  <TELL "Bloße Füße flüstern über Stein hinter dir. Patient 189 ist dir in den Garten gefolgt." CR>
-                  <SET SPOKE T>)
-                 (<AND <IN? ,PATIENT-189 ,OVERGROWN-GARDEN>
-                       <EQUAL? ,HERE ,CHAPEL>>
-                  <MOVE ,PATIENT-189 ,CHAPEL>
-                  <TELL "Patient 189 gleitet an dir vorbei und nimmt wieder seinen Platz vor dem Altar ein." CR>
-                  <SET SPOKE T>)
-                 (<AND <IN? ,PATIENT-189 ,OVERGROWN-GARDEN>
-                       <NOT <EQUAL? ,HERE ,OVERGROWN-GARDEN ,CHAPEL>>>
-                  <MOVE ,PATIENT-189 ,CHAPEL>)>)>
+           )>
     .SPOKE>
 
 ; === PUNKTESTAND ===
@@ -2224,9 +2099,6 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
 <ROUTINE CROSS-LINING-F ()
     <COND (<VERB? EXAMINE>
            <COND (<IN? ,ANCIENT-RELIC ,WOODEN-BOX> <TELL "Ein Saum grünen Samts kräuselt sich über die Spitzen des Kreuzes. Es hat genau in dieser Position lange gelegen." CR>) (T <TELL "Tief in der Vertiefung ist der Samt noch grün. Ringsherum ist das freiliegende Tuch zu Grau verblasst." CR>)>)>>
-
-<ROUTINE DETAIL-MEMO-F ()
-    <COND (<VERB? READ> <TELL "Alle Mitarbeiter werden erinnert -- Proband 189 darf unter keinen Umständen entlassen werden. Kapelle ist GESPERRT." CR>)>>
 
 <ROUTINE DETAIL-NAMEPLATE-F ()
     <COND (<VERB? READ> <TELL "Dr. Heinrich Mordecai - Direktor 1935-1952." CR>)>>
@@ -2403,29 +2275,6 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
           (<VERB? RUB>
            <TELL "Die Wolle ist trocken und weich, das einzige Trockene, das du in diesem Gebäude berührt hast." CR>)>>
 
-<ROUTINE CAFETERIA-FURNITURE-F ()
-    <COND (<VERB? EXAMINE>
-           <TELL "Holzstühle stehen umgekehrt auf den langen Tischen, Beine in der Luft, und warten darauf, dass ein Boden gewischt wird." CR>)
-          (<VERB? TAKE MOVE PUSH>
-           <TELL "Du stellst einen Stuhl herunter. Danach ist es so still, dass du ihn genau so wieder hinstellst, wie er war." CR>)
-          (<VERB? LOOK-UNDER>
-           <TELL "Unter den Tischen ist nur Staub und eine einzelne Glasmurmel, die du liegenlässt." CR>)>>
-
-<ROUTINE GARDEN-PATH-F ()
-    <COND (<VERB? EXAMINE FOLLOW>
-           <TELL "Flache Steine, größtenteils von Unkraut verschluckt, verlaufen in einer krummen Linie auf die Kapelle nördlich zu. Das Unkraut entlang ist niedergetreten, als würde jemand oft hier laufen." CR>)
-          (<VERB? SEARCH LOOK-UNDER>
-           <TELL "Zwischen den Steinen findest du nur Unkraut und nasse Erde, und einen Abdruck eines nackten Fußes, schmal und lang." CR>)>>
-
-<ROUTINE CHAPEL-EXTERIOR-F ()
-    <COND (<VERB? EXAMINE>
-           <TELL "Eine kleine Kapelle aus grauem Stein, mit einem Schieferdach und einem schmalen Fenster. Das Fenster leuchtet schwach grün von innen.">
-           <COND (,CHAPEL-UNLOCKED <TELL " Ihre Tür steht offen." CR>)
-                 (T <TELL " Ihre Eichentür ist verschlossen." CR>)>)
-          (<VERB? LISTEN>
-           <TELL "Aus der Kapelle kommt gar nichts. Selbst der Wind scheint um sie herumzugehen." CR>)
-          (<VERB? THROUGH>
-           <DO-WALK ,P?NORTH>)>>
 
 ;"Ermittlungs- und Zeugenaktionen."
 <GLOBAL BLACKWOOD-TRANSFER-READ <>>

@@ -559,10 +559,9 @@
                  <TELL "You work the pump until the ramp sits level with the floor. Mara calls that she can get a trolley over it now." CR>)>)>>
 
 <ROUTINE MD-WARD-TROLLEY-F ()
- <COND (<VERB? EXAMINE> <TELL "The trolley has a catch on each wheel. Push it to set the right catch once you have checked the ramp rail." CR>)
+ <COND (<VERB? EXAMINE> <TELL "The trolley has a catch on the outer wheel. Push it to lock the wheel before moving the patients." CR>)
        (<VERB? PUSH MOVE TURN USE>
         <COND (,MD-TROLLEY <TELL "The trolley is under control." CR>)
-              (<NOT ,MD-RAIL> <TELL "Check the ramp rail first so you know which wheel to lock." CR>)
               (T <SETG MD-TROLLEY T>
                  <SCORE-UPD 3>
                  <TELL "You set the catch on the outer wheel. The trolley turns away from the open edge." CR>)>)>>

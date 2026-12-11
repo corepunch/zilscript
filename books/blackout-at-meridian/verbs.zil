@@ -57,24 +57,18 @@
            "The inspection lamp catches the drone's attention."
            "Turn the lamp away from the lever so the drone follows it, then pull the lever."
            "TURN LAMP. PULL LEVER.">)
-       (<NOT ,MD-GAUGE>
-        <SHOW-HINT 3
-           "The river district needs clearing before the relay can switch."
-           "The river stairs lead west from the bridge."
-           "The flood gauge at the river stairs shows the safe water mark."
-           "READ FLOOD GAUGE.">)
        (<NOT ,MD-PLATFORM>
-        <SHOW-HINT 4
+        <SHOW-HINT 3
            "The ferry platform is too low to reach."
-           "There is a yard wheel in the floodgate yard, north of the river stairs."
-           "Turn the yard wheel to raise the platform to the safe mark."
-           "TURN YARD WHEEL.">)
+           "The pump walk is below the tide arcade by the river."
+           "Read the tide slate in the drowned reading room, then lift the red foot bolt."
+           "READ TIDE SLATE. LIFT FOOT BOLT.">)
        (<NOT ,MD-LINE>
-        <SHOW-HINT 5
+        <SHOW-HINT 4
            "The ferry needs a line to hold it alongside."
-           "A hook could secure the ferry. Check the pump chest west of the floodgate yard."
+           "A hook can be found in the pump walk by the foot bolt."
            "Put the ferry hook in the ferry line at the landing."
-           "OPEN PUMP CHEST. TAKE FERRY HOOK. PUT FERRY HOOK IN FERRY LINE.">)
+           "TAKE FERRY HOOK. PUT FERRY HOOK IN FERRY LINE.">)
        (<NOT ,MD-FERRY>
         <SHOW-HINT 6
            "The ferry is alongside the landing."
@@ -148,9 +142,6 @@
               (T <MSG-LISTEN-BRIDGE>)>)
        (<EQUAL? ,HERE ,MD-SORTING-LOFT>
         <TELL "Hangers knock together in Jude's hands. When he stops, you can hear a pencil scratch from across the table." CR>)
-       (<EQUAL? ,HERE ,MD-X-COAT-RAMP>
-        <COND (,MD-DRIP-RUG-UP <TELL "Warm air hums in the uncovered grille. The voices come from the Sorting Loft, not the floor." CR>)
-              (T <TELL "There is a small, steady breath under the rug. From the loft comes the clack of wooden hangers." CR>)>)
        (<NOT <EQUAL? ,HERE ,RELAY>> <TELL "Listen to anything nearby that seems worth checking. Across the city, rain is still falling." CR>)
        (,DISABLED <MSG-LISTEN-RELAY-DRONE-DOWN>)
        (<MD-DRONE-WATCHING-WALL?>
