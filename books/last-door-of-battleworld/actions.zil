@@ -507,8 +507,6 @@
          <COND (<NOT ,BW-PLAN-READ> <MSG-BW-REVERSE-BLOCK>)
                (,BW-WON <RTRUE>)
                (<NOT ,BW-EVAC-ROUTE> <MSG-BW-EVACUATION-BLOCK>)
-               (<NOT ,BW-RETURN-READY>
-                <TELL "The converter could return power, but the return circuit is not ready." CR>)
                (T <SETG BW-WON 3>
                   <COND (,BW-BELL-RUNG <MSG-VILLAGE-FAREWELL>)>
                   <MSG-BW-EVACUATION-END>
@@ -521,25 +519,12 @@
   stay usable independently of the hero's power checks."
 
 <GLOBAL BW-PASSENGERS-READ <>>
-<GLOBAL BW-CISTERN-SET <>>
-<GLOBAL BW-PLANK-DOWN <>>
-<GLOBAL BW-SURVEY-READ <>>
-<GLOBAL BW-VANE-READ <>>
-<GLOBAL BW-SIGNAL-PINNED <>>
 <GLOBAL BW-SIGNAL-ROUTE <>>
 <GLOBAL BW-FAMILIES-MATCHED <>>
-<GLOBAL BW-SCREEN-SET <>>
-<GLOBAL BW-FERRY-SET <>>
 <GLOBAL BW-GRAIN-READY <>>
 <GLOBAL BW-RATIONS-READY <>>
 <GLOBAL BW-MUSTER-ROUTE <>>
 <GLOBAL BW-EVAC-ROUTE <>>
-<GLOBAL BW-DOCK-READ <>>
-<GLOBAL BW-BRAKE-SET <>>
-<GLOBAL BW-RETURN-CHART-READ <>>
-<GLOBAL BW-ECHO-HEARD <>>
-<GLOBAL BW-BALLAST-LINKED <>>
-<GLOBAL BW-RETURN-READY <>>
 
 <ROUTINE BWX-PASSENGERS-F ()
  <COND (<VERB? READ EXAMINE>
@@ -549,89 +534,22 @@
                <TELL "The skiff passengers are all on the board. One of them, Ren, has asked to stay beside her grandfather. Copy their names for the village. The ridge is quicker on foot. The canal ferry can carry people who need a rest." CR>)
               (T <TELL "There is space for the people from the skiff. Bring them ashore and their names can be entered here." CR>)>)>>
 
-<ROUTINE BWX-WATER-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "The waterwheel feeds the canal. Its paddles are dry above a low tide mark." CR>)
-       (<VERB? MOVE PUSH TURN BW-TURN USE>
-        <COND (,BW-CISTERN-SET <TELL "The wheel is latched open. Water is still flowing toward the canal." CR>)
-              (T <SETG BW-CISTERN-SET T>
-                 <SCORE-UPD 3>
-                 <TELL "Water climbs above the old tide mark and spills into the canal. Far below, a ferry rises from the mud." CR>)>)>>
-
-<ROUTINE BWX-PLANK-F ()
- <COND (<VERB? EXAMINE>
-        <COND (,BW-PLANK-DOWN <TELL "The gangplank lies level across the gap." CR>)
-              (T <TELL "The gangplank rests on a fulcrum, its far end hanging over the gap." CR>)>)
-       (<VERB? PUSH MOVE BW-PULL BW-TURN USE>
-        <COND (,BW-PLANK-DOWN <TELL "The gangplank is already down." CR>)
-              (T <SETG BW-PLANK-DOWN T>
-                 <SCORE-UPD 3>
-                 <TELL "The gangplank tips over and rests on the far stone. The survey station is north." CR>)>)>>
-
-<ROUTINE BWX-SURVEY-F ()
- <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,BW-SURVEY-READ> <SCORE-UPD 2>)>
-        <SETG BW-SURVEY-READ T>
-        <TELL "The survey chart has two lines. The blue ridge path serves people who can walk in the wind. The amber canal path lets them ride, but its ferry sits too low until the cistern fills. The gatehouse signal tells the crew which line to work." CR>)>>
-
-<ROUTINE BWX-VANE-F ()
- <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,BW-VANE-READ> <SCORE-UPD 2>)>
-        <SETG BW-VANE-READ T>
-        <TELL "The vane drops when the gusts come from below. The wind screen at Mill Walk should face the valley to keep the ridge crossing calm." CR>)>>
-
-<ROUTINE BWX-FLARE-F ()
- <COND (<VERB? EXAMINE LOOK-INSIDE>
-        <COND (<FSET? ,BWX-FLARE-LOCKER ,OPENBIT>
-               <TELL "The locker is open. Look for a flag with a loop to clip to " THE ,BWX-SIGNAL-MAST ,PERIOD>)
-              (T <TELL "The flare locker has a loose lid. You can open it by hand." CR>)>)
-       (<VERB? OPEN>
-        <FSET ,BWX-FLARE-LOCKER ,OPENBIT>
-        <COND (<IN? ,BWX-SIGNAL-FLAG ,BWX-FLARE-LOCKER>
-               <TELL "Inside the locker is a folded signal flag." CR>)
-              (T <TELL "The signal flag is out of the locker." CR>)>)>>
-
-<ROUTINE BWX-FLAG-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "One face is blue, the other amber. A sewn loop fits " THE ,BWX-SIGNAL-MAST ,PERIOD>)>>
-
-<ROUTINE BWX-MAST-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSO ,BWX-SIGNAL-FLAG> <EQUAL? ,PRSI ,BWX-SIGNAL-MAST>>
-        <COND (,BW-SIGNAL-PINNED <TELL "The flag is already pinned." CR>)
-              (<IN? ,BWX-SIGNAL-FLAG ,WINNER>
-               <SETG BW-SIGNAL-PINNED T>
-               <SCORE-UPD 3>
-               <REMOVE ,BWX-SIGNAL-FLAG>
-               <TELL "The loop catches. From the gatehouse you can lift either face of the same flag." CR>)
-              (T <TELL "You need to have the signal flag in hand." CR>)>)
-       (<VERB? EXAMINE LOOK-INSIDE>
-        <COND (,BW-SIGNAL-PINNED <TELL "The flag is attached. The two levers in the gatehouse decide which face the crew sees." CR>)
-              (T <TELL "There is an empty catch. Put the signal flag in " THE ,BWX-SIGNAL-MAST ,PERIOD>)>)>>
 
 <ROUTINE BWX-ROUTE-LEVER-F ("AUX" ROUTE)
  <SET ROUTE <COND (<EQUAL? ,PRSO ,BWX-RIDGE-LEVER> 1) (T 2)>>
  <COND (<VERB? EXAMINE>
         <COND (<EQUAL? .ROUTE 1>
-               <TELL "The ridge lever is stamped MILL WALK in blue letters." CR>)
-              (T <TELL "The canal lever is stamped REED PATH in amber letters." CR>)>)
+               <TELL "The ridge lever is stamped RIDGE in blue letters." CR>)
+              (T <TELL "The canal lever is stamped CANAL in amber letters." CR>)>)
        (<VERB? MOVE PUSH BW-PULL BW-TURN USE>
         <COND (,BW-EVAC-ROUTE <TELL "The receiving gate is open. People are already on the route they agreed to." CR>)
-              (<NOT ,BW-SURVEY-READ> <TELL "The lever connects to a path below, but you don't know which one it serves." CR>)
               (<NOT ,BW-PASSENGERS-READ> <TELL "The crew has nowhere to send people. Nobody's names are on the board yet." CR>)
-              (<NOT ,BW-SIGNAL-PINNED> <TELL "The lever tugs an empty cable. There is no flag on the mast." CR>)
               (<EQUAL? .ROUTE ,BW-SIGNAL-ROUTE> <TELL "That route is already showing." CR>)
               (T <SETG BW-SIGNAL-ROUTE .ROUTE>
                  <COND (<EQUAL? .ROUTE 1>
-                        <TELL "The flag shows blue. The dispatch crew heads for Mill Walk beyond the village commons. The camp steps are open below you." CR>)
-                       (T <TELL "The flag shows amber. The dispatch crew takes the canal path at the village commons. The camp steps are open below you." CR>)>)>)>>
+                        <TELL "The flag shows blue. The camp steps are open below you." CR>)
+                       (T <TELL "The flag shows amber. The camp steps are open below you." CR>)>)>)>>
 
-<ROUTINE BW-RIDGE-PATH ()
- <COND (<EQUAL? ,BW-SIGNAL-ROUTE 1> ,BWX-MILL-WALK)
-       (T <TELL "Mill Walk is empty. No crew has been sent this way." CR> <RFALSE>)>>
-
-<ROUTINE BW-CANAL-PATH ()
- <COND (<EQUAL? ,BW-SIGNAL-ROUTE 2> ,BWX-REED-PATH)
-       (T <TELL "Reed Path is empty. No crew has been sent this way." CR> <RFALSE>)>>
 
 <ROUTINE BWX-FAMILY-F ()
  <COND (<VERB? READ EXAMINE>
@@ -641,25 +559,6 @@
                <TELL "You match the families to the names from the passenger board. Ren has drawn a loop around herself and her grandfather. You leave their names together for " THE ,BWX-MUSTER-ROLL ,PERIOD>)
               (T <TELL "The family board has spaces beside several names. The passenger board in the dispatch yard will tell you who came off the skiff." CR>)>)>>
 
-<ROUTINE BWX-SCREEN-F ()
- <COND (<VERB? EXAMINE> <TELL "The wind screen swivels on its foot. One face is smooth, the other catches the gusts." CR>)
-       (<VERB? PUSH MOVE BW-TURN USE>
-        <COND (<NOT ,BW-VANE-READ>
-               <TELL "The wind could catch either face. You have no idea which way the gusts come from." CR>)
-              (,BW-SCREEN-SET <TELL "The screen is already shielding the walk." CR>)
-              (T <SETG BW-SCREEN-SET T>
-                 <SCORE-UPD 3>
-                 <TELL "You set the screen toward the valley. In the quiet behind it, Ren takes her grandfather's arm and the two walk through." CR>)>)>>
-
-<ROUTINE BWX-FERRY-F ()
- <COND (<VERB? EXAMINE> <TELL "The ferry chain runs down to a landing. Its links are slack." CR>)
-       (<VERB? PUSH MOVE BW-PULL USE>
-        <COND (<NOT ,BW-CISTERN-SET>
-               <TELL "The ferry digs into the mud. The water is too low to float it." CR>)
-              (,BW-FERRY-SET <TELL "The ferry is already tied to the landing." CR>)
-              (T <SETG BW-FERRY-SET T>
-                 <SCORE-UPD 3>
-                 <TELL "The ferry noses up against the landing. Ren's grandfather sits down in the bow and holds a place at his side." CR>)>)>>
 
 <ROUTINE BWX-GRAIN-F ()
  <COND (<VERB? EXAMINE> <TELL "Dry grain fills a long trough. A scoop rests at one end, beside a row of empty meal sacks." CR>)
@@ -684,13 +583,11 @@
  <COND (<VERB? READ EXAMINE>
         <COND (<NOT ,BW-RATIONS-READY> <TELL "The roll has names, but the travelers have no food for the crossing yet." CR>)
               (<EQUAL? ,BW-SIGNAL-ROUTE 1>
-               <COND (,BW-SCREEN-SET <SETG BW-MUSTER-ROUTE 1>
-                      <TELL "Everyone is accounted for on the ridge list. The receiving gate can open." CR>)
-                     (T <TELL "The ridge walkers are waiting for the wind screen at Mill Walk." CR>)>)
+               <SETG BW-MUSTER-ROUTE 1>
+               <TELL "Everyone is accounted for on the ridge list. The receiving gate can open." CR>)
               (<EQUAL? ,BW-SIGNAL-ROUTE 2>
-               <COND (,BW-FERRY-SET <SETG BW-MUSTER-ROUTE 2>
-                      <TELL "Everyone is accounted for on the ferry list. The receiving gate can open." CR>)
-                     (T <TELL "The canal group is waiting for the ferry at Reed Path." CR>)>)
+               <SETG BW-MUSTER-ROUTE 2>
+               <TELL "Everyone is accounted for on the ferry list. The receiving gate can open." CR>)
               (T <TELL "The muster room is waiting for the gatehouse signal." CR>)>)>>
 
 <ROUTINE BWX-RECEIVE-F ()
@@ -711,71 +608,6 @@
                        (T <TELL "The ferry crew brings its passengers under cover. Ren makes her grandfather laugh by calling him captain." CR>)>
                  <TELL "The people are ready for a way home. Take the stair down to the market for the Loom or the Worldship." CR>)>)>>
 
-<ROUTINE BWX-DOCK-F ()
- <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,BW-DOCK-READ> <SCORE-UPD 2>)>
-        <SETG BW-DOCK-READ T>
-        <TELL "The slate warns that the converter rocks the deck once each cycle. Push the bridge brake when the deck dips on your side. A return chart in the map vault shows where power can go." CR>)>>
-
-<ROUTINE BWX-BRAKE-F ()
- <COND (<VERB? EXAMINE> <TELL "The bridge brake has a tooth that must take the deck's weight. The deck rises and falls in a slow cycle." CR>)
-       (<VERB? PUSH MOVE BW-TURN USE>
-        <COND (<NOT ,BW-DOCK-READ> <TELL "The deck is rising under the brake. You don't know when it dips." CR>)
-              (,BW-BRAKE-SET <TELL "The brake is holding the deck level." CR>)
-              (T <SETG BW-BRAKE-SET T>
-                 <SCORE-UPD 3>
-                 <TELL "You wait for the dip. The brake takes the deck's weight, and the way north to the cargo hold comes level." CR>)>)>>
-
-<ROUTINE BWX-DRAWER-F ()
- <COND (<VERB? EXAMINE> <TELL "A diagram on the cargo drawer shows a shunt bridging two contacts. The drawer can be opened the rest of the way." CR>)
-       (<VERB? OPEN>
-        <FSET ,BWX-CARGO-DRAWER ,OPENBIT>
-        <COND (<IN? ,BWX-BRASS-SHUNT ,BWX-CARGO-DRAWER>
-               <TELL "A brass shunt sits in a cutout in the drawer." CR>)
-              (T <TELL "The shunt's cutout is empty." CR>)>)>>
-
-<ROUTINE BWX-SHUNT-F ()
- <COND (<VERB? EXAMINE> <TELL "The shunt joins two contacts exactly the width of the gap in " THE ,BWX-BALLAST-SOCKET ,PERIOD>)>>
-
-<ROUTINE BWX-CHART-F ()
- <COND (<VERB? READ EXAMINE>
-        <SETG BW-RETURN-CHART-READ T>
-        <TELL "Two lines lead back toward Battleworld. Either can return power, but only the one receiving a live answer is safe. Listen at the echo grille to hear which route the people are using." CR>)>>
-
-<ROUTINE BWX-GRILLE-F ()
- <COND (<VERB? EXAMINE LISTEN>
-        <COND (<NOT ,BW-EVAC-ROUTE> <TELL "The grille repeats your steps. It will relay an answer when the receiving gate is open and the people are in shelter." CR>)
-              (T <SETG BW-ECHO-HEARD T>
-                 <SCORE-UPD 3>
-                 <COND (,BW-KLAW-FREE <TELL "Klaw taps a note beside the open prism. An answer comes through the grille. ">)>
-                 <COND (<EQUAL? ,BW-EVAC-ROUTE 1>
-                        <TELL "Three brisk footfalls answer from the ridge. That is the line carrying the live signal." CR>)
-                       (T <TELL "Two deliberate knocks answer from the canal ferry. That is the line carrying the live signal." CR>)>)>)>>
-
-<ROUTINE BWX-BALLAST-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSO ,BWX-BRASS-SHUNT> <EQUAL? ,PRSI ,BWX-BALLAST-SOCKET>>
-        <COND (,BW-BALLAST-LINKED <TELL "The ballast circuit is already joined." CR>)
-              (<IN? ,BWX-BRASS-SHUNT ,WINNER>
-               <SETG BW-BALLAST-LINKED T>
-               <SCORE-UPD 3>
-               <REMOVE ,BWX-BRASS-SHUNT>
-               <TELL "The shunt bridges the gap. The bright line continues north to the return station." CR>)
-              (T <TELL "Have the brass shunt in hand before fitting it." CR>)>)
-       (<VERB? EXAMINE LOOK-INSIDE>
-        <COND (,BW-BALLAST-LINKED <TELL "There is a steady light in the joined socket." CR>)
-              (T <TELL "A gap breaks the return circuit. Two contacts wait for a bridge." CR>)>)>>
-
-<ROUTINE BWX-DIAL-F ()
- <COND (<VERB? EXAMINE> <TELL "The dial has two positions. A faded label reads CONNECT TO LIVE LINE." CR>)
-       (<VERB? TURN BW-TURN MOVE USE>
-        <COND (,BW-RETURN-READY <TELL "The dial is already set to the live line." CR>)
-              (<NOT ,BW-RETURN-CHART-READ> <TELL "The dial clicks between two positions, but you don't know which line is safe." CR>)
-              (<NOT ,BW-BALLAST-LINKED> <TELL "The dial has no power. The return circuit is broken somewhere behind you." CR>)
-              (<NOT ,BW-ECHO-HEARD> <TELL "The dial is live, but you don't know which line the people are using." CR>)
-              (T <SETG BW-RETURN-READY T>
-                 <COND (<EQUAL? ,BW-EVAC-ROUTE 1> <TELL "You connect the converter to the live ridge line." CR>)
-                       (T <TELL "You connect the converter to the live canal line." CR>)>
-                 <TELL "The converter is through the west passage." CR>)>)>>
 
 <ROUTINE MSG-BW-EVACUATION-BLOCK ()
  <COND (<NOT ,BW-SIGNAL-ROUTE>
@@ -935,18 +767,8 @@
 
 ;"District scenes."
 
-;"Local relief work: ridge warning, village bedding, and the live witness.
-  The three optional discoveries change the return epilogue but never block
-  the original finale. Rooms and object declarations live in dungeon.zil."
-
-<GLOBAL BWD-DRAIN-LOW <>>
-<GLOBAL BWD-RIDGE-SENT <>>
-<GLOBAL BWD-MATCHED <>>
-<GLOBAL BWD-WRAPPED <>>
-<GLOBAL BWD-BEDDING-SENT <>>
-<GLOBAL BWD-REPEAT-HEARD <>>
-<GLOBAL BWD-SAMPLE-PRINTED <>>
-<GLOBAL BWD-WITNESS-SENT <>>
+;"Local relief work: ridge shelter and the records deck.
+  Rooms and object declarations live in dungeon.zil."
 
 <ROUTINE BWD-HINGE-F ()
  <COND (<VERB? EXAMINE> <TELL "The lower pin has worn to a bright half-moon. The door is gone; its hinge still moves when the shelters breathe." CR>)
@@ -958,19 +780,6 @@
        (<VERB? RUB> <TELL "The highest nail has a wire around it. Someone measured a child against this wall well after the flood." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
-<ROUTINE BWD-SLUICE-F ()
- <COND (<VERB? EXAMINE RUB KNOCK>
-        <COND (,BWD-DRAIN-LOW
-               <TELL "The blue notch marks a safe depth. The float has dropped below it; the treads on the crossing are clear." CR>)
-              (<VERB? RUB KNOCK>
-               <TELL "The float shivers without dropping. Water must actually leave the drain." CR>)
-              (T <TELL "A blue notch marks a safe depth. The brass float is above the notch. Pumping the drain would clear the crossing." CR>)>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-COUNTER-F ()
- <COND (<VERB? EXAMINE> <TELL "There is a shallow circle cut into the felt. Someone set a hot cup here often enough to burn its shape into the stone." CR>)
-       (<VERB? RUB> <TELL "The felt is only damp at the edges. This would still be a good place to rest." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
 <ROUTINE BWD-DRAIN-F ()
  <COND (<VERB? EXAMINE> <TELL "A bent tube leads to a channel farther down the slope. The piston is stiff with disuse." CR>)
@@ -981,34 +790,6 @@
                  <TELL "The piston coughs. Water slips under the blue mark and you hear the boards at the crossing settle." CR>)>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
-<ROUTINE BWD-BENCH-F ()
- <COND (<VERB? EXAMINE> <TELL "The groove takes one fine strand. A warning signal needs a note fine enough to pass through the slotted rotor." CR>)
-       (<VERB? RUB> <TELL "A thumbnail catches in the groove. Whoever did this had to hear the note again and again." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-MEASURE-F ()
- <COND (<VERB? EXAMINE> <TELL "Above the blue line is safe footing. Below it the crossing is too deep to see the next tread. The drain pit controls this water." CR>)
-       (<VERB? RUB> <TELL "Your finger traces a set of small grooves: people tested the water here, not from the dry end." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-CABINET-F ()
- <COND (<VERB? EXAMINE> <TELL "The cupboard has a spring catch, not a lock. Something small rattles inside." CR>)
-       (<VERB? OPEN> <COND (<FSET? ,BWD-CABINET-PROP ,OPENBIT>
-               <TELL "It is already open." CR>)
-              (T <FSET ,BWD-CABINET-PROP ,OPENBIT>
-                 <COND (<IN? ,BWD-REED ,BWD-CABINET-PROP> <TELL "You catch the spring with your thumb. Inside, a small ceramic reed lies in a felt groove." CR>)
-                       (T <TELL "You open it. It is empty." CR>)>)>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-TELLTALE-F ()
- <COND (<VERB? EXAMINE> <TELL "The strip lifts twice. Two short notes meant shelter, not an order to run. The rotor was cut to make that warning." CR>)
-       (<VERB? LISTEN> <TELL "Click, click. It is the same interval as two footsteps, with plenty of room for a slower third." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-RAG-F ()
- <COND (<VERB? EXAMINE> <TELL "The bars protect a drainage channel, not a doorway. Past the grating the duct comes up against the old rotor." CR>)
-       (<VERB? PULL BW-PULL MOVE> <TELL "The grating is pinned from below. You straighten one sodden strip instead of sending it down the drain." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
 <ROUTINE BWD-ROTOR-F ()
  <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,BWD-ROTOR-PROP>>
@@ -1020,250 +801,30 @@
        (<AND <EQUAL? ,PRSO ,BWD-ROTOR-PROP> <VERB? OPEN USE>> <TELL "A reed would fit in the near slot. That slot speaks at the end of a pulse; a bare rotor just rattles." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
-<ROUTINE BWD-WIND-F ()
- <COND (<VERB? EXAMINE> <TELL "Two layers of paper fold the echoes inward. You can hear the rotor from this recess without the storm drowning it out." CR>)
-       (<VERB? LISTEN> <TELL "The sound in the folds is the rotor, separated from the rush of wind." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-LOOKOUT-F ()
- <COND (<VERB? EXAMINE> <TELL "The crank lets wind into the rotor. A label reads RIDGE WARNING." CR>)
-       (<VERB? TURN BW-TURN MOVE PUSH USE>
-        <COND (,BWD-RIDGE-SENT <TELL "The shelters below know the signal now. They answer with two knocks." CR>)
-              (<NOT <IN? ,BWD-REED ,BWD-ROTOR-PROP>>
-               <TELL "The bare rotor clatters. Without a reed it makes noise, not a signal." CR>)
-              (<NOT ,BWD-DRAIN-LOW>
-               <TELL "The rotor hums, but the flooded duct swallows the sound before it reaches anywhere." CR>)
-              (T <SETG BWD-RIDGE-SENT T>
-                 <SCORE-UPD 3>
-                 <TELL "Two short notes carry down the ridge. For a second there is no reply. Then they come back, the second knock made by a smaller hand." CR>)>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
 <ROUTINE BWD-CHALK-F ()
  <COND (<VERB? EXAMINE> <TELL "The people collecting bedding wrote down names, not numbers. Ren put her name and her grandfather’s on one line." CR>)
        (<VERB? READ> <TELL "The first names have a red string across them. The marks are sorted by household." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
-<ROUTINE BWD-WARM-F ()
- <COND (<VERB? EXAMINE> <TELL "The top is too hot, the sides just right. The marks at knee height are from children warming their hands." CR>)
-       (<VERB? RUB> <TELL "The heat travels under your fingernails. Outside, the rain does not seem quite so loud." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
 <ROUTINE BWD-TALLY-F ()
  <COND (<VERB? READ EXAMINE> <TELL "The tally reads REN + GRANDFATHER: RED BIRD. Each household has a symbol beside its name." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
-<ROUTINE BWD-SLEEP-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,BWD-SLEEP-PROP>>
-        <COND (<NOT <EQUAL? ,PRSO ,BWD-TAG>> <TELL "That will not fit. The lid closes over a neat shallow notch. A red-bird tag would catch there without ripping the linen." CR>)
-              (<NOT <IN? ,BWD-TAG ,WINNER>> <TELL "Hold it in your hand before fitting it." CR>)
-              (,BWD-MATCHED <TELL "That household’s bedding is already matched." CR>)
-              (T <SETG BWD-MATCHED T> <SCORE-UPD 3> <MOVE ,BWD-TAG ,BWD-SLEEP-PROP> <TELL "The tag catches. Under the basket’s handle you find a blanket stitched to a smaller one. In the mending room, the quilt frame can hold them together." CR>)>)
-       (<AND <EQUAL? ,PRSO ,BWD-SLEEP-PROP> <VERB? EXAMINE LOOK-INSIDE>> <TELL "The lid closes over a neat shallow notch. A red-bird tag would catch there without ripping the linen." CR>)
-       (<AND <EQUAL? ,PRSO ,BWD-SLEEP-PROP> <VERB? OPEN USE>> <TELL "The lid closes over a neat shallow notch. A red-bird tag would catch there without ripping the linen." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-SILL-F ()
- <COND (<VERB? EXAMINE> <TELL "The marks stop at Ren’s chin. The last one was added while her grandfather was sitting close enough to hold the ribbon taut." CR>)
-       (<VERB? RUB> <TELL "Someone left the last knot loose. There can be another mark if they make it home." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-BREAD-F ()
- <COND (<VERB? EXAMINE> <TELL "The clamp can hold bread with one hand, the way a neighbor might hold a door. The bite marks are small." CR>)
-       (<VERB? PUSH MOVE> <TELL "The clamp opens. You leave the bread where the next person can get at it." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-ROOK-F ()
- <COND (<VERB? EXAMINE> <TELL "The cord is worn at the red-bird loop. Families hung their bedding tags here so they could carry a basket with both hands." CR>)
-       (<VERB? PULL BW-PULL MOVE> <TELL "The cord springs back. Only the tag clipped to it should come away." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-APRON-F ()
- <COND (<VERB? EXAMINE> <TELL "The bottom link hangs in the gutter so water doesn’t drum on the windows. A loop above it was repaired with a crooked bit of wire." CR>)
-       (<VERB? LISTEN> <TELL "Between the drops you hear someone counting only the people who have actually arrived." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-QUEUE-F ()
- <COND (<VERB? EXAMINE> <TELL "The rail is worn at the corner where families wait. Marks for the next place are carved in chalk, easy to rub out." CR>)
-       (<VERB? RUB> <TELL "A low notch is deep enough for a child to curl three fingers into it." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-CHAPEL-F ()
- <COND (<VERB? EXAMINE> <TELL "The point is blunt so it won’t split thick linen. A tag on a loose blanket can be mended without unpicking the whole thing." CR>)
-       (<VERB? RUB> <TELL "The needle rocks in the cork. Whoever left it set it where the next worker couldn’t prick a finger." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-QUILT-F ()
- <COND (<VERB? EXAMINE> <TELL "The quilt frame can hold a household’s blankets together. It is loose and waiting." CR>)
-       (<VERB? PULL BW-PULL MOVE USE>
-        <COND (,BWD-WRAPPED <TELL "The right bundles are tied. The room smells of clean linen." CR>)
-              (<NOT ,BWD-MATCHED> <TELL "You could tie any two blankets here, but which ones belong together?" CR>)
-              (T <SETG BWD-WRAPPED T>
-                 <SCORE-UPD 3>
-                 <TELL "You pull out the slack. A bigger quilt folds around a smaller one without hiding its corner. They can carry both without letting go of each other." CR>)>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-PLAY-F ()
- <COND (<VERB? EXAMINE> <TELL "The crowded square has an extra footprint in it. They must have given someone a turn who showed up late." CR>)
-       (<VERB? RUB> <TELL "Chalk comes away on your palm. You put your own small dash next to the added square." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-RIVER-F ()
- <COND (<VERB? EXAMINE> <TELL "An iron hook hangs by a rope that runs through the wall to the river crossing." CR>)
-       (<VERB? PULL BW-PULL MOVE USE>
-        <COND (,BWD-BEDDING-SENT <TELL "You hear the carriers on the sheltered path. They have what they came for." CR>)
-              (<NOT ,BWD-WRAPPED> <TELL "No one should come out in this rain for loose blankets. The bundles are not tied yet." CR>)
-              (T <SETG BWD-BEDDING-SENT T>
-                 <SCORE-UPD 3>
-                 <TELL "A hook answers yours from downriver. Someone takes up the bedding. Ren holds the smaller corner while her grandfather takes the weight." CR>)>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-WAKE-F ()
- <COND (<VERB? EXAMINE> <TELL "The handrail is doubled where a place on the deck used to move. A crew that had to run here wanted one thing that would stay put." CR>)
-       (<VERB? RUB> <TELL "The next tremor holds itself to the deck. The handrail keeps your fingers steady." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-LENS-F ()
- <COND (<VERB? EXAMINE> <TELL "The pupil is a tiny clock. It records one change after another, whether or not anyone has agreed to it." CR>)
-       (<VERB? LISTEN> <TELL "The pupil rocks three times and resets. The sound might be a memory, except that it never breathes." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-CHEST-F ()
- <COND (<VERB? EXAMINE> <TELL "The envelope keeps a blank strip from curling in dry air. There is a thumb tab to open it." CR>)
-       (<VERB? OPEN> <COND (<FSET? ,BWD-CHEST-PROP ,OPENBIT>
-               <TELL "It is already open." CR>)
-              (T <FSET ,BWD-CHEST-PROP ,OPENBIT>
-                 <COND (<IN? ,BWD-SAMPLE ,BWD-CHEST-PROP> <TELL "The sleeve opens along its seam. A blank strip lies flat inside." CR>)
-                       (T <TELL "You open it. It is empty." CR>)>)>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
 <ROUTINE BWD-HALL-F ()
  <COND (<VERB? EXAMINE> <TELL "One long shadow appears at the same point every time. It is the length of a single press, not the length of a voice." CR>)
        (<VERB? RUB> <TELL "A series of identical hills presses back. A hand at the other end would not make exactly the same mark twice." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
-<ROUTINE BWD-PRINT-F ()
- <COND (<VERB? EXAMINE> <TELL "The rack loads a recording one strip at a time. An empty strip goes through the printing bed farther in, not here." CR>)
-       (<VERB? PUSH MOVE> <TELL "One empty clip advances. Its click is much louder than the paper it has not carried." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-WHISPER-F ()
- <COND (<VERB? EXAMINE> <TELL "The horn curls toward its source instead of out to a room. Its brass lip is smooth from many ears." CR>)
-       (<VERB? LISTEN>
-        <SETG BWD-REPEAT-HEARD T>
-        <TELL "You hold your breath through two pulses. The same crowd answers each time, on exactly the same beat. Nobody is taking a breath on the far end." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-CLOAK-F ()
- <COND (<VERB? EXAMINE> <TELL "Inside the turned cuff there is a repaired seam, and a small thumb mark in the dust. It belonged to someone who expected to come back." CR>)
-       (<VERB? RUB> <TELL "Your fingers find the place an elbow used to be. No printed answer could tell you that." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
 <ROUTINE BWD-CUSTODY-F ()
  <COND (<VERB? EXAMINE READ> <TELL "The plate says HOLD THE ORIGINAL. In smaller type: leave the duplicate in circulation. The record was built to keep the two apart." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
-<ROUTINE BWD-REGISTER-F ()
- <COND (<VERB? EXAMINE> <TELL "The original was a command to stay; the repeat was stored as an answer. Nothing here proves anybody spoke back." CR>)
-       (<VERB? READ> <TELL "The same mark appears for every household. A copy can prove the repetition without destroying the original." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
-<ROUTINE BWD-REDACTOR-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,BWD-REDACTOR-PROP>>
-        <COND (<NOT <EQUAL? ,PRSO ,BWD-SAMPLE>> <TELL "That will not fit. The bed holds a strip tight to record a sample. Compare the recording through the ear trumpet before choosing what to print." CR>)
-              (<NOT <IN? ,BWD-SAMPLE ,WINNER>> <TELL "Hold it in your hand before fitting it." CR>)
-              (,BWD-SAMPLE-PRINTED <TELL "No need to print it twice. Carry the sample to " THE ,BWD-SERVICE-PROP ,PERIOD>)
-              (<NOT ,BWD-REPEAT-HEARD> <TELL "The bed cannot tell one impression from another. You haven't heard the difference yourself yet." CR>)
-              (T <SETG BWD-SAMPLE-PRINTED T>
-                 <SCORE-UPD 3>
-                 <PUTP ,BWD-SAMPLE ,P?DESC "printed strip">
-                 <TELL "You press the repeat into the strip and lift it out again. The marks are identical. The original remains in custody." CR>)>)
-       (<AND <EQUAL? ,PRSO ,BWD-REDACTOR-PROP> <VERB? EXAMINE LOOK-INSIDE>> <TELL "The printing bed holds a strip tight enough to record a pressure impression." CR>)
-       (<AND <EQUAL? ,PRSO ,BWD-REDACTOR-PROP> <VERB? OPEN USE>> <TELL "The printing bed holds a strip tight enough to record a pressure impression." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-COUNTERFOIL-F ()
- <COND (<VERB? EXAMINE> <TELL "One notch per loop makes the repeat length visible. You could count the intervals without understanding a single word." CR>)
-       (<VERB? LISTEN> <TELL "After three clicks the spool pauses, then makes exactly the same three. Nobody waits for a turn to speak." CR>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-SERVICE-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,BWD-SERVICE-PROP>>
-        <COND (<EQUAL? ,PRSO ,BWD-SAMPLE> <BWD-SEND-SAMPLE>)
-              (T <TELL "Only a printed strip will pass through the speaker’s slot." CR>)>)
-       (<VERB? EXAMINE> <TELL "A printed strip can travel down the slot to the crew. They can hear the repeated answer beside their own live call." CR>)
-       (<VERB? USE PUSH MOVE> <BWD-SEND-SAMPLE>)
-       (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
-
-<ROUTINE BWD-SEND-SAMPLE ()
- <COND (,BWD-WITNESS-SENT <TELL "The service speaker is quiet. The crew has kept your copy." CR>)
-       (<NOT ,BWD-SAMPLE-PRINTED> <TELL "The speaker has nothing to relay. The slot is empty." CR>)
-       (<NOT <IN? ,BWD-SAMPLE ,WINNER>> <TELL "Bring the printed strip to the speaker; a memory of it will not fit in the slot." CR>)
-       (T <SETG BWD-WITNESS-SENT T>
-          <SCORE-UPD 3>
-          <MOVE ,BWD-SAMPLE ,BWD-SERVICE-PROP>
-          <TELL "A repeated chant goes down the speaker. A woman on the deck below interrupts it with one plain sentence: 'I am here, and I haven't answered yet.'" CR>)>>
-
-<ROUTINE BWD-REED-F ()
- <COND (<VERB? EXAMINE> <TELL "A spot of enamel marks the root. The narrow end will touch both walls of the rotor slot." CR>)
-       (<AND <VERB? TAKE> ,BWD-RIDGE-SENT <IN? ,BWD-REED ,BWD-ROTOR-PROP>>
-        <TELL "Leave the reed in place while people are using the signal." CR>)>>
-
-<ROUTINE BWD-TAG-F ()
- <COND (<VERB? EXAMINE READ> <TELL "This tag shows a red bird with one crooked wing. The bedding tally names the household that drew it." CR>)
-       (<AND <VERB? TAKE> ,BWD-MATCHED <IN? ,BWD-TAG ,BWD-SLEEP-PROP>>
-        <TELL "The basket is spoken for. Leave its tag where the crew can see it." CR>)>>
-
-<ROUTINE BWD-SAMPLE-DESC ()
- <COND (,BWD-SAMPLE-PRINTED <TELL "A printed strip is lying here." CR>)
-       (T <TELL "A blank strip is lying here." CR>)>>
-
-<ROUTINE BWD-SAMPLE-F ()
- <COND (<VERB? EXAMINE READ>
-        <COND (,BWD-SAMPLE-PRINTED
-               <TELL "The strip preserves three identical impressions. There is no space for a different reply." CR>)
-              (T <TELL "The blank strip is not ink paper. Pressure instead of ink will lift a mark on it." CR>)>)
-       (<AND <VERB? TAKE> ,BWD-WITNESS-SENT <IN? ,BWD-SAMPLE ,BWD-SERVICE-PROP>>
-        <TELL "The crew still needs the copy. Leave it in the speaker." CR>)>>
-
-<ROUTINE BWD-SLUICE-ROOM (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL <GETP ,HERE ,P?LDESC> CR>
-        <COND (,BWD-DRAIN-LOW
-               <TELL "The float makes a light knock below the blue mark." CR>)
-              (T <TELL "The float keeps knocking against its stop." CR>)>)>>
-
-<ROUTINE BWD-CROSSING-ROOM (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL <GETP ,HERE ,P?LDESC> CR>
-        <COND (,BWD-DRAIN-LOW
-               <TELL "Water has fallen below the treads. You can cross without getting your feet wet." CR>)
-              (T <TELL "Water covers the crossing treads. The piston pump can lower it." CR>)>)>>
-
-<ROUTINE BWD-LOOKOUT-ROOM (RARG)
- <COND (<AND <EQUAL? .RARG ,M-LOOK> ,BWD-RIDGE-SENT>
-        <TELL "The camp is answering from under cover." CR>)> <RFALSE>>
-<ROUTINE BWD-SLEEP-ROOM (RARG)
- <COND (<AND <EQUAL? .RARG ,M-LOOK> ,BWD-MATCHED>
-        <TELL "The red bird faces outward on the basket." CR>)> <RFALSE>>
-<ROUTINE BWD-QUILT-ROOM (RARG)
- <COND (<AND <EQUAL? .RARG ,M-LOOK> ,BWD-BEDDING-SENT>
-        <TELL "The padded table is empty now. The workers have taken the bedding." CR>)> <RFALSE>>
-<ROUTINE BWD-RIVER-ROOM (RARG)
- <COND (<AND <EQUAL? .RARG ,M-LOOK> ,BWD-BEDDING-SENT>
-        <TELL "There is no more movement on the crossing; the carriers are sheltered." CR>)> <RFALSE>>
-<ROUTINE BWD-REGISTER-ROOM (RARG)
- <COND (<AND <EQUAL? .RARG ,M-LOOK> ,BWD-WITNESS-SENT>
-        <TELL "Fresh marks after the old impressions are no longer all the same length." CR>)> <RFALSE>>
-<ROUTINE BWD-SERVICE-ROOM (RARG)
- <COND (<AND <EQUAL? .RARG ,M-LOOK> ,BWD-WITNESS-SENT>
-        <TELL "A live voice checks for a reply and waits long enough to get one." CR>)> <RFALSE>>
 
 <ROUTINE BWD-AFTERMATH ()
- <COND (,BWD-RIDGE-SENT <TELL "The people from the ridge shelters use two knocks to find each other at the door." CR>)>
- <COND (,BWD-BEDDING-SENT <TELL "Ren and her grandfather step across carrying one bundle by its two corners." CR>)>
- <COND (,BWD-WITNESS-SENT <TELL "The Worldship no longer answers for the people. It has left enough silence after each call for someone to say no." CR>)>
- <COND (<IN? ,BW-TIN-HORSE ,BW-TAVI-BENCH>
-        <TELL "Before he crosses, Tavi sets the horse on the threshold and lets Lina push it through first." CR>)>>
+ <RFALSE>>
 
 <ROUTINE BWD-CHOICES ()
  <COND (<AND <EQUAL? ,HERE ,RIDGE> ,BW-SHIELD> <CHOICE "bwd.ridge.east" "Visit the shelter passages" "east" ,CHOICE-RETURN 66>)
