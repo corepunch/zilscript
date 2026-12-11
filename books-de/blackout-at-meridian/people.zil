@@ -93,7 +93,7 @@
               (<NOT ,MD-TROLLEY> <TELL "Der Trolley könnte rutschen. Stell seine Sperre ein, bevor du jemanden bewegst." CR>)
               (T <SETG MD-CLINIC T>
                  <SCORE-UPD 5>
-                 <COND (<EQUAL? ,MD-CREW 1> <MOVE ,MD-DECKHAND ,MD-CLINIC-ROOF>)>
+                 <COND (<EQUAL? ,MD-CREW 1> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
                  <TELL "Mara ruft jeden Namen, während du den Patienten nach oben hilfst. Auf dem letzten Absatz fragt ein Junge, ob er für die Decken zuständig sein kann. Mara gibt ihm zwei und kehrt für mehr zurück. Der Schrank im Wäschelager hat jetzt eine isolierte Verbindung abzugeben." CR>)>)>>
 
 <ROUTINE MD-STALLHOLDERS-F ()
