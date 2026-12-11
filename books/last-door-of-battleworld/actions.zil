@@ -784,21 +784,12 @@
 <ROUTINE BWD-DRAIN-F ()
  <COND (<VERB? EXAMINE> <TELL "A bent tube leads to a channel farther down the slope. The piston is stiff with disuse." CR>)
        (<VERB? PUSH MOVE USE RPG-POWER>
-        <COND (,BWD-DRAIN-LOW <TELL "Only a trickle remains in the drain." CR>)
-              (T <SETG BWD-DRAIN-LOW T>
-                 <SCORE-UPD 3>
-                 <TELL "The piston coughs. Water slips under the blue mark and you hear the boards at the crossing settle." CR>)>)
+        <TELL "The piston coughs. Water slips under the blue mark and you hear the channel clear below." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
 
 <ROUTINE BWD-ROTOR-F ()
- <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,BWD-ROTOR-PROP>>
-        <COND (<NOT <EQUAL? ,PRSO ,BWD-REED>> <TELL "That will not fit. A reed would fit in the near slot. That slot speaks at the end of a pulse; a bare rotor just rattles." CR>)
-              (<NOT <IN? ,BWD-REED ,WINNER>> <TELL "Hold it in your hand before fitting it." CR>)
-
-              (T <MOVE ,BWD-REED ,BWD-ROTOR-PROP> <TELL "The reed touches both walls of the slot. The next gust sets it humming." CR>)>)
-       (<AND <EQUAL? ,PRSO ,BWD-ROTOR-PROP> <VERB? EXAMINE LOOK-INSIDE>> <TELL "A reed would fit in the near slot. That slot speaks at the end of a pulse; a bare rotor just rattles." CR>)
-       (<AND <EQUAL? ,PRSO ,BWD-ROTOR-PROP> <VERB? OPEN USE>> <TELL "A reed would fit in the near slot. That slot speaks at the end of a pulse; a bare rotor just rattles." CR>)
+ <COND (<AND <EQUAL? ,PRSO ,BWD-ROTOR-PROP> <VERB? EXAMINE LOOK-INSIDE USE>> <TELL "Tiny slots cut in the rotor pick out the storm's noise. Each pulse comes in a measured beat." CR>)
        (<VERB? TAKE> <TELL "It is fixed in place." CR>)>>
 
 
@@ -1086,8 +1077,7 @@
 
 <ROUTINE MSG-CAMP ()
  <TELL "Ms. Marvel runs camp in half a schoolyard. A brass beacon crackles beside her. The bridge is north and the sheltered ridge is south." CR>
- <COND (,BW-SIGNAL-ROUTE <TELL "The steps up to the gatehouse are open." CR>)>
- <COND (,BWD-RIDGE-SENT <TELL "Two small knocks come from under the ridge shelter and Ms. Marvel answers from the yard." CR>)>>
+ <COND (,BW-SIGNAL-ROUTE <TELL "The steps up to the gatehouse are open." CR>)>>
 
 <ROUTINE MSG-SPAN ()
  <TELL "A small boat hangs below the broken bridge. Its passengers sit very still. A hand winch grips the rope. The boat blocks the way north to market. Camp is south." CR>>
