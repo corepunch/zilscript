@@ -780,7 +780,7 @@
         (IN DIRECTORS-OFFICE)
         (SYNONYM DOOR)
         (ADJECTIVE WEST HEAVY OFFICE ADMINISTRATIVE WARPED)
-        (DESC "door to the administrative wing")
+        (DESC "door to the observation deck")
         (INTERACTIONS "")
         (ACTION OFFICE-DOOR-F)
         (FLAGS NDESCBIT)>

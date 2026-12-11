@@ -57,24 +57,18 @@
            "Die Prüflampe erregt die Aufmerksamkeit der Drohne."
            "Drehe die Lampe vom Hebel weg, damit die Drohne ihr folgt, und ziehe dann den Hebel."
            "DREHE LAMPE. ZIEHE HEBEL.">)
-       (<NOT ,MD-GAUGE>
-        <SHOW-HINT 3
-           "Das Flussbezirk muss freigegeben werden, bevor das Relais schalten kann."
-           "Die Flusstreppe führt von der Brücke aus westwärts."
-           "Der Pegelstand an der Flusstreppe zeigt die sichere Wassermarke."
-           "LIES FLUTPEGEL.">)
        (<NOT ,MD-PLATFORM>
-        <SHOW-HINT 4
+        <SHOW-HINT 3
            "Die Fähranlegestelle ist zu niedrig, um sie zu erreichen."
-           "Im Schleusengehöft, nördlich der Flusstreppe, gibt es ein Hofrad."
-           "Drehe das Hofrad, um die Plattform auf die sichere Marke zu heben."
-           "DREHE HOFRAD.">)
+           "Der Pumpengang liegt unterhalb der Gezeitenarkade am Fluss."
+           "Lies die Pegelschiefer im Versunkenen Lesesaal, dann hebe den roten Fußriegel."
+           "LIES PEGELSCHIEFER. HEBE FUSSRIEGEL.">)
        (<NOT ,MD-LINE>
-        <SHOW-HINT 5
+        <SHOW-HINT 4
            "Die Fähre braucht eine Leine, um längsseits zu liegen."
-           "Ein Haken könnte die Fähre sichern. Prüfe die Pumpentruhe westlich des Schleusengehöfts."
+           "Im Pumpengang beim Fußriegel liegt ein Haken."
            "Stecke den Fährhaken in die Fährleine an der Anlegestelle."
-           "ÖFFNE PUMPENTRUHE. NIMM FÄHRHAKEN. STECKE FÄHRHAKEN IN FÄHRLEINE.">)
+           "NIMM FÄHRHAKEN. STECKE FÄHRHAKEN IN FÄHRLEINE.">)
        (<NOT ,MD-FERRY>
         <SHOW-HINT 6
            "Die Fähre liegt längsseits der Anlegestelle."
@@ -148,9 +142,6 @@
               (T <MSG-LISTEN-BRIDGE>)>)
        (<EQUAL? ,HERE ,MD-SORTING-LOFT>
         <TELL "Kleiderbügel klappern in Judes Händen. Als er aufhört, hörst du von der anderen Seite des Tisches ein Bleistiftkratzen." CR>)
-       (<EQUAL? ,HERE ,MD-X-COAT-RAMP>
-        <COND (,MD-DRIP-RUG-UP <TELL "Warme Luft brummt im freigelegten Gitter. Die Stimmen kommen aus dem Sortierspeicher, nicht vom Boden." CR>)
-              (T <TELL "Unter dem Teppich liegt ein kleines, gleichmäßiges Atmen. Vom Speicher dringt das Klackern hölzerner Kleiderbügel." CR>)>)
        (<NOT <EQUAL? ,HERE ,RELAY>> <TELL "Höre auf alles in der Nähe, das es wert scheint zu prüfen. Über der Stadt fällt noch immer Regen." CR>)
        (,DISABLED <MSG-LISTEN-RELAY-DRONE-DOWN>)
        (<MD-DRONE-WATCHING-WALL?>

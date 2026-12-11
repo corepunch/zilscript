@@ -779,8 +779,8 @@
 <OBJECT OFFICE-DOOR
         (IN DIRECTORS-OFFICE)
         (SYNONYM TUR TURE TUER)
-        (ADJECTIVE WEST SCHWER BURO VERWALTUNG VERZOGEN)
-        (DESC "Tür zum Verwaltungsflügel")
+        (ADJECTIVE WEST SCHWER BURO VERZOGEN)
+        (DESC "Tür zum Beobachtungsraum")
         (INTERACTIONS "")
         (ACTION OFFICE-DOOR-F)
         (FLAGS NDESCBIT)>

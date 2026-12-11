@@ -39,7 +39,7 @@
        (.CONTEXT <RFALSE>)
        (<AND <VERB? RPG-RESCUE PULL MOVE> <EQUAL? ,PRSO ,MD-DECKHAND>>
         <COND (,MD-FERRY <TELL "Inez ist bereits an Land. Ihr Team kann auf eines der Signale in der Kabine reagieren." CR>)
-              (<NOT ,MD-PLATFORM> <TELL "Das Boot liegt noch unterhalb der Anlegestelle. Hebe die Plattform zuerst mit dem Hofrad an." CR>)
+              (<NOT ,MD-PLATFORM> <TELL "Das Boot liegt noch unterhalb der Anlegestelle. Nutze den Pumpengang, um die Fährplattform zuerst anzuheben." CR>)
               (<NOT ,MD-LINE> <TELL "Die Fähre gleitet außer Reichweite. Sichere die Leine erst mit dem Haken aus dem Pumpenhaus." CR>)
               (T <SETG MD-FERRY T>
                  <SCORE-UPD 5>
@@ -69,18 +69,14 @@
 <ROUTINE MD-INEZ-APPEARANCE ()
  <COND (<EQUAL? ,HERE ,MD-QUAY>
         <TELL "Inez wringt den Fluss aus einem Fäustling und wartet auf einen Ruf aus der Kabine." CR>)
-       (<EQUAL? ,HERE ,MD-FOOTWAY>
-        <TELL "Inez geht mit einer Hand knapp von der Wand, nah genug, dass die anderen ihr folgen können." CR>)
        (<EQUAL? ,HERE ,MD-TRIAGE>
         <TELL "Inez wartet beim Einsatzschild, bis die letzte Person die Kreuzung erreicht hat." CR>)
        (<EQUAL? ,HERE ,MD-AMBULANCE-BAY>
         <COND (,MD-RAMP <TELL "Inez hält Abstand von der hochgefahrenen Rampe, damit Mara ihre volle Breite hat." CR>)
               (T <TELL "Inez schiebt eine Schulter unter die Hebelschiene der Rampe und wartet auf eine Stimme auf der Gegensprechanlage." CR>)>)
-       (<EQUAL? ,HERE ,MD-SERVICE-COURT>
+       (<EQUAL? ,HERE ,MD-MARKET-HALL>
         <COND (,MD-CART <TELL "Inez hat jetzt beide Hände vom Karren. Sie prüft den Lagerdurchgang mit einem Stiefel." CR>)
               (T <TELL "Inez stellt ihre Absätze gegen die Straße, während die anderen das Gewicht des Karrens übernehmen." CR>)>)
-       (<EQUAL? ,HERE ,MD-CLINIC-ROOF>
-        <TELL "Inez faltet die Stationsdecken mit den trockenen Seiten nach innen." CR>)
        (<EQUAL? ,HERE ,MD-MARKET-ROOF>
         <TELL "Inez hält ihre Jacke um die Papiertüte der Bäckerin geschlossen, als würde das Brot darin bereits gehen." CR>)
        (T <RFALSE>)>
@@ -93,7 +89,7 @@
        (<VERB? RPG-RESCUE PULL MOVE>
         <COND (,MD-CLINIC <TELL "Die Patienten sind bereits in Sicherheit." CR>)
               (<NOT ,MD-MANIFEST-READ> <TELL "Mara lässt niemanden zurück. Lies Inez' Manifest im Kaiuntestand." CR>)
-              (<NOT ,MD-WARD-CARD-READ> <TELL "Prüfe die Stationskarte in der Schalterhalle. Mara hat dort das Evakuierungsverfahren vermerkt." CR>)
+              (<NOT ,MD-RAMP> <TELL "Die Rampe muss zuerst oben sein. Nutze die Gegensprechanlage oder die Handpumpe im Hof." CR>)
               (<NOT ,MD-TROLLEY> <TELL "Der Trolley könnte rutschen. Stell seine Sperre ein, bevor du jemanden bewegst." CR>)
               (T <SETG MD-CLINIC T>
                  <SCORE-UPD 5>
@@ -107,8 +103,7 @@
        (<VERB? RPG-RESCUE PULL MOVE>
         <COND (,MD-MARKET <TELL "Die Standbetreiber sind oben und trocken." CR>)
               (<NOT ,MD-MANIFEST-READ> <TELL "Tomas möchte seine Namen mit Inez' Manifest im Kaiuntestand abgleichen." CR>)
-              (<NOT ,MD-AWNING> <TELL "Ziehe zuerst den Markisenriemen im Lagerdurchgang zurück. Die Böen halten den Weg immer wieder zu." CR>)
-              (<NOT ,MD-BENCH> <TELL "Die Standbetreiber brauchen einen Abstieg. Die Rettungsbank steht ein paar Schritte weiter hinten im Durchgang." CR>)
+              (<NOT ,MD-BENCH> <TELL "Die Standbetreiber brauchen einen Abstieg. Die Rettungsbank ist in der Nähe." CR>)
               (T <SETG MD-MARKET T>
                  <SCORE-UPD 5>
                  <COND (<EQUAL? ,MD-CREW 2> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
