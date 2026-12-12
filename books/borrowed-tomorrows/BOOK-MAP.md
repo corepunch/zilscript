@@ -28,12 +28,11 @@ dependency rules, see [walkthrough.txt](walkthrough.txt).
 
 | From the spine | Optional thread | Where to extend |
 | --- | --- | --- |
-| Lending Hall west | Witness desks compare a mark against a claim of ownership; Ivo's tag and first conversation give the distinction a human voice. | `BT-NAME-RACK`, `BT-OPEN-TAG`, `BT-IVO`; reversibly remove the tag and check where Ivo goes. |
-| Lending Hall down | Bakery undercroft shares the whole heated rim instead of a private hot spot. | Proof tile and communal trivet; keep the implement retrievable. |
-| Dry Basin north | Seed terraces clear a second water route without stopping the first. | Tailrace, louver and splitter; roof rain is not the missing private-loan water. |
-| Folding Room east | Clockworks make room for somebody who needs the slower hand. | Shadow crank and return spring; no running deadline. |
-| Folding Room south | Menders' wing opens a binding without sealing the pages already in it. | `BT-MENDING-COMB-F`; preserve the ribbon relationship. |
-| Reading Terrace east | Roof light can reach distant windows, or be shaped at Low Loan Window for one reader. | `BT-LOAN-WINDOW-F`, `I-BT-LOW-WINDOW`; handle interruption before the reply, and recovery after it. |
+| Lending Hall west | Scribes' Step holds Ivo's blank maple tag beneath a short stool. Read it, return it to the shared step, and take it again when needed. | `BT-OPEN-TAG`, `BT-IVO`; the tag remains physically recoverable. |
+| Lending Hall north / Dry Basin west | Appeals Seat and Last Fitting let the player offer time as a hand. Edda can sit on the bench or use the waiting cushion to steady its short leg. | `BT-FIT-BENCH`, `BT-WAITING-CUSHION`, `BT-EDDA-STITCH`. |
+| Folding Room south | Tile Locker and Common Oven share the trivet's heat across the whole surface. Bread Court opens the roof service way after the tile is warmed. | Proof tile and communal trivet; keep the implement retrievable. |
+| Folding Room east | Second Floor, Day Drum, Rag Table and Cabinet Ledge preserve the repair and slow-clock scenes. Last Ledge opens after the binding seam is mended. | Pendulum, drum, ribbon and repair tally; return along the same route. |
+| Reading Terrace east | Moon Turn and Story Wall preserve the mirror and waiting stencil route. Paper-Cut Landing returns to Story Wall. | Wall mirror and two-moon stencil; no extra room or signal timer. |
 | Appeals Seat south / Ember Shelf west | Last Fitting: Edda wants light enough for the walk home, not the player's private tomorrow. Sit on the bench or wedge its short leg with the old cushion; she makes two stitches and carries the boot east. | `BT-FIT-BENCH`, `BT-WAITING-CUSHION`, `BT-EDDA-STITCH`; both entrances and the cushion remain usable. |
 
 ## State and boundaries
@@ -46,8 +45,9 @@ dependency rules, see [walkthrough.txt](walkthrough.txt).
 - `BT-DISTRICT-CODA` may notice repairs, but does not gate the market's answer.
   Ivo's location reflects the tag placement; Edda's location and custody of
   `BT-RED-BOOT` record her choice. Keep them separate from the loan state.
-- Only the optional low-window signal needs `I-BT-LOW-WINDOW`. Its phase and
-  the physical objects must agree, even if the player leaves before the reply.
+- The roof outlet and last ledge are conditional exits: the shared trivet opens
+  the former and the mended binding opens the latter. Keep both exits usable
+  in reverse after they open.
 
 ## Where to edit
 
@@ -74,7 +74,7 @@ confiscate the unique leaf, grant an extra ending, or become a required stop.
   [adversarial](test/test_walkthrough_adversarial.lua), and
   [companion](test/test_walkthrough_companion.lua): short-route, recovery,
   typed and assisted interfaces.
-- [Districts](test/test_walkthrough_districts.lua), [low window](test/test_walkthrough_low_window.lua),
+- [Districts](test/test_walkthrough_districts.lua),
   [first listener](test/test_walkthrough_first_listener.lua), [Ivo's tag](test/test_walkthrough_ivo_tag.lua),
   [fitting](test/test_walkthrough_last_fitting.lua): local detours and return to
   the spine. After expanding, replay the 14-command route and probe wrong

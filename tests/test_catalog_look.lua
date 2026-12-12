@@ -12,15 +12,15 @@ local examination = {
 	["borrowed-tomorrows"] = {"FOLDING", "examine folding board", "years of elbows"},
 	["house-of-the-ebb"] = {"KITCHEN", "examine child's mug", "clean around the lip"},
 	["last-broadcast"] = {"LB-STUDIO", "examine microphone", "Its tiny plate says HEATER"},
-	["last-door-of-battleworld"] = {"BW-COUNTER-SHELF", "examine parcel hatch", "near wheel catches the light"},
+	["last-door-of-battleworld"] = {"MARKET", "examine signal mirror", "sun and a tower are painted"},
 	["limehouse-killings"] = {"GARDEN", "examine fountain", "tarnished coins"},
 	["museum-unsent-signals"] = {"DEAD-LETTERS", "examine wooden spool", "FOR REVIEW. FILED AS BLANK."},
 	["pocket-weather"] = {"VANE-DECK", "examine weather vane", "A brass rooster rides"},
 	["silent-vector"] = {"COOLANT", "examine coolant pump", "square torque fitting"},
-	["station-minus-one"] = {"SN-SERVICE-WARM", "examine warming hob", "HEAT THE BRICK FIRST"},
+	["station-minus-one"] = {"SN-DRAINPLUG", "examine sump plug", "drainage bypass"},
 	["the-midnight-ledger"] = {"SCALEHOUSE", "examine weigh scale", "eleven pounds lighter"},
 	["the-water-that-answers"] = {"PUMP-ROOM", "examine relay cover", "one rusted screw"},
-	["wondertown"] = {"WT-DUCK-RELEASE-BAY", "examine tin test duck", "all tin"},
+	["wondertown"] = {"WORKSHOP-HEART", "examine workshop heart", "vast brass mechanism"},
 }
 
 local function enter(walk, room)

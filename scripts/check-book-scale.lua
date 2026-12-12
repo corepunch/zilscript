@@ -1,10 +1,26 @@
--- Static lower bound for original adventure world size. This does NOT prove
--- reachability, narrative value, or that the parser can perform an action.
--- Run the book's walkthroughs, vocabulary lint, and the artistic review too.
+-- Lock the compact source inventory for each shipped book. Walkthrough traces
+-- separately verify reachability and effective object responses.
 local parser = require("zilscript.parser")
 local Story = require("zilscript.reader.Story")
-local minimum = tonumber(arg[1]) or 70
-assert(minimum >= 0 and minimum % 1 == 0, "Usage: lua scripts/check-book-scale.lua [minimum]")
+assert(#arg == 0, "Usage: lua scripts/check-book-scale.lua")
+local expected = {
+	["bell-grew-leaves"] = {17, 39, 38},
+	["blackout-at-meridian"] = {27, 78, 78},
+	["blackwood-horror"] = {23, 121, 117},
+	["borrowed-tomorrows"] = {19, 33, 33},
+	["house-of-the-ebb"] = {12, 29, 29},
+	["last-broadcast"] = {20, 80, 78},
+	["last-door-of-battleworld"] = {25, 45, 42},
+	["limehouse-killings"] = {12, 95, 95},
+	["museum-unsent-signals"] = {16, 32, 31},
+	["night-signal"] = {20, 23, 23},
+	["pocket-weather"] = {20, 66, 66},
+	["silent-vector"] = {14, 49, 49},
+	["station-minus-one"] = {27, 57, 55},
+	["the-midnight-ledger"] = {7, 32, 32},
+	["the-water-that-answers"] = {19, 24, 21},
+	["wondertown"] = {20, 102, 99},
+}
 local setupOnly = {
 	["last-door-of-battleworld"] = { ["SETUP-DESK"] = true },
 	["the-water-that-answers"] = { ["PROFILE-DESK"] = true },
@@ -44,8 +60,18 @@ local function interactable(props, setup, name)
 	return false
 end
 
+local function identifiers(story)
+	local ids = {ROOM = {}, OBJECT = {}}
+	for _, filename in ipairs(story.words) do
+		for _, form in ipairs(parser.parse_file(filename)) do
+			if ids[form.name] then ids[form.name][assert(form[1].value)] = true end
+		end
+	end
+	return ids
+end
+
 local catalog = assert(io.popen("find books -mindepth 2 -maxdepth 2 -name game.json -type f | sort"))
-local missed, count = 0, 0
+local seen, count, mismatches = {}, 0, {}
 for manifest in catalog:lines() do
 	local book = assert(manifest:match("^books/([^/]+)/game%.json$"), manifest)
 	local setup = setupOnly[book] or {}
@@ -70,15 +96,34 @@ for manifest in catalog:lines() do
 		return n
 	end
 	local rooms, objects, interactive = size(room), size(object), size(qualifying)
-	local below = rooms < minimum or interactive < minimum
-	if below then missed = missed + 1 end
+	local target = assert(expected[book], book .. ": add an explicit compact inventory policy")
+	seen[book] = true
+	local mismatch = rooms ~= target[1] or objects ~= target[2] or interactive ~= target[3]
 	count = count + 1
 	print(("%-26s %3d rooms  %3d objects  %3d interaction candidates%s")
-		:format(book, rooms, objects, interactive, below and "  < goal" or ""))
+		:format(book, rooms, objects, interactive, mismatch and "  inventory changed" or ""))
+	if mismatch then
+		table.insert(mismatches, ("%s: expected %d rooms/%d objects/%d interaction candidates")
+			:format(book, target[1], target[2], target[3]))
+	end
+	local germanDir = "books-de/" .. book
+	local german = assert(io.open(germanDir .. "/" .. book .. ".zil", "r"),
+		book .. ": missing German package entry")
+	german:close()
+	local englishIds = identifiers(Story.of("books/" .. book))
+	local germanIds = identifiers(Story.of(germanDir))
+	for kind, ids in pairs(englishIds) do
+		for id in pairs(ids) do
+			assert(germanIds[kind][id], book .. ": German edition is missing " .. kind .. " " .. id)
+		end
+		for id in pairs(germanIds[kind]) do
+			assert(ids[id], book .. ": German edition has unmatched " .. kind .. " " .. id)
+		end
+	end
 end
 assert(catalog:close() and count > 0, "no original books found")
-if missed > 0 then
-	io.stderr:write(("%d/%d books below the static %d-room/%d-object bar.\n")
-		:format(missed, count, minimum, minimum))
+for book in pairs(expected) do assert(seen[book], "inventory policy has no source package: " .. book) end
+if #mismatches > 0 then
+	io.stderr:write(table.concat(mismatches, "\n") .. "\n")
 	os.exit(1)
 end

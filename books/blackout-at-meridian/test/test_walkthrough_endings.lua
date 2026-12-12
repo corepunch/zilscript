@@ -14,7 +14,7 @@ do
 	h:expect("rescue passengers", "pass the passengers down")
 	assert(h:state().rescued, "strap secures the rescue")
 	h:expect("east", "hovers by the console")
-	h:expect("disable console", "stun beam flares")
+		h:expect("disable console", "stun beam fires")
 	assert(not h:state().disabled, "console blocked without distraction")
 	h:send("east")
 	h:send("turn inspection lamp")

@@ -3,12 +3,10 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "look" T>
- <CO-RESUME ,CO "west">
- <CO-RESUME ,CO "take puck">
+ <CO-RESUME ,CO "west"> <CO-RESUME ,CO "take puck">
+ <CO-RESUME ,CO "east"> <CO-RESUME ,CO "east"> <CO-RESUME ,CO "west">
+ <CO-RESUME ,CO "north"> <CO-RESUME ,CO "east"> <CO-RESUME ,CO "north">
  <CO-RESUME ,CO "east">
- <CO-RESUME ,CO "east"> <CO-RESUME ,CO "east"> <CO-RESUME ,CO "east">
- <CO-RESUME ,CO "east"> <CO-RESUME ,CO "east"> <CO-RESUME ,CO "north">
- <CO-RESUME ,CO "west">
  <ASSERT-TEXT "identical serial letters" <CO-RESUME ,CO "push date stamp">>
  <ASSERT-TEXT "not the ceramic puck" <CO-RESUME ,CO "put puck on date stamp">>
  <ASSERT "Dry running or loading the wrong object changes nothing"

@@ -3191,7 +3191,7 @@ coat, and the pages in his handwriting."
 
 <ROUTINE WT-PORTER-BENCH-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "An der schwenkbaren Bank hängt eine Gegengewichtsschale. Die Bank reicht zum Ruheplatz im Osten." CR>)>>
+        <TELL "An der schwenkbaren Bank hängt eine Gegengewichtsschale. Die Briefkastenecke liegt im Westen; die Bank reicht zum Ruheplatz im Osten." CR>)>>
 
 <ROUTINE WT-PORTER-TRAY-F ()
  <COND (<VERB? EXAMINE>

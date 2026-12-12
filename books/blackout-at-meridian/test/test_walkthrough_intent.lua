@@ -4,12 +4,12 @@ local h = Hero.new()
 h:start()
 
 h:expect("take tram", "The whole carriage would lurch")
-h:expect("take cable", "keeping an entire carriage")
+h:expect("take cable", "holding an entire carriage")
 h:expect("climb tram", "The whole carriage would lurch")
 h:expect("enter station", "passengers are still hanging")
 assert(not h:state().rescued, "inspection did not make a covert rescue attempt")
 
-h:expect("rescue passengers", "swings too wildly")
+h:expect("rescue passengers", "lurches too wildly")
 assert(not h:state().rescued, "rescue fails without strap")
 h:send("take rescue strap")
 h:send("tie strap to rails")
@@ -24,7 +24,7 @@ h:expect("open console", "a single manual bypass lever")
 assert(not h:state().disabled and not h:state().boosted,
 	"only the lamp distraction or direct attack disables the drone")
 
-h:expect("pull lever", "stun beam flares")
+h:expect("pull lever", "stun beam fires")
 assert(not h:state().disabled, "console blocked without distraction")
 h:send("east")
 h:send("turn inspection lamp")

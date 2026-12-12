@@ -17,7 +17,7 @@ local success, failure = pcall(function()
 	assert(env.SAVE(saved))
 	walk:play({
 		"Süden", "öffne den Leinwandschirm", "Norden",
-		{ "schau durch die Sichthaube", expect = "gleitet es am kleinen Loch vorbei" },
+		{ "schau durch die Sichthaube", expect = "gleitet es am Nadelloch vorbei" },
 	})
 	assert(env.EBB_SIGHT_SAW_REFLECTION and env.RESTORE(saved))
 	assert(env.EBB_SIGHT_COVERED and env.EBB_SIGHT_INWARD and not env.EBB_SIGHT_SAW_REFLECTION)
@@ -28,7 +28,7 @@ walk:play({
 	{ "schau durch die Sichthaube", expect = "Gewebe" },
 	"Süden", "öffne den Leinwandschirm", "Norden", "schau durch die Sichthaube",
 	"nimm die Übungskarte", "Westen", "Südwesten",
-	{ "zeige Übungskarte zu Kit", expect = "Ich hielt einen Platz dafür frei" },
+	{ "zeige Übungskarte zu Kit", expect = "Ich habe ihm einen Platz freigehalten" },
 })
 assert(env.EBB_SIGHT_SHARED and env.EBB_SIGHT_SAW_REFLECTION)
 print("Das Haus der Ebbe: Licht und Spiegelbild im Sichtkasten geprüft")

@@ -10,11 +10,6 @@
  (SYNONYM RAILS RAIL RAILING TRACKS)
  (ADJECTIVE BENT BROKEN)>
 
-<OBJECT MD-RESCUE-STRAP (IN BRIDGE) (DESC "rescue strap")
- (SYNONYM STRAP TETHER) (ADJECTIVE ORANGE RESCUE)
- (FLAGS TAKEBIT) (DESCFCN MD-RESCUE-STRAP-F)
- (ACTION MD-RESCUE-STRAP-F)>
-
 <OBJECT CABLE (IN BRIDGE) (FLAGS NDESCBIT) (ACTION CABLE-F)
  (DESC "cable")
  (SYNONYM CABLE WIRE)
@@ -172,7 +167,7 @@
  (FLAGS TAKEBIT) (ACTION MD-RIVER-PENNANT-F)>
 
 <OBJECT MD-X-FOOTBOLT (IN MD-X-PUMP-WALK) (DESC "red foot bolt")
- (SYNONYM FOOTBOLT BOLT) (ADJECTIVE RED)
+ (SYNONYM FOOTBOLT BOLT FOOT) (ADJECTIVE RED)
  (FLAGS NDESCBIT) (ACTION MD-X-FOOTBOLT-F)>
 
 <OBJECT MD-X-BASKET (IN MD-X-PUMP-WALK) (DESC "wicker basket")
@@ -217,7 +212,7 @@
  (FLAGS NDESCBIT READBIT TAKEBIT) (ACTION MD-COAT-CLAIM-F)>
 
 <OBJECT MD-RETURN-CLIPS (IN MD-SORTING-LOFT) (DESC "return clips")
- (SYNONYM CLIPS CLIP RACK) (FLAGS NDESCBIT CONTBIT OPENBIT)
+ (SYNONYM CLIPS CLIP RACK RETURN) (FLAGS NDESCBIT CONTBIT OPENBIT)
  (CAPACITY 2) (ACTION MD-RETURN-CLIPS-F)>
 
 <OBJECT MD-BELL-MOULD (IN MD-BELL-BENCH) (DESC "bell mould")
@@ -226,7 +221,7 @@
 
 <OBJECT MD-PRACTICE-BELL (IN MD-BELL-BENCH) (DESC "practice bell")
  (SYNONYM BELL) (ADJECTIVE PRACTICE SMALL)
- (FLAGS TAKEBIT) (ACTION MD-PRACTICE-BELL-F)>
+ (FLAGS TAKEBIT CONTBIT OPENBIT) (CAPACITY 2) (ACTION MD-PRACTICE-BELL-F)>
 
 <OBJECT MD-FELT-PAD (IN MD-BELL-BENCH) (DESC "felt pad")
  (SYNONYM PAD FELT) (ADJECTIVE CRESCENT)
@@ -238,7 +233,7 @@
  (ACTION MD-REHEARSAL-HOOK-F)>
 
 <OBJECT MD-REHEARSAL-CURTAIN (IN MD-COMMON-LANDING) (DESC "rehearsal curtain")
- (SYNONYM CURTAIN DRAPE) (FLAGS NDESCBIT) (ACTION MD-REHEARSAL-CURTAIN-F)>
+ (SYNONYM CURTAIN DRAPE REHEARSAL) (FLAGS NDESCBIT) (ACTION MD-REHEARSAL-CURTAIN-F)>
 
 <OBJECT MD-TURN-GATE (IN MD-TURN-ARCH) (DESC "turn gate")
  (SYNONYM GATE LATCH) (ADJECTIVE TURN LOW)
@@ -253,7 +248,7 @@
  (FLAGS NDESCBIT READBIT) (ACTION MD-HANDOVER-SLATE-F)>
 
 <OBJECT MD-SUPPLY-WELL (IN MD-HANDWHEEL-ARCH) (DESC "equipment hatch")
- (SYNONYM HATCH WELL RECESS) (FLAGS NDESCBIT CONTBIT OPENBIT)
+ (SYNONYM HATCH WELL RECESS EQUIPMENT) (FLAGS NDESCBIT CONTBIT OPENBIT)
  (CAPACITY 20) (ACTION MD-SUPPLY-WELL-F)>
 
 <OBJECT MD-RESCUE-COT (IN MD-SUPPLY-WELL) (DESC "rescue cot")
@@ -264,10 +259,6 @@
 <OBJECT MD-COT-BRAKE (IN MD-RESCUE-COT) (DESC "foot brake")
  (SYNONYM BRAKE PEDAL) (ADJECTIVE FOOT)
  (FLAGS NDESCBIT) (ACTION MD-COT-BRAKE-F)>
-
-<OBJECT MD-ESCAPE-WHEEL (IN MD-SUPPLY-WELL) (DESC "red handwheel")
- (SYNONYM HANDWHEEL WHEEL) (ADJECTIVE RED)
- (FLAGS NDESCBIT TAKEBIT) (ACTION MD-ESCAPE-WHEEL-F)>
 
 <OBJECT MD-DOOR-STEM (IN MD-HANDWHEEL-ARCH) (DESC "square stem")
  (SYNONYM STEM SPINDLE SOCKET SHAFT) (ADJECTIVE SQUARE DOOR)
@@ -541,7 +532,13 @@
 <ROUTINE MD-INTERCOM-F ()
  <COND (<VERB? EXAMINE LISTEN> <TELL "The intercom connects to the ramp crew. Use it to ask them to lift the ramp." CR>)
        (<VERB? USE PUSH TALK RPG-POWER>
-        <COND (,MD-RAMP <TELL "'The ramp is up. Mara has the ward,' someone answers." CR>)
+        <COND (<AND ,MD-CLINIC ,MD-RAMP <NOT ,MD-CLINIC-REPORT>>
+               <SETG MD-CLINIC-REPORT T>
+               <SCORE-UPD 1>
+               <TELL "The clinic calls its all-clear over the intercom. A voice from the Heights repeats it back. The ward can spare its insulated link now." CR>
+               <MD-CHECK-ROOFS>)
+              (,MD-CLINIC-REPORT <TELL "The clinic has already reported clear. Mara keeps the channel open for the market." CR>)
+              (,MD-RAMP <TELL "'The ramp is up. Mara has the ward,' someone answers." CR>)
               (<AND <EQUAL? ,MD-CREW 1> <G=? ,MD-CREW-PHASE 3>>
                <SETG MD-RAMP T>
                <SCORE-UPD 3>
@@ -716,7 +713,6 @@
        (<VERB? MOVE PULL USE>
         <COND (,MD-X-RIVER-OPEN <TELL "The passage is already open." CR>)
               (<NOT ,MD-X-RIVER-READY> <TELL "Check the tide slate in the reading room first." CR>)
-              (<NOT ,MD-FERRY> <TELL "Rescue the deckhand at the landing before opening the pump walk." CR>)
               (T <SETG MD-PLATFORM T>
                  <SETG MD-X-RIVER-OPEN T>
                  <SCORE-UPD 3>
@@ -752,10 +748,25 @@
         <TELL "A small brass retaining pin. It goes through the keeper to hold the tool cup's contents during the cradle's curve." CR>)>>
 
 <ROUTINE MD-PRACTICE-BELL-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "A small practice bell with a smooth handle. Its rim is bare metal." CR>)
+ <COND (<AND <EQUAL? ,PRSI ,MD-PRACTICE-BELL> <VERB? PUT PUT-ON>>
+        <COND (<NOT <EQUAL? ,PRSO ,MD-FELT-PAD>>
+               <TELL "Only the crescent of felt fits beneath the bell's rim." CR>)
+              (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
+               <TELL "The felt crescent already circles the rim." CR>)
+              (T <MOVE ,MD-FELT-PAD ,MD-PRACTICE-BELL>
+                 <TELL "The felt crescent flexes around the rim, leaving the clapper free to move." CR>)>)
+       (<VERB? EXAMINE>
+        <TELL "A small practice bell with a smooth handle. Its rim is bare metal." CR>
+        <MD-NOTICE-PRACTICE-BELL>)
        (<VERB? LISTEN>
-        <TELL "A clean ring with a sharp edge at the end." CR>)>>
+        <TELL "A clean ring with a sharp edge at the end." CR>)
+       (<VERB? RING KNOCK>
+        <COND (<NOT <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
+               <TELL "The bare rim gives a thin, sharp note. It would carry too hard through the clinic." CR>)
+              (<NOT <EQUAL? ,HERE ,MD-COMMON-LANDING>>
+               <TELL "The felt softens the note. Mina cannot hear it from here." CR>)
+              (T <SETG MD-PRACTICE-HEARD T>
+                 <TELL "The felt takes the bite off the rim. Mina gives the bell one low note and waits until you can hear her feet move on the landing." CR>)>)>>
 
 <ROUTINE MD-FELT-PAD-F ()
  <COND (<VERB? EXAMINE>
@@ -900,13 +911,6 @@
                <TELL "Even the rail has stopped humming; the cradle is docked." CR>)
               (T <TELL "The rail hums back as the counterweight passes your feet's height." CR>)>)>>
 
-<ROUTINE MD-PEG-HOOKS-F ()
- <COND (<VERB? EXAMINE TOUCH RUB>
-        <TELL "The lowest hook is rounded on the underside. People have caught it with their hand again and again until they were tall enough for the next one." CR>)
-       (<VERB? PUT PUT-ON>
-        <COND (<EQUAL? ,PRSI ,MD-PEG-HOOKS>
-               <TELL "Anything left here would stick out over the ramp. The low bell hook on the rehearsal platform is set back for a reason." CR>)>)>>
-
 <ROUTINE MD-BELL-MOULD-F ()
  <COND (<VERB? EXAMINE TOUCH>
         <TELL "Edda has lined both vice jaws with pale felt. The small bell could be lined the same way. Only a crescent would fit under its rim." CR>)
@@ -924,12 +928,6 @@
         <TELL "The crack runs across the fish's mouth. All the other enamels are smooth; someone borrowed it to test how sounds spread toward the curtain." CR>)
        (<VERB? LISTEN KNOCK TOUCH>
         <TELL "You hear a hollow tick, and then the old drain repeats it from a distance, so neatly that you turn to see who answered." CR>)>>
-
-<ROUTINE MD-GREEN-STRIPE-F ()
- <COND (<VERB? EXAMINE FOLLOW>
-        <TELL "The paint takes the wide way to the rehearsal turn, not the short one. Two people holding hands could follow it without letting go." CR>)
-       (<VERB? CROSS>
-        <TELL "You step over " THE ,MD-GREEN-STRIPE ". From the other side it points exactly where it did before." CR>)>>
 
 <ROUTINE MD-REHEARSAL-CURTAIN-F ()
  <COND (<VERB? EXAMINE LOOK-BEHIND>

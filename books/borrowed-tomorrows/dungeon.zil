@@ -1,9 +1,9 @@
 <ROOM LENDING (DESC "Lending Hall") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (EAST TO FOLDING) (NORTH TO BASIN) (ACTION LENDING-F)>
+ (EAST TO FOLDING) (NORTH TO BASIN) (WEST TO BT-SCRIBES-STEP) (ACTION LENDING-F)>
 <ROOM FOLDING (EAST TO BT-SECOND-FLOOR) (DESC "Folding Room") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (WEST TO LENDING) (NORTH TO TERRACE) (ACTION FOLDING-F)>
+ (WEST TO LENDING) (NORTH TO TERRACE) (SOUTH TO BT-TILE-LOCKER) (ACTION FOLDING-F)>
 <ROOM BASIN (DESC "Dry Basin") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (SOUTH TO LENDING) (EAST TO TERRACE) (GLOBAL MARKET) (ACTION BASIN-F)>
+ (SOUTH TO LENDING) (EAST TO TERRACE) (WEST TO BT-APPEALS-SEAT) (GLOBAL MARKET) (ACTION BASIN-F)>
 <ROOM TERRACE (EAST TO BT-MOON-TURN) (DESC "Reading Terrace") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (SOUTH TO FOLDING) (WEST TO BASIN) (GLOBAL MARKET) (ACTION TERRACE-F)>
 
@@ -62,6 +62,7 @@
 
 
 <ROOM BT-SCRIBES-STEP (IN ROOMS) (DESC "Scribes' Step") (FLAGS RLANDBIT ONBIT)
+ (EAST TO LENDING)
  (ACTION BT-SCRIBES-STEP-F)>
 
 <OBJECT BT-SHORT-STOOL (IN BT-SCRIBES-STEP) (DESC "short stool") (SYNONYM STOOL) (ADJECTIVE SHORT)
@@ -75,24 +76,28 @@
  (SYNONYM IVO CHILD BOY SCRIBE) (ADJECTIVE YOUNG) (FLAGS NDESCBIT ACTORBIT) (ACTION BT-IVO-F)>
 
 <ROOM BT-APPEALS-SEAT (IN ROOMS) (DESC "Appeals Seat") (FLAGS RLANDBIT ONBIT)
+ (EAST TO BASIN) (SOUTH TO BT-LAST-FITTING)
  (ACTION BT-APPEALS-SEAT-F)>
 
 <OBJECT BT-WAITING-CUSHION (IN BT-APPEALS-SEAT) (DESC "waiting cushion") (SYNONYM CUSHION) (ADJECTIVE WAITING)
  (SIZE 2) (FLAGS NDESCBIT TAKEBIT) (ACTION BT-WAITING-CUSHION-F)>
 
 <ROOM BT-TILE-LOCKER (IN ROOMS) (DESC "Tile Locker") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO FOLDING) (EAST TO BT-COMMON-OVEN)
  (ACTION BT-TILE-LOCKER-F)>
 
 <OBJECT BT-PROOF-TILE (IN BT-TILE-LOCKER) (DESC "proof tile") (SYNONYM TILE) (ADJECTIVE PROOF)
  (FLAGS NDESCBIT TAKEBIT) (INTERACTIONS "PUT-ON:BT-COMMUNAL-TRIVET") (ACTION BT-PROOF-TILE-F)>
 
 <ROOM BT-COMMON-OVEN (IN ROOMS) (DESC "Common Oven") (FLAGS RLANDBIT ONBIT)
- (LDESC "A communal trivet keeps this shelf the same height across its full width.")>
+ (WEST TO BT-TILE-LOCKER) (SOUTH TO BT-BREAD-COURT)
+ (LDESC "A communal trivet keeps this shelf the same height across its full width. The tile locker is west and Bread Court is south.")>
 
 <OBJECT BT-COMMUNAL-TRIVET (IN BT-COMMON-OVEN) (DESC "communal trivet") (SYNONYM TRIVET) (ADJECTIVE COMMUNAL)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 12) (ACTION BT-COMMUNAL-TRIVET-F)>
 
 <ROOM BT-BREAD-COURT (IN ROOMS) (DESC "Bread Court") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BT-COMMON-OVEN)
  (UP TO BT-ROOF-OUTLET IF BT-HEAT-DONE ELSE "This opening is only shared once both sides of the trivet warm up.")
  (LDESC "A bread tray sits between two benches, precisely at the point where either bench can reach. A service way up leads toward Roof Outlet, though it may not be open.")>
 
@@ -107,25 +112,28 @@
  (FLAGS NDESCBIT) (ACTION BT-COPPER-SPOUT-F)>
 
 <ROOM BT-SECOND-FLOOR (IN ROOMS) (DESC "Second Floor") (FLAGS RLANDBIT ONBIT)
- (WEST TO FOLDING)
- (LDESC "A second pendulum crosses the mouth of the stair slowly enough to watch. The Folding Room is to the west.")>
+ (WEST TO FOLDING) (SOUTH TO BT-DAY-DRUM) (EAST TO BT-RAG-TABLE)
+ (LDESC "A second pendulum crosses the mouth of the stair slowly enough to watch. The Folding Room is west, the Day Drum below, and the Rag Table east.")>
 
 <OBJECT BT-SECOND-PENDULUM (IN BT-SECOND-FLOOR) (DESC "second pendulum") (SYNONYM PENDULUM) (ADJECTIVE SECOND)
  (FLAGS NDESCBIT) (ACTION BT-SECOND-PENDULUM-F)>
 
 <ROOM BT-DAY-DRUM (IN ROOMS) (DESC "Day Drum") (FLAGS RLANDBIT ONBIT)
- (LDESC "A wooden drum refuses the echo from the passage beyond.")>
+ (NORTH TO BT-SECOND-FLOOR)
+ (LDESC "A wooden drum refuses the echo from the passage beyond. The Second Floor is north.")>
 
 <OBJECT BT-WOODEN-DRUM (IN BT-DAY-DRUM) (DESC "wooden drum") (SYNONYM DRUM) (ADJECTIVE WOODEN)
  (FLAGS NDESCBIT) (ACTION BT-WOODEN-DRUM-F)>
 
 <ROOM BT-RAG-TABLE (IN ROOMS) (DESC "Rag Table") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BT-SECOND-FLOOR) (EAST TO BT-CABINET-LEDGE)
  (ACTION BT-RAG-TABLE-F)>
 
 <OBJECT BT-LINEN-RIBBON (IN BT-RAG-TABLE) (DESC "linen ribbon") (SYNONYM RIBBON) (ADJECTIVE LINEN)
  (FLAGS NDESCBIT TAKEBIT) (INTERACTIONS "PUT-ON:BT-MENDING-COMB") (ACTION BT-LINEN-RIBBON-F)>
 
 <ROOM BT-CABINET-LEDGE (IN ROOMS) (DESC "Cabinet Ledge") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BT-RAG-TABLE)
  (UP TO BT-LAST-LEDGE IF BT-MEND-DONE ELSE "The binding seam must be mended before visitors can use the hatch.")
  (LDESC "A repair tally has a pencil tied low enough to use without climbing. A service way up leads toward Last Ledge, though it may not be open.")>
 
@@ -133,14 +141,14 @@
  (FLAGS NDESCBIT READBIT) (ACTION BT-REPAIR-TALLY-F)>
 
 <ROOM BT-MOON-TURN (IN ROOMS) (DESC "Moon Turn") (FLAGS RLANDBIT ONBIT)
- (WEST TO TERRACE)
- (LDESC "The moon hook protrudes from the bright side of the bend, well above the handrail. The Reading Terrace is to the west.")>
+ (WEST TO TERRACE) (SOUTH TO BT-STORY-WALL)
+ (LDESC "The moon hook protrudes from the bright side of the bend, well above the handrail. The Reading Terrace is west and the Story Wall south.")>
 
 <OBJECT BT-MOON-HOOK (IN BT-MOON-TURN) (DESC "moon hook") (SYNONYM HOOK) (ADJECTIVE MOON)
  (FLAGS NDESCBIT) (ACTION BT-MOON-HOOK-F)>
 
 <ROOM BT-STORY-WALL (IN ROOMS) (DESC "Story Wall") (FLAGS RLANDBIT ONBIT)
- (SOUTH TO BT-LAST-LEDGE)
+ (NORTH TO BT-MOON-TURN) (SOUTH TO BT-LAST-LEDGE)
  (DOWN TO BT-PAPER-CUT)
  (LDESC "A hinged wall mirror faces a lower window. Last Ledge is south. Three steps go down to Paper-Cut Landing.")>
 
@@ -168,6 +176,7 @@
  (ACTION BT-WAIT-MASK-F)>
 
 <ROOM BT-LAST-FITTING (IN ROOMS) (DESC "Last Fitting") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BT-APPEALS-SEAT)
  (ACTION BT-LAST-FITTING-F)>
 
 <OBJECT BT-FIT-BENCH (IN BT-LAST-FITTING) (DESC "fitting bench")

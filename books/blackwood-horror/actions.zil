@@ -2100,9 +2100,6 @@ test of whether the points were given; the VALUE, zeroed, is."
     <COND (<VERB? READ> <TELL "Starting at the foot of the cross, you can follow a single engraved line all the way round to its beginning." CR>)
           (<VERB? RUB> <TELL "The line feels like a fine groove even where the silver makes it look raised." CR>)>>
 
-<ROUTINE DETAIL-BRASS-DOME-F ()
-    <COND (<VERB? RING> <PERFORM ,V?RING ,BELL>)>>
-
 <ROUTINE CORRIDOR-STEPS-F ()
     <COND (<VERB? CLIMB-FOO CLIMB-UP> <DO-WALK ,P?UP>)>>
 

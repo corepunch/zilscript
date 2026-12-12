@@ -6,6 +6,7 @@
 <SYNTAX UNCLIP OBJECT = V-UNCLIP>
 <SYNTAX CLIP OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
 <SYNTAX CLIP OBJECT (HELD HAVE) TO OBJECT = V-PUT PRE-PUT>
+<SYNTAX OFFER OBJECT TO OBJECT = V-BT-GIVE-TAG>
 <SYNTAX ATTACK OBJECT = V-ATTACK>
 <SYNTAX HINT = V-BOOK-HINT>
 <SYNONYM HINT HINTS HELP HILFE TIPP>
@@ -105,16 +106,16 @@
         <TELL "Der Ausleihschrank steht vor dem großen Fenster. ">
         <COND (,ON-LOAN <TELL "Nur das Sonnenlicht von heute fällt noch auf die Dielen.">)
               (T <TELL "Neben dem heutigen Sonnenlicht liegt ein schmaler goldener Streifen. Das muss das Licht von morgen sein.">)>
-        <TELL " Im Osten führt ein Bogen ins Faltzimmer, im Norden liegt das trockene Becken." CR>)>>
+        <TELL " Im Osten führt ein Bogen ins Faltzimmer, im Norden liegt das trockene Becken und im Westen die Schreiberstufe." CR>)>>
 <ROUTINE FOLDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "Das hölzerne Faltbrett füllt fast das ganze Faltzimmer. Der Bogen im Westen führt zurück zur Ausleihhalle. Im Norden geht eine Treppe zur Leseterrasse hinauf. Im Osten liegt das Obergeschoss." CR>)>>
+        <TELL "Das hölzerne Faltbrett füllt fast das ganze Faltzimmer. Der Bogen im Westen führt zurück zur Ausleihhalle. Im Norden geht eine Treppe zur Leseterrasse hinauf, der Fliesenschrank liegt im Süden und das Obergeschoss im Osten." CR>)>>
 <ROUTINE BASIN-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "Eine Steinrinne läuft durch eine Öffnung in der Wand hinunter zum Markt.">
         <COND (,ON-LOAN <TELL " Das Wasser hat sich aus der Rinne zurückgezogen.">)
               (T <TELL " Wasser plätschert hindurch.">)>
-        <TELL " Ein alter Leihschein klebt an der Wand. Die Ausleihhalle liegt im Süden, die Leseterrasse im Osten." CR>)>>
+        <TELL " Ein alter Leihschein klebt an der Wand. Die Ausleihhalle liegt im Süden, die Leseterrasse im Osten und die Wartebank im Westen." CR>)>>
 <ROUTINE TERRACE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "Ein Leserahmen aus Messing steht an der Brüstung und zeigt zum Markt.">
@@ -476,8 +477,18 @@
        (<VERB? EXAMINE READ>
         <TELL "Das Ahornholz ist auf beiden Seiten glatt gerieben. Es steht kein Name darauf. Zwei helle Spuren am Rand verraten, dass man es oft aus einem Schlitz gehoben hat." CR>)
        (<AND <VERB? GIVE> <EQUAL? ,PRSI ,BT-IVO>>
-        <TELL "Ivo dreht die leeren Handflächen nach oben. „Wenn ich es behalte, muss die nächste Person mich darum bitten. Das Gestell kann es halten, wo wir beide drankommen.“" CR>
+        <MOVE ,BT-OPEN-TAG ,BT-SCRIBES-STEP>
+        <FCLEAR ,BT-OPEN-TAG ,INVISIBLE>
+        <TELL "Ivo dreht die leeren Handflächen nach oben und legt dann das Schildchen zwischen euch auf die Stufe. „Wenn ich es behalte, muss die nächste Person mich darum bitten. So kommen wir beide heran.“" CR>
         <RTRUE>)>>
+
+<ROUTINE V-BT-GIVE-TAG ()
+ <COND (<AND <EQUAL? ,PRSO ,BT-OPEN-TAG> <EQUAL? ,PRSI ,BT-IVO>>
+        <MOVE ,BT-OPEN-TAG ,BT-SCRIBES-STEP>
+        <FCLEAR ,BT-OPEN-TAG ,INVISIBLE>
+        <TELL "Ivo dreht die leeren Handflächen nach oben und legt dann das Schildchen zwischen euch auf die Stufe. „Wenn ich es behalte, muss die nächste Person mich darum bitten. So kommen wir beide heran.“" CR>
+        <RTRUE>)
+       (T <RFALSE>)>>
 
 <ROUTINE BT-IVO-F ()
  <COND (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>> <BT-IVO-HEARS-LEAF>)
@@ -621,11 +632,11 @@
        (<EQUAL? ,HERE ,BT-BREAD-COURT>
         <CHOICE "bt.annex.2.11.inspect" "Brotblech untersuchen" "untersuche Brotblech" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.2.11.try" "Unter das Brotblech schauen" "schau unter Brotblech" ,CHOICE-INTERACT 73>
-        <COND (,BT-HEAT-DONE <CHOICE "bt.annex.2.11.up" "Hinauf: Dachauslauf" "hinauf" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+        <COND (,BT-HEAT-DONE <CHOICE "bt.annex.2.11.up" "Hinauf: Dachauslauf" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
        (<EQUAL? ,HERE ,BT-ROOF-OUTLET>
         <CHOICE "bt.annex.3.11.inspect" "Kupfertülle untersuchen" "untersuche Kupfertülle" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.3.11.try" "Kupfertülle anhören" "höre Kupfertülle" ,CHOICE-INTERACT 73>
-        <COND (,BT-HEAT-DONE <CHOICE "bt.annex.3.11.down" "Hinunter: Brothof" "hinunter" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+        <COND (,BT-HEAT-DONE <CHOICE "bt.annex.3.11.down" "Hinunter: Brothof" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
        (<EQUAL? ,HERE ,BT-SECOND-FLOOR>
         <CHOICE "bt.annex.4.1.inspect" "Sekundenpendel untersuchen" "untersuche Sekundenpendel" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.4.1.try" "Sekundenpendel anstoßen" "stoße Sekundenpendel an" ,CHOICE-INTERACT 73>
@@ -638,7 +649,7 @@
        (<EQUAL? ,HERE ,BT-CABINET-LEDGE>
         <CHOICE "bt.annex.5.11.inspect" "Flickliste untersuchen" "untersuche Flickliste" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.5.11.try" "Flickliste lesen" "lies Flickliste" ,CHOICE-INTERACT 73>
-        <COND (,BT-MEND-DONE <CHOICE "bt.annex.5.11.up" "Hinauf: Letzter Sims" "hinauf" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
+        <COND (,BT-MEND-DONE <CHOICE "bt.annex.5.11.up" "Hinauf: Letzter Sims" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
        (<EQUAL? ,HERE ,BT-MOON-TURN>
         <CHOICE "bt.annex.6.1.inspect" "Mondhaken untersuchen" "untersuche Mondhaken" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.6.1.try" "Mondhaken berühren" "berühre Mondhaken" ,CHOICE-INTERACT 73>
@@ -647,12 +658,12 @@
         <CHOICE "bt.annex.6.10.inspect" "Wandspiegel untersuchen" "untersuche Wandspiegel" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.6.10.try" "Wandspiegel drehen" "drehe Wandspiegel" ,CHOICE-INTERACT 73>
         <CHOICE "bt.annex.6.10.south" "Weiter: Letzter Sims" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <CHOICE "bt.annex.6.10.down" "Hinunter: Scherenschnittabsatz" "hinunter" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "bt.annex.6.10.down" "Hinunter: Scherenschnittabsatz" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,BT-LAST-LEDGE>
         <CHOICE "bt.annex.6.11.inspect" "Nachtliste untersuchen" "untersuche Nachtliste" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.6.11.try" "Nachtliste lesen" "lies Nachtliste" ,CHOICE-INTERACT 73>
         <CHOICE "bt.annex.6.11.north" "Weiter: Geschichtenwand" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
-        <COND (,BT-MEND-DONE <CHOICE "bt.annex.6.11.down" "Hinunter: Schranksims" "hinunter" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)>>
+        <COND (,BT-MEND-DONE <CHOICE "bt.annex.6.11.down" "Hinunter: Schranksims" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)>>
 
 ;"Book state."
 
@@ -809,3 +820,4 @@
 ;"Das kurze Bein und das Kissen bestimmen diese Handlung. KLEMME ist
   eine weitere natürliche Schreibweise für das Schieben von etwas unter ein Objekt."
 <SYNTAX WEDGE OBJECT (HELD CARRIED HAVE) UNDER OBJECT = V-PUT-UNDER>
+<SYNONYM WEDGE KEILE KLEMME>

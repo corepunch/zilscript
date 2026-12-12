@@ -1,9 +1,30 @@
 local walk = require("tests.story_walk").new("books-de.bell-grew-leaves.bell-grew-leaves")
-walk:play({
-	"unten", "norden", "westen",
-	{ "brich brot", expect = "Heb zuerst das Brot auf" },
-	"nimm brot", { "brich brot", expect = "weiche Mitte" },
-	"westen", "westen", { "lege mitte auf klappe", expect = "Omas Finger" },
-})
-assert(walk.env.INQ(walk.env.BL_LOAF_HEART, walk.env.BL_GRAN), "Oma muss die Brotmitte erhalten")
-print("ok - deutsches Brot durch die Fensterklappe")
+local e = walk.env
+local function sees(command, phrase)
+	local reply = walk:command(command)
+	assert(reply:find(phrase, 1, true), command .. ": " .. reply)
+end
+
+walk:play({"westen", "westen"})
+sees("sprich mit mutter", "Behalte die Kruste für dich")
+sees("brich laib", "Heb zuerst das Brot auf")
+walk:play({"nimm laib", "norden"})
+sees("lege laib auf fensterbrett", "ganze Brot passt nicht durch")
+sees("frag oma über brot", "weiches Stück")
+sees("untersuche vogel", "nichts davon sehen")
+sees("teile laib", "weiche Mitte in einer Hand")
+local save = os.tmpname()
+local ok, failure = pcall(function()
+	assert(e.SAVE(save))
+	sees("lege mitte auf klappe", "Omas Finger")
+	assert(e.INQ(e.BL_LOAF_HEART, e.BL_GRAN))
+	assert(e.RESTORE(save))
+	assert(e.INQ(e.BL_LOAF_HEART, e.WINNER) and e.INQ(e.BL_LOAF_HEEL, e.WINNER))
+	walk:play({"süden", "osten", "osten", "osten", "nimm docht", "westen", "lese signaltafel", "norden", "drehe hahn",
+		"lege docht in schale", "osten", "öffne frostladen", "westen", "süden", "lege docht in glocke"})
+	sees("läute glocke", "DREI BLÄTTER FÜR JA")
+	assert(walk.finishes == 1)
+end)
+os.remove(save)
+assert(ok, failure)
+print("ok - deutsches Brot durch die Fensterklappe, save/restore und Glockenende")

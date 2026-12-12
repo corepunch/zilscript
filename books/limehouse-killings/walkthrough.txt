@@ -1,35 +1,39 @@
 The Limehouse Killings
 ======================
 
-82 playable rooms; 113 objects exercised through the parser (87 with two or more verbs).
+12 playable rooms.
 
 SPOILERS: a solved route and separate room samples follow.
 
 
-Play: lua5.4 main.lua --text books.limehouse-killings.limehouse-killings
+Play: ../../../build/headless-lua main.lua --text books.limehouse-killings.limehouse-killings
 
-A COMPLETE ROUTE (60 commands)
+A COMPLETE ROUTE (63 commands)
 --------------------------------
 
 The Limehouse Killings
-Studio Null, 2024
+A Victorian detective story
+Copyright © 2024 Studio Null
 Release 1
 
-London, November 1888. Lord Ashworth was found dead in his study tonight, stabbed in
-the back, and the study door was still bolted on the inside. You are a private
-detective, and Lady Ashworth has sent for you to find out how anyone got in or out
-before Inspector Lestrade of Scotland Yard arrives. The cab has left you at the manor
-gates, and the fog off the river is thickening. Someone inside may be grieving,
-someone may be lying, and the same person could be doing both. Lestrade will want more
-than a suspicion: you will need to establish the way into the room as well as the
-motive.
+London, November 1888. Lady Ashworth hired you to find out who killed her husband. He
+was stabbed in his study, with the door bolted from inside.
 
 Ashworth Manor Gate
-You stand at the open iron gates of Ashworth Manor. Cold river fog drifts between the
-bars. The cab wheels have fallen silent, and somewhere off the riverbank a ship knocks
-against its mooring. A raked gravel path leads north to the dark brick house. A single
-lit window downstairs looks no bigger than a stamp. The low approach to the river
-landing lies south.
+Cold river fog threads the open iron gates. Gravel leads north to Ashworth Manor,
+where one window is lit. The river landing lies south.
+A stone holds down a creased telegram.
+
+> south
+A frosted lantern throws black stripes across the landing rail. The Ashworth Manor
+Gate stands to the north.
+
+> examine striped lantern
+The fog lens was turned by hand to expose a mark on its mounting.
+
+> north
+Cold river fog threads the open iron gates. Gravel leads north to Ashworth Manor,
+where one window is lit. The river landing lies south.
 A stone holds down a creased telegram.
 
 > read creased telegram
@@ -40,12 +44,9 @@ Beneath it she has added, “Hudson has put the kettle on; he insists detection 
 impossible while cold.”
 
 > north
-You are in the entrance hall of Ashworth Manor. A dusty chandelier hangs over a faded
-Persian rug, stern family portraits hang all around, and a polished hall table stands
-beneath the light. A thin bell wire runs up the wall beside the study door. The oak
-study door to the north is closed and locked. The library is to the east and the
-dining room to the west; service stairs go down to the kitchen, and the way out leads
-south to the gate.
+A chandelier hangs over a faded rug. A bell wire runs beside the study door. The oak
+study door to the north is closed and locked. The library is east, the dining room
+west. Service stairs descend to the kitchen. The gates are south.
 
 > open study door
 The study door is locked. You'll need the study key; its deep wards are beyond any
@@ -59,11 +60,8 @@ magnifying glass lies in a ring of dust at the back.
 You take the magnifying glass.
 
 > east
-You are in the library, a long room lined from floor to ceiling with bookshelves.
-Lamplight catches the gilt titles on the spines, and small coloured ribbons hang from
-a few of the shelves. A reading desk in the middle of the room is strewn with loose
-papers. Dr. Moriarty stands by the shelves, tapping one spine with a fingernail. The
-only way out is back to the entrance hall, to the west.
+Coloured ribbons hang among the books. Loose papers cover the reading desk. Dr.
+Moriarty taps a book's spine. The entrance hall is back to the west.
 
 > examine reading desk
 Loose papers cover the reading desk. A torn page is covered in handwritten notes. A
@@ -110,18 +108,14 @@ He shuts the folio, sets it square on its shelf, and walks out to the entrance h
 where he stands with one eye on the front door.
 
 > east
-You are in a narrow secret passage behind the library shelves. Damp stone walls press
-close on either side, grey cobwebs hang in the corners, and the air tastes of soot. A
-trail of scuffs runs through the dust on the floor. The library is back to the west,
-and steep study steps climb up inside the chimney breast.
+Soot hangs in the narrow passage behind the shelves. A trail of scuffs runs through
+the dust on the floor. The library is back to the west, and steep study steps climb up
+inside the chimney breast.
 
 > up
-You are in Lord Ashworth's study, a small panelled room that smells of cold ash and
-lamp oil. A chalk outline on the carpet shows where he fell, face down between the
-stone fireplace and a mahogany desk heaped with papers. A tall window to the southwest
-looks out on the garden, its catch rusted shut. A panel in the chimney breast stands
-open, and a hidden stair leads down. The oak door to the entrance hall, in the south
-wall, is still bolted on this side.
+A chalk outline lies between the fireplace and Ashworth's desk heaped with papers. A
+tall window southwest has rusted shut. A panel in the chimney breast stands open, and
+a hidden stair leads down. The oak door south is still bolted.
 
 > examine mahogany desk
 The mahogany desk is scarred with use; its three drawers are empty, and papers lie
@@ -156,18 +150,15 @@ labeled greenhouse plants to connect the substance to its source.
 You draw back the interior bolt and open the study door onto the hall to the south.
 
 > south
-You are in the entrance hall of Ashworth Manor. A dusty chandelier hangs over a faded
-Persian rug, stern family portraits hang all around, and a polished hall table stands
-beneath the light. Beside the study door, a thin bell wire is still quivering. The oak
-study door stands open to the north. The library is to the east and the dining room to
-the west; service stairs go down to the kitchen, and the way out leads south to the
-gate. Dr. Moriarty waits near the way out with his hat in his hand.
+A chandelier hangs over a faded rug. A bell wire quivers by the study door. The oak
+study door stands open to the north. The library is east, the dining room west.
+Service stairs descend to the kitchen. The gates are south. Dr. Moriarty waits by the
+door, hat in hand.
 
 > west
-You are in the dining room. A long table is laid for two, though only one of the
-places has been used. Lady Ashworth sits alone in black before a bowl of untouched
-soup, turning her wedding ring on her finger. A glass-fronted wine cabinet stands
-against the wall. Doors lead east to the entrance hall and north to the pantry.
+The table is laid for two. Lady Ashworth turns her wedding ring above untouched soup.
+A glass-fronted wine cabinet stands against the wall. Doors lead east to the entrance
+hall and north to the pantry.
 
 > tell lady ashworth
 Lady Ashworth looks up. “My marriage, my alibi, or the murder? You may ask. I cannot
@@ -184,26 +175,19 @@ carefully keeping her thumb clear of the writing. “If you show it to Lestrade,
 him I tried to stop him. Do not let that make me your murderer for him.”
 
 > east
-You are in the entrance hall of Ashworth Manor. A dusty chandelier hangs over a faded
-Persian rug, stern family portraits hang all around, and a polished hall table stands
-beneath the light. Beside the study door, a thin bell wire is still quivering. The oak
-study door stands open to the north. The library is to the east and the dining room to
-the west; service stairs go down to the kitchen, and the way out leads south to the
-gate. Dr. Moriarty waits near the way out with his hat in his hand.
+A chandelier hangs over a faded rug. A bell wire quivers by the study door. The oak
+study door stands open to the north. The library is east, the dining room west.
+Service stairs descend to the kitchen. The gates are south. Dr. Moriarty waits by the
+door, hat in hand.
 
 > down
-This is the manor kitchen, and the warmth comes as a shock after the hall. The blue
-enamel kettle trembles on the range beside the cold hearth. Under the tarnished copper
-pots, a draught makes the servant bell rope sway without ringing. The counter drawer
+A blue kettle trembles on the range. A draught sways the bell rope. The counter drawer
 is shut. Stairs lead up to the entrance hall, and the garden lies outside to the west.
 
 > west
-You are in the walled garden behind the manor. Rain drips from the overgrown hedges,
-and a dry stone fountain stands at the centre with a few coins in its basin. Something
-glints deep in the hedges, low down near the fountain. To the northeast, the tall
-study window is shut. A path leads north to a glass greenhouse and another south to
-the servants' quarters, and the kitchen is to the east. Steps lead down to the lower
-wall.
+Rain drips from hedges around a dry fountain. Something glints deep in the hedge. The
+study window northeast is shut. The path runs north to the greenhouse and south to the
+servants' quarters. The kitchen is east.
 
 > examine overgrown hedges
 A single white rose has survived the rain in these overgrown branches. Deep in the
@@ -213,10 +197,8 @@ branches something glints: a knife, its blade dark with dried blood.
 You take the knife carefully. This could be important.
 
 > north
-You are in a small glass greenhouse at the end of the garden. Rain ticks overhead, and
-the air is warm and heavy with wet earth. Exotic plants crowd the wooden staging,
-among them a clump of tall purple flowers beside a wooden potting bench. Each pot
-carries a small curled paper label. The door back to the garden is to the south.
+Rain ticks on glass above purple flowers and a potting bench. Curled labels mark the
+pots. The door back to the garden is to the south.
 
 > compare bottle with plants
 You match the poison bottle label to the wolfsbane plant. The bottle and greenhouse
@@ -228,18 +210,13 @@ You match the poison bottle label to the wolfsbane once more. The two names stil
 agree, and still say nothing of who administered it.
 
 > south
-You are in the walled garden behind the manor. Rain drips from the overgrown hedges,
-and a dry stone fountain stands at the centre with a few coins in its basin. To the
-northeast, the tall study window is shut. A path leads north to a glass greenhouse and
-another south to the servants' quarters, and the kitchen is to the east. Steps lead
-down to the lower wall.
+Rain drips from hedges around a dry fountain. The study window northeast is shut. The
+path runs north to the greenhouse and south to the servants' quarters. The kitchen is
+east.
 
 > south
-You are in the servants' quarters, a low whitewashed room at the bottom of the garden.
-Three narrow beds stand in a row with their blankets tucked tight, and a heavy wooden
-trunk sits at the foot of the last. The room smells of boot blacking and coal smoke.
-Mr. Hudson, the butler, sits on the end of a bed polishing the same silver spoon over
-and over. The garden is back to the north.
+A wooden trunk sits at the foot of the last bed. Mr. Hudson keeps polishing the same
+spoon. The garden is back to the north.
 
 > tell mr hudson
 Hudson folds his polishing cloth. “The master, my alibi, the study key, or Dr.
@@ -252,34 +229,25 @@ From the entrance hall comes the slam of the outer door and Lestrade's clipped v
 Scotland Yard has arrived. Around the manor, private masks begin to slip.
 
 > north
-You are in the walled garden behind the manor. Rain drips from the overgrown hedges,
-and a dry stone fountain stands at the centre with a few coins in its basin. To the
-northeast, the tall study window is shut. A path leads north to a glass greenhouse and
-another south to the servants' quarters, and the kitchen is to the east. Steps lead
-down to the lower wall.
+Rain drips from hedges around a dry fountain. The study window northeast is shut. The
+path runs north to the greenhouse and south to the servants' quarters. The kitchen is
+east.
 
 > east
-This is the manor kitchen, and the warmth comes as a shock after the hall. The blue
-enamel kettle trembles on the range beside the cold hearth. Under the tarnished copper
-pots, a draught makes the servant bell rope sway without ringing. The counter drawer
+A blue kettle trembles on the range. A draught sways the bell rope. The counter drawer
 is shut. Stairs lead up to the entrance hall, and the garden lies outside to the west.
 
 > up
-You are in the entrance hall of Ashworth Manor. A dusty chandelier hangs over a faded
-Persian rug, stern family portraits hang all around, and a polished hall table stands
-beneath the light. A thin bell wire runs up the wall beside the study door. The oak
-study door stands open to the north. The library is to the east and the dining room to
-the west; service stairs go down to the kitchen, and the way out leads south to the
-gate. Inspector Lestrade has arrived from Scotland Yard and waits under the chandelier
-with his notebook open, and Dr. Moriarty stands beside him, hat in hand.
+A chandelier hangs over a faded rug. A bell wire runs beside the study door. The oak
+study door stands open to the north. The library is east, the dining room west.
+Service stairs descend to the kitchen. The gates are south. Inspector Lestrade has
+arrived and waits with his notebook open, and Dr. Moriarty stands beside him, hat in
+hand.
 
 > north
-You are in Lord Ashworth's study, a small panelled room that smells of cold ash and
-lamp oil. A chalk outline on the carpet shows where he fell, face down between the
-stone fireplace and a mahogany desk whose papers lie scattered. A tall window to the
-southwest looks out on the garden, its catch rusted shut. A panel in the chimney
-breast stands open, and a hidden stair leads down. The oak door to the entrance hall
-stands open to the south.
+A chalk outline lies between the fireplace and Ashworth's desk. A tall window
+southwest has rusted shut. A panel in the chimney breast stands open, and a hidden
+stair leads down. The oak door south is open.
 
 > examine stone fireplace
 A small box sits in the cold ashes of the study fireplace. A panel in the chimney
@@ -311,13 +279,11 @@ The statement shows Dr. Moriarty's account is overdrawn. He recently withdrew £
 “experimental supplies.”
 
 > south
-You are in the entrance hall of Ashworth Manor. A dusty chandelier hangs over a faded
-Persian rug, stern family portraits hang all around, and a polished hall table stands
-beneath the light. A thin bell wire runs up the wall beside the study door. The oak
-study door stands open to the north. The library is to the east and the dining room to
-the west; service stairs go down to the kitchen, and the way out leads south to the
-gate. Inspector Lestrade has arrived from Scotland Yard and waits under the chandelier
-with his notebook open, and Dr. Moriarty stands beside him, hat in hand.
+A chandelier hangs over a faded rug. A bell wire runs beside the study door. The oak
+study door stands open to the north. The library is east, the dining room west.
+Service stairs descend to the kitchen. The gates are south. Inspector Lestrade has
+arrived and waits with his notebook open, and Dr. Moriarty stands beside him, hat in
+hand.
 
 > accuse dr moriarty
 Lestrade closes his notebook. “You have discoveries, but not yet an argument. Show me
@@ -360,27 +326,9 @@ for four without being asked. Lady Ashworth will testify; Lestrade offers you th
 impossible file before the carriage has even taken Moriarty away.
 
 THE LIMEHOUSE KILLINGS -- SOLVED
-Score: 65 of 65 points, in 53 moves.
+Score: 65 of 65 points, in 56 moves.
 Rank: Master Detective.
 Evidence: 5 of 5. Suspects: 3 of 3.
-
-PLAYTEST EXCERPT: Let Nell speak out of sight
----------------------------------------------
-This excerpt starts in Cloth Recess, not at the start of a new game.
-
-> lower canvas blind
-You release the catch and lower the canvas. A thin strip of light stays at the bottom,
-below a seated person's face.
-
-> n
-Nell Baines waits beneath the covered arch. The blind is down. She tilts her head up a
-little without moving her chair. The Brick Arcade is west; the blind's pole is in the
-Cloth Recess to the south.
-
-> show sealed statement to nell
-Nell waits for the thin strip of light to stop moving. “I watched from below because
-that's where I was asked to wait. A glove is what I saw. Someone in a good coat wanted
-me to remember a gentleman. You can put that down too, if you've room.”
 
 ROOM SAMPLER
 ------------
@@ -391,24 +339,16 @@ Ashworth Manor Gate
 ~~~~~~~~~~~~~~~~~~~
 > opening
 The Limehouse Killings
-Studio Null, 2024
+A Victorian detective story
+Copyright © 2024 Studio Null
 Release 1
 
-London, November 1888. Lord Ashworth was found dead in his study tonight, stabbed in
-the back, and the study door was still bolted on the inside. You are a private
-detective, and Lady Ashworth has sent for you to find out how anyone got in or out
-before Inspector Lestrade of Scotland Yard arrives. The cab has left you at the manor
-gates, and the fog off the river is thickening. Someone inside may be grieving,
-someone may be lying, and the same person could be doing both. Lestrade will want more
-than a suspicion: you will need to establish the way into the room as well as the
-motive.
+London, November 1888. Lady Ashworth hired you to find out who killed her husband. He
+was stabbed in his study, with the door bolted from inside.
 
 Ashworth Manor Gate
-You stand at the open iron gates of Ashworth Manor. Cold river fog drifts between the
-bars. The cab wheels have fallen silent, and somewhere off the riverbank a ship knocks
-against its mooring. A raked gravel path leads north to the dark brick house. A single
-lit window downstairs looks no bigger than a stamp. The low approach to the river
-landing lies south.
+Cold river fog threads the open iron gates. Gravel leads north to Ashworth Manor,
+where one window is lit. The river landing lies south.
 A stone holds down a creased telegram.
 
 > read creased telegram
@@ -418,15 +358,21 @@ Ashworth marked every private mechanism with the name of the person it concerned
 Beneath it she has added, “Hudson has put the kettle on; he insists detection is
 impossible while cold.”
 
+Fog Landing
+~~~~~~~~~~~
+> south
+A frosted lantern throws black stripes across the landing rail. The Ashworth Manor
+Gate stands to the north.
+
+> examine striped lantern
+The fog lens was turned by hand to expose a mark on its mounting.
+
 Ashworth Manor Entrance Hall
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 > north
-You are in the entrance hall of Ashworth Manor. A dusty chandelier hangs over a faded
-Persian rug, stern family portraits hang all around, and a polished hall table stands
-beneath the light. A thin bell wire runs up the wall beside the study door. The oak
-study door to the north is closed and locked. The library is to the east and the
-dining room to the west; service stairs go down to the kitchen, and the way out leads
-south to the gate.
+A chandelier hangs over a faded rug. A bell wire runs beside the study door. The oak
+study door to the north is closed and locked. The library is east, the dining room
+west. Service stairs descend to the kitchen. The gates are south.
 
 > examine hall table
 Someone has polished the wood right down to the little key scratches. A brass
@@ -435,11 +381,8 @@ magnifying glass lies in a ring of dust at the back.
 Library
 ~~~~~~~
 > east
-You are in the library, a long room lined from floor to ceiling with bookshelves.
-Lamplight catches the gilt titles on the spines, and small coloured ribbons hang from
-a few of the shelves. A reading desk in the middle of the room is strewn with loose
-papers. Dr. Moriarty stands by the shelves, tapping one spine with a fingernail. The
-only way out is back to the entrance hall, to the west.
+Coloured ribbons hang among the books. Loose papers cover the reading desk. Dr.
+Moriarty taps a book's spine. The entrance hall is back to the west.
 
 > examine reading desk
 Loose papers cover the reading desk. A torn page is covered in handwritten notes. A
@@ -448,20 +391,16 @@ leather-bound ledger lies open beside the papers.
 Secret Passage
 ~~~~~~~~~~~~~~
 > east
-You are in a narrow secret passage behind the library shelves. Damp stone walls press
-close on either side, grey cobwebs hang in the corners, and the air tastes of soot. A
-trail of scuffs runs through the dust on the floor. The library is back to the west,
-and steep study steps climb up inside the chimney breast.
+Soot hangs in the narrow passage behind the shelves. A trail of scuffs runs through
+the dust on the floor. The library is back to the west, and steep study steps climb up
+inside the chimney breast.
 
 Study
 ~~~~~
 > up
-You are in Lord Ashworth's study, a small panelled room that smells of cold ash and
-lamp oil. A chalk outline on the carpet shows where he fell, face down between the
-stone fireplace and a mahogany desk heaped with papers. A tall window to the southwest
-looks out on the garden, its catch rusted shut. A panel in the chimney breast stands
-open, and a hidden stair leads down. The oak door to the entrance hall, in the south
-wall, is still bolted on this side.
+A chalk outline lies between the fireplace and Ashworth's desk heaped with papers. A
+tall window southwest has rusted shut. A panel in the chimney breast stands open, and
+a hidden stair leads down. The oak door south is still bolted.
 
 > examine mahogany desk
 The mahogany desk is scarred with use; its three drawers are empty, and papers lie
@@ -471,17 +410,14 @@ shaking hand.
 Dining Room
 ~~~~~~~~~~~
 > west
-You are in the dining room. A long table is laid for two, though only one of the
-places has been used. Lady Ashworth sits alone in black before a bowl of untouched
-soup, turning her wedding ring on her finger. A glass-fronted wine cabinet stands
-against the wall. Doors lead east to the entrance hall and north to the pantry.
+The table is laid for two. Lady Ashworth turns her wedding ring above untouched soup.
+A glass-fronted wine cabinet stands against the wall. Doors lead east to the entrance
+hall and north to the pantry.
 
 Kitchen
 ~~~~~~~
 > down
-This is the manor kitchen, and the warmth comes as a shock after the hall. The blue
-enamel kettle trembles on the range beside the cold hearth. Under the tarnished copper
-pots, a draught makes the servant bell rope sway without ringing. The counter drawer
+A blue kettle trembles on the range. A draught sways the bell rope. The counter drawer
 is shut. Stairs lead up to the entrance hall, and the garden lies outside to the west.
 
 > read blue kettle
@@ -491,12 +427,9 @@ AFTER. A little tea remains; you may drink it.
 Garden
 ~~~~~~
 > west
-You are in the walled garden behind the manor. Rain drips from the overgrown hedges,
-and a dry stone fountain stands at the centre with a few coins in its basin. Something
-glints deep in the hedges, low down near the fountain. To the northeast, the tall
-study window is shut. A path leads north to a glass greenhouse and another south to
-the servants' quarters, and the kitchen is to the east. Steps lead down to the lower
-wall.
+Rain drips from hedges around a dry fountain. Something glints deep in the hedge. The
+study window northeast is shut. The path runs north to the greenhouse and south to the
+servants' quarters. The kitchen is east.
 
 > examine overgrown hedges
 A single white rose has survived the rain in these overgrown branches. Deep in the
@@ -505,10 +438,8 @@ branches something glints: a knife, its blade dark with dried blood.
 Greenhouse
 ~~~~~~~~~~
 > north
-You are in a small glass greenhouse at the end of the garden. Rain ticks overhead, and
-the air is warm and heavy with wet earth. Exotic plants crowd the wooden staging,
-among them a clump of tall purple flowers beside a wooden potting bench. Each pot
-carries a small curled paper label. The door back to the garden is to the south.
+Rain ticks on glass above purple flowers and a potting bench. Curled labels mark the
+pots. The door back to the garden is to the south.
 
 > examine labels
 The curled labels on the purple flowers read “Aconitum - Wolfsbane.” A watering date
@@ -520,714 +451,25 @@ administered it.
 Servants' Quarters
 ~~~~~~~~~~~~~~~~~~
 > south
-You are in the servants' quarters, a low whitewashed room at the bottom of the garden.
-Three narrow beds stand in a row with their blankets tucked tight, and a heavy wooden
-trunk sits at the foot of the last. The room smells of boot blacking and coal smoke.
-Mr. Hudson, the butler, sits on the end of a bed polishing the same silver spoon over
-and over. The garden is back to the north.
+A wooden trunk sits at the foot of the last bed. Mr. Hudson keeps polishing the same
+spoon. The garden is back to the north.
 
 > examine wooden trunk
 An oil lantern hangs from one of the trunk handles. You lift the heavy lid. The trunk
 contains:
   A folded note
 
-Lower Wall
-~~~~~~~~~~
-> d
-The underside of a high garden wall gives a little shelter from the fine rain. Paths:
-east to Walled Beds; south to Fruit Wall; west to Lamp Slope; up to Garden.
-
-> examine wall socket
-The socket is at knee height where an old outside step would fit.
-
-Lamp Slope
-~~~~~~~~~~
-> w
-Lamplight stops about halfway down the bricks, where a cast drain crosses the way. The
-Lower Wall is east. An awning over the Lithographer's Porch shows to the west; the
-Lamp Steps drop south.
-
-> examine drain
-The holes start where the lamp gives out, so the dark way down the steps is not also a
-wet one.
-
-Lamp Steps
-~~~~~~~~~~
-> s
-A groove twists down the old steps, made by carts long before anyone built the porch.
-The Lamp Slope is north and the Inner Turn is south. This way skirts the print window
-entirely.
-
-> look in groove
-There is only water in the groove now. You can feel the two raised lips that used to
-keep a wheel on its way.
-
-Inner Turn
-~~~~~~~~~~
-> s
-The gas mantle gives a little hiss in the corner. From here the wall hides the window
-across the court, no matter where the blind stands. Cloth Recess is west; Lamp Steps
-are north.
-
-> examine gas mantle
-The mantle is tucked round the turn where it can't illuminate a face in the court.
-Someone has fitted a tin wing on the side that points towards Nell.
-
-Cloth Recess
-~~~~~~~~~~~~
-> w
-The inside edge of the canvas blind runs against a recessed guide. The pole is fixed
-to a catch at the level of your shoulder. The waiting room is north and the Inner Turn
-east.
-
-> examine canvas blind
-The blind is rolled against the top of the arch. Without it an artist could make out
-the faces in either window.
-
-Covered Waiting Room
-~~~~~~~~~~~~~~~~~~~~
-> n
-Nell Baines waits beneath the covered arch. She is trying to read the room across the
-court without lifting her own chin. The canvas blind is rolled up. The Brick Arcade is
-west; the blind's pole is in the Cloth Recess to the south.
-
-> listen to nell
-Nell doesn't speak while she can see the window.
-
-Brick Arcade
-~~~~~~~~~~~~
-> w
-The brick arches leave enough room for two people to pass without brushing sleeves.
-Rain runs down a gutter set into the bottom arch. Women's Landing is west, the Print
-Window north and the covered waiting room east.
-
-> examine gutter
-Fine brick dust gathers in a fan at the bend. The arcade draws the rain down the wall
-instead of taking it across the waiting-room step.
-
-Print Window
-~~~~~~~~~~~~
-> n
-The print window has no glass in its bottom row. From this side of the court you can
-see a woman waiting under the opposite arch, at just the distance a sketch would make
-her recognisable. The porch is east. The Brick Arcade runs south; it reaches the
-waiting room without crossing the court.
-
-Lithographer's Porch
-~~~~~~~~~~~~~~~~~~~~
-> e
-Behind the awning, Kit Bell prods a clean corner of his drawing board with a square of
-bread. The Lamp Slope is east and the place where he has been working is west, at the
-Print Window.
-
-> examine drawing board
-Four lines mark the arch; one pencilled oval could be used for a face. Kit has not
-filled it in.
-
-Women's Landing
-~~~~~~~~~~~~~~~
-> w
-A log cover stands between an upright water barrel and the line where dripping clothes
-were hung. Paths: west to Watch Kitchen; south to Portico Flat; east to Brick Arcade;
-down to Pantry.
-
-> examine landing log
-The lines record who waited for news, and which public promises were passed indoors.
-
-Portico Flat
-~~~~~~~~~~~~
-> s
-Half of the upper window rises above a cheap curtain that has been let down hard
-against its ring. Paths: west to Tape Room; north to Women's Landing; south to
-Delivery Stair.
-
-> examine curtain ring
-The ring can part from the rail, letting half the curtain hang freely.
-
-Delivery Stair
-~~~~~~~~~~~~~~
-> s
-On the stair landing a brass mailbox has been fixed between two deep holes in the
-wall. Paths: west to Common Table; north to Portico Flat; down to Bough Ferry.
-
-> examine witness box
-A hinged rail catches statements rather than letters; it would admit proof without
-saying whose hand put it there.
-
-Common Table
-~~~~~~~~~~~~
-> w
-A cold patch of the trestle stands in the cone of the lamp. Paths: west to Work Bench;
-east to Delivery Stair.
-You can reach a sealed statement here.
-
-> examine sealed statement
-The statement identifies an independent witness and says where she was standing,
-without naming anyone she could not see.
-
-Fog Landing
-~~~~~~~~~~~
-> south
-A lantern broken by frosted ribs throws black stripes across the landing rail. Paths:
-east to Bonded Steps; south to Mooring Quay; north to Ashworth Manor Gate.
-
-> examine striped lantern
-The fog lens was turned by hand to expose a mark on its mounting.
-
-Bonded Steps
-~~~~~~~~~~~~
-> east
-The landing steps widen under a dry little box marked in six places along its edge.
-Paths: west to Fog Landing; east to Bough Ferry; south to Coal Ramp.
-
-> examine toll box
-The toll box has a hinged top and a slit wide enough for a penny.
-
-Mooring Quay
-~~~~~~~~~~~~
-> south
-A leather binding holds the first page of a narrow quartz-faced timetable. Paths: east
-to Coal Ramp; north to Fog Landing; south to Winch Bank.
-
-> examine ferry sheet
-A pencilled row is partly covered by a strip of river ice stuck to the edge of the
-board.
-
-Bough Ferry
-~~~~~~~~~~~
-> east
-Lamps shine through tarred oar blades pulled up in a loose rack. Paths: west to Bonded
-Steps; south to Candle Dock; up to Delivery Stair.
-
-> examine oar rack
-The rack goes by house number, not by surname. A small copper guide hangs underneath.
-
-Coal Ramp
-~~~~~~~~~
-> south
-At the head of a dark ramp a low lug projects just far enough to catch cloth. Paths:
-west to Mooring Quay; east to Candle Dock; north to Bonded Steps.
-
-> examine iron lug
-The iron lug has a flat edge over which a canvas cover would be drawn tight.
-
-Candle Dock
-~~~~~~~~~~~
-> south
-A little candle is fixed behind a perforated notice case. The brightest hole falls
-just off its hour mark. Paths: west to Coal Ramp; north to Bough Ferry; south to
-Strand Office.
-
-> examine time case
-The dial was meant for counting short strokes between mooring knocks.
-
-Winch Bank
-~~~~~~~~~~
-> south
-A ring of hemp lint has collected underneath the wooden drum. Paths: east to Ticket
-Bench; north to Mooring Quay.
-
-> examine tow drum
-The drum teeth are fresher on one side. It wound inward after standing idle all night.
-
-Strand Office
-~~~~~~~~~~~~~
-> south
-A receipt binder lies weighted under a bent quill that was tied to its ring. Paths:
-west to Ticket Bench; north to Candle Dock; down to Coach Mouth.
-
-> examine receipt binder
-The binder holds the counterfoil halves of the late tickets. Reading the river sheet
-would give the time to compare.
-
-Ticket Bench
-~~~~~~~~~~~~
-> west
-A paving plate tilts against an upright wedge; the sheltered side is dry. Paths: west
-to Winch Bank; east to Strand Office.
-You can reach a ferry ticket here.
-
-> examine ferry ticket
-This is half of a return ticket. The torn edge could fit an issued receipt exactly.
-
-Coach Mouth
-~~~~~~~~~~~
-> down
-The cobbles at the bend are rubbed bright around two square turning marks. Paths: east
-to Night Coach Yard; south to Mews Blind; up to Strand Office.
-
-> examine turning stone
-A tool-width streak rises at the edge as if a wheel was dragged sideways.
-
-Night Coach Yard
-~~~~~~~~~~~~~~~~
-> east
-The only coach still under cover has an open frame where its plate should be. Paths:
-west to Coach Mouth; east to Wheel Loft; up to Marrow Stall.
-
-> examine tarred footboard
-Mud has dried under the footboard, where a driver stepping to the ground cannot see
-it.
-
-Mews Blind
-~~~~~~~~~~
-> south
-A shutter has been shaped to expose one corner of the courtyard without showing who
-looks out. Paths: east to Tack Slip; north to Coach Mouth; south to Adjoining Forge.
-
-> examine slatted blind
-The lower laths are angled to show the alley and hide the street lamps.
-
-Wheel Loft
-~~~~~~~~~~
-> east
-A wooden shoe has been pinned in the wall beside a marksman's stick. Paths: west to
-Night Coach Yard; south to Livery Counter.
-
-> examine wheel shoe
-The shoe can be lifted to slide a thin plate over a wheel in the raised position.
-
-Marrow Stall
-~~~~~~~~~~~~
-> up
-The canvas has rubbed itself pale against a suspended wood rib. Paths: west to Market
-Mouth; east to Bakers' Corner; south to Flower Shed; down to Night Coach Yard.
-
-> examine awning rib
-The rib is strong enough to be hooked back without dropping the whole awning.
-
-Livery Counter
-~~~~~~~~~~~~~~
-> south
-A broad half-height counter has only a pencil line where the delivery ledger used to
-lie. Paths: west to Tack Slip; north to Wheel Loft; south to Stable Passage.
-
-> examine night docket
-The booking is entered by destination rather than driver. One line was copied over
-with fresher ink.
-
-Tack Slip
-~~~~~~~~~
-> east
-Fresh straw in the narrow side passage smells of leather dressing. A cropped lead
-strap rests on its hook. Paths: west to Mews Blind; east to Livery Counter; south to
-Horse Trough.
-
-> examine cropped bridle
-The lead is smooth at the new end and ragged farther along, where it has been pulled
-from a standing animal.
-
-Adjoining Forge
-~~~~~~~~~~~~~~~
-> south
-A hearth under the old forge vent holds a curled thin piece of iron where the fire
-would have been. Paths: east to Horse Trough; north to Mews Blind.
-
-> examine hinge jig
-The angle guide was adjusted while the last hinge was hot.
-
-Horse Trough
-~~~~~~~~~~~~
-> south
-The trough is treacherous with frost except for two pale strips of stone. Paths: west
-to Adjoining Forge; east to Stable Passage; north to Tack Slip.
-
-> examine trough handle
-The valve handle runs freely except at the final quarter turn.
-
-Stable Passage
-~~~~~~~~~~~~~~
-> south
-A little luggage chest is wedged above the floor, in the bow of an old cough of wind.
-Paths: west to Horse Trough; north to Livery Counter; south to Apothecary Front.
-
-> examine strap chest
-The lid is held by a loose strap, not a lock.
-
-Apothecary Front
-~~~~~~~~~~~~~~~~
-> south
-A plain glass front gives just enough light to see a weighing frame on its shelf.
-Paths: east to Glazer's Bench; south to Bottle Rinse; north to Stable Passage.
-
-> examine ounce weights
-The frame is graduated in small fractions useful for a narrow parcel, not a bottle.
-
-Glazer's Bench
-~~~~~~~~~~~~~~
-> east
-A bowl of sugar sand stands under strips of cork ready to be cut. Paths: west to
-Apothecary Front; east to Glass Counter.
-
-> examine cork gauge
-This little gauge measures the pointed stopper cut to order for small vials.
-
-Bottle Rinse
-~~~~~~~~~~~~
-> south
-A copper trough under the drain is cut by three deep channels with nothing behind it.
-Paths: east to Dosage Room; north to Apothecary Front; south to Cork Cellar.
-
-> examine copper trough
-One channel has a clean groove along its bottom.
-
-Glass Counter
-~~~~~~~~~~~~~
-> east
-A high counter holds a strip of the label stock face down beside a low bell. Paths:
-west to Glazer's Bench; south to Cole's Office.
-
-> examine label stock
-An order number was printed before the bottle's label was trimmed.
-
-Cole's Office
-~~~~~~~~~~~~~
-> south
-The little room smells of sawdust. A correspondence slot has a shallow keyed shape at
-its base. Paths: west to Dosage Room; north to Glass Counter; south to Bond Cell.
-You can reach an order stub here.
-
-> examine order stub
-The order stub has all but one of its lines ruled out. The small stamp gives the hour
-and weight.
-
-Dosage Room
-~~~~~~~~~~~
-> east
-A frame laid between two linseed boards keeps instructions in front of the balance.
-Paths: west to Bottle Rinse; east to Cole's Office.
-
-> examine fact sheet
-The sheet distinguishes look-alike labels. The printer kept one impression for the
-court.
-
-Cork Cellar
-~~~~~~~~~~~
-> south
-Flakes of red sealing wax have washed below a cork sorter that is still square to the
-wall. Paths: east to Sealer Annex; north to Bottle Rinse.
-
-> examine sorter drum
-The drum can separate two widths at once. One pocket has been stopped up by a thin
-paper number.
-
-Bond Cell
-~~~~~~~~~
-> south
-Iron bars stop well above the floor where a narrow tray could be passed into the
-keeping cage. Paths: west to Sealer Annex; north to Cole's Office; up to Rates
-Vestibule.
-
-> examine chemist ledger
-Unfilled orders are crossed in green, charged samples in black. The uncancelled
-duplicate has no name.
-
-Sealer Annex
-~~~~~~~~~~~~
-> west
-A working taper sits cold in a little cup, set under a flat striking seal. Paths: west
-to Cork Cellar; east to Bond Cell.
-
-> examine seal mould
-The face could be compared to an embossed order stub, but there is no trace of hand
-oil from recent use.
-
-Rates Vestibule
-~~~~~~~~~~~~~~~
-> up
-The office entrance smells of wet blotting paper. A wide plate is let into the plaster
-beside an old hatch. Paths: east to Counter Office; south to Seal Press; down to Bond
-Cell.
-
-> examine district plate
-Three properties were listed under private street addresses rather than one manor
-account.
-
-Counter Office
-~~~~~~~~~~~~~~
-> east
-A service counter divides the short end of the office. Dark wax has splashed across a
-wooden alphabet. Paths: west to Rates Vestibule; east to Copy Room.
-
-> examine file index
-The bottom index has been neatly excised, leaving a sticky gutter under H.
-
-Seal Press
-~~~~~~~~~~
-> south
-Two brass leaves grip a counter-matrix by a tiny post. Paths: east to Sublease Cages;
-north to Rates Vestibule; south to Copy Ledger Room.
-
-> examine tile matrix
-The mark can be read only from the underside of the lower leaf.
-
-Copy Room
-~~~~~~~~~
-> east
-Blotting sand has fallen in a gold bar across the open copy frame. Paths: west to
-Counter Office; south to Inquest Desk.
-
-> examine copy frame
-The frame clamps two originals accurately enough for their folds to line up.
-
-Inquest Desk
-~~~~~~~~~~~~
-> south
-Two pens are chained separately to a wood strip with a ragged blotted end. Paths: west
-to Sublease Cages; north to Copy Room; south to Debt Clerk.
-
-> examine witness blotter
-The backing carries indentations deep enough to read with sideways light.
-
-Sublease Cages
-~~~~~~~~~~~~~~
-> east
-Each old steel cage has a window with a space just wide enough for an official's key.
-Paths: west to Seal Press; east to Inquest Desk.
-
-> examine register window
-The thin flap leaves a corner of the registered notice visible through cloudy glass.
-
-Copy Ledger Room
-~~~~~~~~~~~~~~~~
-> south
-A loose cord lies on a shallow sorting table. Paths: east to Plans Well; north to Seal
-Press.
-You can reach a survey copy here.
-
-> examine survey copy
-The tracing shows an interior wall rebuilt over a narrow servants' stair.
-
-Debt Clerk
-~~~~~~~~~~
-> south
-The small end of the office has a thin tin edge on the counter, to protect the date
-stamp. Paths: west to Plans Well; north to Inquest Desk; south to Market Mouth.
-
-> examine debt schedule
-The schedule links two notes of debt to the same creditor without repeating his name.
-
-Plans Well
-~~~~~~~~~~
-> west
-A wide brass cylinder on the sorting table was often rolled ink side up. Paths: west
-to Copy Ledger Room; east to Debt Clerk.
-
-> examine plan cylinder
-The cylinder holds a print that can be aligned with a survey copy.
-
-Market Mouth
-~~~~~~~~~~~~
-> south
-Thin lamps have been spiked through fish boxes to keep them steady in the wind. Paths:
-east to Marrow Stall; south to Chandlery; north to Debt Clerk.
-
-> examine fish token
-The soft brass fish mark is one the wick market uses to identify a night delivery.
-
-Chandlery
-~~~~~~~~~
-> south
-One tray under the shop eaves holds bundles of wickets for short candles. Paths: east
-to Flower Shed; north to Market Mouth; south to Lane Cross.
-
-> examine wick frame
-The wick is coarser than a candle intended to burn in front of anyone's window.
-
-Bakers' Corner
-~~~~~~~~~~~~~~
-> east
-Heat from a shut bakery takes the chill off one slab near the narrow frontage. Paths:
-west to Marrow Stall; south to Scale Shed.
-
-> examine slate order
-The bakery adds deliveries to the doctor's lane after the ordinary orders.
-
-Flower Shed
-~~~~~~~~~~~
-> south
-Cold field-cut flowers lean away from the draught above a dry saucer of old stems.
-Paths: west to Chandlery; east to Scale Shed; north to Marrow Stall.
-
-> examine dry posy
-The dead heads have a sharp earthy smell even before they are crushed.
-
-Scale Shed
-~~~~~~~~~~
-> south
-The right pan of the old market scales has a thin wedge of foreign wood below it.
-Paths: west to Flower Shed; north to Bakers' Corner; south to Fire Basket.
-
-> examine birch shim
-The wedge is stopping the smaller pan from returning to zero.
-
-Lane Cross
-~~~~~~~~~~
-> south
-A messenger's wooden marker sits where two shop lamps no longer overlap. Paths: east
-to Crate Walk; north to Chandlery.
-
-> examine messenger board
-Blue lines are deliveries made before the fog; red are jobs reassigned after dark.
-
-Fire Basket
-~~~~~~~~~~~
-> south
-The rim of the coal basket is cooler than the glowing middle. Paths: west to Crate
-Walk; north to Scale Shed; down to Boundary Alcove.
-You can reach a delivery label here.
-
-> examine delivery label
-Someone fed only the address end to the fire. The market's count is still legible
-along the other end.
-
-Crate Walk
-~~~~~~~~~~
-> west
-There is a little red sealing ring stuck to a crate side at finger height. Paths: west
-to Lane Cross; east to Fire Basket.
-
-> examine crate ring
-The edge away from the grain has a fleck of pale green paint in it.
-
-Boundary Alcove
-~~~~~~~~~~~~~~~
-> down
-A bent iron fence part forms a braid over a shallow black sill. Paths: west to Keeper
-Steps; north to Drain Walk; up to Fire Basket.
-
-> examine iron braid
-A well-drilled cable would have hung off the curled iron without buckling the fence.
-
-Keeper Steps
-~~~~~~~~~~~~
-> west
-Two garments could hang below the rail without either touching the wet wall. Paths:
-west to Cold Peach House; east to Boundary Alcove; north to West Tool Cell; southeast
-to Witness Court.
-
-> examine dry smock
-The pockets hang to different lengths. One seam was stitched by someone in a hurry.
-
-Cold Peach House
-~~~~~~~~~~~~~~~~
-> west
-A damp cord runs from a dying branch to the outside window guide. Paths: east to
-Keeper Steps; north to Fruit Wall.
-
-> examine peach net
-The net was rolled along the lower frame to shade would-be fruit.
-
-Fruit Wall
-~~~~~~~~~~
-> north
-Sun would reach this flat slope before the rest of the garden. Dark strips of iron
-still support its frame. Paths: east to West Tool Cell; north to Lower Wall; south to
-Cold Peach House.
-
-> examine fruit bracket
-The outer bracket has bent in only one direction.
-
-Walled Beds
-~~~~~~~~~~~
-> east
-Wire circles gather brown holly leaves in three spots on the dark soil. Paths: west to
-Lower Wall; east to Seed Loft.
-
-> examine holly screen
-The screen slides between two iron stops. One stop is freshly marked with rust powder.
-
-Seed Loft
-~~~~~~~~~
-> east
-A little shelves room retains dry straw under an old seed sorter. Paths: west to
-Walled Beds; south to Drain Walk.
-
-> examine seed tin
-The lid is marked NOT FOR KITCHEN in a neat level hand.
-
-Drain Walk
-~~~~~~~~~~
-> south
-A band of clay about a hand wide shows where the ground slopes into an old lined
-drain. Paths: west to West Tool Cell; north to Seed Loft; south to Boundary Alcove.
-
-> examine grille bolt
-A squared end still opens the inspection grille without lifting the rest of the
-gutter.
-
-West Tool Cell
-~~~~~~~~~~~~~~
-> east
-A wooden tool stand remains under the narrow brick arch, its old feet sunk level with
-the floor. Paths: west to Fruit Wall; east to Drain Walk; south to Keeper Steps.
-
-> examine tool stand
-Tool handles all pass through holes in an oak strip under the bench.
-
-Witness Court
-~~~~~~~~~~~~~
-> se
-A framed glass pane under an arch shows more of the pavement than the window at head
-height. Paths: east to Tape Room; north to Watch Niche; south to Work Bench; northwest
-to Keeper Steps.
-
-> examine street reflector
-The shallow curve makes low objects visible to someone waiting on the other side of
-the gate.
-
-Watch Niche
-~~~~~~~~~~~
-> north
-Now and then a stationary tick comes from deep under a brass dial. Paths: east to
-Watch Kitchen; south to Witness Court.
-
-> examine watch clock
-Each tick is doubled for one minute of overtime after the public bell.
-
-Watch Kitchen
-~~~~~~~~~~~~~
-> east
-A small low kettle sits where a person could warm both hands and still hear the door.
-Paths: west to Watch Niche; east to Women's Landing.
-
-> examine warm stove
-The casting is warmer next to the side away from the pipe. Only one watcher would have
-been sitting there.
-
 Pantry
 ~~~~~~
-> down
-You are in the narrow pantry. Jars of summer preserves crowd the wooden shelves
-between packets of spice. Winter apples sweeten the air from their bed of straw. A
-smear of black charcoal dust is the one thing here no cook would have put away. The
-dining room is back to the south. A service stair climbs to the women’s landing.
+> north
+Winter apples sweeten the air. A smear of charcoal dust marks the shelves. The dining
+room lies south.
 
 > examine pantry shelves
 The shelves hold preserves and spices, dried foxglove with a poison warning, and
 powdered charcoal labeled for swallowed poisons.
 
-Tape Room
-~~~~~~~~~
-> west
-In the small rented room a brass guide spoon sits next to a packet of fraying red
-cotton tape. Paths: west to Witness Court; east to Portico Flat.
-
-> examine pin tray
-The metal tray is lined with cheap wrapping tissue, printed on one side.
-
-Work Bench
-~~~~~~~~~~
-> south
-Fine thread catches the light from a short window beside a horseshoe-shaped ruled
-template. Paths: east to Common Table; north to Witness Court.
-
-> examine rubbing template
-The template is made to copy a stamp backwards, away from the original flat face.
-
 Source: real deterministic parser runs. Test commands not shown here are in:
-  books/limehouse-killings/test/test_walkthrough_crescent.lua
-  books/limehouse-killings/test/test_walkthrough_expansion.lua
   books/limehouse-killings/test/test_walkthrough_late_evidence.lua
   books/limehouse-killings/test/test_walkthrough_regressions.lua
   books/limehouse-killings/test/test_walkthrough_story.lua

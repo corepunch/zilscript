@@ -14,6 +14,9 @@
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <SYNTAX HINT = V-BOOK-HINT>
+<SYNONYM HINT TIPP HINWEIS>
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
 <SYNTAX TURN OBJECT = V-SPIN>
 ; The classic rules only know ATTACK WITH a weapon; a hearing has none, so
 ; a bare "attack ives" reaches the actor's own reply.
@@ -421,42 +424,3 @@
    <CHOICE "registry.smell" "Tritt nah genug, um Orrs Geruch aufzufangen" "rieche taxator orr" ,CHOICE-INVESTIGATE 97>
    <CHOICE "registry.3" "Kehre zur Anhörung zurück" "süd" ,CHOICE-INVESTIGATE 97>)
  >>
-
-;"The cuff in the slot belongs to a cover, not the coat in evidence."
-
-
-<ROUTINE LDG-WITNESS-LOOKOUT-F (R)
- <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "Ellenbogen haben einen Streifen unter dem Sichtschlitz poliert.">
-        <COND (<IN? ,LDG-NELL ,HERE>
-               <TELL " Nell hat ihren Entwurf beim Schlitz gelassen.">)
-              (T <TELL " Nell hat den Streifen frei gelassen, mit dem alten Entwurf daneben liegend.">)>
-        <CRLF>)>>
-
-<ROUTINE LDG-WITNESS-SLOT-F ()
- <COND (<VERB? EXAMINE LOOK-INSIDE LOOK-THROUGH>
-        <TELL "Ein Sichtschlitz, der durch die Wand geschnitten ist. Dahinter sieht man den Gang." CR>)
-       (<VERB? LISTEN> <TELL "Die Wand gibt nur Stille von der anderen Seite." CR>)
-       (<VERB? LOOK-UNDER RUB> <TELL "Zwei Kerben markieren, wo jemand kleineres als du ihre Ellenbogen aufgestützt hat." CR>)
-       (<VERB? OPEN PUSH> <TELL "Es ist ein Loch in Holz geschnitten, kein Fenster." CR>)>>
-
-<ROUTINE LDG-INITIAL-SLIP-F ()
- <COND (<VERB? EXAMINE READ>
-        <COND (<IN? ,LDG-NELL ,HERE>
-               <TELL "Der Entwurf lautet: ICH SAH DEN PORTER HINAUSGEHEN. Nells Bleistift ist zweimal um SAH gegangen und einmal um PORTER." CR>)
-              (T <TELL "Nell hat den Entwurf einmal durchgestrichen, noch lesbar. Am Ende: SIEHE KORREKTUR. Sie hat ihn nicht zerrissen." CR>)>)
-       (<VERB? TAKE> <TELL "Es ist ihr Entwurf. Du kannst ihn lesen, aber du kannst ihre Worte nicht mitnehmen, während sie noch darüber entscheidet." CR>)
-       (<VERB? RUB> <TELL "Wo der Bleistift zweimal herum ist, ist das Papier fast durchgewetzt." CR>)>>
-
-
-
-
-<ROUTINE LDG-NELL-F ()
- <COND
-  (<VERB? EXAMINE HELLO TELL>
-   <TELL "»Sie haben meinen Namen auf die Zeile für Zeugen geschrieben.« Nell drückt beide Ellenbogen in den polierten Streifen. »Es sah sehr schön dort aus. Ich will ihn nicht auf der falschen Zeile.«" CR>
-   <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
-  (<VERB? LISTEN> <TELL "Sie spricht ihren Satz so leise, dass du nur hören kannst, wo sie für Atem innehält." CR>)>>
-
-
-

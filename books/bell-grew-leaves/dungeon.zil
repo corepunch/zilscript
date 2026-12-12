@@ -1,12 +1,13 @@
 <ROOM COURT (DESC "Bell Court") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (EAST TO STORE) (NORTH TO SPRING)
+ (EAST TO STORE) (NORTH TO SPRING) (WEST TO BL-ASH-BAKEHOUSE)
  (SOUTH "The path down into the village is behind you. The bell is your job today, so you stay up here in the court.")
  (GLOBAL FOG HOLLOW) (ACTION COURT-F)>
 <ROOM STORE (DESC "Reed Store") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (WEST TO COURT) (ACTION STORE-F)
-      (DOWN TO BL-DAMP-STORE-FOOT)>
+      (DOWN TO BL-DAMP-STORE-FOOT) (UP TO BL-PRACTICE-LEAF-RAIL)
+      (SOUTH TO BL-KNOCKING-ARCH)>
 <ROOM SPRING (DESC "Spring Walk") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (SOUTH TO COURT) (EAST TO LANDING) (GLOBAL FOG) (ACTION SPRING-F)
+ (SOUTH TO COURT) (EAST TO LANDING) (WEST TO BL-GREEN-TILE-SHELF) (GLOBAL FOG) (ACTION SPRING-F)
       (UP TO BL-WARMING-HUT)>
 <ROOM LANDING (DESC "Shutter Landing") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (WEST TO SPRING)
@@ -82,37 +83,38 @@
 ; === LAMPS OF THE NEAR VILLAGE ===
 
 <ROOM BL-ASH-BAKEHOUSE (IN ROOMS) (DESC "Ash Bakehouse") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warm ash smells sweeter than bread. An iron peel rests across the oven, and your mother works to the west. The path goes south to Lower Gate and north to the worn stair.")
- (WEST TO BL-KNEADING-ROOM)>
+ (LDESC "Warm ash smells sweeter than bread. An iron peel rests across the oven. The kneading room is west, and the worn stair leads east back to Bell Court.")
+ (WEST TO BL-KNEADING-ROOM) (EAST TO COURT)>
 
 ; === ROOF GARDENS ===
 
 <ROOM BL-GREEN-TILE-SHELF (IN ROOMS) (DESC "Green Tile Shelf") (FLAGS RLANDBIT ONBIT)
- (LDESC "Frost is white on the shaded side of the shelf, translucent in the sun. A green tile lies against the living branch. The Frost Trellis is to the south. The Shadow Stool is above.")>
+ (LDESC "Frost is white on the shaded side of the shelf, translucent in the sun. A green tile lies against the living branch. Spring Walk is east.")
+ (EAST TO SPRING)>
 
 <ROOM BL-PRACTICE-LEAF-RAIL (IN ROOMS) (DESC "Practice Leaf Rail") (FLAGS RLANDBIT ONBIT)
- (LDESC "The rail is just damp enough to darken a sleeve. A folded test leaf rests under the thinnest of three clips. The way forks west to the Walled Pots and south to the Garden Sink. The rail extends east through a roof slit.")
- (EAST TO BL-WIND-SLOT)>
+ (LDESC "The rail is just damp enough to darken a sleeve. A folded test leaf rests under the thinnest of three clips. The reed store is below; a roof slit leads east to the Wind Slot and west to the Leaf Catcher.")
+ (DOWN TO STORE) (EAST TO BL-WIND-SLOT) (WEST TO BL-LEAF-CATCHER)>
 
 <ROOM BL-LEAF-CATCHER (IN ROOMS) (DESC "Leaf Catcher") (FLAGS RLANDBIT ONBIT)
- (LDESC "The air goes still between two low banks of pots. A knit landing net wears one white strand across the top. The Pale Leeward is to the east, with the Dew Watch to the north. A narrow stair descends behind the net.")
- (DOWN TO BL-KNITTER-STEP)>
+ (LDESC "The air goes still between two low banks of pots. A knit landing net wears one white strand across the top. The practice rail is east, and a narrow stair descends behind the net to the Knitter's Step.")
+ (EAST TO BL-PRACTICE-LEAF-RAIL) (DOWN TO BL-KNITTER-STEP)>
 
 ; === CANAL REEDS ===
 
 <ROOM BL-DAMP-STORE-FOOT (IN ROOMS) (DESC "Damp Store Foot") (FLAGS RLANDBIT ONBIT)
- (LDESC "The steps smell of river water. A boot scraper stands where they end. The weir lies west, the sleeve rack north and the bend pedal east. The reed store is above.")
+ (LDESC "The steps smell of river water. A boot scraper stands where they end. The sleeve rack is north; the reed store is above.")
  (NORTH TO BL-SLEEVE-RACK) (UP TO STORE)>
 
 <ROOM BL-SLEEVE-RACK (IN ROOMS) (DESC "Sleeve Rack") (FLAGS RLANDBIT ONBIT)
- (LDESC "Bundles click quietly enough to sound like rain on a far-off roof. A brown binding lies wrapped beside one slender straight reed. The way forks west to the Reed Splitter and east to the Wet Test Chair. The Damp Store Foot is to the south.")
+ (LDESC "Bundles click quietly enough to sound like rain on a far-off roof. A brown binding lies wrapped beside one slender straight reed. The Damp Store Foot is to the south.")
  (SOUTH TO BL-DAMP-STORE-FOOT)>
 
 ; === SPRING HOUSES ===
 
 <ROOM BL-WARMING-HUT (IN ROOMS) (DESC "Warming Hut") (FLAGS RLANDBIT ONBIT)
- (LDESC "The hut's rock still holds the sun's warmth. A small thermometer hangs beside it. Cottage Thread runs east between Day-Seal Lane north and Spring Secret south. Spring Walk is below.")
- (DOWN TO SPRING)>
+ (LDESC "The hut's rock still holds the sun's warmth. A small thermometer hangs beside it. A dry cubby is east, and Spring Walk lies below.")
+ (DOWN TO SPRING) (EAST TO BL-DRY-CUBBY)>
 
 ; === FIXTURES: VILLAGES OF THE HOLLOW ===
 
@@ -176,6 +178,7 @@
 
 <OBJECT BL-RUSSET-LEAF (IN BL-LAUNCH-BOARD) (DESC "russet practice leaf")
  (SYNONYM LEAF PRACTICE) (ADJECTIVE RUSSET PRACTICE PAPER)
+ (FDESC "A russet practice leaf lies among the cords.")
  (FLAGS TAKEBIT) (INTERACTIONS "PUT-ON:BL-LAUNCH-BOARD") (ACTION BL-RUSSET-LEAF-F)>
 
 <OBJECT BL-SPLIT-RING (IN BL-KNITTER-STEP) (DESC "split ring")
@@ -193,7 +196,8 @@
 ;"The tapping walk. No new barriers between these paths."
 
 <ROOM BL-DRY-CUBBY (IN ROOMS) (DESC "Dry Cubby") (FLAGS RLANDBIT ONBIT)
- (LDESC "A stitched felt tongue rests on a drying peg, far enough under the low ceiling to stay out of the rain. The path back to Felt Walk is south; a shallow step goes east to the waiters' ledge.")>
+ (LDESC "A stitched felt tongue rests on a drying peg, far enough under the low ceiling to stay out of the rain. The Knocking Arch is north.")
+ (NORTH TO BL-KNOCKING-ARCH) (WEST TO BL-WARMING-HUT)>
 
 <OBJECT BL-FELT-TONGUE (IN BL-DRY-CUBBY) (DESC "felt tongue")
  (SYNONYM TONGUE PAD) (ADJECTIVE FELT STITCHED DRY)
@@ -201,7 +205,8 @@
  (INTERACTIONS "PUT:BL-TAP-BLOCK") (ACTION BL-FELT-TONGUE-F)>
 
 <ROOM BL-KNOCKING-ARCH (IN ROOMS) (DESC "Knocking Arch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tapping block sits in the curve of this child-sized arch. The reed mouth is east, the waiters' ledge north, and the felt wall continues west.")>
+ (LDESC "A tapping block sits in the curve of this child-sized arch. The reed store is north, and the dry cubby is south.")
+ (NORTH TO STORE) (SOUTH TO BL-DRY-CUBBY)>
 
 <OBJECT BL-TAP-BLOCK (IN BL-KNOCKING-ARCH) (DESC "tapping block")
  (SYNONYM BLOCK SOCKET WOOD) (ADJECTIVE TAPPING TAP PEARWOOD)
@@ -210,10 +215,11 @@
 ;"The corner where bread cools slowly."
 
 <ROOM BL-KNEADING-ROOM (IN ROOMS) (DESC "Kneading Room") (FLAGS RLANDBIT ONBIT)
- (EAST TO BL-ASH-BAKEHOUSE)
- (LDESC "Your mother wipes flour from the kneading table. Today's loaf left a mark barely bigger than a saucer. Heat drifts in from the bakehouse east. A floury threshold leads west.")>
+ (EAST TO BL-ASH-BAKEHOUSE) (NORTH TO BL-PANTRY-WINDOW)
+ (LDESC "Your mother wipes flour from the kneading table. Today's loaf left a mark barely bigger than a saucer. Heat drifts in from the bakehouse east; the pantry window is north.")>
 
 <ROOM BL-PANTRY-WINDOW (IN ROOMS) (DESC "Pantry Window") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO BL-KNEADING-ROOM)
  (GLOBAL BL-GRAN BL-SUPPER-SPARROW BL-SUPPER-CRUMBS) (ACTION BL-GRAN-VIEW-F)>
 
 <OBJECT BL-MOTHER (IN BL-KNEADING-ROOM) (DESC "Mother")

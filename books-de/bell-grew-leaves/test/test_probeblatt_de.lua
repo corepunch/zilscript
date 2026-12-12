@@ -1,6 +1,7 @@
 local walk = require("tests.story_walk").new("books-de.bell-grew-leaves.bell-grew-leaves")
 walk:play({
-	"oben", "norden", "lies fliese", "oben", "osten", "unten", "osten", "drehe probeblatt", "osten",
+	"osten", "nimm docht", "westen", "norden", "westen", "lies fliese",
+	"osten", "süden", "osten", "oben", "drehe probeblatt", "osten",
 	{ "nimm übungsblatt", expect = "Genommen" },
 	{ "lege übungsblatt auf startbrett", expect = "dritten Mulde" },
 	{ "drücke holzriegel", expect = "verschwindet im Nebel" },

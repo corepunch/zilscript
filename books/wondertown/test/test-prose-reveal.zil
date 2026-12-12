@@ -32,4 +32,4 @@
     <ASSERT-NOT-TEXT "diagram" <CO-RESUME ,CO "look">>
     <ASSERT-TEXT "diagram" <CO-RESUME ,CO "examine desk">>
     <ASSERT-NOT-TEXT "clockwise" <CO-RESUME ,CO "look">>
-    <ASSERT-TEXT "clockwise" <CO-RESUME ,CO "read diagram">>>
+    <ASSERT-TEXT "Wind the heart" <CO-RESUME ,CO "read diagram">>>

@@ -1,32 +1,19 @@
--- Walk real exits and resolve optional German object names through the parser.
+-- German names for the eight rooms and fixtures retained after the map trim.
 local Walk = require("tests.story_walk")
-local story = "books-de.pocket-weather.pocket-weather"
-local function check(walk, command, object)
-	local output = walk:command(command)
-	assert(walk.env.PRSO == walk.env[object], command .. " resolved incorrectly: " .. output)
+local cases = {
+	{ { "norden", "oben", "westen", "oben" }, "blechwimpel", "PW_TIN_PENNANT" },
+	{ { "norden", "oben", "westen", "oben", "norden" }, "dachfernrohr", "PW_ROOF_SPYGLASS" },
+	{ { "norden", "osten", "unten" }, "untertasse", "PW_CRACKED_SAUCER" },
+	{ { "westen", "unten" }, "schürhaken", "PW_ASH_POKER" },
+	{ { "westen", "unten", "norden" }, "glaskörper", "PW_GLASS_BOB" },
+	{ { "norden", "norden", "osten", "oben" }, "wollleine", "PW_WOOL_LINE" },
+	{ { "norden", "osten", "osten", "norden" }, "kieselsteine", "PW_PEBBLE_PATTERNS" },
+	{ { "westen", "unten", "norden", "norden" }, "segelfutter", "PW_SAIL_LINING" },
+}
+for _, case in ipairs(cases) do
+	local walk = Walk.new("books-de.pocket-weather.pocket-weather")
+	walk:play(case[1])
+	local output = walk:command("untersuche " .. case[2])
+	assert(walk.env.PRSO == walk.env[case[3]], case[2] .. " did not select " .. case[3] .. ": " .. output)
 end
-
-local roof = Walk.new(story)
-roof:play({ "norden", "oben", "westen", "oben" })
-check(roof, "untersuche blechwimpel", "PW_TIN_PENNANT")
-roof:play({ "norden" })
-check(roof, "untersuche dachfernrohr", "PW_ROOF_SPYGLASS")
-roof:play({ "süden", "osten" })
-check(roof, "untersuche doppelzeiger", "PW_DOUBLE_POINTER")
-roof:play({ "osten" })
-check(roof, "untersuche holzkeil", "PW_WOODEN_WEDGE")
-roof:play({ "süden" })
-check(roof, "untersuche zaumseil", "PW_ORANGE_BRIDLE")
-roof:play({ "westen" })
-check(roof, "untersuche stempel", "PW_GREEN_STAMP")
-roof:play({ "süden" })
-check(roof, "untersuche bleischwelle", "PW_LEAD_SILL")
-roof:play({ "westen" })
-check(roof, "untersuche kettenglied", "PW_BLACK_LINK")
-
--- Their shared six-character prefix must not make these two objects ambiguous.
-local dock = Walk.new(story)
-dock:play({ "norden", "oben", "osten", "osten" })
-check(dock, "untersuche bremsspule", "PW_BRAKE_SPOOL")
-check(dock, "untersuche bremsstift", "PW_BRAKE_PEG")
-print("ok - German Pocket Weather optional vocabulary and compound collisions")
+print("ok - German Pocket Weather fixture names in all eight retained optional rooms")

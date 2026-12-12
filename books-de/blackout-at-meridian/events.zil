@@ -34,8 +34,8 @@
  <TELL "Vom Höhenbereich antworten sich die beiden Dächer ein letztes Mal. Die ganze Skyline kehrt Fenster für Fenster zurück." CR CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
- <TELL "Du stabilisierst " THE ,TRAM " und lässt die Passagiere einzeln in das Netz " THE ,CREW " hinunter. Der Letzte von ihnen, ein Junge im gelben Regenmantel, hält deine Hand, bis beide Stiefel auf dem Boden sind. Dann klopft er zweimal auf deinen Handschuh." CR>
- <TELL "Der Weg " DIR ,P?EAST " zur " THE ,STATION " ist offen." CR>
+ <TELL "Du stabilisierst die Straßenbahn und übergibst die Passagiere einzeln an das Netz des Rettungsteams. Der Letzte von ihnen, ein Junge im gelben Regenmantel, hält deine Hand, bis beide Stiefel auf dem Boden sind. Dann klopft er zweimal auf deinen Handschuh." CR>
+ <TELL "Der Weg nach Osten zur Relaisstation ist offen." CR>
  <RTRUE>>
 
 <ROUTINE MSG-CONSOLE-WIN ()

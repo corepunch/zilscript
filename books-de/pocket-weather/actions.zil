@@ -788,6 +788,65 @@
  <COND (,PW-ROOF-SPYGLASS-DONE <TELL "Von der Traufe aus ist die Paradestrecke bis zur letzten Türöffnung frei. Alle können den Moment sehen, wenn der Regen den Garten findet." CR>)>
  <COND (,PW-GLASS-BOB-DONE <TELL "Die Dampfwaage beruhigt sich zu einem gleichmäßigen Flüstern. Pip nickt von der Küchentür: Ein guter Atemzug ist besser als ein lauter." CR>)>>
 
+<ROUTINE PW-MAIN-CHOICES ()
+ <COND
+  (<EQUAL? ,HERE ,DISPATCH>
+   <COND (<IN? ,CARD ,DISPATCH> <CHOICE "main.card" "Die Wetterkarte nehmen" "nimm wetterkarte" ,CHOICE-INVESTIGATE 99>)>
+   <COND (<AND ,CARD-WRITTEN <NOT ,CARD-APPROVED>> <CHOICE "main.approve" "Mica die Wetterkarte zeigen" "zeige karte zu mica" ,CHOICE-INVESTIGATE 99>)>
+   <CHOICE "main.dispatch.archive" "Zum Archiv" "süden" ,CHOICE-RETURN 80>
+   <CHOICE "main.dispatch.kitchen" "In die Küche" "westen" ,CHOICE-RETURN 80>
+   <CHOICE "main.dispatch.terrace" "Zur Terrasse" "norden" ,CHOICE-RETURN 80>
+   <CHOICE "main.dispatch.broadcast" "Zum Wetterbalkon" "osten" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,ARCHIVE>
+   <COND (<IN? ,REPORT ,WEATHERBOX>
+          <CHOICE "main.box" "Die Wetterkiste durchsuchen" "durchsuche wetterkiste" ,CHOICE-INVESTIGATE 99>
+          <COND (<FSET? ,WEATHERBOX ,OPENBIT> <CHOICE "main.report" "Den Bericht nehmen" "nimm bericht" ,CHOICE-INVESTIGATE 98>)>)>
+   <CHOICE "main.archive.post" "Zur Wetterpost" "norden" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,KITCHEN>
+   <COND (<IN? ,SPOON ,KITCHEN> <CHOICE "main.spoon" "Den Löffel nehmen" "nimm löffel" ,CHOICE-INVESTIGATE 99>)>
+   <COND (<AND <HELD? ,REPORT> <NOT ,REPORT-SOFT>> <CHOICE "main.steam" "Den Bericht in den Dampf halten" "halt bericht über kessel" ,CHOICE-EXPERIMENT 99>)>
+   <COND (<AND <HELD? ,REPORT> ,REPORT-SOFT <NOT ,REPORT-READ>> <CHOICE "main.read" "Den Bericht lesen" "lies bericht" ,CHOICE-INVESTIGATE 98>)>
+   <CHOICE "main.kitchen.laundry" "Zur Wäscherei" "westen" ,CHOICE-RETURN 80>
+   <CHOICE "main.kitchen.post" "Zur Wetterpost" "osten" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,LAUNDRY>
+   <COND (<FSET? ,BUTTON ,INVISIBLE> <CHOICE "main.apron" "Die Schürze untersuchen" "untersuche schürze" ,CHOICE-INVESTIGATE 99>)>
+   <COND (<AND <IN? ,BUTTON ,LAUNDRY> <NOT <FSET? ,BUTTON ,INVISIBLE>>> <CHOICE "main.button" "Den Messingknopf nehmen" "nimm knopf" ,CHOICE-INVESTIGATE 98>)>
+   <COND (<AND <IN? ,RIBBON ,LAUNDRY> <NOT <FSET? ,RIBBON ,INVISIBLE>>> <CHOICE "main.ribbon" "Das weiche Band nehmen" "nimm band" ,CHOICE-INVESTIGATE 97>)>
+   <CHOICE "main.laundry.rookery" "Zum Krähennest" "norden" ,CHOICE-RETURN 80>
+   <CHOICE "main.laundry.kitchen" "Zur Küche" "osten" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,ROOKERY>
+   <COND (<AND <HELD? ,BUTTON> <IN? ,ROOK ,ROOKERY>> <CHOICE "main.trade" "Aster den Knopf geben" "gib knopf zu aster" ,CHOICE-INVESTIGATE 99>)>
+   <CHOICE "main.rookery.vane" "Zum Wetterhahn" "osten" ,CHOICE-RETURN 80>
+   <CHOICE "main.rookery.laundry" "Zur Wäscherei" "süden" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,VANE-DECK>
+   <COND (<NOT ,WIND-KNOWN> <CHOICE "main.wind" "Die Wetterfahne drehen" "drehe fahne" ,CHOICE-EXPERIMENT 99>)>
+   <CHOICE "main.vane.terrace" "Zur Terrasse hinunter" "unten" ,CHOICE-RETURN 80>
+   <CHOICE "main.vane.rookery" "Zum Krähennest" "westen" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,TERRACE>
+   <COND (<AND ,AGREED <NOT ,CARD-WRITTEN> <HELD? ,CARD>> <CHOICE "main.write" "Das Versprechen auf die Karte schreiben" "schreib das versprechen auf die karte" ,CHOICE-INVESTIGATE 99>)>
+   <COND (,PUBLISHED <CHOICE "main.drizzle" "Mit Nimbus Nieselregen wählen" "wähle nieselregen" ,CHOICE-EXPERIMENT 99>
+                    <CHOICE "main.shower" "Mit Nimbus einen Schauer wählen" "wähle schauer" ,CHOICE-EXPERIMENT 98>)>
+   <CHOICE "main.terrace.vane" "Zum Wetterhahn hinauf" "oben" ,CHOICE-RETURN 80>
+   <CHOICE "main.terrace.garden" "Zum Regengarten" "osten" ,CHOICE-RETURN 80>
+   <CHOICE "main.terrace.arch" "Zum Flüsterbogen" "norden" ,CHOICE-RETURN 80>
+   <CHOICE "main.terrace.post" "Zur Wetterpost" "süden" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,GARDEN>
+   <COND (<NOT ,GUTTER-READY> <CHOICE "main.gutter" "Die Rinne mit dem Löffel säubern" "grabe rinne mit löffel" ,CHOICE-EXPERIMENT 99>)>
+   <CHOICE "main.garden.terrace" "Zur Terrasse" "westen" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,ARCH>
+   <COND (<NOT <IN? ,RIBBON ,CHIME>> <CHOICE "main.chime" "Das Windspiel mit dem Band dämpfen" "binde band um windspiel" ,CHOICE-EXPERIMENT 99>)>
+   <CHOICE "main.arch.hollow" "Zur Wolkenmulde" "osten" ,CHOICE-RETURN 80>
+   <CHOICE "main.arch.terrace" "Zur Terrasse" "süden" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,HOLLOW>
+   <COND (<NOT ,LISTENED> <CHOICE "main.listen" "Nimbus zuhören" "höre nimbus" ,CHOICE-INVESTIGATE 99>)>
+   <COND (<AND ,REPORT-READ <NOT ,APOLOGY>> <CHOICE "main.show" "Nimbus den Bericht zeigen" "zeige bericht zu nimbus" ,CHOICE-INVESTIGATE 98>)>
+   <COND (<AND ,APOLOGY <NOT ,PAUSE-KNOWN>> <CHOICE "main.pause" "Nimbus nach der Pause fragen" "rede mit nimbus über die pause" ,CHOICE-INVESTIGATE 97>)>
+   <COND (<AND ,PAUSE-KNOWN <NOT ,AGREED>> <CHOICE "main.promise" "Mit Nimbus über ein Versprechen sprechen" "frage nimbus nach versprechen" ,CHOICE-INVESTIGATE 96>)>
+   <CHOICE "main.hollow.arch" "Zum Flüsterbogen" "westen" ,CHOICE-RETURN 80>)
+  (<EQUAL? ,HERE ,BROADCAST>
+   <COND (<AND ,CARD-APPROVED <NOT ,PUBLISHED>> <CHOICE "main.publish" "Die Karte in den Sendeschlitz stecken" "steck die karte in den schlitz" ,CHOICE-INVESTIGATE 99>)>
+   <CHOICE "main.broadcast.post" "Zur Wetterpost" "westen" ,CHOICE-RETURN 80>)>>
+
 <ROUTINE PW-ROUNDS-CHOICES ()
  <COND
        (<EQUAL? ,HERE ,PW-GUTTER-CROWN>
@@ -822,7 +881,7 @@
         <CHOICE "pw.6.1.south" "Weiter: Samenlager" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,PW-CLOTH-LOFT>
         <CHOICE "pw.7.1.inspect" "Das Segelfutter ansehen" "untersuche segelfutter" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "pw.7.1.action" "Den hohen Laden öffnen" "öffne hohen laden" ,CHOICE-EXPERIMENT 86>
+        <CHOICE "pw.7.1.action" "Den hohen Fensterladen öffnen" "öffne fensterladen" ,CHOICE-EXPERIMENT 86>
         <CHOICE "pw.7.1.south" "Weiter: Dampfwaage" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>>
 
 <ROUTINE SUGGEST-ACTIONS () <PW-MAIN-CHOICES> <PW-ROUNDS-CHOICES>>

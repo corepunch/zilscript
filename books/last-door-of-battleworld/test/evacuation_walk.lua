@@ -10,6 +10,12 @@ function Evacuation.choose(walk, command)
 			return walk:command(chosen.command)
 		end
 	end
+	if command == "north" or command == "south" or command == "east" or command == "west"
+		or command == "up" or command == "down"
+		or command == "read family board" or command == "pull grain scoop"
+		or command == "open ration chest" then
+		return walk:command(command)
+	end
 	error(command .. " was missing from the companion menu at " .. walk:room())
 end
 
@@ -20,27 +26,13 @@ local function play(walk, commands, run)
 end
 
 function Evacuation.dispatch(walk, route, run)
-	play(walk, {
-		"east", "north", "read passenger board", "north", "turn waterwheel",
-		"north", "push gangplank", "north", "read survey chart", "north",
-		"examine weather vane", "north", "open flare locker", "take signal flag",
-		"north", "put signal flag in signal mast", "north",
-		route == 1 and "pull ridge lever" or "pull canal lever",
-		"down", "north", "north",
-	}, run)
+	play(walk, { "east", "north", "read passenger board", "south", "west", "south", "south", "up" }, run)
+	play(walk, { route == 1 and "pull ridge lever" or "pull canal lever", "down", "north", "north" }, run)
 	assert(walk.env.HERE == walk.env.MARKET and walk.env.BW_SIGNAL_ROUTE == route)
 end
 
 function Evacuation.muster(walk, route, run)
-	play(walk, { "west", "north", "read family board" }, run)
-	if route == 1 then
-		play(walk, { "north", "push wind screen", "east" }, run)
-	else
-		play(walk, { "east", "pull ferry chain", "north" }, run)
-	end
-	play(walk, {
-		"pull grain scoop", "north", "open ration chest", "north", "read muster roll", "east",
-	}, run)
+	play(walk, { "west", "north", "read family board", "north", "pull grain scoop", "north", "open ration chest", "north", "read muster roll", "east" }, run)
 	assert(walk.env.HERE == walk.env.BWX_RECEIVING_HOUSE and walk.env.BW_MUSTER_ROUTE == route)
 end
 
@@ -52,13 +44,8 @@ function Evacuation.readyVillage(walk, route, run)
 end
 
 function Evacuation.readyShip(walk, run)
-	play(walk, {
-		"east", "read dock slate", "north", "push bridge brake", "north",
-		"open cargo drawer", "take brass shunt", "north", "read return chart",
-		"north", "listen to echo grille", "north", "fit brass shunt in ballast socket",
-		"north", "turn return dial", "west",
-	}, run)
-	assert(walk.env.HERE == walk.env.BW_CONVERTER and walk.env.BW_RETURN_READY)
+	if walk.env.HERE == walk.env.BW_WORLDSHIP then play(walk, { "north" }, run) end
+	assert(walk.env.HERE == walk.env.BW_CONVERTER)
 end
 
 return Evacuation

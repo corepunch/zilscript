@@ -1,34 +1,54 @@
-local Hero = require("books.blackout-at-meridian.test.hero")
-local h = Hero.new(97)
-local w, e = h.w, h.env
-w:play({"take rescue strap","tie strap to rails","rescue tram","east",
-  "turn inspection lamp","pull lever","south","east",{"examine pin", expect = "two short bands"},
-  "take pin","down",{"examine sheave", expect = "resting level"}, "up","in",
-  {"examine tool cup", expect = "ready to roll"},
-  {"put pin in keeper", expect = "both holes"}, {"ask Salma about keeper", expect = "can't take the chalk"},
-  "pull travel handle"})
-assert(e.MD_CAGE_PHASE == 1 and not e.MD_CAGE_LOW and not e.MD_CAGE_HIGH)
+local Walk = require("tests.story_walk")
+local module = "books.blackout-at-meridian.blackout-at-meridian"
+
+local function reachCradle()
+	local walk = Walk.new(module, 97)
+	walk:play({
+		"take rescue strap", "tie strap to rails", "rescue passengers", "east",
+		"turn inspection lamp", "pull lever", "south",
+	})
+	assert(walk.env.HERE == walk.env.MD_INSPECTION_CRADLE)
+	return walk
+end
+
+local walk = reachCradle()
+local env = walk.env
+walk:play({
+	{"examine pin", expect = "small brass retaining pin"},
+	{"examine keeper", expect = "SECURE BEFORE MOVING"},
+	"take tube", {"put tube in keeper", expect = "need a pin"}, "put tube in cup",
+	"take pin", {"put pin in keeper", expect = "both holes"},
+	{"pull travel handle", expect = "Fingers in, please"},
+})
+assert(env.MD_CAGE_PHASE == 1 and not env.MD_CAGE_LOW and not env.MD_CAGE_HIGH)
+
 local file = os.tmpname()
 local ok, failure = pcall(function()
-  assert(e.SAVE(file))
-  w:play({{"take pin", expect = "Leave the keeper pinned"},
-    {"wait", expect = "The tube stays put"}, {"wait", expect = "upper sill is level now"}})
-  assert(e.MD_CAGE_HIGH)
-  assert(e.RESTORE(file) and e.MD_CAGE_PHASE == 1)
-  assert(e.LOC(e.MD_CAGE_PIN) == e.MD_CAGE_KEEPER)
-  w:play({{"wait", expect = "The tube stays put"}, {"wait", expect = "upper sill is level now"}})
-  assert(e.LOC(e.MD_CHALK_TUBE) == e.MD_TOOL_CUP)
+	assert(env.SAVE(file))
+	walk:play({
+		{"take pin", expect = "Taken."},
+		{"wait", expect = "drops toward the net"},
+		{"wait", expect = "upper sill is level now"},
+	})
+	assert(env.MD_CAGE_HIGH and env.LOC(env.MD_CHALK_TUBE) == env.MD_HOIST_NET)
+	assert(env.RESTORE(file) and env.MD_CAGE_PHASE == 1)
+	walk:play({{"wait", expect = "tube stays put"}, {"wait", expect = "upper sill is level now"}})
+	assert(env.MD_CAGE_HIGH and env.LOC(env.MD_CHALK_TUBE) == env.MD_TOOL_CUP)
+	walk:command("take tube")
+	assert(env.LOC(env.MD_CHALK_TUBE) == env.WINNER)
+	walk:command("pull travel handle")
+	walk:command("wait")
+	walk:command("wait")
+	assert(env.MD_CAGE_LOW and not env.MD_CAGE_HIGH and env.MD_CAGE_PHASE == 0)
 end)
 os.remove(file)
 assert(ok, failure)
-w:play({{"examine tube", expect = "surveyor's chalk"}, "take tube", "out",
-  {"examine return chain", expect = "request"},
-  "east", {"examine safety net", expect = "Nothing is in it now"}, "north",
-  {"ring hand bell", expect = "one open hand"}, "put tube on survey bench", "west",
-  {"read sight plate", expect = "the sill and cage are level"}, "down",
-  {"touch handrail", expect = "just enough warmth"}, "east", "up", "pull call chain", "north", "wait", "wait"})
-assert(e.HERE == e.RELAY and e.MD_CAGE_LOW and e.LOC(e.MD_CHALK_TUBE) == e.MD_INSPECTION_BENCH)
-h:force(100) -- Keep the original city test deterministic; the hoist uses no dice.
-h:finishCity(2)
-assert(w.finishes == 1 and w.output:find("Salma draws the mark", 1, true))
-print("ok - the inspection cradle really moves, secured cargo saves/restores, and the walk-back and coda stay optional")
+
+-- Without the pin, the moving cradle drops its tube into the catching net.
+walk = reachCradle()
+env = walk.env
+walk:play({{"pull travel handle", expect = "Fingers in, please"}, "wait"})
+assert(env.LOC(env.MD_CHALK_TUBE) == env.MD_HOIST_NET)
+walk:play({{"examine safety net", expect = "chalk tube is tangled"}, "take tube"})
+assert(env.LOC(env.MD_CHALK_TUBE) == env.WINNER)
+print("ok - cradle movement persists across restore, pins its cargo, and catches an unsecured tube")

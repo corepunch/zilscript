@@ -7,9 +7,9 @@
 
 <ROUTINE DRONE-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
-        <COND (,DISABLED <TELL CTHE ,DRONE " liegt dunkel auf dem Boden.">)
-              (<MD-DRONE-WATCHING-WALL?> <TELL CTHE ,DRONE " beobachtet die gegenüberliegende Wand.">)
-              (T <TELL CA ,DRONE " schwebt bei der Konsole.">)>
+        <COND (,DISABLED <TELL "Die Wachdrohne liegt dunkel auf dem Boden.">)
+              (<MD-DRONE-WATCHING-WALL?> <TELL "Die Wachdrohne beobachtet die gegenüberliegende Wand.">)
+              (T <TELL "Die Wachdrohne schwebt bei der Konsole.">)>
         <CRLF> <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<NOT <EQUAL? ,PRSO ,DRONE>> <RFALSE>)

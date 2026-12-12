@@ -21,9 +21,9 @@
  (WEST TO TICKET-HALL)
  (LDESC "Frost furs the instruments around a receiver cradle and calibration stud. The floor hums. The ticket hall is west, and Acoustic Walk continues east.")>
 <ROOM LOWER-PLATFORM (IN ROOMS) (DESC "Lower Platform") (FLAGS RLANDBIT ONBIT)
- (WEST TO SN-COATWIRE)
+ (WEST TO SN-COATWIRE) (EAST TO SN-BUNK)
  (SOUTH TO TICKET-HALL) (UP TO TICKET-HALL)
- (LDESC "Warmth rises from empty rails. A red rescue switch and grey quarantine latch stand at the platform edge. Steps south climb to the ticket hall, and the ice bridge crosses west.")>
+ (LDESC "Warmth rises from empty rails. A red rescue switch and grey quarantine latch stand at the platform edge. Steps south climb to the ticket hall, the ice bridge crosses west, and Stretcher Bay is east.")>
 
 <OBJECT STATION-CLOCK (IN TICKET-HALL) (DESC "station clock") (SYNONYM CLOCK HAND CABLE) (ADJECTIVE STATION SECOND FAT GREY)
  (FLAGS NDESCBIT) (ACTION STATION-CLOCK-F)>
@@ -168,8 +168,9 @@
 ;"Freight decisions"
 
 <ROOM SN-BUNK (IN ROOMS) (DESC "Stretcher Bay") (FLAGS RLANDBIT ONBIT)
+ (LDESC "A low wall hook holds a leather sling. The platform is west, the docket office north, and the service brake gallery south.")
  (ACTION SN-BUNK-F)
- (NORTH TO SN-DOCKET)
+ (NORTH TO SN-DOCKET) (WEST TO LOWER-PLATFORM)
  (SOUTH TO SN-SERVICE-LAUNCH)>
 
 <OBJECT SN-BUNK-PROP (IN SN-BUNK) (DESC "leather sling")
@@ -177,8 +178,8 @@
  (FLAGS TAKEBIT) (FDESC "A leather sling hangs off-center from the low wall hook.") (ACTION SN-BUNK-PROP-F)>
 
 <ROOM SN-DOCKET (IN ROOMS) (DESC "Freight Office") (FLAGS RLANDBIT ONBIT)
- (LDESC "A glass weight holds a late docket flat. Stretcher Bay is south and the date press east.")
- (SOUTH TO SN-BUNK)
+ (LDESC "A glass weight holds a late docket flat. Stretcher Bay is south, the claim window north, and the date press east.")
+ (SOUTH TO SN-BUNK) (NORTH TO SN-CLAIM-OFFICE)
  (EAST TO SN-STAMP)>
 
 <OBJECT SN-DOCKET-PROP (IN SN-DOCKET) (DESC "late docket")
@@ -232,6 +233,8 @@
 ;"The claim rooms"
 
 <ROOM SN-CLAIM-OFFICE (IN ROOMS) (DESC "Claim Window") (FLAGS RLANDBIT ONBIT)
+	(LDESC "A low cubby stands under the claim window. Freight Office is south.")
+	(SOUTH TO SN-DOCKET)
  (ACTION SN-CLAIM-OFFICE-F)>
 
 <OBJECT SN-CLAIM-PORTER (IN SN-CLAIM-OFFICE) (DESC "Venn")
@@ -245,15 +248,16 @@
 ;"Water, heat, and the practical cost of a stop"
 
 <ROOM SN-RADIANT (IN ROOMS) (DESC "Heater Manifold") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warmth reaches you in uneven waves. The narrow heater manifold has a notch for an older, larger supply pipe. The Heater Sump is to the north.")
- (NORTH TO SN-DRAINPLUG)>
+ (LDESC "Warmth reaches you in uneven waves. The narrow heater manifold has a notch for an older, larger supply pipe. The Heater Sump is north and Low Water Cut is south.")
+ (NORTH TO SN-DRAINPLUG) (SOUTH TO SN-BYPASS)>
 
 <OBJECT SN-RADIANT-PROP (IN SN-RADIANT) (DESC "heater manifold")
  (SYNONYM MANIFOLD HEATER PIPE) (ADJECTIVE HEATER)
  (FLAGS NDESCBIT) (ACTION SN-RADIANT-PROP-F)>
 
 <ROOM SN-BYPASS (IN ROOMS) (DESC "Low Water Cut") (FLAGS RLANDBIT ONBIT)
- (LDESC "You can cross here without stepping on metal. A low bypass hatch shakes softly above the meltwater channel.")>
+ (LDESC "You can cross here without stepping on metal. A low bypass hatch shakes softly above the meltwater channel. Heater Manifold is north.")
+ (NORTH TO SN-RADIANT)>
 
 <OBJECT SN-BYPASS-PROP (IN SN-BYPASS) (DESC "bypass hatch")
  (SYNONYM HATCH TRAP DOOR) (ADJECTIVE BYPASS)
@@ -293,16 +297,16 @@
  (FLAGS NDESCBIT) (ACTION SN-PANEL-PROP-F)>
 
 <ROOM SN-CRYSTAL (IN ROOMS) (DESC "Pitched Glass") (FLAGS RLANDBIT ONBIT)
- (LDESC "One row of overhead glass has a different colour from the rest. A small glass resonator rattles its copper frame. The Double-Route Box is to the west.")
- (WEST TO SN-PANEL)>
+ (LDESC "One row of overhead glass has a different colour from the rest. A small glass resonator rattles its copper frame. The Double-Route Box is west and the Old Signal Room north.")
+ (WEST TO SN-PANEL) (NORTH TO SN-CURRENT)>
 
 <OBJECT SN-CRYSTAL-PROP (IN SN-CRYSTAL) (DESC "glass resonator")
  (SYNONYM RESONATOR GLASS CRYSTAL) (ADJECTIVE GLASS)
  (FLAGS NDESCBIT) (ACTION SN-CRYSTAL-PROP-F)>
 
 <ROOM SN-CURRENT (IN ROOMS) (DESC "Old Signal Room") (FLAGS RLANDBIT ONBIT)
- (LDESC "The big dial moves each time the bell sounds. An insulated answer key stands clear of it. A stair rises to the upper pane.")
- (UP TO SN-GOODBYE-PANE)>
+ (LDESC "The big dial moves each time the bell sounds. An insulated answer key stands clear of it. Pitched Glass is south; a stair rises to the upper pane.")
+ (UP TO SN-GOODBYE-PANE) (SOUTH TO SN-CRYSTAL)>
 
 <OBJECT SN-CURRENT-PROP (IN SN-CURRENT) (DESC "answer key")
  (SYNONYM KEY ANSWER CONTACT) (ADJECTIVE ANSWER)
@@ -319,14 +323,6 @@
 <OBJECT SN-WINDOW-PROP (IN SN-WINDOW) (DESC "window catch")
  (SYNONYM CATCH WINDOW BLIND) (ADJECTIVE WINDOW)
  (FLAGS NDESCBIT) (ACTION SN-WINDOW-PROP-F)>
-
-;"Calder's glass round (stub rooms retained)"
-
-<ROOM SN-GLASS-LANDING (IN ROOMS) (DESC "Glazier's Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "A glazed door stands here without a handle. The glass reflects an unattended stool.")>
-
-<ROOM SN-GLASS-TURN (IN ROOMS) (DESC "Quiet Crossover") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tall swing gate meets the floor at a toe-high safety notch. The spring pulls the leaf tight across the tread.")>
 
 ;"Ordinary meltwater keeps its own time."
 

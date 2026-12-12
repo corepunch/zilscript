@@ -28,28 +28,20 @@ print("ok - either main crew choice completes with no visible numbers, rolls or 
 local w = Walk.new(module, 71)
 local e = w.env
 w:play(opening)
-w:play({"west","west","read flood gauge","north","turn yard wheel","west",
- "open pump chest","take ferry hook","east","north","put ferry hook in ferry line",
- "rescue deckhand","west","pull market lever"})
-assert(e.MD_CREW == 2 and e.MD_CREW_PHASE == 0 and e.LOC(e.MD_DECKHAND) == e.MD_QUAY)
+w:play({"west","west","south","north","read tide slate","east","pull red foot bolt",
+ "take ferry hook","west","south","up","put ferry hook in ferry line",
+ "rescue deckhand","west","pull market lever","south"})
+assert(e.MD_CREW == 2 and e.MD_CREW_PHASE == 1 and e.LOC(e.MD_DECKHAND) == e.MD_TRIAGE)
 local path = os.tmpname()
 local ok, failure = pcall(function()
   assert(e.SAVE(path))
-  w:play({{"south",expect="The last pair of boots"},{"west",expect="a hand just off the wall"},
-    {"talk to Inez",expect="wet mitt"},{"west",expect="she points west"},
-    {"read incident board",expect="the loaded cart"}})
-  assert(e.MD_CREW_PHASE == 3 and e.LOC(e.MD_DECKHAND) == e.MD_SERVICE_COURT)
+  w:play({"read quay manifest","wait","wait","wait"})
+  assert(e.MD_CREW_PHASE == 3 and e.LOC(e.MD_DECKHAND) == e.MD_MARKET_HALL)
   assert(not e.MD_CART, "arrival alone must not act on the brake")
-  assert(e.RESTORE(path) and e.LOC(e.MD_DECKHAND) == e.MD_QUAY)
-  for _ = 1, 5 do
-    local out = w:command("look")
-    assert(not out:find("last pair of boots", 1, true) and not out:find("loaded cart", 1, true), out)
-  end
-  assert(e.MD_CREW_PHASE == 3 and e.LOC(e.MD_DECKHAND) == e.MD_SERVICE_COURT)
-  w:play({{"pull clinic lever",expect="out on the call"},"south","read quay manifest",
-     "west","west",{"read incident board",expect="Crew: market"},
-     "west","read load board","north",{"pull cart brake",expect="crew takes the weight"}})
-  assert(e.MD_CART and e.MD_CREW == 2)
+  assert(e.RESTORE(path) and e.MD_CREW_PHASE == 1 and e.LOC(e.MD_DECKHAND) == e.MD_TRIAGE)
+  w:play({"read quay manifest","east","wait"})
+  assert(e.MD_CREW_PHASE == 3 and e.LOC(e.MD_DECKHAND) == e.MD_MARKET_HALL)
+  assert(not e.MD_CART, "arrival alone must not rescue the stallholders")
 end)
 os.remove(path)
 assert(ok, failure)

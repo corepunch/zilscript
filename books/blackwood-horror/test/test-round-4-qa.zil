@@ -39,12 +39,9 @@
     <ASSERT "uniform stays in the lockers" <IN? ,STAFF-UNIFORM ,LOCKERS>>
     <ASSERT-TEXT "springs complain" <CO-RESUME ,CO "sit on bed">>
 
-    ;"Menus, kitchen and fountain named in the prose are examinable."
-    <SETG HERE ,CAFETERIA> <MOVE ,WINNER ,HERE> <SETG LIT T>
-    <ASSERT-TEXT "Mystery Meat" <CO-RESUME ,CO "read menus">>
-    <SETG HERE ,OVERGROWN-GARDEN> <MOVE ,WINNER ,HERE> <SETG LIT T>
-    <ASSERT-TEXT "crumbling fountain" <CO-RESUME ,CO "examine fountain">>
-    <ASSERT-TEXT "stand again" <CO-RESUME ,CO "sit on bench">>
+    ;"The surviving chapel pews retain their readable carved detail."
+    <SETG HERE ,CHAPEL> <MOVE ,WINNER ,HERE> <SETG LIT T>
+    <ASSERT-TEXT "symbols" <CO-RESUME ,CO "examine pews">>
     <SETG HERE ,RECEPTION-ROOM> <MOVE ,WINNER ,HERE> <SETG LIT T>
     <ASSERT-TEXT "flue narrows" <CO-RESUME ,CO "climb up chimney">>
     <SETG HERE ,SANITARIUM-ENTRANCE> <MOVE ,WINNER ,HERE> <SETG LIT T>

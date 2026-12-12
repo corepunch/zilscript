@@ -5,6 +5,7 @@
 <SYNTAX UNCLIP OBJECT = V-UNCLIP>
 <SYNTAX CLIP OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
 <SYNTAX CLIP OBJECT (HELD HAVE) TO OBJECT = V-PUT PRE-PUT>
+<SYNTAX OFFER OBJECT TO OBJECT = V-BT-GIVE-TAG>
 <SYNTAX ATTACK OBJECT = V-ATTACK>
 <SYNTAX HINT = V-BOOK-HINT>
 <SYNONYM HINT HINTS HELP>
@@ -104,16 +105,16 @@
         <TELL "The lending cabinet stands against the window. ">
         <COND (,ON-LOAN <TELL "Only today's stripe of sunlight falls on the boards.">)
               (T <TELL "Today's sunlight falls beside a narrow gold stripe of tomorrow's.">)>
-        <TELL " An arch opens east into the folding room. The basin is north." CR>)>>
+        <TELL " An arch opens east into the folding room. The basin is north and Scribes' Step is west." CR>)>>
 <ROUTINE FOLDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "The folding board almost fills the Folding Room. An arch opens west to the lending hall and stairs climb north to the reading terrace. The Second Floor is east." CR>)>>
+        <TELL "The folding board almost fills the Folding Room. An arch opens west to the lending hall, stairs climb north to the reading terrace, and the Tile Locker is south. The Second Floor is east." CR>)>>
 <ROUTINE BASIN-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "A stone trough runs out through a gap toward the market.">
         <COND (,ON-LOAN <TELL " Water has backed out of the trough.">)
               (T <TELL " Water trickles through it.">)>
-        <TELL " A loan receipt is pressed to the wall. The lending hall is south, the reading terrace east." CR>)>>
+        <TELL " A loan receipt is pressed to the wall. The lending hall is south, the reading terrace east, and Appeals Seat is west." CR>)>>
 <ROUTINE TERRACE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "A brass reading frame faces the market from the Reading Terrace.">
@@ -474,8 +475,18 @@
        (<VERB? EXAMINE READ>
         <TELL "The maple is rubbed smooth on both faces. There is no name to read, but two bright marks along the edge show where it was lifted out of a slot many times." CR>)
        (<AND <VERB? GIVE> <EQUAL? ,PRSI ,BT-IVO>>
-        <TELL "Ivo turns his empty palms up. “If I keep it, the next person will just have to ask me. The rack can hold it where we both can reach.”" CR>
+        <MOVE ,BT-OPEN-TAG ,BT-SCRIBES-STEP>
+        <FCLEAR ,BT-OPEN-TAG ,INVISIBLE>
+        <TELL "Ivo turns his empty palms up, then sets the tag on the step between you. “If I keep it, the next person will just have to ask me. This way we both can reach it.”" CR>
         <RTRUE>)>>
+
+<ROUTINE V-BT-GIVE-TAG ()
+ <COND (<AND <EQUAL? ,PRSO ,BT-OPEN-TAG> <EQUAL? ,PRSI ,BT-IVO>>
+        <MOVE ,BT-OPEN-TAG ,BT-SCRIBES-STEP>
+        <FCLEAR ,BT-OPEN-TAG ,INVISIBLE>
+        <TELL "Ivo turns his empty palms up, then sets the tag on the step between you. “If I keep it, the next person will just have to ask me. This way we both can reach it.”" CR>
+        <RTRUE>)
+       (T <RFALSE>)>>
 
 <ROUTINE BT-IVO-F ()
  <COND (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>> <BT-IVO-HEARS-LEAF>)

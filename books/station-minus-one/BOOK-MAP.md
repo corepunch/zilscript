@@ -1,8 +1,8 @@
 # The Station at Minus One: story architecture
 
 Developer map. **Spoilers throughout.** The [walkthrough](walkthrough.txt) has
-a complete parser route and separate visits; [DESIGN.md](DESIGN.md) explains
-the optional scenes and the interactions that pay them off.
+a complete parser route and separate room samples; [DESIGN.md](DESIGN.md)
+records the story's retained machinery and ending choices.
 
 ## Promise
 
@@ -44,11 +44,10 @@ question personal before the first real call.
   `SN-CLAIM-OFFICE` distinguish a cancelled stop from a call nobody made.
   Dates on the real ticket and the evidence held by Venn are different facts.
   Showing an item leaves it in hand. Giving it to Venn is a different act.
-- **Workers' infrastructure:** the relief line can deliver real warmth; the
-  glass round tests the draught and lets a wedge secure a shortcut; the cistern
-  catches a missed float and offers a dry crossing once the player manages
-  flow. These let workers and material processes carry the human story instead
-  of repeating the gauge puzzle.
+- **Signal and service rooms:** the grating, wire clamp, contact screw, heater
+  sump and warm pipe landing let the player test separate parts of the old
+  circuit. The signal valve's return tone has to arrive after the player stops;
+  a noise that only echoes does not count as an answer.
 - **Bogies on Blocks:** the fixed drawbar blocks a visible piece of twill.
   The Stretcher Bay sling can lift it safely; the pawl then holds the load.
   Venn can use the actual offcut to mend a cuff. The old rail exits never close.
@@ -82,14 +81,11 @@ For a spatial scene, borrow the split between seeing, reaching, and using
 something *on* a fixture, not the particular sling, cuff or prose.
 
 - [Core ZIL route](test/test-walkthrough.zil): premature control use, both
-  endings and restart are independent of the annex.
-- [Overheard](test/test_walkthrough_overheard.lua) and
-  [Shared Pane](test/test_walkthrough_shared_pane.lua): wait or leave, replay,
-  distinct sound and sight, and the two farewell modes under either decision.
-- [Relief](test/test_walkthrough_relief_line.lua),
-  [Glass](test/test_walkthrough_glass_round.lua),
-  [Cisterns](test/test_walkthrough_thaw_cisterns.lua) and
-  [Bogie/cuff](test/test_walkthrough_bogie_cuff.lua): wrong order, real custody,
-  offstage or reverse behavior, and return or restore.
-- If rearranging object IDs or saved declarations, bump the raw layout tag
-  and check old command-history replay as well as a fresh native save.
+  endings and restart.
+- [Districts](test/test_walkthrough_districts.lua) and
+  [grate](test/test_walkthrough_grate.lua): retained-room return routes,
+  observation, isolation and the delayed response.
+- [Ticket record](test/test_walkthrough_ticket_record.lua),
+  [Shared Pane](test/test_walkthrough_shared_pane.lua) and
+  [Bogie/cuff](test/test_walkthrough_bogie_cuff.lua): dated evidence, the two
+  farewell modes, real object custody, restore and both endings.

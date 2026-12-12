@@ -18,14 +18,10 @@
     <MOVE ,WINNER ,PATIENT-WARD>
     <ASSERT-TEXT "yellow sun" <CO-RESUME ,CO "examine drawing">>
 
-    ;"Observed command: EXAMINE CABINETS -> 'You can't see any cabinets here!'"
-    ;"Expected: the explicitly described filing cabinets respond in Reception and Administration."
+    ;"The surviving reception cabinets respond in their retained room."
     <SETG HERE ,RECEPTION-ROOM>
     <MOVE ,WINNER ,RECEPTION-ROOM>
     <ASSERT-TEXT "open and empty" <CO-RESUME ,CO "examine cabinets">>
-    <SETG HERE ,ADMINISTRATIVE-WING>
-    <MOVE ,WINNER ,ADMINISTRATIVE-WING>
-    <ASSERT-TEXT "overturned cabinets" <CO-RESUME ,CO "examine cabinets">>
 
     ;"Observed command: READ WRITING -> 'You used the word writing in a way that I don't understand.'"
     ;"Expected: WRITING resolves to the dried-blood message on the padded wall."

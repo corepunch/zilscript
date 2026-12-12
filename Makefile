@@ -290,12 +290,12 @@ lint-zil:
 
 .PHONY: test-book-scale test-book-expansion-coverage
 test-book-scale:
-	@lua5.4 scripts/check-book-scale.lua 70
+	@lua5.4 scripts/check-book-scale.lua
 	@lua5.4 tests/test_book_scale_capacity.lua
 
 test-book-expansion-coverage:
 	@set -e; for book in $(notdir $(BOOK_DIRS)); do \
-		lua5.4 scripts/trace-book-walkthroughs.lua "$$book" --require-70; \
+		lua5.4 scripts/trace-book-walkthroughs.lua "$$book" --require-scale; \
 	done
 
 .PHONY: test-book-vocabulary

@@ -14,15 +14,15 @@ local function restore(route, verify, continuation)
 	loaded:play(continuation)
 end
 
-restore({ "unten", "norden", "westen", "nimm brot", "brich brot" }, function(e)
+restore({ "westen", "westen", "nimm laib", "norden", "teile laib" }, function(e)
 	assert(e.INQ(e.BL_LOAF_HEART, e.ADVENTURER), "Brotmitte nach Laden verloren")
 end, { "westen", "westen", { "lege mitte auf klappe", expect = "Omas Finger" } })
 
-restore({ "norden", "osten", "oben", "norden", "osten", "norden", "nimm filzzunge", "osten", "süden", "lege filzzunge in block", "klopfe an block" }, function(e)
+restore({ "osten", "süden", "süden", "nimm filzzunge", "norden", "lege filzzunge in block", "klopfe an block" }, function(e)
 	assert(e.INQ(e.BL_FELT_TONGUE, e.BL_TAP_BLOCK), "Filzzunge nach Laden verloren")
-end, { { "klopfe an block", expect = "genügt vorerst" }, "norden", { "höre klangschale", expect = "Lachen eines Kindes" } })
+end, { { "klopfe an block", expect = "genügt vorerst" } })
 
-restore({ "oben", "norden", "lies fliese", "oben", "osten", "unten", "osten", "drehe probeblatt", "osten", "nimm übungsblatt", "lege übungsblatt auf startbrett" }, function(e)
+restore({ "osten", "nimm docht", "westen", "norden", "westen", "lies fliese", "osten", "süden", "osten", "oben", "drehe probeblatt", "osten", "nimm übungsblatt", "lege übungsblatt auf startbrett" }, function(e)
 	assert(e.INQ(e.BL_RUSSET_LEAF, e.BL_LAUNCH_BOARD), "Übungsblatt nach Laden verloren")
 end, { { "drücke holzriegel", expect = "verschwindet im Nebel" }, "süden", "oben", { "hebe netz", expect = "Probeblatt schwebt" } })
 

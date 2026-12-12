@@ -67,8 +67,9 @@
 <ROOM MAILBOX-CORNER
       (IN ROOMS)
       (DESC "Briefkastenecke")
-      (LDESC "Fuchsspuren führen von dieser stillen Ecke zurück zum Uhrenplatz im Westen. Schmelzwasser läuft hinunter zum Sortierplatz. Auf einer Ladentür im Norden ist neben dem Riegel eine Pfote abgebildet.")
+      (LDESC "Fuchsspuren führen von dieser stillen Ecke zurück zum Uhrenplatz im Westen. Schmelzwasser läuft hinunter zum Sortierplatz. Auf einer Ladentür im Norden ist neben dem Riegel eine Pfote abgebildet; die Trägerbank liegt im Osten.")
       (WEST TO CLOCK-SQUARE)
+      (EAST TO WT-PORTER-BENCH)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL MOON TOWN TOPIC-FOX TOPIC-TOLLIVER FOOTPRINTS CLOCK-TOWER)
       (DOWN TO WT-WARM-POST-STEP)>
@@ -930,6 +931,7 @@
 
 <ROOM WT-PORTER-BENCH (IN ROOMS) (DESC "Trägerbank") (FLAGS RLANDBIT ONBIT)
  (ACTION WT-PORTER-BENCH-F)
+ (WEST TO MAILBOX-CORNER)
  (EAST PER WT-BENCH-TO-REST)>
 
 ; === WRENFOLD NIGHT ROUNDS ===

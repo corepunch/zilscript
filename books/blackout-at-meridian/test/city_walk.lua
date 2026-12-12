@@ -9,35 +9,28 @@ end
 
 function City.river(walk, crew, run)
 	play(walk, {
-		"west", "west", "read flood gauge", "north", "turn yard wheel", "west",
-		"open pump chest", "take ferry hook", "east", "north",
+		"west", "west", "south", "north", "read tide slate", "east",
+		"pull red foot bolt", "take ferry hook", "west", "south", "up",
 		"put ferry hook in ferry line", "rescue deckhand", "west",
 		crew == 1 and "pull clinic lever" or "pull market lever",
-		"south", "read quay manifest", "west", "read detour board", "west", "read incident board",
+		"south", "read quay manifest", "east", "read incident board",
 	}, run)
 	assert(walk.env.HERE == walk.env.MD_TRIAGE and walk.env.MD_CREW == crew)
 end
 
 function City.clinic(walk, crew, run)
 	play(walk, {
-		"north", crew == 1 and "use bay intercom" or "turn hand pump", "north", "examine ramp rail",
-		"north", "read ward card", "north", "push ward trolley", "rescue clinic patients",
-		"south", "west", "open supply cabinet", "take insulated link", "east", "north",
-		"north", "push ward repeater", "north", "read roof plate", "use roof plate",
-		"south", "south", "south", "south", "south", "south",
+		"north", crew == 1 and "use bay intercom" or "turn hand pump", "north",
+		"push ward trolley", "rescue clinic patients", "take insulated link",
+		"south", "use bay intercom", "south",
 	}, run)
 	assert(walk.env.HERE == walk.env.MD_TRIAGE and walk.env.MD_CLINIC_REPORT)
 end
 
 function City.market(walk, crew, run)
-	play(walk, { "west", "read load board", "north" }, run)
-	if crew == 1 then
-		play(walk, { "west", "take wheel chock", "east", "put wheel chock under market cart" }, run)
-	end
 	play(walk, {
-		"pull cart brake", "north", "pull awning strap", "north", "push rescue bench",
-		"rescue stallholders", "west", "open battery locker", "take buffer cell", "east",
-		"north", "pull roof beacon", "south", "south", "south", "south", "east",
+		"west", "read load board", "push rescue bench", "rescue stallholders",
+		"north", "take buffer cell", "pull roof beacon", "south", "east",
 	}, run)
 	assert(walk.env.HERE == walk.env.MD_TRIAGE and walk.env.MD_MARKET_REPORT)
 end

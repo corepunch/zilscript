@@ -3,8 +3,7 @@
 	<CHOICE-DETAILS "group" "move">>
 
 <ROUTINE SUGGEST-ACTIONS ()
-	<LH-MANOR-CHOICES>
-	<LH-EVIDENCE-CHOICES>>
+	<LH-MANOR-CHOICES>>
 
 <ROUTINE LH-MANOR-CHOICES ()
 	<COND
@@ -114,70 +113,3 @@
 		 <COND (<HELD? ,DEAD-LETTER>
 		        <CHOICE "lh.hudson.letter" "Hudson den Brief zeigen" "konfrontiere Hudson mit dem Brief" ,CHOICE-INTERACT 85>)>
 		 <LH-CHOICE-MOVE "lh.hudson.garden" "In den Garten zurückgehen" "norden">)>>
-
-<ROUTINE LH-EVIDENCE-CHOICES ()
-	<COND
-		(<EQUAL? ,HERE ,LH-MOORING-QUAY>
-		 <CHOICE "lh.ferry.list" "Die Fährliste lesen" "lies die Fährliste" ,CHOICE-INVESTIGATE 90>
-		 <LH-CHOICE-MOVE "lh.ferry.ramp" "Zur Kohlenrampe gehen" "osten">
-		 <LH-CHOICE-MOVE "lh.ferry.landing" "Zum Nebelsteg gehen" "norden">
-		 <LH-CHOICE-MOVE "lh.ferry.winch" "Zur Windenböschung gehen" "süden">)
-		(<EQUAL? ,HERE ,LH-TICKET-BENCH>
-		 <COND (<IN? ,LH-TICKET-BENCH-PROP ,HERE>
-		        <CHOICE "lh.ferry.ticket" "Die Fährkarte mitnehmen" "nimm die Fährkarte" ,CHOICE-INTERACT 85>)>
-		 <LH-CHOICE-MOVE "lh.ferry.winch" "Zur Windenböschung gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.ferry.office" "Zum Uferbüro gehen" "osten">)
-		(<EQUAL? ,HERE ,LH-STRAND-OFFICE>
-		 <CHOICE "lh.ferry.receipt" "Die Quittungsmappe lesen" "lies die Quittungsmappe" ,CHOICE-INVESTIGATE 90>
-		 <LH-CHOICE-MOVE "lh.ferry.bench" "Zur Fahrkartenbank gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.ferry.candle" "Zum Kerzenkai gehen" "norden">
-		 <LH-CHOICE-MOVE "lh.ferry.coach" "Zur Kutscheneinfahrt hinuntergehen" "hinab">)
-		(<EQUAL? ,HERE ,LH-DOSAGE-ROOM>
-		 <CHOICE "lh.drug.sheet" "Das Merkblatt lesen" "lies das Merkblatt" ,CHOICE-INVESTIGATE 90>
-		 <LH-CHOICE-MOVE "lh.drug.rinse" "Zur Flaschenspüle gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.drug.office" "In Coles Büro gehen" "osten">)
-		(<EQUAL? ,HERE ,LH-COLE-S-OFFICE>
-		 <COND (<IN? ,LH-COLE-S-OFFICE-PROP ,HERE>
-		        <CHOICE "lh.drug.stub" "Den Bestellabschnitt mitnehmen" "nimm den Bestellabschnitt" ,CHOICE-INTERACT 85>)>
-		 <LH-CHOICE-MOVE "lh.drug.dose" "In die Dosierkammer gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.drug.counter" "Zur Glastheke gehen" "norden">
-		 <LH-CHOICE-MOVE "lh.drug.bond" "Ins Zolllager gehen" "süden">)
-		(<EQUAL? ,HERE ,LH-BOND-CELL>
-		 <CHOICE "lh.drug.ledger" "Das Apothekenbuch lesen" "lies das Apothekenbuch" ,CHOICE-INVESTIGATE 90>
-		 <LH-CHOICE-MOVE "lh.drug.sealer" "In die Nebenkammer der Siegler gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.drug.office" "In Coles Büro gehen" "norden">
-		 <LH-CHOICE-MOVE "lh.drug.rates" "Ins Abgabenamt hinaufgehen" "hinauf">)
-		(<EQUAL? ,HERE ,LH-COPY-LEDGER-ROOM>
-		 <COND (<IN? ,LH-COPY-LEDGER-ROOM-PROP ,HERE>
-		        <CHOICE "lh.stair.copy" "Die Abschrift der Vermessung mitnehmen" "nimm die Abschrift" ,CHOICE-INTERACT 85>)>
-		 <LH-CHOICE-MOVE "lh.stair.plans" "In den Planspeicher gehen" "osten">
-		 <LH-CHOICE-MOVE "lh.stair.seals" "Zur Siegelpresse gehen" "norden">)
-		(<EQUAL? ,HERE ,LH-PLANS-WELL>
-		 <CHOICE "lh.stair.roll" "Die Planrolle drehen" "drehe die Planrolle" ,CHOICE-INVESTIGATE 90>
-		 <LH-CHOICE-MOVE "lh.stair.copies" "In die Buchabschriftenkammer gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.stair.debts" "Zum Schuldenschreiber gehen" "osten">)
-		(<EQUAL? ,HERE ,LH-DEBT-CLERK>
-		 <CHOICE "lh.stair.ledger" "Die Schuldenliste lesen" "lies die Schuldenliste" ,CHOICE-INVESTIGATE 90>
-		 <LH-CHOICE-MOVE "lh.stair.plans" "In den Planspeicher gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.stair.inquest" "Zum Vernehmungstisch gehen" "norden">
-		 <LH-CHOICE-MOVE "lh.stair.market" "Zum Markteingang gehen" "süden">)
-		(<EQUAL? ,HERE ,LH-COMMON-TABLE>
-		 <COND (<IN? ,LH-COMMON-TABLE-PROP ,HERE>
-		        <CHOICE "lh.witness.statement" "Die versiegelte Aussage mitnehmen" "nimm die Aussage" ,CHOICE-INTERACT 85>)>
-		 <LH-CHOICE-MOVE "lh.witness.bench" "Zur Werkbank gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.witness.delivery" "Zur Liefertreppe gehen" "osten">)
-		(<EQUAL? ,HERE ,LH-DELIVERY-STAIR>
-		 <CHOICE "lh.witness.file" "Den Zeugenkasten öffnen" "öffne den Zeugenkasten" ,CHOICE-INVESTIGATE 90>
-		 <LH-CHOICE-MOVE "lh.witness.common" "Zum Gemeinschaftstisch gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.witness.flat" "Zur Wohnung am Säulengang gehen" "norden">
-		 <LH-CHOICE-MOVE "lh.witness.ferry" "Zur Bough-Fähre hinuntergehen" "hinab">)
-		(<EQUAL? ,HERE ,LH-WAITING-ROOM>
-		 <CHOICE "lh.nell.talk" "Nell nach ihrer Zeugenaussage fragen" "frage Nell nach der Zeugenaussage" ,CHOICE-INVESTIGATE 90>
-		 <LH-CHOICE-MOVE "lh.nell.arcade" "In die Backsteinarkade gehen" "westen">
-		 <LH-CHOICE-MOVE "lh.nell.curtain" "In die Tuchnische gehen" "süden">)
-		(<EQUAL? ,HERE ,LH-CLOTH-RECESS>
-		 <COND (<FSET? ,LH-COURT-BLIND ,OPENBIT>
-		        <CHOICE "lh.nell.lower" "Das Rollo senken" "senke das Segeltuchrollo" ,CHOICE-INTERACT 85>)
-		       (T <CHOICE "lh.nell.raise" "Das Rollo heben" "hebe das Segeltuchrollo" ,CHOICE-INTERACT 85>)>
-		 <LH-CHOICE-MOVE "lh.nell.wait" "In den Warteraum gehen" "norden">
-		 <LH-CHOICE-MOVE "lh.nell.inner" "Zum Inneren Bogen gehen" "osten">)>>

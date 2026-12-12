@@ -20,7 +20,7 @@ local function definitions(story)
 			if form.name == "ROOM" or form.name == "OBJECT" then
 				local name = form[1].value
 				local previous = result[name]
-				assert(not previous or previous == form.name, path .. ": conflicting kind for " .. name)
+				assert(not previous, path .. ": duplicate definition for " .. name .. " (" .. tostring(previous) .. ", " .. form.name .. ")")
 				result[name] = form.name
 			end
 		end
@@ -31,6 +31,13 @@ end
 local new, command = Walk.new, Walk.command
 local story = Story.of("books/" .. slug)
 local declared = definitions(story)
+local translated = definitions(Story.of("books-de/" .. slug))
+for name, kind in pairs(declared) do
+	assert(translated[name] == kind, "German edition is missing " .. kind .. " " .. name)
+end
+for name, kind in pairs(translated) do
+	assert(declared[name] == kind, "German edition contains an unmatched " .. kind .. " " .. name)
+end
 local rooms, visited, items, resolved, handled = {}, {}, {}, {}, {}
 local active = setmetatable({}, { __mode = "k" })
 
@@ -102,6 +109,7 @@ for path in paths:lines() do
 end
 assert(paths:close())
 assert(count > 0, slug .. ": no campaign walkthroughs")
+assert(loadfile("books-de/" .. slug .. "/test/test_walkthrough_de.lua"))()
 Walk.new, Walk.command = new, command
 
 local missing, roomCount, itemCount, resolvedCount, handledCount, actions, multi = {}, 0, 0, 0, 0, 0, 0
@@ -123,10 +131,12 @@ print(string.format("%s: %d/%d playable rooms visited; %d/%d items resolved",
 	slug, roomCount - #missing, roomCount, resolvedCount, itemCount))
 print(string.format("%d items played custom responses (%d verb/item pairs); %d handled multiple verbs",
 	handledCount, actions, multi))
-assert(roomCount >= 70, slug .. ": expected at least 70 playable rooms")
+assert(roomCount == 27, slug .. ": expected the compact 27-room city")
 assert(#missing == 0, slug .. ": unvisited rooms: " .. table.concat(missing, ", "))
-assert(handledCount >= 80, slug .. ": fewer than 80 distinct items responded to commands through their ZIL actions")
-assert(multi >= 80, slug .. ": fewer than 80 distinct items with multiple authored verb responses")
+assert(itemCount == 62, slug .. ": expected the retained scoped action inventory")
+assert(resolvedCount >= 51, slug .. ": too few distinct objects were parsed during play")
+assert(handledCount >= 43, slug .. ": too few distinct objects returned an effective custom response")
+assert(multi >= 9, slug .. ": too few objects received multiple authored verb responses")
 
 -- The routes above prove reachability. Inspect each room's baseline in
 -- isolation from route side effects, using the same typed LOOK as a reader.

@@ -12,16 +12,13 @@ end
 
 for _, step in ipairs({
 	{ "sanitarium.plaque", "1952" },
-	{ "sanitarium.road", "Messingleiste" },
-	{ "bh-ticket-lodge.observe", "Buchstabe" },
-	{ "bh-ticket-lodge.act", "AUSGANG" },
-	{ "bh-ticket-lodge.north", "Sanatorium" },
+	{ "sanitarium.enter", "Empfang" },
 }) do
 	walk:play({ { choice(step[1]).command, expect = step[2] } })
 end
 
 walk:play({
-	"nord", "west",
+	"west",
 	{ "untersuche papiere", expect = "Messingschlüssel" },
 	{ "nimm schluessel", expect = "Genommen" },
 	{ "untersuche schreibtisch", expect = "Ziffer 3" },

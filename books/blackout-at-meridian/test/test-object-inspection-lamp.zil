@@ -5,12 +5,12 @@
  <CO-RESUME ,CO "look" T>
  <CO-RESUME ,CO "take rescue strap">
  <CO-RESUME ,CO "tie strap to rails">
- <ASSERT-TEXT "keeps the carriage" <CO-RESUME ,CO "examine cable">>
+ <ASSERT-TEXT "still carries the weight" <CO-RESUME ,CO "examine cable">>
  <CO-RESUME ,CO "rescue passengers">
  <CO-RESUME ,CO "east">
  <ASSERT-TEXT "inspection lamp" <CO-RESUME ,CO "look">>
- <ASSERT-TEXT "each time rain crosses it" <CO-RESUME ,CO "examine inspection lamp">>
- <ASSERT-TEXT "Its eye swivels" <CO-RESUME ,CO "examine console">>
+ <ASSERT-TEXT "drone's red eye flicks" <CO-RESUME ,CO "examine inspection lamp">>
+ <ASSERT-TEXT "eye flicks each time" <CO-RESUME ,CO "examine console">>
  <ASSERT-TEXT "fixed to the wall" <CO-RESUME ,CO "take inspection lamp">>
  <ASSERT "Looking and taking do not move the lamp" <NOT ,MD-LAMP-AIMED>>
  <ASSERT-TEXT "red eye follows it" <CO-RESUME ,CO "turn inspection lamp">>
@@ -19,18 +19,18 @@
  <ASSERT-NOT-TEXT "Reason check" <CO-RESUME ,CO "examine console">>
  <CO-RESUME ,CO "west"> <CO-RESUME ,CO "east">
  <ASSERT-TEXT "guard drone watches the far wall" <CO-RESUME ,CO "look">>
- <ASSERT-TEXT "hangs in front of the lever again" <CO-RESUME ,CO "turn inspection lamp">>
- <ASSERT-TEXT "Its eye swivels" <CO-RESUME ,CO "examine console">>
+ <ASSERT-TEXT "hangs before the lever again" <CO-RESUME ,CO "turn inspection lamp">>
+ <ASSERT-TEXT "eye flicks each time" <CO-RESUME ,CO "examine console">>
  <ASSERT-TEXT "red eye follows it" <CO-RESUME ,CO "push inspection lamp">>
- <ASSERT-TEXT "settles to the floor without a shot" <CO-RESUME ,CO "pull lever">>
+ <ASSERT-TEXT "sits down without a shot" <CO-RESUME ,CO "pull lever">>
  <ASSERT "A careful diversion opens the same relay"
          ,MD-RELAY ,DISABLED>
  <ASSERT-TEXT "rests motionless" <CO-RESUME ,CO "examine drone">>
- <ASSERT-TEXT "waiting for the city's clearance" <CO-RESUME ,CO "pull lever">>
+ <ASSERT-TEXT "waiting for city clearance" <CO-RESUME ,CO "pull lever">>
  <ASSERT "The relay is active" ,MD-RELAY>
  <CO-RESUME ,CO "west">
  <ASSERT-NOT-TEXT "Two knocks climb" <CO-RESUME ,CO "west">>
- <ASSERT "The same district route opens" <EQUAL? ,HERE ,MD-RIVER-STAIRS>>
+ <ASSERT "The same district route opens" <EQUAL? ,HERE ,MD-FERRY-LANDING>>
  <ASSERT-NOT-TEXT "Two knocks climb" <CO-RESUME ,CO "look">>
  <ASSERT "The optional timer does not print or advance the beat offstage" <0? ,MD-BRIDGE-CALL>>
  <CO-RESUME ,CO "east">
@@ -40,4 +40,4 @@
  <ASSERT-TEXT "This time you can see him smile" <CO-RESUME ,CO "knock on rails">>
  <ASSERT-NOT-TEXT "you can see him smile" <CO-RESUME ,CO "knock on rails">>
  <CO-RESUME ,CO "west">
- <ASSERT "The handshake is optional and never resets progress" <EQUAL? ,HERE ,MD-RIVER-STAIRS> ,MD-RELAY>>
+ <ASSERT "The handshake is optional and never resets progress" <EQUAL? ,HERE ,MD-FERRY-LANDING> ,MD-RELAY>>

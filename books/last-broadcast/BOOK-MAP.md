@@ -1,90 +1,47 @@
-# The Last Broadcast: Book Map
+# Last Broadcast book map
 
-## Promise
+The release map has 20 rooms. The case moves through the station records, the
+broadcast equipment, the generator passage, and the evidence recess. The
+landing's runnel is a short optional route that can be crossed and retraced.
 
-On a stormbound island in 1936, prove what happened during a wireless
-appeal without confusing a voice on air with a body in a room. The visiting
-insurance investigator tests machines and testimony against things that can
-be handled. People have work to finish while they wait to find out what will
-become of the station. Spoilers below.
+## Station and evidence
 
-## Story spine
+- Saint Bride Landing connects north to Station Hall and down to Runnel Lip.
+- Station Hall connects north to Vane's Office, east to Broadcast Studio, west
+to Station Kitchen, up to Staff Bunkroom, and south to the landing.
+- Vane's Office connects south to the hall and down to Cable Passage after the
+service hatch is opened with the square spanner.
+- Broadcast Studio connects west to the hall and east to Control Room.
+- Staff Bunkroom connects down to the hall, west to Aerial Platform, and north
+to Evidence Recess.
+- Evidence Recess returns south to the bunkroom.
 
-1. **Establish the interval.** Saint Bride Landing leads to the Hall, which
-   connects the office, studio and kitchen. The stopped office clock offers a
-   tempting murder time; the generator's voltage chart makes it an electrical
-   event instead.
-2. **Separate sound from presence.** Explore the studio, control room,
-   cutting room, archive and workshop. Fit the playback stylus, hear the
-   lacquer disc, then match the physical disc to the cutter register.
-   Ruth's recollections change as that account becomes testable.
-3. **Put a person on a path.** Open and actually cross the office service
-   hatch. Compare the repaired boot heel to the passage mark and the notched
-   cutter counterweight to the wound. The wage ledger supplies motive, not
-   identity. The dated dressing and telegraph challenges test the other
-   witnesses' intervals.
-4. **Reconstruct, then choose.** The casebook states the established facts
-   without naming the killer. Accusing Ada in person after the reconstruction
-   ends the case. A premature or unsupported accusation leaves it open.
+## Equipment and service route
 
-The required route stays in the original station. The [walkthrough and
-atlas](walkthrough.txt) separate the tested 104-command route from samples
-of the 106 reachable rooms.
+- Control Room connects west to the studio, north to Disc Cutting Room, and
+south to Service Workshop.
+- Disc Cutting Room connects south to control and east to Record Archive.
+- Record Archive returns west to the cutting room.
+- Service Workshop connects north to control and down to Generator Room.
+- Generator Room connects up to the workshop and north to Cable Passage.
+- Cable Passage connects south to the generator room and up to Vane's Office
+when the hatch is open.
+- Station Kitchen connects east to the hall and west to Telegraph Room.
+- Telegraph Room connects east to the kitchen and up to Aerial Platform.
+- Aerial Platform connects down to the telegraph room, east to Staff Bunkroom,
+and north to Watch Recess.
 
-## Districts and scenes
+## Roof and runnel
 
-- **Shore and service circuits (optional):** Ebb Steps leads to the fixed
-  boat-hook rack and East Breakwater. The speaking port demonstrates breaking
-  wind, not steady recorded wash; opening it changes sound, not evidence.
-  Dubbing and cable circuits give context for air, replay and passage. The
-  independent monitor and workers' accounts may be sealed in separate copies.
-- **Inside the station (optional):** The fountain pen's tick travels through
-  the open hatch; putting it on felt removes the tick without stopping the
-  diesel. The one-shot governor beat can be missed. Ruth and Edith's blue cup
-  changes from a misunderstood question to a private invitation. Showing,
-  setting down and returning the actual cup are different actions.
-- **Roof circuits (optional):** From Covered Eave, Agnes Pike's return-line
-  bench separates a local bell from an electrically dependent bell. Paper
-  records a missed beat. The low and high sightlines show Mabel Fen that a
-  wet roof can make one lamp look like two; her sheet records a past
-  observation, not the current lamp state.
-- **Shore crew and warehouse (optional):** Ellen repairs a real oilskin before
-  the messenger, Hugh Noll, can wear it. The warehouse board can drift out of
-  reach, be hooked back or be recovered at the strainer. The board makes a
-  crossing; the stairs are always an alternative.
-- **Relief rooms (optional):** West from Reliance Shelter, the grille shows a
-  parcel you cannot reach. Gallery and grille routes lead to the store; loft
-  or washer paths reach Len. Bess's sister's strip can be kept separately or
-  delivered inside the closed parcel with her assent. Tomas changes what he
-  says about the relief, not his testimony about the killing.
+- Watch Recess connects south to the aerial platform and east to Beam Gauge Walk.
+- Beam Gauge Walk returns west to Watch Recess.
+- Runnel Lip connects up to the landing and east to Strainer Landing.
+- Strainer Landing connects west to Runnel Lip and southeast to Net Arch.
+- Net Arch returns northwest to Strainer Landing.
 
-## State and boundaries
-
-Only material deductions and tested witness accounts open reconstruction.
-Weather observations, warmth, charitable work and sympathetic conversation
-cannot set case flags. `LB-TEA-CODA` and `LX-CODA` may add to the same ending;
-neither creates a new culprit or an alternative conviction. Local turn
-callbacks have exact rooms and missed-beat recovery; the case has no deadline.
-
-## Where to edit
-
-- [dungeon.zil](dungeon.zil): declarative exits, vocabulary and locations.
-  `LB-OFFICE` and `LB-PASSAGE` share `LB-HATCH`; `LB-RELIEF-SHELF` is a real
-  container. Keep packed room/global destinations within ZIP byte fields.
-- [actions.zil](actions.zil): `LB-COMPARE`, `LB-COMPLETE?`, `LB-RECONSTRUCT` and
-  `LB-ACCUSE` own the case. `LB-RECORD-CROSSING` separates opening the hatch
-  from using it. `I-LB-RETURN-STRIKE`, `I-LB-COAT-HANDOFF` and `I-LB-BOARD-DRIFT`
-  own separate finite processes. `LB-RELIEF-DELIVER` owns the optional handover.
-- [last-broadcast.zil](last-broadcast.zil): shared Zork imports and the
-  snapshot layout tag. See [DESIGN.md](DESIGN.md) for scene intent.
-
-## Reuse and regressions
-
-Transfer the distinction between actual state, who can observe it and
-what it proves. A mechanism can leave a trace without proving someone's
-presence; a cup can change a relationship without becoming evidence.
-Recheck [the core case](test/test_walkthrough_story.lua),
-[port scope and restore](test/test_walkthrough_shore_objects.lua),
-[missed drift and recovery](test/test_walkthrough_drift_board.lua),
-[the private cup](test/test_walkthrough_blue_cup.lua) and
-[the relief loop and handover](test/test_walkthrough_relief.lua).
+The playable investigation centers on the board, office clock, counterweight,
+cutting register, lacquer disc, voltage chart, medical dressing, telegraph
+receipt, maintenance roster, and repaired boots. Their independent records
+reconstruct the broadcast, distinguish the 9:12 power fault from the murder,
+and identify the weapon and the killer. The casebook must be reconstructed
+before the final accusation.

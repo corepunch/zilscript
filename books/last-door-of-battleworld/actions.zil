@@ -609,7 +609,7 @@
         <TELL "The ferry crew comes through together. Ren carries the chain hook back to its owner before she joins her grandfather at the door." CR>)>>
 
 <ROUTINE BWX-CHOICES ()
- <COND (<AND ,BW-SIGNAL-ROUTE <EQUAL? ,HERE ,CAMP>>
+ <COND (<AND ,BW-PASSENGERS-READ <EQUAL? ,HERE ,CAMP>>
         <CHOICE "bw.camp.gatehouse" "Climb the gatehouse steps" "up" ,CHOICE-INVESTIGATE 88>)
        (<EQUAL? ,HERE ,MARKET>
         <CHOICE "bw.market.receiving" "Climb to the receiving house" "up" ,CHOICE-INVESTIGATE 80>)

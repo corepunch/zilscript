@@ -1,9 +1,9 @@
 <ROOM LENDING (DESC "Ausleihhalle") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (EAST TO FOLDING) (NORTH TO BASIN) (ACTION LENDING-F)>
+ (EAST TO FOLDING) (NORTH TO BASIN) (WEST TO BT-SCRIBES-STEP) (ACTION LENDING-F)>
 <ROOM FOLDING (EAST TO BT-SECOND-FLOOR) (DESC "Faltzimmer") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (WEST TO LENDING) (NORTH TO TERRACE) (ACTION FOLDING-F)>
+ (WEST TO LENDING) (NORTH TO TERRACE) (SOUTH TO BT-TILE-LOCKER) (ACTION FOLDING-F)>
 <ROOM BASIN (DESC "Trockenes Becken") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (SOUTH TO LENDING) (EAST TO TERRACE) (GLOBAL MARKET) (ACTION BASIN-F)>
+ (SOUTH TO LENDING) (EAST TO TERRACE) (WEST TO BT-APPEALS-SEAT) (GLOBAL MARKET) (ACTION BASIN-F)>
 <ROOM TERRACE (EAST TO BT-MOON-TURN) (DESC "Leseterrasse") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (SOUTH TO FOLDING) (WEST TO BASIN) (GLOBAL MARKET) (ACTION TERRACE-F)>
 
@@ -62,6 +62,7 @@
 
 
 <ROOM BT-SCRIBES-STEP (IN ROOMS) (DESC "Schreiberstufe") (FLAGS RLANDBIT ONBIT)
+ (EAST TO LENDING)
  (ACTION BT-SCRIBES-STEP-F)>
 
 <OBJECT BT-SHORT-STOOL (IN BT-SCRIBES-STEP) (DESC "Kinderhocker") (SYNONYM STOOL KINDERHOCKER HOCKER) (ADJECTIVE SHORT)
@@ -75,24 +76,28 @@
  (SYNONYM IVO CHILD BOY SCRIBE) (ADJECTIVE YOUNG) (FLAGS NDESCBIT ACTORBIT) (ACTION BT-IVO-F)>
 
 <ROOM BT-APPEALS-SEAT (IN ROOMS) (DESC "Wartebank") (FLAGS RLANDBIT ONBIT)
+ (EAST TO BASIN) (SOUTH TO BT-LAST-FITTING)
  (ACTION BT-APPEALS-SEAT-F)>
 
 <OBJECT BT-WAITING-CUSHION (IN BT-APPEALS-SEAT) (DESC "Sitzkissen") (SYNONYM CUSHION SITZKISSEN KISSEN) (ADJECTIVE WAITING)
  (SIZE 2) (FLAGS NDESCBIT TAKEBIT) (ACTION BT-WAITING-CUSHION-F)>
 
 <ROOM BT-TILE-LOCKER (IN ROOMS) (DESC "Fliesenschrank") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO FOLDING) (EAST TO BT-COMMON-OVEN)
  (ACTION BT-TILE-LOCKER-F)>
 
 <OBJECT BT-PROOF-TILE (IN BT-TILE-LOCKER) (DESC "Gärfliese") (SYNONYM TILE GÄRFLIESE GAERFLIESE FLIESE) (ADJECTIVE PROOF)
  (FLAGS NDESCBIT TAKEBIT) (INTERACTIONS "PUT-ON:BT-COMMUNAL-TRIVET") (ACTION BT-PROOF-TILE-F)>
 
 <ROOM BT-COMMON-OVEN (IN ROOMS) (DESC "Gemeinschaftsofen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein gemeinsamer Topfuntersetzer hält die Ablage auf ganzer Breite auf gleicher Höhe.")>
+ (WEST TO BT-TILE-LOCKER) (SOUTH TO BT-BREAD-COURT)
+ (LDESC "Ein gemeinsamer Topfuntersetzer hält die Ablage auf ganzer Breite auf gleicher Höhe. Der Fliesenschrank liegt im Westen, der Brothof im Süden.")>
 
 <OBJECT BT-COMMUNAL-TRIVET (IN BT-COMMON-OVEN) (DESC "Topfuntersetzer") (SYNONYM TRIVET TOPFUNTERSETZER UNTERSETZER) (ADJECTIVE COMMUNAL)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 12) (ACTION BT-COMMUNAL-TRIVET-F)>
 
 <ROOM BT-BREAD-COURT (IN ROOMS) (DESC "Brothof") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BT-COMMON-OVEN)
  (UP TO BT-ROOF-OUTLET IF BT-HEAT-DONE ELSE "Der Durchgang öffnet sich erst, wenn der Topfuntersetzer an beiden Seiten warm ist.")
  (LDESC "Ein Brotblech steht mitten zwischen zwei Bänken, gerade so, dass man es von beiden Seiten erreicht. Eine Betriebstreppe führt zum Dachauslauf hinauf. Vielleicht ist sie noch versperrt.")>
 
@@ -107,25 +112,28 @@
  (FLAGS NDESCBIT) (ACTION BT-COPPER-SPOUT-F)>
 
 <ROOM BT-SECOND-FLOOR (IN ROOMS) (DESC "Obergeschoss") (FLAGS RLANDBIT ONBIT)
- (WEST TO FOLDING)
- (LDESC "Ein Sekundenpendel schwingt langsam genug vor der Treppenöffnung, dass man es mit den Augen verfolgen kann. Im Westen liegt das Faltzimmer.")>
+ (WEST TO FOLDING) (SOUTH TO BT-DAY-DRUM) (EAST TO BT-RAG-TABLE)
+ (LDESC "Ein Sekundenpendel schwingt langsam genug vor der Treppenöffnung, dass man es mit den Augen verfolgen kann. Im Westen liegt das Faltzimmer, unten die Tagestrommel und im Osten der Lumpentisch.")>
 
 <OBJECT BT-SECOND-PENDULUM (IN BT-SECOND-FLOOR) (DESC "Sekundenpendel") (SYNONYM PENDULUM SEKUNDENPENDEL PENDEL) (ADJECTIVE SECOND)
  (FLAGS NDESCBIT) (ACTION BT-SECOND-PENDULUM-F)>
 
 <ROOM BT-DAY-DRUM (IN ROOMS) (DESC "Tagestrommel") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Holztrommel schluckt das Echo des dahinterliegenden Gangs.")>
+ (NORTH TO BT-SECOND-FLOOR)
+ (LDESC "Eine Holztrommel schluckt das Echo des dahinterliegenden Gangs. Das Obergeschoss liegt im Norden.")>
 
 <OBJECT BT-WOODEN-DRUM (IN BT-DAY-DRUM) (DESC "Holztrommel") (SYNONYM DRUM HOLZTROMMEL TROMMEL) (ADJECTIVE WOODEN)
  (FLAGS NDESCBIT) (ACTION BT-WOODEN-DRUM-F)>
 
 <ROOM BT-RAG-TABLE (IN ROOMS) (DESC "Lumpentisch") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BT-SECOND-FLOOR) (EAST TO BT-CABINET-LEDGE)
  (ACTION BT-RAG-TABLE-F)>
 
 <OBJECT BT-LINEN-RIBBON (IN BT-RAG-TABLE) (DESC "Leinenband") (SYNONYM RIBBON LEINENBAND BAND) (ADJECTIVE LINEN)
  (FLAGS NDESCBIT TAKEBIT) (INTERACTIONS "PUT-ON:BT-MENDING-COMB") (ACTION BT-LINEN-RIBBON-F)>
 
 <ROOM BT-CABINET-LEDGE (IN ROOMS) (DESC "Schranksims") (FLAGS RLANDBIT ONBIT)
+ (WEST TO BT-RAG-TABLE)
  (UP TO BT-LAST-LEDGE IF BT-MEND-DONE ELSE "Die Naht am Einband muss erst geflickt sein, ehe du die Luke benutzen kannst.")
  (LDESC "An der Flickliste hängt ein Bleistift an einer Schnur. Er hängt niedrig genug, dass jeder drankommt. Oben ist der letzte Sims, falls der Betriebsweg offen ist.")>
 
@@ -133,14 +141,14 @@
  (FLAGS NDESCBIT READBIT) (ACTION BT-REPAIR-TALLY-F)>
 
 <ROOM BT-MOON-TURN (IN ROOMS) (DESC "Mondkehre") (FLAGS RLANDBIT ONBIT)
- (WEST TO TERRACE)
- (LDESC "An der hellen Seite der Biegung ragt der Mondhaken weit über dem Handlauf hervor. Westlich liegt die Leseterrasse.")>
+ (WEST TO TERRACE) (SOUTH TO BT-STORY-WALL)
+ (LDESC "An der hellen Seite der Biegung ragt der Mondhaken weit über dem Handlauf hervor. Westlich liegt die Leseterrasse, südlich die Geschichtenwand.")>
 
 <OBJECT BT-MOON-HOOK (IN BT-MOON-TURN) (DESC "Mondhaken") (SYNONYM HOOK MONDHAKEN HAKEN) (ADJECTIVE MOON)
  (FLAGS NDESCBIT) (ACTION BT-MOON-HOOK-F)>
 
 <ROOM BT-STORY-WALL (IN ROOMS) (DESC "Geschichtenwand") (FLAGS RLANDBIT ONBIT)
- (SOUTH TO BT-LAST-LEDGE)
+ (NORTH TO BT-MOON-TURN) (SOUTH TO BT-LAST-LEDGE)
  (DOWN TO BT-PAPER-CUT)
  (LDESC "Der bewegliche Wandspiegel ist auf ein tieferes Fenster gerichtet. Südlich liegt der letzte Sims. Drei Stufen führen zum Scherenschnittabsatz hinunter.")>
 
@@ -168,6 +176,7 @@
  (ACTION BT-WAIT-MASK-F)>
 
 <ROOM BT-LAST-FITTING (IN ROOMS) (DESC "Letzte Anprobe") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO BT-APPEALS-SEAT)
  (ACTION BT-LAST-FITTING-F)>
 
 <OBJECT BT-FIT-BENCH (IN BT-LAST-FITTING) (DESC "Schusterbank")

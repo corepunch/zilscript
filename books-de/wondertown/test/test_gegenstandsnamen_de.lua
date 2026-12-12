@@ -8,7 +8,6 @@ local cases = {
 	{ "TOOL_BENCH", "VARNISH_POT", "lacktopf" },
 	{ "TOOL_BENCH", "TOY_CHISELS", "meißel" },
 	{ "WORKSHOP_HEART", "KEY_SLOT", "messingschlüsselloch" },
-	{ "WT_CORNER_PROMPT", "WT_BACKED_CUE", "hinweiskarte" },
 }
 for _, case in ipairs(cases) do
 	local walk = Walk.new("books-de.wondertown.wondertown", 97)

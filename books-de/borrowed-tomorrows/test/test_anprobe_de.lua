@@ -1,44 +1,27 @@
 local Walk = require("tests.story_walk")
 local story = "books-de.borrowed-tomorrows.borrowed-tomorrows"
-local walk = Walk.new(story, 97)
-local env = walk.env
-local function choose(id, expected)
-	local picked = env.COMPANION_SELECT("bt.fitting." .. id)
-	assert(picked.ok, id .. ": " .. tostring(picked.error))
-	local response = walk:command(picked.command)
-	if expected then assert(response:find(expected, 1, true), response) end
+local function reaches_appeals()
+	local walk = Walk.new(story, 97)
+	walk:play({"öffne den Schrank", "nimm das Morgenblatt", "norden", "westen"})
+	assert(walk.env.HERE == walk.env.BT_APPEALS_SEAT)
+	return walk, walk.env
+end
+local function sees(walk, command, phrase)
+	local reply = walk:command(command)
+	assert(reply:find(phrase, 1, true), command .. ": " .. reply)
 end
 
-walk:play({
-	"öffne den Schrank", "nimm das Morgenblatt", "Westen", "Süden", "Süden", "Süden", "Westen",
-})
-choose("cushion")
-choose("steps")
-choose("slate", "ZEIT GENUG")
-choose("bench", "Die Bank wackelt")
-choose("edda", "Zum Nähen brauche ich beide Hände")
-walk:play({
-	{ "gib Morgenblatt zu Edda", expect = "ihr Abendessen verlieren" },
-	{ "stecke Morgenblatt unter Schusterbank", expect = "Sitzkissen aus alten Mänteln" },
-	{ "lege Sitzkissen auf Schusterbank", expect = "Versuch es unter dem kurzen Bein" },
-})
-assert(env.LOC(env.BT_EDDA) == env.BT_LAST_FITTING and env.ON_LOAN)
-choose("wedge", "bis zu seiner Haustür")
-assert(env.LOC(env.BT_WAITING_CUSHION) == env.BT_FIT_FOOT and env.LOC(env.BT_EDDA) == env.BT_AWL_TURN)
-walk:play({ { "schau unter Bankbein", expect = "an dieser Ecke" } })
-choose("awl", "ohne auf die Uhr zu sehen")
-walk:play({
-	{ "untersuche Stiefel", expect = "Zwei Stiche" },
-	"Osten", "Norden", "Oben", "Osten", "lege Morgenblatt auf Faltbrett", "Norden",
-	"stecke Morgenblatt in Rahmen", { "lies Rahmen", expect = "Klappen aus" },
-})
-assert(env.PUBLISHED_LOAN and walk.finishes == 1)
+local walk, e = reaches_appeals()
+sees(walk, "nimm Sitzkissen", "keinem der Flicken")
+walk:command("süden")
+sees(walk, "untersuche Schusterbank", "kurze Ende")
+sees(walk, "keile Sitzkissen unter Bankbein", "Du schiebst das Kissen")
+assert(e.INQ(e.BT_WAITING_CUSHION, e.BT_FIT_FOOT))
+assert(e.INQ(e.BT_RED_BOOT, e.BT_EDDA))
+sees(walk, "untersuche Stiefel", "Zwei Stiche kreuzen den Riss")
 
-local alternative = Walk.new(story, 97)
-alternative:play({
-	"Unten", "Süden", "Westen", "Westen",
-	{ "setz dich auf Schusterbank", expect = "Die Bank wackelt nicht mehr" },
-})
-local ending = alternative.env
-assert(ending.LOC(ending.BT_EDDA) == ending.BT_AWL_TURN and not ending.ON_LOAN)
-print("Die Bibliothek der geliehenen Morgen: beide Lösungen an der Schusterbank geprüft")
+local alternative, alt = reaches_appeals()
+alternative:command("süden")
+sees(alternative, "setz dich auf Schusterbank", "Die Bank hört auf zu wackeln")
+assert(alt.INQ(alt.BT_RED_BOOT, alt.BT_EDDA))
+print("Die Bibliothek der geliehenen Morgen: Schusterbank mit Kissen stabilisiert oder selbst gehalten")

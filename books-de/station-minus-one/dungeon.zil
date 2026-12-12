@@ -21,7 +21,7 @@
  (WEST TO TICKET-HALL)
  (LDESC "Reif überzieht die Instrumente rund um eine Aufnehmerschale und einen Kalibrierknopf. Der Boden summt. Die Schalterhalle liegt westlich, und der Klanggang geht östlich weiter.")>
 <ROOM LOWER-PLATFORM (IN ROOMS) (DESC "Unterer Bahnsteig") (FLAGS RLANDBIT ONBIT)
- (WEST TO SN-COATWIRE)
+ (WEST TO SN-COATWIRE) (EAST TO SN-BUNK)
  (SOUTH TO TICKET-HALL) (UP TO TICKET-HALL)
  (LDESC "Wärme steigt aus leeren Schienen. Ein roter Rettungsschalter und ein grauer Quarantäneriegel stehen an der Bahnsteigkante. Stufen im Süden führen zur Schalterhalle, und die Eisbrücke führt nach Westen.")>
 
@@ -169,7 +169,7 @@
 
 <ROOM SN-BUNK (IN ROOMS) (DESC "Tragebereich") (FLAGS RLANDBIT ONBIT)
  (ACTION SN-BUNK-F)
- (NORTH TO SN-DOCKET)
+ (NORTH TO SN-DOCKET) (WEST TO LOWER-PLATFORM)
  (SOUTH TO SN-SERVICE-LAUNCH)>
 
 <OBJECT SN-BUNK-PROP (IN SN-BUNK) (DESC "Ledertrage")
@@ -178,7 +178,7 @@
 
 <ROOM SN-DOCKET (IN ROOMS) (DESC "Frachtbüro") (FLAGS RLANDBIT ONBIT)
  (LDESC "Ein Glasgewicht hält ein verspätetes Frachtpapier flach. Der Tragebereich liegt südlich, die Datumspresse östlich.")
- (SOUTH TO SN-BUNK)
+ (SOUTH TO SN-BUNK) (NORTH TO SN-CLAIM-OFFICE)
  (EAST TO SN-STAMP)>
 
 <OBJECT SN-DOCKET-PROP (IN SN-DOCKET) (DESC "Frachtpapier")
@@ -232,6 +232,7 @@
 ;"The claim rooms"
 
 <ROOM SN-CLAIM-OFFICE (IN ROOMS) (DESC "Ausgabefenster") (FLAGS RLANDBIT ONBIT)
+	(SOUTH TO SN-DOCKET)
  (ACTION SN-CLAIM-OFFICE-F)>
 
 <OBJECT SN-CLAIM-PORTER (IN SN-CLAIM-OFFICE) (DESC "Venn")
@@ -246,14 +247,15 @@
 
 <ROOM SN-RADIANT (IN ROOMS) (DESC "Heizungsverteiler") (FLAGS RLANDBIT ONBIT)
  (LDESC "Wärme erreicht dich in ungleichmäßigen Wellen. Der schmale Heizungsverteiler hat eine Kerbe für ein älteres, größeres Versorgungsrohr. Der Heizsumpf liegt nördlich.")
- (NORTH TO SN-DRAINPLUG)>
+ (NORTH TO SN-DRAINPLUG) (SOUTH TO SN-BYPASS)>
 
 <OBJECT SN-RADIANT-PROP (IN SN-RADIANT) (DESC "Heizungsverteiler")
  (SYNONYM VERTEILER HEIZUNG ROHR HEIZUNGSVERTEILER) (ADJECTIVE HEIZUNGS)
  (FLAGS NDESCBIT) (ACTION SN-RADIANT-PROP-F)>
 
 <ROOM SN-BYPASS (IN ROOMS) (DESC "Niedrigwasserkanal") (FLAGS RLANDBIT ONBIT)
- (LDESC "Du kannst hier kreuzen ohne auf Metall zu treten. Eine niedrige Bypassklappe zittert sanft über dem Schmelzwasserkanal.")>
+ (LDESC "Du kannst hier kreuzen ohne auf Metall zu treten. Eine niedrige Bypassklappe zittert sanft über dem Schmelzwasserkanal. Der Heizungsverteiler liegt im Norden.")
+ (NORTH TO SN-RADIANT)>
 
 <OBJECT SN-BYPASS-PROP (IN SN-BYPASS) (DESC "Bypassklappe")
  (SYNONYM KLAPPE BYPASSKLAPPE FALLE TÜR) (ADJECTIVE BYPASS)
@@ -294,7 +296,7 @@
 
 <ROOM SN-CRYSTAL (IN ROOMS) (DESC "Schrägglas") (FLAGS RLANDBIT ONBIT)
  (LDESC "Eine Reihe Dachglas hat eine andere Farbe als der Rest. Ein kleiner Glasresonator rasselt in seinem Kupferrahmen. Das Doppelroutenpult liegt westlich.")
- (WEST TO SN-PANEL)>
+ (WEST TO SN-PANEL) (NORTH TO SN-CURRENT)>
 
 <OBJECT SN-CRYSTAL-PROP (IN SN-CRYSTAL) (DESC "Glasresonator")
  (SYNONYM RESONATOR GLAS KRISTALL GLASRESONATOR) (ADJECTIVE GLAS)
@@ -302,7 +304,7 @@
 
 <ROOM SN-CURRENT (IN ROOMS) (DESC "Alter Signalraum") (FLAGS RLANDBIT ONBIT)
  (LDESC "Das große Zifferblatt bewegt sich jedes Mal, wenn die Glocke ertönt. Ein isolierter Antwortschlüssel steht deutlich davon entfernt. Eine Treppe steigt zur geteilten Scheibe.")
- (UP TO SN-GOODBYE-PANE)>
+ (UP TO SN-GOODBYE-PANE) (SOUTH TO SN-CRYSTAL)>
 
 <OBJECT SN-CURRENT-PROP (IN SN-CURRENT) (DESC "Antwortschlüssel")
  (SYNONYM SCHLÜSSEL ANTWORT KONTAKT ANTWORTSCHLÜSSEL) (ADJECTIVE ANTWORT)
@@ -319,14 +321,6 @@
 <OBJECT SN-WINDOW-PROP (IN SN-WINDOW) (DESC "Fensterverschluss")
  (SYNONYM VERSCHLUSS FENSTER JALOUSIE FENSTERVERSCHLUSS) (ADJECTIVE FENSTER)
  (FLAGS NDESCBIT) (ACTION SN-WINDOW-PROP-F)>
-
-;"Calder's glass round (stub rooms retained)"
-
-<ROOM SN-GLASS-LANDING (IN ROOMS) (DESC "Glazierersabsatz") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Glastür steht hier ohne Griff. Das Glas spiegelt einen unbeaufsichtigten Hocker.")>
-
-<ROOM SN-GLASS-TURN (IN ROOMS) (DESC "Ruhiger Übergang") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein hohes Schwingtor trifft den Boden bei einer zehenhohen Sicherheitskerbe. Die Feder zieht das Blatt fest über die Trittstufe.")>
 
 ;"Ordinary meltwater keeps its own time."
 

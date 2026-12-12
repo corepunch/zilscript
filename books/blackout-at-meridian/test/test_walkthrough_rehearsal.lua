@@ -1,49 +1,38 @@
 local Hero = require("books.blackout-at-meridian.test.hero")
-local h = Hero.new(71)
-local e, w = h.env, h.w
-w:play({"take rescue strap","tie strap to rails","rescue tram","east",
-  "turn inspection lamp","pull lever","west","west","west","west","west",
-  "north","east","north","east","east",{"touch peg hooks", expect = "rounded on the underside"},
-  "east",{"examine bell mould", expect = "lined both vise jaws"}})
-assert(e.HERE == e.MD_BELL_BENCH)
-w:play({{"examine practice bell", expect = "bare rim"}})
-assert(e.MD_BELL_NOTICED and e.LOC(e.MD_EDDA) == e.MD_BELL_BENCH, ("noticed=%s loc=%s bench=%s"):format(tostring(e.MD_BELL_NOTICED),tostring(e.LOC(e.MD_EDDA)),tostring(e.MD_BELL_BENCH)))
-local file = os.tmpname()
-local ok, failure = pcall(function()
-  assert(e.SAVE(file))
-  w:play({{"take practice bell", expect = "Taken."},
-    {"show bell to Edda", expect = "bare rim"},
-    {"give bell to Edda", expect = "Don't give it to me"}})
-  assert(e.LOC(e.MD_EDDA) == e.MD_REHEARSAL_TURN and e.LOC(e.MD_PRACTICE_BELL) == e.WINNER)
-  assert(e.RESTORE(file))
-  assert(e.LOC(e.MD_EDDA) == e.MD_BELL_BENCH)
-  w:play({"north", {"touch cutter", expect = "as thin as an eyelid"}, "take felt pad", "listen"})
-  assert(not w.output:find("I’ll wait by", 1, true) and not w.output:find("I'll wait by", 1, true))
-  assert(e.LOC(e.MD_EDDA) == e.MD_REHEARSAL_TURN and e.LOC(e.MD_PRACTICE_BELL) == e.MD_BELL_BENCH)
-end)
-os.remove(file)
-assert(ok, failure)
-w:play({"south","take practice bell","east",
-  {"knock on sink", expect = "hollow tick"},"south",
-  {"ring bell", expect = "thin, sharp note"},"south",
-  {"ask Mina about bell", expect = "didn't know which feet"},
-  {"give bell to Mina", expect = "You keep the bell"},
-  {"put felt pad in bell", expect = "flexes around the rim"},
-  {"give bell to Mina", expect = "Ring it by the curtain"},
-  {"show bell to Mina", expect = "measures the handle"},
-  "north",{"listen to curtain", expect = "creak from the drain"},
-  {"show bell to Edda", expect = "try a ring here"},
-  {"ring bell", expect = "I'm still here"}, "west",
-  {"walk across green stripe", expect = "From the other side"},
-  "east", "south", {"give bell to Mina", expect = "hangs it where she can reach"},
-  {"examine bell hook", expect = "leaves room for her knuckles"},
-  {"ring bell", expect = "Now we can go"},
-  {"take felt pad from bell", expect = "Taken."},
-  {"ring bell", expect = "thin, sharp note"}})
-assert(e.LOC(e.MD_FELT_PAD) == e.WINNER and e.LOC(e.MD_PRACTICE_BELL) == e.MD_REHEARSAL_HOOK)
-w:play({{"put felt pad in practice bell", expect = "flexes around the rim"},
- "up","south","west","south","west","south","east","east","east","east","east"})
-assert(e.HERE == e.RELAY)
-h:finishCity(1)
-assert(w.finishes == 1 and w.output:find("Mina gives her little bell one low note", 1, true))
-print("ok - optional bell rehearsal preserves physical contents, answers show versus give, and follows a complete puzzle-only ending")
+local City = require("books.blackout-at-meridian.test.city_walk")
+local hero = Hero.new(71)
+local walk, env = hero.w, hero.env
+
+walk:play({
+	"take rescue strap", "tie strap to rails", "rescue tram", "east",
+	"turn inspection lamp", "pull lever",
+})
+City.river(walk, 1, walk.command)
+assert(env.HERE == env.MD_TRIAGE)
+walk:play({"north", "east"})
+assert(env.HERE == env.MD_BELL_BENCH)
+
+
+walk:play({
+	{"examine practice bell", expect = "bare metal"},
+	{"take pad", expect = "Taken."}, {"take practice bell", expect = "Taken."}, "north", "look",
+})
+assert(env.LOC(env.MD_PRACTICE_BELL) == env.WINNER and env.LOC(env.MD_FELT_PAD) == env.WINNER,
+	("bell=%s pad=%s room=%s"):format(tostring(env.LOC(env.MD_PRACTICE_BELL)), tostring(env.LOC(env.MD_FELT_PAD)), tostring(env.HERE)))
+assert(env.HERE == env.MD_COMMON_LANDING and env.LOC(env.MD_EDDA) == env.MD_COMMON_LANDING,
+	("here=%s common=%s edda=%s noticed=%s")
+		:format(tostring(env.HERE), tostring(env.MD_COMMON_LANDING), tostring(env.LOC(env.MD_EDDA)), tostring(env.MD_BELL_NOTICED)))
+walk:play({
+	{"ring practice bell", expect = "thin, sharp note"},
+})
+assert(not env.MD_PRACTICE_HEARD)
+walk:play({
+	{"put felt in practice bell", expect = "flexes around the rim"},
+	{"ring practice bell", expect = "one low note"},
+	{"show practice bell to Edda", expect = "try a ring here"},
+	{"give practice bell to Mina", expect = "takes it in both hands"},
+	{"examine bell hook", expect = "leaves room for her knuckles"},
+})
+assert(env.MD_PRACTICE_HEARD and env.LOC(env.MD_PRACTICE_BELL) == env.MD_REHEARSAL_HOOK)
+assert(env.LOC(env.MD_FELT_PAD) == env.MD_PRACTICE_BELL)
+print("ok - the clinic bell is muted, tested at the curtain, and left within Mina's reach")

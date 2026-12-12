@@ -20,7 +20,6 @@ return function(root, expect, exhaustive, bookNames)
 	expect(reverse.VOC("YELLOW", reverse.ADJ) == yellowed, "long-before-short adjective registration stays stable")
 	local books = {
 		["blackwood-horror"] = {
-			BELL = "small bell|small brass bell|brass chime",
 			PIPES = "rusty pipes|basement pipes", SYRINGE = "glass syringe",
 			["COAL-SHOVEL"] = "sturdy shovel|heavy shovel",
 			["SAFE-KEY"] = "small safe key", ["SHOCK-CHAIR"] = "electroshock chair",
@@ -107,8 +106,8 @@ return function(root, expect, exhaustive, bookNames)
 
 		-- Keep action behavior in this regression: EXAMINE teaches the phrase,
 		-- and RING must reach the bell handler and produce its actual reply.
-		if book == "pocket-weather" or book == "blackwood-horror" then
-			local room = book == "pocket-weather" and env.DISPATCH or env.CAFETERIA
+		if book == "pocket-weather" then
+			local room = env.DISPATCH
 			env.MOVE(env.WINNER, room)
 			env.HERE, env.LIT = room, true
 			env.FSET(room, env.ONBIT)
@@ -116,9 +115,19 @@ return function(root, expect, exhaustive, bookNames)
 			expect(description:lower():find("small", 1, true) ~= nil, book .. ": EXAMINE teaches small")
 			for _, phrase in ipairs({ "small bell", "small brass bell" }) do
 				local reply = tostring(game:resume("ring " .. phrase))
-				local expected = book == "pocket-weather" and "Ting!" or "You ring the bell"
-				expect(reply:find(expected, 1, true) ~= nil, book .. ": ring " .. phrase .. ": " .. reply)
+				expect(reply:find("Ting!", 1, true) ~= nil, book .. ": ring " .. phrase .. ": " .. reply)
 			end
+		end
+		if book == "blackwood-horror" then
+			-- The compact map keeps the boiler valve as the key mechanical
+			-- interaction; the former cafeteria bell no longer exists.
+			local room = env.BASEMENT_CORRIDOR
+			env.MOVE(env.WINNER, room)
+			env.HERE, env.LIT = room, true
+			env.FSET(room, env.ONBIT)
+			local reply = tostring(game:resume("turn valve"))
+			expect(reply:find("gives way with a shriek", 1, true) ~= nil,
+				"Blackwood retained valve interaction reaches its action: " .. reply)
 		end
 		if book == "blackwood-horror" then
 			-- Both keys are described as small and brass. Their distinguishing

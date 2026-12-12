@@ -53,10 +53,6 @@ do
 	walk:play({c.north, c.north})
 	includes(walk:command(c.lever), c.converterBlock)
 	includes(walk:command(c.plans), c.returnPower)
-	includes(walk:command(c.lever), "the return circuit is not ready")
-	assert(not env.BW_WON and walk:running())
-	walk:command("south")
-	Evacuation.readyShip(walk)
 	walk:command(c.lever)
 	assert(env.BW_WON == 3 and not walk:running())
 end

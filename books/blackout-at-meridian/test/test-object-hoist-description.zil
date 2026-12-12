@@ -3,15 +3,18 @@
 
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "" T>
- <CO-RESUME ,CO "take strap"><CO-RESUME ,CO "tie strap to rails">
- <CO-RESUME ,CO "rescue tram"><CO-RESUME ,CO "east"><CO-RESUME ,CO "turn lamp">
- <CO-RESUME ,CO "pull lever"><CO-RESUME ,CO "south"><CO-RESUME ,CO "in">
- <CO-RESUME ,CO "pull travel handle"><CO-RESUME ,CO "wait"><CO-RESUME ,CO "wait">
- <CO-RESUME ,CO "out">
- <ASSERT-TEXT "A chalk tube is caught in the safety net" <CO-RESUME ,CO "east">>
- <ASSERT-TEXT "tangled by its cap" <CO-RESUME ,CO "examine safety net">>
- <ASSERT "The description follows actual cargo" <IN? ,MD-CHALK-TUBE ,MD-HOIST-NET>>
- <ASSERT-TEXT "Taken" <CO-RESUME ,CO "take chalk tube">>
- <ASSERT-TEXT "hangs loose from the beam" <CO-RESUME ,CO "look">>
- <ASSERT-NOT-TEXT "chalk tube is caught in the safety net" <CO-RESUME ,CO "look">>
- <ASSERT "Looking did not move the object" <IN? ,MD-CHALK-TUBE ,WINNER>>>
+ <CO-RESUME ,CO "take strap"> <CO-RESUME ,CO "tie strap to rails">
+ <CO-RESUME ,CO "rescue tram"> <CO-RESUME ,CO "east">
+ <CO-RESUME ,CO "turn lamp"> <CO-RESUME ,CO "pull lever">
+ <CO-RESUME ,CO "south">
+ <ASSERT "The retained cradle is the room south of relay"
+         <EQUAL? ,HERE ,MD-INSPECTION-CRADLE>>
+ <CO-RESUME ,CO "pull travel handle">
+ <ASSERT-TEXT "drops toward the net" <CO-RESUME ,CO "wait">>
+ <ASSERT "The object description can follow moved cargo"
+         <IN? ,MD-CHALK-TUBE ,MD-HOIST-NET>>
+ <ASSERT-TEXT "tangled in its cap" <CO-RESUME ,CO "examine safety net">>
+ <CO-RESUME ,CO "take tube">
+ <ASSERT "Taking the described object changes the same location"
+         <IN? ,MD-CHALK-TUBE ,WINNER>>
+ <ASSERT-TEXT "Nothing is in it now" <CO-RESUME ,CO "examine safety net">>>

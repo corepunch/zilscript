@@ -17,15 +17,15 @@ h:expect("hint", "tram is hanging by a cable")
 for _, step in ipairs({
 	{ "examine crew", "yellow coats" }, { "talk to crew", "won't hold for long" }, { "ask crew about tram", "won't hold for long" },
 	{ "examine rails", "bent outward" }, { "climb rails", "long way down" }, { "take rails", "bolted" },
-	{ "examine cable", "another strand snaps" }, { "touch cable", "It is dead." }, { "listen to cable", "sings in the wind" },
-	{ "listen to passengers", "child crying" }, { "push tram", "Push it, and it falls" }, { "strike tram", "people inside" },
+	{ "examine cable", "another strand parts" }, { "touch cable", "It is dead." }, { "listen to cable", "sings in the wind" },
+	{ "listen to passengers", "child crying" }, { "push tram", "Push it and it falls" }, { "strike tram", "people inside" },
 	{ "rescue crew", "Nobody needs rescuing there." }, { "strike crew", "on your side" },
-	{ "examine river", "high and fast" }, { "swim in river", "current would take you" }, { "jump off bridge", "current would take you" },
-	{ "examine rain", "sideways" }, { "examine city", "dark from the river" }, { "examine bridge", "old steel bridge" },
-	{ "examine station", "squat concrete" }, { "examine door", "torn off its lock" }, { "close door", "will not close" },
-	{ "listen", "cable creaking" }, { "jump", "think better of it" }, { "swim", "current would take you" },
+	{ "examine river", "high and fast" }, { "swim in river", "current would drag you under" }, { "jump off bridge", "current would drag you under" },
+	{ "examine rain", "sideways" }, { "examine city", "dark from the river" }, { "examine bridge", "river is wide from here" },
+	{ "examine station", "squat concrete" }, { "examine door", "forced from inside" }, { "close door", "won't close" },
+	{ "listen", "cable creaking" }, { "jump", "think better of it" }, { "swim", "current would drag you under" },
 	{ "east", "The passengers are still hanging over the river." }, { "enter station", "The passengers are still hanging over the river." },
-	{ "north", "You can't go that way." }, { "west", "The river stairs are sealed behind the relay lock." },
+	{ "north", "You can't go that way." }, { "west", "river stair opens when the relay is safe" },
 }) do h:expect(step[1], step[2]) end
 assert(h:running(), "no scenery verb ends the story")
 h:send("take rescue strap")
@@ -37,9 +37,9 @@ h:expect("examine tram", "Nobody is inside now.")
 h:expect("talk to crew", "shut it down")
 assert(h:state().rescued, "rescue state holds after scenery interactions")
 h:expect("listen to crew", "calls the roll")
-h:expect("listen to cable", "gone quiet")
+h:expect("listen to cable", "cable is silent")
 h:expect("push tram", "Leave it for the repair crew")
-h:expect("strike tram", "No one is aboard now")
+h:expect("strike tram", "Nobody is aboard now")
 h:expect("rescue tram", "Everyone is already safe")
 h:expect("look", "empty tram still hangs")
 assert(h:state().rescued, "rescue state unchanged after post-rescue scenery")
@@ -51,8 +51,8 @@ assert(not h:state().boosted, "inspecting the kit is not using it")
 h:expect("west", "empty tram still hangs")
 h:expect("go back", "concrete hall")
 for _, step in ipairs({
-	{ "examine station", "You are inside it." }, { "examine door", "torn off its lock" }, { "examine rain", "concrete roof" },
-	{ "examine bridge", "runs west into the rain" }, { "examine drone", "red eye tracks every move" }, { "examine eye", "red eye tracks every move" },
+	{ "examine station", "You are inside. All the city's current" }, { "examine door", "forced from inside" }, { "examine rain", "concrete roof" },
+	{ "examine bridge", "damaged at the east end" }, { "examine drone", "red eye tracks every move" }, { "examine eye", "red eye tracks every move" },
 	{ "talk to drone", "RESTRICTED AREA" }, { "take drone", "distract it first" }, { "listen to drone", "rotors whine" },
 	{ "examine console", "manual bypass lever" }, { "examine lever", "manual bypass lever" }, { "take console", "bolted" },
 	{ "strike console", "The lever will do." }, { "examine kit", "It works once" }, { "take kit", "Use it where it hangs." },
@@ -79,9 +79,10 @@ h:send("east")
 h:send("turn inspection lamp")
 h:send("strike drone")
 h:send("use kit")
-h:expect("south", "call chain hangs")
-h:expect("north", "concrete hall")
+h:expect("south", "brass keeper")
+h:expect("north", "relay console lights the concrete hall")
 h:expect("west", "empty tram still hangs")
-h:expect("south", "You can't go that way.")
+h:expect("down", "handover slate hangs")
+assert(h:running(), "the retained underbridge porch is an optional route")
 
 print("ok - Blackout at Meridian world interactions")

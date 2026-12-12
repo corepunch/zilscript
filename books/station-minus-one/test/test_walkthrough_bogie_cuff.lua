@@ -7,13 +7,13 @@ local function repair(offer, recheck)
   local w = Walk.new(story)
   local e = w.env
   w:play({"west", "take puck", "east", "east", "put puck in cradle", "push stud", "take puck",
-    "east", "east", "east", "east", "north", "sw",
+    "west", "north", "east", "north", "east", "east", "sw",
     {"climb on wagon", expect = "before the wheels can find the floor"},
     {"look under wagon", expect = "strip of blue twill"},
     {"feel twill", expect = "put your wrist under the drawbar"},
     {"put puck on drawbar", expect = "bend around the toe"},
     {"search wagon", expect = "its edge comes down like a blade"},
-    "south", "east", "south", "take sling", "north", "west", "north",
+    "ne", "west", "west", "south", "take sling", "north", "east", "east", "sw",
     {"put sling on drawbar", expect = "out of the opening"}})
   local file = os.tmpname()
   local ok, err = pcall(function()
@@ -27,8 +27,8 @@ local function repair(offer, recheck)
     has(down, "across the only dry recess")
     has(down, "The free end of the leather sling lies outside the frame.")
     lacks(down, "The caught pawl")
-    w:play({{"raise drawbar", expect = "single click"}, "take strip", "take sling",
-      "south", "east", "up", "east", "north",
+    w:play({{"raise drawbar", expect = "single click"}, "take strip", "untie sling", "take sling",
+      "ne", "west", "west", "north",
       {"look", expect = "counting the teeth on a receipt"},
       {"examine Venn", expect = "her cuff somebody has cross-stitched"},
       {"show twill to Venn", expect = "I can turn this sleeve down again"}})
@@ -45,8 +45,7 @@ local function repair(offer, recheck)
         lacks(w:command("inventory"), "strip of blue twill")
       end
     end
-    w:play({"east", "up", "west", "north", "east", "ne", "south", "west",
-      "west", "west", "west", "west", "north"})
+    w:play({"south", "south", "west"})
     assert(e.HERE == e.LOWER_PLATFORM, w.output)
   end)
   os.remove(file)

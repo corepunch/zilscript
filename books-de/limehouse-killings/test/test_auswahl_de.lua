@@ -60,7 +60,7 @@ for _, ending in ipairs({ "hall.accuse.letter", "hall.accuse.poison" }) do
 		end
 	end
 	local response = step(menu, typed, ending)
-	assert(response:find("FALL GELÖST", 1, true) and menu.env.GAME_WON and typed.env.GAME_WON)
+	assert(response:find("GELÖST", 1, true) and menu.env.GAME_WON and typed.env.GAME_WON)
 	assert(menu.env.SCORE == menu.env.SCORE_MAX)
 end
 

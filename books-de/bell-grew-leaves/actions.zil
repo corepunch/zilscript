@@ -102,19 +102,19 @@
         <COND (<IN? ,WICK ,BELL> <TELL " Ein Docht hängt an einer Wurzel.">)>
         <COND (,LEAF-GROWN <TELL " Ein blasses Blatt hält sich noch am Rand.">)>
         <COND (<FSET? ,SHUTTER ,OPENBIT> <TELL " Ein Luftzug bewegt die Wurzeln.">)>
-        <TELL " Ein niedriger Durchgang führt im Osten ins Schilflager. Der Quellweg steigt nach Norden an." CR>
+        <TELL " Ein niedriger Durchgang führt im Osten ins Schilflager. Der Quellweg steigt nach Norden an; die Aschenbackstube liegt im Westen." CR>
         <TELL "Asche treibt vom unteren Tor herauf. Über dir fangen blasse Blätter auf dem Dach das Licht ein." CR>)>>
 <ROUTINE STORE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "Die Schilfbündel duften wie ein Feld im August. Über einem Regal hängt eine bemalte Signaltafel.">
         <TELL " Im Westen geht es zurück zum Hof." CR>
-        <TELL "Unten liegt der Lagerfuß." CR>)>>
+        <TELL "Unten liegt der Lagerfuß, oben die Übungsschiene und im Süden der Klopfbogen." CR>)>>
 <ROUTINE SPRING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "Neben einer Einweichschale ragt ein Drehauslauf aus dem moosigen Fels.">
         <COND (,FLOWING <TELL " Wasser zittert in der Schale.">)
               (T <TELL " Die Schale ist trocken.">)>
-        <TELL " Der Hof liegt im Süden; Steinstufen führen nach Osten zum Laden." CR>
+        <TELL " Der Hof liegt im Süden, ein grünes Fliesenbrett im Westen; Steinstufen führen nach Osten zum Laden." CR>
         <TELL "Vom Weg hinauf zur Wärmhütte klingt Wasser herüber." CR>)>>
 <ROUTINE LANDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
@@ -570,7 +570,10 @@
                <TELL CR "Plopp. Das rotbraune Blatt zuckt einmal und bleibt still auf dem weißen Faden liegen." CR> <RTRUE>)
               (<EQUAL? ,HERE ,BL-KNITTER-STEP>
                <TELL CR "Die weiße Schnur zuckt. Etwas Leichtes ist oben im Netz gelandet." CR> <RTRUE>)>)
-       (T <REMOVE ,BL-RUSSET-LEAF>)>
+       (T
+        <MOVE ,BL-RUSSET-LEAF ,BL-KNITTER-STEP>
+        <COND (<EQUAL? ,HERE ,BL-KNITTER-STEP>
+               <TELL CR "Das rotbraune Blatt landet zwischen den Schnüren zu deinen Füßen. Du kannst es aufheben und es noch einmal versuchen." CR> <RTRUE>)>)>
  <RFALSE>>
 
 <ROUTINE BL-LAUNCH-BOARD-F ()

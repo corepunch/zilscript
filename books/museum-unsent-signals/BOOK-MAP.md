@@ -33,12 +33,11 @@ gate. See [walkthrough.txt](walkthrough.txt) for the 12-command example.
 | Admissions up, `MS-REGISTER-LANDING` | Compare a dummy return tone in the registry. A practice lead never carries a real destination. |
 | Dead Letters east, `MS-ACCESSION-WALK` | Mask a public listing in the conservation stores while leaving the slip physically present. |
 | Quiet Hall north, `MS-DOME-FOOT` | Demonstrate that the public feed is isolated rather than assume a broken speaker. |
-| Dead Letters north, `MS-WORKERS-GATE` | Fit a hand prism to read training marks; this does not decode the spool. |
-| Admissions south, `MS-NIGHT-ENTRANCE` | Set an arrival time but leave the blank timetable cell blank. |
-| Quiet Hall west, `MS-NIGHT-STAIR` | Dim the final-watch lamp to rehearse a quiet closing, or open it again and light the stairs. |
-| Accession Walk north | Mira Dace shows how a returned case can be accounted for without putting its borrower on display; remove the case and verify the public status reverses. |
-| Quiet Hall stair / Cork Corridor | Run the cylinder along the transfer rails to either real catch, and roll it on the pattern bed. Mira explains why the stairs have a quiet gap, not who spoke on the recording. |
-| Receiving table / Quiet Hall bench | Show the old spool to Mira. She recognizes the fold, not the speaker, and tells of sitting with her sister. Try the same bench again; the change is in how you sit and listen. |
+| Admissions up, `MS-REGISTER-LANDING` | Read the register rack divider and continue south to the practice lead. |
+| Lead Locker / Circuit Bay / Tone Fold | Fit the practice lead into the return socket and hear the verification bell confirm a reply without copying a message. Clerk's Balcony then opens the Grey Stairs. |
+| Quiet Hall north, `MS-TEST-GALLERY` | Press the isolation stud to demonstrate a quiet test; Far Dais then opens Sky Court. |
+| Dead Letters east, `MS-ACCESSION-WALK` | Read the transfer wrapper and continue north to Receiving Table and the public return label. |
+| Receiving Table / Quiet Hall bench | Show the old spool to Mira. She recognizes the fold, not the speaker, and tells of sitting with her sister. Try the same bench again; the change is in how you sit and listen. |
 
 ## State and boundaries
 
@@ -48,9 +47,6 @@ gate. See [walkthrough.txt](walkthrough.txt) for the 12-command example.
   disarms the keys without erasing knowledge.
 - The ending handlers set `MUSEUM-END`; `MS-DISTRICT-CODA` can acknowledge
   optional work but must not change the choice or transmit source audio.
-- `MS-LOAN-IN-CUSTODY?` derives the case return from physical placement.
-  `I-MS-TRANSFER-RUN` moves `MS-RUN-CYLINDER`, not `MESSAGE-SPOOL`, and
-  resolves even if the player is elsewhere. Both catches permit recovery.
 - `MS-MIRA-BENCH` records the bench conversation; it neither identifies
   the originator nor grants booth permission. Keep visitors, training
   equipment and private recordings distinct.
@@ -77,8 +73,8 @@ in their own material, not reveal more content from the private spool.
   [reader](test/test_walkthrough_reader.lua) and [companion](test/test_walkthrough_companion.lua):
   verify unauditioned and unloaded requests, and both original outcomes.
 - [Districts](test/test_walkthrough_districts.lua),
-  [loan custody](test/test_walkthrough_loan_custody.lua),
-  [Mira and the bench](test/test_walkthrough_mira_bench.lua) and
-  [transfer run](test/test_walkthrough_transfer_run.lua): wrong prop, reversal,
-  returning to earlier rooms, and offstage recovery. After layout changes,
+  [custody record](test/test_walkthrough_loan_custody.lua), and
+  [Mira and the bench](test/test_walkthrough_mira_bench.lua): reciprocal routes,
+  the two gated training loops, and the distinctions among the returned label,
+  the recorded loan, and the personal fold. After layout changes,
   test raw checkpoint rejection separately from replaying old commands.

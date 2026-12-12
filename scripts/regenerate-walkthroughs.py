@@ -32,10 +32,6 @@ OPTIONAL_SCENES = {
         ["east", "east", "look under floor grate", "walk across floor grate",
          "east", "listen", "turn wire clamp"],
         "Whoever answered waited for you to stop."),
-    "blackwood-horror": ("The sound behind the bell",
-        ["south", "east", "east", "pull canvas hood", "south", "south",
-         "listen", "put canvas hood on boundary bell", "listen"],
-        "three small knocks"),
 }
 
 # Editorial cuts of existing native playtests, not alternative scripted routes.
@@ -45,27 +41,13 @@ PLAYTEST_EXCERPTS = {
         ("Read the word from the quay", "quay_tally", "close hooks", "read sight slit"),
     ),
 
-    "blackwood-horror": (
-        ("Quieten the partition, then listen", "visiting_passage", "put clog in partition", "listen"),
-    ),
-    "last-door-of-battleworld": (
-        ("The parcel shelf from above", "parcel_shelf", "open hatch", "take weight"),
-    ),
-    "limehouse-killings": (
-        ("Let Nell speak out of sight", "crescent", "lower canvas blind", "show sealed statement to nell"),
-    ),
-    "silent-vector": (
-        ("Cross the ward pressure cut", "pressure_cut", "turn bypass", "touch diaphragm"),
-    ),
-    "the-midnight-ledger": (
-        ("What fits through a witness slot", "witness_passage", "look through slot", "read draft"),
-    ),
     "wondertown": (
         ("A porter and two bench heights", "porter_bench", "show reel to purl", "take reel"),
     ),
 
     "blackout-at-meridian": (
-        ("A cot over the tool hatch", "underbridge", "look under cot", "get off cot"),
+        ("Clear the cot hatch and open the dry route", "underbridge",
+         "examine equipment hatch", "turn square stem"),
     ),
     "pocket-weather": (
         ("Give Curl room to choose", "curl_garden", "look under packet roof", "examine woodlouse"),
@@ -73,10 +55,7 @@ PLAYTEST_EXCERPTS = {
     ),
     "station-minus-one": (
         ("A ticket at the window", "shared_pane", "show puck to Nella", "ask Nella about goodbye"),
-        ("Say it through the sash", "shared_pane", "open low sash", "listen to buckle"),
-    ),
-    "last-broadcast": (
-        ("Whose name travels with the parcel?", "relief", "ask bess about relief", "read embroidered strip"),
+        ("Say it through the sash", "shared_pane", "open low sash", "tell Nella about goodbye"),
     ),
     "bell-grew-leaves": (
         ("Somebody else’s first try", "crooked_leaf", "knock on signal tile", "look under signal tile"),
@@ -173,7 +152,7 @@ def title_count(directory):
         return PROTOTYPES[directory.name][0]
 
 
-def generate(lua, directory, measured):
+def generate(lua, directory):
     d = ROOT / directory
     proto = directory.parts[0] == "prototypes"
     with tempfile.TemporaryDirectory(prefix="zil-walkthrough-") as tempdir:
@@ -216,10 +195,7 @@ def generate(lua, directory, measured):
 
     room_samples = atlas(core + observations)
     if not proto:
-        expected, objects, multi = measured[directory.name]
-        if len(room_samples) != expected:
-            raise RuntimeError(f"{directory}: captured {len(room_samples)} rooms, expected {expected}")
-        size = f"{expected} playable rooms; {objects} objects exercised through the parser ({multi} with two or more verbs)."
+        size = f"{len(room_samples)} playable rooms."
     else:
         size = f"{len(room_samples)} playable rooms. No dice or character statistics."
     heading = title_count(directory)
@@ -270,14 +246,8 @@ def main():
     if args.slugs:
         directories = [x for x in directories if x.name in args.slugs]
     assert directories, "no matching game"
-    data = {}
-    report = ROOT / "docs/ADVENTURE-CATALOG-QA.md"
-    if any(d.parts[0] == "books" for d in directories):
-        for slug, rooms, objects, multi in re.findall(r"^\| `([a-z0-9-]+)` \| (\d+)/\d+ \| (\d+) \| (\d+) \|",
-                                                       report.read_text(encoding="utf-8"), re.M):
-            data[slug] = tuple(map(int, (rooms, objects, multi)))
     with ThreadPoolExecutor(max_workers=4) as jobs:
-        for directory, n, samples in jobs.map(lambda x: generate(args.lua, x, data), directories):
+        for directory, n, samples in jobs.map(lambda x: generate(args.lua, x), directories):
             print(f"{directory}/walkthrough.txt: {n} commands to an ending, {samples} room samples", flush=True)
 
 

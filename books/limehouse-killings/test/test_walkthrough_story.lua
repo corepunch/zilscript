@@ -6,6 +6,7 @@ local walk = Walk.new("books.limehouse-killings.limehouse-killings", 97)
 local env = walk.env
 
 walk:play({
+	"south", { "examine striped lantern", expect = "mark on its mounting" }, "north",
 	{ "read creased telegram", expect = "name of the person it concerned" },
 	"north",
 	{ "open study door", expect = "need the study key" },

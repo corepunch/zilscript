@@ -7,8 +7,6 @@ end
 w:play({{"show spool to wooden table", expect = "nobody there"}})
 assert(not e.MS_MIRA_BENCH)
 holding()
-w:play({"east", "take case", "west", {"show loan case to Mira", expect = "get one table empty"}})
-assert(not e.MS_MIRA_BENCH and e.INQ(e.MS_LOAN_CASE, e.WINNER))
 w:play({{"examine Mira", expect = "scraper stops"}, {"show wooden spool to conservator", expect = "I only know the fold"}})
 assert(e.MS_MIRA_BENCH)
 holding()

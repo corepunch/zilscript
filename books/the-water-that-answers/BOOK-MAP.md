@@ -23,7 +23,7 @@ A station abandoned nineteen years ago asks for Gate Four to be opened. Preserve
 | Outside Witness Network | Up from `PUMP-LANDING` to `WT-SIGNAL-SHELTER`. Working and surviving human witnesses are part of the story, not replacements for the tape. |
 | The Old Public Line | The billing-room district and the bypass stair connect the paper record to the old circuit. The lead plate states the three checks for the return vane; the vane sends the warning toward the shelter rather than forwarding the voice. |
 
-**Quay tally (optional).** Boat Office, Boathouse, and Dispatch Alcove all lead into this seven-room loop. The board is legible from the quay only while mounted; the slit gives sight, not reach. Risa moves between Quay Turn and Cup Step according to the visible face.
+**Quay witness (optional).** The compact route reaches Tally Porch from Return Vane and Quay Turn. The dry rope is left loose for the next person; the Dispatch Alcove and Quay Turn connect the witness to the signal shelter.
 
 ## State and boundaries
 
@@ -32,7 +32,7 @@ A station abandoned nineteen years ago asks for Gate Four to be opened. Preserve
 - `WT-MAP-COPY` and `WT-SIGNED` are independent proofs. The physical name patch from the washdown rack is needed for the latter, rather than merely hearing a name. In the current phone epilogue the redirected-return clause takes precedence over the survey clause; the signed name may appear alongside either.
 - Doctor, reporter and mechanic are still available at the case file before any investigation. They share the base clue and physical routes but interpret optional corroboration differently. Composure affects reactions and advice, not whether the telephone accepts the work order.
 
-- The real board must be on `WT-TALLY-HOOKS` with `WT-BOARD-ASHORE` true for its optional note. `WT-TALLY-BOARD-F`, `WT-QUAY-SLIT-F` and `WT-UPDATE-QUAY` keep orientation, visibility and position consistent. This never sets `HAVE-MARKER`, `WT-PROVEN`, `WT-DIVERTED` or `WT-SIGNED`. Test the [native scope](test/test-object-quay-tally.zil) and [report route](test/test_walkthrough_quay_tally.lua).
+- The Tally Porch rope is a separate witness detail. It does not set `HAVE-MARKER`, `WT-PROVEN`, `WT-DIVERTED` or `WT-SIGNED`; the retained return vane and lead plate preserve the optional redirect instructions.
 
 ## Where to edit
 
@@ -44,4 +44,4 @@ A station abandoned nineteen years ago asks for Gate Four to be opened. Preserve
 Prefer one observation a player can verify and a local physical action with a distinct response. Feed optional findings into existing report clauses rather than adding a second ending control. [EXPANSION.md](EXPANSION.md) describes the earlier implementation and reference games; use [walkthrough.txt](walkthrough.txt) for routes and room samples.
 
 - `test/test_walkthrough_investigation.lua`: host and parser starts, profile interpretation, deterministic check and retry boundaries, and short endings on failed and successful investigation.
-- `test/test_walkthrough_expansion.lua` with `test/expansion_data.lua`: visits and backtracks the complete extension, exercises the fixtures, and checks object recovery, raw save/restore, named evidence and the redirected-warning epilogue. Recheck the short ending whenever an optional district gains a new payoff.
+- `test/test_walkthrough_expansion.lua`: reaches, examines, and backtracks all 19 retained rooms and checks the vane and lead-plate clue. `test/test_walkthrough_quay_tally.lua` verifies the dry-rope witness and its separate report state.

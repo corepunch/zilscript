@@ -67,8 +67,9 @@
 <ROOM MAILBOX-CORNER
       (IN ROOMS)
       (DESC "Mailbox Corner")
-      (LDESC "Fox prints turn back toward Clock Square west of this quiet corner. Meltwater runs down to the sorting place. A shop door north bears a paw beside its latch.")
+      (LDESC "Fox prints turn back toward Clock Square west of this quiet corner. Meltwater runs down to the sorting place. A shop door north bears a paw beside its latch; the porter's bench is east.")
       (WEST TO CLOCK-SQUARE)
+      (EAST TO WT-PORTER-BENCH)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL MOON TOWN TOPIC-FOX TOPIC-TOLLIVER FOOTPRINTS CLOCK-TOWER)
       (DOWN TO WT-WARM-POST-STEP)>
@@ -930,6 +931,7 @@
 
 <ROOM WT-PORTER-BENCH (IN ROOMS) (DESC "Porter's Bench") (FLAGS RLANDBIT ONBIT)
  (ACTION WT-PORTER-BENCH-F)
+ (WEST TO MAILBOX-CORNER)
  (EAST PER WT-BENCH-TO-REST)>
 
 ; === WRENFOLD NIGHT ROUNDS ===
@@ -1022,7 +1024,7 @@
 
 <OBJECT WT-PURL (IN WT-PORTER-BENCH) (DESC "Purl the paper hare")
  (SYNONYM PURL HARE RABBIT PORTER) (ADJECTIVE PAPER)
- (FLAGS ACTORBIT) (DESCFCN WT-PURL-DESC) (INTERACTIONS "SHOW:WT-BRASS-REEL;GIVE:WT-BRASS-REEL") (ACTION WT-PURL-F)>
+ (FLAGS ACTORBIT) (DESCFCN WT-PURL-DESC) (ACTION WT-PURL-F)>
 
 <OBJECT WT-COAT-PEG (IN WT-GROUND-REST) (DESC "short coat peg")
  (SYNONYM PEG HOOK) (ADJECTIVE SHORT COAT) (FLAGS NDESCBIT) (ACTION WT-COAT-PEG-F)>

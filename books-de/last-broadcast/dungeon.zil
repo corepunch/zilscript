@@ -34,8 +34,6 @@
          "Hauptinspektor"
          "Letzter Sender">>
 
-<OBJECT LB-RELIEF-TOPIC (IN LOCAL-GLOBALS) (DESC "Hilfspakete")
- (SYNONYM RELIEF PARCELS AID) (FLAGS NDESCBIT)>
 <OBJECT LB-HATCH (IN LOCAL-GLOBALS) (DESC "Wartungsluke") (SYNONYM HATCH TRAPDOOR SPINDLE BOLT SMEAR LUKE WARTUNGSLUKE) (ADJECTIVE SERVICE SQUARE FLUSH OPEN OFFICE IRON) (FLAGS NDESCBIT DOORBIT) (INTERACTIONS "USE-WITH:LB-SPANNER,LB-STYLUS;OPEN:LB-SPANNER;UNLOCK:LB-SPANNER") (ACTION LB-HATCH-F)>
 <OBJECT LB-TEA-TOPIC (IN LOCAL-GLOBALS) (DESC "Tee")
  (SYNONYM TEA DRINK) (ADJECTIVE COLD) (FLAGS NDESCBIT)>
@@ -60,13 +58,9 @@
  (SYNONYM LAMP LAMPS LIGHT LIGHTS MARKER DACHLEUCHTE) (ADJECTIVE ROOF MARKER)
  (FLAGS NDESCBIT)>
 
-<OBJECT LB-RELIEF-GRILLE (IN LOCAL-GLOBALS) (DESC "Eisengitter")
- (SYNONYM GRILLE GRILL BARS APERTURE) (ADJECTIVE IRON NARROW)
- (FLAGS NDESCBIT) (ACTION LB-RELIEF-GRILLE-F)>
-
 <ROOM LB-LANDING (IN ROOMS) (DESC "Anleger von Saint Bride")
-	(LDESC "Regen peitscht über den Anleger und an einer salzverkrusteten Stationsuhr vorbei. In der Stationstür im Norden schwingt ein Licht. Kein Postboot wird kommen.")
-	(NORTH TO LB-HALL) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
+	(LDESC "Regen peitscht über den Anleger und an einer salzverkrusteten Stationsuhr vorbei. In der Stationstür im Norden schwingt ein Licht. Kein Postboot wird kommen. Stufen führen hinunter zur Rinnenkante.")
+	(NORTH TO LB-HALL) (DOWN TO LB-RUNNEL-LIP) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-HALL (IN ROOMS) (DESC "Eingangshalle")
 	(LDESC "Nasse Mäntel tropfen unter der Ankündigungstafel. Vanes Büro liegt im Norden, das Studio im Osten und die Küche im Westen. Eine Treppe führt hinauf zu den Schlafräumen; im Süden liegt der Anleger.")
 	(NORTH TO LB-OFFICE) (EAST TO LB-STUDIO) (WEST TO LB-KITCHEN) (UP TO LB-BUNKROOM) (SOUTH TO LB-LANDING) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
@@ -95,10 +89,10 @@
 	(EAST TO LB-HALL) (WEST TO LB-TELEGRAPH) (GLOBAL LB-VANE LB-BROADCAST LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-TELEGRAPH (IN ROOMS) (DESC "Telegraphenraum")
 	(LDESC "Der Messingklopfer klickt zwischen Glasbatterien. Tomas Vale beugt sich über den Telegrafenschlüssel. Eine Eisentreppe führt durch eine Luke zum Dach. Die Küche liegt im Osten.")
-	(EAST TO LB-KITCHEN) (UP TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST LB-RELIEF-TOPIC) (FLAGS RLANDBIT ONBIT)>
+	(EAST TO LB-KITCHEN) (UP TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-PLATFORM (IN ROOMS) (DESC "Antennenplattform")
-	(LDESC "Der Sturm singt in den Antennendrähten. Eine grüne Signallampe leuchtet auf dem nassen Eisen. Die Eisentreppe führt hinunter in den Telegrafenraum. Ein überdachter Gang verbindet die Plattform im Osten mit dem Schlafraum.")
-	(DOWN TO LB-TELEGRAPH) (EAST TO LB-BUNKROOM) (GLOBAL LB-COVERED-WALK) (FLAGS RLANDBIT ONBIT)>
+	(LDESC "Der Sturm singt in den Antennendrähten. Eine grüne Signallampe leuchtet auf dem nassen Eisen. Die Eisentreppe führt hinunter in den Telegrafenraum. Ein überdachter Gang verbindet die Plattform im Osten mit dem Schlafraum; die Wachnische liegt im Norden.")
+	(DOWN TO LB-TELEGRAPH) (EAST TO LB-BUNKROOM) (NORTH TO LB-WATCH-RECESS) (GLOBAL LB-COVERED-WALK) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-BUNKROOM (IN ROOMS) (DESC "Schlafraum")
 	(LDESC "Regen trommelt über vier Eisenkojen. Ada Mercer sitzt unter dem Wartungsplan. Eine Treppe führt hinunter in die Halle, ein überdachter Gang im Westen zur Antennenplattform und im Norden liegt die Beweisnische.")
 	(DOWN TO LB-HALL) (WEST TO LB-PLATFORM) (NORTH TO LX-SPINE) (GLOBAL LB-VANE LB-BROADCAST LB-COVERED-WALK LB-DOORS) (FLAGS RLANDBIT ONBIT)>
@@ -108,17 +102,19 @@
  (SOUTH TO LB-BUNKROOM)>
 
 <ROOM LB-WATCH-RECESS (IN ROOMS) (DESC "Wachnische") (FLAGS RLANDBIT ONBIT)
+	(LDESC "Eine schmale Dachnische blickt auf die Antenne. Die Plattform liegt im Süden, der Lichtmesssteg im Osten.")
  (ACTION LB-WATCH-RECESS-F)
+	(SOUTH TO LB-PLATFORM)
  (EAST TO LB-GAUGE-WALK)
  (GLOBAL LB-MARKER-TOPIC)>
 <ROOM LB-GAUGE-WALK (IN ROOMS) (DESC "Lichtmesssteg") (FLAGS RLANDBIT ONBIT)
  (LDESC "Die Wand ist hier mit Kreide in Quadrate geteilt. Einer dünnen Lichtmessblende fehlt ein Quadrat; der graue Himmel dahinter zeigt, dass es absichtlich ausgeschnitten wurde. Im Westen liegt die Wachnische.")
  (WEST TO LB-WATCH-RECESS)>
 <ROOM LB-RUNNEL-LIP (IN ROOMS) (DESC "Rinnenkante") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-RUNNEL-LIP-F)>
+ (UP TO LB-LANDING) (EAST TO LB-STRAINER-LANDING) (ACTION LB-RUNNEL-LIP-F)>
 <ROOM LB-STRAINER-LANDING (IN ROOMS) (DESC "Siebtreppe") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Wasser geht unter dem Pflaster durch ein gelenkiges Eisensieb. Die Zwischenräume zwischen den Stäben sind schmal genug, um ein Brett zu stoppen, ohne den Strom zu stoppen. Ein Gegengewicht hängt locker. Der Netzbogen liegt im Südosten.")
- (SE TO LB-NET-ARCH)>
+ (LDESC "Das Wasser geht unter dem Pflaster durch ein gelenkiges Eisensieb. Die Zwischenräume zwischen den Stäben sind schmal genug, um ein Brett zu stoppen, ohne den Strom zu stoppen. Ein Gegengewicht hängt locker. Die Rinnenkante liegt im Westen, der Netzbogen im Südosten.")
+ (WEST TO LB-RUNNEL-LIP) (SE TO LB-NET-ARCH)>
 <ROOM LB-NET-ARCH (IN ROOMS) (DESC "Netzbogen") (FLAGS RLANDBIT ONBIT)
  (LDESC "Eine Rollwade wurde mit einem Seemannsknoten an die Unterseite des Bogens gebunden. Von hier aus kann man über das Wasser gelangen, ohne die Kreuzung zu benutzen. Die Siebtreppe liegt im Nordwesten.")
  (NW TO LB-STRAINER-LANDING)>

@@ -60,11 +60,7 @@
  <COND (<VERB? EXAMINE> <TELL "Eine Bleiskala mit handgeschnittenen Kerben. An jeder Kerbe ist der Draht beiseitegebürstet, außer an der Marke für 9:20 Uhr." CR>)
        (<VERB? READ> <TELL "Der Wachmann maß um 9:20 Uhr einen Wasserstand von zwei Fuß über normal. Mit einem gewöhnlichen Lotsenboot hätte zu dieser Zeit niemand den Sender erreichen können." CR>)>>
 
-<ROUTINE LX-BOATHOOK-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Schaft liegt mit dem dünnen Ende zur Helling, damit er jemandem unten gereicht werden kann." CR>)
-       (<VERB? RUB> <TELL "Der Teer verwischt, aber die frische Verschnürung bleibt sauber. Der Haken hat heute Abend niemanden an Bord gezogen." CR>)
-       (<VERB? TAKE MOVE>
-        <TELL "Der Bootshaken ist an zwei Stellen an der Ablage festgebunden. Er lässt sich über die Helling schwenken, aber nicht mitnehmen." CR>)>>
+
 
 <ROUTINE LX-BOATHOOK-RACK-F ()
  <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
@@ -310,7 +306,6 @@
 		(<HERE? LB-CONTROL>
 		<TELL "Die Racks geben ein dünnes elektrisches Brummen ab. Nichts kommt vom Grammophonlautsprecher." CR>)
 		(<HERE? LB-OFFICE LB-PASSAGE> <LB-HATCH-AUDIO>)
-		(<HERE? LB-RECEIVER-HOOD> <LB-PROOF-LISTEN>)
 		(<HERE? LB-GENERATOR>
 		<TELL "Der Diesel prallt stetig, ein loser Kragen am Kabelkanal klappert, während der Regler die Last aufnimmt. Der Schall läuft entlang des Kanals nach Norden." CR>)
 		(T <TELL "Man hält einen Moment still. Nichts erhebt sich über die gewöhnlichen Geräusche der Station." CR>)>
@@ -940,7 +935,6 @@
 				<COND (,LB-TOMAS-CLEARED <TELL "„Der Buchmacher weiß es. Sie wissen es. Vane wusste es. Seltsamerweise ist der Dritte nicht mehr das Schlimmste daran. Ich werde die Insel verlassen und einem gewöhnlichen Schläger eine gewöhnliche Summe schulden." CR>)
 					(T <TELL "„Das Festland kann meine Zeiten überprüfen. Bitte lesen Sie selbst die Quittung. Ich würde lieber des Mordes verdächtigt werden, als die Nachricht auf der anderen Seite zu diskutieren.“ Er hält inne. „Das klang jetzt nicht gut.“" CR>)>)
 				(<EQUAL? ,PRSI ,LB-BROADCAST> <TELL "„Ich hörte Ada ab 9:17 Uhr. Von 9:16 bis 9:22 beantwortete ich die Prüfgruppen an diesem Telegrafen. Eine Aufzeichnung kann nicht wissen, welche Zahlen das Festland als nächstes wählen wird." CR>)
-				(<EQUAL? ,PRSI ,LB-RELIEF-TOPIC> <LB-TOMAS-RELIEF>)
 				(<EQUAL? ,PRSI ,LB-VANE> <TELL "\"Er kaufte meine Spielschulden. Dann belastete er mich jeden Zahltag für den Gefallen. Ich wollte gehen und nicht ein Mörder werden, der ständig hier wohnt.\"" CR>)
 				(T <TELL "\"Fragen Sie nach dem Empfang, der Sendung oder Vane. Ich habe kein Talent, unschuldig auszusehen. Der Telegraph ist besser darin.\"" CR>)> <RTRUE>)
 		(<VERB? SHOW GIVE> <LB-SHOW>)
@@ -1371,131 +1365,15 @@
   <CHOICE "last-broadcast.main.reconstruct" "Den Fall rekonstruieren" "rekonstruiere fallbuch" ,CHOICE-INTERACT 90>)>
 >
 
-<ROUTINE LB-RETURN-CHOICES ()
- <COND
- (<EQUAL? ,HERE ,LB-DRIP-STAIR>
-  <CHOICE "last-broadcast.return.board" "Die Arbeitstafel lesen" "lies arbeitstafel" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.return.eave" "Zum Dachvorsprung gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.return.bench" "Zum Rückleitungsprüfstand gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-RETURN-BENCH>
-  <CHOICE "last-broadcast.return.pike" "Pike nach der Kurbel fragen" "frage pike nach kurbel" ,CHOICE-INTERACT 70>
-  <CHOICE "last-broadcast.return.crank" "Die Federkurbel aufziehen" "drehe kurbel" ,CHOICE-INTERACT 70>
-  <CHOICE "last-broadcast.return.stair" "Zur Tropftreppe gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.return.cupboard" "Zum Trennschrank gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.return.receiver" "Zur Empfängernische gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-CUTOUT-CUPBOARD>
-  <CHOICE "last-broadcast.return.inspect" "Den Trennhebel untersuchen" "untersuche trennhebel" ,CHOICE-INVESTIGATE 70>
-  <COND (,LB-RETURN-COUPLED <CHOICE "last-broadcast.return.open" "Den Trennhebel öffnen" "öffne trennhebel" ,CHOICE-INTERACT 70>)
-        (T <CHOICE "last-broadcast.return.close" "Den Trennhebel schließen" "schließe trennhebel" ,CHOICE-INTERACT 70>)>
-  <CHOICE "last-broadcast.return.bench2" "Zum Rückleitungsprüfstand gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.return.receiver2" "Zur Empfängernische gehen" "südosten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-RECEIVER-HOOD>
-  <CHOICE "last-broadcast.return.bells" "Die Prüfglocken anhören" "höre prüfglocken" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.return.strip" "Den Papierstreifen lesen" "lies papierstreifen" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.return.wait" "Auf den Prüfschlag warten" "warte" ,CHOICE-INTERACT 60>
-  <CHOICE "last-broadcast.return.bench3" "Zum Rückleitungsprüfstand gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.return.cupboard2" "Zum Trennschrank gehen" "nordwesten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>
->
 
-<ROUTINE LB-WATCH-CHOICES ()
- <COND
- (<EQUAL? ,HERE ,LB-LOW-SIGHT>
-  <CHOICE "last-broadcast.watch.slot" "Durch den Sichtschlitz schauen" "untersuche sichtschlitz" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.watch.wind" "Zum Windschutz gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.recess" "Zur Wachnische gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.drain" "Zum Ablaufsteg gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-WATCH-RECESS>
-  <CHOICE "last-broadcast.watch.sheet" "Das Wachblatt lesen" "lies wachblatt" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.watch.fen" "Mabel nach der Dachleuchte fragen" "frage mabel nach dachleuchte" ,CHOICE-INTERACT 70>
-  <CHOICE "last-broadcast.watch.low" "Zum unteren Ausguck gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.gauge" "Zum Lichtmesssteg gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.high" "Zum oberen Ausguck gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-SCUPPER-STAGE>
-  <CHOICE "last-broadcast.watch.drain.inspect" "Das Ablaufrad untersuchen" "untersuche ablaufrad" ,CHOICE-INVESTIGATE 70>
-  <COND (<FSET? ,LB-SCUPPER ,OPENBIT> <CHOICE "last-broadcast.watch.drain.close" "Den Ablauf schließen" "schließe ablaufrad" ,CHOICE-INTERACT 70>)
-        (T <CHOICE "last-broadcast.watch.drain.open" "Den Ablauf öffnen" "öffne ablaufrad" ,CHOICE-INTERACT 70>)>
-  <CHOICE "last-broadcast.watch.drain.low" "Zum unteren Ausguck gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.drain.high" "Zum oberen Ausguck gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-HIGH-SIGHT>
-  <CHOICE "last-broadcast.watch.frame" "Durch den Visierrahmen schauen" "untersuche visierrahmen" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.watch.high.drain" "Zum Ablaufsteg gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.high.recess" "Zur Wachnische gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.high.loft" "Zum Lampenboden gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-MARKER-LOFT>
-  <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT> <CHOICE "last-broadcast.watch.hood.close" "Die Lampenhaube schließen" "schließe lampenhaube" ,CHOICE-INTERACT 70>)
-        (T <CHOICE "last-broadcast.watch.hood.open" "Die Lampenhaube öffnen" "öffne lampenhaube" ,CHOICE-INTERACT 70>)>
-  <CHOICE "last-broadcast.watch.loft.high" "Zum oberen Ausguck gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.loft.gauge" "Zum Lichtmesssteg gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-GAUGE-WALK>
-  <CHOICE "last-broadcast.watch.gauge.inspect" "Die Lichtmessblende untersuchen" "untersuche lichtmessblende" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.watch.gauge.recess" "Zur Wachnische gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.gauge.loft" "Zum Lampenboden gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.watch.gauge.anchor" "Zum Antennenanker gehen" "südwesten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>
->
 
-<ROUTINE LB-COAT-CHOICES ()
- <COND
- (<EQUAL? ,HERE ,LB-OIL-STEPS>
-  <CHOICE "last-broadcast.coat.roster" "Die Ausrüstungsliste lesen" "lies ausrüstungsliste" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.coat.hook" "Zur Bootshakenablage gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.porch" "Zum Garderobenvorraum gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.seam" "Zur Flickstube gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-PEG-PORCH>
-  <CHOICE "last-broadcast.coat.peg" "Den Messinghaken untersuchen" "untersuche messinghaken" ,CHOICE-INVESTIGATE 70>
-  <COND (<IN? ,LB-OILSKIN ,LB-PEG-PORCH> <CHOICE "last-broadcast.coat.take" "Das Ölzeug nehmen" "nimm ölzeug" ,CHOICE-INTERACT 70>)>
-  <CHOICE "last-broadcast.coat.steps" "Zu den Ölzeugstufen gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.salt" "Zum Salzraum gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-SALT-STORE>
-  <COND (<IN? ,LB-SALT-BRUSH ,LB-SALT-STORE> <CHOICE "last-broadcast.coat.brush.take" "Die Rosshaarbürste nehmen" "nimm bürste" ,CHOICE-INTERACT 70>)>
-  <COND (<AND <HELD? ,LB-SALT-BRUSH> <HELD? ,LB-OILSKIN> <NOT ,LB-COAT-BRUSHED>> <CHOICE "last-broadcast.coat.brush" "Das Salz aus dem Ölzeug bürsten" "benutze bürste auf ölzeug" ,CHOICE-INTERACT 70>)>
-  <CHOICE "last-broadcast.coat.salt.porch" "Zum Garderobenvorraum gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.salt.seam" "Zur Flickstube gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.salt.storm" "Zur Sturmbank gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-SEAM-ROOM>
-  <CHOICE "last-broadcast.coat.block" "Den Nahtblock untersuchen" "untersuche nahtblock" ,CHOICE-INVESTIGATE 70>
-  <COND (<AND <IN? ,LB-ELLEN ,LB-SEAM-ROOM> <HELD? ,LB-OILSKIN>>
-   <CHOICE "last-broadcast.coat.show.ellen" "Ellen das Ölzeug zeigen" "zeige ölzeug zu ellen" ,CHOICE-INTERACT 65>
-   <CHOICE "last-broadcast.coat.give.ellen" "Ellen das Ölzeug geben" "gib ölzeug zu ellen" ,CHOICE-INTERACT 70>)>
-  <COND (,LB-COAT-PENDING <CHOICE "last-broadcast.coat.wait" "Auf die Reparatur warten" "warte" ,CHOICE-INTERACT 60>)>
-  <CHOICE "last-broadcast.coat.seam.steps" "Zu den Ölzeugstufen gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.seam.salt" "Zum Salzraum gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.issue" "Zur Kleiderausgabe gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-ISSUE-LANDING>
-  <CHOICE "last-broadcast.coat.rack" "Das Ausgabegestell untersuchen" "untersuche ausgabegestell" ,CHOICE-INVESTIGATE 70>
-  <COND (<IN? ,LB-OILSKIN ,LB-ISSUE-RACK> <CHOICE "last-broadcast.coat.rack.take" "Das Ölzeug vom Gestell nehmen" "nimm ölzeug" ,CHOICE-INTERACT 70>)>
-  <COND (<HELD? ,LB-OILSKIN>
-   <CHOICE "last-broadcast.coat.show.noll" "Noll das Ölzeug zeigen" "zeige ölzeug zu noll" ,CHOICE-INTERACT 65>
-   <CHOICE "last-broadcast.coat.give.noll" "Noll das Ölzeug geben" "gib ölzeug zu noll" ,CHOICE-INTERACT 70>)>
-  <CHOICE "last-broadcast.coat.issue.seam" "Zur Flickstube gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.issue.storm" "Zur Sturmbank gehen" "süden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-STORM-BENCH>
-  <CHOICE "last-broadcast.coat.strap" "Den Lederriemen untersuchen" "untersuche lederriemen" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.coat.storm.salt" "Zum Salzraum gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.storm.issue" "Zur Kleiderausgabe gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.coat.storm.tide" "Zum Pegelhäuschen gehen" "südwesten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>
->
 
-<ROUTINE LB-STORM-CHOICES ()
- <COND
- (<EQUAL? ,HERE ,LB-SORTING-BAY>
-  <CHOICE "last-broadcast.storm.sortierbucht.tally" "Kreiderechnung untersuchen" "untersuche rechnung" ,CHOICE-INVESTIGATE 70>
-  <CHOICE "last-broadcast.storm.sortierbucht.east" "Zum Werkzeugpflock gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
-  <CHOICE "last-broadcast.storm.sortierbucht.north" "Zur Rinnenkante gehen" "norden" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-TOOL-PEG>
-  <COND (<IN? ,LB-REACH-HOOK ,LB-TOOL-PEG> <CHOICE "last-broadcast.storm.pflock.hook" "Langreifhaken nehmen" "nimm haken" ,CHOICE-INTERACT 70>)>
-  <CHOICE "last-broadcast.storm.pflock.west" "Zur Sortierbucht gehen" "westen" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-RUNNEL-LIP>
-  <CHOICE "last-broadcast.storm.rinnenkante.east" "Zur Nahen Fassung gehen" "osten" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
- (<EQUAL? ,HERE ,LB-STRAINER-LANDING>
-  <CHOICE "last-broadcast.storm.siebtreppe.open" "Klapprahmen öffnen" "öffne rahmen" ,CHOICE-INTERACT 70>
-  <COND (<AND <HELD? ,LB-REACH-HOOK> <IN? ,LB-DRIFT-BOARD ,LB-DRAIN-STRAINER>>
-         <CHOICE "last-broadcast.storm.siebtreppe.fish" "Drifttablett angeln" "benutze haken auf brett" ,CHOICE-INTERACT 70>)>)
- (<EQUAL? ,HERE ,LB-FAR-SOCKET>
-  <COND (<HELD? ,LB-DRIFT-BOARD> <CHOICE "last-broadcast.storm.ferne.lay" "Drifttablett hinlegen" "stecke brett in fassung" ,CHOICE-INTERACT 70>)>
-  <COND (<LB-SPANNED?> <CHOICE "last-broadcast.storm.ferne.cross" "Die Fassung überqueren" "überquere brett" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)>)>
->
 
-<ROUTINE SUGGEST-ACTIONS () <LB-MAIN-CHOICES> <LX-ANNEX-CHOICES> <LB-RETURN-CHOICES> <LB-WATCH-CHOICES> <LB-COAT-CHOICES> <LB-STORM-CHOICES>>
+
+
+
+
+<ROUTINE SUGGEST-ACTIONS () <LB-MAIN-CHOICES> <LX-ANNEX-CHOICES>>
 
 ;"Isolated return-line demonstration. None of this writes case evidence."
 <GLOBAL LB-RETURN-COUPLED <>>
@@ -1509,28 +1387,7 @@
         <TELL "Pikes Arbeitsauftrag in Bleistift: RÜCKLEITUNG BEI OFFENEM UND GESCHLOSSENEM TRENNHEBEL PRÜFEN. Die Kurbelglocke muss in beiden Fällen schlagen. Niemals einen klaren Glockenton ohne die zugehörige Markierung als Beweis nehmen. Keine Verbindung zur Antenne." CR>
         <RTRUE>)>>
 
-<ROUTINE LB-PIKE-F ()
- <COND (<LB-MANNERS ,LB-PIKE> <RTRUE>)
-       (<VERB? EXAMINE>
-        <TELL "Pike zieht einen Papierstreifen durch die Kontakte, bis keine graue Spur mehr entsteht. Sie betrachtet das Papier, nicht dich. Sie könnte dir von der Federkurbel oder der Sendung erzählen." CR>
-        <RTRUE>)
-       (<VERB? TELL>
-        <COND (<EQUAL? ,PRSI ,LB-PROVING-CRANK>
-               <COND (<AND ,LB-RETURN-OPEN-SEEN ,LB-RETURN-CLOSED-SEEN>
-                      <TELL "Pike schließt ihre Öldose. „Zwei Markierungen bei geschlossenem Hebel. Eine bei offenem. Die erste war nur unsere eigene laute Glocke. Schreib den Unterschied auf, bevor jemand daraus eine Stimme macht.“" CR>)
-                     (T <TELL "Pike zieht einen öligen Faden von der Spindel. „Zieh die Kurbel auf. Du hast Zeit, nebenan zu gehen, bevor sie abläuft. Lass den Trennhebel zuerst offen. Ich möchte wissen, was am anderen Ende ankommt, wenn nichts verbunden ist.“" CR>)>)
-              (<EQUAL? ,PRSI ,LB-BROADCAST>
-               <TELL "Pike hält einen Kontakt ins Licht. „Ich habe den Aufruf genauso gehört wie du. Vom Absatz aus, klar wie eine Kirchenglocke. Wenn du jemanden suchst, der sie gesehen hat, schreib nicht meinen Namen darunter.“" CR>)
-              (T <TELL "„Die Kurbel? Die Sendung?“ Pike wischt ihre Finger an der Unterseite der Bank ab. „Nur zu. Ich habe zwei Hände; eine kann weiterarbeiten.“" CR>)>
-        <RTRUE>)
-       (<VERB? ACCUSE>
-        <TELL "Pike legt den Kontakt hin. „Wenn du Zeit und Ort hast, fang damit an.“ Nichts bringt sie in die Nähe des Büros; die Untersuchung bleibt offen." CR>
-        <RTRUE>)
-       (<VERB? LISTEN>
-        <COND (,LB-RETURN-PENDING
-               <TELL "„Zähl nicht im Kopf“, sagt Pike und neigt ihr Ohr zur langsamer werdenden Feder. „Unsere Uhren gehören nicht zu diesem Stromkreis.“" CR>)
-              (T <TELL "Pike zählt beim Reinigen die Kontakte und hält immer bei zwei inne." CR>)>
-        <RTRUE>)>>
+
 
 <ROUTINE LB-PROVING-CRANK-F ()
  <COND (<VERB? EXAMINE>
@@ -1589,17 +1446,7 @@
 <ROUTINE I-LB-RETURN-STRIKE ()
  <SETG LB-RETURN-PENDING <>>
  <SETG LB-RETURN-MARK <COND (,LB-RETURN-COUPLED 2) (T 1)>>
- <COND (<HERE? LB-RECEIVER-HOOD>
-        <TELL CR "Die linke Glocke schlägt einen harten Ton an. ">
-        <COND (,LB-RETURN-COUPLED
-               <TELL "Von rechts folgt ein zweiter, dünnerer Ton. Etwas hat durch den Draht geantwortet." CR>)
-              (T <TELL "Du wartest auf die rechte Glocke. Ihr Hammer hebt sich nicht." CR>)>
-        <RTRUE>)
-       (<HERE? LB-RETURN-BENCH>
-        <TELL CR "Pike fängt die Kurbel, als die Feder auslöst. „Frag nicht mich, welche Glocke. Frag den Streifen.“ Die Filztrennwand lässt nichts durch, worauf du schwören könntest." CR>
-        <RTRUE>)>
  <RFALSE>>
-
 ;"Roof watch: a direct sight, an apparent second light, and a reversible check.
   These observations belong to the roof and never enter the murder casebook."
 
@@ -1607,72 +1454,15 @@
 <GLOBAL LB-LOW-DRY-SEEN <>>
 <GLOBAL LB-WATCH-ENTERED <>>
 
-<ROUTINE LB-LOW-SLOT-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE LOOK-UNDER>
-        <COND (<NOT <FSET? ,LB-ROOF-HOOD ,OPENBIT>>
-               <TELL "Kein gelbes Licht erreicht den Schlitz. Auf dem Dach tickt noch etwas leise: Regen fällt auf Teer." CR>)
-              (<FSET? ,LB-SCUPPER ,OPENBIT>
-               <SETG LB-LOW-DRY-SEEN T>
-               <TELL "Am Ende des Schlitzes steht ein gelbes Licht. Darunter folgt Regen getrennten dunklen Bahnen zum offenen Ablauf; keine bildet ein zweites Licht." CR>)
-              (T <SETG LB-LOW-WET-SEEN T>
-                 <TELL "Zwei gelbe Lichter liegen übereinander. Das obere steht still. Wenn unten ein Regentropfen landet, zerbricht das untere und erscheint wieder." CR>)>)
-       (<VERB? TOUCH RUB>
-        <TELL "Das Messing glänzt dort, wo sich Generationen von Wächtern mit einer Hand abstützten. Der Schlitz lässt sich nicht drehen." CR>)
-       (T <RFALSE>)>
- <RTRUE>>
 
-<ROUTINE LB-SCUPPER-F ()
- <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
-        <COND (<FSET? ,LB-SCUPPER ,OPENBIT>
-               <TELL "Der angehobene Stopfen legt eine Reihe Ziegel frei. Der Regen fließt schnell genug durch die Fugen, um keine glatte Fläche zu bilden." CR>)
-              (T <TELL "Hinter dem eingesetzten Stopfen liegt eine schwarze Pfütze. Am Rad steht: ÖFFNEN im Uhrzeigersinn. Mit eingesetztem Stopfen ist es kein guter Ablauf." CR>)>)
-       (<VERB? SPIN OPEN PUSH>
-        <COND (<FSET? ,LB-SCUPPER ,OPENBIT> <TELL "Der Stopfen ist bereits angehoben. Der Regen fließt weiter ab." CR>)
-              (T <FSET ,LB-SCUPPER ,OPENBIT>
-                 <TELL "Du drehst das Rad. Der Stopfen hebt sich. Eine Kiefernnadel knickt beim Durchschwimmen ab. Die Pfütze schrumpft zu kleinen Rinnsalen zwischen den Ziegeln." CR>)>)
-       (<VERB? CLOSE MOVE>
-        <COND (<FSET? ,LB-SCUPPER ,OPENBIT>
-               <FCLEAR ,LB-SCUPPER ,OPENBIT>
-               <TELL "Du setzt den Stopfen ein. Wasser von zwei Dächern sammelt sich dahinter; auf dem Boden der Kehle entsteht wieder eine glatte Fläche." CR>)
-              (T <TELL "Der Stopfen sitzt bereits." CR>)>)
-       (T <RFALSE>)>
- <RTRUE>>
 
-<ROUTINE LB-HIGH-FRAME-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
-        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT>
-               <TELL "Aus diesem Winkel ist die eine Lampe deutlich zu sehen. Ihre Flamme steht still. Auch der Boden der Kehle ist sichtbar, aber dort steht keine zweite Leuchte." CR>)
-              (T <TELL "Eine Lampe ist von oben deutlich sichtbar. Die Schieferhaube hält das Licht nach außen ab; ein heller Spalt zeigt noch, wo ihre Seiten zusammentreffen." CR>)>)
-       (<VERB? MOVE RUB>
-        <TELL "Du fühlst drei Schraubenköpfe im Eisen. Der Rahmen bietet nur diesen einen Blickwinkel." CR>)
-       (T <RFALSE>)>
- <RTRUE>>
 
-<ROUTINE LB-ROOF-HOOD-F ()
- <COND (<VERB? EXAMINE LOOK-INSIDE>
-        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT>
-               <TELL "Die Haube ist angehoben. Das Licht einer Lampe fällt gerade über die Dachkehle und hinab auf ihren Boden." CR>)
-              (T <TELL "Die Haube ist unten. Die warme Fuge darunter verrät, dass die Lampe noch brennt." CR>)>)
-       (<VERB? OPEN MOVE RAISE>
-        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT> <TELL "Die Haube ist bereits angehoben." CR>)
-              (T <FSET ,LB-ROOF-HOOD ,OPENBIT> <TELL "Du hebst die Haube an; das Licht erreicht wieder die gegenüberliegende Wand." CR>)>)
-       (<VERB? CLOSE PUSH>
-        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT>
-               <FCLEAR ,LB-ROOF-HOOD ,OPENBIT>
-               <TELL "Schiefer trifft auf Schiefer. Die Lampe erwärmt die Haube weiterhin von innen, aber die Kehle wird dunkel." CR>)
-              (T <TELL "Die Haube ist bereits unten." CR>)>)
-       (T <RFALSE>)>
- <RTRUE>>
 
-<ROUTINE LB-BEAM-GAUGE-F ()
- <COND (<VERB? EXAMINE READ>
-        <COND (<FSET? ,LB-ROOF-HOOD ,OPENBIT>
-               <TELL "Ein gleichmäßiges gelbes Quadrat liegt auf der Kreide. Die Öffnung ist fest an der Wand; ein vorbeiziehender Reflex hätte keine so scharfe Kante." CR>)
-              (T <TELL "Die Kreide hat die Farbe alten Knochens. Solange die Lampe abgedeckt ist, fällt kein Quadrat darauf." CR>)>)
-       (<VERB? TOUCH RUB>
-        <TELL "Kreide bleibt an deiner Fingerspitze haften. Sie lässt sich leicht abreiben; das Licht ist keine aufgezeichnete Markierung." CR>)
-       (T <RFALSE>)>
- <RTRUE>>
+
+
+
+
+
 
 <ROUTINE LB-WATCH-SHEET-F ()
  <COND (<VERB? EXAMINE READ>
@@ -1722,58 +1512,15 @@
         <TELL "NOLL, UFERRUNDE. Die Zeile für seinen Ersatzmantel ist leer. Darunter schrieb jemand klein: NICHT DAS GESTELL, DER MENSCH. Ein Mantel am Gestell hat ihn noch nie trocken gehalten." CR>
         <RTRUE>)>>
 
-<ROUTINE LB-COAT-PEG-F ()
- <COND (<VERB? EXAMINE>
-        <COND (<IN? ,LB-OILSKIN ,LB-PEG-PORCH>
-               <TELL "Der Haken hat eine tiefe Rille, in der jahrelang eine Schlaufe hing. Hier hast du den Ersatzmantel gefunden." CR>)
-              (T <TELL "Der kleine Haken ist leer. In seiner Rille liegt ein dunkler Ölhalbmond von der Mantelschlaufe." CR>)>)
-       (<VERB? RUB TOUCH>
-        <TELL "Die Rille ist glatt gescheuert. Ein Kind, das diesen Haken einst erreichen konnte, muss sehr stolz darauf gewesen sein." CR>)
-       (T <RFALSE>)>
- <RTRUE>>
 
-<ROUTINE LB-OILSKIN-F ()
- <COND (<VERB? EXAMINE>
-        <COND (,LB-COAT-MENDED
-               <TELL "Eine dichte Reihe frischer Stiche verläuft hinter dem Riss. Außen auf dem alten Flicken stehen noch die weißen Initialen." CR>)
-              (,LB-COAT-BRUSHED
-               <TELL "Ohne das Salz erkennst du, dass der Riss einer abgenutzten Falte an der Manschette folgt. Die weißen Initialen S.G. stehen auf älterem Stoff, nicht auf dem gerissenen Teil." CR>)
-              (T <TELL "Salz hat einen Riss in der gelben Manschette versteift. Ein aufgenähter Flicken trägt die Initialen S.G.; was gerissen ist, liegt unter der weißen Kruste." CR>)>)
-       (<AND <VERB? USE-WITH> <EQUAL? ,PRSI ,LB-SALT-BRUSH>>
-        <LB-BRUSH-COAT>)
-       (<VERB? RUB TOUCH>
-        <COND (,LB-COAT-MENDED <TELL "Die Unterseite der Reparatur liegt flach. Der alte Flicken außen ist noch rau." CR>)
-              (,LB-COAT-BRUSHED <TELL "Die kleinen Risskanten sind wieder weich." CR>)
-              (T <TELL "Das Salz kratzt wie Glas. Eine weiche Bürste könnte es lösen, ohne den Riss zu vergrößern." CR>)>)
-       (T <RFALSE>)>
- <RTRUE>>
 
-<ROUTINE LB-SALT-BRUSH-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Die Bindungen der Bürste sind voller feiner weißer Körner. Ihre Borsten sind viel weicher als das Salz, das sie entfernen." CR>)
-       (<AND <VERB? USE-ON> <EQUAL? ,PRSI ,LB-OILSKIN>>
-        <LB-BRUSH-COAT>)
-       (<VERB? RUB TOUCH>
-        <TELL "Die Enden der Rosshaare biegen sich über deinen Daumen und schnellen wieder gerade." CR>)
-       (T <RFALSE>)>
- <RTRUE>>
 
-<ROUTINE LB-BRUSH-COAT ()
- <COND (<NOT <AND <HELD? ,LB-SALT-BRUSH> <ACCESSIBLE? ,LB-OILSKIN>>>
-        <TELL "Halte zuerst die Bürste und bring den Mantel in Reichweite." CR>)
-       (,LB-COAT-MENDED <TELL "Die Manschette ist sauber; weiteres Bürsten würde den neuen Stichen nicht helfen." CR>)
-       (,LB-COAT-BRUSHED <TELL "Es löst sich kein Salz mehr." CR>)
-       (T <SETG LB-COAT-BRUSHED T>
-          <TELL "Das Salz fällt in kleinen weißen Rinnsalen heraus. Du hältst kurz vor dem alten Flicken an. Der gerissene Stoff darunter lässt sich wieder biegen." CR>)>
- <RTRUE>>
 
-<ROUTINE LB-SEAM-ROOM-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK>
-        <COND (<IN? ,LB-ELLEN ,LB-SEAM-ROOM>
-               <TELL "Ellen Gill richtet eine verbogene Nadel zwischen den Zähnen und peilt dann an ihr entlang. Der eicherne Nahtblock ruht auf ihren Knien.">)
-              (T <TELL "Ellens Hocker ist leer. Ein sauberer Faden hängt von der Kante ihres Blocks.">)>
-        <TELL " Im Westen liegen die Ölzeugstufen, im Süden der Salzraum und im Osten die Kleiderausgabe." CR>
-        <RTRUE>)>>
+
+
+
+
+
 
 <ROUTINE LB-SEAM-BLOCK-F ()
  <COND (<VERB? EXAMINE>
@@ -1783,95 +1530,15 @@
        (T <RFALSE>)>
  <RTRUE>>
 
-<ROUTINE LB-ELLEN-F ()
- <COND (<VERB? EXAMINE>
-        <COND (,LB-COAT-MENDED
-               <TELL "Ellen hält das lose Fadenende so, dass sie es auch ohne Hinsehen findet. Die Ersatzmanschette ist fertig." CR>)
-              (,LB-COAT-PENDING
-               <TELL "Ellen hat die Manschette flach über ihren Nahtblock gelegt. Sie folgt der inneren Falte und lässt den alten Flicken frei." CR>)
-              (<HELD? ,LB-OILSKIN>
-               <TELL "Ellen hält inne, die Nadelspitze im Ärmel. Sie hat die gelbe Manschette in deiner Hand gesehen. „Zeig mir, welche Seite gerissen ist.“" CR>)
-              (T <TELL "Ellen wickelt das Fadenende zweimal um einen Finger, bevor sie es einfädelt. Auf Nachfrage spricht sie über die Uferausrüstung." CR>)>
-        <RTRUE>)
-       (<AND <VERB? TELL> <EQUAL? ,PRSI ,LB-OILSKIN ,LB-COAT-TOPIC>>
-        <COND (,LB-COAT-MENDED <TELL "„Mein Bruder nähte die Initialen darauf, weil er seinen Mantel immer im falschen Haus liegen ließ. Er hätte nie gedacht, dass sie das Öl überdauern.“" CR>)
-              (T <TELL "„Reiß den alten Flicken nicht ab. Die Falte darunter ist gerissen, nicht der Flicken. Bürste das Salz heraus, dann kann ich ihn nehmen.“" CR>)>
-        <RTRUE>)
-       (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,LB-ELLEN> <EQUAL? ,PRSO ,LB-OILSKIN>>
-        <COND (<NOT <HELD? ,LB-OILSKIN>>
-               <TELL "Ellen wartet; du musst den Mantel zuerst in der Hand halten." CR>)
-              (<VERB? SHOW>
-               <TELL "Ellen hält die Manschette mit einer Fingerspitze fest, lässt den Mantel aber in deiner Hand. „Das ist der alte Stoff. Halte ihn aus der neuen Naht heraus.“" CR>)
-              (,LB-COAT-MENDED
-               <TELL "„Der braucht mich nicht noch einmal.“ Ellen legt ihre Nadel in ein Tuch. „Lass Noll ihn anprobieren.“" CR>)
-              (<NOT ,LB-COAT-BRUSHED>
-               <TELL "Ellen behält beide Hände unter dem Block. „Erst das Salz, dann der Faden. Im Salzraum liegt eine Bürste.“ Du behältst den Mantel." CR>)
-              (T <MOVE ,LB-OILSKIN ,LB-ELLEN>
-                 <SETG LB-COAT-PENDING T>
-                 <TELL "Ellen nimmt dir den Mantel aus der Hand. „Halt einen Augenblick den Atem an, das ist alles. Ich bringe ihn hinüber, sobald die Naht flach liegt.“" CR>
-                 <ENABLE <QUEUE I-LB-COAT-HANDOFF 4>>)>
-        <RTRUE>)
-       (T <LB-MANNERS ,LB-ELLEN>)>>
 
-<ROUTINE I-LB-COAT-HANDOFF ()
- <COND (,LB-COAT-PENDING
-        <SETG LB-COAT-PENDING <>>
-        <COND (<IN? ,LB-OILSKIN ,LB-ELLEN>
-               <SETG LB-COAT-MENDED T>
-               <MOVE ,LB-ELLEN ,LB-ISSUE-LANDING>
-               <MOVE ,LB-OILSKIN ,LB-ISSUE-RACK>
-               <COND (<HERE? LB-SEAM-ROOM>
-                      <TELL CR "Ellen beißt den Faden ab, nimmt den Mantel und geht nach Osten. „Ich lasse ihn dort, wo er beide Arme anprobieren kann.“" CR>
-                      <RTRUE>)
-                     (<HERE? LB-ISSUE-LANDING>
-                      <TELL CR "Ellen kommt aus dem Westen, ein gelber Ärmel ragt aus ihrem Bündel. „Zwischen repariert und passend ist ein Unterschied“, sagt sie zu Noll und legt den Mantel auf das Gestell." CR>
-                      <RTRUE>)>)>)>
- <RFALSE>>
 
-<ROUTINE LB-ISSUE-LANDING-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "Die letzte Stufe ist dort ausgetreten, wo Menschen vor dem Hinausgehen auf Mäntel warteten. ">
-        <COND (,LB-COAT-ISSUED
-               <TELL "Noll befestigt seinen Schulterriemen über einem gelben Ärmel.">)
-              (T <TELL "Noll kürzt seinen Schulterriemen neben einem hölzernen Ausgabegestell.">)>
-        <COND (<IN? ,LB-ELLEN ,LB-ISSUE-LANDING>
-               <TELL " Ellen Gill steht unter der Tropfkante und wickelt ihren Faden vor dem Regen geschützt auf.">)>
-        <TELL " Im Westen liegt die Flickstube, im Süden die Sturmbank." CR>
-        <RTRUE>)>>
 
-<ROUTINE LB-ISSUE-RACK-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
-        <COND (<IN? ,LB-OILSKIN ,LB-ISSUE-RACK>
-               <TELL "Der Ersatzmantel liegt auf dem Ausgabegestell. Eine Manschette ist dort zurückgeschlagen, wo Ellen die Naht beendete." CR>)
-              (T <TELL "Regen zieht Streifen über die beiden Latten. Ein Ausgabegestell beweist nicht, dass ein Mantel jemandem passt." CR>)>)
-       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-ISSUE-RACK> <EQUAL? ,PRSO ,LB-OILSKIN>>
-        <COND (<NOT <HELD? ,LB-OILSKIN>> <TELL "Nimm zuerst den Mantel." CR>)
-              (<NOT ,LB-COAT-MENDED> <TELL "Lege ihn erst auf das Gestell, wenn der Riss geflickt ist und das feuchte Holz nicht mehr hineingelangen kann." CR>)
-              (T <MOVE ,LB-OILSKIN ,LB-ISSUE-RACK> <TELL "Du legst den Mantel ab. Noll nimmt ihn nicht, solange du noch etwas damit vorhast." CR>)>)
-       (T <RFALSE>)>
- <RTRUE>>
 
-<ROUTINE LB-NOLL-F ()
- <COND (<VERB? EXAMINE>
-        <COND (,LB-COAT-ISSUED <TELL "Nolls Hand schaut halb aus einer gelben Manschette. Er kreist einmal mit dem Handgelenk und legt den Schulterriemen auf den Stoff." CR>)
-              (T <TELL "Noll zieht den Riemen mit einer bloßen Hand fest und schaut immer wieder auf den Regen auf den Stufen." CR>)>
-        <RTRUE>)
-       (<AND <VERB? TELL> <EQUAL? ,PRSI ,LB-OILSKIN ,LB-COAT-TOPIC>>
-        <COND (,LB-COAT-ISSUED <TELL "„Die Manschette dreht sich“, sagt Noll. „Die letzte tat das nicht. Das merkst du erst auf halbem Weg am Geländer.“" CR>)
-              (T <TELL "„Ein alter Mantel stört mich nicht. Aber ich möchte nicht erst auf halbem Weg am Geländer merken, dass ich das Handgelenk nicht drehen kann.“" CR>)>
-        <RTRUE>)
-       (<AND <VERB? SHOW GIVE> <EQUAL? ,PRSI ,LB-NOLL> <EQUAL? ,PRSO ,LB-OILSKIN>>
-        <COND (<NOT <HELD? ,LB-OILSKIN>>
-               <TELL "Noll wartet, bis du den Mantel in seine Reichweite bringst." CR>)
-              (<NOT ,LB-COAT-MENDED>
-               <TELL "Noll berührt den Riss, ohne einen Finger hindurchzustecken. „Er bleibt am Geländer hängen. Ich brauche die Hand in dieser Manschette.“ Er lässt dir den Mantel." CR>)
-              (<VERB? SHOW>
-               <TELL "Noll fährt mit einem Finger an der frischen Innennaht entlang, ohne den Mantel zu nehmen. „Nichts bleibt hängen. Den könnte ich gebrauchen.“" CR>)
-              (T <SETG LB-COAT-ISSUED T>
-                 <MOVE ,LB-OILSKIN ,LB-NOLL>
-                 <TELL "Noll nimmt den Mantel und prüft die Manschette, bevor er einen Knopf schließt. „Gut genug fürs Geländer“, sagt er. Er schaut nicht auf die Initialen. Seine Hand passt hinein." CR>)>
-        <RTRUE>)
-       (T <LB-MANNERS ,LB-NOLL>)>>
+
+
+
+
+
 
 <ROUTINE LB-WEATHER-STRAP-F ()
  <COND (<VERB? EXAMINE>
@@ -1894,7 +1561,7 @@
         <COND (<AND <EQUAL? ,LB-BOARD-WASH 0> <IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-LIP>>
                <SETG LB-BOARD-WASH 1> <ENABLE <QUEUE I-LB-BOARD-DRIFT 4>>)>)
        (<EQUAL? .RARG ,M-LOOK>
-        <TELL "Der Boden fällt weg in einen weißen Rinnenkanal. Er fließt in Richtung Netzbogen. Die Sortierbucht liegt im Süden; die Nahe Fassung liegt im Osten." CR>
+        <TELL "Der Boden fällt weg in einen weißen Rinnenkanal, der zum Sieb abfließt. Der Anleger von Saint Bride liegt oben und die Siebtreppe im Osten." CR>
         <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP>
                <TELL "Das rot gestreifte Brett stößt entlang der inneren Lippe, immer noch sichtbar, aber hinter den Fingern." CR>)>
         <RTRUE>)>>
@@ -1924,7 +1591,7 @@
 <ROUTINE LB-RUNNEL-PROP-F ()
  <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
         <COND (<IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP>
-               <TELL "Das seichte Wasser ist schnell, und das Brett ist direkt hinter deiner Hand. Ein Haken könnte durch die Eisenschiene gelangen." CR>)
+               <TELL "Das seichte Wasser fließt schnell. Der rote Streifen treibt mit der Strömung zum Sieb." CR>)
               (T <TELL "Wasser umreißt die nahe Lippe und dreht sich dann scharf in Richtung eines Eisensiebes stromabwärts." CR>)>
         <RTRUE>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-RUNNEL-PROP>>
@@ -1933,7 +1600,7 @@
 
 <ROUTINE LB-RUNNEL-CONT ()
  <COND (<AND <EQUAL? ,PRSO ,LB-DRIFT-BOARD> <VERB? TAKE>>
-        <TELL "Sie können den Streifen sehen, aber Ihre Finger werden nicht erreichen. Die Eisenschiene wird einen langen Haken nehmen, nicht eine Person." CR>
+        <TELL "Das Brett ist über die trockene Kante hinausgetrieben." CR>
         <RTRUE>)>>
 
 <ROUTINE LB-DRAIN-STRAINER-F ()
@@ -1962,87 +1629,14 @@
 
 <ROUTINE LB-STRAINER-CONT ()
  <COND (<AND <EQUAL? ,PRSO ,LB-DRIFT-BOARD> <VERB? TAKE> <NOT <FSET? ,LB-DRAIN-STRAINER ,ONBIT>>>
-        <TELL "Sie können es sehen, aber die äußere Schiene hält Ihren Arm zurück. Öffnen Sie den Klapprahmen oder fischen Sie ihn mit dem Greifhaken." CR>
+        <TELL "Sie können es sehen, aber die äußere Schiene hält Ihren Arm zurück. Öffnen Sie den Klapprahmen, um es zu erreichen." CR>
         <RTRUE>)>>
-
-<ROUTINE LB-RECOVER-BOARD ()
- <COND (<NOT <AND <HELD? ,LB-REACH-HOOK> <ACCESSIBLE? ,LB-DRIFT-BOARD>>>
-        <TELL "Halten Sie den Reach-Haken zuerst neben dem Board." CR>)
-       (<OR <IN? ,LB-DRIFT-BOARD ,LB-RUNNEL-PROP> <IN? ,LB-DRIFT-BOARD ,LB-DRAIN-STRAINER>>
-        <MOVE ,LB-DRIFT-BOARD ,HERE>
-        <TELL "Der Haken findet einen kleinen Schlitz am gestreiften Ende. Man zieht das Brett über die Schiene auf den Trockenpflaster. Jetzt ist es sicher zu nehmen." CR>)
-       (T <TELL "Man braucht es nicht von hier aus zu fischen, man kann es direkt nehmen." CR>)>
- <RTRUE>>
-
-<ROUTINE LB-REACH-HOOK-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Der Griff ist gerade lang genug, um durch eine der beiden Eisenschienen zu arbeiten. Seine Spitze ist breiter als ein Fischhaken und schmaler als der Schlitz in einem Brett." CR>)
-       (<VERB? RUB TOUCH>
-        <TELL "Der Griff wird durch Regen und Hände poliert. Am anderen Ende fängt dir eine kleine Wendung im Eisen den Daumen." CR>)
-       (<AND <VERB? USE-ON> <EQUAL? ,PRSI ,LB-DRIFT-BOARD>> <LB-RECOVER-BOARD>)
-       (<VERB? TAKE>
-        <MOVE ,LB-REACH-HOOK ,WINNER>
-        <TELL "Den Langreifhaken vom Nagel genommen." CR>)
-       (T <RFALSE>)>
- <RTRUE>>
 
 <ROUTINE LB-DRIFT-BOARD-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Cork hält dieses Brett auf dem Wasser, seine nahe Kante hat einen Hebeschlitz und seine beiden Enden tragen den gleichen roten Streifen wie die sich kreuzenden Steckdosen." CR>)
+        <TELL "Ein roter Streifen verläuft über ein dickes Korkbrett, an einem Ende sind Wasserspuren. Die Strömung trug es stromabwärts bis zum Eisensieb." CR>)
        (<VERB? RUB TOUCH>
-        <TELL "Der Kork beugt sich leicht unter dem Finger. Seine beiden Endplatten tun es nicht; diese sind so gemacht, dass sie das Gewicht einer Person aufnehmen." CR>)
-       (<AND <VERB? USE-WITH> <EQUAL? ,PRSI ,LB-REACH-HOOK>> <LB-RECOVER-BOARD>)
-       (<VERB? CROSS> <LB-CROSS-FROM-HERE>)
-       (T <RFALSE>)>
- <RTRUE>>
-
-<ROUTINE LB-SPANNED? ()
- <OR <IN? ,LB-DRIFT-BOARD ,LB-NEAR-SILL> <IN? ,LB-DRIFT-BOARD ,LB-FAR-SILL>>>
-
-<ROUTINE LB-SILL-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
-        <COND (<LB-SPANNED?>
-               <TELL "Der Streifen kreuzt den Schlitz an beiden Ufern. Das Brett ruht genau auf beiden Steinfängen." CR>)
-              (T <TELL "Ein roter Streifen kommt an jede scharfe Kante, aber nichts füllt die Lücke. Ein Brett mit diesem Streifen würde in beiden Steinfängen ruhen." CR>)>)
-       (<VERB? RUB TOUCH>
-        <TELL "Die Farbe ist grob, so dass jemand, der ein Brett setzt, im Dunkeln den richtigen Platz fühlen kann." CR>)
-       (<VERB? CROSS> <LB-CROSS-FROM-HERE>)
-       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-NEAR-SILL ,LB-FAR-SILL>>
-        <COND (<NOT <EQUAL? ,PRSO ,LB-DRIFT-BOARD>> <TELL "Nur das markierte Brett kann Ihr Gewicht über den Schnitt tragen." CR>)
-              (<NOT <HELD? ,LB-DRIFT-BOARD>> <TELL "Nehmen Sie das Board, bevor Sie versuchen, es zu legen." CR>)
-              (T <MOVE ,LB-DRIFT-BOARD ,PRSI>
-                 <TELL "Das Brett fällt in diesen Fang und greift die gegenüberliegende Steckdose. Der Hebeschlitz bleibt auf dieser Bank; das Brett nimmt dein Gewicht von beiden Seiten." CR>)>)
-       (T <RFALSE>)>
- <RTRUE>>
-
-<ROUTINE LB-SOCKET-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "Ein schmaler Schnitt trennt zwei Steinpfannen. ">
-        <COND (<LB-SPANNED?>
-               <TELL "Ein roter Streifen verläuft über beide Banken auf dem Brett. ">
-               <COND (<OR <AND <HERE? LB-NEAR-SOCKET> <IN? ,LB-DRIFT-BOARD ,LB-NEAR-SILL>>
-                          <AND <HERE? LB-FAR-SOCKET> <IN? ,LB-DRIFT-BOARD ,LB-FAR-SILL>>>
-                      <TELL "Auf dieser Seite befindet sich der Hubschlitz. ">)
-                     (T <TELL "Dieses Ende ist glatt; der Hebeschlitz ist über den Schnitt. ">)>)
-              (T <TELL "Sie können die gegenüberliegende Steckdose sehen, aber es gibt nichts, auf das Sie treten können. ">)>
-        <COND (<HERE? LB-NEAR-SOCKET>
-               <TELL "Rinnenkante liegt im Westen, Werkzeugpflock im Süden und die Kreuzung im Osten." CR>)
-              (T <TELL "Lagertreppe liegt im Süden, Siebtreppe im Norden, und die Kreuzung im Westen." CR>)>
-        <RTRUE>)>>
-
-<ROUTINE LB-BOARD-EAST ()
- <COND (<LB-SPANNED?> ,LB-FAR-SOCKET)
-       (T <TELL "Es gibt nichts, auf das man treten kann. Die Lagertreppe erreicht das weite Ufer ohne Brett." CR> <RFALSE>)>>
-
-<ROUTINE LB-BOARD-WEST ()
- <COND (<LB-SPANNED?> ,LB-NEAR-SOCKET)
-       (T <TELL "Es gibt nichts, auf das man treten kann. Gehen Sie durch die Lagertreppe oder den Netzbogen herum." CR> <RFALSE>)>>
-
-<ROUTINE LB-STAIR-RAIL-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Die Markierungen sind an beiden Ecken nach oben geneigt. Die Bretter wurden oft genug um die Treppe gebracht, um ihre eigene Route zu verlassen, wenn der Schnitt keine Kreuzung hatte." CR>)
-       (<VERB? TOUCH RUB>
-        <TELL "Die abgenutzte Spannweite fühlt sich glatt an, bis man die weite Kurve erreicht. Die Treppen sind immer noch trocken genug, um hinüber zu kommen, ohne etwas zu nehmen." CR>)
+        <TELL "Der Kork gibt unter dem Finger leicht nach. Der Streifen ist noch frisch genug, um im Regen sichtbar zu sein." CR>)
        (T <RFALSE>)>
  <RTRUE>>
 
@@ -2053,15 +1647,6 @@
         <TELL "Das Netz ist oben trocken und unten gesalzen. Jemand hat es hier gebunden, um das nächste hohe Wasser davon abzuhalten, es zu einem zweiten Sieb zu machen." CR>)
        (T <RFALSE>)>
  <RTRUE>>
-
-<SYNTAX WALK ACROSS OBJECT = V-CROSS>
-
-<ROUTINE LB-CROSS-FROM-HERE ()
- <COND (<AND <HERE? LB-NEAR-SOCKET> <EQUAL? ,PRSO ,LB-NEAR-SILL ,LB-DRIFT-BOARD>>
-        <DO-WALK ,P?EAST>)
-       (<AND <HERE? LB-FAR-SOCKET> <EQUAL? ,PRSO ,LB-FAR-SILL ,LB-DRIFT-BOARD>>
-        <DO-WALK ,P?WEST>)
-       (T <TELL "Dort gibt es keine vorbereitete Überfahrt." CR> <RTRUE>)>>
 
 ;"Edith's kitchen and Ruth's studio. This exchange has no evidence effects."
 <GLOBAL LB-TEA-SCENE 0>
@@ -2160,124 +1745,18 @@
 
 ;"Bess wants the name kept; Len wants the warmth dispatched. Neither needs
   to be told anything about Vane. Two acceptable outcomes, no case flags."
-<GLOBAL LB-BESS-PERMISSION <>>
-<GLOBAL LB-RELIEF-SENT 0>
 
-<ROUTINE LB-TOMAS-RELIEF ()
- <COND (<G? ,LB-RELIEF-SENT 0>
-        <TELL "Tomas schiebt den Telegraphenvorsprung beiseite, so dass ein Tropfen zwischen ihn und das Regal fallen kann. „Wenn Len ihn in die Schlinge stecken würde, gäbe es nichts mehr zu schicken. Es gibt Haushalte, die ich niemals hätte auf eine Liste setzen müssen." CR>)
-       (T <TELL "\"Als der Sturm den Weg zum ersten Mal bahnte, bat ich um eine Liste, wer kalt war\", sagt Tomas. \"Bess schickte mir ein Paket, das warm war. Ich habe nicht noch einmal gefragt.\"" CR>)>>
 
-<ROUTINE LB-BESS-F ()
- <COND (<VERB? EXAMINE>
-        <COND (<IN? ,LB-NAME-STRIP ,LB-BESS>
-               <TELL "Bess schlingt den Streifen über zwei Finger, während sie in ihrer eigenen Manschette nach der Öffnung sucht." CR>)
-              (<G? ,LB-RELIEF-SENT 0>
-               <TELL "Bess fädelt die leere Nadel endlich." CR>)
-              (T <TELL "Bess hat ihr Daumenpolster gestochen. Sie drückt es immer wieder auf ein Stück braunes Papier, um zu sehen, ob die Markierung aufgehört hat zu wachsen." CR>)>
-        <RTRUE>)
-       (<AND <EQUAL? ,PRSO ,LB-BESS> <VERB? TELL>
-             <EQUAL? ,PRSI ,LB-RELIEF-TOPIC ,LB-WOOL-PARCEL ,LB-NAME-STRIP>>
-        <COND (<EQUAL? ,LB-RELIEF-SENT 2>
-               <TELL "\"Die Carters können es selbst abholen, wenn sie wollen\", sagt Bess. \"Das ist eine bessere Sache, als es Ihnen vorlesen zu lassen.\"" CR>)
-              (<IN? ,LB-NAME-STRIP ,LB-BESS>
-               <TELL "\"Meine Schwester ist jetzt Nora Carter. Aber als sie das genäht hat, dachte sie, sie wäre immer Nora Dunn. Ich werfe keinen der beiden Namen raus.\"" CR>)
-              (T <SETG LB-BESS-PERMISSION T>
-                 <TELL "\"Len will Wolle. Ich will, dass die Nähte meiner Schwester aus der Übergabe herausgehalten werden. Bringen Sie mir den Streifen, wenn Sie möchten. Oder stecken Sie ihn tief und schließen Sie das Paket; Nora kann ihn selbst finden, wenn sie warm ist. Geben Sie ihn nicht auf. \"" CR>)>
-        <RTRUE>)
-       (<AND <EQUAL? ,PRSI ,LB-BESS> <VERB? SHOW GIVE>
-             <EQUAL? ,PRSO ,LB-NAME-STRIP>>
-        <COND (<VERB? SHOW>
-               <TELL "Bess fängt an, den Namen zu sagen, dann berührt sie nur ein loses rotes Ende. „Da ist sie. Sie lässt den Streifen in deiner Hand." CR>)
-              (<NOT <HELD? ,LB-NAME-STRIP>>
-               <TELL "Sie müssen den Streifen zuerst aus seiner Umhüllung nehmen." CR>)
-              (T <MOVE ,LB-NAME-STRIP ,LB-BESS>
-                 <TELL "Bess hält den Streifen an ihre Manschette, um seine Länge zu überprüfen. „Vertrauen Sie Wolle, um zuerst dorthin zu gelangen“, sagt sie. „Danke.“" CR>)>
-        <RTRUE>)
-       (<AND <EQUAL? ,PRSO ,LB-BESS> <VERB? HELLO>>
-        <TELL "Bess klopft zweimal mit dem Daumen auf das Papier. „Wenn es für die Verteilung ist, sprich mit Len. Wenn es darum geht, wie wir Dinge gepackt haben, sprich mit mir." CR>
-        <RTRUE>)>>
 
-<ROUTINE LB-LEN-F ()
- <COND (<VERB? EXAMINE>
-        <COND (<G? ,LB-RELIEF-SENT 0>
-               <TELL "Lens hände sind leer, aber sie fallen immer noch die entfernung, die sie mit der schlinge zwischen ihnen gemacht haben." CR>)
-              (T <TELL "Len bewegt jeden Knoten einen halben Zoll mit seinem Daumen. Beim zweiten Mal findet er keinen, der sich bewegt." CR>)>
-        <RTRUE>)
-       (<AND <EQUAL? ,PRSO ,LB-LEN> <VERB? TELL>
-             <EQUAL? ,PRSI ,LB-RELIEF-TOPIC ,LB-WOOL-PARCEL ,LB-NAME-STRIP>>
-        <COND (<G? ,LB-RELIEF-SENT 0>
-               <TELL "\"Ich lege es in ihre Küche, nicht auf die Stufe\", sagt Len. \"Häuser fühlen sich wärmer an, wenn drinnen etwas wartet.\"" CR>)
-              (T <TELL "\"Gib mir die Wolle oder lege das Paket in die Schlinge. Ich nehme es am Hüttenweg. Wenn es einen Namensstreifen gibt, beende es zuerst mit Bess. Muss nicht zu meinen Gunsten öffnen.\"" CR>)>
-        <RTRUE>)
-       (<AND <EQUAL? ,PRSI ,LB-LEN> <VERB? SHOW GIVE>>
-        <COND (<EQUAL? ,PRSO ,LB-WOOL-PARCEL>
-               <COND (<VERB? SHOW>
-                      <TELL "Len lässt beide Hände an der Schlinge. „Das sieht trocken aus. Zeigst du es mir, oder übergibst du es? Du kannst es in die Schlinge legen, wenn es für die Hütten ist." CR>
-                      <RTRUE>)
-                     (T <LB-RELIEF-DELIVER>)>)
-              (<EQUAL? ,PRSO ,LB-NAME-STRIP>
-               <TELL "Len schirmt das Tuch mit seinem Unterarm vom offenen Ende des Bootsraumes ab. „Das muss ich nicht lesen. Frag Bess, wo es hingehört." CR>
-               <RTRUE>)>)>>
 
-<ROUTINE LB-RELIEF-DELIVER ()
- <COND (<G? ,LB-RELIEF-SENT 0> <TELL "Len hat diese Last bereits gebunden." CR>)
-       (<NOT <HELD? ,LB-WOOL-PARCEL>> <TELL "Nehmen Sie das Paket, bevor Sie es an Len übergeben." CR>)
-       (<FSET? ,LB-WOOL-PARCEL ,OPENBIT>
-        <TELL "Len legt seine Handfläche über das offene Ende, ohne zu schauen. \"Schließen Sie das Paket zuerst. Es wird auf der Schlinge so hängen, und ich brauche nicht zu sehen, was drin ist.\"" CR>)
-       (<AND <IN? ,LB-NAME-STRIP ,LB-WOOL-PARCEL> ,LB-BESS-PERMISSION>
-        <SETG LB-RELIEF-SENT 2>
-        <MOVE ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
-        <TELL "Len zieht die Schlinge um die eingewickelte Wolle. \"Kein Name drauf.\" Er steckt die Öffnung gegen seine Brust. \"Braucht keine, wo sie hingeht.\"" CR>)
-       (<IN? ,LB-NAME-STRIP ,LB-BESS>
-        <SETG LB-RELIEF-SENT 1>
-        <MOVE ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
-        <TELL "Len setzt das Paket tief in der Schlinge. \"Gut. Das Ding, das geht, ist weg. Das Ding, das bleibt, ist geblieben.\" Er hat einen Hebeknoten gebunden." CR>)
-       (T <TELL "Len hält seine Hände auf den Knoten. \"Bess will sagen, was mit dem Namensstreifen passiert. Wir haben eine Minute. Geh und frag sie nach der Erleichterung.\"" CR>)>
- <RTRUE>>
 
-<ROUTINE LB-WOOL-PARCEL-F ()
- <COND (<AND <EQUAL? ,PRSI ,LB-WOOL-PARCEL> <VERB? PUT PUT-ON>
-             <NOT <EQUAL? ,PRSO ,LB-NAME-STRIP>>>
-        <TELL "Diese Wolle ist für jemandes Bett gedacht. Lass andere Dinge aus ihr heraus." CR>
-        <RTRUE>)
-       (<AND <G? ,LB-RELIEF-SENT 0> <VERB? OPEN TAKE UNWRAP EMPTY>>
-        <TELL "Die Hebeknoten halten jetzt das ganze Paket zusammen. Len ruht seine Hand darauf; es ist für die Hütten gepackt." CR>
-        <RTRUE>)
-       (<VERB? SEARCH LOOK-INSIDE>
-        <COND (<NOT <FSET? ,LB-WOOL-PARCEL ,OPENBIT>>
-               <TELL "Die gefaltete Wolle hält das, was innen ist, außer Sichtweite." CR>)
-              (<IN? ,LB-NAME-STRIP ,LB-WOOL-PARCEL>
-               <TELL CA ,LB-NAME-STRIP " ruht zwischen den Falten, unter einem losen roten Ende." CR>)
-              (T <TELL "Nur die trockenen Wollfalten berühren einander." CR>)>
-        <RTRUE>)
-       (<VERB? EXAMINE>
-        <TELL "Die Wolle ist noch warm vom Trocknen. Ihre beiden gefalteten Ränder treffen sich wie ein Mund.">
-        <COND (<FSET? ,LB-WOOL-PARCEL ,OPENBIT>
-               <TELL ", offen unter einer losen Schleife">
-               <COND (<IN? ,LB-NAME-STRIP ,LB-WOOL-PARCEL>
-                      <TELL "; ein roter Faden ragt heraus, immer noch an einem bestickten Streifen befestigt">)>)
-              (T <TELL ", durch seine Schleife geschlossen">)>
-        <TELL ,PERIOD>
-        <RTRUE>)
-       (<VERB? OPEN CLOSE>
-        <COND (<VERB? CLOSE>
-               <COND (<FSET? ,LB-WOOL-PARCEL ,OPENBIT>
-                      <FCLEAR ,LB-WOOL-PARCEL ,OPENBIT>
-                      <TELL "Sie falten die warme Kante nach innen und ziehen die Schleife darüber." CR>)
-                     (T <TELL "Die gefaltete Kante ist bereits unter der Schlaufe gefangen." CR>)>)
-              (<FSET? ,LB-WOOL-PARCEL ,OPENBIT> <TELL "Die Schleife ist schon schlaff." CR>)
-              (T <FSET ,LB-WOOL-PARCEL ,OPENBIT>
-                 <TELL "Die Schlaufe rutscht zur Seite und die gefaltete Kante öffnet sich." CR>)>
-        <RTRUE>)>>
 
-<ROUTINE LB-NAME-STRIP-F ()
- <COND (<AND <VERB? TAKE> <IN? ,LB-NAME-STRIP ,LB-BESS>>
-        <TELL "Bess hat nicht angeboten, es zurückzugeben." CR>
-        <RTRUE>)
-       (<VERB? READ EXAMINE>
-        <TELL "Der Streifen liest NORA DUNN in rot. Der Schwanz des letzten N ist ein Baum mit drei Zweigen. Es ist keine Markierung, die irgendjemand in ein Inventar setzen würde." CR>
-        <RTRUE>)>>
+
+
+
+
+
+
 
 <ROUTINE LB-PACKING-LESSON-F ()
  <COND (<VERB? READ EXAMINE>
@@ -2287,55 +1766,11 @@
         <TELL "Die Enden des Fadens sind an der Vorderseite verknotet. Wer auch immer das gemacht hat, wollte, dass Kinder spüren, wohin die Finger gehen." CR>
         <RTRUE>)>>
 
-<ROUTINE LB-RELIEF-GRILLE-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE LOOK-BEHIND>
-        <COND (<HERE? LB-PARCEL-STORE>
-               <TELL "Sie können den Tisch im Wechselzähler durch die Balken sehen. Das Regal berührt sie nicht; selbst eine kleine Hand konnte keine Seite erreichen." CR>)
-              (<IN? ,LB-WOOL-PARCEL ,LB-RELIEF-SHELF>
-               <TELL "Ein Stück Wolle sitzt auf dem niedrigen Regal hinter dem Kühlergrill. Der nahe Rand des Regals ist hinter massiven Ziegeln. Um etwas daran zu berühren, müsste man die Ladentür am Side Entry benutzen." CR>)
-              (T <TELL "Ein Quadrat auf dem Regal ist heller als der Rest. Nichts ist nah genug, um sich durch den Kühlergrill zu berühren." CR>)>
-        <RTRUE>)
-       (<VERB? TOUCH RUB PUSH MOVE OPEN TAKE ENTER THROUGH>
-        <COND (<HERE? LB-PARCEL-STORE> <TELL "Die Bars sind aus Ziegeln gemauert. Der Side Entry ist östlich." CR>)
-              (T <TELL "Die Balken sind aus Ziegeln gemauert. Ihre Finger berühren weder Regal noch Riegel. Der Side Entry ist nördlich." CR>)>
-        <RTRUE>)
-       (<AND <EQUAL? ,PRSI ,LB-RELIEF-GRILLE> <VERB? PUT PUT-ON THROW>>
-        <COND (<EQUAL? ,PRSO ,LB-NAME-STRIP>
-               <TELL "Das Tuch würde passen, aber man kann nicht weit genug reichen, um es auf irgendetwas zu setzen. Es würde direkt zu Boden fallen." CR>)
-              (T <TELL "Das ist zu breit für die Lücke. Es gibt eine Tür durch den Seiteneingang." CR>)>
-        <RTRUE>)>>
 
-<ROUTINE LB-RELIEF-SHELF-F ("OPTIONAL" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
-        <COND (<FIRST? ,LB-RELIEF-SHELF>
-               <TELL "am " THE ,LB-RELIEF-SHELF " Sie sehen ">
-               <PRINT-CONTENTS ,LB-RELIEF-SHELF>
-               <TELL ".">)
-              (T <TELL "Ein sauberes Quadrat in den Staubmarken " THE ,LB-RELIEF-SHELF ".">)>
-        <CRLF> <RTRUE>)
-       (.CONTEXT <RFALSE>)
-       (<VERB? EXAMINE>
-        <COND (<IN? ,LB-WOOL-PARCEL ,LB-RELIEF-SHELF>
-               <TELL "Das Regal teilt den Raum in der Höhe, die ein Kind erreichen kann. Ein Wollpaket ruht auf dem unteren Teil." CR>)
-              (T <TELL "Es sieht genau so aus, wie ein Regal sollte, nachdem es seine Arbeit getan hat." CR>)>
-        <RTRUE>)>>
 
-<ROUTINE LB-LOAD-SLING-F ("OPTIONAL" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
-        <COND (<IN? ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
-               <TELL "Len hat eine Last, die in " THE ,LB-LOAD-SLING ": " THE ,LB-WOOL-PARCEL ", weit zurück von der Feuchtigkeit. Seine Knoten heben sich von den Brettern ab." CR>)
-              (T <TELL CA ,LB-LOAD-SLING " liegt schlaff zu lens füßen, mit nichts darin." CR>)>
-        <RTRUE>)
-       (.CONTEXT <RFALSE>)
-       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-LOAD-SLING>>
-        <COND (<EQUAL? ,PRSO ,LB-WOOL-PARCEL> <LB-RELIEF-DELIVER>)
-              (T <TELL "Len hält die Schlinge. \"Nur diese Ladung, bitte. Es gibt einen langen Weg, bevor jemand sie ablegen kann.\"" CR>
-                 <RTRUE>)>)
-       (<VERB? EXAMINE LOOK-INSIDE>
-        <COND (<IN? ,LB-WOOL-PARCEL ,LB-LOAD-SLING>
-               <TELL "Die Schlinge umarmt die Wolle an beiden Seiten. Die tragenden Knoten stehen bereit für eine Hand." CR>)
-              (T <TELL "Die Mitte der Schlinge ist tief genug, um ein Wollpaket zu verhindern, das herausrutscht; der Rand ist breit genug, um es zu ziehen." CR>)>
-        <RTRUE>)>>
+
+
+
 
 <ROUTINE LB-RELIEF-BASIN-F ()
  <COND (<VERB? EXAMINE LOOK-INSIDE>
@@ -2359,16 +1794,7 @@
         <TELL "Sein Ende würde direkt in den Schornstein stürzen. Die Route nach unten ist offen." CR>
         <RTRUE>)>>
 
-<ROUTINE LB-EXCHANGE-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "Bess Dunn steht hinter einem Bock. ">
-        <COND (<IN? ,LB-NAME-STRIP ,LB-BESS>
-               <TELL "Sie hat ihre nadel eingefädelt und rutscht einen roten streifen in ihre manschette. ">)
-              (<G? ,LB-RELIEF-SENT 0>
-               <TELL "Sie hat ihre Nadel wieder eingefädelt. Was auch immer sie ausbessert, die Stiche sehen hinein. ">)
-              (T <TELL "Sie hält eine gewindelose Nadel wie einen Zeiger und bewegt sie von Angesicht zu Angesicht, wenn Menschen vorbeigehen. ">)>
-        <TELL "Neben der Theke hängt eine Packstunde. Die Felt Lane liegt östlich, die Peep Grille west und die Drying Gallery north." CR>
-        <RTRUE>)>>
+
 
 <ROUTINE LB-BOAT-ROOM-LOOK (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
@@ -2415,3 +1841,12 @@
         <TELL "Es ist hier für den Fall, dass jemand die Kurve nicht aufrecht machen kann, besser, es dort zu lassen, wo zwei Leute es erreichen können." CR> <RTRUE>)
        (<VERB? SIT LIE-DOWN ENTER>
         <TELL "Die Leinwand versenkt sich in einen Sitz, aber die Querstange ist für jemanden konzipiert, der still liegt und nicht bequem wartet." CR> <RTRUE>)>>
+
+
+<ROUTINE LB-BEAM-GAUGE-F ()
+ <COND (<VERB? EXAMINE READ>
+        <TELL "In der dünnen Lichtmessblende fehlt ein Quadrat. Grauer Himmel scheint durch den Ausschnitt; das ist eine Öffnung im Rahmen, keine zweite Lampe." CR>)
+       (<VERB? TOUCH RUB>
+        <TELL "Die Kanten des Ausschnitts sind sauber und absichtlich geschnitten. Der Rahmen misst eine Lücke; dahinter ist nichts verborgen." CR>)
+       (T <RFALSE>)>
+ <RTRUE>>

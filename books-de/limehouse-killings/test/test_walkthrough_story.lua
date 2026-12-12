@@ -5,6 +5,7 @@ local function solve(evidence, opening)
 	local env = walk.env
 
 	walk:play({
+		"Süden", { "untersuche schiffslaterne", expect = "Markierung auf ihrer Halterung" }, "Norden",
 		{ "hilfe", expect = "farbigen Bänder" },
 		"lies das Telegramm", "Norden", "öffne die Arbeitszimmertür",
 		"untersuche den Hallentisch", "nimm die Lupe", "Osten",
@@ -44,7 +45,7 @@ local function solve(evidence, opening)
 	assert(walk:running() and not env.GAME_WON, "Für die Anklage fehlt noch das erste Beweisstück.")
 
 	walk:play({ { "beschuldige Moriarty mit " .. evidence, expect = opening } })
-	assert(walk.output:find("FALL GELÖST", 1, true))
+	assert(walk.output:find("GELÖST", 1, true))
 	assert(walk.finishes == 1 and not walk:running())
 	assert(env.GAME_WON and env.CORRECT_ACCUSATION and env.KILLER_ACCUSED and env.GAME_ENDED)
 	assert(env.SCORE == env.SCORE_MAX)

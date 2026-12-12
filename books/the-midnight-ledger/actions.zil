@@ -14,6 +14,8 @@
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <SYNTAX HINT = V-BOOK-HINT>
+<GLOBAL HINT-KEY 0>
+<GLOBAL HINT-LEVEL 0>
 <SYNTAX TURN OBJECT = V-SPIN>
 ; The classic rules only know ATTACK WITH a weapon; a hearing has none, so
 ; a bare "attack ives" reaches the actor's own reply.
@@ -374,48 +376,6 @@
 <VOC-EXACT-FIRST "unfold" "open">
 <VOC-EXACT-FIRST "lift" "open">
 
-<ROUTINE LDG-RETURN-DETAIL ()
- <COND
-  (,LDG-DAWN-8-USED <TELL "Venn uses the return slot you prepared. The astrolabe stays in public custody while the hearing closes." CR CR>)
-  (,LDG-CREW-8-USED <TELL "Venn takes the wages appeal without asking Ives to sign away anything. Six hours go back beside his name." CR CR>)
-  (,LDG-FILE-9-USED <TELL "The pressure on Ives gets its own addendum, on paper no one can quietly mistake for the theft finding." CR CR>)
-  (,LDG-PULSE-9-USED <TELL "Beside the recovered brass Venn places the independent pulse test. The weigh clerk’s work remains on the record." CR CR>)
-  (,LDG-PACK-9-USED <TELL "Venn writes down the distinction your trial established: an untouched dispatch mark was not an untouched crate." CR CR>)
-  (,LDG-BID-9-USED <TELL "The motive stays in the margin where you put it. It puts no bidder’s name under an accusation." CR CR>)
-  (,LDG-QUAY-8-USED <TELL "Venn adds that the quay admitted hand baggage without an inspection, not that everyone carrying a sleeve was guilty." CR CR>)
-  (T <RFALSE>)>>
-
-;"An impression is a real portable corroboration. No amount of guessing at
-  the clock or signing the panel will make it evidence without the test."
-<GLOBAL LDG-IMPRESSION-MATCHED <>>
-<GLOBAL LDG-IMPRESSION-FILED <>>
-
-<SYNTAX COMPARE OBJECT (HELD CARRIED HAVE) WITH OBJECT (ON-GROUND IN-ROOM) = V-LDG-COMPARE>
-
-<ROUTINE V-LDG-COMPARE ()
- <COND
-  (<NOT <EQUAL? ,PRSO ,LDG-PULSE-IMPRESSION>> <TELL "Those two things give you no comparable marks." CR>)
-  (<NOT <EQUAL? ,PRSI ,MSCALE>> <TELL "An impression from the clock shop should be checked at the scale printer, not copied into any ledger you happen to find." CR>)
-  (,LDG-IMPRESSION-MATCHED <TELL "The two pulse marks still match the scale printer's double notch." CR>)
-  (T <SETG LDG-IMPRESSION-MATCHED T> <SCORE-UPD 3>
-   <TELL "The double notch on the impression fits the scale printer's own mark. This corroborates the time without depending on the wall clock or Ives's word." CR>)>>
-
-<ROUTINE LDG-PULSE-IMPRESSION-F ()
- <COND
-  (<VERB? EXAMINE READ> <TELL "Two double notches mark 11:57 and 12:03. Venn would want this compared with the scale printer itself, not just another copy of the times." CR>)
-  (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MVENN>>
-   <COND (,LDG-IMPRESSION-FILED <TELL "Venn finishes her comparison note and slides the impression back into your hand." CR>)
-         (<NOT ,LDG-IMPRESSION-MATCHED> <TELL "“Compare it with the scale printer,” Venn says. “I won't put in another untested clock.”" CR>)
-         (T <SETG LDG-IMPRESSION-FILED T> <SCORE-UPD 3>
-            <TELL "Venn records an independently authenticated interval beside the weight. She leaves the impression with you until someone can sign for the lot itself." CR>)>)>>
-
-<ROUTINE LDG-CREW-8-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A dull tin union tube protrudes from the panelling. Piecework Alcove is north and Return Landing above." CR>
-  <COND (,LDG-FILE-6-USED <TELL "An open passage leads southwest to Arbitrator’s Return." CR>)
-        (T <TELL "The way southwest to Arbitrator’s Return is shut." CR>)>
-  <RTRUE>)>>
-
-;"Reader choices."
 <ROUTINE SUGGEST-ACTIONS ()
  <COND
   (<EQUAL? ,HERE ,VESTIBULE>
@@ -459,76 +419,3 @@
    <CHOICE "registry.smell" "Step close enough to catch Orr's scent" "smell assessor orr" ,CHOICE-INVESTIGATE 97>
    <CHOICE "registry.3" "Return to the hearing" "south" ,CHOICE-INVESTIGATE 97>)
  >>
-
-;"The cuff in the slot belongs to a cover, not the coat in evidence."
-
-
-<ROUTINE LDG-WITNESS-LOOKOUT-F (R)
- <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "Elbows have polished a strip under the sight slot.">
-        <COND (<IN? ,LDG-NELL ,HERE>
-               <TELL " Nell has left her draft by the slot.">)
-              (T <TELL " Nell has left the strip clear, with the old draft lying beside it.">)>
-        <CRLF>)>>
-
-<ROUTINE LDG-WITNESS-SLOT-F ()
- <COND (<VERB? EXAMINE LOOK-INSIDE LOOK-THROUGH>
-        <TELL "A sight slot cut through the wall. Through it you can see the passage beyond." CR>)
-       (<VERB? LISTEN> <TELL "The wall gives you only silence from the other side." CR>)
-       (<VERB? LOOK-UNDER RUB> <TELL "Two grooves mark where someone shorter than you rested her elbows." CR>)
-       (<VERB? OPEN PUSH> <TELL "It's a hole cut through wood, not a window." CR>)>>
-
-<ROUTINE LDG-INITIAL-SLIP-F ()
- <COND (<VERB? EXAMINE READ>
-        <COND (<IN? ,LDG-NELL ,HERE>
-               <TELL "The draft reads I SAW THE PORTER GO OUT. Nell's pencil has gone twice round SAW and once round PORTER." CR>)
-              (T <TELL "Nell left the draft crossed through once, still legible. At the foot: SEE CORRECTION. She hasn't torn it up." CR>)>)
-       (<VERB? TAKE> <TELL "It's her draft. You can read it, but you can't carry her words off while she's still deciding on them." CR>)
-       (<VERB? RUB> <TELL "Where the pencil has gone twice round, the paper is almost worn through." CR>)>>
-
-
-
-
-<ROUTINE LDG-NELL-F ()
- <COND
-  (<AND <VERB? TELL> <EQUAL? ,PRSI ,LDG-WITNESS-SLOT ,LDG-INITIAL-SLIP>>
-   <COND (<NOT ,LDG-SAW-CUFF>
-          <TELL "“Try looking through it first,” Nell says. “I want to know which part you would have put down.”" CR>
-          <COND (<FSET? ,LDG-AIRING-ARM ,TOUCHBIT>
-                 <TELL "She squints. “It's empty now. Can you put back whatever was there?”" CR>)>)
-         (<NOT ,LDG-TRIED-RACK>
-          <TELL "“You saw a cuff too?” Her pencil goes back to the word PORTER. “There's a way round behind the wall. I couldn't see a hand from here.”" CR>)
-         (T <MOVE ,LDG-NELL ,LDG-COPY-HATCH>
-            <MOVE ,LDG-NELL-COPY ,LDG-COPY-LEDGE>
-            <FCLEAR ,LDG-NELL-COPY ,INVISIBLE>
-            <TELL "“A sleeve can go by when nobody goes by.” Nell says it once in a question and the second time without one. She strikes through her sentence instead of rubbing it away. “I'll keep the first copy with the mistake on. If I only leave the right part, it looks as if I never said the other.” She takes her pencil round to the copy hatch." CR>)>
-   <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
-  (<AND <VERB? TELL> <EQUAL? ,PRSI ,LDG-NELL-COPY>>
-   <TELL "“That one's for him,” Nell says. “I would bring it myself, but I think he has had enough people he doesn't know look in on him tonight.”" CR>
-   <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
-  (<VERB? EXAMINE HELLO TELL>
-   <COND (<IN? ,LDG-NELL ,LDG-COPY-HATCH>
-          <TELL "Nell puts her pencil in her hair. “I'm going to remember what that felt like,” she says. “Not the mistake. The bit just before it, when I thought I was sure.”" CR>)
-         (T <TELL "“They wrote my name on the line for witnesses.” Nell presses both her elbows into the polished strip. “It looked very fine there. I don't want it on the wrong line.”" CR>)>
-   <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)
-  (<VERB? LISTEN> <TELL "She says her sentence so quietly you can only hear where she stops for breath." CR>)>>
-
-
-<ROUTINE LDG-NELL-COPY-F ()
- <COND (<VERB? EXAMINE READ>
-        <TELL "Nell has written, I SAW A GREY CUFF. I DID NOT SEE A HAND OR A FACE. Below it there is a smaller sentence: I am sorry I used your name for the words I didn't have." CR>)
-       (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MIVES>>
-        <LDG-IVES-READ-COPY> <RTRUE>)
-       (<AND <VERB? GIVE> <EQUAL? ,PRSI ,MVENN>>
-        <TELL "Venn keeps her pen down. “That's addressed to Ives. Don't turn it into evidence that says more than she saw.” You keep the copy." CR>
-        <RTRUE>)
-       (<VERB? RUB LOOK-BEHIND>
-        <TELL "The new ink has sunk through at the full stop, no farther." CR>)>>
-
-<ROUTINE LDG-IVES-READ-COPY ()
- <COND (<NOT <HELD? ,LDG-NELL-COPY>>
-        <TELL "Bring him her own words, not another version of them." CR>)
-       (,LDG-IVES-HEARD-COPY
-        <TELL "“I've read it.” Ives looks at the folded page. “Read that last line twice.” You still have the copy." CR>)
-       (T <SETG LDG-IVES-HEARD-COPY T> <SCORE-UPD 1>
-          <TELL "Ives puts one thumb on the paper to stop it curling. “She left my name out of the right sentence and put it in the right one.” He waits until you can read both lines too, then slides the copy back." CR>)>>

@@ -23,7 +23,7 @@
 	<ASSERT "The drawer key cannot open the safe" <NOT <FSET? ,WALL-SAFE ,OPENBIT>>>
 	<CO-RESUME ,CO "open safe with safe key">
 	<ASSERT "The safe key opens its safe" <FSET? ,WALL-SAFE ,OPENBIT>>
-	<SETG HERE ,OVERGROWN-GARDEN> <MOVE ,WINNER ,HERE>
+	<SETG HERE ,STAFF-QUARTERS> <MOVE ,WINNER ,HERE>
 	<ASSERT-TEXT "does not fit" <CO-RESUME ,CO "open chapel door with safe key">>
 	<ASSERT "The safe key cannot open the chapel" <NOT ,CHAPEL-UNLOCKED>>
 	<CO-RESUME ,CO "open chapel door with chapel key">

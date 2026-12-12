@@ -39,7 +39,8 @@
        (<EQUAL? ,HERE ,GALLERY> <TELL "Der Wind riecht nach Seetang, wo er die Galerie betritt, und nach nassem Eisen, wo er sie verlässt." CR>)
        (T <TELL "Nichts ändert sich, während du stillstehst." CR>)>
  <RTRUE>>
-<SYNTAX DREHEN OBJECT = V-SPIN>
+<SYNTAX DREHE OBJECT = V-SPIN>
+<SYNTAX SITZ AUF OBJECT = V-CLIMB-ON>
 
 <ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
     <COND (<EQUAL? ,HINT-KEY .KEY>

@@ -187,6 +187,7 @@ der Spieler nie im Dunkeln steht."
 ; === AKTIONSHANDLER ===
 
 <SYNTAX SAY HELLO = V-SAY-HELLO>
+<SYNTAX SAGE HALLO = V-SAY-HELLO>
 <SYNTAX HINT = V-HINTS>
 <SYNONYM HINT HINTS>
 <SYNTAX PEEL OBJECT = V-MOVE PRE-MOVE>
@@ -195,6 +196,10 @@ der Spieler nie im Dunkeln steht."
 <SYNTAX INJECT OBJECT WITH OBJECT = V-INJECT>
 <SYNTAX SHOW OBJECT (HELD CARRIED HAVE) TO OBJECT = V-SHOW>
 <SYNTAX KINDLE OBJECT WITH OBJECT = V-IGNITE>
+<SYNTAX ENTZÜNDE OBJECT WITH OBJECT = V-IGNITE>
+<SYNTAX SCHALTE OBJECT = V-LAMP-ON>
+<SYNTAX DREHE OBJECT (FIND TURNBIT) (HELD CARRIED ON-GROUND IN-ROOM) = V-TURN-BARE>
+<SYNTAX INJIZIERE OBJECT WITH OBJECT = V-INJECT>
 <SYNTAX TURN OBJECT (FIND TURNBIT) (HELD CARRIED ON-GROUND IN-ROOM) = V-TURN-BARE>
 <SYNTAX LISTEN = V-LISTEN-AROUND>
 <SYNTAX SMELL = V-SMELL-AROUND>
@@ -2102,8 +2107,6 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
     <COND (<VERB? READ> <TELL "Beginnend am Fuß des Kreuzes kannst du eine einzelne gravierte Linie den ganzen Weg bis zu ihrem Anfang verfolgen." CR>)
           (<VERB? RUB> <TELL "Die Linie fühlt sich wie eine feine Rille an, selbst dort, wo das Silber sie erhaben erscheinen lässt." CR>)>>
 
-<ROUTINE DETAIL-BRASS-DOME-F ()
-    <COND (<VERB? RING> <PERFORM ,V?RING ,BELL>)>>
 
 <ROUTINE CORRIDOR-STEPS-F ()
     <COND (<VERB? CLIMB-FOO CLIMB-UP> <DO-WALK ,P?UP>)>>

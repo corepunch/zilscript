@@ -1,14 +1,11 @@
-# Die letzte Sendung
+# Die letzte Sendung — Übersetzungsstatus
 
-Im Katalog: `books-de/Catalog.lua`.
+Die deutsche Ausgabe begleitet die kompakte Fassung mit 20 Räumen. Sie enthält
+die Ermittlungsroute über Fallbuch, Sendestudio, Schnitt, Archiv, Werkstatt,
+Generator, Kabelgang, Krankenbelege, Telegraphenquittung und Dienstplan. Der
+Fall wird mit Uhr, Spanngewicht, Schallplatte und Schuhspur rekonstruiert.
 
-Der deutsche Entwurf löst den Hauptfall in 73 Texteingaben und 71 nummerierten
-Auswahlen. Fünfzehn Spieltests bestehen. Sie decken die Küste, den
-Überwachungskreis, den Seilweg, die Lohnabrechnung, den zweiten Hörer, die
-Wartungs- und Dachwege, Beweise und Versiegelung, die Rückkehrlinie, die
-Dachwacht, den Füllfederhalter und das geflickte Ölzeug ab.
-
-Die Sturmkammer, die Sortiernische, der Abfluss und der Netzbogen mit der
-tragbaren Querplatte, der Hilfspaket- und Familiennameweg vom Filzgang bis
-zum Bootsraum sowie die Teekanneszene wurden übersetzt und getestet.
-Begleiterauswahlen `LB-STORM-CHOICES` und `LB-RELIEF-CHOICES` ergänzt.
+Die verbleibenden deutschen Tests prüfen die Hauptroute, Begleiterauswahlen,
+den Füllhalter und die Erreichbarkeit der retained roof, runnel, and service
+routes. Die früheren Zusatzbezirke samt Ölzeug-, Dach-, Rückkehrbank- und
+Zusatzbeweis-Szenen gehören nicht mehr zum Spiel.

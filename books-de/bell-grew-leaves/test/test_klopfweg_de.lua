@@ -1,12 +1,24 @@
 local walk = require("tests.story_walk").new("books-de.bell-grew-leaves.bell-grew-leaves")
-walk:play({
-	"norden", "osten", "oben", "norden", "osten", "norden",
-	"nimm filzzunge", "osten", "süden",
-	{ "klopfe an block", expect = "tiefes BONG" },
-	{ "lege filzzunge in block", expect = "kleinen Schilflöcher" },
-	{ "klopfe an block", expect = "drei kleine Ticks" },
-	{ "klopfe an block", expect = "genügt vorerst" },
-	"norden", { "höre klangschale", expect = "Lachen eines Kindes" },
-})
-assert(walk.env.BL_TAP_HEARD, "Die ferne Antwort muss gehört worden sein")
-print("ok - deutscher Klopfweg und Antwort")
+local e = walk.env
+local function sees(command, phrase)
+	local reply = walk:command(command)
+	assert(reply:find(phrase, 1, true), command .. ": " .. reply)
+end
+
+walk:play({"osten", "nimm docht", "süden", "süden"})
+sees("untersuche filzzunge", "Birnbaumstaub")
+walk:play({"nimm filzzunge", "norden"})
+sees("lege docht in block", "behältst es in der Hand")
+assert(e.INQ(e.WICK, e.WINNER), "Der Hauptdocht bleibt beim falschen Werkzeug erhalten")
+sees("klopfe an block", "tiefes BONG")
+walk:command("lege filzzunge in block")
+sees("klopfe an block", "drei kleine Ticks")
+assert(e.BL_TAP_PENDING)
+walk:play({"klopfe an block", "klopfe an block"})
+local reply = walk:command("klopfe an block")
+assert(reply:find("tiefe Antwort", 1, true), reply)
+assert(e.BL_TAP_ANSWERED and e.BL_TAP_HEARD and not e.BL_TAP_PENDING)
+sees("nimm filzzunge", "Genommen")
+sees("klopfe an block", "tiefes BONG")
+assert(e.INQ(e.WICK, e.WINNER), "Die Akustikfüllung darf den Hauptdocht nicht verändern")
+print("ok - deutscher Klopfweg: falsches Werkzeug, zeitversetzte Antwort und reversible Dämpfung")

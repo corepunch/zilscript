@@ -1,4 +1,4 @@
--- Drive both endings exclusively through the story's German companion choices.
+-- Drive both endings through the retained German main-story choices.
 local Walk = require("tests.story_walk")
 local function play(ending)
 	local game = Walk.new("books-de.pocket-weather.pocket-weather")
@@ -14,7 +14,7 @@ local function play(ending)
 	}
 	for _, id in ipairs(route) do
 		local query = game.env.COMPANION_QUERY()
-		assert(query.ok, id)
+		assert(query.ok, id .. ": " .. tostring(query.error))
 		local found
 		for _, card in ipairs(query.choices) do if card.id == id then found = true end end
 		assert(found, "missing choice " .. id)
@@ -30,4 +30,4 @@ local function play(ending)
 end
 play("main.drizzle")
 play("main.shower")
-print("ok - beide Wetterenden durch deutsche Auswahlmöglichkeiten")
+print("ok - beide Wetterenden durch deutsche Hauptauswahlmöglichkeiten")

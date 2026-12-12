@@ -6,7 +6,7 @@
  (DESC "Signal Desk")>
 
 <ROOM CAMP (IN ROOMS) (FLAGS RLANDBIT ONBIT) (NORTH TO SPAN) (SOUTH TO RIDGE)
- (UP TO BWX-GATEHOUSE IF BW-SIGNAL-ROUTE ELSE "The gatehouse steps open after a route signal is sent.") (ACTION BW-CAMP-F)
+ (UP TO BWX-GATEHOUSE IF BW-PASSENGERS-READ ELSE "Read the passenger board in the dispatch yard before climbing to the gatehouse.") (ACTION BW-CAMP-F)
  (DESC "The Makeshift Camp")>
 
 <ROOM SPAN (IN ROOMS) (FLAGS RLANDBIT ONBIT) (SOUTH TO CAMP)
@@ -196,8 +196,8 @@
 
 <ROOM BWX-GATEHOUSE
  (IN ROOMS) (DESC "Gatehouse") (FLAGS RLANDBIT ONBIT)
- (LDESC "Two painted levers stand in this gatehouse, one marked RIDGE and one CANAL. Through the open wall you can see how the two paths diverge below. Steps down to camp open once a route is sent.")
- (DOWN TO CAMP IF BW-SIGNAL-ROUTE ELSE "Send a route signal before taking the camp steps.")>
+ (LDESC "Two painted levers stand in this gatehouse, one marked RIDGE and one CANAL. Through the open wall you can see how the two paths diverge below. An open stair descends to camp.")
+ (DOWN TO CAMP)>
 
 <ROOM BWX-COMMONS
  (IN ROOMS) (DESC "The Village Commons") (FLAGS RLANDBIT ONBIT)

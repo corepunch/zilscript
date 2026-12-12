@@ -7,7 +7,7 @@
 	<SETG HERE ,CHAPEL> <MOVE ,WINNER ,HERE>
 	<ASSERT-TEXT "south" <CO-RESUME ,CO "look">>
 	<CO-RESUME ,CO "south">
-	<ASSERT "The chapel return reaches the garden" <==? ,HERE ,OVERGROWN-GARDEN>>
+	<ASSERT "The chapel return reaches staff quarters" <==? ,HERE ,STAFF-QUARTERS>>
 	<SETG HERE ,BASEMENT-CORRIDOR> <MOVE ,WINNER ,HERE>
 	<SETG BOILER-LIT <>> <SETG VALVE-TURNED-FLAG <>>
 	<ASSERT-TEXT "no steam" <CO-RESUME ,CO "turn pipe valve">>

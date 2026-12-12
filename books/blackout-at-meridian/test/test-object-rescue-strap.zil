@@ -6,7 +6,7 @@
  <ASSERT-TEXT "orange rescue strap" <CO-RESUME ,CO "look">>
  <ASSERT-TEXT "Pick up" <CO-RESUME ,CO "tie strap to rails">>
  <CO-RESUME ,CO "take rescue strap">
- <ASSERT-TEXT "needs something solid" <CO-RESUME ,CO "tie strap to cable">>
+ <ASSERT-TEXT "something fixed" <CO-RESUME ,CO "tie strap to cable">>
  <ASSERT "Wrong target leaves strap in hand" <IN? ,MD-RESCUE-STRAP ,WINNER>>
  <ASSERT-TEXT "carriage stops swinging" <CO-RESUME ,CO "tie rescue strap to rails">>
  <ASSERT "Only the actual strap position makes the rescue safe" <MD-STRAP-TAUT?> <NOT ,RESCUED>>

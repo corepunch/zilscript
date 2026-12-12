@@ -24,4 +24,4 @@
  <ASSERT-TEXT "My lot can use the river stairs now" <CO-RESUME ,CO "ask chief about station">>
  <ASSERT "Hearing the reaction leaves the bridge route intact" ,RESCUED ,MD-RELAY <EQUAL? ,HERE ,BRIDGE>>
  <CO-RESUME ,CO "west">
- <ASSERT "You can still reach the river stairs" <EQUAL? ,HERE ,MD-RIVER-STAIRS>>>
+ <ASSERT "The cleared bridge opens the river landing" <EQUAL? ,HERE ,MD-FERRY-LANDING>>>

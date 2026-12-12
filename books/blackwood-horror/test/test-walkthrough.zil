@@ -116,37 +116,26 @@
 	<ASSERT "Take observation logbook" <CO-RESUME ,CO "take logbook" T> <==? <LOC ,OBSERVATION-LOGBOOK> ,ADVENTURER>>
 	<ASSERT-TEXT "189" <CO-RESUME ,CO "read logbook">> ;"Learn about Patient 189's treatment"
 	<ASSERT "Drop observation logbook (no longer needed)" <CO-RESUME ,CO "drop logbook" T> <N==? <LOC ,OBSERVATION-LOGBOOK> ,ADVENTURER>>
-	<ASSERT "Enter Administrative Wing" <CO-RESUME ,CO "walk north" T> <==? ,HERE ,ADMINISTRATIVE-WING>>
-	<ASSERT-TEXT "189" <CO-RESUME ,CO "examine papers">> ;"Find memo about Patient 189 and chapel"
-	<ASSERT "Enter Director's Office" <CO-RESUME ,CO "walk east" T> <==? ,HERE ,DIRECTORS-OFFICE>>
-	<ASSERT-TEXT "mordecai" <CO-RESUME ,CO "examine portrait">> ;"See Dr. Heinrich Mordecai's portrait"
-	<ASSERT-TEXT "blank" <CO-RESUME ,CO "examine book">> ;"Notice the red leather book with blank spine"
-	<ASSERT "Open hollow book to reveal safe key" <CO-RESUME ,CO "open book"> <FSET? ,HOLLOW-BOOK ,OPENBIT>>
-	<ASSERT "Take safe key from hollow book" <CO-RESUME ,CO "take key" T> <==? <LOC ,SAFE-KEY> ,ADVENTURER>>
-	<ASSERT-TEXT "locked" <CO-RESUME ,CO "examine safe">> ;"Notice wall safe"
-	<ASSERT "Open safe with safe key" <CO-RESUME ,CO "unlock safe with key"> <FSET? ,WALL-SAFE ,OPENBIT>>
-	<ASSERT "Drop safe key (no longer needed)" <CO-RESUME ,CO "drop key" T> <N==? <LOC ,SAFE-KEY> ,ADVENTURER>>
-	<ASSERT "Take Dr. Mordecai's private notes" <CO-RESUME ,CO "take notes" T> <==? <LOC ,MORDECAI-NOTES> ,ADVENTURER>>
-	<ASSERT-TEXT "transcended" <CO-RESUME ,CO "read notes">> ;"Learn Patient 189 transcended death"
-	<ASSERT "Drop Dr. Mordecai's notes (no longer needed)" <CO-RESUME ,CO "drop notes" T> <N==? <LOC ,MORDECAI-NOTES> ,ADVENTURER>>
-	<ASSERT "Take chapel key (iron key with cross)" <CO-RESUME ,CO "take chapel key" T> <==? <LOC ,CHAPEL-KEY> ,ADVENTURER>>
-	<ASSERT "Return to Administrative Wing" <CO-RESUME ,CO "walk west" T> <==? ,HERE ,ADMINISTRATIVE-WING>>
-	<ASSERT "Enter Staff Quarters" <CO-RESUME ,CO "walk north" T> <==? ,HERE ,STAFF-QUARTERS>>
-	<ASSERT-TEXT "photograph" <CO-RESUME ,CO "examine lockers">> ;"Find personal items"
-	<ASSERT "Take staff photo from 1950" <CO-RESUME ,CO "take photograph" T> <==? <LOC ,PHOTOGRAPH> ,ADVENTURER>>
-	<ASSERT-TEXT "1950" <CO-RESUME ,CO "examine photograph">> ;"See the sanitarium staff"
-	<ASSERT "Drop staff photograph (no longer needed)" <CO-RESUME ,CO "drop photograph" T> <N==? <LOC ,PHOTOGRAPH> ,ADVENTURER>>
-	<ASSERT "Enter Cafeteria" <CO-RESUME ,CO "walk west" T> <==? ,HERE ,CAFETERIA>>
-	<ASSERT-TEXT "bell" <CO-RESUME ,CO "examine counter">> ;"Old service area"
-	<ASSERT "Take service bell (optional)" <CO-RESUME ,CO "take bell" T> <==? <LOC ,BELL> ,ADVENTURER>>
-	<ASSERT "Drop service bell (optional item, not needed)" <CO-RESUME ,CO "drop bell" T> <N==? <LOC ,BELL> ,ADVENTURER>>
-	<ASSERT "Enter Overgrown Garden" <CO-RESUME ,CO "walk north" T> <==? ,HERE ,OVERGROWN-GARDEN>>
-	<ASSERT-TEXT "chapel door is locked" <CO-RESUME ,CO "walk north">> ;"Not 'You can't go that way'"
-	<ASSERT-TEXT "dead" <CO-RESUME ,CO "examine garden">> ;"Wild tangle of dead plants"
-	<ASSERT-TEXT "hope" <CO-RESUME ,CO "examine door">> ;"Chapel door with ominous message"
-	<ASSERT "Use chapel key to unlock final area" <CO-RESUME ,CO "unlock door with key"> ,CHAPEL-UNLOCKED>
-	<ASSERT "Drop chapel key after unlocking" <CO-RESUME ,CO "drop key" T> <N==? <LOC ,CHAPEL-KEY> ,ADVENTURER>>
-	<ASSERT "Enter Chapel - Final Location" <CO-RESUME ,CO "walk north" T> <==? ,HERE ,CHAPEL>>
+	<ASSERT "Enter Director's Office" <CO-RESUME ,CO "walk north" T> <==? ,HERE ,DIRECTORS-OFFICE>>
+		<ASSERT-TEXT "mordecai" <CO-RESUME ,CO "examine portrait">>
+		<ASSERT-TEXT "blank" <CO-RESUME ,CO "examine book">>
+		<ASSERT "Open hollow book to reveal safe key" <CO-RESUME ,CO "open book"> <FSET? ,HOLLOW-BOOK ,OPENBIT>>
+		<ASSERT "Take safe key from hollow book" <CO-RESUME ,CO "take key" T> <==? <LOC ,SAFE-KEY> ,ADVENTURER>>
+		<ASSERT-TEXT "locked" <CO-RESUME ,CO "examine safe">>
+		<ASSERT "Open safe with safe key" <CO-RESUME ,CO "unlock safe with key"> <FSET? ,WALL-SAFE ,OPENBIT>>
+		<ASSERT "Drop safe key" <CO-RESUME ,CO "drop key" T> <N==? <LOC ,SAFE-KEY> ,ADVENTURER>>
+		<ASSERT "Take Dr. Mordecai's private notes" <CO-RESUME ,CO "take notes" T> <==? <LOC ,MORDECAI-NOTES> ,ADVENTURER>>
+		<ASSERT-TEXT "transcended" <CO-RESUME ,CO "read notes">>
+		<ASSERT "Drop Dr. Mordecai's notes" <CO-RESUME ,CO "drop notes" T> <N==? <LOC ,MORDECAI-NOTES> ,ADVENTURER>>
+		<ASSERT "Take chapel key" <CO-RESUME ,CO "take chapel key" T> <==? <LOC ,CHAPEL-KEY> ,ADVENTURER>>
+		<ASSERT "Enter Staff Quarters" <CO-RESUME ,CO "walk north" T> <==? ,HERE ,STAFF-QUARTERS>>
+		<ASSERT-TEXT "photograph" <CO-RESUME ,CO "examine lockers">>
+		<ASSERT "Take staff photograph from 1950" <CO-RESUME ,CO "take photograph" T> <==? <LOC ,PHOTOGRAPH> ,ADVENTURER>>
+		<ASSERT-TEXT "1950" <CO-RESUME ,CO "examine photograph">>
+		<ASSERT "Drop staff photograph" <CO-RESUME ,CO "drop photograph" T> <N==? <LOC ,PHOTOGRAPH> ,ADVENTURER>>
+		<ASSERT-TEXT "chapel door is locked" <CO-RESUME ,CO "walk north">>
+		<ASSERT "Use chapel key to unlock final area" <CO-RESUME ,CO "open chapel door with chapel key"> ,CHAPEL-UNLOCKED>
+		<ASSERT "Enter Chapel - Final Location" <CO-RESUME ,CO "walk north" T> <==? ,HERE ,CHAPEL>>
 	<ASSERT-TEXT "symbols" <CO-RESUME ,CO "examine pews">> ;"Strange carved symbols"
 	<ASSERT-TEXT "green" <CO-RESUME ,CO "examine candles">> ;"Unnatural green flames"
 	<ASSERT-TEXT "altar" <CO-RESUME ,CO "examine box">> ;"Wooden box beneath altar"

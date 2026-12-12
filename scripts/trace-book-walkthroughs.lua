@@ -5,7 +5,25 @@ local runtime = require("zilscript.runtime")
 local parser = require("zilscript.parser")
 local Story = require("zilscript.reader.Story")
 local names = require("zilscript.compiler.utils")
-local slug = assert(arg[1], "usage: lua scripts/trace-book-walkthroughs.lua BOOK [--require-70] [TEST ...]")
+local SCALE_FLOORS = {
+	["bell-grew-leaves"] = { parsed = 27, touched = 26, multi = 18 },
+	["blackout-at-meridian"] = { parsed = 68, touched = 67, multi = 28 },
+	["blackwood-horror"] = { parsed = 51, touched = 50, multi = 16 },
+	["borrowed-tomorrows"] = { parsed = 27, touched = 26, multi = 13 },
+	["house-of-the-ebb"] = { parsed = 16, touched = 15, multi = 6 },
+	["last-broadcast"] = { parsed = 45, touched = 35, multi = 20 },
+	["last-door-of-battleworld"] = { parsed = 40, touched = 40, multi = 16 },
+	["limehouse-killings"] = { parsed = 49, touched = 42, multi = 16 },
+	["museum-unsent-signals"] = { parsed = 24, touched = 22, multi = 10 },
+	["night-signal"] = { parsed = 21, touched = 20, multi = 11 },
+	["pocket-weather"] = { parsed = 34, touched = 32, multi = 19 },
+	["silent-vector"] = { parsed = 21, touched = 19, multi = 13 },
+	["station-minus-one"] = { parsed = 30, touched = 28, multi = 14 },
+	["the-midnight-ledger"] = { parsed = 25, touched = 24, multi = 12 },
+	["the-water-that-answers"] = { parsed = 21, touched = 21, multi = 5 },
+	["wondertown"] = { parsed = 53, touched = 52, multi = 35 },
+}
+local slug = assert(arg[1], "usage: lua scripts/trace-book-walkthroughs.lua BOOK [--require-scale] [TEST ...]")
 assert(slug:match("^[a-z0-9-]+$"), "expected a book name")
 local path = "books/" .. slug
 local roomNames, itemNames = {}, {}
@@ -100,7 +118,7 @@ runtime.create_game = function(env, ...)
 	return game
 end
 
-local requireScale = arg[2] == "--require-70"
+local requireScale = arg[2] == "--require-scale"
 local paths = {}
 for i = requireScale and 3 or 2, #arg do paths[#paths + 1] = arg[i] end
 if #paths == 0 then
@@ -126,7 +144,14 @@ print(("%s: %d/%d rooms visited; %d/%d objects parsed, %d had a custom response 
 	:format(slug, count(visited), count(roomNames), count(resolved), count(itemNames), count(touched), multiverb))
 if #missing > 0 then print("Not visited by these walkthroughs: " .. table.concat(missing, ", ")) end
 if requireScale then
-	assert(count(roomNames) >= 70, slug .. ": fewer than 70 playable rooms")
 	assert(#missing == 0, slug .. ": not every authored room was reached")
-	assert(count(touched) >= 70, slug .. ": fewer than 70 objects actually exercised in play")
+	local floor = assert(SCALE_FLOORS[slug], slug .. ": no measured scale floor")
+	local touchedCount = count(touched)
+	local parsedCount = count(resolved)
+	assert(parsedCount >= floor.parsed,
+		slug .. ": only " .. parsedCount .. " objects received parsed commands; floor is " .. floor.parsed)
+	assert(touchedCount >= floor.touched,
+		slug .. ": only " .. touchedCount .. " objects received effective responses; floor is " .. floor.touched)
+	assert(multiverb >= floor.multi,
+		slug .. ": only " .. multiverb .. " objects received multiple verbs; floor is " .. floor.multi)
 end

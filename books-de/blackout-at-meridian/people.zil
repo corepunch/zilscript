@@ -9,7 +9,7 @@
  (SYNONYM DECKHAND INEZ PASSENGER DECKSFRAU PASSAGIER) (ADJECTIVE STRANDED FERRY)
  (FLAGS ACTORBIT NDESCBIT) (DESCFCN MD-DECKHAND-F) (ACTION MD-DECKHAND-F)>
 
-<OBJECT MD-PATIENTS (IN MD-CLINIC-WARD) (DESC "Kliniikpatienten")
+<OBJECT MD-PATIENTS (IN MD-CLINIC-WARD) (DESC "Klinikpatienten")
  (SYNONYM PATIENT PATIENTS PEOPLE PATIENTEN PERSONEN LEUTE) (ADJECTIVE CLINIC WARD)
  (FLAGS NDESCBIT) (ACTION MD-PATIENTS-F)>
 
@@ -18,8 +18,8 @@
  (FLAGS NDESCBIT) (ACTION MD-STALLHOLDERS-F)>
 
 <ROUTINE CREW-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <COND (,RESCUED <TELL CTHE ,CREW " ist unter der Brücke." CR>)
-              (T <TELL CTHE ,CREW " hält ein Netz darunter." CR>)>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <COND (,RESCUED <TELL "Das Rettungsteam ist unter der Brücke." CR>)
+              (T <TELL "Das Rettungsteam hält ein Netz unter der Straßenbahn." CR>)>)
        (.CONTEXT <RFALSE>)
        (<VERB? EXAMINE>
         <COND (,RESCUED <MSG-CREW-EXAMINE-RESCUED>)
@@ -85,10 +85,10 @@
 <ROUTINE MD-PATIENTS-F ()
  <COND (<VERB? EXAMINE LISTEN>
         <COND (,MD-CLINIC <TELL "Mara nimmt oben Namen auf. Alle haben es aus der Station geschafft." CR>)
-              (T <TELL "Mara hält eine Hand am Trolley. Sie braucht einen freien Weg nach oben und die Namen aus " THE ,MD-MANIFEST ,PERIOD>)>)
+              (T <TELL "Mara hält eine Hand am Wagen. Sie braucht einen freien Weg nach oben und Inez' Namen vom Kaiverzeichnis." CR>)>)
        (<VERB? RPG-RESCUE PULL MOVE>
         <COND (,MD-CLINIC <TELL "Die Patienten sind bereits in Sicherheit." CR>)
-              (<NOT ,MD-MANIFEST-READ> <TELL "Mara lässt niemanden zurück. Lies Inez' Manifest im Kaiuntestand." CR>)
+              (<NOT ,MD-MANIFEST-READ> <TELL "Mara lässt niemanden zurück. Lies Inez' Kaiverzeichnis am Kai." CR>)
               (<NOT ,MD-RAMP> <TELL "Die Rampe muss zuerst oben sein. Nutze die Gegensprechanlage oder die Handpumpe im Hof." CR>)
               (<NOT ,MD-TROLLEY> <TELL "Der Trolley könnte rutschen. Stell seine Sperre ein, bevor du jemanden bewegst." CR>)
               (T <SETG MD-CLINIC T>
@@ -178,7 +178,7 @@
  (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-SALMA-F) (ACTION MD-SALMA-F)>
 
 <ROUTINE MD-SALMA-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-SALMA " steht neben " THE ,MD-TOOL-CUP "." CR>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL "Salma steht neben dem Werkzeugbecher." CR>)
        (.CONTEXT <RFALSE>)
        (<VERB? EXAMINE>
         <TELL "Eine Fettlinie zieht sich von Salmas kleinem Finger bis zur Naht ihres Ärmels. Sie hält einen Stiefel auf einer losen Diele und sucht nach etwas, woran sie sich festhalten kann, ohne die Hand nach außen zu strecken." CR>)
@@ -211,7 +211,7 @@
                <TELL "Edda legt ihre Handfläche gegen die Wand. »Versuch die kleine Glocke, nicht eine Alarmglocke. Wir bringen der Klinik bei, wie man hinausgeht, nicht wie man flieht.«" CR>)>)
        (<AND <EQUAL? ,PRSI ,MD-EDDA> <VERB? MD-SHOW GIVE>>
         <COND (<NOT <EQUAL? ,PRSO ,MD-PRACTICE-BELL>>
-               <TELL "Edda wischt ihre Hände ab, dann wartet sie, was du mit " THE ,PRSO " vorhast" ,PERIOD>)
+               <TELL "Edda wischt ihre Hände ab und wartet, was du mit dem Gegenstand vorhast." CR>)
               (<VERB? GIVE>
                <TELL "»Gib sie mir nicht. Ich habe eine Erwachsenenreichweite.« Edda zeigt nach unten. »Lass Mina entscheiden, was sie selbst läuten kann.«" CR>)
               (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
@@ -281,8 +281,8 @@
 <ROUTINE MD-YELLOW-BOY-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <COND (,MD-UNDERBRIDGE-OPEN
-               <TELL CTHE ,MD-YELLOW-BOY " hält einen Fuß auf jeder Seite des offenen Türrahmens. Er übt, eine Hand anzubieten, ohne aus dem Weg zu treten." CR>)
-              (T <TELL CTHE ,MD-YELLOW-BOY " versucht, seinen nassen Ärmel zurückzurollen, ohne das Geländer loszulassen." CR>)>
+               <TELL "Der Junge hält einen Fuß auf jeder Seite des offenen Türrahmens. Er übt, eine Hand anzubieten, ohne aus dem Weg zu treten." CR>)
+              (T <TELL "Der Junge versucht, seinen nassen Ärmel zurückzurollen, ohne das Geländer loszulassen." CR>)>
         <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<AND <EQUAL? ,PRSI ,MD-YELLOW-BOY> <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? MD-SHOW>>

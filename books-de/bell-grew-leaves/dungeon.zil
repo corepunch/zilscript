@@ -1,12 +1,13 @@
 <ROOM COURT (DESC "Glockenhof") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (EAST TO STORE) (NORTH TO SPRING)
+ (EAST TO STORE) (NORTH TO SPRING) (WEST TO BL-ASH-BAKEHOUSE)
  (SOUTH "Der Weg hinunter ins Dorf liegt hinter dir. Heute ist die Glocke deine Aufgabe, also bleibst du oben im Hof.")
  (GLOBAL FOG HOLLOW) (ACTION COURT-F)>
 <ROOM STORE (DESC "Schilflager") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (WEST TO COURT) (ACTION STORE-F)
-      (DOWN TO BL-DAMP-STORE-FOOT)>
+      (DOWN TO BL-DAMP-STORE-FOOT) (UP TO BL-PRACTICE-LEAF-RAIL)
+      (SOUTH TO BL-KNOCKING-ARCH)>
 <ROOM SPRING (DESC "Quellweg") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (SOUTH TO COURT) (EAST TO LANDING) (GLOBAL FOG) (ACTION SPRING-F)
+ (SOUTH TO COURT) (EAST TO LANDING) (WEST TO BL-GREEN-TILE-SHELF) (GLOBAL FOG) (ACTION SPRING-F)
       (UP TO BL-WARMING-HUT)>
 <ROOM LANDING (DESC "Ladenabsatz") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (WEST TO SPRING)
@@ -82,37 +83,38 @@
 ; === LAMPS OF THE NEAR VILLAGE ===
 
 <ROOM BL-ASH-BAKEHOUSE (IN ROOMS) (DESC "Aschenbackstube") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warme Asche duftet süßer als Brot. Ein eiserner Brotschieber liegt quer über dem Ofen, und im Westen arbeitet deine Mutter. Der Weg führt nach Süden zum unteren Tor und nach Norden zur abgenutzten Treppe.")
- (WEST TO BL-KNEADING-ROOM)>
+ (LDESC "Warme Asche duftet süßer als Brot. Ein eiserner Brotschieber liegt quer über dem Ofen. Die Knetstube liegt im Westen; die abgenutzte Treppe führt nach Osten zurück zum Glockenhof.")
+ (WEST TO BL-KNEADING-ROOM) (EAST TO COURT)>
 
 ; === ROOF GARDENS ===
 
 <ROOM BL-GREEN-TILE-SHELF (IN ROOMS) (DESC "Grünes Fliesenbrett") (FLAGS RLANDBIT ONBIT)
- (LDESC "Auf der schattigen Seite des Bretts ist der Frost weiß, in der Sonne durchscheinend. Eine grüne Fliese lehnt am lebenden Ast. Das Frostspalier liegt im Süden, der Schattenhocker darüber.")>
+ (LDESC "Auf der schattigen Seite des Bretts ist der Frost weiß, in der Sonne durchscheinend. Eine grüne Fliese lehnt am lebenden Ast. Der Quellweg liegt im Osten.")
+ (EAST TO SPRING)>
 
 <ROOM BL-PRACTICE-LEAF-RAIL (IN ROOMS) (DESC "Übungsblattschiene") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Schiene ist gerade feucht genug, einen Ärmel dunkel zu färben. Ein gefaltetes Probeblatt liegt unter der dünnsten von drei Klammern. Der Weg gabelt sich nach Westen zu den ummauerten Töpfen und nach Süden zum Gartenbecken. Die Schiene führt nach Osten durch einen Dachschlitz.")
- (EAST TO BL-WIND-SLOT)>
+ (LDESC "Die Schiene ist gerade feucht genug, einen Ärmel dunkel zu färben. Ein gefaltetes Probeblatt liegt unter der dünnsten von drei Klammern. Das Schilflager liegt darunter; ein Dachschlitz führt nach Osten zum Windschlitz und nach Westen zum Blattfänger.")
+ (DOWN TO STORE) (EAST TO BL-WIND-SLOT) (WEST TO BL-LEAF-CATCHER)>
 
 <ROOM BL-LEAF-CATCHER (IN ROOMS) (DESC "Blattfänger") (FLAGS RLANDBIT ONBIT)
- (LDESC "Zwischen zwei niedrigen Topfreihen wird die Luft still. Ein gestricktes Fangnetz trägt oben einen weißen Faden. Die helle Leeseite liegt im Osten, die Tauwarte im Norden. Hinter dem Netz führt eine schmale Treppe hinab.")
- (DOWN TO BL-KNITTER-STEP)>
+ (LDESC "Zwischen zwei niedrigen Topfreihen wird die Luft still. Ein gestricktes Fangnetz trägt oben einen weißen Faden. Die Übungsschiene liegt im Osten; eine schmale Treppe führt hinter dem Netz hinab zur Strickerstufe.")
+ (EAST TO BL-PRACTICE-LEAF-RAIL) (DOWN TO BL-KNITTER-STEP)>
 
 ; === CANAL REEDS ===
 
 <ROOM BL-DAMP-STORE-FOOT (IN ROOMS) (DESC "Feuchter Lagerfuß") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Stufen riechen nach Flusswasser. An ihrem Ende steht ein Stiefelkratzer. Das Wehr liegt im Westen, das Hülsengestell im Norden und das Biegepedal im Osten. Darüber liegt das Schilflager.")
+ (LDESC "Die Stufen riechen nach Flusswasser. An ihrem Ende steht ein Stiefelkratzer. Das Hülsengestell liegt im Norden; darüber liegt das Schilflager.")
  (NORTH TO BL-SLEEVE-RACK) (UP TO STORE)>
 
 <ROOM BL-SLEEVE-RACK (IN ROOMS) (DESC "Hülsengestell") (FLAGS RLANDBIT ONBIT)
- (LDESC "Bündel klicken so leise wie Regen auf einem fernen Dach. Eine braune Bindung liegt zusammengerollt neben einem schlanken geraden Halm. Der Weg gabelt sich nach Westen zum Schilfspalter und nach Osten zum Nassprüfstuhl. Der feuchte Lagerfuß liegt im Süden.")
+ (LDESC "Bündel klicken so leise wie Regen auf einem fernen Dach. Eine braune Bindung liegt zusammengerollt neben einem schlanken geraden Halm. Der feuchte Lagerfuß liegt im Süden.")
  (SOUTH TO BL-DAMP-STORE-FOOT)>
 
 ; === SPRING HOUSES ===
 
 <ROOM BL-WARMING-HUT (IN ROOMS) (DESC "Wärmhütte") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Fels der Hütte bewahrt noch die Wärme der Sonne. Daneben hängt ein kleines Thermometer. Der Häuserwasserlauf führt nach Osten, zwischen der Tagessiegelgasse im Norden und dem Quellgeheimnis im Süden. Der Quellweg liegt darunter.")
- (DOWN TO SPRING)>
+ (LDESC "Der Fels der Hütte bewahrt noch die Wärme der Sonne. Daneben hängt ein kleines Thermometer. Eine Trockennische liegt im Osten; der Quellweg liegt darunter.")
+ (DOWN TO SPRING) (EAST TO BL-DRY-CUBBY)>
 
 ; === FIXTURES: VILLAGES OF THE HOLLOW ===
 
@@ -176,6 +178,7 @@
 
 <OBJECT BL-RUSSET-LEAF (IN BL-LAUNCH-BOARD) (DESC "rotbraunes Übungsblatt")
  (SYNONYM ÜBUNGSBLATT BLATT) (ADJECTIVE ROTBRAUN PAPIER ROTBRAUNES)
+ (FDESC "Ein rotbraunes Übungsblatt liegt zwischen den Schnüren.")
  (FLAGS TAKEBIT) (INTERACTIONS "PUT-ON:BL-LAUNCH-BOARD") (ACTION BL-RUSSET-LEAF-F)>
 
 <OBJECT BL-SPLIT-RING (IN BL-KNITTER-STEP) (DESC "geteilter Ring")
@@ -193,7 +196,8 @@
 ;"The tapping walk. No new barriers between these paths."
 
 <ROOM BL-DRY-CUBBY (IN ROOMS) (DESC "Trockennische") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine genähte Filzzunge liegt auf einem Trockenpflock, weit genug unter der niedrigen Decke, um vor Regen geschützt zu sein. Der Weg zum Filzweg führt nach Süden; eine flache Stufe führt nach Osten zum Warteabsatz.")>
+ (LDESC "Eine genähte Filzzunge liegt auf einem Trockenpflock, weit genug unter der niedrigen Decke, um vor Regen geschützt zu sein. Der Klopfbogen liegt im Norden.")
+ (NORTH TO BL-KNOCKING-ARCH) (WEST TO BL-WARMING-HUT)>
 
 <OBJECT BL-FELT-TONGUE (IN BL-DRY-CUBBY) (DESC "Filzzunge")
  (SYNONYM FILZZUNGE ZUNGE) (ADJECTIVE FILZ GENÄHT TROCKEN)
@@ -201,7 +205,8 @@
  (INTERACTIONS "PUT:BL-TAP-BLOCK") (ACTION BL-FELT-TONGUE-F)>
 
 <ROOM BL-KNOCKING-ARCH (IN ROOMS) (DESC "Klopfbogen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Klopfblock sitzt in der Rundung dieses kindergroßen Bogens. Die Schilfmündung liegt im Osten, der Warteabsatz im Norden, und die Filzwand führt nach Westen weiter.")>
+ (LDESC "Ein Klopfblock sitzt in der Rundung dieses kindergroßen Bogens. Das Schilflager liegt im Norden und die Trockennische im Süden.")
+ (NORTH TO STORE) (SOUTH TO BL-DRY-CUBBY)>
 
 <OBJECT BL-TAP-BLOCK (IN BL-KNOCKING-ARCH) (DESC "Klopfblock")
  (SYNONYM KLOPFBLOCK BLOCK FASSUNG) (ADJECTIVE KLOPF)
@@ -210,10 +215,11 @@
 ;"The corner where bread cools slowly."
 
 <ROOM BL-KNEADING-ROOM (IN ROOMS) (DESC "Knetstube") (FLAGS RLANDBIT ONBIT)
- (EAST TO BL-ASH-BAKEHOUSE)
- (LDESC "Deine Mutter wischt Mehl vom Knettisch. Das heutige Brot hinterließ eine kaum untertellergroße Spur. Wärme zieht aus der Backstube im Osten herein. Eine mehlige Schwelle führt nach Westen.")>
+ (EAST TO BL-ASH-BAKEHOUSE) (NORTH TO BL-PANTRY-WINDOW)
+ (LDESC "Deine Mutter wischt Mehl vom Knettisch. Das heutige Brot hinterließ eine kaum untertellergroße Spur. Wärme zieht aus der Backstube im Osten herein; das Speisekammerfenster liegt im Norden.")>
 
 <ROOM BL-PANTRY-WINDOW (IN ROOMS) (DESC "Speisekammerfenster") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO BL-KNEADING-ROOM)
  (GLOBAL BL-GRAN BL-SUPPER-SPARROW BL-SUPPER-CRUMBS) (ACTION BL-GRAN-VIEW-F)>
 
 <OBJECT BL-MOTHER (IN BL-KNEADING-ROOM) (DESC "Mutter")

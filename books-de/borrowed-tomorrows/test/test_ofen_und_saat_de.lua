@@ -1,26 +1,15 @@
-local Walk = require("tests.story_walk")
-local walk = Walk.new("books-de.borrowed-tomorrows.borrowed-tomorrows", 97)
-local env = walk.env
-
+local walk = require("tests.story_walk").new("books-de.borrowed-tomorrows.borrowed-tomorrows", 97)
+local e = walk.env
 walk:play({
-	"Unten", "Osten", "Osten", "nimm Gärfliese", "Süden", "Süden",
-	{ "lies Wärmebuch", expect = "ruf den nächsten Bäcker herein" },
-	"Westen", { "lege Gärfliese auf Topfuntersetzer", expect = "auf beiden Seiten warm" },
-	{ "untersuche Topfuntersetzer", expect = "Gärfliese" },
+	"öffne den Schrank", "osten", "süden", "nimm Gärfliese", "osten",
+	{"lege Gärfliese auf Topfuntersetzer", expect = "Rand erstreckt sich gleichmäßig"},
+	{"untersuche Topfuntersetzer", expect = "Abgeriebene Stellen"}, "süden",
 })
-assert(env.HERE == env.BT_COMMON_OVEN and env.BT_HEAT_DONE and not env.ON_LOAN)
-
-walk:play({
-	"Norden", "Westen", "Norden", "Oben", "Norden", "Norden", "Osten", "Süden",
-	"Süden", "Westen", "Süden",
-	{ "ziehe an Lamellenzug", expect = "Wasser hat noch keinen Weg hinaus" },
-	"Norden", "Osten", "Norden", "Osten",
-	{ "ziehe an Wachspfropfen", expect = "Das Wasser findet einen Weg wieder" },
-	"Westen", "Süden", "Westen", "Süden",
-	{ "ziehe an Lamellenzug", expect = "Wasser fließt durch beide Rinnen" },
-	"Osten", { "untersuche Kupfertülle", expect = "kleinere Beet" },
-	"Unten",
-})
-assert(env.BT_SEED_OPEN and env.BT_SEED_DONE and env.BT_HEAT_DONE)
-assert(env.HERE == env.BT_BREAD_COURT and not env.PUBLISHED_LOAN)
-print("Die Bibliothek der geliehenen Morgen: Ofenwärme und Saatrinnen geprüft")
+assert(e.BT_HEAT_DONE and e.HERE == e.BT_BREAD_COURT)
+local roof = walk:command("oben")
+assert(e.HERE == e.BT_ROOF_OUTLET, roof)
+local spout = walk:command("untersuche Kupfertülle")
+assert(spout:find("Halbmond in die untere Lippe", 1, true), spout)
+walk:command("unten")
+assert(e.HERE == e.BT_BREAD_COURT)
+print("Die Bibliothek der geliehenen Morgen: gemeinsame Wärme öffnet den Dachauslauf und kehrt zurück")

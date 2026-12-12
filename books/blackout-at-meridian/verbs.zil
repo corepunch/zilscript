@@ -85,26 +85,27 @@
         <SHOW-HINT 8
            "Inez needs to know where to go."
            "The quay manifest is south of the signal cabin."
-           "Read the quay manifest, then take the footway west."
+           "Read the quay manifest, then go east from the shelter to Triage Junction."
            "READ QUAY MANIFEST.">)
        (<NOT ,MD-CLINIC-REPORT>
         <SHOW-HINT 9
            "One district still needs clearing."
            "The clinic is north from Triage Junction."
-           "Help the patients at the clinic and report from its roof."
-           "Go north from Triage Junction. Rescue the patients, then use the roof beacon.">)
+           "Raise the ramp, secure the trolley, rescue the patients, then send the clinic all-clear on the bay intercom."
+           "RAISE RAMP. PUSH TROLLEY. RESCUE PATIENTS. USE BAY INTERCOM.">)
        (<NOT ,MD-MARKET-REPORT>
         <SHOW-HINT 10
            "One district still needs clearing."
            "The market is west from Triage Junction."
            "Clear the passage, rescue the stallholders, and report from the market roof."
-           "Read the load board. Brace the cart, pull the brake, then rescue the stallholders.">)
+           "Read the load board, brace the rescue bench, rescue the stallholders, then report from the market roof."
+           "READ LOAD BOARD. PUSH RESCUE BENCH. RESCUE STALLHOLDERS. USE ROOF BEACON.">)
        (<AND ,MD-ROOFS <NOT <AND ,MD-LINK ,MD-BUFFER>>>
         <SHOW-HINT 11
            "The Heights crossing needs two parts to close the circuit."
-           "Go up at Triage Junction. The circuit ledger is in the survey loft."
+           "Go up at Triage Junction. The circuit ledger is on the Heights steps."
            "Fit the insulated link from the clinic and the buffer cell from the market."
-           "READ CIRCUIT LEDGER. PUT LINK IN BOARD. PUT BUFFER IN BOARD.">)
+           "READ CIRCUIT LEDGER. PUT LINK IN BOOSTER MOUNT. PUT BUFFER IN BUFFER SOCKET.">)
        (<AND ,MD-ROOFS <NOT ,MD-HORN>>
         <SHOW-HINT 12
            "The crossover needs both crews to answer."

@@ -18,6 +18,6 @@ local function play(finalId, ending)
 	end
 	assert(game.finishes == 1 and not game:running())
 end
-play("gallery.2", "ENDE: DAS UFER HÖRT ZU")
+play("gallery.2", "ENDE: DAS UFER HÖRT")
 play("gallery.3", "ENDE: DAS LICHT BLEIBT")
 print("ok - Begleiter erreicht beide Enden")

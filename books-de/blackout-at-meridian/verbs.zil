@@ -85,26 +85,26 @@
         <SHOW-HINT 8
            "Inez muss wissen, wohin sie gehen soll."
            "Das Kaimanifest liegt südlich der Signalkabine."
-           "Lies das Kaimanifest und nehme dann den Fußweg westwärts."
+           "Lies das Kaimanifest und gehe vom Unterstand nach Osten zum Triagepunkt."
            "LIES KAIMANIFEST.">)
        (<NOT ,MD-CLINIC-REPORT>
         <SHOW-HINT 9
            "Ein Bezirk muss noch freigegeben werden."
            "Die Klinik liegt nördlich vom Triage-Kreuzpunkt."
-           "Hilf den Patienten in der Klinik und melde von ihrem Dach aus."
-           "Gehe nördlich vom Triage-Kreuzpunkt. Rette die Patienten, dann benutze das Dachbaken.">)
+           "Hebe die Rampe, sichere den Wagen, rette die Patienten und melde die Klinik über die Buchtsprechanlage frei."
+           "HEBE RAMPE. SICHERE WAGEN. RETTE PATIENTEN. BENUTZE SPRECHANLAGE.">)
        (<NOT ,MD-MARKET-REPORT>
         <SHOW-HINT 10
            "Ein Bezirk muss noch freigegeben werden."
            "Der Markt liegt westlich vom Triage-Kreuzpunkt."
-           "Räume den Durchgang frei, rette die Standbetreiber und melde vom Marktdach aus."
-           "Lies die Ladetafel. Stütze den Karren ab, ziehe die Bremse, rette dann die Standbetreiber.">)
+           "Lies die Ladetafel, richte die Rettungsbank auf, rette die Standbetreiber und melde vom Marktdach."
+           "LIES LADETAFEL. RICHTE RETTUNGSBANK AUF. RETTE STANDBETREIBER. BENUTZE DACHBAKE.">)
        (<AND ,MD-ROOFS <NOT <AND ,MD-LINK ,MD-BUFFER>>>
         <SHOW-HINT 11
            "Der Höhenübergang braucht zwei Teile, um den Stromkreis zu schließen."
-           "Gehe am Triage-Kreuzpunkt hoch. Das Schaltungsbuch liegt im Vermessungsspeicher."
+           "Gehe am Triagepunkt hoch. Das Schaltungsbuch liegt auf den Höhenstufen."
            "Setze die isolierte Verbindung aus der Klinik und die Pufferzelle vom Markt ein."
-           "LIES SCHALTUNGSBUCH. STECKE VERBINDUNG IN SCHALTTAFEL. STECKE PUFFER IN SCHALTTAFEL.">)
+           "LIES SCHALTUNGSBUCH. STECKE VERBINDUNG IN VERSTÄRKERHALTER. STECKE PUFFER IN PUFFERBUCHSE.">)
        (<AND ,MD-ROOFS <NOT ,MD-HORN>>
         <SHOW-HINT 12
            "Der Übergang braucht die Meldung beider Teams."

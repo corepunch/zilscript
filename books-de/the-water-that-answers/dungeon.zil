@@ -53,8 +53,8 @@
 
 <ROOM WT-FUSE-ROOM
  (IN ROOMS) (DESC "Sicherungsraum") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Kabel wurde an einen leeren Sicherungsrahmen gebunden, statt dahinter verlegt. Die Zählerbank liegt im Westen.")
- (WEST TO WT-METER-BANK)>
+ (LDESC "Das Kabel wurde an einen leeren Sicherungsrahmen gebunden, statt dahinter verlegt. Die Zählerbank liegt im Westen, das Gegenrelais im Osten.")
+ (WEST TO WT-METER-BANK) (EAST TO WT-COUNTER-RELAY)>
 
 <OBJECT WT-FUSE-ROOM-PROP
  (IN WT-FUSE-ROOM) (DESC "Brückensicherung") (SYNONYM FUSE FRAME JUMPER SICHERUNG BRÜCKE) (ADJECTIVE BYPASS EMPTY COPPER ÜBERBRÜCKUNG LEER KUPFER)
@@ -62,7 +62,8 @@
 
 <ROOM WT-COUNTER-RELAY
  (IN ROOMS) (DESC "Gegenrelaisraum") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der Boden summt, ohne zu schwingen. Eine Bakelitwand hält einen Luftspalt zwischen den Schienen.")>
+ (LDESC "Der Boden summt, ohne zu schwingen. Eine Bakelitwand hält einen Luftspalt zwischen den Schienen. Der Sicherungsraum liegt im Westen.")
+ (WEST TO WT-FUSE-ROOM)>
 
 <OBJECT WT-COUNTER-RELAY-PROP
  (IN WT-COUNTER-RELAY) (DESC "nummerierter Nebenschluss") (SYNONYM SHUNT DIVIDER NEBENSCHLUSS TRENNWAND) (ADJECTIVE NUMBERED BRASS BAKELITE NUMMERIERT MESSING BAKELIT)
@@ -72,8 +73,8 @@
 
 <ROOM WT-SURVEY-LANDING
  (IN ROOMS) (DESC "Vermessungsabsatz") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Treppe mündet in einen Gang, der nach nassem Kreide riecht, mit einem Reliefplan am Geländer. Der Treppenabsatz liegt oben.")
- (UP TO PUMP-LANDING)>
+ (LDESC "Die Treppe mündet in einen Gang, der nach nassem Kreide riecht, mit einem Reliefplan am Geländer. Der Treppenabsatz liegt oben, der Kartenschrank im Osten.")
+ (UP TO PUMP-LANDING) (EAST TO WT-MAP-CABINET)>
 
 <OBJECT WT-SURVEY-LANDING-PROP
  (IN WT-SURVEY-LANDING) (DESC "Reliefplan") (SYNONYM PLAN MAP KARTE RELIEFKARTE) (ADJECTIVE RAISED RELIEF ERHÖHT)
@@ -81,7 +82,8 @@
 
 <ROOM WT-MAP-CABINET
  (IN ROOMS) (DESC "Kartenschrank") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein stählerner Kartenschrank steht geschlossen unter einem kleinen emaillierten Pilzlicht.")>
+ (LDESC "Ein stählerner Kartenschrank steht geschlossen unter einem kleinen emaillierten Pilzlicht. Der Vermessungsabsatz liegt im Westen, das Waschregal im Osten.")
+ (WEST TO WT-SURVEY-LANDING) (EAST TO WT-WASHDOWN-RACK)>
 
 <OBJECT WT-MAP-CABINET-PROP
  (IN WT-MAP-CABINET) (DESC "Stahlschrank") (SYNONYM CABINET TRACING SCHRANK PAUSE) (ADJECTIVE STEEL MAP STAHL KARTE)
@@ -91,7 +93,8 @@
 
 <ROOM WT-WASHDOWN-RACK
  (IN ROOMS) (DESC "Spülgestell") (FLAGS RLANDBIT ONBIT)
- (LDESC "Unter gebogenen Sprühköpfen gibt es ein sauberes Quadrat zwischen alten Wasserrändern.")>
+ (LDESC "Unter gebogenen Sprühköpfen gibt es ein sauberes Quadrat zwischen alten Wasserrändern. Der Kartenschrank liegt im Westen, der Probenwinkel im Osten.")
+ (WEST TO WT-MAP-CABINET) (EAST TO WT-SAMPLERS-NOOK)>
 
 <OBJECT WT-WASHDOWN-RACK-PROP
  (IN WT-WASHDOWN-RACK) (DESC "Namenspatch") (SYNONYM PATCH RACK SHELF AUFNÄHER REGAL) (ADJECTIVE NAME WHITE CLOTH WEISS STOFF)
@@ -101,7 +104,8 @@
 
 <ROOM WT-SAMPLERS-NOOK
  (IN ROOMS) (DESC "Probentmulde") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Probennehmer mit schwarzer Buchse ist an die Schieferwand geklemmt.")>
+ (LDESC "Ein Probennehmer mit schwarzer Buchse ist an die Schieferwand geklemmt. Das Waschregal liegt im Westen.")
+ (WEST TO WT-WASHDOWN-RACK)>
 
 <OBJECT WT-SAMPLERS-NOOK-PROP
  (IN WT-SAMPLERS-NOOK) (DESC "Probendrehknopf") (SYNONYM KNOB SOCKET SAMPLER KNOPF BUCHSE PROBENNEHMER) (ADJECTIVE SAMPLER BLACK SCHWARZ)
@@ -111,7 +115,8 @@
 
 <ROOM WT-RELAY-STAIR
  (IN ROOMS) (DESC "Relaistreppe") (FLAGS RLANDBIT ONBIT)
- (LDESC "Die Treppenstufennasen sind die ganze Treppe hinauf aus Kupfer. Auf einer Stufe ist eine Reihe kleiner schwarzer Spulen befestigt.")>
+ (LDESC "Die Treppenstufennasen sind die ganze Treppe hinauf aus Kupfer. Auf einer Stufe ist eine Reihe kleiner schwarzer Spulen befestigt. Die Signalkammer liegt im Norden und der Handriegel im Süden.")
+ (NORTH TO WT-SIGNAL-SHELTER) (SOUTH TO WT-HAND-LATCH)>
 
 <OBJECT WT-RELAY-STAIR-PROP
  (IN WT-RELAY-STAIR) (DESC "Induktionsspule") (SYNONYM COIL COILS SPULE SPULEN) (ADJECTIVE INDUCTION BLACK INDUKTIONS SCHWARZ)
@@ -121,7 +126,8 @@
 
 <ROOM WT-HAND-LATCH
  (IN ROOMS) (DESC "Handriegel") (FLAGS RLANDBIT ONBIT)
- (LDESC "Zwei Ringe aus Messingschraubenmarken umgeben einen handbetätigten Riegel.")>
+ (LDESC "Zwei Ringe aus Messingschraubenmarken umgeben einen handbetätigten Riegel. Die Relaisstiege liegt im Norden.")
+ (NORTH TO WT-RELAY-STAIR)>
 
 <OBJECT WT-HAND-LATCH-PROP
  (IN WT-HAND-LATCH) (DESC "Torverschluss") (SYNONYM LATCH RELEASE RIEGEL VERSCHLUSS) (ADJECTIVE GATE MANUAL TOR MANUELL)
@@ -131,8 +137,8 @@
 
 <ROOM WT-SIGNAL-SHELTER
  (IN ROOMS) (DESC "Signalunterstand") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein mattiertes Unterstandslicht lässt die aufgemalten Zahlen über der Bank zu schweben scheinen. Der Treppenabsatz liegt unten.")
- (DOWN TO PUMP-LANDING)>
+ (LDESC "Ein mattiertes Unterstandslicht lässt die aufgemalten Zahlen über der Bank zu schweben scheinen. Die Relaisstiege liegt im Süden, der Nebelposten im Westen, der Treppenabsatz unten.")
+ (DOWN TO PUMP-LANDING) (SOUTH TO WT-RELAY-STAIR) (WEST TO WT-FOG-LOOKOUT)>
 
 <OBJECT WT-SIGNAL-SHELTER-PROP
  (IN WT-SIGNAL-SHELTER) (DESC "gesplitterte Bank") (SYNONYM BENCH SHELTER BANK UNTERSTAND) (ADJECTIVE SPLINTERED GESPLITTERT)
@@ -140,8 +146,8 @@
 
 <ROOM WT-FOG-LOOKOUT
  (IN ROOMS) (DESC "Nebelausguck") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Fensterladen klemmt, wo weiße Farbe in seine Führung gelaufen ist. Die Expeditionsecke ist im Süden.")
- (SOUTH TO WT-DISPATCH-ALCOVE)>
+ (LDESC "Ein Fensterladen klemmt, wo weiße Farbe in seine Führung gelaufen ist. Die Signalkammer liegt im Norden, die Expeditionsecke im Süden.")
+ (EAST TO WT-SIGNAL-SHELTER) (SOUTH TO WT-DISPATCH-ALCOVE)>
 
 <OBJECT WT-FOG-LOOKOUT-PROP
  (IN WT-FOG-LOOKOUT) (DESC "Ausguckladen") (SYNONYM SHUTTER WINDOW FENSTERLADEN FENSTER) (ADJECTIVE LOOKOUT SMALL KLEIN AUSGUCK)
@@ -161,7 +167,8 @@
 
 <ROOM WT-RETURN-VANE
  (IN ROOMS) (DESC "Rückführungsflügel") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das Wetterbrett des offenen Schuppens wurde von einer dünnen Tasterstange blankgerieben.")>
+ (LDESC "Das Wetterbrett des offenen Schuppens wurde von einer dünnen Tasterstange blankgerieben. Der Zählvorraum liegt im Osten, die Umgehungstreppe im Süden.")
+ (EAST TO WT-TALLY-PORCH) (SOUTH TO WT-BYPASS-STAIR)>
 
 <OBJECT WT-RETURN-VANE-PROP
  (IN WT-RETURN-VANE) (DESC "Rückführungsflügel") (SYNONYM VANE ROD FLÜGEL STANGE) (ADJECTIVE RETURN RÜCKFÜHR)
@@ -169,18 +176,20 @@
 
 <ROOM WT-BYPASS-STAIR
  (IN ROOMS) (DESC "Bypasstreppe") (FLAGS RLANDBIT ONBIT)
- (LDESC "Am Rande der Plattform liegt eine junge Bleiplatte auf einem alten runden Geländer.")>
+ (LDESC "Am Rande der Plattform liegt eine junge Bleiplatte auf einem alten runden Geländer. Die Rückkehrfahne liegt im Norden.")
+ (NORTH TO WT-RETURN-VANE)>
 
 <OBJECT WT-BYPASS-STAIR-PROP
  (IN WT-BYPASS-STAIR) (DESC "Bleiplatte") (SYNONYM PLATE PLATTE) (ADJECTIVE LEAD YOUNG BLEI JUNG)
  (FLAGS NDESCBIT READBIT) (ACTION WT-BYPASS-STAIR-PROP-F)>
 
 <ROOM WT-TALLY-PORCH (IN ROOMS) (DESC "Tallyvorraum") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein trockenes Seil wurde aufgehängt und lässt ein loses Ende auf Handgelenkshöhe hängen. Hier lässt sich die Hand, die es band, leichter vorstellen als das Boot, an dem es befestigt war.")>
+ (WEST TO WT-RETURN-VANE) (SOUTH TO WT-QUAY-TURN)
+ (LDESC "Ein trockenes Seil wurde aufgehängt und lässt ein loses Ende auf Handgelenkshöhe hängen. Hier lässt sich die Hand, die es band, leichter vorstellen als das Boot, an dem es befestigt war. Die Rückkehrfahne liegt im Westen, die Quaiwende im Süden.")>
 
 <ROOM WT-QUAY-TURN (IN ROOMS) (DESC "Quaiwende") (FLAGS RLANDBIT ONBIT)
- (WEST TO WT-DISPATCH-ALCOVE)
- (LDESC "Die Mauer trägt hier das Wetter. Von der Wende aus sieht man, wo ein Boot anlegen würde. Die Expeditionsecke liegt im Westen.")>
+ (WEST TO WT-DISPATCH-ALCOVE) (NORTH TO WT-TALLY-PORCH)
+ (LDESC "Die Mauer trägt hier das Wetter. Von der Wende aus sieht man, wo ein Boot anlegen würde. Die Expeditionsecke liegt im Westen, der Zählvorraum im Norden.")>
 
 <OBJECT WT-QUAY-ROPE (IN WT-TALLY-PORCH) (DESC "trockenes Seil")
  (SYNONYM ROPE LINE SEIL LEINE) (ADJECTIVE DRY TROCKEN) (FLAGS NDESCBIT) (ACTION WT-QUAY-ROPE-F)>

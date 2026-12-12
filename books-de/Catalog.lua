@@ -98,7 +98,7 @@ return {
 		difficulty = "Einstieg",
 		title = "Das kleine Wetterbüro",
 		shortDescription = "Ein winziges Wetterbüro. Eine ausgebüxte Regenwolke. Eine neue Vorhersage.",
-		description = "Dein erster Morgen als Lehrling im Wetterbüro beginnt mit einer verschwundenen Regenwolke. Das Büro will seine Vorhersage zustellen. Nimbus will sich verstecken. Tausche etwas mit einer Saatkrähe, öffne altes Papier mit Dampf und finde heraus, was in den Anweisungen von gestern fehlt.\n\nFür Kinder ab acht Jahren und Erwachsene, die mit ihnen lesen. Beobachte, probiere aus und entscheide am Ende selbst, ob es nieseln oder so stark regnen soll, dass Pfützen entstehen.",
+		description = "Dein erster Morgen als Lehrling im Wetterbüro beginnt mit einer verschwundenen Regenwolke. Das Büro will seine Vorhersage zustellen. Nimbus will sich verstecken. Erkunde Terrasse, Küche, Garten, Dächer und Archiv; tausche etwas mit einer Saatkrähe, öffne altes Papier mit Dampf und finde heraus, was in den Anweisungen von gestern fehlt.\n\nFür Kinder ab acht Jahren und Erwachsene, die mit ihnen lesen. Beobachte, probiere aus und entscheide am Ende selbst, ob es nieseln oder so stark regnen soll, dass Pfützen entstehen.",
 		author = "Studio Null",
 		year = 2026,
 		rating = 0,

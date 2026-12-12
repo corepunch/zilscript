@@ -34,8 +34,6 @@
          "Chief Inspector"
          "Last Broadcaster">>
 
-<OBJECT LB-RELIEF-TOPIC (IN LOCAL-GLOBALS) (DESC "relief parcels")
- (SYNONYM RELIEF PARCELS AID) (FLAGS NDESCBIT)>
 <OBJECT LB-HATCH (IN LOCAL-GLOBALS) (DESC "service hatch") (SYNONYM HATCH TRAPDOOR SPINDLE BOLT SMEAR) (ADJECTIVE SERVICE SQUARE FLUSH OPEN OFFICE IRON) (FLAGS NDESCBIT DOORBIT) (INTERACTIONS "USE-WITH:LB-SPANNER,LB-STYLUS;OPEN:LB-SPANNER;UNLOCK:LB-SPANNER") (ACTION LB-HATCH-F)>
 <OBJECT LB-TEA-TOPIC (IN LOCAL-GLOBALS) (DESC "tea")
  (SYNONYM TEA DRINK) (ADJECTIVE COLD) (FLAGS NDESCBIT)>
@@ -60,13 +58,9 @@
  (SYNONYM LAMP LAMPS LIGHT LIGHTS MARKER) (ADJECTIVE ROOF MARKER)
  (FLAGS NDESCBIT)>
 
-<OBJECT LB-RELIEF-GRILLE (IN LOCAL-GLOBALS) (DESC "iron grille")
- (SYNONYM GRILLE GRILL BARS APERTURE) (ADJECTIVE IRON NARROW)
- (FLAGS NDESCBIT) (ACTION LB-RELIEF-GRILLE-F)>
-
 <ROOM LB-LANDING (IN ROOMS) (DESC "Saint Bride Landing")
-	(LDESC "Rain drives across the landing past a salt-crusted station clock. A light swings in the station doorway north. No mail boat is coming.")
-	(NORTH TO LB-HALL) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
+	(LDESC "Rain drives across the landing past a salt-crusted station clock. A light swings in the station doorway north. No mail boat is coming. Steps descend to the runnel below.")
+	(NORTH TO LB-HALL) (DOWN TO LB-RUNNEL-LIP) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-HALL (IN ROOMS) (DESC "Station Hall")
 	(LDESC "Wet coats drip beneath the appeal board. Vane's office lies north, the studio east and the kitchen west. Stairs climb to the bunkroom, and the landing stage is out to the south.")
 	(NORTH TO LB-OFFICE) (EAST TO LB-STUDIO) (WEST TO LB-KITCHEN) (UP TO LB-BUNKROOM) (SOUTH TO LB-LANDING) (GLOBAL LB-DOORS) (FLAGS RLANDBIT ONBIT)>
@@ -95,10 +89,10 @@
 	(EAST TO LB-HALL) (WEST TO LB-TELEGRAPH) (GLOBAL LB-VANE LB-BROADCAST LB-DOORS) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-TELEGRAPH (IN ROOMS) (DESC "Telegraph Room")
 	(LDESC "The brass sounder clicks among glass batteries. Tomas Vale is hunched at the key. An iron stair climbs through a trapdoor to the roof. The kitchen is east.")
-	(EAST TO LB-KITCHEN) (UP TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST LB-RELIEF-TOPIC) (FLAGS RLANDBIT ONBIT)>
+	(EAST TO LB-KITCHEN) (UP TO LB-PLATFORM) (GLOBAL LB-VANE LB-BROADCAST) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-PLATFORM (IN ROOMS) (DESC "Aerial Platform")
-	(LDESC "The gale sings in the aerial wires. A green signal lamp shines on the wet iron. The telegraph room is down the iron stair. A covered walk east reaches the bunkroom.")
-	(DOWN TO LB-TELEGRAPH) (EAST TO LB-BUNKROOM) (GLOBAL LB-COVERED-WALK) (FLAGS RLANDBIT ONBIT)>
+	(LDESC "The gale sings in the aerial wires. A green signal lamp shines on the wet iron. The telegraph room is down the iron stair. A covered walk east reaches the bunkroom; the watch recess is north.")
+	(DOWN TO LB-TELEGRAPH) (EAST TO LB-BUNKROOM) (NORTH TO LB-WATCH-RECESS) (GLOBAL LB-COVERED-WALK) (FLAGS RLANDBIT ONBIT)>
 <ROOM LB-BUNKROOM (IN ROOMS) (DESC "Staff Bunkroom")
 	(LDESC "Rain drums above four iron bunks. Ada Mercer sits beneath the maintenance roster. Stairs descend to the hall, a covered walk west reaches the aerial, and Evidence Recess is north.")
 	(DOWN TO LB-HALL) (WEST TO LB-PLATFORM) (NORTH TO LX-SPINE) (GLOBAL LB-VANE LB-BROADCAST LB-COVERED-WALK LB-DOORS) (FLAGS RLANDBIT ONBIT)>
@@ -108,17 +102,19 @@
  (SOUTH TO LB-BUNKROOM)>
 
 <ROOM LB-WATCH-RECESS (IN ROOMS) (DESC "Watch Recess") (FLAGS RLANDBIT ONBIT)
+	(LDESC "A narrow roof recess looks across the aerial. The platform is south and the beam gauge walk east.")
  (ACTION LB-WATCH-RECESS-F)
+	(SOUTH TO LB-PLATFORM)
  (EAST TO LB-GAUGE-WALK)
  (GLOBAL LB-MARKER-TOPIC)>
 <ROOM LB-GAUGE-WALK (IN ROOMS) (DESC "Beam Gauge Walk") (FLAGS RLANDBIT ONBIT)
- (LDESC "The wall here is chalked off in squares. A thin beam gauge has a square missing, with enough grey sky showing to see that it was cut deliberately. Watch Recess is west.")
+ (LDESC "The wall here is chalked off in squares. A thin beam gauge has a square missing, and grey sky shows through it; it is an opening in the frame, not another lamp. Watch Recess is west.")
  (WEST TO LB-WATCH-RECESS)>
 <ROOM LB-RUNNEL-LIP (IN ROOMS) (DESC "Runnel Lip") (FLAGS RLANDBIT ONBIT)
- (ACTION LB-RUNNEL-LIP-F)>
+ (UP TO LB-LANDING) (EAST TO LB-STRAINER-LANDING) (ACTION LB-RUNNEL-LIP-F)>
 <ROOM LB-STRAINER-LANDING (IN ROOMS) (DESC "Strainer Landing") (FLAGS RLANDBIT ONBIT)
- (LDESC "Water goes under the paving through a hinged iron strainer. The spaces between the bars are narrow enough to stop a board without stopping the current. A counterweight hangs slack. Net Arch is southeast.")
- (SE TO LB-NET-ARCH)>
+ (LDESC "Water goes under the paving through a hinged iron strainer. The spaces between the bars are narrow enough to stop a board without stopping the current. A counterweight hangs slack. Runnel Lip is west; Net Arch is southeast.")
+ (WEST TO LB-RUNNEL-LIP) (SE TO LB-NET-ARCH)>
 <ROOM LB-NET-ARCH (IN ROOMS) (DESC "Net Arch") (FLAGS RLANDBIT ONBIT)
  (LDESC "A rolled seine has been tied to the underside of the arch in a sailor's knot. From here you can get above the water without using the crossing. Strainer Landing is northwest.")
  (NW TO LB-STRAINER-LANDING)>

@@ -20,7 +20,7 @@ end
 
 -- An ordinary reader route can discover and finish the encounter; the main
 -- console is still unproved and the berth remains neutral.
-w:play({"east", "east", "east", "east", "east", "north", "west", "north"})
+w:play({"north", "east", "north", "east", "north"})
 choice("station.annex.drawer.take", "ease the flap")
 w:play({"south"})
 choice("station.annex.stamp.load", "One end goes under each stamp")
@@ -47,9 +47,9 @@ end)
 os.remove(save)
 assert(ok, failure)
 
-w:play({"south", "east", "south", "west", "west", "west", "west", "west",
-  "west", "take puck", "east", "east", "put puck in cradle", "push stud",
-  "west", "north", {"push quarantine latch", expect = "ENDING: OUTSIDE THE TIMETABLE"}})
+w:play({"south", "west", "south", "west", "south", "west", "take puck",
+  "east", "east", "put puck in cradle", "push stud", "west", "north",
+  {"push quarantine latch", expect = "ENDING: OUTSIDE THE TIMETABLE"}})
 assert(w.output:find("You leave the blue call ticket clipped across the double ledger.", 1, true), w.output)
 assert(w.finishes == 1 and e.STATION_END == 2)
 print("station-minus-one: filed evidence satisfies reader actions, raw save/restore, and quarantine coda")

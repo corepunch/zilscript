@@ -102,19 +102,19 @@
         <COND (<IN? ,WICK ,BELL> <TELL " A wick hangs from a root.">)>
         <COND (,LEAF-GROWN <TELL " One pale leaf still clings to the rim.">)>
         <COND (<FSET? ,SHUTTER ,OPENBIT> <TELL " A draft stirs the roots.">)>
-        <TELL " A low doorway opens east into the reed store. Spring Walk climbs north." CR>
+        <TELL " A low doorway opens east into the reed store. Spring Walk climbs north; the ash bakehouse is west." CR>
         <TELL "Ash drifts up from Lower Gate. Pale leaves catch the light on the roof above." CR>)>>
 <ROUTINE STORE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "The reed bundles smell like a field in August. A painted signal tile hangs over a shelf.">
         <TELL " The court is back west." CR>
-        <TELL "The store foot is below." CR>)>>
+        <TELL "The store foot is below, a leaf rail is above, and the knocking arch lies south." CR>)>>
 <ROUTINE SPRING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "A turning spout sticks out of the mossy rock beside a soaking bowl.">
         <COND (,FLOWING <TELL " Water shakes in the bowl.">)
               (T <TELL " The bowl is dry.">)>
-        <TELL " The court is south, and stone steps run east to the shutter." CR>
+        <TELL " The court is south, a green tile shelf lies west, and stone steps run east to the shutter." CR>
         <TELL "Water sounds from the path up to the warming hut." CR>)>>
 <ROUTINE LANDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
@@ -570,7 +570,10 @@
                <TELL CR "Thrup. The russet leaf flicks once and lies still on the white strand." CR> <RTRUE>)
               (<EQUAL? ,HERE ,BL-KNITTER-STEP>
                <TELL CR "The white cord twitches. Something light has landed in the net above you." CR> <RTRUE>)>)
-       (T <REMOVE ,BL-RUSSET-LEAF>)>
+       (T
+        <MOVE ,BL-RUSSET-LEAF ,BL-KNITTER-STEP>
+        <COND (<EQUAL? ,HERE ,BL-KNITTER-STEP>
+               <TELL CR "The russet leaf lands among the cords at your feet. You can pick it up and try again." CR> <RTRUE>)>)>
  <RFALSE>>
 
 <ROUTINE BL-LAUNCH-BOARD-F ()

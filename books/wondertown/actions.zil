@@ -3169,7 +3169,7 @@ coat, and the pages in his handwriting."
 
 <ROUTINE WT-PORTER-BENCH-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "A counterweight cup hangs off the pivoting bench. The bench reaches the rest east." CR>)>>
+        <TELL "A counterweight cup hangs off the pivoting bench. Mailbox Corner is west, and the bench reaches the rest east." CR>)>>
 
 <ROUTINE WT-PORTER-TRAY-F ()
  <COND (<VERB? EXAMINE>

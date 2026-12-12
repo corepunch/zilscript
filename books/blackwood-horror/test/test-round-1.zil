@@ -47,10 +47,6 @@
 	<CO-RESUME ,CO "take file">
 	<ASSERT-TEXT "empty" <CO-RESUME ,CO "examine drawer">>
 	<ASSERT "Taking the ledger leaves the drawer open" <FSET? ,BOTTOM-DRAWER ,OPENBIT>>
-	<SETG HERE ,CAFETERIA> <MOVE ,WINNER ,HERE>
-	<CO-RESUME ,CO "take bell">
-	<ASSERT "The sole bell is carried" <IN? ,BELL ,WINNER>>
-	<ASSERT-NOT-TEXT "bell" <CO-RESUME ,CO "examine counter">>
 	<SETG HERE ,HYDROTHERAPY-ROOM> <MOVE ,WINNER ,HERE>
 	<SETG CABINET-THAWED T>
 	<CO-RESUME ,CO "open cabinet">

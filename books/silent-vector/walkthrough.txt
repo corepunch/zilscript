@@ -1,34 +1,27 @@
 The Silent Vector
 =================
 
-78 playable rooms; 86 objects exercised through the parser (76 with two or more verbs).
+14 playable rooms.
 
 SPOILERS: a solved route and separate room samples follow.
 
 
-Play: lua5.4 main.lua --text books.silent-vector.silent-vector
+Play: ../../../build/headless-lua main.lua --text books.silent-vector.silent-vector
 
 A COMPLETE ROUTE (85 commands)
 --------------------------------
 
 The Silent Vector
-Studio Null, 2026
+A science fiction horror story
+Copyright © 2026 Studio Null
 Release 1
 
-“Keep holding her hand.” You remember saying it, and you remember a small, cold hand
-in yours.
-
-You are the engineer of Asterion, a research station far out beyond the outer relay.
-The crew list says four people live here, and you can name them all; yet you remember
-a fifth, as clearly as you remember your own voice comforting her. Now something has
-tripped the habitat systems. You have woken alone in your sleeping cradle, with the
-strap loose across your chest. Your fingers are still cold.
+The crew list has four names. You're Asterion's engineer, and you remember holding a
+fifth person's hand. Your fingers are still cold.
 
 Restraint Cradle
-You are in your restraint cradle, a padded sleeping niche at the south end of the
-habitat. A dry click repeats somewhere inside the padding, steady as a pulse. The
-habitat breaker is set into the frame, within arm's reach. The pressure-balanced door
-to the north, which leads to the habitat junction, is sealed.
+The restraint cradle holds the warmth of your back. A dry click comes from the habitat
+breaker. The pressure-balanced door north is sealed.
 
 > examine habitat breaker
 The breaker is tripped, not broken. Its broad face is a push reset. A mechanical
@@ -45,18 +38,13 @@ The breaker is reset and holding. The mechanical pressure telltale in its housin
 reads one atmosphere; no software drives it.
 
 > north
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. The torque shop is to the
-west and the galley to the east; the clinic lies north, and your sleeping cradle is
-back to the south. A ladder runs down into the service spine and up to the launch
-cupola. The thermal lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. The ladder climbs to the
+cupola and drops to the spine. The torque shop is west and the galley east. The clinic
+is north, the cradle south and the thermal lattice northeast.
 
 > west
-You are in the Torque Shop, where the station's hand tools are kept. The walls are
-covered in warm insulation, and shaped tool recesses are cut into it below a laminated
-protocol card. Everything smells faintly of machine oil. The only way out is east,
-back to the junction.
+A protocol card hangs above the tool recesses in warm insulation. The junction is back
+east.
 
 > examine tool recesses
 Two shapes are cut into the insulation below the protocol. A torque wrench fits the
@@ -80,30 +68,21 @@ the laboratory before accepting autobiographical evidence. Store a recovered waf
 the cold archive. A mechanical rendezvous beacon is safe; radio is not.
 
 > east
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. The torque shop is to the
-west and the galley to the east; the clinic lies north, and your sleeping cradle is
-back to the south. A ladder runs down into the service spine and up to the launch
-cupola. The thermal lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. The ladder climbs to the
+cupola and drops to the spine. The torque shop is west and the galley east. The clinic
+is north, the cradle south and the thermal lattice northeast.
 
 > east
-You are in the Galley, where the crew eat at a single bolted table. It smells of
-reheated rice and coffee gone cold. Above the table, a portrait held in clear droplets
-of water turns slowly in its field. Ivo, the communications officer, sits beneath it,
-counting to four under his breath and starting again. The junction is back to the
-west, and the physical archive lies to the east. The old root tray is south.
+A portrait turns in droplets over a bolted table. Ivo keeps counting to four. The
+junction is west, the archive east. The old root tray is south.
 
 > examine operator ivo
 Ivo keeps rubbing an uninjured knuckle. He remembers Lena splinting it. Ask about the
 signal, the crew, or the daughter.
 
 > east
-You are in the Physical Archive, a cramped storeroom for the records Asterion keeps on
-paper and metal, where no signal can reach them. The air is dry and still, and your
-own footsteps sound very loud. Each footfall makes the sealed witness recorder ring
-softly on its sprung feet. Beside it, a heavy mass ledger lies open. The galley is
-back to the west. A bore opens north into the old instrument ring.
+Footsteps ring in the dry archive. The sealed recorder rings on its feet beside the
+mass ledger. The galley is west. A bore opens north into the old instrument ring.
 
 > examine witness recorder
 Each step sets the sealed witness recorder ringing on its sprung feet. Its drum
@@ -128,26 +107,18 @@ arrived. Its lid stands open and the drum is bare; the foil has been removed. It
 weighs actual breath loads; it cannot record names.
 
 > west
-You are in the Galley, where the crew eat at a single bolted table. It smells of
-reheated rice and coffee gone cold. Above the table, a portrait held in clear droplets
-of water turns slowly in its field. Ivo, the communications officer, sits beneath it,
-counting to four under his breath and starting again. The junction is back to the
-west, and the physical archive lies to the east. The old root tray is south.
+A portrait turns in droplets over a bolted table. Ivo keeps counting to four. The
+junction is west, the archive east. The old root tray is south.
 
 > west
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. The torque shop is to the
-west and the galley to the east; the clinic lies north, and your sleeping cradle is
-back to the south. A ladder runs down into the service spine and up to the launch
-cupola. The thermal lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. The ladder climbs to the
+cupola and drops to the spine. The torque shop is west and the galley east. The clinic
+is north, the cradle south and the thermal lattice northeast.
 
 > north
-You are in the Clinic, a small white room with a single exam bed under a bright lamp.
-It smells of ordinary soap, and the clinical log lies open beside it. Mara, the
-station physician, looks up and asks whether you have eaten. The junction is back to
-the south, and the comparison laboratory lies north. The rehearsal berths lie east. A
-narrow pressure-lock vestibule lies west.
+The clinic smells of soap. The clinical log lies by an exam bed. Mara asks whether
+you've eaten. The laboratory is north and the junction south. Rehearsal berths lie
+east, and a pressure lock opens west.
 
 > examine exam bed
 The exam bed has been washed with ordinary unscented soap. You remember a fifth
@@ -158,10 +129,8 @@ ready for sterile work.
 Taken.
 
 > north
-In the Comparison Laboratory, steel benches catch every reflection. Even the
-instruments are bolted down. The light gathers on the glass of the optical comparator,
-which vibrates at the very edge of hearing. The clinic is back to the south, and
-screened quarantine lies to the east.
+The light gathers on the optical comparator, which vibrates at the very edge of
+hearing. The clinic is back to the south, and screened quarantine lies to the east.
 
 > examine optical comparator
 An optical comparator, built to magnify physical witness foil. It has no network
@@ -181,27 +150,19 @@ guilt does not lessen when the mechanism becomes clear.
 Show the strip to Ivo. Isolate the incoming bus before entering the cold core.
 
 > south
-You are in the Clinic, a small white room with a single exam bed under a bright lamp.
-It smells of ordinary soap, and the clinical log lies open beside it. Mara, the
-station physician, looks up and asks whether you have eaten. The junction is back to
-the south, and the comparison laboratory lies north. The rehearsal berths lie east. A
-narrow pressure-lock vestibule lies west.
+The clinic smells of soap. The clinical log lies by an exam bed. Mara asks whether
+you've eaten. The laboratory is north and the junction south. Rehearsal berths lie
+east, and a pressure lock opens west.
 
 > south
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. You count four worn marks on
-the rail, just as the measured breath-load said. The torque shop is to the west and
-the galley to the east; the clinic lies north, and your sleeping cradle is back to the
-south. A ladder runs down into the service spine and up to the launch cupola. The
-thermal lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. Four marks on the rail match
+the measured breath-load. The ladder climbs to the cupola and drops to the spine. The
+torque shop is west and the galley east. The clinic is north, the cradle south and the
+thermal lattice northeast.
 
 > east
-You are in the Galley, where the crew eat at a single bolted table. It smells of
-reheated rice and coffee gone cold. Above the table, a portrait held in clear droplets
-of water turns slowly in its field. Ivo, the communications officer, sits beneath it,
-counting to four under his breath and starting again. The junction is back to the
-west, and the physical archive lies to the east. The old root tray is south.
+A portrait turns in droplets over a bolted table. Ivo keeps counting to four. The
+junction is west, the archive east. The old root tray is south.
 
 > show witness strip to operator ivo
 Ivo follows the comparison marks with his finger. Four, four, four. “I consent to
@@ -209,24 +170,18 @@ evacuation,” he says. “I don't consent to pretending we won't miss her.” H
 strip back in your hand. “Cold storage, mechanical beacon. No radio.”
 
 > west
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. The torque shop is to the
-west and the galley to the east; the clinic lies north, and your sleeping cradle is
-back to the south. A ladder runs down into the service spine and up to the launch
-cupola. The thermal lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. The ladder climbs to the
+cupola and drops to the spine. The torque shop is west and the galley east. The clinic
+is north, the cradle south and the thermal lattice northeast.
 
 > down
-You are in the Service Spine, a cramped crawlway of pipes and cable trays beneath the
-habitat. A steady draught rattles a ventilation grille, and the pipes tick softly
-overhead. To the west lies the coolant well, and the receive relay is to the east. A
-ladder climbs up to the junction. North lies Air Plenum Lobby.
+A draught rattles the grille in the Service Spine. A ladder climbs to the junction.
+The coolant well lies west, the receive relay east. A crawlway continues north to the
+air plenum.
 
 > west
-You are in the Coolant Well, a round shaft where the station's cooling pipes come up
-through the deck. The coolant pump squats in the middle of it, its square fitting at
-knee height. It makes a patient, unsuccessful sucking sound, like a straw at the
-bottom of a glass. The service spine is back to the east.
+A coolant pump squats at the foot of the pipes. It makes a thin sucking sound. The
+service spine is back to the east.
 
 > turn coolant pump with ceramic shears
 The pump needs the calibrated torque wrench, not that tool. Only its calibrated click
@@ -237,28 +192,23 @@ The fitting seats at the wrench's calibrated click. The pump drinks liquid inste
 air. Cold storage is available again; the junction air begins to cool.
 
 > east
-You are in the Service Spine, a cramped crawlway of pipes and cable trays beneath the
-habitat. A steady draught rattles a ventilation grille, and the pipes tick softly
-overhead. To the west lies the coolant well, and the receive relay is to the east. A
-ladder climbs up to the junction. North lies Air Plenum Lobby.
+A draught rattles the grille in the Service Spine. A ladder climbs to the junction.
+The coolant well lies west, the receive relay east. A crawlway continues north to the
+air plenum.
 
 > east
-You are in the Receive Relay, a narrow bay where everything the station hears from
-outside comes in. The incoming bus, a thick armoured cable, runs out of a conduit to
-an open termination socket. It sings with a thin, high note you feel through your
-teeth. The service spine is to the west, and the receiver vault lies north. The return
-test booth is east.
+An incoming bus runs to the Receive Relay's open termination socket. It sings a thin
+note in your teeth. The spine is west and the vault north. The return test booth is
+east.
 
 > fit incoming bus to null spool
 The spool locks onto the bus. The line falls to a lower note. Stored energy now has
 somewhere to go when you cut the bus with ceramic shears.
 
 > look
-You are in the Receive Relay, a narrow bay where everything the station hears from
-outside comes in. The incoming bus, a thick armoured cable, runs out of a conduit to
-an open termination socket. It hums at a lower note against its fitted null spool. The
-service spine is to the west, and the receiver vault lies north. The return test booth
-is east.
+An incoming bus runs to the Receive Relay's open termination socket. It hums at a
+lower note against its fitted null spool. The spine is west and the vault north. The
+return test booth is east.
 
 > examine null spool
 A passive null spool: no processor, just impedance matched to the incoming bus. It is
@@ -277,17 +227,13 @@ there is a pause before she says hers, as though both of you are testing whether
 silence can belong to you again.
 
 > look
-You are in the Receive Relay, a narrow bay where everything the station hears from
-outside comes in. The incoming bus, a thick armoured cable, runs out of a conduit to
-an open termination socket. It hangs severed now, and the bay is silent. The service
-spine is to the west, and the receiver vault lies north. The return test booth is
-east.
+An incoming bus runs to the Receive Relay's open termination socket. It hangs severed
+now, and the bay is silent. The spine is west and the vault north. The return test
+booth is east.
 
 > north
-You duck into the Receiver Vault below the relay. The signal receiver almost fills it:
-one tall steel housing, with just enough space beside it to turn around. It is silent
-now. You remember it thanking you, though it makes no sound. The only way out is
-south, back to the relay.
+The signal receiver almost fills the Receiver Vault. It is silent now. You remember it
+thanking you, though it makes no sound. The only way out is south, back to the relay.
 
 > examine signal receiver
 The receiver is electrically dead. Its mechanical release can now open the housing.
@@ -317,45 +263,34 @@ The receiver is electrically dead. Its housing stands open and empty, two spring
 facing each other across a wafer-sized gap.
 
 > south
-You are in the Receive Relay, a narrow bay where everything the station hears from
-outside comes in. The incoming bus, a thick armoured cable, runs out of a conduit to
-an open termination socket. It hangs severed now, and the bay is silent. The service
-spine is to the west, and the receiver vault lies north. The return test booth is
-east.
+An incoming bus runs to the Receive Relay's open termination socket. It hangs severed
+now, and the bay is silent. The spine is west and the vault north. The return test
+booth is east.
 
 > west
-You are in the Service Spine, a cramped crawlway of pipes and cable trays beneath the
-habitat. A steady draught rattles a ventilation grille, and the pipes tick softly
-overhead. To the west lies the coolant well, and the receive relay is to the east. A
-ladder climbs up to the junction. North lies Air Plenum Lobby.
+A draught rattles the grille in the Service Spine. A ladder climbs to the junction.
+The coolant well lies west, the receive relay east. A crawlway continues north to the
+air plenum.
 
 > up
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. The compulsive half-heard
-syllable is gone from the air here. The torque shop is to the west and the galley to
-the east; the clinic lies north, and your sleeping cradle is back to the south. A
-ladder runs down into the service spine and up to the launch cupola. The thermal
-lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. The compulsive half-heard
+syllable is gone. The ladder climbs to the cupola and drops to the spine. The torque
+shop is west and the galley east. The clinic is north, the cradle south and the
+thermal lattice northeast.
 
 > north
-You are in the Clinic, a small white room with a single exam bed under a bright lamp.
-It smells of ordinary soap, and the clinical log lies open beside it. Mara, the
-station physician, holds her own wrist, counting without looking at the time. The
-junction is back to the south, and the comparison laboratory lies north. The rehearsal
-berths lie east. A narrow pressure-lock vestibule lies west.
+The clinic smells of soap. The clinical log lies by an exam bed. Mara counts at her
+own wrist. The laboratory is north and the junction south. Rehearsal berths lie east,
+and a pressure lock opens west.
 
 > north
-In the Comparison Laboratory, steel benches catch every reflection. Even the
-instruments are bolted down. The light gathers on the glass of the optical comparator,
-its readout holding steady. The clinic is back to the south, and screened quarantine
-lies to the east.
+The light gathers on the optical comparator, its readout holding steady. The clinic is
+back to the south, and screened quarantine lies to the east.
 
 > east
-You are in Screened Quarantine, a bare cell hung with dull grey shielding. Senn, the
-reconstruction researcher, sits on its only bench. He lets you finish speaking before
-he says, “Ask me about my daughter again.” The laboratory is back to the west. To the
-north, a heavy pressure interlock seals the way into the cold core.
+Senn sits on the only bench, under grey shielding. He lets you finish speaking before
+he says, “Ask me about my daughter again.” The laboratory is west. The pressure
+interlock stands open to the cold core north.
 
 > examine researcher senn
 Senn holds his palms apart, the spacing of hands around a face. There is nothing
@@ -373,10 +308,8 @@ Senn keeps his hands closed on his knees. He follows your gaze instead of supply
 your next word. Ask about the signal, the crew, or his daughter.
 
 > north
-You are in the Cold Core, a vaulted chamber at the heart of the station, kept so cold
-that your breath hangs white. The cold archive stands at the far end, its access
-sleeve open and empty. Beside it, the decision console glows faintly. The only way out
-is south, back to quarantine.
+Your breath hangs white in the vault. The sleeve in the cold archive is empty. The
+decision console glows beside it. Quarantine is back south.
 
 > examine cold archive
 The cold archive is cooled and empty, with no decoder. Put the recovered memory wafer
@@ -389,10 +322,8 @@ sample is contained without being read. You can still retrieve it; no final deci
 has been made.
 
 > look
-You are in the Cold Core, a vaulted chamber at the heart of the station, kept so cold
-that your breath hangs white. Inside the open sleeve of the cold archive, the wafer
-rests in cold storage under a rim of frost. Beside it, the decision console glows
-faintly. The only way out is south, back to quarantine.
+Your breath hangs white in the vault. The wafer rests in cold storage under a rim of
+frost. The decision console glows beside it. Quarantine is back south.
 
 > examine memory wafer
 A memory wafer on a passive substrate. Its engraved index reads LENA /
@@ -410,10 +341,8 @@ Taken.
 Dropped.
 
 > look
-You are in the Cold Core, a vaulted chamber at the heart of the station, kept so cold
-that your breath hangs white. The cold archive stands at the far end, its access
-sleeve open and empty. Beside it, the decision console glows faintly. The only way out
-is south, back to quarantine.
+Your breath hangs white in the vault. The sleeve in the cold archive is empty. The
+decision console glows beside it. Quarantine is back south.
 A memory wafer lies here.
 
 > take memory wafer
@@ -446,37 +375,28 @@ after reading the console.
 No commitment is made. Arm the rendezvous beacon in the launch cupola.
 
 > south
-You are in Screened Quarantine, a bare cell hung with dull grey shielding. Senn, the
-reconstruction researcher, sits on its only bench. His hands are closed now, and he
-meets your eyes. The laboratory is back to the west. To the north, a heavy pressure
-interlock seals the way into the cold core.
+Senn sits on the only bench, under grey shielding. His hands are closed now, and he
+meets your eyes. The laboratory is west. The pressure interlock stands open to the
+cold core north.
 
 > west
-In the Comparison Laboratory, steel benches catch every reflection. Even the
-instruments are bolted down. The light gathers on the glass of the optical comparator,
-its readout holding steady. The clinic is back to the south, and screened quarantine
-lies to the east.
+The light gathers on the optical comparator, its readout holding steady. The clinic is
+back to the south, and screened quarantine lies to the east.
 
 > south
-You are in the Clinic, a small white room with a single exam bed under a bright lamp.
-It smells of ordinary soap, and the clinical log lies open beside it. Mara, the
-station physician, holds her own wrist, counting without looking at the time. The
-junction is back to the south, and the comparison laboratory lies north. The rehearsal
-berths lie east. A narrow pressure-lock vestibule lies west.
+The clinic smells of soap. The clinical log lies by an exam bed. Mara counts at her
+own wrist. The laboratory is north and the junction south. Rehearsal berths lie east,
+and a pressure lock opens west.
 
 > south
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. The torque shop is to the
-west and the galley to the east; the clinic lies north, and your sleeping cradle is
-back to the south. A ladder runs down into the service spine and up to the launch
-cupola. The thermal lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. The ladder climbs to the
+cupola and drops to the spine. The torque shop is west and the galley east. The clinic
+is north, the cradle south and the thermal lattice northeast.
 
 > up
-You are in the Launch Cupola, a glass dome at the very top of the station. Beyond it
-the stars hang hard and steady while the habitat turns slowly beneath them. Four empty
-evacuation seats are arranged around the mechanical beacon. The ladder leads down to
-the junction. The manual signal reach is up a small extra stair.
+Through the glass of the Launch Cupola, stars hang over four seats and a mechanical
+beacon. The ladder descends to the junction. A short stair climbs to the manual signal
+reach.
 
 > push mechanical beacon
 The beacon arms with a heavy clunk. Mara comes up from the clinic, carrying the
@@ -485,37 +405,28 @@ and Senn are coming,” she says. “You have time. Go back to the cold-core con
 Decide with all of us knowing what you did.”
 
 > down
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. Looking up the ladder, you
-can see Mara is waiting in the cupola. The torque shop is to the west and the galley
-to the east; the clinic lies north, and your sleeping cradle is back to the south. A
-ladder runs down into the service spine and up to the launch cupola. The thermal
-lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. Mara is waiting in the cupola.
+The ladder climbs to the cupola and drops to the spine. The torque shop is west and
+the galley east. The clinic is north, the cradle south and the thermal lattice
+northeast.
 
 > north
-You are in the Clinic, a small white room with a single exam bed under a bright lamp.
-It smells of ordinary soap, and the clinical log lies open beside it. Mara has gone to
-the launch cupola. The junction is back to the south, and the comparison laboratory
-lies north. The rehearsal berths lie east. A narrow pressure-lock vestibule lies west.
+The clinic smells of soap. The clinical log lies by an exam bed. Mara has gone to the
+launch cupola. The laboratory is north and the junction south. Rehearsal berths lie
+east, and a pressure lock opens west.
 
 > north
-In the Comparison Laboratory, steel benches catch every reflection. Even the
-instruments are bolted down. The light gathers on the glass of the optical comparator,
-its readout holding steady. The clinic is back to the south, and screened quarantine
-lies to the east.
+The light gathers on the optical comparator, its readout holding steady. The clinic is
+back to the south, and screened quarantine lies to the east.
 
 > east
-You are in Screened Quarantine, a bare cell hung with dull grey shielding. Senn, the
-reconstruction researcher, sits on its only bench. His hands are closed now, and he
-meets your eyes. The laboratory is back to the west. To the north, a heavy pressure
-interlock seals the way into the cold core.
+Senn sits on the only bench, under grey shielding. His hands are closed now, and he
+meets your eyes. The laboratory is west. The pressure interlock stands open to the
+cold core north.
 
 > north
-You are in the Cold Core, a vaulted chamber at the heart of the station, kept so cold
-that your breath hangs white. Inside the open sleeve of the cold archive, the wafer
-rests in cold storage under a rim of frost. Beside it, the decision console glows
-faintly. The only way out is south, back to quarantine.
+Your breath hangs white in the vault. The wafer rests in cold storage under a rim of
+frost. The decision console glows beside it. Quarantine is back south.
 
 > preserve decision console
 You commit to preservation.
@@ -540,48 +451,8 @@ keys tomorrow. You have saved the possibility of an answer, and taken responsibi
 for keeping it unanswered until an answer can be sought safely.
 
 ENDING: THE UNPLAYED WITNESS
-The crew has left the station. Your decision is part of the physical record.
-
-PLAYTEST EXCERPT: Cross the ward pressure cut
----------------------------------------------
-This excerpt starts in Relief Recess, not at the start of a new game.
-
-> turn bypass
-The handle kicks back into your palm. A hiss runs along the pipe and fades. Somewhere
-past the north wall, metal lifts without striking anything.
-
-> pull bypass
-No hiss this time. The force on both sides is already equal.
-
-> east
-The passage narrows until you have to turn a shoulder. A glass gauge has two needles
-and only one scale. Above is the Air Plenum Lobby; the return shutter is west in the
-Relief Recess, an old inspection blister east.
-
-> read gauge
-Both needles point to CABIN. Their twins tremble together, as if they were drawn on
-the same piece of glass.
-
-> west
-The flat exhaust duct ends at a return shutter. A ribbed bypass handle stands an arm's
-length away on a different pipe. North is the treadway landing; east is the gauge
-passage; a catch pit is down a short ladder.
-
-> north
-A treadway can fold into the gap here. The red pawl is on your side of the frame. The
-plate is upright and blocks the way north. South is the relief recess.
-
-> pull pawl
-The plate folds under its own weight. It comes to rest on stops on both walls, with no
-spring left in it.
-
-> north
-Your steps cross a joined strip of dimpled plate. The skin of the diaphragm is just
-above the level of your heel, entirely behind a safety rail. South is the landing;
-north is the ward vestibule.
-
-> touch diaphragm
-The rail keeps your fingers out of the fold when the skin moves.
+Score: 78 of 90 points, in 83 moves.
+Rank: Cold Witness.
 
 ROOM SAMPLER
 ------------
@@ -592,23 +463,16 @@ Restraint Cradle
 ~~~~~~~~~~~~~~~~
 > opening
 The Silent Vector
-Studio Null, 2026
+A science fiction horror story
+Copyright © 2026 Studio Null
 Release 1
 
-“Keep holding her hand.” You remember saying it, and you remember a small, cold hand
-in yours.
-
-You are the engineer of Asterion, a research station far out beyond the outer relay.
-The crew list says four people live here, and you can name them all; yet you remember
-a fifth, as clearly as you remember your own voice comforting her. Now something has
-tripped the habitat systems. You have woken alone in your sleeping cradle, with the
-strap loose across your chest. Your fingers are still cold.
+The crew list has four names. You're Asterion's engineer, and you remember holding a
+fifth person's hand. Your fingers are still cold.
 
 Restraint Cradle
-You are in your restraint cradle, a padded sleeping niche at the south end of the
-habitat. A dry click repeats somewhere inside the padding, steady as a pulse. The
-habitat breaker is set into the frame, within arm's reach. The pressure-balanced door
-to the north, which leads to the habitat junction, is sealed.
+The restraint cradle holds the warmth of your back. A dry click comes from the habitat
+breaker. The pressure-balanced door north is sealed.
 
 > examine habitat breaker
 The breaker is tripped, not broken. Its broad face is a push reset. A mechanical
@@ -617,20 +481,15 @@ telltale in the housing shows the reserves are holding pressure.
 Habitat Junction
 ~~~~~~~~~~~~~~~~
 > north
-You are in the Habitat Junction, where the main decks meet at the centre of the
-station. A bare copper rail runs around the wall at hand height, polished by years of
-hands, and the air at the junction tastes faintly of it. The torque shop is to the
-west and the galley to the east; the clinic lies north, and your sleeping cradle is
-back to the south. A ladder runs down into the service spine and up to the launch
-cupola. The thermal lattice lies northeast.
+The Habitat Junction tastes faintly of its copper rail. The ladder climbs to the
+cupola and drops to the spine. The torque shop is west and the galley east. The clinic
+is north, the cradle south and the thermal lattice northeast.
 
 Torque Shop
 ~~~~~~~~~~~
 > west
-You are in the Torque Shop, where the station's hand tools are kept. The walls are
-covered in warm insulation, and shaped tool recesses are cut into it below a laminated
-protocol card. Everything smells faintly of machine oil. The only way out is east,
-back to the junction.
+A protocol card hangs above the tool recesses in warm insulation. The junction is back
+east.
 
 > examine tool recesses
 Two shapes are cut into the insulation below the protocol. A torque wrench fits the
@@ -639,11 +498,8 @@ long slot. A null spool fills the round one.
 Galley
 ~~~~~~
 > east
-You are in the Galley, where the crew eat at a single bolted table. It smells of
-reheated rice and coffee gone cold. Above the table, a portrait held in clear droplets
-of water turns slowly in its field. Ivo, the communications officer, sits beneath it,
-counting to four under his breath and starting again. The junction is back to the
-west, and the physical archive lies to the east. The old root tray is south.
+A portrait turns in droplets over a bolted table. Ivo keeps counting to four. The
+junction is west, the archive east. The old root tray is south.
 
 > examine operator ivo
 Ivo keeps rubbing an uninjured knuckle. He remembers Lena splinting it. Ask about the
@@ -652,11 +508,8 @@ signal, the crew, or the daughter.
 Physical Archive
 ~~~~~~~~~~~~~~~~
 > east
-You are in the Physical Archive, a cramped storeroom for the records Asterion keeps on
-paper and metal, where no signal can reach them. The air is dry and still, and your
-own footsteps sound very loud. Each footfall makes the sealed witness recorder ring
-softly on its sprung feet. Beside it, a heavy mass ledger lies open. The galley is
-back to the west. A bore opens north into the old instrument ring.
+Footsteps ring in the dry archive. The sealed recorder rings on its feet beside the
+mass ledger. The galley is west. A bore opens north into the old instrument ring.
 
 > examine witness recorder
 Each step sets the sealed witness recorder ringing on its sprung feet. Its drum
@@ -666,11 +519,9 @@ the foil. It weighs actual breath loads; it cannot record names.
 Clinic
 ~~~~~~
 > north
-You are in the Clinic, a small white room with a single exam bed under a bright lamp.
-It smells of ordinary soap, and the clinical log lies open beside it. Mara, the
-station physician, looks up and asks whether you have eaten. The junction is back to
-the south, and the comparison laboratory lies north. The rehearsal berths lie east. A
-narrow pressure-lock vestibule lies west.
+The clinic smells of soap. The clinical log lies by an exam bed. Mara asks whether
+you've eaten. The laboratory is north and the junction south. Rehearsal berths lie
+east, and a pressure lock opens west.
 
 > examine exam bed
 The exam bed has been washed with ordinary unscented soap. You remember a fifth
@@ -680,10 +531,8 @@ ready for sterile work.
 Comparison Laboratory
 ~~~~~~~~~~~~~~~~~~~~~
 > north
-In the Comparison Laboratory, steel benches catch every reflection. Even the
-instruments are bolted down. The light gathers on the glass of the optical comparator,
-which vibrates at the very edge of hearing. The clinic is back to the south, and
-screened quarantine lies to the east.
+The light gathers on the optical comparator, which vibrates at the very edge of
+hearing. The clinic is back to the south, and screened quarantine lies to the east.
 
 > examine optical comparator
 An optical comparator, built to magnify physical witness foil. It has no network
@@ -693,27 +542,22 @@ transmission.
 Service Spine
 ~~~~~~~~~~~~~
 > down
-You are in the Service Spine, a cramped crawlway of pipes and cable trays beneath the
-habitat. A steady draught rattles a ventilation grille, and the pipes tick softly
-overhead. To the west lies the coolant well, and the receive relay is to the east. A
-ladder climbs up to the junction. North lies Air Plenum Lobby.
+A draught rattles the grille in the Service Spine. A ladder climbs to the junction.
+The coolant well lies west, the receive relay east. A crawlway continues north to the
+air plenum.
 
 Coolant Well
 ~~~~~~~~~~~~
 > west
-You are in the Coolant Well, a round shaft where the station's cooling pipes come up
-through the deck. The coolant pump squats in the middle of it, its square fitting at
-knee height. It makes a patient, unsuccessful sucking sound, like a straw at the
-bottom of a glass. The service spine is back to the east.
+A coolant pump squats at the foot of the pipes. It makes a thin sucking sound. The
+service spine is back to the east.
 
 Receive Relay
 ~~~~~~~~~~~~~
 > east
-You are in the Receive Relay, a narrow bay where everything the station hears from
-outside comes in. The incoming bus, a thick armoured cable, runs out of a conduit to
-an open termination socket. It sings with a thin, high note you feel through your
-teeth. The service spine is to the west, and the receiver vault lies north. The return
-test booth is east.
+An incoming bus runs to the Receive Relay's open termination socket. It sings a thin
+note in your teeth. The spine is west and the vault north. The return test booth is
+east.
 
 > examine null spool
 A passive null spool: no processor, just impedance matched to the incoming bus. It is
@@ -723,10 +567,8 @@ Beside them, a second name has been started and rubbed away.
 Receiver Vault
 ~~~~~~~~~~~~~~
 > north
-You duck into the Receiver Vault below the relay. The signal receiver almost fills it:
-one tall steel housing, with just enough space beside it to turn around. It is silent
-now. You remember it thanking you, though it makes no sound. The only way out is
-south, back to the relay.
+The signal receiver almost fills the Receiver Vault. It is silent now. You remember it
+thanking you, though it makes no sound. The only way out is south, back to the relay.
 
 > examine signal receiver
 The receiver is electrically dead. Its mechanical release can now open the housing.
@@ -734,10 +576,9 @@ The receiver is electrically dead. Its mechanical release can now open the housi
 Screened Quarantine
 ~~~~~~~~~~~~~~~~~~~
 > east
-You are in Screened Quarantine, a bare cell hung with dull grey shielding. Senn, the
-reconstruction researcher, sits on its only bench. He lets you finish speaking before
-he says, “Ask me about my daughter again.” The laboratory is back to the west. To the
-north, a heavy pressure interlock seals the way into the cold core.
+Senn sits on the only bench, under grey shielding. He lets you finish speaking before
+he says, “Ask me about my daughter again.” The laboratory is west. The pressure
+interlock stands open to the cold core north.
 
 > examine researcher senn
 Senn holds his palms apart, the spacing of hands around a face. There is nothing
@@ -747,10 +588,8 @@ physically between them. Ask about the signal, the crew, or his daughter.
 Cold Core
 ~~~~~~~~~
 > north
-You are in the Cold Core, a vaulted chamber at the heart of the station, kept so cold
-that your breath hangs white. The cold archive stands at the far end, its access
-sleeve open and empty. Beside it, the decision console glows faintly. The only way out
-is south, back to quarantine.
+Your breath hangs white in the vault. The sleeve in the cold archive is empty. The
+decision console glows beside it. Quarantine is back south.
 
 > examine cold archive
 The cold archive is cooled and empty, with no decoder. Put the recovered memory wafer
@@ -760,703 +599,16 @@ neither action has yet been committed.
 Launch Cupola
 ~~~~~~~~~~~~~
 > up
-You are in the Launch Cupola, a glass dome at the very top of the station. Beyond it
-the stars hang hard and steady while the habitat turns slowly beneath them. Four empty
-evacuation seats are arranged around the mechanical beacon. The ladder leads down to
-the junction. The manual signal reach is up a small extra stair.
+Through the glass of the Launch Cupola, stars hang over four seats and a mechanical
+beacon. The ladder descends to the junction. A short stair climbs to the manual signal
+reach.
 
 > examine reflector
 A mechanical beacon, not a transmitter: it launches a passive reflector. Push it after
 independent comparison, Ivo's informed consent, physical receive isolation, and cooled
 wafer containment. It prepares departure; it does not make the final choice.
 
-Thermal Lattice
-~~~~~~~~~~~~~~~
-> ne
-The warm wall stops at a row of short black braces. A joint card sits head down
-between the first two braces. Ways lead southwest to Habitat Junction, east to Ceramic
-Yard and south to Switch Dressing.
-
-> examine joint card
-It records the change from warm cabin to cold radiation shield over the last twenty
-hours.
-
-Ceramic Yard
-~~~~~~~~~~~~
-> east
-Around the sort pan the paving is a dark net of fine cracks. A ceramic sample has been
-planted in its edge like a little sign. Ways lead west to Thermal Lattice and north to
-Jig Loft.
-
-> examine ceramic sample
-This was cut from the wall facing the receiving antenna. Its rough face is meant to
-trap telltale dust.
-
-Jig Loft
-~~~~~~~~
-> north
-The ceiling is close over a tool jig. Its little adjusting fork looks too slender to
-survive a load. Ways lead south to Ceramic Yard, west to Tool Audit and north to Root
-Tray.
-
-> examine adjusting fork
-The fork transmits a turn without producing any electrical signal. It was used on
-archive casings.
-
-Tool Audit
-~~~~~~~~~~
-> west
-Someone has drawn outlines of the clinic tools on the backing board. One stencil is on
-top instead of underneath. Ways lead east to Jig Loft, west to Switch Dressing and
-south to Crop Record.
-
-> examine audit stencil
-It draws the contour of a hand tool with a knurled grip. It has someone else's
-inventory underneath.
-
-Switch Dressing
-~~~~~~~~~~~~~~~
-> west
-Here old insulating jackets hang in a single long row. A thin orange sleeve has its
-cuff rolled up twice. Ways lead east to Tool Audit, south to Balance Bay and north to
-Thermal Lattice.
-
-> examine orange sleeve
-The fibre is not torn or scorched. The cuff was rolled up to keep it from fouling a
-nearby switch.
-
-Balance Bay
-~~~~~~~~~~~
-> south
-A cage of four weights hangs just clear of the floor. A loose balance weight knocks
-lightly against the side strip. Ways lead north to Switch Dressing and west to Fine
-Fittings.
-
-> examine balance weight
-Four little weights were used to keep the yard level. A fifth would have to ride most
-of its weight elsewhere.
-
-Fine Fittings
-~~~~~~~~~~~~~
-> west
-The benches are covered by little circles of clean metal. An insulating clip has lost
-the rubber coating in a patch exactly under its jaw. Ways lead east to Balance Bay,
-north to Anchor Test and west to Air Plenum Lobby.
-
-> examine insulating clip
-The jaw is made to hold a forked wire away from any surface that could pick up a
-signal.
-
-Anchor Test
-~~~~~~~~~~~
-> north
-You can look along three braces all the way to the pressure wall. A motion pointer has
-its recording strip half twisted round. Ways lead south to Fine Fittings and north to
-Handwriting Booth.
-
-> examine motion pointer
-The strip measures structure-borne movement from the outer station, not any voice
-carried by a receiver.
-
-Handwriting Booth
-~~~~~~~~~~~~~~~~~
-> north
-There is room for one hand on the little writing pad. A signature plate is propped up
-where it catches the light at a slant. Ways lead west to First Rehearsal Berth, north
-to Padded Locker, south to Anchor Test and east to Loss Index.
-
-> examine signature plate
-The plate carries a deep signature and one shallow tracer line. You can tell which
-physically pressed on it.
-
-First Rehearsal Berth
-~~~~~~~~~~~~~~~~~~~~~
-> west
-The berth is the right width for someone asleep if they know not to turn over. A
-stitched strip holds one end of the pillow in place. Ways lead west to Clinic, east to
-Handwriting Booth, south to Pollination Bench and north to Sleep Chart Room.
-
-> examine stitched strip
-A routine mark, not a name, is repeatedly sewn into the strap. Somebody repaired the
-pillow without taking it apart.
-
-Pollination Bench
-~~~~~~~~~~~~~~~~~
-> south
-Yellow dust makes a trail like a bad paint job around the level plate. A dead brush
-sits with its smallest bristle out from the rest. Ways lead west to Plant Drain, east
-to Unpowered Duct and north to First Rehearsal Berth.
-
-> examine little brush
-The brush was made for hand pollination. It has lost exactly enough bristles to stop
-reaching the inner flowers.
-
-Plant Drain
-~~~~~~~~~~~
-> west
-Water has dried dark against the rise between the walkway and the drain. A float stem
-sinks by a millimetre at regular intervals. Ways lead south to Lunch Bench, east to
-Pollination Bench and west to Mist Manifold.
-
-> examine float stem
-It can be moved by hand without opening a valve. The jar beside it shows the actual
-water, taking no account of the indicated level.
-
-Lunch Bench
-~~~~~~~~~~~
-> south
-The bench has a little concavity where hot containers have been held while the station
-rolls. A rice tin is propped up beside it. Ways lead west to Dry Seed Vault, north to
-Plant Drain and east to Bored Ring.
-
-> examine rice tin
-It is empty but not clean. A single translucent grain stays at the bottom after three
-rinses.
-
-Dry Seed Vault
-~~~~~~~~~~~~~~
-> west
-The seed case smells exactly like paper that has dried in the sun. One peeled seed
-seal has folded into a tiny arch. Ways lead north to Mist Manifold and east to Lunch
-Bench.
-
-> examine seed seal
-The seal carries two separate lots, an old cold one and a warmed replacement.
-
-Mist Manifold
-~~~~~~~~~~~~~
-> north
-The air here makes your teeth damp. The small mist dial is set to a colder temperature
-than the dial in the galley. Ways lead west to Cradled Orchard, south to Dry Seed
-Vault and east to Plant Drain.
-
-> examine mist dial
-The visible shutter admits or excludes mist from the plant case. This circuit is not
-connected to the speakers.
-
-Cradled Orchard
-~~~~~~~~~~~~~~~
-> west
-A warm plastic mesh has been raised around one dwarf pear tree. Its graft sleeve is
-cut back from a line of rough grey bark. Ways lead north to Crop Record and east to
-Mist Manifold.
-
-> examine graft sleeve
-The roots and the flowering branch are not the same variety. Both keep their living
-edge after they are joined.
-
-Crop Record
-~~~~~~~~~~~
-> north
-The tile smells of bruised stems. A crop card is clipped to a bundle of water
-readings. Ways lead east to Root Tray, south to Cradled Orchard and north to Tool
-Audit.
-
-> examine crop card
-Each experiment counts both seed and dishes. Nobody is named in the measured sequence.
-
-Root Tray
-~~~~~~~~~
-> east
-Water trickles in a path so shallow you can hear it turn a corner. A root tray
-shelters a white mat of tiny living hairs. Ways lead north to Galley, west to Crop
-Record and south to Jig Loft.
-
-> examine root tray
-The root hairs are real, uncharacteristically pale because the lamps have been dimmed
-to save power.
-
-Bored Ring
-~~~~~~~~~~
-> east
-A circle of old bolt holes marks where a partition once divided the deck. A witness
-cylinder is kept inside the farthest hole. Ways lead south to Physical Archive, north
-to Loss Index, west to Lunch Bench, southwest to Shield Bench and east to Calibration
-Gate.
-
-> examine witness cylinder
-This instrument recorded structure heat before the returning signal. It has no
-electrical pickup at all.
-
-Loss Index
-~~~~~~~~~~
-> north
-Above a black shelf a dry funnel has been turned on its side. An accession fold is
-propped open under the edge. Ways lead south to Bored Ring, east to Photo Dark and
-west to Handwriting Booth.
-
-> examine accession fold
-The index assigns numbers to alterations and gives descriptions separate from claims
-of loss.
-
-Photo Dark
-~~~~~~~~~~
-> east
-The dark here has a grey rather than a blue edge. A silver print leans backwards at
-the end of the developer frame. Ways lead west to Loss Index and south to Calibration
-Gate.
-
-> examine silver print
-The exposed side is black except for a low pale line. It isn't hard to see one more
-body in the repeat dots where a shadow should be.
-
-Calibration Gate
-~~~~~~~~~~~~~~~~
-> south
-Your hand can reach every rail of the turnstile at once. A calibration latch stays
-open exactly as wide as the peg beside it. Ways lead north to Photo Dark, east to
-Isolated Storage and west to Bored Ring.
-
-> examine calibration latch
-The peg measures the opening for a cold packet. It would still admit too much heat if
-abandoned at its full possible travel.
-
-Isolated Storage
-~~~~~~~~~~~~~~~~
-> east
-The cabinets bear paper labels the same colour as the air inside. A plain insulated
-tin sits alone in a cross of latches. Ways lead west to Calibration Gate, south to
-Record Cut and north to Cargo Console.
-
-> examine insulated tin
-The case contains paper, no components. You can read records of proof without using
-the instrument they refer to.
-
-Record Cut
-~~~~~~~~~~
-> south
-A long stock of wood sits close to the shielding glass. Its write pin rattles when you
-walk under it. Ways lead north to Isolated Storage, east to Opposite Observation and
-west to Passive Evidence Press.
-
-> examine write pin
-This pin takes a rubbing of a passive surface. It can't make the optical read head
-transmit a signal.
-
-Opposite Observation
-~~~~~~~~~~~~~~~~~~~~
-> east
-The conduit curves just far enough to hide the archive door. An evidence shelf takes
-light from one side of the curve. Ways lead west to Record Cut and north to Passive
-Evidence Press.
-
-> examine evidence shelf
-There is a scratch marking which way to face a sealed object. Every observer can check
-the same scratch by hand.
-
-Passive Evidence Press
-~~~~~~~~~~~~~~~~~~~~~~
-> north
-Dry paper against steel gives this room the smell of over-sharpened pencils. A packet
-press sits exactly under the sentence on its backing plate. Ways lead south to
-Opposite Observation, north to Envelope Test, west to Transfer Vestibule and east to
-Record Cut.
-
-> examine packet press
-It closes a paper proof around supporting slips. The press touches no wafer. What
-survives in this package need not be replayable.
-
-Envelope Test
-~~~~~~~~~~~~~
-> north
-In a plastic box nearly too big for the test bench a row of envelopes is still flat. A
-numbered envelope has its rear flap half undone. Ways lead west to Readback Niche and
-south to Passive Evidence Press.
-
-> examine numbered envelope
-There is nothing to play in it. The numbering gave each plain description a separate
-paper identity.
-
-Readback Niche
-~~~~~~~~~~~~~~
-> west
-An unlit screen seems an especially polite thing to have in the dark. A readback strip
-lies clipped to the optical edge reader instead. Ways lead south to Shield Bench, east
-to Envelope Test, west to Collector's Wall and northeast to Capsule Rack.
-
-> examine readback strip
-The strip contains separation marks, not the contained signal. Only the optical path
-could read it without opening the circuit.
-
-Shield Bench
-~~~~~~~~~~~~
-> south
-The bench is lined with copper bars set into a black soft pad. A grounding braid lies
-over the only exit for the old receiver line. Ways lead west to Pickup Drawer, north
-to Readback Niche, northeast to Bored Ring and south to Time Base.
-
-> examine grounding braid
-One end goes to a dummy bridge, not to the power return. The braid was made for safely
-reading a casing, not a voice.
-
-Pickup Drawer
-~~~~~~~~~~~~~
-> west
-The drawer is heavier at the near end. A passive pickup is bolted against one of its
-stops. Ways lead north to Training Haul and east to Shield Bench.
-
-> examine passive pickup
-The little winding detects returns; it does not make a signal. You would not power a
-rescue call through it.
-
-Training Haul
-~~~~~~~~~~~~~
-> north
-The leftmost cabinet leans well away from the walkway. A hinged cue card faces the
-wall like an ostracised thing. Ways lead west to Time Base and south to Pickup Drawer.
-
-> examine hinged cue card
-The card is one sheet with two turns. A child has drawn an arrow away from the corner.
-
-Time Base
-~~~~~~~~~
-> west
-A razor of light crosses a dial almost too deep to look into. A phase dial on the
-other side has an ordinary screw drive. Ways lead west to Foil Reader, east to
-Training Haul, south to Pressure Hatch Step and north to Shield Bench.
-
-> examine phase dial
-The screw drive changes which sample arrives first; it cannot add a sample where none
-is recorded.
-
-Foil Reader
-~~~~~~~~~~~
-> west
-The floor makes steel links sound like small glass breaking. A narrow foil cassette
-has been mounted with its writing outward. Ways lead south to Return Test Booth, east
-to Time Base and north to Manual Signal Reach.
-
-> examine foil cassette
-It has a front for the etched index and a rear for the information that must not be
-played.
-
-Return Test Booth
-~~~~~~~~~~~~~~~~~
-> south
-A stepped insulator carries the test line across the booth. A cutback diode is brown
-at its soldered edge. Ways lead west to Receive Relay, north to Foil Reader and east
-to Pressure Recorder.
-
-> examine cutback diode
-The test line ought to transmit one direction only. Heat has loosened a little solder
-from the plate.
-
-Pressure Recorder
-~~~~~~~~~~~~~~~~~
-> east
-The archive is cut straight into a structural plate. A mechanical counter prints
-figures onto an aluminium strip. Ways lead east to Seal Laboratory, north to Dry
-Manifold and west to Return Test Booth.
-
-> examine mechanical counter
-Its forks engage the station wall. No memory reconstruction could change the
-impressions under the read head.
-
-Seal Laboratory
-~~~~~~~~~~~~~~~
-> east
-Cold resin smells sharp through your gloves. A reference gasket is clamped between
-window glass and an open iron ring. Ways lead south to Suit Service, west to Pressure
-Recorder and east to Dry Manifold.
-
-> examine reference gasket
-The exposed edge has no trough or tear. The lab uses this to distinguish actual
-compression from an alarm's abstract reading.
-
-Suit Service
-~~~~~~~~~~~~
-> south
-The suit racks curve away on either hand. An empty umbilical nozzle sticks up from the
-last pedestal. Ways lead west to Unpowered Duct, north to Seal Laboratory and east to
-Air Plenum Lobby.
-
-> examine umbilical nozzle
-Each suit nozzle closes its own seal when disconnected. The metal sleeve carries the
-date of the last integrity check.
-
-Unpowered Duct
-~~~~~~~~~~~~~~
-> west
-At the bottom of the duct the moisture has frozen on the ribs. An unpowered vane is
-hanging off its seat. Ways lead south to Air Plenum Lobby, east to Suit Service and
-west to Pollination Bench.
-
-> examine unpowered vane
-The vane has no power and cannot have spun since the fan was switched out. Its own
-movement doesn't explain the sound passing it.
-
-Air Plenum Lobby
-~~~~~~~~~~~~~~~~
-> south
-The warmth here comes from behind you, rather than from the ventilator grille ahead. A
-lint pad has an edge that stirs against the grille. Ways lead south to Service Spine,
-north to Unpowered Duct, east to Fine Fittings and west to Suit Service. A step drops
-into the Manometer Walk.
-
-> examine lint pad
-It tests airflow without touching the intake. The grey on it is dust from the living
-side, not particulate from the receiver.
-
-Dry Manifold
-~~~~~~~~~~~~
-> east
-Air comes out so dry it raises goosebumps. A drain lever is chained against opening
-any live circuit. Ways lead south to Pressure Recorder, east to Mask Shelf and west to
-Seal Laboratory.
-
-> examine drain lever
-It can be pulled to a test notch, but not beyond. The second valve in the coolant well
-is the live isolation point.
-
-Mask Shelf
-~~~~~~~~~~
-> east
-Fine white grit has fallen onto a shelf of empty bins. A breathing mask is hung by
-both loops. Ways lead west to Dry Manifold, east to Pressure Hatch Step and north to
-Med Prep Alcove.
-
-> examine breathing mask
-The dates of four fit checks are printed on the plastic strip beside the mask.
-
-Pressure Hatch Step
-~~~~~~~~~~~~~~~~~~~
-> east
-At the foot of the steps you can look into a pressure hatch without touching the
-viewing pane. An interlock bar sits across its access slot. Ways lead west to Mask
-Shelf and north to Time Base.
-
-> examine interlock bar
-The small bar latches over the access slot. It protects the pressure copy from
-accidental overwrite, not from anyone desperate to read it.
-
-Med Prep Alcove
-~~~~~~~~~~~~~~~
-> north
-A white washbasin hurts to look at under the direct lamp. A dated blotter holds the
-edge of a packet folded into four. Ways lead west to Sleep Chart Room, north to Under
-the Ward and south to Mask Shelf.
-
-> examine dated blotter
-Each quarter was used for a different hand. A note says to leave the empty ones folded
-when done.
-
-Sleep Chart Room
-~~~~~~~~~~~~~~~~
-> west
-The floor is clean except for lines from rolling wheels. A paper sleep chart has
-curled round its holder. Ways lead north to Collector's Wall, east to Med Prep Alcove
-and south to First Rehearsal Berth.
-
-> examine sleep chart
-It records the shape of sleep and waking against the pressure record. All four rest
-blocks overlap once.
-
-Collector's Wall
-~~~~~~~~~~~~~~~~
-> north
-Something flickers from a narrow case on the handrail. A scratched coin has been glued
-around its edge to the retaining foam. Ways lead west to Padded Locker, south to Sleep
-Chart Room and east to Readback Niche.
-
-> examine scratched coin
-The glue has been put on carefully to leave the scratched side readable. Nothing holds
-it at the centre.
-
-Padded Locker
-~~~~~~~~~~~~~
-> west
-Pinholes have appeared in the felt at the height of your face. A padded hood hangs
-heavily on its clip. Ways lead south to Handwriting Booth and east to Collector's
-Wall.
-
-> examine padded hood
-It is for hearing assessment, not pressure. There is no speaker in it, although the
-fabric has a little cavity round each ear.
-
-Under the Ward
-~~~~~~~~~~~~~~
-> north
-Two sleeves of foam leave a walking space wide enough for a crouch. A patient sock is
-rolled inside a stainless tray. Ways lead south to Med Prep Alcove and east to
-Observation Seat.
-
-> examine patient sock
-Hospital issue from stock carried in by Mara. Its toe sticks out where the cuff hasn't
-dried.
-
-Observation Seat
-~~~~~~~~~~~~~~~~
-> east
-You face the cabin through two panes, with a curve of metal between them. An
-observation tally lies crossways on the near sill. Ways lead west to Under the Ward
-and south to Unpowered Ladder.
-
-> examine observation tally
-The page uses dates, not names. Witnesses kept it outside the cabin so an observation
-wouldn't rely on the patient's report.
-
-Manual Signal Reach
-~~~~~~~~~~~~~~~~~~~
-> north
-The light at the window falls without warming your sleeve. A signal ribbon is tied
-round a narrow copper spindle away from the pane. Ways lead down to Launch Cupola,
-north to Beacon Winch and south to Foil Reader.
-
-> examine signal ribbon
-This is a physical signal flag for a rescue ship. It can't be pulsed in the same band
-as the monitor.
-
-Beacon Winch
-~~~~~~~~~~~~
-> north
-A short stair coils round the beacon axle. A hand crank leans out beyond the end of
-the safety plate. Ways lead south to Manual Signal Reach and east to Capsule Rack.
-
-> examine hand crank
-It puts a safety flag into the beam physically. It is not a substitute for pushing the
-actual rendezvous beacon in the cupola.
-
-Capsule Rack
-~~~~~~~~~~~~
-> east
-There are holes to stand in where a much larger cage once turned. A capsule saddle
-holds a spare retaining collar. Ways lead west to Beacon Winch, south to Cargo
-Console, southwest to Readback Niche and north to Transfer Vestibule.
-
-> examine retaining collar
-The saddle can hold a sealed archive without opening it. There is no induction coil in
-it.
-
-Cargo Console
-~~~~~~~~~~~~~
-> south
-The left shutter hides a label that traces its own cable run. A separate red cargo
-shutter is suspended above the holding tray. Ways lead north to Capsule Rack, east to
-Write-only Shelf and south to Isolated Storage.
-
-> examine cargo shutter
-The shutter protects the clean cargo hold from test-loop signals. A mechanical flag
-shows which side is isolated.
-
-Write-only Shelf
-~~~~~~~~~~~~~~~~
-> east
-There is a row of compressed paper blocks with all the edges square. A hand-lettered
-transfer card lies between struts. Ways lead west to Cargo Console and north to Stores
-Flagging.
-
-> examine transfer card
-The first line is plain directions for accepting sealed cargo. It is not a description
-of what to expect to hear.
-
-Stores Flagging
-~~~~~~~~~~~~~~~
-> north
-Under the steel shelf you can hear each tick of the beacon mechanism. A stores punch
-rests behind a little stop plate. Ways lead south to Write-only Shelf and east to
-Unpowered Ladder.
-
-> examine stores punch
-The punch stamps one line on the cargo tag. The station did not use it for ordinary
-letters.
-
-Unpowered Ladder
-~~~~~~~~~~~~~~~~
-> east
-The lower rungs are metal and the upper ones ceramic. A dry safety catch keeps a
-service path from shaking at its hinge. Ways lead west to Stores Flagging, south to
-Transfer Vestibule and north to Observation Seat.
-
-> examine safety catch
-The catch releases a plain mechanical shortcut from the ladder to the medical side. It
-doesn't open the Cold Core interlock.
-
-Transfer Vestibule
-~~~~~~~~~~~~~~~~~~
-> south
-Warm air from the capsule circuit leaves a dry stripe across the floor. A manifest
-plate has room for one line after the signatures. Ways lead north to Unpowered Ladder,
-south to Capsule Rack and east to Passive Evidence Press.
-
-> examine manifest plate
-It has four signature holes. Beside them the line reads cargo accepted by hand.
-
-Ward Vestibule
-~~~~~~~~~~~~~~
-> west
-Below the clinic a contact strip runs past the manual ward release. There is a hand's
-breadth of good wall below it, scrubbed without taking out the scratches. East is the
-clinic. The way south stands folded across its frame.
-
-> read contact strip
-At first the yellow mark has the size of the hand you remember holding. Then you see
-the fixture width stamped beside it: TEST CONTACT, FOUR FINGERS. All four dark lines
-end at the same shallow screw heads.
-
-Manometer Walk
-~~~~~~~~~~~~~~
-> down
-The passage narrows until you have to turn a shoulder. A glass gauge has two needles
-and only one scale. Above is the Air Plenum Lobby; the return shutter is west in the
-Relief Recess, an old inspection blister east.
-
-> read gauge
-WARD rests at CABIN. TEST CELL holds at LOW. The legend reads: CLOSE RETURN. DRAW
-BYPASS. RELEASE WALK.
-
-Inspection Blister
-~~~~~~~~~~~~~~~~~~
-> east
-A handrail bows around the blister, leaving a good place to brace yourself. The paint
-under it is worn in a short straight line. The gauge passage is back west; a
-double-glazed alcove lies north.
-
-Double Glazing
-~~~~~~~~~~~~~~
-> north
-Two panes divide the walkway from the evacuated test space. Your reflection hangs on
-the farther pane until you lay your sleeve against the near glass. Back south is the
-inspection blister.
-
-> listen to glazing
-You can hear the pipes at your back. Nothing carries a sound across the evacuated gap.
-
-Relief Recess
-~~~~~~~~~~~~~
-> west
-The flat exhaust duct ends at a return shutter. A ribbed bypass handle stands an arm's
-length away on a different pipe. North is the treadway landing; east is the gauge
-passage; a catch pit is down a short ladder.
-
-Catch Pit
-~~~~~~~~~
-> down
-You can see the other side of the shutter from the pit. A sprung brass tongue rests
-flush with the exhaust mouth. The ladder up is your only way out.
-
-> listen to tongue
-The brass tongue makes the note you heard in the grille above. You can see it flutter
-at the return outlet.
-
-Treadway Landing
-~~~~~~~~~~~~~~~~
-> north
-A treadway can fold into the gap here. The red pawl is on your side of the frame. The
-plate is upright and blocks the way north. South is the relief recess.
-
-Diaphragm Treadway
-~~~~~~~~~~~~~~~~~~
-> north
-Your steps cross a joined strip of dimpled plate. The skin of the diaphragm is just
-above the level of your heel, entirely behind a safety rail. South is the landing;
-north is the ward vestibule.
-
-> listen to skin
-A heel strike rings from the plate. The slack rubber right below it stays quiet.
-
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/silent-vector/test/test_walkthrough_adversarial.lua
-  books/silent-vector/test/test_walkthrough_districts.lua
   books/silent-vector/test/test_walkthrough_out_of_order.lua
-  books/silent-vector/test/test_walkthrough_pressure_cut.lua
   books/silent-vector/test/test_walkthrough_story.lua

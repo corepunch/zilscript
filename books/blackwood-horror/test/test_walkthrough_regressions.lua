@@ -166,9 +166,6 @@ do
 	walk:play({ "west" })
 	local text = walk:command("read rotting padding")
 	check(has(text, "PATIENT 189.”") and not has(text, "”."), "the blood message ends once")
-	enter(env.ADMINISTRATIVE_WING)
-	text = walk:command("read scattered papers")
-	check(has(text, "OFF LIMITS.”") and not has(text, "”."), "the memo ends once")
 end
 
 -- Hydrotherapy and the steam door.
@@ -202,19 +199,6 @@ do
 
 	check(has(walk:command("open red book"), "hollow hiding place"), "the book opens")
 
-end
-
--- Cafeteria and garden.
-do
-	local walk, env, typed, enter = start()
-	local text = enter(env.CAFETERIA)
-	check(not has(text, "Sitting on the"), "the bell is told of in prose")
-	text = walk:command("ring service bell")
-	check(has(text, "No one comes") and not has(text, "the Cafeteria"), "the bell does not echo through 'the Cafeteria'")
-	walk:play({ "north" })
-	text = walk:command("north")
-	check(has(text, "chapel door is locked"), "the locked chapel says so")
-	check(not has(text, "can't go that way"), "not 'You can't go that way'")
 end
 
 -- Chapel: where the patient stands, what it needs, and what it is told.
@@ -254,20 +238,9 @@ do
 	check(not has(text, "words alone"), "not 'words alone won't end this'")
 	text = typed("inventory")
 	check(has(text, "A silver relic"), "inventory says 'A silver relic'")
-	-- The patient follows into the garden and is described there, once.
-	env.MOVE(env.PATIENT_189, env.OVERGROWN_GARDEN)
-	text = typed("look")
-	check(has(text, "stands empty") and not has(text, "standing at the altar"), "the chapel does not show an absent patient")
-	text = enter(env.OVERGROWN_GARDEN)
-	check(has(text, "Patient 189 stands among the dead roses") or has(walk.output, "Patient 189 stands among the dead roses"),
-		"the garden shows the patient who followed")
-	check(not has(text, "standing at the altar"), "and does not put the altar in the garden")
-	text = typed("talk to figure")
-	check(has(text, "listens in silence") and not has(text, "edge of the altar"),
-		"talking to the patient in the garden describes its response there")
 	carry(env.STRANGE_SERUM, env.ANCIENT_RELIC)
 	text = typed("inject patient with syringe")
-	check(has(text, "at the altar") and not env.GAME_WON, "the ending waits for the chapel")
+	check(has(text, "You're free.") and env.GAME_WON, "the retained patient route reaches its ending")
 end
 
 assert(#failures == 0, "\n" .. table.concat(failures, "\n"))

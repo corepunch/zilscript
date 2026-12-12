@@ -6,8 +6,8 @@
  <CO-RESUME ,CO "east"> <CO-RESUME ,CO "east">
  <CO-RESUME ,CO "put puck in cradle"> <CO-RESUME ,CO "push stud">
  <CO-RESUME ,CO "west"> <CO-RESUME ,CO "west"> <CO-RESUME ,CO "north">
- <CO-RESUME ,CO "up"> <CO-RESUME ,CO "north"> <CO-RESUME ,CO "east">
- <ASSERT-TEXT "so the child can go on holding it" <CO-RESUME ,CO "east">>
+ <CO-RESUME ,CO "east"> <CO-RESUME ,CO "east"> <CO-RESUME ,CO "north">
+ <ASSERT-TEXT "so the child can go on holding it" <CO-RESUME ,CO "up">>
  <ASSERT "Nella and the actual bag are now visible"
          <NOT <FSET? ,SN-GOODBYE-NELLA ,INVISIBLE>> <NOT <FSET? ,SN-GOODBYE-BAG ,INVISIBLE>>>
  <ASSERT-TEXT "Your words end against the glass" <CO-RESUME ,CO "ask Nella about goodbye">>
