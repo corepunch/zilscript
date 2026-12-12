@@ -206,6 +206,12 @@
 <GLOBAL WT-SIGNED <>>
 <GLOBAL WT-WITNESS-HEARD <>>
 
+<ROUTINE WT-FIXTURE-F ()
+ <COND (<VERB? TAKE MOVE> <TELL "The bolts go into the concrete." CR>)
+       (<VERB? EXAMINE SEARCH>
+        <COND (<==? ,PRSO ,WT-DIVIDER> <TELL "Two bright scratches bracket a slot marked C/4. The rails are dull everywhere else." CR>)
+              (T <TELL "A thread of white cotton catches on a splinter. Someone tore a seam here in a hurry." CR>)>)>>
+
 <ROUTINE WT-SWITCH-BAY-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The tracing shows where circuit C leaves the human exchange. The handoff is marked on the meter downstairs." CR> <RTRUE>)
        (<VERB? READ>
@@ -214,12 +220,20 @@
 <ROUTINE WT-METER-BANK-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The white needle has settled in an inked crescent, not against its stop." CR> <RTRUE>)
        (<VERB? KNOCK>
+        <COND (<NOT ,WT-HUMAN-BEAT> <SETG WT-HUMAN-BEAT T> <SCORE-UPD 3>)>
+        <TELL "The first two clicks lift a red tab marked PUBLIC. It has a twin on the bypass fuse to the east." CR>
         <TELL "The needle kicks with the third click of the tape. A sound could cross the bridge even if the gate motor could not." CR> <RTRUE>)>>
 
 <ROUTINE WT-FUSE-ROOM-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The fuse mount has been reseated around a deliberate copper jumper. There is no sign of a short." CR> <RTRUE>)
-       (<VERB? SEARCH>
-        <TELL "The jury-rigged jumper was fitted by hand, after the mains had already been isolated." CR> <RTRUE>)>>
+ <COND (<VERB? EXAMINE SEARCH MOVE USE TAKE>
+        <COND (,WT-ISOLATED <TELL "The red tab is out. The wire is quite still." CR>)
+              (<VERB? EXAMINE SEARCH>
+               <TELL "The copper jumper bypasses the fuse. A red tab can be pulled to break the public line. Two strokes on it match the wiring chart." CR>)
+              (<NOT ,WT-CHART-READ> <TELL "Two strokes or three? The chart north of the meter should tell you." CR>)
+              (<NOT ,WT-HUMAN-BEAT> <TELL "You need to see which tab answers the first two clicks. Try tapping the meter to the west." CR>)
+              (T <SETG WT-ISOLATED T> <SETG LOUD <>> <SCORE-UPD 4>
+                 <TELL "You pull the red tab. Two clicks die. The third goes on, somewhere beyond the frame to the east." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE WT-COUNTER-RELAY-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The shunt is stamped C/4, then again with a second set of initials. It could fit the black test socket in the island sampler." CR> <RTRUE>)
@@ -237,14 +251,15 @@
         <COND (T <COND (<NOT ,WT-MAP-COPY> <SCORE-UPD 2>)> <SETG WT-MAP-COPY T> <TELL "One scraped-out tracing still shows a crawlway between the original gate and the rescue slip. It is not drawn on the public plan." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-WASHDOWN-RACK-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "A white cloth patch carries the printed name of Elin Reed. An embossed safety register ought to still accept it." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <TELL "A white cloth patch carries the printed name of Elin Reed. Risa at the quay keeps the roll of names." CR> <RTRUE>)
        (<AND <VERB? TAKE> <NOT <IN? ,WT-WASHDOWN-RACK-PROP ,WINNER>>>
         <TELL "The stitch holes are dry; it was cut off a wet coat and brought here." CR> <RFALSE>)>>
 
 <ROUTINE WT-SAMPLERS-NOOK-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The sampler tang has the same C/4 prefix as the numbered shunt. An insulated inspection point leads into the gate return." CR> <RTRUE>)
-       (<VERB? TURN-BARE TURN SPIN>
-        <COND (,WT-PROVEN <TELL "You already proved the return source locally." CR>) (<NOT <IN? ,WT-COUNTER-RELAY-PROP ,WINNER>> <TELL "The sampler socket takes a numbered shunt. Without one, the reading would float." CR>) (T <SETG WT-PROVEN T> <SCORE-UPD 5> <TELL "The insulated needle moves over its witness line. The call is in the island return even with the telephone exchange disconnected." CR>)> <RTRUE>)>>
+       (<VERB? TURN-BARE TURN SPIN USE>
+        <COND (,WT-PROVEN <TELL "You already proved the return source locally." CR>) (<NOT <IN? ,WT-COUNTER-RELAY-PROP ,WINNER>> <TELL "The sampler socket takes a numbered shunt. Without one, the reading would float." CR>) (<NOT ,WT-ISOLATED> <TELL "Both lines move the needle. Pull the bypass fuse on the public side first." CR>)
+              (T <SETG WT-PROVEN T> <SCORE-UPD 5> <TELL "The insulated needle moves over its witness line. The call is in the island return even with the telephone exchange disconnected." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-RELAY-STAIR-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The coil core has been stripped thin enough to pick up signal without a physical line." CR> <RTRUE>)
@@ -252,9 +267,11 @@
         <TELL "The third click sounds through your thumb. The investigator on the tape was riding the switching circuit." CR> <RTRUE>)>>
 
 <ROUTINE WT-HAND-LATCH-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "The gate latch is a manual safety release, not a lock. The warning in the sill corridor gives the safe sequence." CR> <RTRUE>)
+ <COND (<VERB? EXAMINE> <TELL "The gate latch is a manual safety release, not a lock. The lead plate below the return vane gives the safe sequence." CR> <RTRUE>)
        (<VERB? MOVE>
-        <COND (,WT-RELEASED <TELL "The gate latch is at rest; the duplicate feed remains isolated." CR>) (<NOT <AND ,WT-SAFETY-READ ,WT-ISOLATED>> <TELL "The latch resists. The return line is still live." CR>) (T <SETG WT-RELEASED T> <SCORE-UPD 5> <TELL "You move the latch against residual pressure. The west guide frees; the duplicate feed is now isolated mechanically as well as electrically." CR>)> <RTRUE>)>>
+        <COND (,WT-RELEASED <TELL "The gate latch is at rest; the duplicate feed remains isolated." CR>) (<NOT ,WT-SAFETY-READ> <TELL "A lead stamp says: See plate below return vane." CR>)
+              (<NOT ,WT-PROVEN> <TELL "The handle jumps. No release without a reading at the island sampler." CR>)
+              (<NOT ,WT-ISOLATED> <TELL "The latch resists. The return line is still live." CR>) (T <SETG WT-RELEASED T> <SCORE-UPD 5> <TELL "You move the latch against residual pressure. The west guide frees; the duplicate feed is now isolated mechanically as well as electrically." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-SIGNAL-SHELTER-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Under the board are scratches made from the side that faces the river." CR> <RTRUE>)
@@ -282,9 +299,21 @@
 <ROUTINE WT-BYPASS-STAIR-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "The plate was etched by somebody who expected the station crew to read it on the way back up." CR> <RTRUE>)
        (<VERB? READ>
-        <COND (T <COND (<NOT ,WT-INSTRUCTIONS> <SCORE-UPD 3>)> <SETG WT-INSTRUCTIONS T> <TELL "It lists three physical operations: isolate the public line, prove the island return, release the gate latch. With all three, Noor can preserve the warning without forwarding the voice." CR>)> <RTRUE>)>>
+        <COND (T <COND (<NOT ,WT-INSTRUCTIONS> <SCORE-UPD 3>)> <SETG WT-INSTRUCTIONS T> <SETG WT-SAFETY-READ T> <TELL "It lists three physical operations: isolate the public line, prove the island return, release the gate latch. With all three, Noor can preserve the warning without forwarding the voice." CR>)> <RTRUE>)>>
 
 <ROUTINE WT-DISTRICT-CHOICES ()
+ <COND (<==? ,HERE ,WT-QUAY-TURN>
+   <CHOICE "wt-quay-turn.north" "North: Tally Porch" "north" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+   <CHOICE "wt-quay-turn.west" "West: Dispatch Alcove" "west" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+        <CHOICE "wt-quay.ask" "Speak to Risa about the missing worker" "examine Risa" ,CHOICE-INVESTIGATE 85>)
+       (<==? ,HERE ,WT-TALLY-PORCH>
+   <CHOICE "wt-tally-porch.south" "South: Quay Turn" "south" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+   <CHOICE "wt-tally-porch.west" "West: Return Vane" "west" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+        <CHOICE "wt-tally.rope" "Inspect the dry rope" "examine rope" ,CHOICE-INVESTIGATE 75>)>
  <COND
   (<EQUAL? ,HERE ,WT-SWITCH-BAY>
    <CHOICE "wt-switch-bay.observe" "Examine the wiring chart" "examine wiring chart" ,CHOICE-INVESTIGATE 72>
@@ -301,11 +330,17 @@
    <CHOICE "wt-meter-bank.north" "Go north to Switch Bay" "north" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move"> <RTRUE>)
   (<EQUAL? ,HERE ,WT-FUSE-ROOM>
+   <CHOICE "wt-fuse-room.east" "East: Counter Relay" "east" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-fuse-room.observe" "Examine the bypass fuse" "examine bypass fuse" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-fuse-room.act" "Inspect the fittings of the bypass fuse" "search bypass fuse" ,CHOICE-PROGRESS 85>
+   <COND (<NOT ,WT-ISOLATED>
+          <CHOICE "wt-fuse-room.pull" "Pull the public line fuse" "pull fuse" ,CHOICE-PROGRESS 88>)>
    <CHOICE "wt-fuse-room.west" "Go west to Meter Bank" "west" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move"> <RTRUE>)
   (<EQUAL? ,HERE ,WT-COUNTER-RELAY>
+   <CHOICE "wt-counter-relay.west" "West: Fuse Room" "west" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <COND (<IN? ,WT-COUNTER-RELAY-PROP ,HERE>
    <CHOICE "wt-counter-relay.observe" "Examine the numbered shunt" "examine numbered shunt" ,CHOICE-INVESTIGATE 72>
           )>
@@ -313,14 +348,24 @@
    <CHOICE "wt-counter-relay.act" "Take the numbered shunt" "take numbered shunt" ,CHOICE-PROGRESS 85>
           )> <RTRUE>)
   (<EQUAL? ,HERE ,WT-SURVEY-LANDING>
+   <CHOICE "wt-survey-landing.east" "East: Map Cabinet" "east" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-survey-landing.observe" "Examine the raised plan" "examine raised plan" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-survey-landing.act" "Feel the raised plan" "touch raised plan" ,CHOICE-PROGRESS 85>
    <CHOICE "wt-survey-landing.up" "Go up to Landing" "up" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move"> <RTRUE>)
   (<EQUAL? ,HERE ,WT-MAP-CABINET>
+   <CHOICE "wt-map-cabinet.east" "East: Washdown Rack" "east" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+   <CHOICE "wt-map-cabinet.west" "West: Survey Landing" "west" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-map-cabinet.observe" "Examine the steel cabinet" "examine steel cabinet" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-map-cabinet.act" "Open the steel cabinet" "open steel cabinet" ,CHOICE-PROGRESS 85> <RTRUE>)
   (<EQUAL? ,HERE ,WT-WASHDOWN-RACK>
+   <CHOICE "wt-washdown-rack.east" "East: Samplers' Nook" "east" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+   <CHOICE "wt-washdown-rack.west" "West: Map Cabinet" "west" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <COND (<IN? ,WT-WASHDOWN-RACK-PROP ,HERE>
    <CHOICE "wt-washdown-rack.observe" "Examine the name patch" "examine name patch" ,CHOICE-INVESTIGATE 72>
           )>
@@ -328,20 +373,34 @@
    <CHOICE "wt-washdown-rack.act" "Take the name patch" "take name patch" ,CHOICE-PROGRESS 85>
           )> <RTRUE>)
   (<EQUAL? ,HERE ,WT-SAMPLERS-NOOK>
+   <CHOICE "wt-samplers-nook.west" "West: Washdown Rack" "west" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-samplers-nook.observe" "Examine the sampler knob" "examine sampler knob" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-samplers-nook.act" "Turn the sampler knob" "turn sampler knob" ,CHOICE-PROGRESS 85> <RTRUE>)
   (<EQUAL? ,HERE ,WT-RELAY-STAIR>
+   <CHOICE "wt-relay-stair.south" "South: Hand Latch" "south" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+   <CHOICE "wt-relay-stair.north" "North: Signal Shelter" "north" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-relay-stair.observe" "Examine the induction coil" "examine induction coil" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-relay-stair.act" "Feel the induction coil" "touch induction coil" ,CHOICE-PROGRESS 85> <RTRUE>)
   (<EQUAL? ,HERE ,WT-HAND-LATCH>
+   <CHOICE "wt-hand-latch.north" "North: Relay Stair" "north" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-hand-latch.observe" "Examine the gate latch" "examine gate latch" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-hand-latch.act" "Pull the gate latch" "pull gate latch" ,CHOICE-PROGRESS 85> <RTRUE>)
   (<EQUAL? ,HERE ,WT-SIGNAL-SHELTER>
+   <CHOICE "wt-signal-shelter.west" "West: Fog Lookout" "west" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+   <CHOICE "wt-signal-shelter.south" "South: Relay Stair" "south" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-signal-shelter.observe" "Examine the splintered bench" "examine splintered bench" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-signal-shelter.act" "Search the splintered bench" "search splintered bench" ,CHOICE-PROGRESS 85>
    <CHOICE "wt-signal-shelter.down" "Go down to Landing" "down" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move"> <RTRUE>)
   (<EQUAL? ,HERE ,WT-FOG-LOOKOUT>
+   <CHOICE "wt-fog-lookout.east" "East: Signal Shelter" "east" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-fog-lookout.observe" "Examine the lookout shutter" "examine lookout shutter" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-fog-lookout.act" "Open the lookout shutter" "open lookout shutter" ,CHOICE-PROGRESS 85>
    <CHOICE "wt-fog-lookout.south" "Go south to Dispatch Alcove" "south" ,CHOICE-RETURN 68>
@@ -354,9 +413,15 @@
    <CHOICE "wt-dispatch-alcove.east" "Go east to Quay Turn" "east" ,CHOICE-RETURN 68>
    <CHOICE-DETAILS "group" "move"> <RTRUE>)
   (<EQUAL? ,HERE ,WT-RETURN-VANE>
+   <CHOICE "wt-return-vane.south" "South: Bypass Stair" "south" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
+   <CHOICE "wt-return-vane.east" "East: Tally Porch" "east" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-return-vane.observe" "Examine the return vane" "examine return vane" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-return-vane.act" "Turn the return vane" "turn return vane" ,CHOICE-PROGRESS 85> <RTRUE>)
   (<EQUAL? ,HERE ,WT-BYPASS-STAIR>
+   <CHOICE "wt-bypass-stair.north" "North: Return Vane" "north" ,CHOICE-RETURN 68>
+   <CHOICE-DETAILS "group" "move">
    <CHOICE "wt-bypass-stair.observe" "Examine the lead plate" "examine lead plate" ,CHOICE-INVESTIGATE 72>
    <CHOICE "wt-bypass-stair.act" "Read the lead plate" "read lead plate" ,CHOICE-PROGRESS 85> <RTRUE>)>>
 
@@ -456,6 +521,8 @@
        (<VERB? TAKE REMOVE TOUCH> <TELL "The reels are turning. Better to leave the tape on its spindles." CR>)>>
 
 <ROUTINE CORROBORATE ()
+ <SCORE-UPD 3>
+ <COND (<==? ,REPORT-DETAIL 4> <FSET ,RELAY-BOX ,OPENBIT>)>
  <SETG REPORT-DETAIL ,RPG-PRESET-INDEX>
  <COND (<==? ,REPORT-DETAIL 1>
         <TELL "Between the two voices you hear one long inhalation, then none. The first woman was reading an instruction. The second voice speaks without breathing." CR>)
@@ -463,15 +530,29 @@
         <TELL "The first woman identifies herself by surname. The second answers before the question has been asked. Someone added a reply to a conversation that never took place." CR>)
        (T <TELL "The pump relay normally clicks twice. The tape has three clicks, exactly one second apart. The spare trigger is wired into the telephone feed." CR>)>>
 
+<ROUTINE WT-EXPOSED? () <OR <FSET? ,RELAY-BOX ,OPENBIT> <==? ,REPORT-DETAIL 4>>>
+
+<ROUTINE I-WT-ANSWER ()
+ <DISABLE <INT I-WT-ANSWER>>
+ <COND (<OR ,WT-ISOLATED ,WT-DIVERTED> <RFALSE>)>
+ <SETG LOUD T>
+ <COND (<==? ,HERE ,PUMP-ROOM> <TELL CR "A third click. The reels turn backward once, paying out exactly the length of your name." CR>)
+       (<==? ,HERE ,PUMP-LANDING> <TELL CR "Something scrapes the lowest stair. From the receiver you hear it take the next step first." CR>)
+       (T <RFALSE>)>>
+
 <ROUTINE COVER-F ()
- <COND (<VERB? EXAMINE SEARCH TOUCH>
+ <COND (<AND <WT-EXPOSED?> <VERB? EXAMINE SEARCH TOUCH>>
+        <TELL "The splice shines in the open box. A fresh cable runs south from it." CR>)
+       (<VERB? EXAMINE SEARCH TOUCH>
         <TELL "The cover bows around one rusted screw. It will come away if you pry it carefully." CR> <RTRUE>)
-       (<VERB? OPEN PUSH PULL TAKE>
+       (<VERB? OPEN PUSH MOVE TAKE>
         <COND (<NOT ,HAVE-MARKER>
                <TELL "The cover can wait. Listen to the tape first." CR>)
-              (<==? ,REPORT-DETAIL 4>
+              (<WT-EXPOSED?>
                <TELL "The splice is already exposed. Take the work order to " THE ,TELEPHONE ,PERIOD>)
-              (T <SETG REPORT-DETAIL 4>
+              (T <FSET ,RELAY-BOX ,OPENBIT>
+                 <COND (<0? ,REPORT-DETAIL> <SETG REPORT-DETAIL 4>)>
+                 <ENABLE <QUEUE I-WT-ANSWER 3>>
                  <TELL "You ease the cover away from the rusted screw. Under it, a splice links the recorder to the main line." CR>)>
         <RTRUE>)>>
 
@@ -501,12 +582,13 @@
         <COND (<NOT ,HAVE-MARKER>
                <TELL "'I need the work order,' Noor says. The tape machine is west." CR>)
               (T
-               <TELL "You read back the order: Gate Four, circuit C. Noor has enough to shut the line from her end." CR>
+               <TELL "You read back the order: Gate Four, circuit C. Noor repeats the order, word for word." CR>
                <COND (<G? ,REPORT-DETAIL 0> <TELL "She logs your corroborating detail as a separate piece of evidence, leaving the original work order intact for the crew." CR>
                       <COND (<==? ,REPORT-DETAIL 1> <TELL "She adds: 'second speaker, no breath.' " CR>)
                             (<==? ,REPORT-DETAIL 2> <TELL "She preserves the reply separately from the original call." CR>)
                             (<==? ,REPORT-DETAIL 3> <TELL "She sends a crew to trace the telephone feed once the water falls." CR>)
-                            (T <TELL "She tells the first crew to photograph the splice before touching it." CR>)>)>
+                      >)>
+               <COND (<WT-EXPOSED?> <TELL "She tells the first crew to photograph the splice before touching it." CR>)>
                <COND (,RESPONSE-LOGGED <TELL "You give her the last warning without telling her where you are." CR>)>
                <COND (,LOUD <TELL "As the scraping reaches the landing, Noor cuts the circuit. The footsteps stop one stair short." CR>)
                      (T <TELL "In the pump room the reels slow to a stop. For the first time tonight, the telephone has a dial tone." CR>)>
@@ -547,8 +629,9 @@
         <COND (<NOT ,HAVE-MARKER>
                <CHOICE "pump.order" "Listen to the recorded work order" "listen to tape" ,CHOICE-PROGRESS 100>)
               (T
-               <COND (<0? ,REPORT-DETAIL>
-                      <CHOICE "pump.check" "Separate the two voices for corroboration" "search tape" ,CHOICE-INVESTIGATE 90>
+               <COND (<0? <GET ,EVIDENCE-CHECK 0>>
+                      <CHOICE "pump.check" "Separate the two voices for corroboration" "search tape" ,CHOICE-INVESTIGATE 90>)>
+               <COND (<NOT <WT-EXPOSED?>>
                       <CHOICE "pump.push" "Pry the relay cover for physical evidence" "open cover" ,CHOICE-INVESTIGATE 85>)>
                <COND (<NOT ,RESPONSE-LOGGED>
                       <CHOICE "pump.listen" "Listen to the second track" "listen to track" ,CHOICE-INVESTIGATE 80>)>)>
@@ -570,12 +653,20 @@
        (<VERB? MOVE PULL TAKE>
         <TELL "The working length still ties off the platform. Leave that loose end for the next person." CR>)>>
 
+<ROUTINE WT-NAME-WITNESS ()
+ <COND (,WT-SIGNED <TELL "Risa keeps a finger on the new entry. “Reed. I won’t lose her again.”" CR>)
+       (<IN? ,WT-WASHDOWN-RACK-PROP ,WINNER>
+        <SETG WT-SIGNED T> <SCORE-UPD 3>
+        <TELL "Risa turns the patch over in your hand. “My stitching. Elin could never sew a straight line.” She writes the name in the blank beside her own and signs beneath it." CR>)
+       (T <TELL "“Two coats came back. One name was cut out.” Risa shows you a blank on the roll. “They hung them on the washdown rack, below the landing.”" CR>)>
+ <RTRUE>>
+
 <ROUTINE WT-RISA-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <TELL "Risa watches the part of the quay where boots would come up out of the water." CR>
         <RTRUE>)
        (.CONTEXT <RFALSE>)
+       (<AND <VERB? GIVE> <==? ,PRSO ,WT-WASHDOWN-RACK-PROP>> <WT-NAME-WITNESS>)
        (<AND <EQUAL? ,PRSO ,WT-RISA> <VERB? TELL HELLO EXAMINE>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
-        <TELL "“I don't cross a name out because I haven't seen the person yet. If the tally board is up, I can go put the cup out the minute it reads ASHORE.”" CR>
-        <RTRUE>)>>
+        <WT-NAME-WITNESS>)>>

@@ -20,7 +20,7 @@
 
 <GLOBAL CRATE-CLOSED <>>
 
-<GLOBAL SCORE-MAX 65>
+<GLOBAL SCORE-MAX 35>
 <GLOBAL RANKINGS
     <LTABLE "Curious Bystander"
          "Night Clerk"

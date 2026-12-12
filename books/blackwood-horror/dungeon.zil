@@ -91,6 +91,7 @@
       (VALUE 10)>
 
 <ROOM BASEMENT-STAIRS
+      (GLOBAL STONE-STEPS)
       (IN ROOMS)
       (DESC "Basement Stairs")
       (LDESC "Water drips onto the narrow stone staircase. The entrance hall is above, and every step down toward the basement corridor is colder than the last.")
@@ -99,6 +100,7 @@
       (FLAGS RLANDBIT ONBIT)>
 
 <ROOM BASEMENT-CORRIDOR
+      (GLOBAL STONE-STEPS)
       (IN ROOMS)
       (DESC "Basement Corridor")
       (ACTION BASEMENT-CORRIDOR-FCN)
@@ -148,6 +150,7 @@
       (VALUE 5)>
 
 <ROOM ELECTROSHOCK-THEATER
+      (GLOBAL THEATER-STEPS)
       (IN ROOMS)
       (DESC "Electroshock Theater")
       (LDESC "A metal chair faces a bank of electrodes in the scorched theater. Stone stairs climb east to the observation deck. A heavy door stands ajar to the padded cell west. The ward is back south.")
@@ -166,6 +169,7 @@
       (VALUE 5)>
 
 <ROOM OBSERVATION-DECK
+      (GLOBAL THEATER-STEPS)
       (IN ROOMS)
       (DESC "Observation Deck")
       (LDESC "A narrow desk stands beneath the one-way mirror. Stone stairs descend west to the electroshock theater. A felt-lined door leads north to the director's office.")
@@ -378,8 +382,8 @@
         (ACTION DISTABLE-F)>
 
 <OBJECT STONE-STEPS
-	(IN BASEMENT-STAIRS) (DESC "stone staircase")
-	(SYNONYM STAIRCASE STAIRS STEP STEPS STONE) (ADJECTIVE NARROW STONE WET COLD)
+	(IN LOCAL-GLOBALS) (DESC "stone staircase")
+	(SYNONYM STAIRCASE STAIRS STEP STEPS STONE) (ADJECTIVE NARROW STONE WET COLD WORN)
 	(INTERACTIONS "") (FLAGS NDESCBIT) (ACTION STONE-STEPS-F)
 	(TEXT "Water beads on every step. At the bottom it runs in two thin tracks where the wheels of a stretcher wore the stone away.")>
 
@@ -650,7 +654,7 @@
 
 <OBJECT SHOCK-CHAIR
         (IN ELECTROSHOCK-THEATER)
-        (SYNONYM CHAIR SEAT)
+        (SYNONYM CHAIR SEAT BUCKLE STRAP RESTRAINTS)
         (ADJECTIVE SHOCK ELECTRIC METAL ELECTROSHOCK COLD BOLTED)
         (DESC "electroshock chair")
         (INTERACTIONS "")
@@ -1104,23 +1108,11 @@
     (ACTION STAFF-BEDS-F) (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
     (TEXT "Each bed has a hook for a uniform at its foot. The hooks face the door, ready for a call in the night.")>
 
-<OBJECT CORRIDOR-STEPS (IN BASEMENT-CORRIDOR) (DESC "stone stairs")
-    (SYNONYM STAIRS STEPS STAIRCASE) (ADJECTIVE STONE WORN)
-    (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
-    (TEXT "The lowest step has two worn grooves, a stretcher wheel’s width apart.")
-    (ACTION CORRIDOR-STEPS-F)>
-
-<OBJECT THEATER-STEPS (IN ELECTROSHOCK-THEATER) (DESC "stone stairs")
-    (SYNONYM STAIRS STEPS STAIRCASE) (ADJECTIVE STONE WORN)
+<OBJECT THEATER-STEPS (IN LOCAL-GLOBALS) (DESC "observation stairs")
+    (SYNONYM STAIRS STEPS STAIRCASE) (ADJECTIVE OBSERVATION STONE WORN)
     (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
     (TEXT "The first few steps climb beside the chair. Higher up they turn behind the observation glass.")
     (ACTION THEATER-STEPS-F)>
-
-<OBJECT DECK-STEPS (IN OBSERVATION-DECK) (DESC "stone stairs")
-    (SYNONYM STAIRS STEPS STAIRCASE) (ADJECTIVE STONE WORN)
-    (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
-    (TEXT "The stairs take a sharp turn behind the mirror. From below, a patient could hear footsteps without seeing who was coming.")
-    (ACTION DECK-STEPS-F)>
 
 <OBJECT DETAIL-WHEEL-RUTS (IN SANITARIUM-GATE) (DESC "wheel ruts")
     (SYNONYM RUTS RUT TRACKS) (ADJECTIVE WHEEL BROAD)

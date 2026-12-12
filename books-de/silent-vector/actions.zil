@@ -22,7 +22,7 @@
 <GLOBAL HINT-STAGE -1>
 <GLOBAL HINT-LEVEL 0>
 
-<GLOBAL SCORE-MAX 90>
+<GLOBAL SCORE-MAX 78>
 <GLOBAL RANKINGS
     <LTABLE "Schlafende Besatzung"
          "Stationsmechaniker"
@@ -35,7 +35,7 @@
 		<TELL "Schritte hallen im trockenen Archiv wider.">
 		<COND (<FSET? ,RECORDER ,OPENBIT> <TELL " Der Spurenrekorder steht offen neben dem Massenregister.">)
 			(T <TELL " Der versiegelte Rekorder vibriert auf seinen Füßen neben dem Massenregister.">)>
-		<TELL " Die Messe liegt im Westen. Eine Öffnung führt nach Norden in den alten Instrumentenring." CR> <RTRUE>)>>
+		<TELL " Die Messe liegt im Westen." CR> <RTRUE>)>>
 
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
@@ -79,6 +79,48 @@
 <SYNONYM ERASE LÖSCHE LOESCHE>
 <SYNONYM HINT HILFE HINWEIS>
 
+<GLOBAL SV-ECHO <>>
+<GLOBAL SV-DISCHARGED <>>
+
+;"The carrier can contradict a reading, never alter the physical foil.
+  Isolation before comparison prevents this intrusion altogether."
+<ROUTINE I-SV-FIFTH ()
+ <DISABLE <INT I-SV-FIFTH>>
+ <COND (<OR ,ISOLATED ,RESOLVED> <RFALSE>)>
+ <SETG SV-ECHO T>
+ <TELL CR "Ein Mädchen flüstert: »Zähl noch mal.« Einen Augenblick lang erinnerst du dich an eine fünfte Linie auf der Folie, sogar an die kleine Kerbe deines Fingernagels daneben." CR>
+ <RTRUE>>
+
+<ROUTINE I-SV-DISCHARGE ()
+ <DISABLE <INT I-SV-DISCHARGE>>
+ <SETG SV-DISCHARGED T>
+ <COND (<==? ,HERE ,RELAY ,SERVICE ,RECEPTION>
+        <TELL CR "Die Spule knackt ein letztes Mal. Du hörst dich schlucken. Diesmal kommt das Geräusch erst nach der Bewegung." CR>)
+       (T <RFALSE>)>>
+
+<SYNTAX LISTEN = V-SV-LISTEN>
+<SYNTAX SMELL = V-SV-SMELL>
+<ROUTINE V-SV-LISTEN ()
+ <COND (<==? ,HERE ,COOLANT> <PERFORM ,V?LISTEN ,PUMP>)
+       (<==? ,HERE ,RELAY> <PERFORM ,V?LISTEN ,BUS>)
+       (<==? ,HERE ,LAB> <PERFORM ,V?LISTEN ,COMPARATOR>)
+       (<==? ,HERE ,CORE> <PERFORM ,V?LISTEN ,COLD-ARCHIVE>)
+       (<==? ,HERE ,LAUNCH> <PERFORM ,V?LISTEN ,BEACON>)
+       (<IN? ,MARA ,HERE> <PERFORM ,V?LISTEN ,MARA>)
+       (<IN? ,IVO ,HERE> <PERFORM ,V?LISTEN ,IVO>)
+       (<NOT ,POWER> <TELL "Ein Relais klickt hinter deinem Kopf. Der Schalter antwortet mit einem lauten Klacken." CR>)
+       (,ISOLATED <TELL "Lüftung, eine lose Schraube, dein Atem. Niemand atmet für dich zu Ende." CR>)
+       (,SV-ECHO <TELL "»Fünf.« Die Stimme ist sich ganz sicher. Das Glas im Labor hat keine Ohren." CR>)
+       (T <TELL "Vom Versorgungsgang dringt ein Ton herauf, beinahe ein Wort." CR>)>>
+
+<ROUTINE V-SV-SMELL ()
+ <COND (<==? ,HERE ,RELAY> <PERFORM ,V?SMELL ,BUS>)
+       (<==? ,HERE ,CLINIC> <TELL "Seife. Darunter der salzige Geruch getrockneten Schweißes am Untersuchungsbett." CR>)
+       (<==? ,HERE ,RECORDS> <PERFORM ,V?SMELL ,LEDGER>)
+       (<==? ,HERE ,HUB> <PERFORM ,V?SMELL ,COPPER-STRIP>)
+       (,COOLING <TELL "Die gekühlte Luft riecht nicht mehr nach verbranntem Zucker." CR>)
+       (T <TELL "Warme Isolierung. Aus den Kühlrohren steigt ein Geruch nach verbranntem Zucker." CR>)>>
+
 <ROUTINE COPPER-STRIP-F ()
 	<COND (<VERB? EXAMINE>
 		<TELL "Deine Hand findet vier abgenutzte Fingerspuren auf der blanken Leiste.">
@@ -100,7 +142,7 @@
 		      (,PROOF <TELL " Vier Abdrücke an der Leiste stimmen mit der gemessenen Atemlast überein.">)
 		      (T <TELL " Kühle Luft streicht um deine Knöchel.">)>
 		<SETG HUB-MILESTONE .STAGE>
-		<TELL " Die Leiter führt hinauf zur Kuppel und hinunter zum Versorgungsgang. Im Westen liegt die Werkzeugwerkstatt, im Osten die Messe. Die Krankenstation ist im Norden, deine Schlafkoje im Süden und das Wärmegitter im Nordosten." CR>
+		<TELL " Die Leiter führt hinauf zur Kuppel und hinunter zum Versorgungsgang. Im Westen liegt die Werkzeugwerkstatt, im Osten die Messe. Die Krankenstation liegt im Norden und deine Schlafkoje im Süden." CR>
 		<RTRUE>)>>
 <ROUTINE CLINIC-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -109,7 +151,7 @@
 			<COND (,ISOLATED <TELL " Mara zählt ihren Puls am eigenen Handgelenk.">)
 				(T <TELL " Mara fragt, ob du etwas gegessen hast.">)>)
 			(T <TELL " Mara ist zur Startkuppel gegangen.">)>
-		<TELL " Das Labor liegt im Norden und die Wohnsektion im Süden. Im Osten befinden sich Übungskojen; im Westen öffnet sich eine Druckschleuse." CR>
+		<TELL " Das Labor liegt im Norden und die Wohnsektion im Süden." CR>
 		<RTRUE>)>>
 <ROUTINE LAB-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -130,7 +172,7 @@
 		<COND (,ISOLATED <TELL " Sie hängt durchtrennt herab; die Bucht ist still.">)
 			(,TERMINATED <TELL " An der angebrachten Nullspule summt sie in einem tieferen Ton.">)
 			(T <TELL " Ihr dünner Ton vibriert in deinen Zähnen.">)>
-		<TELL " Der Versorgungsgang liegt im Westen und der Tresor im Norden. Im Osten ist die Rücklauftestkabine." CR> <RTRUE>)>>
+		<TELL " Der Versorgungsgang liegt im Westen und der Tresor im Norden." CR> <RTRUE>)>>
 <ROUTINE RECEPTION-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Der Signalempfänger füllt den Empfangstresor fast vollständig aus.">
@@ -162,7 +204,7 @@
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Durch das Glas der Startkuppel siehst du Sterne über vier Sitzen und einer mechanischen Rettungsbake.">
 		<COND (,EVAC <TELL " Mara zählt neben der scharfgeschalteten Bake.">)>
-		<TELL " Die Leiter führt hinunter zur Wohnsektion. Eine kurze Treppe steigt zum manuellen Signalstand hinauf." CR>
+		<TELL " Die Leiter führt hinunter zur Wohnsektion." CR>
 		<RTRUE>)>>
 
 <ROUTINE CORE-NORTH ()
@@ -182,7 +224,8 @@
 		(<VERB? SMELL> <TELL "Desinfektionsmittel, scharf und sauber. Mara pflegt ihre Werkzeuge." CR>)
 		(<VERB? EXAMINE> <TELL "Eine nicht leitende Keramikschere. Mara benutzte sie für sterile Arbeiten an Kabeln, bevor jemand glaubte, ihr bräuchtet Waffen. Ist die eingehende Leitung abgeschlossen, lässt sie sich damit sicher durchtrennen." CR>)>>
 <ROUTINE SPOOL-F ()
-	<COND (<VERB? LISTEN> <COND (<IN? ,SPOOL ,BUS> <TELL "Ein tiefes, gleichmäßiges Summen, während sie die gespeicherte Ladung der Leitung aufnimmt." CR>) (T <TELL "Nichts. Eine passive Spule enthält nichts, was ein Geräusch machen könnte." CR>)>)
+	<COND (<VERB? LISTEN> <COND (,SV-DISCHARGED <TELL "Kein Summen mehr. Die letzte Restladung ist fort." CR>)
+                (<IN? ,SPOOL ,BUS> <TELL "Ein tiefes, gleichmäßiges Summen, während sie die gespeicherte Ladung der Leitung aufnimmt." CR>) (T <TELL "Nichts. Eine passive Spule enthält nichts, was ein Geräusch machen könnte." CR>)>)
 		(<VERB? RUB> <TELL "Dein Daumen findet Ivos eingeritzte Initialen und dann die glattere Stelle, an der der zweite Name abgerieben wurde." CR>)
 		(<VERB? EXAMINE> <TELL "Eine passive Nullspule: kein Prozessor, nur ein auf die eingehende Leitung abgestimmter Widerstand. ">
 			<COND (<IN? ,SPOOL ,BUS> <TELL "Sie ist am Leitungsabschluss eingerastet. ">)
@@ -217,7 +260,10 @@
 		<COND (<IN? ,STRIP ,RECORDER> <TELL "Ein Zeugenstreifen liegt auf der freigelegten Trommel." CR> <THIS-IS-IT ,STRIP>)
 			(T <TELL "Die Trommel ist leer." CR>)>)>>
 <ROUTINE STRIP-F ()
-	<COND (<VERB? EXAMINE READ>
+	<COND (<AND ,SV-ECHO <VERB? READ EXAMINE>>
+           <SETG SV-ECHO <>>
+           <TELL "Du prüfst beide Ränder mit dem Fingernagel. Keine Kerbe. Vier Spuren, genau wie unter dem optischen Komparator." CR>)
+          (<VERB? EXAMINE READ>
 		<COND (,PROOF <TELL "Vier menschliche Atemlasten. Keine fünfte. Es ist dieselbe Folie, die du entnommen hast; das Labor hat ihre Spur nur lesbar gemacht. ">
 				<COND (,CONSENT <TELL "Ivo hat sie geprüft. Sein Einverständnis ist festgehalten; bewahre das Original als Referenz auf." CR>)
 					(T <TELL "Ivo muss diesen Beweis sehen, bevor er der Evakuierung zustimmt." CR>)>)
@@ -268,6 +314,7 @@
 		(<NOT <AND <HELD? ,STRIP> <ACCESSIBLE? ,STRIP>>> <TELL "Nimm zuerst den physischen Streifen; eine Erinnerung daran ist keine Referenz." CR>)
 		(,PROOF <TELL "Die Spur ergibt weiterhin vier. Eine erneute Messung erschafft keinen fünften Körper." CR>)
 		(T <SETG PROOF T> <SCORE-UPD 10>
+         <COND (<NOT ,ISOLATED> <ENABLE <QUEUE I-SV-FIFTH 3>>)>
 		<TELL "Vier Atemlasten vor dem Empfang. Vier danach. Kein Riss, kein fünfter Körper. Zur angeblichen Dekompression gehört kein Druckabfall. Ein Handstempel zur Empfangszeit teilt die durchgehende physische Spur; darin ist kein Platz für den Unfall, an den ihr euch alle erinnert." CR CR "Die Druckkurve bleibt während der Minute, in der du dich an den Unfall erinnerst, unverändert. Etwas hat dir diese Erinnerung beigebracht. Du erinnerst dich, ihre Hand losgelassen zu haben, und die Schuld wird nicht kleiner, nur weil der Mechanismus klarer wird." CR CR "Zeige Ivo den Streifen. Trenne die eingehende Leitung, bevor du den Kältekern betrittst." CR>)>>
 <ROUTINE BUS-F ()
 	<COND
@@ -288,7 +335,8 @@
 			(<NOT <AND <HELD? ,SHEARS> <ACCESSIBLE? ,SHEARS>>> <TELL "Nimm zuerst die Schere zur Hand." CR>)
 			(<NOT ,TERMINATED> <TELL "Die nicht abgefangene Entladung würde durch den Schnitt eintreten. Die Leitung braucht zuerst etwas, das die gespeicherte Energie aufnimmt. Du schneidest nicht." CR>)
 			(,ISOLATED <TELL "Die Leitung ist bereits durchtrennt. Ein zweiter Schnitt ist nicht nötig." CR>)
-			(T <SETG ISOLATED T> <SCORE-UPD 8> <TELL "Die Keramikklingen treffen aufeinander. Ein blauer Funke läuft in die Spule und erlischt. Das Singen in deinen Zähnen verstummt, dann auch im Empfangstresor. Zum ersten Mal fühlt es sich nicht an, als wäre dein nächster Gedanke schon bekannt. Über die Sprechanlage bittet Mara dich, deinen eigenen Namen zu sagen. Du tust es; dann folgt eine Pause, bevor sie ihren nennt, als würdet ihr beide prüfen, ob die Stille euch wieder gehören kann." CR>)>)>>
+			(T <SETG ISOLATED T> <SCORE-UPD 8>
+             <ENABLE <QUEUE I-SV-DISCHARGE 2>> <TELL "Die Keramikklingen treffen aufeinander. Ein blauer Funke läuft in die Spule und erlischt. Das Singen in deinen Zähnen verstummt, dann auch im Empfangstresor. Zum ersten Mal fühlt es sich nicht an, als wäre dein nächster Gedanke schon bekannt. Über die Sprechanlage bittet Mara dich, deinen eigenen Namen zu sagen. Du tust es; dann folgt eine Pause, bevor sie ihren nennt, als würdet ihr beide prüfen, ob die Stille euch wieder gehören kann." CR>)>)>>
 <ROUTINE V-FIT ()
 	<COND (<NOT <AND <OR <AND <EQUAL? ,PRSO ,SPOOL> <EQUAL? ,PRSI ,BUS>> <AND <EQUAL? ,PRSO ,BUS> <EQUAL? ,PRSI ,SPOOL>>> <EQUAL? ,HERE ,RELAY>>>
 		<TELL "Nur die Nullspule passt in die Abschlussbuchse der eingehenden Leitung. Mit dieser Kombination lässt sie sich nicht abschließen." CR>)
@@ -518,12 +566,12 @@
 		<TELL "Über einem festgeschraubten Tisch dreht sich ein Porträt aus Wassertropfen.">
 		<COND (,CONSENT <TELL " Ivo tippt einmal für jeden Namen auf den Tisch.">)
 			(T <TELL " Ivo zählt immer wieder bis vier.">)>
-		<TELL " Die Wohnsektion liegt im Westen, das Archiv im Osten. Im Süden befindet sich die alte Wurzelwanne." CR> <RTRUE>)>>
+		<TELL " Die Wohnsektion liegt im Westen, das Archiv im Osten." CR> <RTRUE>)>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
     <TELL "Punktzahl: " N ,SCORE " von " N ,SCORE-MAX " Punkten in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " Zug.">) (T <TELL " Zügen.">)>
     <CRLF>
-    <TELL "Rang: " <GET ,RANKINGS <+ </ ,SCORE 22> 1>> "." CR>
+    <TELL "Rang: " <GET ,RANKINGS <+ </ ,SCORE 19> 1>> "." CR>
     ,SCORE>
 <ROUTINE CRADLE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -795,4 +843,3 @@
           <CHOICE "sv.launch.arm" "Die Rettungsbake scharfschalten" "drücke bake" ,CHOICE-PROGRESS 100>)>
    <CHOICE "sv.launch.hub" "Zur Wohnsektion hinuntersteigen" "unten" ,CHOICE-RETURN 70> <CHOICE-DETAILS "group" "move">)>
  <RFALSE>>
-

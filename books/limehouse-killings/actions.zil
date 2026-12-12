@@ -495,7 +495,13 @@ examined or searched."
            <RTRUE>)>>
 
 <ROUTINE WINDOW-F ()
-	<COND (<VERB? EXAMINE>
+    <COND (<VERB? CLOSE>
+           <COND (<FSET? ,WINDOW ,OPENBIT>
+                  <FCLEAR ,WINDOW ,OPENBIT>
+                  <TELL "The sash slides down. The rusty catch drops back into its groove." CR>)
+                 (T <TELL "The sash is already shut." CR>)> <RTRUE>)
+          (<EQUAL? ,HERE ,GARDEN> <OUTSIDE-WINDOW-F>)
+          (<VERB? EXAMINE>
 		<COND (<FSET? ,WINDOW ,OPENBIT>
 			<TELL "The window is open. Rust crumbles beneath its raised catch; the garden lies southwest." CR>)
 			(T <TELL "Rust has seized the window catch. A fine pick could lift its tongue; a key will not fit. Beyond the glass, the garden lies to the southwest." CR>)>
@@ -706,10 +712,13 @@ examined or searched."
            <RTRUE>)>>
 
 <ROUTINE SERVANT-BELL-F ()
-    <COND (<VERB? EXAMINE>
+    <COND (<AND <VERB? LISTEN> ,LH-BELL-IN-MOTION>
+           <TELL "A bronze whine thins to a thread. You hear the spring winding back." CR> <RTRUE>)
+          (<VERB? EXAMINE>
            <TELL "A brass bell hangs on a coiled spring above the door, with a pull rope beside it. A wire from the bell runs up through the ceiling to the rooms above." CR>
            <RTRUE>)
           (<VERB? MOVE USE RING>
+           <COND (<LH-START-BELL> <RTRUE>)>
            <TELL "You pull the bell rope. A distant bell rings upstairs." CR>
            <RTRUE>)
           (<VERB? LISTEN>
@@ -739,17 +748,40 @@ examined or searched."
            <TELL "The enamel is hot. You take your hand back quickly." CR>
            <RTRUE>)>>
 
+<GLOBAL LH-BELL-IN-MOTION <>>
+<GLOBAL LH-BELL-ECHO <>>
+<ROUTINE I-LH-RETURN-STROKE ()
+    <DISABLE <INT I-LH-RETURN-STROKE>>
+    <SETG LH-BELL-IN-MOTION <>>
+    <SETG LH-BELL-ECHO T>
+    <COND (<EQUAL? ,HERE ,KITCHEN>
+           <TELL CR "The spring makes its return stroke. A second, much duller note comes from inside the wall." CR> <RTRUE>)
+          (<EQUAL? ,HERE ,LIBRARY ,SECRET-PASSAGE>
+           <TELL CR "Something ticks behind the books, just where the bell wire ought to run." CR> <RTRUE>)
+          (<EQUAL? ,HERE ,ASHWORTH-ENTRANCE-HALL ,STUDY>
+           <TELL CR "One last click. It comes from the library wall, not the kitchen." CR> <RTRUE>)
+          (T <RFALSE>)>>
+
+<ROUTINE LH-START-BELL ()
+    <COND (,LH-BELL-IN-MOTION
+           <TELL "The spring is still unwinding. The slack wire gives you no second peal." CR> <RTRUE>)>
+    <SETG BELL-WIRE-PULLED T> <SETG LH-BELL-IN-MOTION T>
+    <ENABLE <QUEUE I-LH-RETURN-STROKE 3>>
+    <RFALSE>>
+
 <ROUTINE BELL-WIRE-F ()
-    <COND (<VERB? EXAMINE>
+    <COND (<AND <VERB? LISTEN> ,LH-BELL-ECHO <NOT ,LH-BELL-IN-MOTION>>
+           <TELL "The wire is quiet. Following its bend with a finger, you find it runs east towards the library before it goes down." CR> <RTRUE>)
+          (<VERB? EXAMINE>
            <COND (,BELL-WIRE-PULLED
-                  <TELL "The servant-bell wire hangs slightly crooked after your tug. From below comes the faint clink of Hudson setting down a teacup." CR>)
+                  <TELL "The wire hangs crooked now. A clean stripe of brass shows where it has slipped through the wall." CR>)
                  (<==? ,CASE-ACT 1>
                   <TELL "The servant-bell wire is still beside the study door." CR>)
                  (T
                   <TELL "The servant-bell wire trembles where the hidden wall's movement disturbed it, a small physical echo of the secret route." CR>)>
            <RTRUE>)
           (<VERB? MOVE USE PULL>
-           <SETG BELL-WIRE-PULLED T>
+           <COND (<LH-START-BELL> <RTRUE>)>
            <TELL "You tug the wire. From below comes one bright kitchen bell, followed by Hudson's dry voice: “The kettle remains where I left it.”" CR>
            <RTRUE>)
           (<VERB? LISTEN>
@@ -923,7 +955,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE UNIFORMS-F ()
     <COND (<VERB? EXAMINE>
-           <TELL "Black jackets and aprons, pressed and folded, each with a name tape sewn into the collar. The wool is worn shiny at the elbows." CR>
+           <TELL "Black jackets and aprons hang in pairs. A name tape is sewn into each collar. The wool is worn shiny at the elbows." CR>
            <RTRUE>)
           (<VERB? SMELL>
            <TELL "Starch, camphor and boot polish." CR>
@@ -1079,7 +1111,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
 
 <ROUTINE SERVANTS-QUARTERS-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "A wooden trunk sits at the foot of the last bed.">
+           <TELL "A wooden trunk sits at the foot of the last bed. Servant uniforms hang from hooks above it.">
            <COND (<==? ,CASE-ACT 3>
                   <TELL " Mr. Hudson stands by a packed carpetbag.">)
                  (,HUDSON-CONFRONTED
@@ -1289,7 +1321,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                  (<EQUAL? ,PRSI ,CASE-TOPIC>
                   <TELL "“His lordship called it a private quarrel,” Hudson says. “Private quarrels do not usually leave poison bottles and policemen in the hall.”" CR>
                   <RTRUE>)
-                 (<OR <IN? ,PRSI ,INTQUOTE> <IN? ,PRSI ,QUOTE>>
+                 (<IN? ,PRSI ,INTQUOTE>
                   <TELL "I'm not sure what you mean." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ROOMS>
@@ -1384,7 +1416,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                  (<EQUAL? ,PRSI ,CASE-TOPIC>
                   <TELL "“Call it a case if that helps you keep your distance,” Lady Ashworth says. “To me it is my husband's murder. Find who crossed that locked door.”" CR>
                   <RTRUE>)
-                 (<OR <IN? ,PRSI ,INTQUOTE> <IN? ,PRSI ,QUOTE>>
+                 (<IN? ,PRSI ,INTQUOTE>
                   <TELL "I'm not sure what you mean." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ROOMS>
@@ -1481,7 +1513,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                           <CHECK-CASE-PROGRESS>)>
                   <MOVE ,DR-MORIARTY ,ASHWORTH-ENTRANCE-HALL>
                   <RTRUE>)
-                 (<OR <IN? ,PRSI ,INTQUOTE> <IN? ,PRSI ,QUOTE>>
+                 (<IN? ,PRSI ,INTQUOTE>
                   <TELL "I'm not sure what you mean." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ROOMS>
@@ -1570,7 +1602,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                  (<EQUAL? ,PRSI ,CASE-TOPIC>
                   <TELL "Give me the case as a chain, not a sack of objects: show me the threat, the method, and the motive. Then accuse your suspect and choose which proof leads the charge." CR>
                   <RTRUE>)
-                 (<OR <IN? ,PRSI ,INTQUOTE> <IN? ,PRSI ,QUOTE>>
+                 (<IN? ,PRSI ,INTQUOTE>
                   <TELL "I'm not sure what you mean." CR>
                   <RTRUE>)
                  (<EQUAL? ,PRSI ,ROOMS>
@@ -1877,11 +1909,6 @@ solution at once."
       (SYNONYM QUOTE QUOTATION)
       (FLAGS ARTICLEBIT)>
 
-<OBJECT QUOTE
-      (IN GLOBAL-OBJECTS)
-      (DESC "quotation")
-      (SYNONYM QUOTATION)
-      (FLAGS ARTICLEBIT)>
 
 ; === PUZZLE LOGIC ===
 
@@ -2150,12 +2177,18 @@ witness is asked about, shown or accused while they are in another room."
            <RTRUE>)>>
 
 <ROUTINE OUTSIDE-WINDOW-F ()
-    <COND (<VERB? OPEN>
+    <COND (<VERB? EXAMINE>
+           <COND (<FSET? ,WINDOW ,OPENBIT>
+                  <TELL "The sash is up. A step over the sill leads northeast into the study." CR>)
+                 (T <TELL "The sill is low enough to step over from the flower bed. A rusty crescent shows where the catch scraped across the frame." CR>)> <RTRUE>)
+          (<VERB? OPEN UNLOCK>
            <COND (<FSET? ,WINDOW ,OPENBIT> <TELL "The window is already open. You can step over the sill into the study." CR>)
-                 (T <TELL "You press the sash. The rusty catch holds it shut on the study side." CR>)>)
+                 (T <TELL "You press the sash. The rusty catch holds it shut on the study side." CR>)> <RTRUE>)
           (<VERB? KNOCK>
            <TELL "You tap on the glass. No one is in the study to answer." CR>
            <RTRUE>)
+          (<AND <VERB? LOOK-INSIDE> <FSET? ,WINDOW ,OPENBIT>>
+           <TELL "Nothing but the low sill separates you from the chalk outline." CR> <RTRUE>)
           (<VERB? LOOK-INSIDE>
            <TELL "Through the clouded glass you can make out the dark shape of a desk and a pale line of chalk on the carpet." CR>
            <RTRUE>)>>
@@ -2188,11 +2221,14 @@ witness is asked about, shown or accused while they are in another room."
            <RTRUE>)>>
 
 <ROUTINE TELEGRAM-STONE-F ()
-    <COND
+    <COND (<AND <VERB? LOOK-UNDER MOVE TAKE> <IN? ,TELEGRAM ,ASHWORTH-MANOR-GATE>
+                <NOT <FSET? ,TELEGRAM ,TOUCHBIT>>>
+           <TELL "You lift one edge. The creased telegram bears your name, still dry in the hollow under the stone. You let the stone settle again." CR> <RTRUE>)
           (<VERB? LOOK-UNDER MOVE>
            <TELL "Only a pale, dry patch of gravel where the telegram lay." CR>
            <RTRUE>)
           (<VERB? KICK>
+           <COND (<IN? ,TELEGRAM ,ASHWORTH-MANOR-GATE> <FSET ,TELEGRAM ,TOUCHBIT>)>
            <TELL "The stone skitters across the wet gravel and stops against the gatepost." CR>
            <RTRUE>)
           (<VERB? RUB>

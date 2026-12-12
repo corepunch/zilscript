@@ -196,7 +196,7 @@
 ;"The tapping walk. No new barriers between these paths."
 
 <ROOM BL-DRY-CUBBY (IN ROOMS) (DESC "Dry Cubby") (FLAGS RLANDBIT ONBIT)
- (LDESC "A stitched felt tongue rests on a drying peg, far enough under the low ceiling to stay out of the rain. The Knocking Arch is north.")
+ (ACTION BL-DRY-CUBBY-F)
  (NORTH TO BL-KNOCKING-ARCH) (WEST TO BL-WARMING-HUT)>
 
 <OBJECT BL-FELT-TONGUE (IN BL-DRY-CUBBY) (DESC "felt tongue")

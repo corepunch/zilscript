@@ -274,6 +274,7 @@
            <COND (<NOT ,OLD-TICK-HEARD>
                   <TELL "Pip reaches up and winds the old cuckoo clock. Its hands shudder and begin to move. A tiny wooden bird emerges from its door and chimes: “The hour of reckoning comes. My brother on the workshop wall guards the way, but only the fox knows how to open it.”" CR>
                   <SETG OLD-TICK-HEARD T>
+                  <ENABLE <QUEUE I-WT-TWIN 2>>
                   <SETG OLD-TICK-RIDDLES <+ ,OLD-TICK-RIDDLES 1>>)
                  (T
                   <TELL "Old Tick chimes again, its wooden bird peering at Pip. “You have wound me twice, small one. Few show such patience. The latch behind me opens my brother downstairs -- but it needs a small paw to reach it. Have you made a fox-friend?”" CR>
@@ -535,8 +536,36 @@
           (<VERB? SHAKE>
            <TELL "Pip shakes the broom. A puff of golden sawdust falls from the bristles like snow." CR>)>>
 
+<ROUTINE WT-KEY-TOPIC-F ()
+    <COND (<OR <VERB? ASK TELL> <NOT <==? ,PRSO ,TOPIC-KEY>>> <RFALSE>)
+          (,KEY-WOUND <TELL "The key is still turning in the heart." CR>)
+          (,KEY-FOUND <TELL "Pip remembers the key’s warmth, but the key itself is elsewhere." CR>)
+          (T <TELL "Pip can ask about the missing key. There is only a frayed string where it used to hang." CR>)>>
+
+<GLOBAL WT-TWIN-ANSWER <>>
+
+<ROUTINE I-WT-TWIN ()
+    <DISABLE <INT I-WT-TWIN>>
+    <COND (,STUDY-ACCESS <RFALSE>)>
+    <SETG WT-TWIN-ANSWER T>
+    <COND (<==? ,HERE ,WORKSHOP-FLOOR ,STORAGE-LOFT>
+           <TELL CR "Two knocks from the wall clock. A third, much smaller, comes from behind the bird upstairs. Something catches there." CR>)
+          (T <RFALSE>)>>
+
+<SYNTAX LISTEN = V-WT-LISTEN>
+<ROUTINE V-WT-LISTEN ()
+    <COND (<==? ,HERE ,WORKSHOP-FLOOR> <PERFORM ,V?LISTEN ,CLOCK-FACE>)
+          (<==? ,HERE ,STORAGE-LOFT> <PERFORM ,V?LISTEN ,OLD-TICK>)
+          (<==? ,HERE ,FOX-DEN> <PERFORM ,V?LISTEN ,NUTMEG>)
+          (<==? ,HERE ,WORKSHOP-HEART> <PERFORM ,V?LISTEN ,HEART-MECH>)
+          (<FSET? ,WT-SCARRED-CLAMP ,TOUCHBIT>
+           <TELL "With the little wire quiet, Pip can hear each toy keeping time a little differently." CR>)
+          (T <TELL "Something high above the workbench squeaks on every other tick." CR>)>>
+
 <ROUTINE CLOCK-FACE-F ()
-    <COND (<VERB? THROUGH CLIMB-FOO CLIMB-UP>
+    <COND (<AND <VERB? LISTEN> ,WT-TWIN-ANSWER <NOT ,STUDY-ACCESS>>
+           <TELL "Tick, tick, snag. The sound travels up a wire to the latch behind Old Tick. A small paw might reach it." CR>)
+          (<VERB? THROUGH CLIMB-FOO CLIMB-UP>
            <COND (,STUDY-ACCESS
                   <TELL "Pip slips behind the open clock and climbs the narrow staircase." CR>
                   <GOTO ,TOLLIVER-STUDY>)
@@ -1898,37 +1927,55 @@ coat, and the pages in his handwriting."
 ;"Adventure-specific optional routes. Each repair is monotone and cannot make the original route unwinnable."
 
 <ROUTINE WT-SCARRED-CLAMP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SCARRED-CLAMP> <TELL "Tolliver sawed one face of the clamp low enough for an apprentice to reach. It has not been shut that way for years." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE SPIN TURN> <FSET? ,WT-SCARRED-CLAMP ,TOUCHBIT>>
+        <TELL "The wire hangs clear of the scar. Not a squeak." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-SCARRED-CLAMP> <TELL "Tolliver sawed one face of the clamp low enough for an apprentice to reach. It has not been shut that way for years." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-SCARRED-CLAMP>
+        <FSET ,WT-SCARRED-CLAMP ,TOUCHBIT>
         <TELL "Pip nudges it through half a turn. The wire stops rubbing against its scar." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-LACED-RUNG-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-LACED-RUNG> <TELL "An old wire stitches the cracked rung to the stiffest beam. It will hold if Pip keeps weight near its middle." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE MOVE> <FSET? ,WT-LACED-RUNG ,TOUCHBIT>>
+        <TELL "A loop in the wire fits Pip’s toe exactly." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-LACED-RUNG> <TELL "An old wire stitches the cracked rung to the stiffest beam. It will hold if Pip keeps weight near its middle." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,WT-LACED-RUNG>
+        <FSET ,WT-LACED-RUNG ,TOUCHBIT>
         <TELL "Pip pulls its loose end through the stitch and makes the toe space large enough." CR> <RTRUE>)>>
 
 <ROUTINE WT-YELLOW-LENS-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-YELLOW-LENS> <TELL "The frosted face softens light. Put that face toward the sleepers, not toward the cold mirror." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE SPIN TURN> <FSET? ,WT-YELLOW-LENS ,TOUCHBIT>>
+        <TELL "The square lies in one round pool of amber light." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-YELLOW-LENS> <TELL "The frosted face softens light. Put that face toward the sleepers, not toward the cold mirror." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-YELLOW-LENS>
+        <FSET ,WT-YELLOW-LENS ,TOUCHBIT>
         <TELL "Pip turns the fogged face toward the square. Two hard dots become one soft circle." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-HINGED-SLOT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-HINGED-SLOT> <TELL "Scrap wire has repaired the spring without covering the chipped paint that reads RETURN." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE OPEN> <FSET? ,WT-HINGED-SLOT ,OPENBIT>>
+        <TELL "A finger of air slips through the open slot." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-HINGED-SLOT> <TELL "Scrap wire has repaired the spring without covering the chipped paint that reads RETURN." CR> <RTRUE>)
        (<VERB? OPEN> <THIS-IS-IT ,WT-HINGED-SLOT>
+        <FSET ,WT-HINGED-SLOT ,OPENBIT>
         <TELL "The slot creaks open, then settles at a finger's breadth." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-RUNG-CRADLE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-RUNG-CRADLE> <TELL "A dull step tucked behind the cradle keeps hooves off the metal curls. The lower run is marked for loose joints." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE PUSH> <FSET? ,WT-RUNG-CRADLE ,TOUCHBIT>>
+        <TELL "The cradle sits flush. A hoof could rest here safely." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-RUNG-CRADLE> <TELL "A dull step tucked behind the cradle keeps hooves off the metal curls. The lower run is marked for loose joints." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,WT-RUNG-CRADLE>
+        <FSET ,WT-RUNG-CRADLE ,TOUCHBIT>
         <TELL "Pip presses the cradle flat against the wall, making the least sharp edge into a foothold." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-WOVEN-HASP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOVEN-HASP> <TELL "The tongue is wool instead of iron. Whoever wanted the box shut expected a little give in the lid." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE RAISE> <FSET? ,WT-WOVEN-HASP ,TOUCHBIT>>
+        <TELL "The wool tongue is clear of the catch. Cinnamon still lingers." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOVEN-HASP> <TELL "The tongue is wool instead of iron. Whoever wanted the box shut expected a little give in the lid." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,WT-WOVEN-HASP>
+        <FSET ,WT-WOVEN-HASP ,TOUCHBIT>
         <TELL "Pip raises the tongue. The lid opens a breath and smells of cinnamon." CR> <RTRUE>)>>
 
 
@@ -1936,7 +1983,11 @@ coat, and the pages in his handwriting."
  <COND (,REPAIR-BOOK-OPEN <TELL "Close the repair book before leaving the workbench." CR> <RFALSE>)
        (T <RETURN ,WT-LAMP-PLATFORM>)>>
 
-<ROUTINE WT-ROUNDS-EPILOGUE () <RTRUE>>
+<ROUTINE WT-ROUNDS-EPILOGUE ()
+ <COND (<FSET? ,WT-YELLOW-LENS ,TOUCHBIT>
+        <TELL "Under the soft yellow light a row of painted eyelids opens, one pair at a time." CR>)>
+ <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
+        <TELL "For the first time in years the morning post is late. Purl sleeps through the first bell." CR>)>>
 
 <ROUTINE WT-ROUNDS-CHOICES ()
  <COND
@@ -3138,7 +3189,7 @@ coat, and the pages in his handwriting."
                    "The scrap-yard with broken toys and a cart blocking the way.">)>)
 
     (<EQUAL? ,HERE ,FOX-DEN>
-     <COND (<G? ,NUTMEG-TRUST 2>
+     <COND (<G? ,NUTMEG-TRUST 0>
             <SCENE "fox-den.trusting"
                    "A cosy den with Nutmeg watching you with soft, trusting eyes.">)
            (<EQUAL? ,NUTMEG-TRUST -1>
@@ -3161,7 +3212,7 @@ coat, and the pages in his handwriting."
                    "The vast silent heart chamber, toys waiting in the shadows.">)>)>>
 
 ;"The tray changes thresholds with the weight itself."
-<ROUTINE WT-BENCH-RAISED? () <RFALSE>>
+<ROUTINE WT-BENCH-RAISED? () <FIRST? ,WT-COUNTER-CUP>>
 
 <ROUTINE WT-BENCH-TO-REST () <RETURN ,WT-GROUND-REST>>
 
@@ -3172,7 +3223,9 @@ coat, and the pages in his handwriting."
         <TELL "A counterweight cup hangs off the pivoting bench. Mailbox Corner is west, and the bench reaches the rest east." CR>)>>
 
 <ROUTINE WT-PORTER-TRAY-F ()
- <COND (<VERB? EXAMINE>
+ <COND (<AND <VERB? EXAMINE PUSH MOVE> <WT-BENCH-RAISED?>>
+        <TELL "The weight in the cup holds the tray level with the sill. Pip can still slip under it to the rest." CR> <RTRUE>)
+       (<VERB? EXAMINE>
         <TELL "The slats and the cup are on opposite sides of the pin. Weight in the cup presses one end down and lifts the slats to the sill." CR> <RTRUE>)
        (<VERB? LOOK-UNDER>
         <TELL "Two wooden stops limit its swing. The bench can't fall into the gap, or rise higher than the delivery sill." CR> <RTRUE>)

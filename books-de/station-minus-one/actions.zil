@@ -415,6 +415,7 @@
 <ROUTINE SN-DO-DRAIN ()
  <COND (,SN-DRAINED <TELL "Die Sickergrube ist leer genug, um den tiefen Einschnitt frei zu halten." CR>)
        (T <SETG SN-DRAINED T> <SCORE-UPD 3>
+        <ENABLE <QUEUE I-SN-SUMP 2>>
         <TELL "Du ziehst den Stöpsel. Die Wanne leert sich in ein breites Rohr unter dem Gang; auf der anderen Seite hört der tiefe Einschnitt auf zu schwappen." CR>)>>
 
 <ROUTINE SN-DO-BYPASS ()
@@ -422,18 +423,27 @@
         <TELL "Wasser drückt sie gegen den Rahmen. Die Sickergrube am Schienendurchgang ist noch voll." CR>)
        (,SN-BYPASS-OPEN <TELL "Die Umgehungsluke ist bereits offen; der trockene Einschnitt ist auf beiden Seiten sicher." CR>)
        (T <SETG SN-BYPASS-OPEN T> <SCORE-UPD 3>
-        <TELL "Du hebst die Luke, bis ihre Zunge einrastet. Das öffnet einen kurzen Weg nach Nordwesten zur Frachtkante, ohne die Eisbrücke zu überqueren." CR>)>>
+        <TELL "Du hebst die Luke, bis ihre Zunge einrastet. Das Wasser im Kanal kann abfließen." CR>)>>
 
 <ROUTINE SN-DO-WARM ()
  <COND (,SN-HEATED <TELL "Warme Luft bewegt sich noch unter der Lüftungsklappe, sicher unterhalb des Glases." CR>)
        (T <SETG SN-HEATED T> <SCORE-UPD 3>
-        <TELL "Du löst die Halterung und hebst die Lüftungsklappe. Der Wartesaal beginnt sich zu erwärmen, ohne eine Wolke über dem Gleis. Wenn heute Nacht jemand durchkommt, muss das Erste, was er fühlt, nicht noch mehr Kälte sein." CR>)>>
+        <TELL "Du hebst die Klappe. Aus dem Wartesaal kommt das Knacken der Heizkörper. Wer heute Nacht aussteigt, braucht nicht im Kalten zu warten." CR>)>>
+
+<ROUTINE I-SN-SUMP ()
+ <DISABLE <INT I-SN-SUMP>>
+ <SETG SN-CISTERN-DRAINED T>
+ <COND (<==? ,HERE ,SN-DRAINPLUG ,SN-CISTERN-LANDING ,SN-RADIANT>
+        <TELL CR "Das Wasser rasselt durch die letzten Meter Kupferrohr. In der Stille hörst du zum ersten Mal die Glocke ausklingen." CR>)
+       (T <RFALSE>)>>
 
 <ROUTINE SN-DO-NAMES ()
- <COND (<NOT ,SN-NELLA-READ> <TELL "Ein namentlicher Bericht braucht einen Zeugeneintrag, nicht nur eine Stimme über die Schiene." CR>)
-       (,SN-NAMED <TELL "Der Name zeigt sich bereits in beiden Kopien. Ihn weiter zu drehen würde sie als mechanische Kopie bezeichnen." CR>)
-       (T <SETG SN-NAMED T> <SCORE-UPD 5>
-        <TELL "Du drehst das Rad auf NAMENTLICHER FAHRGASTBERICHT. Die beiden aktuellen Einträge sind zusammengeklammert, anstatt dass der erste auf dem zweiten liegt. Was auch immer am Berth passiert, die Station wird Nella Vales Namen tragen." CR>)>>
+ <COND (,SN-NAMED <TELL "Nella Vale. Die Tinte ist auf beiden Seiten trocken." CR>)
+       (<NOT <IN? ,SN-DRAWER-PROP ,SN-LEDGER-PROP>>
+        <TELL "Nach dem N bricht die Unterschrift am Seitenrand ab. Die andere Hälfte gehört auf den blauen Rufzettel." CR>)
+       (T <SETG SN-NELLA-READ T> <SCORE-UPD 3>
+          <SETG SN-NAMED T> <SCORE-UPD 5>
+          <TELL "Du legst das halbe N an den Bogen auf dem Zettel. Nella Vale. Der letzte Strich verbindet beide Daten. Du schreibst den Namen auf beide Seiten, unter FAHRERIN, nicht FRACHT." CR>)>>
 
 <ROUTINE SN-DO-CALL ()
  <COND (<NOT ,LOOP-OBSERVED>
@@ -443,7 +453,7 @@
        (,SN-CALLED <TELL "Der alte Anruf ist hinaus. Wenn jemand dort ist, kannst du am fernen Ende des Signalgangs unabhängig antworten." CR>)
        (T <SETG SN-CALLED T> <SCORE-UPD 5> <FCLEAR ,SN-NELLA-VOICE ,INVISIBLE>
         <TELL "Der Griff schwingt den ganzen Weg bis zum Tunnel. Eine tiefe Note geht fort. Sie kommt mit anderer Stärke zurück, gefolgt von dem Geräusch, das ein Kind in gewölbte Hände macht." CR CR
-              »»Nicht die Finger, Schatz. Der ganze Fäustling«, sagt eine Frau. Stoff raschelt gegen das Sprechstück. »Nella Vale, Fahrerin. Eure Tafel hat uns als annulliert. Steht dort danach noch etwas für uns drin?« CR>)>>
+              "»Nicht nur die Finger, Schatz. Den ganzen Fäustling«, sagt eine Frau. Stoff raschelt am Hörer. »Nella Vale, Lokführerin. Auf eurer Tafel steht, unser Zug fällt aus. Und was steht in der Zeile danach?«" CR>)>>
 
 <ROUTINE SN-DO-ANSWER ()
  <COND (<NOT ,SN-CALLED> <TELL "Nichts als die Glocke auf der modernen Leitung. Die alte Rufbox muss ihren Anruf senden, bevor dieser Schlüssel jemanden antworten kann." CR>)
@@ -466,7 +476,7 @@
         <DISABLE <INT I-SN-WINDOW>> <RFALSE>)>
  <SETG SN-VOICES-HEARD <+ ,SN-VOICES-HEARD 1>>
  <COND (<EQUAL? ,SN-VOICES-HEARD 1>
-        <TELL CR "Aus dem Spalt im Rollo fragt ein Kind: »Werde ich meinen Pfennig wieder brauchen?" CR>
+        <TELL CR "Aus dem Spalt im Rollo fragt ein Kind: »Werde ich meinen Pfennig wieder brauchen?«" CR>
         <QUEUE I-SN-WINDOW 3>)
        (T <TELL CR "Eine Frau antwortet dem Kind: »Lass ihn in der Wechseltasche. Das Messing wird für uns beide singen.« Zwei Noten klingen gegen den Fensterbogen. Eine Pause hält sie auseinander." CR>
           <DISABLE <INT I-SN-WINDOW>>)>
@@ -644,7 +654,7 @@
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
         <TELL "Ein niedriger Hufeisenhaken ist innen poliert.">
         <COND (<NOT <IN? ,SN-BUNK-PROP ,HERE>> <TELL " Sein breiteres Ende ist sauber, wo die Schlinge hing.">)>
-        <TELL " Der Kistenkäfig liegt im Westen, das Frachtbüro im Norden und die Trägerluke im Osten. Eine Treppe führt im Süden zur Bremsengalerie hinab." CR>
+        <TELL " Im Westen liegt der Bahnsteig, im Norden das Frachtbüro. Im Süden führt eine Treppe zur Bremsengalerie hinab." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-BUNK-PROP-F ()
@@ -694,6 +704,7 @@
                <TELL " Der blaue Rufzettel liegt über beiden Seiten." CR>)
               (T <TELL " Eine Federklemme auf jeder Seite wartet auf das gegenüberliegende Ende eines datierten Rufzettels." CR>)>)
        (<VERB? READ>
+        <SN-DO-NAMES>
         <TELL "Der linke Eintrag sagt keine Abfahrt. Der rechte zeigt zwei leichte Verletzungen, von N. Vale nach der Ankunft überprüft. Beide Seiten sind gegengezeichnet." CR>
         <COND (<IN? ,SN-DRAWER-PROP ,SN-LEDGER-PROP>
                <TELL "Zwischen ihnen bewahrt der neue Eintrag eine Anfrage, die der vorherige Dienst nicht beantworten durfte." CR>)>)>>
@@ -748,13 +759,9 @@
  <COND (<VERB? EXAMINE> <TELL "Das Rohr endet in Wachs statt in einem Mikrofon. Es war darauf ausgelegt, einen lokalen Eintrag zu hinterlassen, wenn alle Elektrokabel versagten." CR>)
        (<VERB? LISTEN> <TELL "Das Zischen ist Luft, die am Rohr entlanggezogen wird. Ein Hauch anhaltender Vibration wiederholt zwei kurze Silben: ‚noch Dienstag?'" CR>)>>
 
-<ROUTINE SN-TAGS-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Schnur hält es rückwärts, damit der gestrige blaue Stempel nicht durch den schwarzen Stempel darüber scheinen kann." CR>)
-       (<VERB? READ> <COND (<NOT ,SN-NELLA-READ> <SCORE-UPD 3>)> <SETG SN-NELLA-READ T> <TELL "Die Schrift nennt die Fahrerin als Nella Vale. Das Personalmitglied, das sie empfangen hat, ist mit dem heutigen Datum aufgeführt, aber ohne Namen." CR>)>>
 
-<ROUTINE SN-REGISTER-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Das Rad bietet drei Einstellungen: unbekannt, mechanische Kopie oder namentlicher Fahrgastbericht." CR>)
-       (<VERB? SPIN>  <SN-DO-NAMES>)>>
+
+
 
 <ROUTINE SN-RADIANT-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "Eine Seite wurde abgedeckt, bevor das moderne Messgerät eingebaut wurde. Das Gehäuse um das blinde Ende ist warm." CR>)
@@ -792,43 +799,43 @@
   The physical reply at the answer key is still a separate experiment."
 <ROUTINE SN-RING-F (CTX)
  <COND (<AND <EQUAL? .CTX ,M-LOOK> ,SN-CALLED>
-        <TELL "Nellas Stimme kommt durch das Sprechstück. Du kannst sie über den annullierten Halt oder die Fahrgäste fragen. Die Doppelroutenbox liegt im Norden, der Einspruchsschalter im Westen und die Erste-Hilfe-Waschstelle im Süden." CR>
+        <TELL "Nellas Stimme knistert im Hörer. Du kannst sie nach dem ausgefallenen Halt oder den Fahrgästen fragen. Das Doppelroutenpult liegt im Norden." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-NELLA-VOICE-F ()
  <COND (<EQUAL? ,PRSI ,SN-NELLA-VOICE>
         <COND (<VERB? GIVE SN-SHOW>
-               <TELL "»Durch Kupfer sieht man gar nichts«, sagt Nella. »Wenn es der Rufzettel ist, lies mir die Daten vor." CR>)
+               <TELL "»Durch Kupfer sieht man gar nichts«, sagt Nella. »Wenn es der Rufzettel ist, lies mir die Daten vor.«" CR>)
               (T <RFALSE>)>)
        (<VERB? TELL HELLO>
         <COND (<EQUAL? ,PRSI ,SN-CALL-STOP ,SN-DRAWER-PROP>
                <COND (<HELD? ,SN-DRAWER-PROP>
                       <COND (,SN-TICKET-DATED
-                             <TELL "Du liest die zwei Daten laut vor. Etwas klickt in ihrer Kabine. »Gleiche Seriennummer? Das ist also unserer.« Nella senkt die Stimme. »Bitte lass sie das zweite Datum nicht als einen anderen Zug ablegen." CR>)
-                            (T <TELL "Du erzählst ihr, dass der Anruf annulliert wurde. »Schau auf beide Enden«, sagt Nella. »Wenn die Daten leer sind, führe ihn durch die Presse. Sie können uns keine zwei Züge nennen, wenn die Seriennummer die gleiche ist." CR>)>)
-                     (T <TELL "Zwei Klopfer tragen sich am Draht entlang. »Ich habe diesen Anruf gestern gemacht. Du hast ihn heute gehört. Bitte das Archiv um den blauen Rufzettel. Sieh nach, ob sie für beide Platz gelassen haben." CR>)>)
+                             <TELL "Du liest die zwei Daten laut vor. Etwas klickt in ihrer Kabine. »Gleiche Seriennummer? Das ist also unserer.« Nella senkt die Stimme. »Bitte sorg dafür, dass sie für das zweite Datum keinen zweiten Zug eintragen.«" CR>)
+                            (T <TELL "Du erzählst ihr, dass der Anruf annulliert wurde. »Schau auf beide Enden«, sagt Nella. »Wenn die Daten leer sind, führe ihn durch die Presse. Eine Nummer, ein Zug. Da können sie sagen, was sie wollen.«" CR>)>)
+                     (T <TELL "Zwei Klopfer tragen sich am Draht entlang. »Ich habe diesen Anruf gestern gemacht. Du hast ihn heute gehört. Bitte das Archiv um den blauen Rufzettel. Sieh nach, ob sie für beide Platz gelassen haben.«" CR>)>)
               (<EQUAL? ,PRSI ,SN-CALL-PASSENGERS>
                <COND (,SN-ANSWERED
-                      <TELL "»Zwei Tipper«, sagt Nella jemandem in der Kabine. »Das ist eine Person, kein Relais.« Du hörst einen kleinen Schuh flach aufkommen. »Da. Du kannst deinen Fäustling jetzt vom Glas nehmen." CR>)
-                     (T <TELL "»Zwei Fahrgäste. Einer hält einen Fäustling gegen das Glas, damit der Frost die Zahl nicht bedeckt.« Nella dämpft das Sprechstück. »Es ist in Ordnung. Du kannst die andere Hand benutzen." CR>)>)
+                      <TELL "»Zweimal geklopft«, sagt Nella jemandem in der Kabine. »Das ist eine Person, kein Relais.« Du hörst einen kleinen Schuh flach aufkommen. »Da. Du kannst deinen Fäustling jetzt vom Glas nehmen.«" CR>)
+                     (T <TELL "»Zwei Fahrgäste. Einer hält einen Fäustling gegen das Glas, damit der Frost die Zahl nicht bedeckt.« Nella dämpft das Sprechstück. »Es ist in Ordnung. Du kannst die andere Hand benutzen.«" CR>)>)
               (<NOT ,PRSI>
-               <TELL "»Noch hier«, sagt Nella. Ein Papierbecher zerknittert gegen das Sprechstück. »Willst du etwas über den Halt oder die Fahrgäste wissen?" CR>)
-              (T <TELL "»Halte das im Kopf«, sagt Nella. Etwas klinkt gegen den Kabinenboden. »Ich kann über den Halt oder die Fahrgäste reden, während die Leitung frei ist." CR>)>)
+               <TELL "»Noch hier«, sagt Nella. Ein Papierbecher zerknittert gegen das Sprechstück. »Willst du etwas über den Halt oder die Fahrgäste wissen?«" CR>)
+              (T <TELL "»Halte das im Kopf«, sagt Nella. Etwas klinkt gegen den Kabinenboden. »Ich kann über den Halt oder die Fahrgäste reden, während die Leitung frei ist.«" CR>)>)
        (<VERB? EXAMINE>
-        <TELL "Es gibt kein Gesicht in dem dunklen Fenster, nur eine Stimme aus dem Sprechstück. Frage Nella über den Halt oder die Fahrgäste." CR>)
+        <TELL "Es gibt kein Gesicht in dem dunklen Fenster, nur eine Stimme aus dem Sprechstück. Frag Nella nach dem Halt oder den Fahrgästen." CR>)
        (<VERB? LISTEN>
-        <TELL "Papier knistert am anderen Ende. »Du hast deinen Namen wirklich draufgeschrieben«, sagt Nella zu jemandem außer Hörweite. »Hier. Ich habe noch das Papier." CR>
+        <TELL "Papier knistert am anderen Ende. »Du hast deinen Namen wirklich draufgeschrieben«, sagt Nella zu jemandem außer Hörweite. »Hier. Ich habe noch das Papier.«" CR>
         <COND (,SN-CISTERN-DRAINED
-               <TELL "Unter ihren Worten ist jetzt kein zweites Klopfen mehr. »Was auch immer du zum Aufhören gebracht hast zu rasseln«, sagt sie, »lass es so." CR>)>
+               <TELL "Unter ihren Worten ist jetzt kein zweites Klopfen mehr. »Was auch immer du da unten abgestellt hast«, sagt sie, »lass es so.«" CR>)>
         <COND (<EQUAL? ,SN-GOODBYE-CHOICE 1>
-               <TELL "»Sie hat ihr Wort bereit«, sagt Nella. »Ich habe ihr nicht gesagt, was sie damit anfangen soll." CR>)
+               <TELL "»Sie hat ihr Wort bereit«, sagt Nella. »Ich habe ihr nicht gesagt, was sie damit anfangen soll.«" CR>)
               (<EQUAL? ,SN-GOODBYE-CHOICE 2>
-               <TELL "»Sie hat mir gezeigt, wie du es getan hast«, sagt Nella. Das Papier wird still. »Handfläche flach. Niemand von uns muss sprechen." CR>)>)
+               <TELL "»Sie hat mir gezeigt, wie du es getan hast«, sagt Nella. Das Papier wird still. »Handfläche flach. Niemand von uns muss sprechen.«" CR>)>)
        (<VERB? TAKE>
         <TELL "Das Signal trägt ihre Stimme, nicht den Rest von ihr." CR>)>>
 
 <ROUTINE SN-RING-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Eine einzelne Leitung führt zum Messkreis. Der Griff zu ziehen sendet ein tiefes Signal, ohne die Berth-Sicherung zu ändern." CR>)
+ <COND (<VERB? EXAMINE> <TELL "Eine einzelne Leitung führt zum Messkreis. Ziehst du am Griff, ertönt ein tiefer Ton. Die Gleissperre bleibt davon unberührt." CR>)
        (<VERB? MOVE>  <SN-DO-CALL>)>>
 
 <ROUTINE SN-PANEL-PROP-F ()
@@ -1125,10 +1132,10 @@
                <SETG SN-CLAIM-PENDING T>
                <ENABLE <QUEUE I-SN-CLAIM-OFFER 2>>)>)
        (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "Das Glas wölbt sich über eine Fundkügelbucht, breit genug für zwei offene Hände. ">
+        <TELL "Unter der Glasscheibe ist das Ausgabefach gerade breit genug für zwei offene Hände. ">
         <COND (<FSET? ,SN-CLAIM-PORTER ,INVISIBLE>
                <TELL "Es fängt eine ziemlich blasse Kopie deines Gesichts ein. ">)>
-        <TELL "Die Quittungsgalerie liegt im Westen, die Ölbank im Süden und der Schrittegang im Osten." CR>
+        <TELL "Das Frachtbüro liegt im Süden." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-VENN-DESC (CONTEXT)
@@ -1142,7 +1149,9 @@
 <ROUTINE SN-CLAIM-INVITE ()
  <SETG SN-CLAIM-OFFERED T>
  <COND (,SN-CLAIM-PENDING <SETG SN-CLAIM-PENDING <>> <DISABLE <INT I-SN-CLAIM-OFFER>>)>
- <TELL "Venn legt einen Daumen auf das Wort STÜCKE. »Ich trage die Zahl ein. Du musst mir ihre Namen nicht nennen. Wenn du ein Fersenmarke gefunden hast, halte die Rückseite hoch, damit ich sehen kann, was sie gezählt hat." CR>>
+ <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
+        <TELL "Venn streicht den Stoff glatt. »Genau eine Manschette breit. Wie abgemessen.«" CR>)
+       (T <TELL "Venn verdeckt mit dem Daumen das Wort STÜCKE. »Gepäck zähle ich. Menschen nicht.« Sie zupft an der Naht. »Falls du bei den Drehgestellen blauen Stoff findest, könnte ich den hier gut brauchen.«" CR>)>>
 
 <ROUTINE I-SN-CLAIM-OFFER ()
  <SETG SN-CLAIM-PENDING <>>
@@ -1151,15 +1160,18 @@
         <CRLF> <SN-CLAIM-INVITE> <RTRUE>)
        (T <SETG SN-CLAIM-OFFERED T> <RFALSE>)>>
 
+<GLOBAL SN-CUFF-MENDED <>>
+
 <ROUTINE SN-CLAIM-PORTER-F ()
  <COND (<AND <EQUAL? ,PRSI ,SN-CLAIM-PORTER> <VERB? SN-SHOW GIVE>>
         <COND (<EQUAL? ,PRSO ,SN-BOGIE-TWILL>
                <COND (<NOT <HELD? ,PRSO>>
                       <TELL "Venn zeigt dir ihre leere Handfläche, ohne sie näher heranzuziehen." CR>)
                      (<VERB? SN-SHOW>
-                      <TELL "Venn hält das ausgefranste Ende ihrer Manschette ans Glas. »Dasselbe Blau darunter. Wenn du das Stück entbehren kannst, kann ich diesen Ärmel wieder herunterklappen." CR>)
+                      <TELL "Venn hält das ausgefranste Ende ihrer Manschette ans Glas. »Dasselbe Blau darunter. Wenn du das Stück entbehren kannst, kann ich diesen Ärmel wieder herunterklappen.«" CR>)
                      (T <MOVE ,PRSO ,SN-CLAIM-PORTER>
-                        <TELL "Venn nimmt den Köper durch den Handschlitz. Sie legt die Manschette mit der Kreuznaht flach daneben. »Ich kann den anderen Ärmel jetzt in Ruhe lassen." CR>)>)
+                        <COND (<NOT ,SN-CUFF-MENDED> <SETG SN-CUFF-MENDED T> <SCORE-UPD 5>)>
+                        <TELL "Venn nimmt den Köper durch den Handschlitz. Sie legt die Manschette mit der Kreuznaht flach daneben. »Ich kann den anderen Ärmel jetzt in Ruhe lassen.«" CR>)>)
                (T <TELL "Venn richtet ihre Aufmerksamkeit auf den blauen Köper. Das ist das Einzige, wobei sie Hilfe braucht." CR>)>)
        (<EQUAL? ,PRSI ,SN-CLAIM-PORTER> <RFALSE>)
        (<VERB? EXAMINE>
@@ -1168,17 +1180,19 @@
                <TELL "Die Naht, die sie mit einem Finger zusammenhält, ist bereits mehr blau als grau." CR>)
               (T <TELL "Sie bemerkt, was du anschaust. »Hab nur noch einen Ärmel, der passt«, sagt sie." CR>)>)
        (<VERB? TELL HELLO>
-        <TELL "Venn hält die Quittung gegen ihre Manschette. »Der blaue Faden passt. Wenn du den Köper gefunden hast, zeig ihn mir." CR>)
+        <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
+               <TELL "»Der Faden reicht gerade noch«, sagt Venn, ohne aufzublicken." CR>)
+              (T <SN-CLAIM-INVITE>)>)
        (<VERB? TAKE ATTACK RUB> <TELL "Deine Hand trifft auf Glas. Venns nicht." CR>)>>
 
 <ROUTINE SN-CLAIM-CUBBY-F ()
  <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
-        <TELL "Das Ausgabefach ist leer; Venn hält die Quittungsgalerie ordentlich." CR>)
+        <TELL "Auf dem Boden des Fachs ist ein heller Fleck. Hier lag jahrelang ein Stapel Quittungen." CR>)
        (<VERB? OPEN CLOSE> <TELL "Das offene Fach hat keine Klappe." CR>)>>
 
 <ROUTINE SN-SERVICE-LAUNCH-F (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "Eine niedrige Bremsrampe endet an der Wand. Die Trägerluke liegt im Norden." CR>
+        <TELL "Eine niedrige Bremsrampe endet an der Wand. Im Norden geht es zur Tragenbucht." CR>
         <RTRUE>)>>
 
 
@@ -1315,7 +1329,7 @@
               (T <TELL "Er ist geschlossen. ">)>
         <COND (<FSET? ,SN-GOODBYE-NELLA ,INVISIBLE>
                <TELL "Dein Mantel ist die einzige Bewegung im Glas. ">)>
-        <TELL "Eine Abschiedskarte liegt hier. Die Handflächengalerie liegt im Westen. Stufen führen hinunter zum alten Signalraum." CR>
+        <TELL "Eine Abschiedskarte liegt hier. Stufen führen hinunter zum alten Signalraum." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-NELLA-PANE-DESC (CONTEXT)
@@ -1343,7 +1357,7 @@
         <SETG SN-GOODBYE-CHOICE 1>
         <TELL "Nella nickt, bittet das Kind aber nicht, das Wort erneut zu üben." CR>)
        (T <SETG SN-GOODBYE-CHOICE 1> <SETG SN-GOODBYE-WORD-HEARD T>
-          <TELL "»Ein Wort dann«, sagt Nella, und hört dort auf. Das Kind versucht zuerst einen längeren Atem. »Zuhause«, sagt sie, nicht ganz zu dir und nicht ganz zu sich selbst. »Das ist alles, was ich sagen will, wenn wir dort ankommen." CR>)>>
+          <TELL "»Ein Wort dann«, sagt Nella, und hört dort auf. Das Kind versucht zuerst einen längeren Atem. »Zuhause«, sagt sie, nicht ganz zu dir und nicht ganz zu sich selbst. »Das ist alles, was ich sagen will, wenn wir dort ankommen.«" CR>)>>
 
 <ROUTINE V-SN-SAY-PANE ()
  <COND (<AND <EQUAL? ,HERE ,SN-GOODBYE-PANE>
@@ -1375,12 +1389,12 @@
               (<NOT <FSET? ,SN-GOODBYE-SASH ,OPENBIT>>
                <TELL "Nella kann sehen, wie sich deine Lippen bewegen, aber alles, was du auf dieser Seite hörst, ist deine eigene Stimme. Sie berührt den niedrigen Schiebeflügel, dann hält sie ihre Handfläche, wo du sie sehen kannst." CR>)
               (<EQUAL? ,SN-GOODBYE-CHOICE 1>
-               <TELL "»Zuhause«, wiederholt Nella, nicht als Befehl. »Sie hat es gewählt. Lass sie es haben, wenn es Raum gibt, es zu hören." CR>)
+               <TELL "»Zuhause«, wiederholt Nella, nicht als Befehl. »Sie hat es gewählt. Lass ihr das Wort, bis jemand Zeit hat, es zu hören.«" CR>)
               (<EQUAL? ,SN-GOODBYE-CHOICE 2>
-               <TELL "»Du musst es jetzt nicht sagen«, sagt Nella zum Kind. »Lass deine Hand dort, wenn du möchtest." CR>)
+               <TELL "»Du musst es jetzt nicht sagen«, sagt Nella zum Kind. »Lass deine Hand dort, wenn du möchtest.«" CR>)
               (,SN-GOODBYE-TICKET-SEEN
-               <TELL "»Ich habe auf der Fahrscheinkarte keinen Namen gebeten«, sagt Nella. »Nur irgendwo, um eine Tasse hinzustellen.« Sie schaut herunter. »Möchtest du sie nach dem Abschied fragen?" CR>)
-              (T <TELL "»Das Letzte, was ich brauche, ist eine weitere Anweisung«, sagt Nella. Ihr Daumen arbeitet an der losen Schnalle, ohne zu schauen. »Frag nach dem Abschied, wenn du ihr Wort hören möchtest, oder winke ihr zu. Du musst das Gleis hier nicht entscheiden." CR>)>)
+               <TELL "»Ich habe nicht um meinen Namen auf der Fahrkarte gebeten«, sagt Nella. »Nur um einen Platz für eine Tasse.« Sie schaut herunter. »Möchtest du sie nach dem Abschied fragen?«" CR>)
+              (T <TELL "»Das Letzte, was ich brauche, ist eine weitere Anweisung«, sagt Nella. Ihr Daumen arbeitet an der losen Schnalle, ohne zu schauen. »Frag nach dem Abschied, wenn du ihr Wort hören möchtest, oder winke ihr zu. Du musst das Gleis hier nicht entscheiden.«" CR>)>)
        (<VERB? LISTEN>
         <COND (<FSET? ,SN-GOODBYE-SASH ,OPENBIT>
                <TELL "Die lose Schnalle macht ein dünnes Geräusch gegen das Glas. Nella lässt sie läuten statt sie ihr zuzumachen." CR>)

@@ -318,7 +318,8 @@
                <COND (<NOT ,BW-MIRROR-SEEN> <SCORE-UPD 1>)>
                <SETG BW-MIRROR-SEEN T> <MSG-MIRROR> <RTRUE>)
               (<VERB? TURN BW-TURN MOVE PUSH USE RPG-POWER>
-               <COND (,BW-MIRROR-SEEN <SETG BW-ALIGNED T> <SCORE-UPD 3> <MSG-MIRROR-SET>)
+               <COND (,BW-ALIGNED <MSG-MIRROR-SET>)
+                     (,BW-MIRROR-SEEN <SETG BW-ALIGNED T> <SCORE-UPD 3> <MSG-MIRROR-SET>)
                      (T <MSG-MIRROR-CLUE>)> <RTRUE>)
               (<VERB? TAKE LISTEN> <MSG-MIRROR-CLUE> <RTRUE>)>)>>
 
@@ -542,8 +543,8 @@
 <ROUTINE BWX-FAMILY-F ()
  <COND (<VERB? READ EXAMINE>
         <COND (,BW-PASSENGERS-READ
-               <SETG BW-FAMILIES-MATCHED T>
-               <SCORE-UPD 3>
+               <COND (<NOT ,BW-FAMILIES-MATCHED>
+                      <SETG BW-FAMILIES-MATCHED T> <SCORE-UPD 3>)>
                <TELL "You match the families to the names from the passenger board. Ren has drawn a loop around herself and her grandfather. You leave their names together for " THE ,BWX-MUSTER-ROLL ,PERIOD>)
               (T <TELL "The family board has spaces beside several names. The passenger board in the dispatch yard will tell you who came off the skiff." CR>)>)>>
 

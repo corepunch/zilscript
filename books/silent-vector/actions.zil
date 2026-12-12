@@ -22,7 +22,7 @@
 <GLOBAL HINT-STAGE -1>
 <GLOBAL HINT-LEVEL 0>
 
-<GLOBAL SCORE-MAX 90>
+<GLOBAL SCORE-MAX 78>
 <GLOBAL RANKINGS
     <LTABLE "Sleeping Crew"
          "Station Mechanic"
@@ -35,7 +35,7 @@
 		<TELL "Footsteps ring in the dry archive.">
 		<COND (<FSET? ,RECORDER ,OPENBIT> <TELL " The witness recorder is open beside the mass ledger.">)
 			(T <TELL " The sealed recorder rings on its feet beside the mass ledger.">)>
-		<TELL " The galley is west. A bore opens north into the old instrument ring." CR> <RTRUE>)>>
+		<TELL " The galley is west." CR> <RTRUE>)>>
 
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
@@ -75,6 +75,48 @@
 <SYNTAX ERASE OBJECT = V-ERASE>
 <SYNTAX HINT = V-HINT>
 
+<GLOBAL SV-ECHO <>>
+<GLOBAL SV-DISCHARGED <>>
+
+;"The carrier can contradict a reading, never alter the physical foil.
+  Isolation before comparison prevents this intrusion altogether."
+<ROUTINE I-SV-FIFTH ()
+ <DISABLE <INT I-SV-FIFTH>>
+ <COND (<OR ,ISOLATED ,RESOLVED> <RFALSE>)>
+ <SETG SV-ECHO T>
+ <TELL CR "A girl whispers, “Count again.” For an instant you remember a fifth line on the foil, complete with the nick your nail made beside it." CR>
+ <RTRUE>>
+
+<ROUTINE I-SV-DISCHARGE ()
+ <DISABLE <INT I-SV-DISCHARGE>>
+ <SETG SV-DISCHARGED T>
+ <COND (<==? ,HERE ,RELAY ,SERVICE ,RECEPTION>
+        <TELL CR "The spool gives one last dry tick. You hear yourself swallow. For once the sound comes after the movement." CR>)
+       (T <RFALSE>)>>
+
+<SYNTAX LISTEN = V-SV-LISTEN>
+<SYNTAX SMELL = V-SV-SMELL>
+<ROUTINE V-SV-LISTEN ()
+ <COND (<==? ,HERE ,COOLANT> <PERFORM ,V?LISTEN ,PUMP>)
+       (<==? ,HERE ,RELAY> <PERFORM ,V?LISTEN ,BUS>)
+       (<==? ,HERE ,LAB> <PERFORM ,V?LISTEN ,COMPARATOR>)
+       (<==? ,HERE ,CORE> <PERFORM ,V?LISTEN ,COLD-ARCHIVE>)
+       (<==? ,HERE ,LAUNCH> <PERFORM ,V?LISTEN ,BEACON>)
+       (<IN? ,MARA ,HERE> <PERFORM ,V?LISTEN ,MARA>)
+       (<IN? ,IVO ,HERE> <PERFORM ,V?LISTEN ,IVO>)
+       (<NOT ,POWER> <TELL "A relay clicks behind your head. The breaker answers it with a much louder snap." CR>)
+       (,ISOLATED <TELL "Ventilation, a loose screw, your own breath. No one finishes it for you." CR>)
+       (,SV-ECHO <TELL "“Five.” The voice is very sure. The glass in the lab has no ears." CR>)
+       (T <TELL "A note just below speech travels up from the service spine." CR>)>>
+
+<ROUTINE V-SV-SMELL ()
+ <COND (<==? ,HERE ,RELAY> <PERFORM ,V?SMELL ,BUS>)
+       (<==? ,HERE ,CLINIC> <TELL "Soap. Underneath, the salt of dried sweat on the exam bed." CR>)
+       (<==? ,HERE ,RECORDS> <PERFORM ,V?SMELL ,LEDGER>)
+       (<==? ,HERE ,HUB> <PERFORM ,V?SMELL ,COPPER-STRIP>)
+       (,COOLING <TELL "The chilled air has lost its burnt-sugar smell." CR>)
+       (T <TELL "Warm insulation. A burnt-sugar smell rises from the coolant pipes." CR>)>>
+
 <ROUTINE COPPER-STRIP-F ()
 	<COND (<VERB? EXAMINE>
 		<TELL "Your hand finds four worn finger marks in the bare strip.">
@@ -96,7 +138,7 @@
 		      (,PROOF <TELL " Four marks on the rail match the measured breath-load.">)
 		      (T <TELL " Cool air reaches your ankles.">)>
 		<SETG HUB-MILESTONE .STAGE>
-		<TELL " The ladder climbs to the cupola and drops to the spine. The torque shop is west and the galley east. The clinic is north, the cradle south and the thermal lattice northeast." CR>
+		<TELL " The ladder climbs to the cupola and drops to the spine. The torque shop is west and the galley east. The clinic is north and the cradle south." CR>
 		<RTRUE>)>>
 <ROUTINE CLINIC-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -105,7 +147,7 @@
 			<COND (,ISOLATED <TELL " Mara counts at her own wrist.">)
 				(T <TELL " Mara asks whether you've eaten.">)>)
 			(T <TELL " Mara has gone to the launch cupola.">)>
-		<TELL " The laboratory is north and the junction south. Rehearsal berths lie east, and a pressure lock opens west." CR>
+		<TELL " The laboratory is north and the junction south." CR>
 		<RTRUE>)>>
 <ROUTINE LAB-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -126,7 +168,7 @@
 		<COND (,ISOLATED <TELL " It hangs severed now, and the bay is silent.">)
 			(,TERMINATED <TELL " It hums at a lower note against its fitted null spool.">)
 			(T <TELL " It sings a thin note in your teeth.">)>
-		<TELL " The spine is west and the vault north. The return test booth is east." CR> <RTRUE>)>>
+		<TELL " The spine is west and the vault north." CR> <RTRUE>)>>
 <ROUTINE RECEPTION-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "The signal receiver almost fills the Receiver Vault.">
@@ -158,7 +200,7 @@
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Through the glass of the Launch Cupola, stars hang over four seats and a mechanical beacon.">
 		<COND (,EVAC <TELL " Mara counts beside the armed beacon.">)>
-		<TELL " The ladder descends to the junction. A short stair climbs to the manual signal reach." CR>
+		<TELL " The ladder descends to the junction." CR>
 		<RTRUE>)>>
 
 <ROUTINE CORE-NORTH ()
@@ -178,7 +220,8 @@
 		(<VERB? SMELL> <TELL "Antiseptic, sharp and clean. Mara looks after her tools." CR>)
 		(<VERB? EXAMINE> <TELL "Nonconductive ceramic shears. Mara used them for sterile cable work before anyone thought we needed weapons. They cut the incoming bus safely, once it is terminated." CR>)>>
 <ROUTINE SPOOL-F ()
-	<COND (<VERB? LISTEN> <COND (<IN? ,SPOOL ,BUS> <TELL "A low, steady hum as it soaks up the line's stored charge." CR>) (T <TELL "Nothing. A passive spool has nothing in it to make a sound." CR>)>)
+	<COND (<VERB? LISTEN> <COND (,SV-DISCHARGED <TELL "No hum now. The last of the stored charge is gone." CR>)
+                (<IN? ,SPOOL ,BUS> <TELL "A low, steady hum as it soaks up the line's stored charge." CR>) (T <TELL "Nothing. A passive spool has nothing in it to make a sound." CR>)>)
 		(<VERB? RUB> <TELL "Your thumb finds Ivo's scratched initials, and then the smoother patch where the second name was rubbed away." CR>)
 		(<VERB? EXAMINE> <TELL "A passive null spool: no processor, just impedance matched to the incoming bus. ">
 			<COND (<IN? ,SPOOL ,BUS> <TELL "It is locked onto the bus termination. ">)
@@ -213,7 +256,10 @@
 		<COND (<IN? ,STRIP ,RECORDER> <TELL "A witness strip rests on the exposed drum." CR> <THIS-IS-IT ,STRIP>)
 			(T <TELL "The drum is empty." CR>)>)>>
 <ROUTINE STRIP-F ()
-	<COND (<VERB? EXAMINE READ>
+	<COND (<AND ,SV-ECHO <VERB? READ EXAMINE>>
+           <SETG SV-ECHO <>>
+           <TELL "You check each edge against your nail. No nick. Four witness tracks, just as the optical comparator showed." CR>)
+          (<VERB? EXAMINE READ>
 		<COND (,PROOF <TELL "Four human breath loads. No fifth. The strip is the same foil you removed; the laboratory merely made its trace legible. ">
 				<COND (,CONSENT <TELL "Ivo has examined it. His consent is on the record; keep the original reference." CR>)
 					(T <TELL "Ivo needs to see this evidence before committing to evacuation." CR>)>)
@@ -264,6 +310,7 @@
 		(<NOT <AND <HELD? ,STRIP> <ACCESSIBLE? ,STRIP>>> <TELL "Take the physical strip first; a recollection of it is no reference." CR>)
 		(,PROOF <TELL "The trace still resolves to four. Repeating the measurement does not create a fifth body." CR>)
 		(T <SETG PROOF T> <SCORE-UPD 10>
+         <COND (<NOT ,ISOLATED> <ENABLE <QUEUE I-SV-FIFTH 3>>)>
 		<TELL "Four breath loads before reception. Four after. No rupture, no fifth body. The supposed decompression has no matching pressure drop. A reception-time handstamp divides the continuous physical trace; there is no room in it for the accident you all remember." CR CR "The pressure trace stays level through the minute when you remember the accident. Something has taught you to remember it. You remember letting go of her hand, and the guilt does not lessen when the mechanism becomes clear." CR CR "Show the strip to Ivo. Isolate the incoming bus before entering the cold core." CR>)>>
 <ROUTINE BUS-F ()
 	<COND
@@ -284,7 +331,8 @@
 			(<NOT <AND <HELD? ,SHEARS> <ACCESSIBLE? ,SHEARS>>> <TELL "Hold the shears in reach first." CR>)
 			(<NOT ,TERMINATED> <TELL "The unabsorbed discharge would enter through the cut. The bus needs something to absorb the stored energy first. You do not make the cut." CR>)
 			(,ISOLATED <TELL "The bus is already severed. No second cut is needed." CR>)
-			(T <SETG ISOLATED T> <SCORE-UPD 8> <TELL "The ceramic edges meet. A blue fleck runs into the spool and dies. The singing stops in your teeth, then in the receiver vault. For the first time, the next thought does not feel anticipated. Over the intercom Mara asks you to say your own name. You do; there is a pause before she says hers, as though both of you are testing whether silence can belong to you again." CR>)>)>>
+			(T <SETG ISOLATED T> <SCORE-UPD 8>
+             <ENABLE <QUEUE I-SV-DISCHARGE 2>> <TELL "The ceramic edges meet. A blue fleck runs into the spool and dies. The singing stops in your teeth, then in the receiver vault. For the first time, the next thought does not feel anticipated. Over the intercom Mara asks you to say your own name. You do; there is a pause before she says hers, as though both of you are testing whether silence can belong to you again." CR>)>)>>
 <ROUTINE V-FIT ()
 	<COND (<NOT <AND <OR <AND <EQUAL? ,PRSO ,SPOOL> <EQUAL? ,PRSI ,BUS>> <AND <EQUAL? ,PRSO ,BUS> <EQUAL? ,PRSI ,SPOOL>>> <EQUAL? ,HERE ,RELAY>>>
 		<TELL "Only the null spool fits the incoming bus termination socket. That combination cannot terminate the line." CR>)
@@ -514,12 +562,12 @@
 		<TELL "A portrait turns in droplets over a bolted table.">
 		<COND (,CONSENT <TELL " Ivo taps once for each name.">)
 			(T <TELL " Ivo keeps counting to four.">)>
-		<TELL " The junction is west, the archive east. The old root tray is south." CR> <RTRUE>)>>
+		<TELL " The junction is west, the archive east." CR> <RTRUE>)>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
     <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
     <CRLF>
-    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 22> 1>> "." CR>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 19> 1>> "." CR>
     ,SCORE>
 <ROUTINE CRADLE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
@@ -700,4 +748,3 @@
 
 
 <ROUTINE SUGGEST-ACTIONS () <RFALSE>>
-

@@ -279,19 +279,28 @@ function Session:start(game, saved, setup, prepared)
 		end
 	end
 	for _, command in ipairs(saved and saved.commands or {}) do
-		self:submit(command)
+		local submitted, failure = self:submit(command)
+		if not submitted and failure then return false, tostring(failure) end
 	end
 	self.scoreChange = 0
 	return true
 end
 
-function Session:submit(command)
+function Session:submit(command, interruption)
 	command = tostring(command or ""):match("^%s*(.-)%s*$")
 	if command == "" or not self.engine or not self.running then return false end
 	local ok, response = pcall(function() return self.engine:resume(command) end)
-	table.insert(self.history, command)
 	table.insert(self.entries, { kind = "command", text = command })
 	self.openEntry = nil
+	-- A parser refusal is a valid response. A raised exception kills the
+	-- coroutine; don't journal this input or read partially changed state.
+	if not ok then
+		self.running, self.scoreChange = false, 0
+		self.items, self.availableDirections, self.exitList = {}, {}, {}
+		self:appendParagraph(interruption or tostring(response))
+		return false, response
+	end
+	table.insert(self.history, command)
 	local movesBefore, scoreBefore = self.moves, self.score
 	self:refreshEngineState()
 	if type(self.engine.progress) ~= "function" then

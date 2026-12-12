@@ -1,6 +1,6 @@
 <ROOM GATEHOUSE (DESC "Pförtnerhaus") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
-	(LDESC "In der Funkstation ist das Licht ausgefallen. Die Fußbrücke führt nach Norden, das Lager liegt im Westen und der Hof im Osten.")
-	(NORTH TO BRIDGE) (WEST TO STORE) (EAST TO YARD)>
+	(LDESC "Die Fußbrücke führt nach Norden, das Lager liegt im Westen und der Hof im Osten.")
+	(NORTH TO BRIDGE) (WEST TO STORE) (EAST TO YARD) (ACTION GATEHOUSE-F)>
 
 <ROOM STORE (DESC "Werkzeuglager") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
 	(LDESC "Im Regal für die Schleusenteile liegt ein quadratischer Abdruck. Das Pförtnerhaus liegt im Osten. Ein Weg führt an der Mauer entlang nach Norden.")
@@ -39,8 +39,8 @@
 	(UP TO HALL) (DOWN TO PUMP) (SOUTH TO WORKSHOP) (EAST TO CONTROL)>
 
 <ROOM LANDING (DESC "Ablauf") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
-	(LDESC "Du stehst auf einem Absatz über dem Kanal. Die Leiter führt zur Laderampe hinauf. Im Westen liegt der Pumpenraum, im Süden der Kanaleingang. Unter einem Gitter führt ein Schacht nach unten.")
-	(UP TO LOADING) (WEST TO PUMP) (SOUTH TO CULVERT) (DOWN TO SLUICE IF GRILLE IS OPEN ELSE "Das Wartungsgitter versperrt den Schacht.")>
+	(LDESC "Du stehst auf einem Absatz über dem Kanal. Die Leiter führt zur Laderampe hinauf. Im Westen liegt der Pumpenraum, im Süden der Kanaleingang.")
+	(UP TO LOADING) (WEST TO PUMP) (SOUTH TO CULVERT) (ACTION DRAIN-LANDING-F) (DOWN TO SLUICE IF GRILLE IS OPEN ELSE "Das Wartungsgitter versperrt den Schacht.")>
 
 <ROOM CULVERT (DESC "Abflusskanal") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
 	(LDESC "Über dem Wasser bleibt gerade genug Platz, um aufrecht zu gehen. Im Norden liegt der Ablauf. Der Absatz biegt nach Westen zur Schleuse ab.")
@@ -63,7 +63,7 @@
 	(EAST TO RELAY) (NORTH TO STUDIO) (WEST TO STAIR) (DOWN TO VAULT IF VAULT-DRAINED ELSE "Die Stufen zum Kabelkeller stehen unter Wasser.")>
 
 <ROOM STUDIO (DESC "Funkstudio") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
-	(LDESC "Mina hält einen Stift über die Karte des Tals. Im Süden liegt der Schaltraum. Durch die Osttür kommst du in den oberen Flur.")
+	(LDESC "Mina hält einen Stift über die Talkarte. Im Süden liegt der Schaltraum. Durch die Osttür kommst du in den oberen Flur.")
 	(SOUTH TO CONTROL) (EAST TO HALL)>
 
 <ROOM HALL (DESC "Oberer Flur") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
@@ -119,7 +119,7 @@
 
 <OBJECT BOARD (IN MAST) (DESC "Brett")
 	(SYNONYM BRETT BOHLE) (ADJECTIVE LANG LANGE)
-	(FDESC "An der Lücke ist ein Brett mit einem Scharnier befestigt.") (ACTION BOARD-F)>
+	(FLAGS NDESCBIT) (ACTION BOARD-F)>
 
 <OBJECT SIREN (IN STUDIO) (DESC "Sirenenknopf")
 	(SYNONYM SIRENE KNOPF SIRENENKNOPF) (ADJECTIVE SIRENEN)
@@ -142,7 +142,7 @@
 
 <OBJECT LAMP-CELL (IN BATTERY) (DESC "Trockenbatterie")
 	(SYNONYM TROCKENBATTERIE BATTERIE ZELLE) (ADJECTIVE TROCKEN TROCKENE TROCKENEN ERSATZ)
-	(FLAGS TAKEBIT) (FDESC "Neben der Sicherung liegt eine Trockenbatterie als Ersatz.") (ACTION LAMP-CELL-F)>
+	(FLAGS TAKEBIT) (FDESC "In einem Kreidekreis liegt eine Trockenbatterie.") (ACTION LAMP-CELL-F)>
 
 <OBJECT SIGNAL-LAMP (IN STORE) (DESC "Handlampe")
 	(SYNONYM HANDLAMPE LAMPE LEUCHTE TASCHENLAMPE) (ADJECTIVE SIGNAL HAND)
@@ -163,3 +163,7 @@
 <OBJECT HEADSET (IN RELAY) (DESC "Kopfhörer")
 	(SYNONYM KOPFHÖRER KOPFHOERER HÖRER HOERER HEADSET) (ADJECTIVE KONTROLL GEPOLSTERT GEPOLSTERTE GEPOLSTERTEN)
 	(FLAGS TAKEBIT) (FDESC "Neben dem Relais hängt ein gepolsterter Kopfhörer.") (ACTION HEADSET-F)>
+
+<OBJECT VALLEY-MAP (IN STUDIO) (DESC "Talkarte")
+    (SYNONYM TALKARTE LANDKARTE TALSTRASSE SCHOTTERBUCHT KURVE)
+    (FLAGS READBIT NDESCBIT) (ACTION VALLEY-MAP-F)>

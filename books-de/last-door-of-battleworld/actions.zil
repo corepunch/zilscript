@@ -318,7 +318,8 @@
                <COND (<NOT ,BW-MIRROR-SEEN> <SCORE-UPD 1>)>
                <SETG BW-MIRROR-SEEN T> <MSG-MIRROR> <RTRUE>)
               (<VERB? TURN BW-TURN MOVE PUSH USE RPG-POWER>
-               <COND (,BW-MIRROR-SEEN <SETG BW-ALIGNED T> <SCORE-UPD 3> <MSG-MIRROR-SET>)
+               <COND (,BW-ALIGNED <MSG-MIRROR-SET>)
+                     (,BW-MIRROR-SEEN <SETG BW-ALIGNED T> <SCORE-UPD 3> <MSG-MIRROR-SET>)
                      (T <MSG-MIRROR-CLUE>)> <RTRUE>)
               (<VERB? TAKE LISTEN> <MSG-MIRROR-CLUE> <RTRUE>)>)>>
 
@@ -543,8 +544,8 @@
 <ROUTINE BWX-FAMILY-F ()
  <COND (<VERB? READ EXAMINE>
         <COND (,BW-PASSENGERS-READ
-               <SETG BW-FAMILIES-MATCHED T>
-               <SCORE-UPD 3>
+               <COND (<NOT ,BW-FAMILIES-MATCHED>
+                      <SETG BW-FAMILIES-MATCHED T> <SCORE-UPD 3>)>
                <TELL "Du ordnest die Familien den Namen auf der Fahrgasttafel zu. Ren hat einen Kreis um sich und ihren Großvater gezeichnet. Du lässt ihre Namen zusammen für " THE ,BWX-MUSTER-ROLL ,PERIOD>)
               (T <TELL "Die Familientafel hat Lücken neben mehreren Namen. Die Fahrgasttafel im Versandhof sagt dir, wer vom Rettungsboot gekommen ist." CR>)>)>>
 

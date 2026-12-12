@@ -7,6 +7,8 @@
 <SYNTAX PRESS OBJECT = V-PUSH>
 <SYNTAX PLAY OBJECT = V-MUSEUM-PLAY>
 <SYNTAX SHOW OBJECT (HELD HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) OBJECT (HELD HAVE) = V-MS-ZEIGEN>
+<ROUTINE V-MS-ZEIGEN () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
 <SYNTAX LISTEN = V-MUSEUM-LISTEN>
 <SYNTAX HINT = V-HINTS>
 <SYNONYM HINT HINTS HELP TIPP HILFE>
@@ -56,6 +58,9 @@
 
 <GLOBAL LENS-READ <>>
 <GLOBAL SIGNAL-HEARD <>>
+<GLOBAL MS-AUDITION-CREDIT <>>
+<GLOBAL MS-BENCH-PENDING <>>
+<GLOBAL MS-BENCH-STAYED <>>
 <GLOBAL MUSEUM-END 0>
 <GLOBAL MS-MIRA-BENCH <>>
 
@@ -64,7 +69,7 @@
 
 <ROUTINE MUSEUM-PLAQUE-F ()
  <COND (<VERB? EXAMINE READ>
-  <TELL "Auf der Tafel steht in erhabenen Buchstaben die einzige Regel des Museums: HIER WURDE NIE ETWAS GESENDET. LASST ES BITTE RUHEN. Darunter klebt ein Zettel in der Handschrift des Hausmeisters: »Die Holzspule bei der unzustellbaren Post ist als leer eingetragen. Aber jemand hat sie vierzig Jahre lang jeden Tag in die Hand genommen. Bitte sieh nach, bevor wir das Relais abschalten.»" CR>)
+  <TELL "Auf der Tafel steht in erhabenen Buchstaben die einzige Regel des Museums: HIER WURDE NIE ETWAS GESENDET. LASST ES BITTE RUHEN. Darunter klebt ein Zettel in der Handschrift des Hausmeisters: »Die Holzspule bei der unzustellbaren Post ist als leer eingetragen. Aber jemand hat sie vierzig Jahre lang jeden Tag in die Hand genommen. Bitte sieh nach, bevor wir das Relais abschalten.«" CR>)
        (<VERB? RUB>
   <TELL "Von den vielen Fingern sind die erhabenen Buchstaben fast flach. Das Klebeband des Hausmeisters ist frisch und klebt noch ein wenig." CR>)
        (<VERB? TAKE MOVE>
@@ -87,7 +92,7 @@
   <TELL "Die Vitrinen sind verschlossen. Die leere wartet auf eine Entscheidung. Die triffst du heute in der Signalkabine." CR>)
        (<EQUAL? ,PRSI ,GLASS-CASES> <RFALSE>)
        (<VERB? EXAMINE LOOK-INSIDE SEARCH>
-  <TELL "In jeder Vitrine liegt eine ungesendete Nachricht mit einer kleinen Karte. Eine Wachswalze: eine zweimal aufgenommene Entschuldigung. Ein Telefonband: ein nie abgespielter Heiratsantrag. In Bodennähe ein Dutzend Aufnahmen, die alle mit »Schon gut» beginnen. Eine Vitrine ist leer. Auf ihrer Karte steht nur LEER. Von dort stammt die Holzspule." CR>)
+  <TELL "In jeder Vitrine liegt eine ungesendete Nachricht mit einer kleinen Karte. Eine Wachswalze: eine zweimal aufgenommene Entschuldigung. Ein Telefonband: ein nie abgespielter Heiratsantrag. In Bodennähe ein Dutzend Aufnahmen, die alle mit »Schon gut« beginnen. Eine Vitrine ist leer. Auf ihrer Karte steht nur LEER. Von dort stammt die Holzspule." CR>)
        (<VERB? OPEN>
   <TELL "Die Vitrinen sind verschlossen. Die Schlüssel hat der Hausmeister mit nach Hause genommen. Draußen ist nur die Spule, die du prüfen sollst." CR>)
        (<VERB? RUB>
@@ -188,8 +193,23 @@
        (<VERB? SHAKE>
   <TELL "Du schüttelst sie behutsam. Das Band bleibt straff auf der Spule. Es wurde sorgfältig aufgewickelt." CR>)>>
 
+<ROUTINE I-MS-BENCH-SETTLES ()
+ <DISABLE <INT I-MS-BENCH-SETTLES>>
+ <SETG MS-BENCH-PENDING <>>
+ <COND (<OR ,MS-BENCH-STAYED <NOT <EQUAL? ,HERE ,QUIET-HALL>>> <RFALSE>)>
+ <SETG MS-BENCH-STAYED T> <SCORE-UPD 5>
+ <TELL CR "Unter dem Museum fährt ein Zug vorbei. Ein loses Brett klopft zweimal gegen deine Handfläche. Die andere Mulde klopft zurück. Diesmal bleibst du sitzen, bis der ganze Zug vorbei ist." CR> <RTRUE>>
+
+<ROUTINE MS-LISTEN-AGAIN ()
+ <COND (,MS-BENCH-STAYED
+        <TELL "Die beiden Mulden sitzen im selben Brett. Tippst du auf die eine, summt die andere mit." CR> <RTRUE>)
+       (,MS-BENCH-PENDING
+        <TELL "Unter dem Boden kommt etwas näher. Du hältst die Hände still." CR> <RTRUE>)
+       (T <RFALSE>)>>
+
 <ROUTINE HALL-BENCH-F ()
- <COND (<VERB? EXAMINE>
+ <COND (<AND <VERB? LISTEN> <MS-LISTEN-AGAIN>> <RTRUE>)
+       (<VERB? EXAMINE>
   <TELL "Eine schlichte Holzbank. In der Sitzfläche sind zwei flache Mulden dicht beieinander. Hier haben wohl Menschen zu zweit gesessen, Schulter an Schulter, ohne zu sprechen." CR>)
        (<VERB? RUB>
   <TELL "Das Holz ist glatt und noch ein wenig warm. Jemand könnte eben erst aufgestanden sein." CR>)
@@ -198,7 +218,12 @@
        (<VERB? CLIMB-ON CLIMB-FOO MUSEUM-SIT>
   <TELL "Du setzt dich in eine der beiden Mulden. Die andere bleibt neben dir leer. Die Stille legt sich über beide. ">
         <COND (,MS-MIRA-BENCH
+               <COND (<NOT <OR ,MS-BENCH-STAYED ,MS-BENCH-PENDING>>
+                      <SETG MS-BENCH-PENDING T>
+                      <ENABLE <QUEUE I-MS-BENCH-SETTLES 3>>)>
                <TELL "Du legst die Hände flach aufs Holz, wie Mira es beschrieben hat. Erst da merkst du, dass du gerade aufstehen wolltest. Du bleibst ein wenig länger sitzen." CR>)
+              (,MS-AUDITION-CREDIT
+               <TELL "Hier läuft kein Band. Trotzdem zählst du in Gedanken bis sechzig." CR>)
               (T <TELL "Nach einer Weile stehst du auf. Die Spule wartet noch darauf, dass du sie prüfst." CR>)>)
        (<VERB? LOOK-UNDER>
   <TELL "Unter der Bank ist der Teppich kaum abgenutzt. Wer hier saß, hat die Füße ganz ruhig gehalten." CR>)
@@ -214,7 +239,10 @@
   <TELL "Der Plan ist gerahmt und an die Wand geschraubt. Er gehört zum Gebäude." CR>)>>
 
 <ROUTINE READING-BASIN-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+ <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,READING-BASIN>
+             <NOT <EQUAL? ,PRSO ,MESSAGE-SPOOL>>>
+        <TELL "Auf die Spindel passt nur eine Spule. Du hältst das Prüfkabel vom Tonkopf fern." CR> <RTRUE>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE>
   <COND (<IN? ,MESSAGE-SPOOL ,READING-BASIN>
          <TELL "Die Holzspule dreht sich langsam in der Mulde. Drück die Abhörtaste. Was du dann hörst, bleibt hier in der Kabine." CR>)
         (T <TELL "Eine flache Schale aus schwarzem Glas für eine Spule beim Abspielen. Sie ist leer. Leg die Holzspule hinein." CR>)>)
@@ -236,11 +264,12 @@
         <COND (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
                <TELL "Der Lautsprecher klickt einmal und verstummt. Die Abspielmulde ist leer." CR>)
               (<NOT ,LENS-READ>
-               <TELL "Eine Frauenstimme sagt: »Ich bin da.» Nach einer langen Stille läuft das Band aus. Die Zielanzeige blinkt. ÖFFENTLICH ODER PRIVAT? Das erkennst du noch nicht. Die Relaiswarte müssen ihre Spulen irgendwie gekennzeichnet haben. Kipp die Prüflupe bei der unzustellbaren Post zum Licht. Vielleicht zeigt sie mehr." CR>)
+               <TELL "Eine Frauenstimme sagt: »Ich bin da.« Nach einer langen Stille läuft das Band aus. Die Zielanzeige blinkt. ÖFFENTLICH ODER PRIVAT? Das erkennst du noch nicht. Die Relaiswarte müssen ihre Spulen irgendwie gekennzeichnet haben. Kipp die Prüflupe bei der unzustellbaren Post zum Licht. Vielleicht zeigt sie mehr." CR>)
               (,SIGNAL-HEARD
-               <TELL "Die Frau sagt: »Ich bin da.» Diesmal hörst du, wie viel in der Minute steckt, die auf ihre Worte folgt." CR>)
-              (T <SETG SIGNAL-HEARD T> <SCORE-UPD 5>
-                 <TELL "Eine Frauenstimme sagt: »Ich bin da.» Eine ganze Minute lang hörst du nur ihren langsamen, gleichmäßigen Atem, als warte sie auf eine Antwort. Die Zielanzeige ordnet die drei Kerben einem Eintrag im privaten Rücksenderegister zu. Die Frau sprach zu einer Person, die wohl auf sie gewartet hatte. Unter der Mulde leuchten beide Sendetasten auf. Mit der einen kannst du privat antworten, ohne zu wissen, ob noch jemand wartet. Mit der anderen lässt du den Saal an der Stille teilhaben. Die Stimme bleibt in der Kabine." CR>)>)
+               <TELL "Die Frau sagt: »Ich bin da.« Diesmal hörst du, wie viel in der Minute steckt, die auf ihre Worte folgt." CR>)
+              (T <SETG SIGNAL-HEARD T>
+                 <COND (<NOT ,MS-AUDITION-CREDIT> <SETG MS-AUDITION-CREDIT T> <SCORE-UPD 5>)>
+                 <TELL "Eine Frauenstimme sagt: »Ich bin da.« Eine ganze Minute lang hörst du nur ihren langsamen, gleichmäßigen Atem, als warte sie auf eine Antwort. Die Zielanzeige ordnet die drei Kerben einem Eintrag im privaten Rücksenderegister zu. Die Frau sprach zu einer Person, die wohl auf sie gewartet hatte. Unter der Mulde leuchten beide Sendetasten auf. Mit der einen kannst du privat antworten, ohne zu wissen, ob noch jemand wartet. Mit der anderen lässt du den Saal an der Stille teilhaben. Die Stimme bleibt in der Kabine." CR>)>)
        (<VERB? MUSEUM-PLAY>
         <PERFORM ,V?PUSH ,AUDITION-STUD> <RTRUE>)
        (<VERB? LISTEN>
@@ -274,7 +303,7 @@
         <COND (<ROUTING-READY>
           <SETG MUSEUM-END 1> <SCORE-UPD 12>
           <MS-DISTRICT-CODA>
-          <TELL "Du tippst »Niemand musste warten» ins Rücksenderegister und drückst die Taste. Die Anzeige lässt sich unerträglich lange Zeit. Dann erscheint EMPFANGEN und darunter eine Zeile, die jemand mit der Hand getippt haben muss: ICH HABE DAS LICHT TROTZDEM ANGELASSEN." CR CR "ENDE – PRIVATE ANTWORT" CR>
+          <TELL "Du tippst »Niemand musste warten« ins Rücksenderegister und drückst die Taste. Die Anzeige lässt sich unerträglich lange Zeit. Dann erscheint EMPFANGEN und darunter eine Zeile, die jemand mit der Hand getippt haben muss: ICH HABE DAS LICHT TROTZDEM ANGELASSEN." CR CR "ENDE – PRIVATE ANTWORT" CR>
           <FINISH>)>
         <RTRUE>)
        (<VERB? LISTEN>
@@ -290,7 +319,7 @@
         <COND (<ROUTING-READY>
           <SETG MUSEUM-END 2> <SCORE-UPD 12>
           <MS-DISTRICT-CODA>
-          <TELL "Du drückst die Taste und sendest die Minute ohne die Stimme. Unter der Kuppel geben alle Lautsprecher Stille wieder. Du erwartest Beschwerden darüber, was schiefgelaufen ist. Stattdessen sendet die Nachtzentrale eine kurze Nachricht: »Bitte noch nicht zurücksetzen. Jemand hört noch zu.»" CR CR "ENDE – EINE MINUTE FÜR DIE LEBENDEN" CR>
+          <TELL "Du drückst die Taste und sendest die Minute ohne die Stimme. Unter der Kuppel geben alle Lautsprecher Stille wieder. Du erwartest Beschwerden darüber, was schiefgelaufen ist. Stattdessen sendet die Nachtzentrale eine kurze Nachricht: »Bitte noch nicht zurücksetzen. Jemand hört noch zu.«" CR CR "ENDE – EINE MINUTE FÜR DIE LEBENDEN" CR>
           <FINISH>)>
         <RTRUE>)
        (<VERB? LISTEN>
@@ -302,7 +331,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,ADMISSIONS> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Das Museum schließt für immer. Im Morgengrauen verstummt das Relais. »Du musst nicht alles zum Sprechen bringen», hat der Hausmeister gesagt." CR CR>
+ <TELL "Das Museum schließt für immer. Im Morgengrauen verstummt das Relais. »Du musst nicht alles zum Sprechen bringen«, hat der Hausmeister gesagt." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -310,7 +339,7 @@
     <TELL "Punkte: " N ,SCORE " von " N ,SCORE-MAX " in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " Zug.">) (T <TELL " Zügen.">)>
     <CRLF>
-    <TELL "Rang: " <GET ,RANKINGS <+ </ ,SCORE 15> 1>> "." CR>
+    <TELL "Rang: " <GET ,RANKINGS <+ </ ,SCORE 10> 1>> "." CR>
     ,SCORE>
 
 <ROUTINE V-TILT-LENS ()
@@ -325,7 +354,8 @@
 <ROUTINE V-MUSEUM-LISTEN ()
  <COND (<EQUAL? ,HERE ,ADMISSIONS> <PERFORM ,V?LISTEN ,LOBBY>)
        (<EQUAL? ,HERE ,DEAD-LETTERS> <PERFORM ,V?LISTEN ,GALLERY>)
-       (<EQUAL? ,HERE ,QUIET-HALL> <PERFORM ,V?LISTEN ,QUIET-ROOM>)
+       (<EQUAL? ,HERE ,QUIET-HALL>
+        <COND (<NOT <MS-LISTEN-AGAIN>> <PERFORM ,V?LISTEN ,QUIET-ROOM>)>)
        (<NOT <EQUAL? ,HERE ,SIGNAL-BOOTH>> <MS-DISTRICT-LISTEN>)
        (T <PERFORM ,V?LISTEN ,READING-BASIN>)>
  <RTRUE>>
@@ -343,6 +373,8 @@
 <GLOBAL MS-RETURN-LOOP <>>
 
 <ROUTINE MS-DISTRICT-CODA ()
+ <COND (,MS-BENCH-STAYED
+        <TELL "Du legst die freie Hand flach aufs Pult. Durch das Holz dringt dasselbe leise Klopfen." CR>)>
  <COND (<OR ,MS-RETURN-DONE ,MS-DOME-DONE>
         <TELL "In der Kabine wirken die Lücken zwischen den Tönen nicht mehr ganz so leer." CR>
         <COND (,MS-RETURN-DONE <TELL "Du weißt jetzt, wie eine Antwort anders sein kann, ohne das Erste auszulöschen." CR>)>
@@ -355,12 +387,12 @@
 
 <ROUTINE MS-LEAD-LOCKER-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL "Ein Übungsblei liegt in einer flachen Vertiefung. Seine Schutzhülle wurde mit einem Papieretikett repariert.">)
+        <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL "Ein Prüfkabel liegt in einer flachen Vertiefung. Seine Schutzhülle wurde mit einem Papieretikett repariert.">)
               (T <TELL "Die Vertiefung ist leer bis auf den Umriss zweier Steckverbinder.">)>
         <TELL " Im Norden der Registervorplatz. Im Osten die Kreisbucht. Im Süden der Tonfalz." CR>)>>
 
 <ROUTINE MS-PRACTICE-LEAD-F ()
- <COND (<VERB? EXAMINE> <TELL "Das Übungsblei hat ein flaches und ein rundes Ende; das runde gehört zur Prüfschaltung. Du könntest es mitnehmen, ohne einen Datensatz preiszugeben." CR>)
+ <COND (<VERB? EXAMINE> <TELL "Das Prüfkabel hat ein flaches und ein rundes Ende; das runde gehört zur Prüfschaltung. Du könntest es mitnehmen, ohne einen Datensatz preiszugeben." CR>)
        (<VERB? RUB> <TELL "Die Reparatur ist an der Naht warm. Das flache Ende ist zu breit, um aus Versehen in die öffentliche Fassung gedrückt zu werden." CR>)
        (<VERB? DROP>
         <COND (<EQUAL? ,HERE ,MS-LEAD-LOCKER> <FSET ,MS-PRACTICE-LEAD ,NDESCBIT>)
@@ -368,13 +400,13 @@
         <RFALSE>)>>
 
 <ROUTINE MS-RETURN-SOCKET-F ()
- <COND (<VERB? EXAMINE> <TELL "Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, das Übungsblei einzusetzen, keine Aufnahme." CR>)
+ <COND (<VERB? EXAMINE> <TELL "Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, das Prüfkabel einzusetzen, keine Aufnahme." CR>)
        (<AND <VERB? PUT> <EQUAL? ,PRSI ,MS-RETURN-SOCKET>>
-        <COND (<NOT <EQUAL? ,PRSO ,MS-PRACTICE-LEAD>> <TELL "Die Rücksendefassung nimmt das Übungsblei auf, keine Aufnahme oder einen anderen persönlichen Gegenstand." CR>)
+        <COND (<NOT <EQUAL? ,PRSO ,MS-PRACTICE-LEAD>> <TELL "Die Rücklaufbuchse nimmt das Prüfkabel auf, keine Aufnahme oder einen anderen persönlichen Gegenstand." CR>)
               (,MS-RETURN-LOOP <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du nimmst das Blei wieder mit; die abgeschirmte Schleife bleibt gespannt." CR>)
               (T <SETG MS-RETURN-LOOP T> <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du nimmst das Blei wieder mit; die abgeschirmte Schleife bleibt gespannt." CR>)>)
        (<VERB? LISTEN> <TELL "Du hörst einen Mitnehmer, der einen Kontakt schließt und den anderen offen lässt. Mit dem eingesteckten Stecker sendet der andere Kontakt einen Prüfton an sich selbst zurück." CR>)
-       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-RETURN-SOCKET>> <TELL "Du lässt die Rücksendefassung an ihrem Platz. Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, das Übungsblei einzusetzen, keine Aufnahme." CR>)>>
+       (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-RETURN-SOCKET>> <TELL "Du lässt die Rücklaufbuchse an ihrem Platz. Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, das Prüfkabel einzusetzen, keine Aufnahme." CR>)>>
 
 <ROUTINE MS-VERIFICATION-BELL-F ()
  <COND (<VERB? EXAMINE> <TELL "Statt eines Klöppels hält ein Magnetstift einen schmalen Spalt über seiner Innenkante offen." CR>)
@@ -428,24 +460,24 @@
        (<EQUAL? ,HERE ,MS-REGISTER-LANDING>
         <CHOICE "museum.annex.1.1.inspect" "Registraturgestell untersuchen" "untersuche Registraturgestell" ,CHOICE-INVESTIGATE 76>
         <CHOICE "museum.annex.1.1.try" "Registraturgestell durchsuchen" "durchsuche Registraturgestell" ,CHOICE-INTERACT 73>
-        <CHOICE "museum.annex.1.1.south" "Nach Süden zum Bleischrank" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.1.1.south" "Nach Süden zum Kabelschrank" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.1.down" "Nach unten zur Kassenhalle" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-LEAD-LOCKER>
-        <COND (<OR <HELD? ,MS-PRACTICE-LEAD> <IN? ,MS-PRACTICE-LEAD ,HERE>> <CHOICE "museum.annex.1.6.inspect" "Übungsblei untersuchen" "untersuche Übungsblei" ,CHOICE-INVESTIGATE 76> <CHOICE "museum.annex.1.6.try" "Übungsblei abreiben" "reibe Übungsblei" ,CHOICE-INTERACT 73> <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <CHOICE "museum.annex.1.6.take" "Übungsblei mitnehmen" "nimm Übungsblei" ,CHOICE-PROGRESS 96>)>)>
+        <COND (<OR <HELD? ,MS-PRACTICE-LEAD> <IN? ,MS-PRACTICE-LEAD ,HERE>> <CHOICE "museum.annex.1.6.inspect" "Prüfkabel untersuchen" "untersuche Prüfkabel" ,CHOICE-INVESTIGATE 76> <CHOICE "museum.annex.1.6.try" "Prüfkabel abreiben" "reibe Prüfkabel" ,CHOICE-INTERACT 73> <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <CHOICE "museum.annex.1.6.take" "Prüfkabel mitnehmen" "nimm Prüfkabel" ,CHOICE-PROGRESS 96>)>)>
         <CHOICE "museum.annex.1.6.north" "Nach Norden zum Registervorplatz" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.6.east" "Nach Osten zur Kreisbucht" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.6.south" "Nach Süden zum Tonfalz" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-CIRCUIT-BAY>
-        <CHOICE "museum.annex.1.7.inspect" "Rücksendefassung untersuchen" "untersuche Rücksendefassung" ,CHOICE-INVESTIGATE 76>
-        <CHOICE "museum.annex.1.7.try" "Rücksendefassung abhören" "höre Rücksendefassung" ,CHOICE-INTERACT 73>
-        <COND (<AND <HELD? ,MS-PRACTICE-LEAD> <NOT ,MS-RETURN-LOOP>> <CHOICE "museum.annex.1.7.return-loop" "Übungsblei in Rücklaufbuchse stecken" "stecke Übungsblei in Rücklaufbuchse" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.1.7.west" "Nach Westen zum Bleischrank" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.1.7.inspect" "Rücklaufbuchse untersuchen" "untersuche Rücklaufbuchse" ,CHOICE-INVESTIGATE 76>
+        <CHOICE "museum.annex.1.7.try" "Rücklaufbuchse abhören" "höre Rücklaufbuchse" ,CHOICE-INTERACT 73>
+        <COND (<AND <HELD? ,MS-PRACTICE-LEAD> <NOT ,MS-RETURN-LOOP>> <CHOICE "museum.annex.1.7.return-loop" "Prüfkabel in Rücklaufbuchse stecken" "stecke Prüfkabel in Rücklaufbuchse" ,CHOICE-PROGRESS 94>)>
+        <CHOICE "museum.annex.1.7.west" "Nach Westen zum Kabelschrank" "westen" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.7.south" "Nach Süden zum Sachbearbeiterbalkon" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-TONE-FOLD>
         <CHOICE "museum.annex.1.10.inspect" "Prüfglocke untersuchen" "untersuche Prüfglocke" ,CHOICE-INVESTIGATE 76>
         <CHOICE "museum.annex.1.10.try" "Prüfglocke abhören" "höre Prüfglocke" ,CHOICE-INTERACT 73>
         <COND (<AND ,MS-RETURN-LOOP <NOT ,MS-RETURN-DONE>> <CHOICE "museum.annex.1.10.return-done" "An Prüfglocke klopfen" "klopfe Prüfglocke" ,CHOICE-PROGRESS 94>)>
-        <CHOICE "museum.annex.1.10.north" "Nach Norden zum Bleischrank" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
+        <CHOICE "museum.annex.1.10.north" "Nach Norden zum Kabelschrank" "norden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">
         <CHOICE "museum.annex.1.10.east" "Nach Osten zum Sachbearbeiterbalkon" "osten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,MS-CLERKS-BALCONY>
         <CHOICE "museum.annex.1.11.inspect" "Leerabdrucker untersuchen" "untersuche Leerabdrucker" ,CHOICE-INVESTIGATE 76>
@@ -486,6 +518,12 @@
 ;"Reader actions."
 
 <ROUTINE SUGGEST-ACTIONS ()
+ <COND (<EQUAL? ,HERE ,MS-RECEIVING-TABLE>
+        <CHOICE "museum.mira" "Mira bei der Arbeit zusehen" "untersuche Mira" ,CHOICE-INVESTIGATE 78>
+        <COND (<HELD? ,MESSAGE-SPOOL>
+               <CHOICE "museum.mira.fold" "Mira die gefaltete Bandspitze zeigen" "zeige Mira die Holzspule" ,CHOICE-INTERACT 89>)>)
+       (<AND <EQUAL? ,HERE ,QUIET-HALL> ,MS-BENCH-PENDING>
+        <CHOICE "museum.bench.listen" "Die Hände stillhalten und lauschen" "höre die Bank" ,CHOICE-INTERACT 97>)>
  <MS-DISTRICT-CHOICES>
  <COND (<IN? ,MESSAGE-SPOOL ,HERE>
   <CHOICE "museum.take-spool" "Die markierte Spule nehmen" "nimm holzspule" ,CHOICE-PROGRESS 95>)>

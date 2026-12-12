@@ -93,7 +93,7 @@
            "RING BELL or PULL BRAKE on the gallery.">)>>
 
 <ROUTINE CAUSEWAY-F (RARG)
- <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY>> <MOVE ,EKIT ,CAUSEWAY> <RFALSE>)
+ <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY>> <MOVE ,EKIT ,CAUSEWAY> <MOVE ,EBAG ,CAUSEWAY> <RFALSE>)
   (<EQUAL? .RARG ,M-LOOK> <TELL "The sea sucks at both sides of the causeway.">
  <COND (,LENS-READY <TELL " Only your own boots answer the stones.">)
        (T <TELL " Kit walks a pace behind you.">)>
@@ -101,13 +101,15 @@
 
 <ROUTINE HALL-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY> <NOT <IN? ,EKIT ,HALL>>>
-        <MOVE ,EKIT ,HALL>
+        <MOVE ,EKIT ,HALL> <MOVE ,EBAG ,HALL>
         <TELL "Kit sets his bag beside the bench." CR>
         <RFALSE>)
   (<EQUAL? .RARG ,M-LOOK> <TELL "Rain pools on the waiting bench.">
- <COND (<IN? ,EKIT ,HALL> <TELL " Kit stands by his bag, watching rainwater creep closer.">)
+ <COND (<AND <IN? ,EKIT ,HERE> <FSET? ,EBENCH ,TOUCHBIT>>
+        <TELL " Kit sits at the far end, his bag beside him.">)
+       (<IN? ,EKIT ,HALL> <TELL " Kit stands by his bag, watching rainwater creep closer.">)
        (T <TELL " Kit's bag is gone. The bench is dry where it sat.">)>
- <TELL " A boot scrapes on the stairs north. The kitchen is west, tally office east, and causeway south." " A model boat marks the alcove northeast." CR>)>>
+ <TELL " Stairs north. Kitchen west, office east, causeway south. A model boat gleams northeast; a nameplate catches the light northwest." CR>)>>
 
 <ROUTINE KITCHEN-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Moonlight crosses the cold iron range. A child's mug sits on the dusty shelf. The waiting hall is east." CR>)>>
@@ -136,7 +138,11 @@
 <ROUTINE EBENCH-F ()
  <COND
   (<VERB? EXAMINE> <TELL "A long wooden bench, worn shiny at both ends. Nobody sat in the middle unless a whole family was waiting for the boat." CR>)
-  (<VERB? CLIMB-ON CLIMB-FOO> <TELL "You sit at one end. After a moment you notice you have left room at the other end, the way you always did." CR>)
+  (<VERB? CLIMB-ON CLIMB-FOO> <TELL "You sit at one end. After a moment you notice you have left room at the other end, the way you always did." CR>
+   <COND (<AND ,EBB-KNOCK-ANSWERED <NOT <FSET? ,EBENCH ,TOUCHBIT>> <IN? ,EKIT ,HALL>>
+          <FSET ,EBENCH ,TOUCHBIT> <SCORE-UPD 5>
+          <TELL "You pat the wood. Kit sits. The bench creaks once beneath you, and not at all beneath him." CR>)>
+   <RTRUE>)
   (<VERB? RUB> <TELL "The wood is damp all along, except for one dry patch where Kit's bag was set down." CR>)
   (<VERB? LOOK-UNDER> <TELL "Dust, a dead moth, and a child's chalk mark showing how far the tide once came in." CR>)
   (<VERB? SMELL> <TELL "Wet wood and tar, the smell of every winter you spent waiting here." CR>)
@@ -171,6 +177,20 @@
   (<VERB? TAKE PUSH MOVE> <TELL "You put a hand out to steer him, and somehow he is already a step to one side." CR>)
   (<VERB? ATTACK KICK> <TELL "You haven't hit your brother since you were twelve, and you're not starting tonight." CR>)>>
 
+;"Kit keeps the other half of a childhood signal. He answers from the
+hall, never from the gallery or an empty room."
+<GLOBAL EBB-KNOCK-PENDING <>>
+<GLOBAL EBB-KNOCK-ANSWERED <>>
+<ROUTINE I-EBB-KITCHEN-WALL ()
+ <SETG EBB-KNOCK-PENDING <>>
+ <COND (<NOT <IN? ,EKIT ,HALL>> <RFALSE>)>
+ <SETG EBB-KNOCK-ANSWERED T> <SCORE-UPD 5>
+ <COND (<EQUAL? ,HERE ,KITCHEN>
+        <TELL "Two quick knocks come back through the wall. A pause. One more. Your fingers remember before you do: the signal for saving a seat." CR>)
+       (<EQUAL? ,HERE ,HALL>
+        <TELL "Kit taps twice on the kitchen wall, waits, then taps once more. He used to do that when he wanted you to save him a seat." CR>)
+       (T <RFALSE>)>>
+
 <ROUTINE EMUG-F ()
  <COND
   (<VERB? EXAMINE SEARCH READ LOOK-UNDER> <COND (<NOT ,MUG-SEEN> <SCORE-UPD 3>)> <SETG MUG-SEEN T> <TELL "The white glaze is clean around the lip and chipped where Kit always knocked his teeth on it. Someone has scraped his initials off the side. But under the handle, where no one else would think to look, he scratched them in again himself: K. R." CR>)
@@ -178,7 +198,11 @@
   (<VERB? SMELL> <TELL "Faintly, impossibly, of warm cocoa." CR>)
   (<VERB? RUB> <TELL "The lip is smooth and slightly warm, as if it has only just been put down." CR>)
   (<VERB? LOOK-INSIDE> <TELL "It is empty, dry and clean. No dust has settled in it in nine winters." CR>)
-  (<VERB? KNOCK> <TELL "You tap the glaze. Two notes answer: one from the mug, and a fainter one from the wall behind the ledge." CR>)
+  (<VERB? KNOCK> <TELL "You tap the glaze. Two notes answer: one from the mug, and a fainter one from the wall behind the ledge." CR>
+   <COND (<AND <IN? ,EKIT ,HALL> <NOT ,EBB-KNOCK-PENDING> <NOT ,EBB-KNOCK-ANSWERED>>
+          <SETG EBB-KNOCK-PENDING T>
+          <ENABLE <QUEUE I-EBB-KITCHEN-WALL 2>>)>
+   <RTRUE>)
   (<VERB? DRINK DRINK-FROM> <TELL "There is nothing in it, and it isn't yours." CR>)>>
 
 <ROUTINE ERANGE-F ()
@@ -306,8 +330,8 @@
 
 <ROUTINE EBAG-F ()
  <COND
-  (<VERB? EXAMINE> <TELL "Kit's old canvas kit bag, the one he took on the ferry. It is soaked dark, though it has been under a roof since you arrived." CR>)
-  (<VERB? OPEN SEARCH LOOK-INSIDE TAKE MOVE> <COND (<IN? ,EKIT ,HALL> <TELL "Kit puts his hand flat on the bag before you can touch it. “Not yet,” he says." CR>)
+  (<VERB? EXAMINE> <TELL "Kit's old canvas kit bag, the one he took on the ferry. The canvas is so wet the red stitching looks black." CR>)
+  (<VERB? OPEN SEARCH LOOK-INSIDE TAKE MOVE> <COND (<IN? ,EKIT ,HERE> <TELL "Kit puts his hand flat on the bag before you can touch it. “Not yet,” he says." CR>)
     (T <TELL "You glance toward the door, half expecting Kit to stop you. He doesn't, and still you leave the bag alone. It is his to open." CR>)>)
   (<VERB? SMELL> <TELL "Wet canvas and seawater." CR>)
   (<VERB? LISTEN> <TELL "Water drips from the strap, but you never hear it hit the floor." CR>)>>
@@ -365,7 +389,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "The mark was cut right where shore witnesses could see a child pressing both hands to the rail." CR>)
   (<VERB? RUB>
    <COND (,EBB-WITNESS-1-USED <TELL "The cut is old, even with the surface wet." CR>)
-         (T <SETG EBB-WITNESS-1-USED T> <TELL "There is salt inside the mark, not fresh wood. Kit stood here in a storm long before he was tall enough to ring the bell." CR>)>)
+         (T <SETG EBB-WITNESS-1-USED T> <SCORE-UPD 5> <TELL "There is salt inside the mark, not fresh wood. Kit stood here in a storm long before he was tall enough to ring the bell." CR>)>)
   (T <RFALSE>)>>
 
 <ROUTINE EBB-WITNESS-1-LOOK (RARG)
@@ -381,17 +405,20 @@
   (T <RFALSE>)>>
 
 <ROUTINE EBB-KEEP-9-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The enameled nameplate catches a rectangle of grey light just past the edge of the desk." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The enameled nameplate catches a rectangle of grey light just past the edge of the desk. The waiting hall is southeast." CR>
   <RTRUE>)>>
 
 <ROUTINE EBB-ANNEX-HINT ()
  <RFALSE>>
 
 <ROUTINE EBB-RETURN-DETAIL ()
+ <COND (<FSET? ,EBENCH ,TOUCHBIT>
+        <TELL "For once you know exactly where he sat." CR>)>
  <RFALSE>>
 
 <ROUTINE EBB-DRIFT-CODA ()
- <RFALSE>>
+ <COND (<AND ,EBB-WITNESS-1-USED ,EBB-KEEP-9-USED>
+        <TELL "The nick in the rail is the height of his hand at seven. The name beside yours at the desk is in his grown-up writing. Both belong to him." CR>)>>
 
 ;"Reader-facing suggestions for open routes."
 <ROUTINE SUGGEST-ACTIONS ()
@@ -460,7 +487,7 @@
         <COND (,EBB-SIGHT-SHARED
                <TELL "Kit hands the card back, taking care not to fold it on the old crease." CR>)
               (<AND ,EBB-SIGHT-SAW-NORMAL ,EBB-SIGHT-SAW-REFLECTION>
-               <SETG EBB-SIGHT-SHARED T>
+               <SETG EBB-SIGHT-SHARED T> <SCORE-UPD 5>
                <TELL "You hold the card so Kit can see the one little hole. He turns half away, then looks back. “I thought the spare light meant they had sent another boat. I kept a place for it.” He moves his hand a little way along the bench, leaving the space between you." CR>)
               (T <TELL "“I used to think there were two holes.” Kit catches the card by its edge, then lets it go. “Put it in the hood and look with the flap both ways. I want you to see why.”" CR>)>)
        (<AND <EQUAL? ,PRSO ,EBB-SIGHT-CARD> <VERB? EXAMINE READ>>
@@ -484,9 +511,9 @@
               (,EBB-SIGHT-COVERED
                <TELL "You see only the weaving of the canvas screen from inside the hood; the window needs to be uncovered for the test." CR>)
               (,EBB-SIGHT-INWARD
-               <SETG EBB-SIGHT-SAW-REFLECTION T>
+               <COND (<NOT ,EBB-SIGHT-SAW-REFLECTION> <SCORE-UPD 5>)> <SETG EBB-SIGHT-SAW-REFLECTION T>
                <TELL "A second light hangs a hand's width behind the first. If you shift your head, it slides past the pinhole. It moves with this pane, not with the water." CR>)
-              (T <SETG EBB-SIGHT-SAW-NORMAL T>
+              (T <COND (<NOT ,EBB-SIGHT-SAW-NORMAL> <SCORE-UPD 5>)> <SETG EBB-SIGHT-SAW-NORMAL T>
                  <TELL "One bright point fills the pinhole, right above the black water. When you shift your head, the far point stays where it was." CR>)>)
        (<VERB? EXAMINE>
         <TELL "Two grooves face a single pin of light from the window. To look, put your face into the hood; to change the view, turn the pivot flap." CR>)>>

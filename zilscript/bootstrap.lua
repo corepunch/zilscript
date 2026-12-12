@@ -1494,10 +1494,16 @@ function READ(inbuf, parse, nameLimit)
 	-- Yield with accumulated output, get input back
 	local s = coroutine.yield(io_flush())
 	::restart_read::
-	local handled, response = route_response(s)
-	if handled then
-		s = coroutine.yield(response)
-		goto restart_read
+	-- The reader wraps player text. Even an exact query name such as
+	-- "choices" must reach the story parser, not the host protocol.
+	if type(s) == "table" and type(s.command) == "string" then
+		s = s.command
+	else
+		local handled, response = route_response(s)
+		if handled then
+			s = coroutine.yield(response)
+			goto restart_read
+		end
 	end
 	-- Handle nil input (e.g., EOF)
 	if not s then

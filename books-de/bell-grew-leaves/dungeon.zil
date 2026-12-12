@@ -196,7 +196,7 @@
 ;"The tapping walk. No new barriers between these paths."
 
 <ROOM BL-DRY-CUBBY (IN ROOMS) (DESC "Trockennische") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine genähte Filzzunge liegt auf einem Trockenpflock, weit genug unter der niedrigen Decke, um vor Regen geschützt zu sein. Der Klopfbogen liegt im Norden.")
+ (ACTION BL-DRY-CUBBY-F)
  (NORTH TO BL-KNOCKING-ARCH) (WEST TO BL-WARMING-HUT)>
 
 <OBJECT BL-FELT-TONGUE (IN BL-DRY-CUBBY) (DESC "Filzzunge")

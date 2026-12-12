@@ -129,7 +129,7 @@
         <COND (,RESCUED
                <TELL "\"Leave the tram where it is.\" The chief keeps a corner of the blanket over a boy's boots. \"If he looks up, I want him to see you, not that thing swinging again.\"" CR>)
               (T <MSG-CREW-TELL>)>)
-       (<EQUAL? .TOPIC ,MD-PASSENGER-TOPIC>
+       (<EQUAL? .TOPIC ,MD-YELLOW-BOY>
         <COND (,RESCUED <TELL "The chief tucks the last blanket into the net basket. “He's down the stair. He wanted to know which way I'd send you.”" CR>)
               (T <TELL "The chief stops counting at the last window. “I see his yellow sleeves. When you've got the carriage steady, hold out an empty hand so he knows which one to take.”" CR>)>)
        (<EQUAL? .TOPIC ,CABLE ,RAILS ,MD-RESCUE-STRAP>
@@ -263,19 +263,22 @@
               (T
                <TELL "Nabil finds the faded blue thread without turning the cloth over. “Your ferry's night pennant. White for standing room; blue for seated. It's been darned since I was the one allowed to tie it.”" CR>)>)>>
 
-<OBJECT MD-PASSENGER-TOPIC (IN LOCAL-GLOBALS) (DESC "boy in yellow")
- (SYNONYM BOY CHILD) (ADJECTIVE YELLOW)
- (FLAGS NDESCBIT) (ACTION MD-BOY-FROM-BRIDGE-F)>
-
+<GLOBAL MD-BOY-TAPPED <>>
 <ROUTINE MD-BOY-FROM-BRIDGE-F ()
- <COND (<NOT <EQUAL? ,PRSO ,MD-PASSENGER-TOPIC>> <RFALSE>)
+ <COND (<NOT <EQUAL? ,PRSO ,MD-YELLOW-BOY>> <RFALSE>)
        (<VERB? EXAMINE>
         <COND (,RESCUED <TELL "The boy has gone down with the crew. You can't see under the bridge from up here." CR>)
               (T <TELL "A wet yellow sleeve is folded over the tram's high window. Now and then, you see the hand move." CR>)>)
+       (<AND <VERB? WAVE> <NOT ,RESCUED>>
+        <TELL "One yellow sleeve lifts off the sill. The boy is watching your hands." CR>)
+       (<AND <VERB? WAVE TELL HELLO YELL> ,RESCUED>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <TELL "He is out of sight now, below the deck. A stair runs down beside the net." CR>)
        (<VERB? TELL HELLO YELL>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <TELL "The wind carries a speaking voice away up here. The chief beside the net cups a hand to one ear." CR>)>>
 
-<OBJECT MD-YELLOW-BOY (IN MD-HANDOVER-PORCH) (DESC "boy in the yellow raincoat")
+<OBJECT MD-YELLOW-BOY (IN TRAM) (DESC "boy in the yellow raincoat")
  (SYNONYM BOY CHILD PASSENGER) (ADJECTIVE YELLOW SMALL)
  (FLAGS ACTORBIT) (DESCFCN MD-YELLOW-BOY-F) (ACTION MD-YELLOW-BOY-F)>
 <ROUTINE MD-YELLOW-BOY-F ("OPT" (CONTEXT <>))
@@ -285,13 +288,17 @@
               (T <TELL CTHE ,MD-YELLOW-BOY " is trying to turn his wet sleeve back without letting go of the rail." CR>)>
         <RTRUE>)
        (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,HERE ,BRIDGE> <EQUAL? ,PRSO ,MD-YELLOW-BOY>>
+        <MD-BOY-FROM-BRIDGE-F>)
+       (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? WAVE HELLO> ,MD-BOY-TAPPED>
+        <TELL "He taps your glove twice. “You heard me through the glass,” he says. “I could tell because you stopped knocking to listen.”" CR>)
        (<AND <EQUAL? ,PRSI ,MD-YELLOW-BOY> <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? MD-SHOW>>
         <TELL "He peers through the red circle. “Is that what opens the low door? The first step there is nearly at my height. I can help someone see over it.”" CR>)
        (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? EXAMINE>>
         <TELL "The raincoat's wet sleeves reach right past his fingers. It's the same boy who waited until both boots were on the ground before he let go." CR>)
        (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? TELL HELLO LISTEN>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
-        <COND (<AND <EQUAL? ,PRSI ,DISTANT-TRAM> <NOT ,MD-UNDERBRIDGE-OPEN>>
+        <COND (<AND <EQUAL? ,PRSI ,TRAM> <NOT ,MD-UNDERBRIDGE-OPEN>>
                <TELL "He looks at the floor instead of the bridge deck above. “When it stopped moving, I could see your glove. Before that I could only see what I might fall into.”" CR>)
               (,MD-UNDERBRIDGE-OPEN
                <TELL "He leans in the doorway, looking across instead of down. “Somebody has to show them the low handhold. I'll stay till the last person knows.”" CR>)

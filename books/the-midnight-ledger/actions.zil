@@ -2,7 +2,7 @@
     <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
     <CRLF>
-    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 16> 1>> "." CR>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 8> 1>> "." CR>
     ,SCORE>
 
 <ROUTINE GO ()
@@ -73,6 +73,30 @@
            "Choose the tab whose name the evidence supports."
            "TURN IVES TAB or TURN ORR TAB.">)>>
 
+<SYNTAX LISTEN = V-LEDGER-LISTEN>
+<SYNTAX SMELL = V-LEDGER-SMELL>
+
+<ROUTINE V-LEDGER-LISTEN ()
+ <COND (<==? ,HERE ,VESTIBULE>
+        <TELL "A voice to the north: “Eleven pounds.” Another, closer: “He never left the scale.”" CR>)
+       (<==? ,HERE ,CHAMBER> <PERFORM ,V?LISTEN ,MVENN>)
+       (<==? ,HERE ,SCALEHOUSE> <PERFORM ,V?LISTEN ,MTUBE>)
+       (<==? ,HERE ,CLOAKROOM> <PERFORM ,V?LISTEN ,MRADIATOR>)
+       (<==? ,HERE ,REGISTRY> <PERFORM ,V?LISTEN ,MSLEEVE>)
+       (<==? ,HERE ,CAGE> <PERFORM ,V?LISTEN ,MCRATE>)
+       (T <TELL "Water ticks into a pail. Between drops, the little brass key tags touch." CR>)>>
+
+<ROUTINE V-LEDGER-SMELL ()
+ <COND (<==? ,HERE ,VESTIBULE> <PERFORM ,V?SMELL ,MURN>)
+       (<==? ,HERE ,CLOAKROOM> <PERFORM ,V?SMELL ,MCOAT>)
+       (<==? ,HERE ,REGISTRY> <PERFORM ,V?SMELL ,MSLEEVE>)
+       (<==? ,HERE ,CAGE> <PERFORM ,V?SMELL ,MCRATE>)
+       (<==? ,HERE ,RECORDS>
+        <TELL "A smell of orange peel, strongest by the key cabinet." CR>)
+       (<==? ,HERE ,SCALEHOUSE>
+        <TELL "Hot printer ribbon and the chalk dust of the porter's trade." CR>)
+       (T <TELL "Ink and damp collars. Someone has brought coffee in on a sleeve." CR>)>>
+
 <ROUTINE VESTIBULE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Wet footprints cross the vestibule past a notice and coffee urn. Voices murmur in the hearing chamber north. Ives is in the cloakroom east." CR>)>>
 
@@ -82,7 +106,7 @@
  <TELL " The weigh room is west and the records room east. The registry is north, the vestibule south." CR>)>>
 
 <ROUTINE CLOAKROOM-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The radiator hisses behind wet coats. Porter Ives reaches for pockets that are no longer there. The vestibule is west." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "The radiator hisses behind wet coats. Porter Ives keeps reaching for his pockets, forgetting his coat is on the hook. The vestibule is west." CR>)>>
 
 <ROUTINE SCALEHOUSE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "A clock ticks over the weigh room scale and its paper strip. The hearing chamber is east." CR>)>>
@@ -169,7 +193,7 @@
   (<VERB? TAKE> <TELL "The strip stays on the printer until the clerk tears it off for the record." CR>)
   (<VERB? CLIMB-ON CLIMB-FOO> <TELL "You step onto the platform. The needle swings round to your weight, and you step off again before the printer can make a record of you." CR>)
   (<VERB? PUSH MOVE> <TELL "The platform rocks under your hand; the needle twitches and settles back to zero." CR>)
-  (<VERB? LISTEN> <TELL "The speaking tube beside the printer hisses faintly, and once a minute it gives a small click: the pulse that stamps the time." CR>)
+  (<VERB? LISTEN> <M-HEAR-PULSE> <TELL "The speaking tube beside the printer hisses faintly, and once a minute it gives a small click: the pulse that stamps the time." CR>)
   (<VERB? KNOCK> <TELL "The platform gives a hollow note. The printer sits on its own bracket and doesn't even tremble." CR>)
   (<VERB? LOOK-UNDER>
    <TELL "Under the platform a spring settles against its stop. There is nowhere to conceal eleven pounds of brass without putting their weight back on the scale." CR>)
@@ -187,7 +211,7 @@
  <COND
   (<VERB? EXAMINE READ SEARCH> <COND (<NOT ,LEDGER-READ> <SCORE-UPD 3>)> <SETG LEDGER-READ T> <TELL "Tonight's entries, in the scale clerk's neat hand. He copied both time stamps from the scale strip: at 11:57 the crate weighed eleven pounds more; at 12:03, the same crate weighed eleven pounds less. In the margin a bracket joins the two lines, and Ives has signed it. The bracket records two WEIGHINGS of the crate, not two visits to the cage." CR>)
   (<VERB? RUB> <TELL "Ives's signature is pressed in hard, with a little chalk dust caught in the letters." CR>)
-  (<VERB? SMELL> <TELL "Damp paper and ink. This one, at least, has stayed dry." CR>)
+  (<VERB? SMELL> <TELL "Ink and dry paper. The damp smell comes from the shelves." CR>)
   (<VERB? TAKE> <TELL "The ledger is evidence, and it stays in the records room where the clerk can vouch for it." CR>)
   (<VERB? LOOK-INSIDE OPEN> <PERFORM ,V?EXAMINE ,MLEDGER> <RTRUE>)
   (<VERB? CLOSE> <TELL "You bring the cover halfway down. Wet air beads on the cloth, so you leave the book open to dry at tonight's page." CR>)>>
@@ -223,13 +247,35 @@
 
 <ROUTINE MPAPERS-F ()
  <COND
+  (<AND <VERB? READ EXAMINE> ,CASE-READY>
+   <TELL "Venn has ruled a line beneath the six minutes. Under WHO she has left just enough space for one name." CR>
+   <COND (,M-PULSE-PROVED <TELL "In the margin: Printer checked against the pulse. Wall clock excluded." CR>)> <RTRUE>)
   (<VERB? EXAMINE READ> <TELL "Venn's papers are squared at the end of the table: a blank finding form with WHERE, WHEN and WHO left empty, and her notes of everything said tonight, in a hand too small to read upside down." CR>)
   (<VERB? TAKE> <TELL "Venn puts her pen down on top of them. “Mine,” she says." CR>)>>
+
+<GLOBAL M-PULSE-PENDING <>>
+<GLOBAL M-PULSE-PROVED <>>
+
+;"Observe the independent clock in operation, not just its printed claim.
+   Offstage a click is lost. Listening again always starts a fresh test."
+<ROUTINE M-HEAR-PULSE ()
+ <COND (<OR ,M-PULSE-PENDING ,M-PULSE-PROVED> <RFALSE>)>
+ <SETG M-PULSE-PENDING T>
+ <ENABLE <QUEUE I-M-PULSE 2>>>
+
+<ROUTINE I-M-PULSE ()
+ <DISABLE <INT I-M-PULSE>>
+ <SETG M-PULSE-PENDING <>>
+ <COND (<OR ,M-PULSE-PROVED <NOT <==? ,HERE ,SCALEHOUSE>>> <RFALSE>)>
+ <SETG M-PULSE-PROVED T>
+ <SCORE-UPD 5>
+ <TELL CR "Click. A wheel in the printer advances one tooth. Above it the wall clock still says twelve. You have seen which clock the clerk could trust." CR>
+ <RTRUE>>
 
 <ROUTINE MTUBE-F ()
  <COND
   (<VERB? EXAMINE> <TELL "A brass speaking tube runs down beside the scale's printer. Once a minute it clicks, and the printer stamps the time from that click, not from the wall clock." CR>)
-  (<VERB? LISTEN> <TELL "It hisses faintly, and once a minute it gives a small click: the pulse that stamps the time." CR>)
+  (<VERB? LISTEN> <M-HEAR-PULSE> <TELL "It hisses faintly, and once a minute it gives a small click: the pulse that stamps the time." CR>)
   (<VERB? TELL> <TELL "Nobody answers. The tube only carries the time." CR>)>>
 
 <ROUTINE MFELT-F ()
@@ -265,6 +311,12 @@
   (<VERB? SMELL> <TELL "Sealing wax, and a faint smell of oranges." CR>)
   (<VERB? TAKE> <TELL "It is evidence. You leave it hanging where it was found." CR>)>>
 
+<ROUTINE M-REVEAL-TRAY ()
+ <SETG CRATE-INSPECTED T>
+ <SETG CRATE-CLOSED <>>
+ <FCLEAR ,MFELT ,INVISIBLE>
+ <FCLEAR ,MOIL ,INVISIBLE>>
+
 <ROUTINE MCRATE-F ()
  <COND
   (<VERB? EXAMINE>
@@ -273,11 +325,10 @@
     <COND (<NOT <FSET? ,MOIL ,INVISIBLE>> <TELL " The oil is on the hinge edge, away from the dispatch mark.">)>
     <CRLF>)
     (T
-     <SETG CRATE-INSPECTED T> <FCLEAR ,MFELT ,INVISIBLE> <FCLEAR ,MOIL ,INVISIBLE>
+     <M-REVEAL-TRAY>
      <TELL "The crate is empty except for two felt corners from the astrolabe's tray. On the hinge edge, newly exposed, is a half-circle of oil. Ives's chalk mark on the outside of the lid is unbroken; nobody had to touch it." CR>)>)
   (<VERB? OPEN LOOK-INSIDE SEARCH>
-   <SETG CRATE-INSPECTED T> <SETG CRATE-CLOSED <>>
-   <FCLEAR ,MFELT ,INVISIBLE> <FCLEAR ,MOIL ,INVISIBLE>
+   <M-REVEAL-TRAY>
    <TELL "You lift the lid. Inside are only the two felt corners, a half-circle of oil by the hinge, and a smell of oranges." CR>)
   (<VERB? CLOSE>
    <COND (,CRATE-CLOSED <TELL "The lid is already down." CR>)
@@ -306,7 +357,7 @@
   (<VERB? EXAMINE> <TELL "The panel is a hinged board with three columns, headed WHERE, WHEN and WHO. When all three can be filled in, turning it lays out a reconstruction of the theft for the whole room to see, before anyone signs a finding." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <TELL "The Ives tab and Orr tab already hang from it. The choice is still yours." CR>)
      (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "WHEN is blank. The crate lost weight, but you have no interval to show." CR>)
-     (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WHERE is incomplete. Something opened the crate without breaking its seal." CR>)
+     (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WHERE is incomplete. Something opened the crate without disturbing the dispatch mark." CR>)
      (<NOT ,REG-READ> <TELL "WHO is blank. The hearing needs a name and a time." CR>)
      (T <SETG CASE-READY T> <SCORE-UPD 5> <FCLEAR ,MIVES-TAB ,INVISIBLE> <FCLEAR ,MORR-TAB ,INVISIBLE>
       <TELL "You lay the three columns together. WHEN: the crate got eleven pounds lighter between 11:57 and 12:03. WHERE: it was opened through the assay hinge, which needn't disturb a dispatch mark. WHO: that latch needed the assessor's key, and the key was out for the whole interval. Venn slides down two paper tabs, an Ives tab and an Orr tab, each with a mark for your thumb. Turn the tab you think the evidence supports." CR>)>)
@@ -315,15 +366,30 @@
   (<VERB? KNOCK> <TELL "Three light knocks, one for each column. Venn sets down her pen, then picks it up again when you don't speak." CR>)
   (<VERB? PUSH MOVE> <TELL "It doesn't slide. It is made to be turned, once you are ready." CR>)>>
 
+<GLOBAL M-OBJECTION <>>
+
+<ROUTINE I-M-OBJECTION ()
+ <DISABLE <INT I-M-OBJECTION>>
+ <COND (<OR ,CASE-DONE <NOT ,CASE-READY>> <RFALSE>)>
+ <SETG M-OBJECTION T>
+ <COND (<==? ,HERE ,CHAMBER>
+        <TELL CR "Venn pulls the carbon out from under the finding. “The guard saw Ives at the scale. Cross him out here and you owe that guard a hearing too.”" CR>)
+       (<==? ,HERE ,REGISTRY>
+        <TELL CR "Orr is rubbing his name with the heel of his hand. The ink is dry." CR>)
+       (T <RFALSE>)>>
+
 <ROUTINE MIVES-TAB-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Turning this tab would record that Ives removed the astrolabe. Venn waits for you to turn it, if that is your finding. The mark would put the loss on Ives and make him answer for it." CR>)
-  (<VERB? TURN SPIN> <TELL "You hesitate. Ives made the chalk mark, not the inner seal, so where could he have got a key? Venn leaves both tabs open and the finding unsigned. Across the table Ives releases the breath he was holding; Orr looks down at the sleeve in his lap. The evidence still needs an explanation, not a convenient name." CR>)>>
+  (<AND <VERB? TURN SPIN> ,M-OBJECTION>
+   <TELL "The finding is still unsigned. Ives was at the scale for all six minutes; the guard put his own name to that." CR>)
+  (<VERB? TURN SPIN> <ENABLE <QUEUE I-M-OBJECTION 2>> <TELL "“With whose key?” asks Venn. You let go of the tab. In the hush you can hear it all the way from the cloakroom: Ives releases the breath he was holding. Venn leaves both tabs open and the finding unsigned." CR>)>>
 
 <ROUTINE MORR-TAB-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Turning this tab would record that Orr removed the astrolabe. Venn waits for you to turn it, if that is your finding. The mark would put the loss on Orr and make him answer for it." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <SETG CASE-DONE T> <SCORE-UPD 5>
+    <COND (,M-PULSE-PROVED <TELL "“That clock was wrong,” Orr begins. Venn taps your note about the printer. “Yes. We checked.”" CR>)>
     <TELL "Orr signing out of the registry proved nothing on its own. The key, the unbroken dispatch mark and the missing eleven pounds prove enough. Without a word, Orr draws the long brass instrument out of his document sleeve and lays it on the table, as neatly as if he were entering it in a column. Ives takes his coat down from the wall at last. He does not thank you until you are both out under the same rain." CR CR>
     <TELL "THE END: THE WEIGHT OF THE RECORD" CR> <FINISH>)
     (T <TELL "No finding is available yet." CR>)>)>>
@@ -402,6 +468,8 @@
   (<EQUAL? ,HERE ,SCALEHOUSE>
    <CHOICE "scalehouse.1" "Study the scale" "examine weigh scale" ,CHOICE-INVESTIGATE 99>
    <CHOICE "scalehouse.2" "Check the clock" "examine wall clock" ,CHOICE-INVESTIGATE 98>
+   <COND (<NOT ,M-PULSE-PROVED>
+          <CHOICE "scalehouse.pulse" "Listen for the printer signal" "listen to tube" ,CHOICE-INVESTIGATE 97>)>
    <CHOICE "scalehouse.3" "Return to the hearing" "east" ,CHOICE-INVESTIGATE 97>)
   (<EQUAL? ,HERE ,RECORDS>
    <CHOICE "records.1" "Read the midnight ledger" "read midnight ledger" ,CHOICE-INVESTIGATE 99>

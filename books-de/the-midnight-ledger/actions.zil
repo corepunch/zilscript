@@ -2,7 +2,7 @@
     <TELL "Punkte: " N ,SCORE " von " N ,SCORE-MAX " Punkten, in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " Zug.">) (T <TELL " Zügen.">)>
     <CRLF>
-    <TELL "Rang: " <GET ,RANKINGS <+ </ ,SCORE 16> 1>> "." CR>
+    <TELL "Rang: " <GET ,RANKINGS <+ </ ,SCORE 8> 1>> "." CR>
     ,SCORE>
 
 <ROUTINE GO ()
@@ -73,6 +73,30 @@
            "Zwei Karten hängen am Panel."
            "Wähle die Karte, deren Namen die Beweise stützen."
            "DREHE IVES-KARTE oder DREHE ORR-KARTE.">)>>
+
+<SYNTAX LISTEN = V-LEDGER-LISTEN>
+<SYNTAX SMELL = V-LEDGER-SMELL>
+
+<ROUTINE V-LEDGER-LISTEN ()
+ <COND (<==? ,HERE ,VESTIBULE>
+        <TELL "Eine Stimme im Norden: »Elf Pfund.« Eine zweite, näher: »Er war die ganze Zeit an der Waage.«" CR>)
+       (<==? ,HERE ,CHAMBER> <PERFORM ,V?LISTEN ,MVENN>)
+       (<==? ,HERE ,SCALEHOUSE> <PERFORM ,V?LISTEN ,MTUBE>)
+       (<==? ,HERE ,CLOAKROOM> <PERFORM ,V?LISTEN ,MRADIATOR>)
+       (<==? ,HERE ,REGISTRY> <PERFORM ,V?LISTEN ,MSLEEVE>)
+       (<==? ,HERE ,CAGE> <PERFORM ,V?LISTEN ,MCRATE>)
+       (T <TELL "Wasser tropft in einen Eimer. Dazwischen klirren die Messingmarken der Schlüssel." CR>)>>
+
+<ROUTINE V-LEDGER-SMELL ()
+ <COND (<==? ,HERE ,VESTIBULE> <PERFORM ,V?SMELL ,MURN>)
+       (<==? ,HERE ,CLOAKROOM> <PERFORM ,V?SMELL ,MCOAT>)
+       (<==? ,HERE ,REGISTRY> <PERFORM ,V?SMELL ,MSLEEVE>)
+       (<==? ,HERE ,CAGE> <PERFORM ,V?SMELL ,MCRATE>)
+       (<==? ,HERE ,RECORDS>
+        <TELL "Es riecht nach Orangenschale, am stärksten beim Schlüsselschrank." CR>)
+       (<==? ,HERE ,SCALEHOUSE>
+        <TELL "Heißes Farbband und der Kreidestaub des Trägers." CR>)
+       (T <TELL "Tinte und feuchte Kragen. An einem Ärmel hängt Kaffeeduft." CR>)>>
 
 <ROUTINE VESTIBULE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Nasse Fußspuren überqueren die Auktionsvorhalle vorbei an einem Aushang und einem Kaffeekessel. Stimmen murmeln in der Anhörungskammer nördlich. Ives ist in der Garderobe östlich." CR>)>>
@@ -170,7 +194,7 @@
   (<VERB? TAKE> <TELL "Der Streifen bleibt am Drucker, bis die Schreiberin ihn für das Protokoll abreißt." CR>)
   (<VERB? CLIMB-ON CLIMB-FOO> <TELL "Du trittst auf die Plattform. Die Nadel schwenkt zu deinem Gewicht, und du steigst wieder ab, bevor der Drucker dich verzeichnen kann." CR>)
   (<VERB? PUSH MOVE> <TELL "Die Plattform wiegt sich unter deiner Hand; die Nadel zuckt und kehrt zu null zurück." CR>)
-  (<VERB? LISTEN> <TELL "Das Sprachrohr neben dem Drucker zischt leise, und einmal pro Minute gibt es einen kleinen Klick: der Puls, der die Zeit stempelt." CR>)
+  (<VERB? LISTEN> <M-HEAR-PULSE> <TELL "Das Sprachrohr neben dem Drucker zischt leise, und einmal pro Minute gibt es einen kleinen Klick: der Puls, der die Zeit stempelt." CR>)
   (<VERB? KNOCK> <TELL "Die Plattform gibt einen hohlen Ton. Der Drucker sitzt auf seiner eigenen Halterung und zittert nicht einmal." CR>)
   (<VERB? LOOK-UNDER>
    <TELL "Unter der Plattform legt sich eine Feder gegen ihren Anschlag. Es gibt nirgends einen Platz, elf Pfund Messing zu verstecken, ohne ihr Gewicht wieder auf die Waage zu legen." CR>)
@@ -224,13 +248,35 @@
 
 <ROUTINE MPAPERS-F ()
  <COND
+  (<AND <VERB? READ EXAMINE> ,CASE-READY>
+   <TELL "Venn hat die sechs Minuten unterstrichen. Unter WER ist gerade Platz für einen Namen." CR>
+   <COND (,M-PULSE-PROVED <TELL "Am Rand: Drucker am Zeitsignal geprüft. Wanduhr nicht berücksichtigt." CR>)> <RTRUE>)
   (<VERB? EXAMINE READ> <TELL "Venns Unterlagen liegen ordentlich am Ende des Tisches: ein leeres Ergebnisformular mit WO, WANN und WER leer gelassen, und ihre Notizen zu allem, was heute Nacht gesagt wurde, in einer zu kleinen Schrift, um sie von unten zu lesen." CR>)
   (<VERB? TAKE> <TELL "Venn legt ihren Stift darauf. »Meins,« sagt sie." CR>)>>
+
+<GLOBAL M-PULSE-PENDING <>>
+<GLOBAL M-PULSE-PROVED <>>
+
+;"Observe the independent clock in operation, not just its printed claim.
+   Offstage a click is lost. Listening again always starts a fresh test."
+<ROUTINE M-HEAR-PULSE ()
+ <COND (<OR ,M-PULSE-PENDING ,M-PULSE-PROVED> <RFALSE>)>
+ <SETG M-PULSE-PENDING T>
+ <ENABLE <QUEUE I-M-PULSE 2>>>
+
+<ROUTINE I-M-PULSE ()
+ <DISABLE <INT I-M-PULSE>>
+ <SETG M-PULSE-PENDING <>>
+ <COND (<OR ,M-PULSE-PROVED <NOT <==? ,HERE ,SCALEHOUSE>>> <RFALSE>)>
+ <SETG M-PULSE-PROVED T>
+ <SCORE-UPD 5>
+ <TELL CR "Klick. Ein Rädchen im Drucker springt einen Zahn weiter. Die Wanduhr zeigt noch immer zwölf. Jetzt weißt du, welcher Uhr der Schreiber trauen konnte." CR>
+ <RTRUE>>
 
 <ROUTINE MTUBE-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Ein Messing-Sprachrohr verläuft neben dem Drucker der Waage. Einmal pro Minute klickt es, und der Drucker stempelt die Zeit von diesem Klick, nicht von der Wanduhr." CR>)
-  (<VERB? LISTEN> <TELL "Es zischt leise, und einmal pro Minute gibt es einen kleinen Klick: der Puls, der die Zeit stempelt." CR>)
+  (<VERB? LISTEN> <M-HEAR-PULSE> <TELL "Es zischt leise, und einmal pro Minute gibt es einen kleinen Klick: der Puls, der die Zeit stempelt." CR>)
   (<VERB? TELL> <TELL "Niemand antwortet. Das Rohr trägt nur die Zeit." CR>)>>
 
 <ROUTINE MFELT-F ()
@@ -266,6 +312,12 @@
   (<VERB? SMELL> <TELL "Siegelwachs und ein schwacher Geruch nach Orangen." CR>)
   (<VERB? TAKE> <TELL "Es ist Beweismittel. Du lässt es hängen, wo es gefunden wurde." CR>)>>
 
+<ROUTINE M-REVEAL-TRAY ()
+ <SETG CRATE-INSPECTED T>
+ <SETG CRATE-CLOSED <>>
+ <FCLEAR ,MFELT ,INVISIBLE>
+ <FCLEAR ,MOIL ,INVISIBLE>>
+
 <ROUTINE MCRATE-F ()
  <COND
   (<VERB? EXAMINE>
@@ -274,11 +326,10 @@
     <COND (<NOT <FSET? ,MOIL ,INVISIBLE>> <TELL " Das Öl ist auf der Scharnierseite, weg von der Versandmarkierung.">)>
     <CRLF>)
     (T
-     <SETG CRATE-INSPECTED T> <FCLEAR ,MFELT ,INVISIBLE> <FCLEAR ,MOIL ,INVISIBLE>
+     <M-REVEAL-TRAY>
      <TELL "Die Kiste ist leer bis auf zwei Filzecken vom Tablett des Astrolabs. Auf der Scharnierseite, neu freigelegt, ist ein Halbkreis Öl. Ives' Kreidemarkierung auf der Außenseite des Deckels ist ungebrochen; niemand musste ihn berühren." CR>)>)
   (<VERB? OPEN LOOK-INSIDE SEARCH>
-   <SETG CRATE-INSPECTED T> <SETG CRATE-CLOSED <>>
-   <FCLEAR ,MFELT ,INVISIBLE> <FCLEAR ,MOIL ,INVISIBLE>
+   <M-REVEAL-TRAY>
    <TELL "Du hebst den Deckel an. Darin sind nur die zwei Filzecken, ein Halbkreis Öl am Scharnier und ein Geruch nach Orangen." CR>)
   (<VERB? CLOSE>
    <COND (,CRATE-CLOSED <TELL "Der Deckel ist bereits unten." CR>)
@@ -307,7 +358,7 @@
   (<VERB? EXAMINE> <TELL "Das Panel ist eine Scharnierplatte mit drei Spalten, überschrieben WO, WANN und WER. Wenn alle drei ausgefüllt werden können, legt das Drehen eine Rekonstruktion des Diebstahls für den ganzen Raum offen, bevor jemand ein Ergebnis unterschreibt." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <TELL "Die Ives-Karte und die Orr-Karte hängen schon daran. Die Entscheidung liegt noch bei dir." CR>)
      (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "WANN ist leer. Die Kiste hat Gewicht verloren, aber du hast keinen Zeitraum vorzuweisen." CR>)
-     (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WO ist unvollständig. Etwas hat die Kiste geöffnet, ohne ihr Siegel zu brechen." CR>)
+     (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WO ist unvollständig. Etwas hat die Kiste geöffnet, ohne die Kreidemarkierung zu verwischen." CR>)
      (<NOT ,REG-READ> <TELL "WER ist leer. Die Anhörung braucht einen Namen und eine Uhrzeit." CR>)
      (T <SETG CASE-READY T> <SCORE-UPD 5> <FCLEAR ,MIVES-TAB ,INVISIBLE> <FCLEAR ,MORR-TAB ,INVISIBLE>
       <TELL "Du legst die drei Spalten zusammen. WANN: Die Kiste wurde zwischen 11:57 und 12:03 elf Pfund leichter. WO: Sie wurde durch das Prüfscharnier geöffnet, das eine Versandmarkierung nicht stören muss. WER: Dieser Riegel brauchte den Schlüssel des Taxators, und der Schlüssel war den gesamten Zeitraum draußen. Venn schiebt zwei Papierkarten herunter, eine Ives-Karte und eine Orr-Karte, jede mit einer Markierung für deinen Daumen. Drehe die Karte, von der du glaubst, dass die Beweise sie stützen." CR>)>)
@@ -316,15 +367,30 @@
   (<VERB? KNOCK> <TELL "Drei leichte Klopfzeichen, eines für jede Spalte. Venn legt ihren Stift ab, nimmt ihn dann aber wieder auf, als du nichts sagst." CR>)
   (<VERB? PUSH MOVE> <TELL "Es lässt sich nicht schieben. Es ist zum Drehen gemacht, wenn du bereit bist." CR>)>>
 
+<GLOBAL M-OBJECTION <>>
+
+<ROUTINE I-M-OBJECTION ()
+ <DISABLE <INT I-M-OBJECTION>>
+ <COND (<OR ,CASE-DONE <NOT ,CASE-READY>> <RFALSE>)>
+ <SETG M-OBJECTION T>
+ <COND (<==? ,HERE ,CHAMBER>
+        <TELL CR "Venn zieht das Kohlepapier unter dem Bescheid hervor. »Die Wache hat Ives an der Waage gesehen. Belasten Sie ihn, müssen Sie auch die Wache vorladen.«" CR>)
+       (<==? ,HERE ,REGISTRY>
+        <TELL CR "Orr reibt mit dem Handballen über seinen Namen. Die Tinte ist trocken." CR>)
+       (T <RFALSE>)>>
+
 <ROUTINE MIVES-TAB-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Diese Karte zu drehen würde verzeichnen, dass Ives das Astrolab entfernt hat. Venn wartet darauf, dass du sie drehst, wenn das dein Ergebnis ist. Die Markierung würde den Verlust Ives anlasten und ihn dafür verantwortlich machen." CR>)
-  (<VERB? TURN SPIN> <TELL "Du zögerst. Ives hat die Kreidemarkierung gemacht, nicht das innere Siegel, woher hätte er also einen Schlüssel bekommen können? Venn lässt beide Karten offen und das Ergebnis ununterschrieben. Auf der anderen Seite des Tisches lässt Ives den angehaltenen Atem los; Orr blickt auf die Mappe in seinem Schoß hinunter. Die Beweise brauchen noch eine Erklärung, keinen bequemen Namen." CR>)>>
+  (<AND <VERB? TURN SPIN> ,M-OBJECTION>
+   <TELL "Der Bescheid ist noch nicht unterschrieben. Ives war alle sechs Minuten an der Waage. Dafür bürgt die Wache mit ihrem Namen." CR>)
+  (<VERB? TURN SPIN> <ENABLE <QUEUE I-M-OBJECTION 2>> <TELL "»Mit wessen Schlüssel?«, fragt Venn. Du lässt die Karte los. Es ist so still, dass du Ives in der Garderobe aufatmen hörst. Venn lässt beide Karten offen. Der Bescheid bleibt ohne Unterschrift." CR>)>>
 
 <ROUTINE MORR-TAB-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Diese Karte zu drehen würde verzeichnen, dass Orr das Astrolab entfernt hat. Venn wartet darauf, dass du sie drehst, wenn das dein Ergebnis ist. Die Markierung würde den Verlust Orr anlasten und ihn dafür verantwortlich machen." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <SETG CASE-DONE T> <SCORE-UPD 5>
+    <COND (,M-PULSE-PROVED <TELL "»Die Uhr ging falsch«, setzt Orr an. Venn tippt auf deine Notiz zum Drucker. »Ja. Wir haben es geprüft.«" CR>)>
     <TELL "Dass Orr sich aus der Registratur ausgetragen hatte, bewies für sich allein nichts. Der Schlüssel, die ungebrochene Versandmarkierung und die fehlenden elf Pfund beweisen genug. Ohne ein Wort zieht Orr das lange Messinginstrument aus seiner Dokumentenmappe und legt es auf den Tisch, so ordentlich, als würde er es in eine Spalte eintragen. Ives nimmt endlich seinen Mantel von der Wand. Er dankt dir erst, als ihr beide unter demselben Regen draußen seid." CR CR>
     <TELL "ENDE: DAS GEWICHT DES REGISTERS" CR> <FINISH>)
     (T <TELL "Es ist noch kein Ergebnis verfügbar." CR>)>)>>
@@ -407,10 +473,12 @@
   (<EQUAL? ,HERE ,SCALEHOUSE>
    <CHOICE "scalehouse.1" "Untersuche die Waage" "untersuche waage" ,CHOICE-INVESTIGATE 99>
    <CHOICE "scalehouse.2" "Prüfe die Wanduhr" "untersuche wanduhr" ,CHOICE-INVESTIGATE 98>
+   <COND (<NOT ,M-PULSE-PROVED>
+          <CHOICE "scalehouse.pulse" "Am Sprachrohr lauschen" "höre Sprachrohr" ,CHOICE-INVESTIGATE 97>)>
    <CHOICE "scalehouse.3" "Kehre zur Anhörung zurück" "ost" ,CHOICE-INVESTIGATE 97>)
   (<EQUAL? ,HERE ,RECORDS>
    <CHOICE "records.1" "Lies das Mitternachtsregister" "lies mitternachtsregister" ,CHOICE-INVESTIGATE 99>
-   <CHOICE "records.2" "Prüfe, welcher Schlüssel genommen wurde" "untersuche schluesselschrank" ,CHOICE-INVESTIGATE 98>
+   <CHOICE "records.2" "Prüfe, welcher Schlüssel genommen wurde" "untersuche schlüsselschrank" ,CHOICE-INVESTIGATE 98>
    <CHOICE "records.3" "Sieh dir die Kiste an" "nord" ,CHOICE-INVESTIGATE 97>
    <CHOICE "records.4" "Kehre zur Anhörung zurück" "west" ,CHOICE-INVESTIGATE 96>)
   (<EQUAL? ,HERE ,CAGE>

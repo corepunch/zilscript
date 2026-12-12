@@ -771,7 +771,9 @@ ajar, so examining it swings the door wide, as opening it does."
                 <RTRUE>)>>
 
 <ROUTINE SHOCK-CHAIR-F ()
-         <COND (<VERB? EXAMINE>
+         <COND (<AND <VERB? LISTEN RUB> ,BH-GLASS-ANSWERED>
+                <TELL "The buckle hangs a finger short of the metal. You have to pull the leather taut to make it touch." CR>)
+               (<VERB? EXAMINE>
                 <TELL "The chair is bolted to the floor. Leather restraints hang from the arms and legs, polished smooth where wrists and ankles fought them. Electrodes wait at temple height; beneath one, the metal has been bitten through." CR>
                 <RTRUE>)
                (<VERB? CLIMB-ON SIT>
@@ -843,6 +845,16 @@ ajar, so examining it swings the door wide, as opening it does."
                 <TELL "The canvas is rough and stiff. The stains feel crusty under your fingers." CR>
                 <RTRUE>)>>
 
+<GLOBAL BH-GLASS-PENDING <>>
+<GLOBAL BH-GLASS-ANSWERED <>>
+<ROUTINE I-BH-GLASS-ANSWER ()
+    <SETG BH-GLASS-PENDING <>>
+    <COND (<OR ,GAME-WON <NOT <EQUAL? ,HERE ,OBSERVATION-DECK ,ELECTROSHOCK-THEATER>>> <RFALSE>)>
+    <SETG BH-GLASS-ANSWERED T>
+    <COND (<EQUAL? ,HERE ,OBSERVATION-DECK>
+           <TELL "Below the glass, a buckle lifts a fraction from the arm of the chair and drops. You hear it through the stone under your shoes." CR>)
+          (T <TELL "A buckle taps the arm of the chair just as you reach the last step. From here the observation glass is a black rectangle." CR>)>>
+
 <ROUTINE MIRROR-F ()
          <COND (<VERB? EXAMINE LOOK-INSIDE>
                 <COND (<G? ,PATIENT-LORE 0>
@@ -852,13 +864,21 @@ ajar, so examining it swings the door wide, as opening it does."
                        <TELL "Through the mirror, you can see the electroshock theater below. The shock chair sits in the center like a throne of suffering." CR>)>
                 <RTRUE>)
           (<VERB? KNOCK>
-           <TELL "The glass is thick; your knock barely makes a sound. Down below, nothing looks up." CR>)
+           <COND (,BH-GLASS-ANSWERED
+                  <TELL "This time you keep your eyes on the buckle. It stays perfectly still." CR>)
+                 (T <COND (<NOT ,BH-GLASS-PENDING>
+                           <SETG BH-GLASS-PENDING T>
+                           <ENABLE <QUEUE I-BH-GLASS-ANSWER 2>>)>
+                    <TELL "The glass is thick; your knock barely makes a sound. Down below, nothing looks up." CR>)>
+           <RTRUE>)
           (<VERB? RUB>
            <TELL "The glass is cold, and your fingers leave a smear that slowly fades." CR>)>>
 
 <ROUTINE OBSERVATION-LOGBOOK-F ()
          <COND (<VERB? READ EXAMINE>
                 <TELL "The logbook contains clinical observations of treatments. One entry stands out: “Session 47 - Patient 189. Subject required maximum voltage. Seizure lasted 4 minutes. Memory loss total. Subject claims to be someone else now. Dr. Mordecai pleased with results. Proceeding to next phase.”" CR>
+                <COND (,BH-GLASS-ANSWERED
+                       <TELL "In the column marked NO RESPONSE the pencil has gone through the paper. You can fit a fingernail into the hole." CR>)>
                 <RTRUE>)
           (<VERB? SMELL>
            <TELL "Pencil shavings and damp." CR>)
@@ -2100,14 +2120,16 @@ test of whether the points were given; the VALUE, zeroed, is."
     <COND (<VERB? READ> <TELL "Starting at the foot of the cross, you can follow a single engraved line all the way round to its beginning." CR>)
           (<VERB? RUB> <TELL "The line feels like a fine groove even where the silver makes it look raised." CR>)>>
 
-<ROUTINE CORRIDOR-STEPS-F ()
-    <COND (<VERB? CLIMB-FOO CLIMB-UP> <DO-WALK ,P?UP>)>>
-
 <ROUTINE THEATER-STEPS-F ()
-    <COND (<VERB? CLIMB-FOO CLIMB-UP> <DO-WALK ,P?EAST>)>>
-
-<ROUTINE DECK-STEPS-F ()
-    <COND (<VERB? CLIMB-FOO CLIMB-DOWN> <DO-WALK ,P?WEST>)>>
+    <COND (<EQUAL? ,HERE ,OBSERVATION-DECK>
+           <COND (<VERB? EXAMINE>
+                  <TELL "The stairs take a sharp turn behind the mirror. From below, a patient could hear footsteps without seeing who was coming." CR>)
+                 (<VERB? CLIMB-FOO CLIMB-DOWN> <DO-WALK ,P?WEST>)
+                 (<VERB? LISTEN>
+                  <TELL "You shift your weight. Two floors of stone tell the empty chair you are here." CR>)>)
+          (<VERB? CLIMB-FOO CLIMB-UP> <DO-WALK ,P?EAST>)
+          (<VERB? LISTEN>
+           <TELL "You wait for the footsteps to pass the turn. They never do." CR>)>>
 
 <ROUTINE GRAVEL-PATH-F ()
     <COND
@@ -2125,6 +2147,10 @@ test of whether the points were given; the VALUE, zeroed, is."
 
 <ROUTINE STONE-STEPS-F ()
     <COND
+          (<AND <EQUAL? ,HERE ,BASEMENT-CORRIDOR> <VERB? EXAMINE>>
+           <TELL "The lowest step has two worn grooves, the width of a stretcher apart." CR>)
+          (<VERB? CLIMB-UP CLIMB-FOO> <DO-WALK ,P?UP>)
+          (<AND <VERB? CLIMB-DOWN> <EQUAL? ,HERE ,BASEMENT-STAIRS>> <DO-WALK ,P?DOWN>)
           (<VERB? RUB>
            <TELL "The stone is slick and cold with wet." CR>)
           (<VERB? LISTEN>

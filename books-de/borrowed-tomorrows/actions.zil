@@ -1,3 +1,6 @@
+<SYNTAX WINKE OBJECT = V-WAVE>
+<SYNTAX WINKE ZU OBJECT = V-WAVE>
+<SYNONYM WINKE WINK WINKEN>
 <SYNTAX UNFOLD OBJECT = V-UNFOLD>
 <SYNTAX UNFOLD OUT OBJECT = V-UNFOLD>
 <SYNONYM UNFOLD SPREAD FLATTEN ENTFALTE ENTFALTEN>
@@ -106,7 +109,7 @@
         <TELL "Der Ausleihschrank steht vor dem großen Fenster. ">
         <COND (,ON-LOAN <TELL "Nur das Sonnenlicht von heute fällt noch auf die Dielen.">)
               (T <TELL "Neben dem heutigen Sonnenlicht liegt ein schmaler goldener Streifen. Das muss das Licht von morgen sein.">)>
-        <TELL " Im Osten führt ein Bogen ins Faltzimmer, im Norden liegt das trockene Becken und im Westen die Schreiberstufe." CR>)>>
+        <TELL " Im Osten führt ein Bogen ins Faltzimmer, im Norden liegt das Becken und im Westen die Schreiberstufe." CR>)>>
 <ROUTINE FOLDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "Das hölzerne Faltbrett füllt fast das ganze Faltzimmer. Der Bogen im Westen führt zurück zur Ausleihhalle. Im Norden geht eine Treppe zur Leseterrasse hinauf, der Fliesenschrank liegt im Süden und das Obergeschoss im Osten." CR>)>>
@@ -266,6 +269,45 @@
         <TELL "Ting! Der Messington klingt über die Brüstung. Weit unten schaut eine Taube hoch." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,FRAME>>
         <TELL "Der Rahmen ist an der Terrasse festgeschraubt. Er gehört hierher, wo ihn unten alle sehen können." CR>)>>
+;"The baker can see a wave only from the terrace. She answers what is
+in the frame when she looks up, not what the player was carrying earlier."
+<GLOBAL BT-BAKER-LOOKING <>>
+<GLOBAL BT-BAKER-READY <>>
+
+<ROUTINE BT-MARKET-CHAIR-F ()
+ <COND (<NOT <VERB? EXAMINE>> <TELL "Der Stuhl ist weit unten auf dem Markt." CR>)
+       (,BT-BAKER-READY <TELL "Die Bäckerin hält ihn jetzt mit einer Hand. Die andere hält sie ans Ohr." CR>)
+       (,ON-LOAN <TELL "Zwei Beine draußen, zwei drinnen. Vor der Tür liegt kein Schatten." CR>)
+       (T <TELL "Auf der dunklen Lehne zählst du fünf weiße Finger." CR>)>>
+
+<ROUTINE BT-BAKER-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,BT-BAKER>> <RFALSE>)
+       (<NOT <EQUAL? ,HERE ,TERRACE>>
+        <TELL "Die Öffnung in der Beckenwand gibt nur den Blick auf die halbe Bäckerei frei. Von der Terrasse aus könntet ihr einander sehen." CR>)
+       (<VERB? EXAMINE LISTEN>
+        <COND (,BT-BAKER-READY <TELL "Sie stützt den Stuhl an der Hüfte ab. Die freie Hand hält sie ans Ohr." CR>)
+              (,ON-LOAN <TELL "Die Bäckerin hält einen Stuhl halb aus der Tür. Ihr Blick wandert von den Stuhlbeinen zu der Stelle, wo ihr Schatten sein müsste." CR>)
+              (T <TELL "Mit der Schürze wischt sie das Mehl vom Stuhl. Nach drei Versuchen bleibt ein weißer Handabdruck." CR>)>)
+       (<VERB? WAVE HELLO TELL>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <COND (,BT-BAKER-LOOKING <TELL "Sie dreht sich schon um." CR>)
+              (,BT-BAKER-READY <TELL "Sie nickt. Sie sieht die Seite. Jetzt wartet sie auf deine Stimme." CR>)
+              (T <SETG BT-BAKER-LOOKING T>
+                 <ENABLE <QUEUE I-BT-BAKER-ANSWER 2>>
+                 <TELL "Du winkst mit beiden Armen. Ein Kind zupft an ihrer Schürze und zeigt nach oben." CR>)>
+        <RTRUE>)
+       (T <TELL "Sie steht drüben auf der anderen Seite des Platzes, außer Reichweite." CR>)>>
+
+<ROUTINE I-BT-BAKER-ANSWER ()
+ <SETG BT-BAKER-LOOKING <>>
+ <COND (<NOT <EQUAL? ,HERE ,TERRACE>> <RFALSE>)
+       (<IN? ,LEAF ,FRAME>
+        <SETG BT-BAKER-READY T>
+        <COND (<NOT <FSET? ,BT-BAKER ,TOUCHBIT>> <FSET ,BT-BAKER ,TOUCHBIT> <SCORE-UPD 3>)>
+        <TELL "Die Bäckerin beschattet die Augen. Mit einem Finger zeichnet sie die breite Seite in die Luft. Dann legt sie die Hand ans Ohr." CR>)
+       (,ON-LOAN <TELL "Sie zeigt auf den leeren Rahmen. Mit Daumen und Zeigefingern formt sie ein Rechteck. Du siehst es über den ganzen Platz hinweg." CR>)
+       (T <TELL "Sie winkt mit der mehligen Hand. Eine kleine weiße Wolke schwebt über der Tür." CR>)>>
+
 <ROUTINE MARKET-F ()
  <COND (<AND <VERB? EXAMINE> <NOT <EQUAL? ,HERE ,TERRACE>>>
         <TELL "Durch den Spalt siehst du weit unten ein Stück vom Markt: die Ecke eines gestreiften Stands und einen Streifen Pflaster. Von der Leseterrasse aus hättest du einen besseren Blick." CR>)
@@ -336,7 +378,7 @@
        (<VERB? KICK ATTACK>
         <TELL "Du hältst inne. Eine Delle am Schrank könnte man ausbessern. Bei morgen wäre das etwas anderes." CR>)
        (<AND <VERB? TAKE> <IN? ,LEAF ,FRAME>>
-        <COND (<EQUAL? <ITAKE> T> <TELL "Du hebst die beiden Klammern an und fängst das Blatt auf, bevor der Wind es erwischt." CR>)>
+        <COND (<EQUAL? <ITAKE> T> <SETG BT-BAKER-READY <>> <TELL "Du hebst die beiden Klammern an und fängst das Blatt auf, bevor der Wind es erwischt." CR>)>
         <RTRUE>)
        (<AND <VERB? TAKE> <IN? ,LEAF ,CASE>>
         <COND (<FSET? ,CASE ,OPENBIT>
@@ -370,6 +412,8 @@
               (T <TELL "Das winzige Quadrat rührt sich nicht. Zum Flattern ist es zu fest gefaltet." CR>)>)>>
 <ROUTINE PUBLISH-LOAN ()
  <SETG PUBLISHED-LOAN T>
+ <COND (,BT-BAKER-READY
+        <TELL "Du lässt dir Zeit mit dem Wort, wie sie es dir beim Herausgeben des Wechselgelds beigebracht hat. Eine Silbe für jede Münze." CR>)>
  <SCORE-UPD 12>
  <BT-DISTRICT-CODA>
  <TELL "Am Leserahmen sprichst du das einzige Wort auf dem Blatt so deutlich aus, wie du kannst: MORGEN. Das breite Papier leuchtet. Unten auf dem Markt rufen hundert Stimmen ihre Namen zurück, eine nach der anderen, bis alle freie Fläche neben deinem Namen beschrieben ist. Ein Karrenrad beendet seine Drehung. Die Schatten werden länger. Die Bäckerin stellt ihren Stuhl zwischen die Stände. „Bis morgen“, ruft sie wieder. Diesmal antwortet ihr der ganze Platz." CR CR
@@ -390,6 +434,7 @@
 <SYNTAX TURN OBJECT = V-SPIN>
 
 <SYNTAX SIT ON OBJECT = V-BT-SIT>
+<SYNONYM SIT SITZ>
 <SYNONYM WIND SPANNE SPANN>
 
 <ROUTINE V-BT-SIT () <TELL "Dort kannst du dich nicht hinsetzen." CR>>
@@ -439,6 +484,10 @@
        (T <TELL "Die Nebenräume laufen nicht weg. Untersuche, was du erreichen kannst, oder folge dem nächsten Gang. Du kannst jederzeit in die Bibliothek zurückkehren." CR>)>>
 
 <ROUTINE BT-DISTRICT-CODA ()
+ <COND (<IN? ,BT-RED-BOOT ,BT-EDDA>
+        <TELL "Neben Edda hüpft ein kleiner roter Stiefel die Straße hinunter." CR>)>
+ <COND (,BT-WINDOW-ANSWERED
+        <TELL "Sogar im untersten Fenster hebt sich die Hand." CR>)>
  <COND (<OR ,BT-WITNESS-DONE ,BT-HEAT-DONE ,BT-SEED-DONE ,BT-CLOCK-DONE ,BT-MEND-DONE ,BT-ROOF-DONE>
         <TELL "Du hebst das breite Blatt. In seinen Falten reicht das Tageslicht weiter, als du gedacht hast." CR>
         <COND (,BT-WITNESS-DONE <TELL "Ein neuer Kreis erscheint auf dem Blatt, in dem noch kein Name steht." CR>)>
@@ -453,7 +502,7 @@
         <TELL "Auf dem Kinderhocker sind zwei kleine Schuhabdrücke.">
         <COND (<IN? ,BT-IVO ,HERE>
                <TELL " Ivo fährt mit dem Finger die Buchstaben seines Namens auf dem Ärmel nach. Der letzte hat sich in ein kleines Rad verwandelt.">)>
-        <CRLF>
+        <TELL " Im Osten liegt die Ausleihhalle." CR>
         <RTRUE>)>>
 
 <ROUTINE BT-SHORT-STOOL-F ()
@@ -472,23 +521,27 @@
               (T <TELL "Beide Fersen erreichen den Boden. So viel hat richtig gemacht, wer die Beine gekürzt hat." CR>)> <RTRUE>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SHORT-STOOL>> <TELL "Du lässt den Kinderhocker stehen. Jemand hat seine Beine von Hand gekürzt. Keines ist ganz so lang wie das andere." CR>)>>
 
+<ROUTINE BT-SHARE-TAG ()
+ <COND (<NOT <OR <HELD? ,BT-OPEN-TAG> <IN? ,BT-OPEN-TAG ,HERE>
+                 <AND <IN? ,BT-OPEN-TAG ,BT-SHORT-STOOL> <NOT <FSET? ,BT-OPEN-TAG ,INVISIBLE>>>>>
+        <TELL "Zum Anbieten musst du das Schild in der Hand halten." CR>)
+       (T <COND (<NOT ,BT-WITNESS-DONE> <SETG BT-WITNESS-DONE T> <SCORE-UPD 5>)>
+        <MOVE ,BT-OPEN-TAG ,BT-SCRIBES-STEP>
+        <FCLEAR ,BT-OPEN-TAG ,INVISIBLE>
+        <TELL "Ivo dreht die leeren Handflächen nach oben und legt dann das Schildchen zwischen euch auf die Stufe. „Wenn ich es behalte, muss die nächste Person mich darum bitten. So kommen wir beide heran.“" CR>)>>
+
 <ROUTINE BT-OPEN-TAG-F ()
  <COND (<NOT <EQUAL? ,PRSO ,BT-OPEN-TAG>> <RFALSE>)
        (<VERB? EXAMINE READ>
         <TELL "Das Ahornholz ist auf beiden Seiten glatt gerieben. Es steht kein Name darauf. Zwei helle Spuren am Rand verraten, dass man es oft aus einem Schlitz gehoben hat." CR>)
        (<AND <VERB? GIVE> <EQUAL? ,PRSI ,BT-IVO>>
-        <MOVE ,BT-OPEN-TAG ,BT-SCRIBES-STEP>
-        <FCLEAR ,BT-OPEN-TAG ,INVISIBLE>
-        <TELL "Ivo dreht die leeren Handflächen nach oben und legt dann das Schildchen zwischen euch auf die Stufe. „Wenn ich es behalte, muss die nächste Person mich darum bitten. So kommen wir beide heran.“" CR>
-        <RTRUE>)>>
+        <BT-SHARE-TAG> <RTRUE>)>>
 
 <ROUTINE V-BT-GIVE-TAG ()
  <COND (<AND <EQUAL? ,PRSO ,BT-OPEN-TAG> <EQUAL? ,PRSI ,BT-IVO>>
-        <MOVE ,BT-OPEN-TAG ,BT-SCRIBES-STEP>
-        <FCLEAR ,BT-OPEN-TAG ,INVISIBLE>
-        <TELL "Ivo dreht die leeren Handflächen nach oben und legt dann das Schildchen zwischen euch auf die Stufe. „Wenn ich es behalte, muss die nächste Person mich darum bitten. So kommen wir beide heran.“" CR>
-        <RTRUE>)
-       (T <RFALSE>)>>
+        <BT-SHARE-TAG> <RTRUE>)
+       (<HELD? ,PRSO> <PERFORM ,V?GIVE ,PRSO ,PRSI> <RTRUE>)
+       (T <TELL "Nimm es erst in die Hand." CR>)>>
 
 <ROUTINE BT-IVO-F ()
  <COND (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>> <BT-IVO-HEARS-LEAF>)
@@ -509,7 +562,7 @@
         <COND (<IN? ,BT-WAITING-CUSHION ,HERE>
                <TELL "Aus Stücken verschiedener Mäntel wurde ein Sitzkissen zusammengenäht.">)
               (T <TELL "Ein sauberes Quadrat im Holz verrät, wo das Sitzkissen lag.">)>
-        <CRLF>
+        <TELL " Im Osten liegt das trockene Becken. Im Süden arbeitet eine Schusterin." CR>
         <RTRUE>)>>
 
 <ROUTINE BT-WAITING-CUSHION-F ()
@@ -523,7 +576,7 @@
  <COND (<EQUAL? .R ,M-LOOK>
         <COND (<IN? ,BT-PROOF-TILE ,HERE> <TELL "Eine Gärfliese, kaum größer als ein belegtes Brot, steht auf ihrer schmalen Seite.">)
               (T <TELL "Die Nische für die Fliese ist leer. Ein heller Umriss zeigt, wo sie stand.">)>
-        <CRLF>)>>
+        <TELL " Im Osten liegt der Ofen, im Norden das Faltzimmer." CR>)>>
 
 <ROUTINE BT-PROOF-TILE-F ()
  <COND (<VERB? EXAMINE> <TELL "Zwei eingeritzte Striche am Rand unterscheiden die gemeinsame Ablage von der heißesten Stelle." CR>)
@@ -542,23 +595,50 @@
        (<VERB? RUB> <TELL "An beiden Rändern ist es fast so warm wie in der Mitte. Die Wärme war für alle gedacht, die den Ofen benutzen." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-COMMUNAL-TRIVET>> <TELL "Du lässt den Topfuntersetzer an seinem Platz. In seine flache Vertiefung passt genau die Gärfliese." CR>)>>
 
+<ROUTINE BT-BREAD-COURT-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <COND (,BT-HEAT-DONE <TELL "Das Brotblech steht zwischen den Bänken. Darüber flimmert die Luft. Die Treppe zum Dach ist frei.">)
+              (T <TELL "Ein Ende des Brotblechs ist kalt. Die Treppe hinauf ist versperrt.">)>
+        <TELL " Der Ofen liegt im Norden." CR>)>>
+
+<ROUTINE BT-STORY-WALL-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <COND (,BT-MIRROR-DOWN <TELL "Der Wandspiegel fängt das unterste Fenster der Gasse ein.">)
+              (T <TELL "Der Wandspiegel wirft ein helles Viereck an die Decke.">)>
+        <TELL " Im Norden liegt die Mondkehre, im Süden der letzte Sims. Drei Stufen führen zum Scherenschnittabsatz hinunter." CR>)>>
+
+<ROUTINE BT-LAST-LEDGE-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <COND (,BT-MEND-DONE <TELL "Ein Leinenband hält die Luke offen. Die Leiter führt zum Schranksims hinab.">)
+              (T <TELL "Die Luke nach unten ist zu. Ein gerissener Faden ragt aus dem Spalt.">)>
+        <TELL " Die Nachtliste hängt am Weg nach Norden zur Geschichtenwand." CR>)>>
+
 <ROUTINE BT-BREAD-TRAY-F ()
  <COND (<VERB? EXAMINE> <COND (,BT-HEAT-DONE <TELL "Beide Bänke haben etwas von der Wärme abbekommen. Das Blech ist an beiden Enden gleich warm." CR>) (T <TELL "Eine Kerbe im Blech markiert jeden sechsten Laib. Keine Familie sollte beim Abmessen herausfallen." CR>)>)
        (<VERB? SEARCH> <TELL "Unter dem Blech ist ein schmaler Sims für Krümel. Selbst für die Spatzen war ein Platz vorgesehen." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-BREAD-TRAY>> <TELL "Du lässt das Brotblech liegen. Kerben im Blech zeigen, wie die Laibe abgezählt wurden." CR>)>>
 
 <ROUTINE BT-COPPER-SPOUT-F ()
- <COND (<VERB? EXAMINE> <COND (,BT-SEED-DONE <TELL "Die Tülle summt jetzt ohne Unterbrechung. Das kleinere Beet braucht sich keine Tropfen mehr vom größeren zu borgen." CR>) (T <TELL "Das Wasser hat einen dünnen Halbmond in die untere Lippe geschliffen. Er reicht von einem Rand zum anderen." CR>)>)
+ <COND (<VERB? TURN SPIN MOVE>
+        <SETG BT-SEED-DONE T>
+        <TELL "Du drehst die gebogene Tülle, bis auf jede Seite ein Tropfen fällt. Unten in den Saatbeeten färben sich zwei Reihen Erde dunkel." CR>)
+       (<VERB? EXAMINE> <COND (,BT-SEED-DONE <TELL "Die Tülle summt jetzt ohne Unterbrechung. Das kleinere Beet braucht sich keine Tropfen mehr vom größeren zu borgen." CR>) (T <TELL "Das Wasser hat einen dünnen Halbmond in die untere Lippe geschliffen. Er reicht von einem Rand zum anderen." CR>)>)
        (<VERB? LISTEN> <TELL "Aus der Wand kommt ein tiefes, gleichmäßiges Geräusch. Eine Flut würde viel lauter gegen den Stein schlagen." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-COPPER-SPOUT>> <TELL "Du lässt die Kupfertülle stehen. Das Wasser hat in ihre untere Lippe einen flachen Halbmond geschliffen." CR>)>>
 
 <ROUTINE BT-SECOND-PENDULUM-F ()
  <COND (<VERB? EXAMINE> <TELL "Der Kreidebogen sieht aus, als hätte jemand erwartet, dass jeder Fuß seinem Takt folgt." CR>)
-       (<VERB? PUSH> <TELL "Du hältst das Pendel einen Moment fest. Die Kreidelinie bleibt an der Wand, obwohl du einen Schlag ausgelassen hast." CR>)
+       (<VERB? PUSH>
+        <COND (,BT-CLOCK-DONE <TELL "Der langsamere Takt lässt schon Zeit zum Atmen." CR>)
+              (T <SETG BT-CLOCK-RETURN T>
+                 <TELL "Du hältst das Gewicht einen Schlag lang fest. Die Kreidelinie bleibt an der Wand. Im Süden verfehlt der Hammer die Trommel. Zwischen den Schlägen ist Platz zum Klopfen." CR>)>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-SECOND-PENDULUM>> <TELL "Du lässt das Sekundenpendel hängen. Sein Kreidebogen gibt jedem Fuß denselben Takt vor." CR>)>>
 
 <ROUTINE BT-WOODEN-DRUM-F ()
  <COND (<VERB? EXAMINE> <TELL "Die Schlagfläche ist aus Stirnholz. An einer schmalen Stelle traf der Filzhammer immer ein wenig zu spät." CR>)
+       (<AND <VERB? KNOCK> ,BT-CLOCK-RETURN>
+        <SETG BT-CLOCK-DONE T>
+        <TELL "Du schlägst in die Pause, die das Pendel gelassen hat. Der Ton bleibt lange genug in der Luft, bis ein Kind draußen in Ruhe bis zehn gezählt hat." CR>)
        (<VERB? KNOCK> <TELL "Der Ton ist weder schneller noch lauter als das Ticken von unten. Er bleibt nur lange genug in der Luft, dass noch jemand zuhören kann." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-WOODEN-DRUM>> <TELL "Du lässt die Holztrommel stehen. Eine schmale Stelle zeigt, wo der Filzhammer verspätet auftraf." CR>)>>
 
@@ -566,7 +646,7 @@
  <COND (<EQUAL? .R ,M-LOOK>
         <COND (<IN? ,BT-LINEN-RIBBON ,HERE> <TELL "Ein Leinenband liegt flach auf dem Tisch. In einer Tasche würde es kaum Platz brauchen.">)
               (T <TELL "Ein kleiner dunkler Streifen zeigt, wo auf dem Lumpentisch ein Band lag.">)>
-        <CRLF>)>>
+        <TELL " Im Westen tickt das Pendel. Im Osten liegt eine Luke." CR>)>>
 
 <ROUTINE BT-LINEN-RIBBON-F ()
  <COND (<VERB? EXAMINE> <TELL "Unter die abgenutzten Kanten ist ein zweiter Stoffstreifen gearbeitet. So musste niemand die Kanten umsäumen." CR>)
@@ -575,6 +655,20 @@
         <COND (<EQUAL? ,HERE ,BT-RAG-TABLE> <FSET ,BT-LINEN-RIBBON ,NDESCBIT>)
               (T <FCLEAR ,BT-LINEN-RIBBON ,NDESCBIT>)>
         <RFALSE>)>>
+
+<ROUTINE BT-BINDING-SEAM-F ()
+ <COND (<AND <VERB? PUT-ON PUT> <EQUAL? ,PRSI ,BT-BINDING-SEAM>>
+        <COND (<NOT <EQUAL? ,PRSO ,BT-LINEN-RIBBON>>
+               <TELL "Zu steif. Die Naht muss sich beim Umblättern biegen können." CR>)
+              (,BT-MEND-DONE <TELL "Die Naht hält. Die Luke lässt sich wieder bewegen." CR>)
+              (<NOT <HELD? ,BT-LINEN-RIBBON>> <TELL "Nimm erst das Band." CR>)
+              (T <SETG BT-MEND-DONE T> <SCORE-UPD 3> <REMOVE ,BT-LINEN-RIBBON>
+                 <TELL "Du ziehst das Leinenband durch jedes Lochpaar. Kaum ziehst du die letzte Schlaufe glatt, schwingt die Luke nach oben, ohne die Seite einzureißen." CR>)>
+        <RTRUE>)
+       (<VERB? THROUGH CLIMB-FOO CLIMB-UP> <DO-WALK ,P?UP> <RTRUE>)
+       (<VERB? EXAMINE OPEN RUB>
+        <COND (,BT-MEND-DONE <TELL "Beim Anheben der Luke legt sich das Leinen in eine kleine Falte. Der Weg nach oben ist frei." CR>)
+              (T <TELL "Beiderseits des Risses verläuft eine Reihe Löcher. Ein letzter Leinenfaden hält die Seiten zusammen. Ein ganzes Band würde reichen." CR>)>)>>
 
 <ROUTINE BT-REPAIR-TALLY-F ()
  <COND (<VERB? EXAMINE> <TELL "Wer zuletzt hier geflickt hat, machte einen Strich für die Arbeit. Das Namensfeld blieb leer." CR>)
@@ -587,7 +681,13 @@
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,BT-MOON-HOOK>> <TELL "Du lässt den Mondhaken in der Wand. Der Schirm daran hat einst die Augen der Leute unten geschützt." CR>)>>
 
 <ROUTINE BT-WALL-MIRROR-F ()
- <COND (<VERB? EXAMINE>
+ <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BT-WALL-MIRROR> <EQUAL? ,PRSO ,BT-WAIT-MASK>>
+        <COND (,BT-MIRROR-DOWN
+               <SETG BT-ROOF-DONE T>
+               <TELL "Du hältst die Schablone an den geneigten Spiegel. Zwei kleine Monde wandern über die Gasse. Am untersten Fenster hebt ein Kind zwei Finger. Du steckst die Karte wieder ein." CR>)
+              (T <TELL "Beide Monde landen an der Decke. Der Spiegel steht zu steil." CR>)>
+        <RTRUE>)
+       (<VERB? EXAMINE>
         <TELL "Am Rahmen ist kein Name eingraviert. Im Lot ist ein tiefer Daumenabdruck, wo jemand den Spiegel festgehalten hat." CR>
         <COND (,BT-MIRROR-DOWN <TELL "Der blanke Fuß steht in einer Kerbe mit der Aufschrift NIEDRIGES LEIHFENSTER." CR>)
               (T <TELL "Unter der jetzigen Kerbe ist eine flachere." CR>)>)
@@ -596,6 +696,9 @@
                <SETG BT-MIRROR-DOWN <>>
                <TELL "Du drehst den Spiegel bis zur alten oberen Marke zurück." CR>)
               (T <SETG BT-MIRROR-DOWN T>
+                 <COND (<NOT ,BT-WINDOW-ANSWERED>
+                        <SETG BT-WINDOW-ANSWERED T> <SCORE-UPD 2>
+                        <TELL "Im untersten Fenster schiebt sich eine Hand ins Licht. Fünf kleine Schatten winken zurück." CR>)>
                  <TELL "Du stellst ihn flacher. Die entferntesten Fenster sehen immer noch klein aus, liegen jetzt aber im Licht vor dir." CR>
                  <TELL "Ein heller Strich zeigt die kleinen Stufen hinunter." CR>)>
         <RTRUE>)
@@ -647,6 +750,8 @@
        (<EQUAL? ,HERE ,BT-RAG-TABLE>
         <COND (<OR <HELD? ,BT-LINEN-RIBBON> <IN? ,BT-LINEN-RIBBON ,HERE>> <CHOICE "bt.annex.5.2.inspect" "Leinenband untersuchen" "untersuche Leinenband" ,CHOICE-INVESTIGATE 76> <CHOICE "bt.annex.5.2.try" "Leinenband befühlen" "befühle Leinenband" ,CHOICE-INTERACT 73> <COND (<IN? ,BT-LINEN-RIBBON ,HERE> <CHOICE "bt.annex.5.2.take" "Leinenband mitnehmen" "nimm Leinenband" ,CHOICE-PROGRESS 96>)>)>)
        (<EQUAL? ,HERE ,BT-CABINET-LEDGE>
+        <COND (<AND <NOT ,BT-MEND-DONE> <HELD? ,BT-LINEN-RIBBON>>
+               <CHOICE "ledge.seam" "Die gerissene Naht flicken" "lege band auf naht" ,CHOICE-INTERACT 85>)>
         <CHOICE "bt.annex.5.11.inspect" "Flickliste untersuchen" "untersuche Flickliste" ,CHOICE-INVESTIGATE 76>
         <CHOICE "bt.annex.5.11.try" "Flickliste lesen" "lies Flickliste" ,CHOICE-INTERACT 73>
         <COND (,BT-MEND-DONE <CHOICE "bt.annex.5.11.up" "Hinauf: Letzter Sims" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)>)
@@ -687,7 +792,7 @@
                <CHOICE "hall.borrow" "Das letzte Morgenblatt ausleihen" "nimm Morgenblatt" ,CHOICE-PROGRESS 96>)
               (<HELD? ,LEAF>
                <CHOICE "hall.return" "Das Blatt in den Schrank zurücklegen" "lege Morgenblatt in Ausleihschrank" ,CHOICE-EXPERIMENT 38>)>
-        <C-MOVE "hall.basin" "Zum trockenen Becken gehen" "norden">
+        <C-MOVE "hall.basin" "Zum Becken gehen" "norden">
         <C-MOVE "hall.folding" "Ins Faltzimmer gehen" "osten">)
        (<EQUAL? ,HERE ,BASIN>
         <CHOICE "basin.receipt" "Den alten Leihschein lesen" "lies Leihschein" ,CHOICE-INVESTIGATE 95>
@@ -701,6 +806,8 @@
         <C-MOVE "folding.hall" "Zurück zur Ausleihhalle" "westen">
         <C-MOVE "folding.terrace" "Zur Leseterrasse hinaufgehen" "norden">)
        (<EQUAL? ,HERE ,TERRACE>
+        <COND (<AND <NOT ,BT-BAKER-READY> <NOT ,BT-BAKER-LOOKING>>
+               <CHOICE "terrace.wave" "Der Bäckerin winken" "winke der bäckerin" ,CHOICE-INTERACT 66>)>
         <CHOICE "terrace.inspect" "Den Leserahmen genau betrachten" "untersuche Leserahmen" ,CHOICE-INVESTIGATE 73>
         <COND (<AND <HELD? ,LEAF> <OR ,WIDE-LOAN ,RECEIPT-READ>>
                <CHOICE "terrace.fit" "Das Blatt in den Rahmen einspannen" "stecke Morgenblatt in Leserahmen" ,CHOICE-PROGRESS 96>)
@@ -708,7 +815,7 @@
                <CHOICE "terrace.read" "Vom Rahmen dem Markt vorlesen" "lies Leserahmen" ,CHOICE-PROGRESS 97>
                <CHOICE "terrace.unfit" "Das Blatt aus dem Rahmen nehmen" "nimm Morgenblatt" ,CHOICE-EXPERIMENT 35>)>
         <C-MOVE "terrace.folding" "Ins Faltzimmer hinuntergehen" "süden">
-        <C-MOVE "terrace.basin" "Zum trockenen Becken gehen" "westen">)>
+        <C-MOVE "terrace.basin" "Zum Becken gehen" "westen">)>
  <COND (<IN? ,LEAF ,HERE>
         <CHOICE "recover.leaf" "Das Blatt aufheben" "nimm Morgenblatt" ,CHOICE-PROGRESS 91>)
        (<HELD? ,LEAF>
@@ -737,12 +844,13 @@
         <TELL "Das kurze Ende der Schusterbank ist glatt gerieben.">
         <COND (<NOT <IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>>
                <TELL " Die Bank wackelt.">)>
-        <COND (<IN? ,BT-EDDA ,HERE>
+        <COND (<IN? ,BT-RED-BOOT ,BT-EDDA> <TELL " Edda hält den geflickten Stiefel im Schoß.">)
+              (<IN? ,BT-EDDA ,HERE>
                <TELL " Edda beugt sich über einen roten Stiefel.">)
               (T <TELL " Roter Faden hängt an der Bank.">)>
         <COND (<IN? ,BT-WAITING-CUSHION ,BT-FIT-FOOT>
                <TELL " Ein Kissen steckt unter dem kurzen Bein.">)>
-        <CRLF>
+        <TELL " Die Stufen führen nach Norden zur Wartebank." CR>
         <RTRUE>)>>
 
 <ROUTINE BT-FIT-BENCH-F ()
@@ -793,12 +901,19 @@
 
 <ROUTINE BT-EDDA-STITCH ()
  <COND (<IN? ,BT-EDDA ,BT-LAST-FITTING>
+        <COND (<IN? ,BT-RED-BOOT ,BT-EDDA>
+               <TELL "Edda prüft die beiden Stiche. „Halten noch“, sagt sie. „Alle beide.“" CR>
+               <RTRUE>)>
+        <SCORE-UPD 5>
         <MOVE ,BT-RED-BOOT ,BT-EDDA>
-        <TELL "Edda schiebt den Stiefel ans Arbeitsende und zieht zwei schnelle Stiche durch die Stelle, wo der Kleber halten sollte. „Das hält bis zu seiner Tür.“ Sie prüft die Sohle einmal. „Ich wollte eigentlich den Nachmittag ausleihen. Was ich wollte, war, mit ihm noch bei Tageslicht nach Hause zu gehen.“ Vorsichtig legt sie den Stiefel ab." CR>)>
+        <TELL "Edda schiebt den Stiefel ans Arbeitsende und zieht zwei schnelle Stiche durch die Stelle, wo der Kleber halten sollte. „Das hält bis zu seiner Tür.“ Sie prüft die Sohle einmal. „Ich wollte eigentlich den Nachmittag ausleihen. Was ich wollte, war, mit ihm noch bei Tageslicht nach Hause zu gehen.“ Sie legt den Stiefel in den Schoß." CR>)>
  <RTRUE>>
 
 <ROUTINE BT-EDDA-F ()
- <COND (<VERB? EXAMINE TELL>
+ <COND (<AND <VERB? EXAMINE TELL HELLO> <IN? ,BT-RED-BOOT ,BT-EDDA>>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <TELL "Edda fährt mit dem Daumen über die Stiche. „Sieh mal. Es ist sogar noch ein bisschen Nachmittag übrig.“" CR>)
+       (<VERB? EXAMINE TELL>
         <COND (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>>
                <TELL "„Wenn ich deinen ganzen Nachmittag nehme, kann jemand anderes seinen nicht beenden“, sagt Edda. Sie schiebt einen nassen Lockensträhnen von der Stiefelabsatz. „Kannst du stattdessen eine Hand halten?“" CR>)
               (T <TELL "„Ich habe meinen Namen für mehr Nachmittag eingetragen“, sagt Edda. Sie klemmt die rote Sohle mit dem Daumen fest. „Dazu braucht man beim Nähen zwei Hände und noch eine dritte, damit die Bank ruhig bleibt. Wenn du Zeit hast, am kurzen Ende zu sitzen, würde das reichen.“" CR>)>

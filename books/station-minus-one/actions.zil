@@ -397,6 +397,7 @@
 <GLOBAL SN-ISOLATED <>>
 <GLOBAL SN-DRAINED <>>
 <GLOBAL SN-BYPASS-OPEN <>>
+<GLOBAL SN-HEATED <>>
 <GLOBAL SN-NAMED <>>
 <GLOBAL SN-TICKET-DATED <>>
 <GLOBAL SN-NELLA-READ <>>
@@ -414,6 +415,7 @@
 <ROUTINE SN-DO-DRAIN ()
  <COND (,SN-DRAINED <TELL "The sump is empty enough to keep the low cut clear." CR>)
        (T <SETG SN-DRAINED T> <SCORE-UPD 3>
+        <ENABLE <QUEUE I-SN-SUMP 2>>
         <TELL "You pull the plug. The pan empties into a broad pipe under the walk; on the other side the low cut stops sloshing." CR>)>>
 
 <ROUTINE SN-DO-BYPASS ()
@@ -423,11 +425,25 @@
        (T <SETG SN-BYPASS-OPEN T> <SCORE-UPD 3>
         <TELL "You lift the hatch until its tongue catches. The low cut below is clear." CR>)>>
 
+<ROUTINE SN-DO-WARM ()
+ <COND (,SN-HEATED <TELL "The flap is up. Warm air is still moving through the duct." CR>)
+       (T <SETG SN-HEATED T> <SCORE-UPD 3>
+          <TELL "You lift the flap. Far down the duct a radiator knocks, then another. If anyone gets off tonight they can wait somewhere warm." CR>)>>
+
+<ROUTINE I-SN-SUMP ()
+ <DISABLE <INT I-SN-SUMP>>
+ <SETG SN-CISTERN-DRAINED T>
+ <COND (<==? ,HERE ,SN-DRAINPLUG ,SN-CISTERN-LANDING ,SN-RADIANT>
+        <TELL CR "The water rattles down the last few feet of copper. In the sudden quiet you can hear the bell finish ringing." CR>)
+       (T <RFALSE>)>>
+
 <ROUTINE SN-DO-NAMES ()
- <COND (<NOT ,SN-NELLA-READ> <TELL "A named report needs a witness record, not just a voice across the rail." CR>)
-       (,SN-NAMED <TELL "The name already shows in both copies. Turning it farther would call her a mechanical copy." CR>)
-       (T <SETG SN-NAMED T> <SCORE-UPD 5>
-        <TELL "You turn the wheel to NAMED PASSENGER REPORT. The two current entries are clipped together instead of the first being laid across the second. Whatever happens at the berth, the station will carry Nella Vale's name." CR>)>>
+ <COND (,SN-NAMED <TELL "Nella Vale. The ink has dried on both copies." CR>)
+       (<NOT <IN? ,SN-DRAWER-PROP ,SN-LEDGER-PROP>>
+        <TELL "The signature runs off the page after the N. The rest belongs on the missing half of the blue call ticket." CR>)
+       (T <SETG SN-NELLA-READ T> <SCORE-UPD 3>
+          <SETG SN-NAMED T> <SCORE-UPD 5>
+          <TELL "You match the broken N to the curve on the ticket. Nella Vale. The last stroke of her name crosses both dates. You copy it onto both pages, under DRIVER, not CARGO." CR>)>>
 
 <ROUTINE SN-DO-CALL ()
  <COND (<NOT ,LOOP-OBSERVED>
@@ -486,6 +502,8 @@
 
 <ROUTINE SN-END-CODA ()
  <SN-GOODBYE-CODA>
+ <COND (<AND ,SN-HEATED <==? ,STATION-END 1>>
+        <TELL "The waiting room fills first. Someone sets two cups on one saucer to make room for a third." CR>)>
  <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
         <COND (<EQUAL? ,STATION-END 1>
                <TELL "At the receiving door Venn has rolled her sleeve back down. The new blue hem rests on a child's shoulder as she stoops to ask where they want to sit." CR>)
@@ -566,7 +584,7 @@
  <COND (<EQUAL? .CONTEXT ,M-LOOK>
         <TELL "A low horseshoe hook is polished on the inside.">
         <COND (<NOT <IN? ,SN-BUNK-PROP ,HERE>> <TELL " Its wider end has come clean where the sling hung.">)>
-        <TELL " The freight office is north and a stair descends south to the brake gallery." CR>
+        <TELL " The platform is west, the freight office north. Stairs descend south to the brake gallery." CR>
         <RTRUE>)>>
 
 <ROUTINE SN-BUNK-PROP-F ()
@@ -605,6 +623,7 @@
                <TELL " The blue call ticket lies across both pages." CR>)
               (T <TELL " A spring clip on each page waits for the opposite end of a dated call ticket." CR>)>)
        (<VERB? READ>
+        <SN-DO-NAMES>
         <TELL "The left entry says no departure. The right shows two minor injuries checked by N. Vale after arrival. Both pages are countersigned." CR>
         <COND (<IN? ,SN-DRAWER-PROP ,SN-LEDGER-PROP>
                <TELL "Between them, the new entry preserves a request the previous shift wasn't allowed to answer." CR>)>)>>
@@ -706,6 +725,14 @@
  <COND (<VERB? EXAMINE> <TELL "Two scored marks show notes to check for before reporting that the second stop is real." CR>)
        (<VERB? LISTEN> <TELL "You hear a low, rough pulse and then a thin one. The uneven pair is not the emergency call. It sounds like a keyed response from the transfer desk." CR>)>>
 
+<ROUTINE SN-BOXED-PROP-F ()
+ <COND (<VERB? EXAMINE TAKE> <TELL "The penny is wedged tight against the wire. Someone has filed two little flats on its edge." CR>)
+       (<VERB? LISTEN KNOCK> <SN-HEAR-COIN>)>>
+
+<ROUTINE SN-LOUVER-PROP-F ()
+ <COND (<VERB? EXAMINE> <TELL "A flap in the duct leads to the waiting room. The hinge is warm." CR>)
+       (<VERB? OPEN MOVE> <SN-DO-WARM>)>>
+
 <ROUTINE SN-CURRENT-PROP-F ()
  <COND (<VERB? EXAMINE> <TELL "This key replies without granting access to the platforms. It was put there for emergency calls from inside an unstable section." CR>)
        (<VERB? PUSH>  <SN-DO-ANSWER>)
@@ -798,6 +825,8 @@
          <CHOICE "station.annex.drawer.take" "Free the call ticket from the catch" "take call ticket" ,CHOICE-INTERACT 65>)>
   <CHOICE "station.annex.drawer.south" "Go to Date Press" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,SN-RADIANT>
+  <COND (<NOT ,SN-HEATED>
+         <CHOICE "station.annex.radiant.vent" "Warm the waiting room" "open vent" ,CHOICE-INTERACT 67>)>
   <CHOICE "station.annex.radiant.examine" "Examine the heater manifold" "examine heater manifold" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.radiant.act" "Touch the heater manifold" "touch heater manifold" ,CHOICE-INTERACT 60>
   <CHOICE "station.annex.radiant.north" "Go to Heater Sump" "north" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
@@ -825,6 +854,7 @@
          <CHOICE "station.annex.current.tap" "Answer in the coin's rhythm" "knock on answer key" ,CHOICE-INTERACT 65>)>
   <CHOICE "station.annex.current.up" "Go to Shared Pane" "up" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">)
  (<EQUAL? ,HERE ,SN-WINDOW>
+  <CHOICE "station.annex.window.coin" "Listen to the penny" "listen to penny" ,CHOICE-INVESTIGATE 68>
   <CHOICE "station.annex.window.examine" "Examine the window catch" "examine window catch" ,CHOICE-INVESTIGATE 70>
   <CHOICE "station.annex.window.act" "Pull the window catch" "pull window catch" ,CHOICE-INTERACT 60>
   <CHOICE "station.annex.window.south" "Go to Staff Room" "south" ,CHOICE-PROGRESS 80> <CHOICE-DETAILS "group" "move">
@@ -913,7 +943,7 @@
                <SETG SN-CLAIM-PENDING T>
                <ENABLE <QUEUE I-SN-CLAIM-OFFER 2>>)>)
        (<EQUAL? .CONTEXT ,M-LOOK>
-        <TELL "The claim glass bends over a cubby broad enough for two open hands. ">
+        <TELL "The claim glass bends over a cubby broad enough for two open hands. The freight office is south. ">
         <COND (<FSET? ,SN-CLAIM-PORTER ,INVISIBLE>
                <TELL "It catches a rather pale copy of your face.">)>
         <CRLF>
@@ -930,7 +960,9 @@
 <ROUTINE SN-CLAIM-INVITE ()
  <SETG SN-CLAIM-OFFERED T>
  <COND (,SN-CLAIM-PENDING <SETG SN-CLAIM-PENDING <>> <DISABLE <INT I-SN-CLAIM-OFFER>>)>
- <TELL "Venn puts a thumb over the word PIECES. “I'll enter the number. You don't have to tell me their names. If you've found a heel tag, hold up the back so I can see what it counted.”" CR>>
+ <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
+        <TELL "Venn smooths the cloth flat. “One cuff wide. As if somebody measured.”" CR>)
+       (T <TELL "Venn puts a thumb over the word PIECES. “I count luggage. Not people.” She picks at a seam. “If you see any blue twill down by the bogies, I could use a little.”" CR>)>>
 
 <ROUTINE I-SN-CLAIM-OFFER ()
  <SETG SN-CLAIM-PENDING <>>
@@ -938,6 +970,8 @@
  <COND (<EQUAL? ,HERE ,SN-CLAIM-OFFICE>
         <CRLF> <SN-CLAIM-INVITE> <RTRUE>)
        (T <SETG SN-CLAIM-OFFERED T> <RFALSE>)>>
+
+<GLOBAL SN-CUFF-MENDED <>>
 
 <ROUTINE SN-CLAIM-PORTER-F ()
  <COND (<AND <EQUAL? ,PRSI ,SN-CLAIM-PORTER> <VERB? SN-SHOW GIVE>>
@@ -947,6 +981,7 @@
                      (<VERB? SN-SHOW>
                       <TELL "Venn puts the frayed end of her cuff against the glass. “Same blue underneath. If you can spare that piece, I can turn this sleeve down again.”" CR>)
                      (T <MOVE ,PRSO ,SN-CLAIM-PORTER>
+                        <COND (<NOT ,SN-CUFF-MENDED> <SETG SN-CUFF-MENDED T> <SCORE-UPD 5>)>
                         <TELL "Venn takes the twill through the hand slot. She lays the cross-stitched cuff flat beside it. “I can leave the other sleeve alone now.”" CR>)>)
               (T
                <TELL "Venn glances at what you're showing her. “Nothing to enter there.”" CR>)>)
@@ -959,13 +994,13 @@
               (T <TELL "She notices what you're looking at. “Only got one sleeve left that fits,” she says." CR>)>)
        (<VERB? TELL HELLO>
         <COND (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
-              (T <TELL "Venn sets the pen on the counter. “If there's something to enter, leave it in the cubby and I'll handle it.”" CR>)>)
+              (T <TELL "Venn sets the pen on the counter. “The slot takes one hand at a time. Pass it to me if you want me to keep it.”" CR>)>)
        (<VERB? TAKE ATTACK RUB>
         <TELL "Your hand meets glass. Venn's doesn't." CR>)>>
 
 <ROUTINE SN-CLAIM-CUBBY-F ()
  <COND (<AND <EQUAL? ,PRSI ,SN-CLAIM-CUBBY> <VERB? PUT PUT-ON>>
-        <TELL "You could leave it on the lip, but only Venn can enter a claim. Give her the tag after she's seen it." CR>)
+        <TELL "The lip slopes back towards you. If you mean to give something to Venn, put it in her hand." CR>)
        (<EQUAL? ,PRSI ,SN-CLAIM-CUBBY> <RFALSE>)
        (<VERB? EXAMINE SEARCH LOOK-INSIDE>
         <TELL "There is a pale patch, and a pencil mark where the stack of claims once stopped." CR>)

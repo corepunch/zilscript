@@ -39,7 +39,7 @@
  <RTRUE>>
 
 <ROUTINE MSG-CONSOLE-WIN ()
- <TELL "On the bridge, the boy in the yellow raincoat points up at the first lit window, and the rescue crew cheers." CR CR
+ <TELL "Below the bridge, the boy in the yellow raincoat points up at the first lit window, and the rescue crew cheers." CR CR
        "Your radio crackles. “Dispatch to the bridge. We can see the lights.”" CR CR
        "THE END: THE LIGHTS OF MERIDIAN" CR CR>>
 

@@ -1,6 +1,6 @@
 <ROOM GATEHOUSE (DESC "Gatehouse") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
-	(LDESC "The station lights are out. The footbridge heads north, the store is west, and the station yard is east.")
-	(NORTH TO BRIDGE) (WEST TO STORE) (EAST TO YARD)>
+	(LDESC "The footbridge heads north, the store is west, and the station yard is east.")
+	(NORTH TO BRIDGE) (WEST TO STORE) (EAST TO YARD) (ACTION GATEHOUSE-F)>
 
 <ROOM STORE (DESC "Tool Store") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
 	(LDESC "A square imprint marks the shelf where the sluice parts are kept. The gatehouse is east. A path runs north along the wall.")
@@ -39,8 +39,8 @@
 	(UP TO HALL) (DOWN TO PUMP) (SOUTH TO WORKSHOP) (EAST TO CONTROL)>
 
 <ROOM LANDING (DESC "Drain Landing") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
-	(LDESC "You stand on a ledge above a culvert. The ladder climbs to the loading bay. The pump room is west and the culvert is south. A grille covers a shaft down.")
-	(UP TO LOADING) (WEST TO PUMP) (SOUTH TO CULVERT) (DOWN TO SLUICE IF GRILLE IS OPEN ELSE "The inspection grille blocks the shaft.")>
+	(LDESC "You stand on a ledge above a culvert. The ladder climbs to the loading bay. The pump room is west and the culvert is south.")
+	(UP TO LOADING) (WEST TO PUMP) (SOUTH TO CULVERT) (ACTION DRAIN-LANDING-F) (DOWN TO SLUICE IF GRILLE IS OPEN ELSE "The inspection grille blocks the shaft.")>
 
 <ROOM CULVERT (DESC "Culvert") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
 	(LDESC "You can walk upright along a ledge over the water. North takes you to the drain landing. The ledge bends west to the sluice.")
@@ -119,7 +119,7 @@
 
 <OBJECT BOARD (IN MAST) (DESC "plank")
 	(SYNONYM PLANK BOARD) (ADJECTIVE BRIDGE LONG)
-	(FDESC "A plank is hinged at the lip of the gap.") (ACTION BOARD-F)>
+	(FLAGS NDESCBIT) (ACTION BOARD-F)>
 
 <OBJECT SIREN (IN STUDIO) (DESC "siren button")
 	(SYNONYM SIREN BUTTON) (ADJECTIVE SIREN)
@@ -142,7 +142,7 @@
 
 <OBJECT LAMP-CELL (IN BATTERY) (DESC "dry cell")
 	(SYNONYM CELL BATTERY) (ADJECTIVE DRY SPARE)
-	(FLAGS TAKEBIT) (FDESC "A spare dry cell lies beside the fuse.") (ACTION LAMP-CELL-F)>
+	(FLAGS TAKEBIT) (FDESC "A dry cell lies in a ring of chalk.") (ACTION LAMP-CELL-F)>
 
 <OBJECT SIGNAL-LAMP (IN STORE) (DESC "handlamp")
 	(SYNONYM HANDLAMP LAMP FLASHLIGHT TORCH) (ADJECTIVE SIGNAL HAND)
@@ -163,3 +163,7 @@
 <OBJECT HEADSET (IN RELAY) (DESC "headset")
 	(SYNONYM HEADSET HEADPHONES) (ADJECTIVE MONITOR PADDED)
 	(FLAGS TAKEBIT) (FDESC "A padded headset hangs beside the relay monitor.") (ACTION HEADSET-F)>
+
+<OBJECT VALLEY-MAP (IN STUDIO) (DESC "valley map")
+    (SYNONYM MAP ROAD TURNOUT BEND) (ADJECTIVE VALLEY GRAVEL)
+    (FLAGS READBIT NDESCBIT) (ACTION VALLEY-MAP-F)>

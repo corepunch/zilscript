@@ -56,6 +56,9 @@
 
 <GLOBAL LENS-READ <>>
 <GLOBAL SIGNAL-HEARD <>>
+<GLOBAL MS-AUDITION-CREDIT <>>
+<GLOBAL MS-BENCH-PENDING <>>
+<GLOBAL MS-BENCH-STAYED <>>
 <GLOBAL MUSEUM-END 0>
 <GLOBAL MS-MIRA-BENCH <>>
 
@@ -188,8 +191,23 @@
        (<VERB? SHAKE>
   <TELL "You give it a careful shake. The tape stays tight on its reel. Whoever wound it took great care." CR>)>>
 
+<ROUTINE I-MS-BENCH-SETTLES ()
+ <DISABLE <INT I-MS-BENCH-SETTLES>>
+ <SETG MS-BENCH-PENDING <>>
+ <COND (<OR ,MS-BENCH-STAYED <NOT <EQUAL? ,HERE ,QUIET-HALL>>> <RFALSE>)>
+ <SETG MS-BENCH-STAYED T> <SCORE-UPD 5>
+ <TELL CR "The next train passes under the museum. A loose board taps twice against your palm. The other hollow taps back. For once you let the whole train go by." CR> <RTRUE>>
+
+<ROUTINE MS-LISTEN-AGAIN ()
+ <COND (,MS-BENCH-STAYED
+        <TELL "Both hollows share one board. A fingertip on either one sets the other humming." CR> <RTRUE>)
+       (,MS-BENCH-PENDING
+        <TELL "Something under the floor is getting closer. You keep your hands still." CR> <RTRUE>)
+       (T <RFALSE>)>>
+
 <ROUTINE HALL-BENCH-F ()
- <COND (<VERB? EXAMINE>
+ <COND (<AND <VERB? LISTEN> <MS-LISTEN-AGAIN>> <RTRUE>)
+       (<VERB? EXAMINE>
   <TELL "A plain wooden bench. Two shallow hollows are worn into the seat, very close together. People seem to have sat here in pairs, shoulder to shoulder, saying nothing." CR>)
        (<VERB? RUB>
   <TELL "The wood is smooth and faintly warm, as if someone got up from it only a moment ago." CR>)
@@ -198,7 +216,12 @@
        (<VERB? CLIMB-ON CLIMB-FOO MUSEUM-SIT>
   <TELL "You sit in one of the two hollows. The other stays empty beside you, and the hush settles over both. ">
         <COND (,MS-MIRA-BENCH
+               <COND (<NOT <OR ,MS-BENCH-STAYED ,MS-BENCH-PENDING>>
+                      <SETG MS-BENCH-PENDING T>
+                      <ENABLE <QUEUE I-MS-BENCH-SETTLES 3>>)>
                <TELL "You put your hands flat on the wood the way Mira described. Only then do you notice that you were about to get up. You stay a little longer." CR>)
+              (,MS-AUDITION-CREDIT
+               <TELL "Nothing plays here. You find yourself counting to sixty all the same." CR>)
               (T <TELL "After a while you get up again; the spool is still waiting to be checked." CR>)>)
        (<VERB? LOOK-UNDER>
   <TELL "Under the bench, the carpet is hardly worn at all. Everyone who sat here kept their feet very still." CR>)
@@ -214,7 +237,10 @@
   <TELL "The diagram is framed and screwed to the wall. It belongs to the building." CR>)>>
 
 <ROUTINE READING-BASIN-F ()
- <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
+ <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,READING-BASIN>
+             <NOT <EQUAL? ,PRSO ,MESSAGE-SPOOL>>>
+        <TELL "The spindle takes a spool. You keep the test lead clear of the tape head." CR> <RTRUE>)
+       (<VERB? EXAMINE SEARCH LOOK-INSIDE>
   <COND (<IN? ,MESSAGE-SPOOL ,READING-BASIN>
          <TELL "The spool turns slowly in the basin. Press the stud to hear it here in the booth, not out on the feed." CR>)
         (T <TELL "A shallow bowl of black glass, made to hold a spool while it plays. It's empty. Set a wooden spool into the basin to play it." CR>)>)
@@ -239,7 +265,8 @@
                <TELL "A woman's voice says, “I made it.” Then comes a long silence, and the spool runs out. The small address indicator on the desk blinks and asks for the kind of address: public or private? You can't tell yet. The relay staff must have marked their spools somehow; the inspection lens in Dead Letters might show more if you tilt it toward the light." CR>)
               (,SIGNAL-HEARD
                <TELL "The woman says, “I made it.” This time you know how much of the message is the minute after she stops." CR>)
-              (T <SETG SIGNAL-HEARD T> <SCORE-UPD 5>
+              (T <SETG SIGNAL-HEARD T>
+                 <COND (<NOT ,MS-AUDITION-CREDIT> <SETG MS-AUDITION-CREDIT T> <SCORE-UPD 5>)>
                  <TELL "A woman's voice says, “I made it.” Then, for a whole minute, you hear nothing but her breathing, slow and steady, as if she is waiting for someone to answer. The address indicator matches the three cuts on the spool to the private return register: this was never a public announcement. She was talking to one person, whoever used to wait up for her. Below the basin, both sending keys light up. One offers an uncertain private reply; the other shares only silence with the room. Neither will send her voice." CR>)>)
        (<VERB? MUSEUM-PLAY>
         <PERFORM ,V?PUSH ,AUDITION-STUD> <RTRUE>)
@@ -310,7 +337,7 @@
     <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
     <CRLF>
-    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 15> 1>> "." CR>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 10> 1>> "." CR>
     ,SCORE>
 
 <ROUTINE V-TILT-LENS ()
@@ -325,7 +352,8 @@
 <ROUTINE V-MUSEUM-LISTEN ()
  <COND (<EQUAL? ,HERE ,ADMISSIONS> <PERFORM ,V?LISTEN ,LOBBY>)
        (<EQUAL? ,HERE ,DEAD-LETTERS> <PERFORM ,V?LISTEN ,GALLERY>)
-       (<EQUAL? ,HERE ,QUIET-HALL> <PERFORM ,V?LISTEN ,QUIET-ROOM>)
+       (<EQUAL? ,HERE ,QUIET-HALL>
+        <COND (<NOT <MS-LISTEN-AGAIN>> <PERFORM ,V?LISTEN ,QUIET-ROOM>)>)
        (<NOT <EQUAL? ,HERE ,SIGNAL-BOOTH>> <MS-DISTRICT-LISTEN>)
        (T <PERFORM ,V?LISTEN ,READING-BASIN>)>
  <RTRUE>>
@@ -343,6 +371,8 @@
 <GLOBAL MS-RETURN-LOOP <>>
 
 <ROUTINE MS-DISTRICT-CODA ()
+ <COND (,MS-BENCH-STAYED
+        <TELL "You lay your free hand flat on the desk. The same small knock comes up through the wood." CR>)>
  <COND (<OR ,MS-RETURN-DONE ,MS-DOME-DONE>
         <TELL "Back in the booth, the spaces between sounds don't seem quite as empty." CR>
         <COND (,MS-RETURN-DONE <TELL "You know now how a reply can differ without erasing what came first." CR>)>
@@ -486,6 +516,12 @@
 ;"Reader actions."
 
 <ROUTINE SUGGEST-ACTIONS ()
+ <COND (<EQUAL? ,HERE ,MS-RECEIVING-TABLE>
+        <CHOICE "museum.mira" "Watch Mira at work" "examine Mira" ,CHOICE-INVESTIGATE 78>
+        <COND (<HELD? ,MESSAGE-SPOOL>
+               <CHOICE "museum.mira.fold" "Show Mira the folded tape" "show spool to Mira" ,CHOICE-INTERACT 89>)>)
+       (<AND <EQUAL? ,HERE ,QUIET-HALL> ,MS-BENCH-PENDING>
+        <CHOICE "museum.bench.listen" "Keep your hands still and listen" "listen to bench" ,CHOICE-INTERACT 97>)>
  <MS-DISTRICT-CHOICES>
  <COND (<IN? ,MESSAGE-SPOOL ,HERE>
   <CHOICE "museum.take-spool" "Take the spool marked for review" "take spool" ,CHOICE-PROGRESS 95>)>

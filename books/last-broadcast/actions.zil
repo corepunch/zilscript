@@ -477,11 +477,15 @@
 <ROUTINE V-ACCUSE () <LB-ACCUSE>>
 
 <ROUTINE LB-SLEEVE-F ()
-	<COND (<VERB? EXAMINE READ>
+	<COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-SLEEVE> <NOT <EQUAL? ,PRSO ,LB-DISC>>>
+               <TELL "The sleeve fits one flat disc. Anything else would buckle the cardboard and leave a ridge against the lacquer." CR> <RTRUE>)
+        (<VERB? EXAMINE READ SEARCH>
 		<TELL "A stiff sleeve, marked REHEARSAL in pencil. ">
 		<COND (<FSET? ,LB-SLEEVE ,OPENBIT>
 			<TELL "Its flap is open. ">
-			<COND (<IN? ,LB-DISC ,LB-SLEEVE> <TELL "A lacquer disc is inside.">) (T <TELL "It is empty.">)>)
+			<COND (<FIRST? ,LB-SLEEVE>
+                       <TELL "Inside you find "> <PRINT-CONTENTS ,LB-SLEEVE> <TELL ".">)
+                      (T <TELL "It is empty.">)>)
 			(T <TELL "Its flap is folded tight.">)>
 		<COND (<AND <IN? ,LB-LEDGER ,LB-ARCHIVE> <NOT <FSET? ,LB-LEDGER ,TOUCHBIT>>>
 		       <TELL " Beneath the sleeve, the corner of a wage ledger pokes out.">)>
@@ -490,7 +494,7 @@
 		(<VERB? RUB> <TELL "Stiff card, softened at the corners by handling." CR> <RTRUE>)
 		(<VERB? LOOK-UNDER> <COND (<AND <IN? ,LB-LEDGER ,LB-ARCHIVE> <NOT <FSET? ,LB-LEDGER ,TOUCHBIT>>> <TELL "Under the sleeve, the corner of a wage ledger pokes out." CR>) (T <TELL "Nothing but the scarred top of " THE ,LB-READING-TABLE ,PERIOD>)> <RTRUE>)>>
 <ROUTINE LB-DISC-F ()
-	<COND
+	<COND (<AND <VERB? TAKE> <IN? ,LB-DISC ,LB-PLAYER>> <LB-STOP-PLATTER>)
 		(<AND <VERB? ATTACK KICK> <EQUAL? ,PRSO ,LB-DISC>> <TELL "There is only one copy of those six minutes. You keep it intact." CR> <RTRUE>)
 		(<VERB? EXAMINE READ>
 		<TELL "An aluminium-based lacquer disc, sixteen inches across. Edge number A17; one continuous band, about six minutes at the marked speed. It requires the control-room gramophone and a playback stylus. The edge is chipped; the groove is sound." CR>
@@ -515,13 +519,30 @@
 		(<VERB? KNOCK> <TELL "Tools jump and rattle along the bench. The felt in the corner hardly stirs." CR> <RTRUE>)
 		(<VERB? LOOK-UNDER> <TELL "Under the bench are crates of spare valves, packed in straw." CR> <RTRUE>)>>
 <ROUTINE LB-STYLUS-F ()
-	<COND (<VERB? EXAMINE>
+	<COND (<AND <VERB? TAKE> <IN? ,LB-STYLUS ,LB-PLAYER>> <LB-STOP-PLATTER>)
+          (<VERB? EXAMINE>
 		<TELL "A sapphire playback stylus, kept apart from the cutter to prevent a costly confusion. Its sapphire fits the control-room gramophone pickup. It is small enough to lose a fortune." CR> <RTRUE>)
 		(<VERB? USE-ON>
 			<COND (<EQUAL? ,PRSI ,LB-PLAYER> <LB-MOUNT>)
 				(T <TELL "The stylus belongs on the control-room gramophone, not there." CR> <RTRUE>)>)
 		(<VERB? RUB> <TELL "You keep your thumb off the sapphire tip. The steel shank is cool and finely made." CR> <RTRUE>)
 		(<VERB? SHAKE> <TELL "It is so light you can hardly feel it move." CR> <RTRUE>)>>
+<GLOBAL LB-RUNOUT <>>
+<ROUTINE I-LB-RUNOUT ()
+    <SETG LB-RUNOUT <>>
+    <COND (<NOT <AND <IN? ,LB-DISC ,LB-PLAYER> <IN? ,LB-STYLUS ,LB-PLAYER>>> <RFALSE>)
+          (<HERE? LB-CONTROL>
+           <TELL "The needle reaches the runout. Once a turn, a soft click. The spring keeps working long after Ada has stopped speaking." CR>)
+          (<HERE? LB-STUDIO>
+           <TELL "A soft click comes through the control-room door, then another. Ruth counts the interval with a fingertip. “End of a side.”" CR>)
+          (T <RFALSE>)>>
+
+<ROUTINE LB-STOP-PLATTER ()
+    <COND (,LB-RUNOUT
+           <SETG LB-RUNOUT <>> <DISABLE <INT I-LB-RUNOUT>>
+           <TELL "You lift the pickup and brake the platter before touching the record." CR>)>
+    <RFALSE>>
+
 <ROUTINE LB-PLAYER-F ()
 	<COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
 		<TELL "A spring-driven broadcast gramophone. The transmitter feed is disconnected, so any experiment will stay in this room." CR>
@@ -559,6 +580,7 @@
 		(<AND <NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <HELD? ,LB-STYLUS>> <TELL "The pickup is bare. You are carrying the playback stylus; fit it to the gramophone first." CR>)
 		(<NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <TELL "The pickup is bare. Bring the stylus from the workshop and fit it to " THE ,LB-PLAYER ,PERIOD>)
 		(T <COND (<NOT ,LB-SOUND> <SCORE-UPD 3>)> <SETG LB-SOUND T>
+        <SETG LB-RUNOUT T> <ENABLE <QUEUE I-LB-RUNOUT 2>>
 		<TELL "The disc turns. Ada's voice asks the mainland for help. A gull coughs twice; she says, “Even this old island can learn to speak.”|Two coughs, then that sentence: the sequence you noted in your casebook, now turning beneath a needle. A later stutter repeats the first syllable with mechanical patience. This appeal existed in a groove before it was supposedly spoken live.|At the centre, a pencilled timing mark sets the start at 9:17. Six minutes would carry the voice past 9:22. Ruth in the studio may recognise the rehearsal; the cutting register can authenticate its origin." CR>)>
 	<RTRUE>>
 
@@ -679,7 +701,9 @@
 
 <ROUTINE LB-BAG-F ()
 	<COND
-		(<VERB? OPEN SEARCH LOOK-INSIDE>
+		(<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-BAG> <NOT <EQUAL? ,PRSO ,LB-DRESSING>>>
+               <TELL "Edith holds the clasp. “You may look. You may not mix your evidence with my instruments.”" CR> <RTRUE>)
+        (<VERB? OPEN SEARCH LOOK-INSIDE>
 		<COND (<NOT <FSET? ,LB-BAG ,OPENBIT>>
 			<FSET ,LB-BAG ,OPENBIT> <TELL "Edith turns the clasp for you. ">)>
 		<COND (<IN? ,LB-DRESSING ,LB-BAG>

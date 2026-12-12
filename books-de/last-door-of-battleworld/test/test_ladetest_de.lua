@@ -34,3 +34,15 @@ assert(not out3:find("Ich kenne dieses Wort", 1, true),
        "'norden' not recognised: " .. out3:sub(1, 200))
 
 print("ok - Die letzte Tür von Kampfwelt: Ladetest bestanden")
+
+-- A recognised direction can still be missing from the game's direction table.
+local walk = require("tests.story_walk").new(name)
+walk:command("wähle spider-man")
+local startRoom = walk.env.HERE
+walk:command("norden")
+local ridge = walk.env.HERE
+assert(ridge ~= startRoom)
+walk:command("osten")
+assert(walk.env.HERE == ridge)
+walk:command("süden")
+assert(walk.env.HERE == startRoom, "the way back from the ridge must parse")

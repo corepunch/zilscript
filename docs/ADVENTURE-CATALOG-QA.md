@@ -113,3 +113,36 @@ all historical raw state is preserved. Through the actual Elsewhere
 controller, the native south completion at Borrowed's Appeals Seat
 and the west completion at Ember Shelf both enter the new area. No
 new legacy numbered menus are needed for those input completions.
+
+## 2026-12-12: world state and parser audit
+
+The review covered all 16 source books in both languages, including the three
+development-only titles. The iPhone release remains the existing 13 originals
+in English and German. Imported Zork stories were reference and regression
+tests, not added to the release.
+
+- Keep one physical object where a player expects one. Meridian uses the same
+  tram across viewpoints, Limehouse uses one study window and keeps conversation
+  topics separate from people and evidence, and furniture no longer advertises
+  objects that are actually inside a closed container.
+- Time and room state now matter where they have a purpose: optional scenes
+  react to the world, clues persist long enough to act on, and repeat actions
+  cannot manufacture rewards. Existing deliberate look-alikes, such as the two
+  clocks in Wondertown, read as separate things.
+- Verify story endings and next actions, not just text. Added walkthroughs cover
+  repaired optional routes, reachable maximum scores and a previously
+  unreachable rescue. German exit phrases use the same underlying exits as the
+  direction keys. A parser refusal is normal; a runtime exception must not
+  replace a valid autosave.
+- The catalogue stress test now covers both languages. It catches duplicate room
+  or object declarations, repeat identities in exposed scope, non-UTF-8 or
+  empty command responses, and state changes caused by read-only choice queries.
+  The reader test separately cold-resumes checkpoints for all 26 release editions.
+
+Run `make test-pure-zil test-german-walkthroughs lint-zil`, plus the host
+`tests/adventure_arena_*.test.lua` tests before signing. These are authored and
+adversarial regression tests, not evidence that no other route has bugs or that
+the writing is objectively equivalent to Zork. Older command logs can replay
+differently where a map changed: the previously removed German oilskin detour
+in The Last Broadcast differs from the release-era source, while the retained
+main path still reaches the intended accusation.

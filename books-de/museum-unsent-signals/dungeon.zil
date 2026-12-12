@@ -2,7 +2,8 @@
 
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 
-<GLOBAL SCORE-MAX 60>
+; One ending (12), lens and first audition (8), two circuit tests (10), Mira and the bench (10).
+<GLOBAL SCORE-MAX 40>
 <GLOBAL RANKINGS
     <LTABLE "Museumsbesucher"
          "Ausstellungsbesucher"
@@ -12,8 +13,8 @@
 
 <ROOM ADMISSIONS (UP TO MS-REGISTER-LANDING) (IN ROOMS) (GLOBAL RELAY) (DESC "Empfang") (FLAGS RLANDBIT ONBIT)
  (EAST TO DEAD-LETTERS) (WEST TO QUIET-HALL) (NORTH TO SIGNAL-BOOTH)
- (LDESC "Das letzte Licht fällt auf den Kassenschalter und die Messingtafel. Im Osten liegt der Toter Briefkasten, im Westen der Saal der Stille und im Norden die Signalkabine. Der Registervorplatz ist oben.")>
-<ROOM DEAD-LETTERS (EAST TO MS-ACCESSION-WALK) (IN ROOMS) (GLOBAL RELAY) (DESC "Toter Briefkasten") (FLAGS RLANDBIT ONBIT)
+ (LDESC "Das letzte Licht fällt auf den Kassenschalter und die Messingtafel. Im Osten liegt die Unzustellbare Post, im Westen der Saal der Stille und im Norden die Signalkabine. Der Registervorplatz ist oben.")>
+<ROOM DEAD-LETTERS (EAST TO MS-ACCESSION-WALK) (IN ROOMS) (GLOBAL RELAY) (DESC "Unzustellbare Post") (FLAGS RLANDBIT ONBIT)
  (WEST TO ADMISSIONS)
  (LDESC "Die dunklen Vitrinen werfen dein Spiegelbild zurück. Dazwischen steht eine Prüflupe. Im Westen liegt der Empfang, im Osten der Zugangspfad.")>
 <ROOM QUIET-HALL (NORTH TO MS-TEST-GALLERY) (IN ROOMS) (GLOBAL RELAY) (DESC "Saal der Stille") (FLAGS RLANDBIT ONBIT)
@@ -80,28 +81,28 @@
 
 <ROOM MS-REGISTER-LANDING (IN ROOMS) (DESC "Registervorplatz") (FLAGS RLANDBIT ONBIT)
  (SOUTH TO MS-LEAD-LOCKER)  (DOWN TO ADMISSIONS)
- (LDESC "Auf dem Registervorplatz ist das Registergestell fast leer; ein Gewicht drückt noch auf es herunter. Der Bleischrank liegt im Süden. Der Empfang ist unten.")>
+ (LDESC "Auf dem Registervorplatz ist das Registergestell fast leer; ein Gewicht drückt noch auf es herunter. Der Kabelschrank liegt im Süden. Der Empfang ist unten.")>
 
 <OBJECT MS-REGISTER-RACK (IN MS-REGISTER-LANDING) (DESC "Registergestell") (SYNONYM RACK REGISTERGESTELL GESTELL) (ADJECTIVE REGISTER)
  (FLAGS NDESCBIT) (ACTION MS-REGISTER-RACK-F)>
 
-<ROOM MS-LEAD-LOCKER (IN ROOMS) (DESC "Bleischrank") (FLAGS RLANDBIT ONBIT)
+<ROOM MS-LEAD-LOCKER (IN ROOMS) (DESC "Kabelschrank") (FLAGS RLANDBIT ONBIT)
  (NORTH TO MS-REGISTER-LANDING)  (EAST TO MS-CIRCUIT-BAY)  (SOUTH TO MS-TONE-FOLD)
  (ACTION MS-LEAD-LOCKER-F)>
 
-<OBJECT MS-PRACTICE-LEAD (IN MS-LEAD-LOCKER) (DESC "Übungsblei") (SYNONYM LEAD ÜBUNGSBLEI UEBUNGSBLEI BLEI) (ADJECTIVE PRACTICE)
+<OBJECT MS-PRACTICE-LEAD (IN MS-LEAD-LOCKER) (DESC "Prüfkabel") (SYNONYM LEAD PRÜFKABEL PRUEFKABEL KABEL ÜBUNGSBLEI UEBUNGSBLEI BLEI) (ADJECTIVE PRACTICE)
  (FLAGS NDESCBIT TAKEBIT) (INTERACTIONS "PUT:MS-RETURN-SOCKET") (ACTION MS-PRACTICE-LEAD-F)>
 
 <ROOM MS-CIRCUIT-BAY (IN ROOMS) (DESC "Kreisbucht") (FLAGS RLANDBIT ONBIT)
  (WEST TO MS-LEAD-LOCKER)  (SOUTH TO MS-CLERKS-BALCONY)
- (LDESC "Die Rücklaufbuchse ist in einem gesonderten Vorführschrank montiert. Der Bleischrank liegt im Westen, der Sachbearbeiterbalkon im Süden.")>
+ (LDESC "Die Rücklaufbuchse ist in einem gesonderten Vorführschrank montiert. Der Kabelschrank liegt im Westen, der Sachbearbeiterbalkon im Süden.")>
 
 <OBJECT MS-RETURN-SOCKET (IN MS-CIRCUIT-BAY) (DESC "Rücklaufbuchse") (SYNONYM SOCKET RÜCKLAUFBUCHSE RUECKLAUFBUCHSE RÜCKGABEBUCHSE RUECKGABEBUCHSE BUCHSE) (ADJECTIVE RETURN)
  (FLAGS NDESCBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 12) (ACTION MS-RETURN-SOCKET-F)>
 
 <ROOM MS-TONE-FOLD (IN ROOMS) (DESC "Tonfalz") (FLAGS RLANDBIT ONBIT)
  (NORTH TO MS-LEAD-LOCKER)  (EAST TO MS-CLERKS-BALCONY)
- (LDESC "Die Prüfglocke ist auf einer Seite abgeflacht, wo ein gescheiterter Versuch sie einst fallen ließ. Der Bleischrank liegt im Norden, der Sachbearbeiterbalkon im Osten.")>
+ (LDESC "Die Prüfglocke ist auf einer Seite abgeflacht, wo ein gescheiterter Versuch sie einst fallen ließ. Der Kabelschrank liegt im Norden, der Sachbearbeiterbalkon im Osten.")>
 
 <OBJECT MS-VERIFICATION-BELL (IN MS-TONE-FOLD) (DESC "Prüfglocke") (SYNONYM BELL PRÜFGLOCKE PRUEFGLOCKE GLOCKE) (ADJECTIVE VERIFICATION)
  (FLAGS NDESCBIT) (ACTION MS-VERIFICATION-BELL-F)>
@@ -119,7 +120,7 @@
 
 <ROOM MS-ACCESSION-WALK (IN ROOMS) (DESC "Zugangspfad") (FLAGS RLANDBIT ONBIT)
  (WEST TO DEAD-LETTERS) (NORTH TO MS-RECEIVING-TABLE)
- (LDESC "Eine Transporthülle trägt den neuesten Stempel des Museums. Ein ZURÜCK-Schild weist nördlich zum Annahmetisch. Der Toter Briefkasten liegt im Westen.")>
+ (LDESC "Eine Transporthülle trägt den neuesten Stempel des Museums. Ein ZURÜCK-Schild weist nördlich zum Annahmetisch. Die Unzustellbare Post liegt im Westen.")>
 
 <OBJECT MS-TRANSFER-WRAPPER (IN MS-ACCESSION-WALK) (DESC "Transporthülle") (SYNONYM WRAPPER TRANSPORTHÜLLE TRANSPORTHUELLE HÜLLE) (ADJECTIVE TRANSFER)
  (FLAGS NDESCBIT READBIT) (ACTION MS-TRANSFER-WRAPPER-F)>

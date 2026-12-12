@@ -481,11 +481,15 @@
 <ROUTINE V-ACCUSE () <LB-ACCUSE>>
 
 <ROUTINE LB-SLEEVE-F ()
-	<COND (<VERB? EXAMINE READ>
+	<COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-SLEEVE> <NOT <EQUAL? ,PRSO ,LB-DISC>>>
+               <TELL "In die Hülle passt genau eine flache Platte. Alles andere würde die Pappe knicken. Die Kante würde auf den Lack drücken." CR> <RTRUE>)
+        (<VERB? EXAMINE READ SEARCH>
 		<TELL "Eine steife Hülle, mit Bleistift als PROBE beschriftet. ">
 		<COND (<FSET? ,LB-SLEEVE ,OPENBIT>
 			<TELL "Ihre Klappe ist offen. ">
-			<COND (<IN? ,LB-DISC ,LB-SLEEVE> <TELL "Eine Lackscheibe befindet sich im Inneren.">) (T <TELL "Es ist leer.">)>)
+			<COND (<FIRST? ,LB-SLEEVE>
+                       <TELL "Darin liegt: "> <PRINT-CONTENTS ,LB-SLEEVE> <TELL ".">)
+                      (T <TELL "Sie ist leer.">)>)
 			(T <TELL "Ihre Lasche ist fest zugefaltet.">)>
 		<COND (<AND <IN? ,LB-LEDGER ,LB-ARCHIVE> <NOT <FSET? ,LB-LEDGER ,TOUCHBIT>>>
 		       <TELL " Unter der Hülle ragt die Ecke eines Lohnbuchs hervor.">)>
@@ -494,7 +498,7 @@
 		(<VERB? RUB> <TELL "Steife Karte, an den Ecken durch Handhabung erweicht." CR> <RTRUE>)
 		(<VERB? LOOK-UNDER> <COND (<AND <IN? ,LB-LEDGER ,LB-ARCHIVE> <NOT <FSET? ,LB-LEDGER ,TOUCHBIT>>> <TELL "Unter der Hülle ragt die Ecke eines Lohnbuchs hervor." CR>) (T <TELL "Nichts als die vernarbte Spitze von " THE ,LB-READING-TABLE ,PERIOD>)> <RTRUE>)>>
 <ROUTINE LB-DISC-F ()
-	<COND
+	<COND (<AND <VERB? TAKE> <IN? ,LB-DISC ,LB-PLAYER>> <LB-STOP-PLATTER>)
 		(<AND <VERB? ATTACK KICK> <EQUAL? ,PRSO ,LB-DISC>> <TELL "Es gibt nur eine Kopie dieser sechs Minuten. Sie halten sie intakt." CR> <RTRUE>)
 		(<VERB? EXAMINE READ>
 		<TELL "Eine Lackplatte auf Aluminium, sechzehn Zoll im Durchmesser. Randnummer A17; ein durchgehendes Band, etwa sechs Minuten bei der angegebenen Geschwindigkeit. Sie braucht das Grammofon im Kontrollraum und eine Abtastnadel. Der Rand ist abgesplittert, die Rille unbeschädigt." CR>
@@ -519,13 +523,30 @@
 		(<VERB? KNOCK> <TELL "Werkzeuge springen und rasseln auf der Bank entlang. Der Filz in der Ecke rührt sich kaum." CR> <RTRUE>)
 		(<VERB? LOOK-UNDER> <TELL "Unter der Bank befinden sich Kisten von Ersatzventilen, die in Stroh verpackt sind." CR> <RTRUE>)>>
 <ROUTINE LB-STYLUS-F ()
-	<COND (<VERB? EXAMINE>
+	<COND (<AND <VERB? TAKE> <IN? ,LB-STYLUS ,LB-PLAYER>> <LB-STOP-PLATTER>)
+          (<VERB? EXAMINE>
 		<TELL "Eine Saphir-Abtastnadel, getrennt von der Schneidnadel aufbewahrt, um eine kostspielige Verwechslung zu vermeiden. Ihr Saphir passt zum Tonabnehmer des Grammofons im Kontrollraum. Sie ist klein genug, um ein Vermögen zu verlieren." CR> <RTRUE>)
 		(<VERB? USE-ON>
 			<COND (<EQUAL? ,PRSI ,LB-PLAYER> <LB-MOUNT>)
 				(T <TELL "Die Abtastnadel gehört an das Grammofon im Kontrollraum, nicht dorthin." CR> <RTRUE>)>)
 		(<VERB? RUB> <TELL "Man hält den Daumen von der Saphirspitze. Der Stahlschaft ist kühl und fein gemacht." CR> <RTRUE>)
 		(<VERB? SHAKE> <TELL "Es ist so leicht, dass man kaum spüren kann, wie es sich bewegt." CR> <RTRUE>)>>
+<GLOBAL LB-RUNOUT <>>
+<ROUTINE I-LB-RUNOUT ()
+    <SETG LB-RUNOUT <>>
+    <COND (<NOT <AND <IN? ,LB-DISC ,LB-PLAYER> <IN? ,LB-STYLUS ,LB-PLAYER>>> <RFALSE>)
+          (<HERE? LB-CONTROL>
+           <TELL "Die Nadel erreicht die Auslaufrille. Ein leises Klicken bei jeder Umdrehung. Die Feder arbeitet weiter, lange nachdem Ada verstummt ist." CR>)
+          (<HERE? LB-STUDIO>
+           <TELL "Durch die Tür zum Kontrollraum dringt ein Klicken, dann noch eins. Ruth zählt mit der Fingerspitze mit. „Die Seite ist zu Ende.“" CR>)
+          (T <RFALSE>)>>
+
+<ROUTINE LB-STOP-PLATTER ()
+    <COND (,LB-RUNOUT
+           <SETG LB-RUNOUT <>> <DISABLE <INT I-LB-RUNOUT>>
+           <TELL "Sie heben den Tonabnehmer an und bremsen den Plattenteller, bevor Sie die Platte berühren." CR>)>
+    <RFALSE>>
+
 <ROUTINE LB-PLAYER-F ()
 	<COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
 		<TELL "Ein federgetriebenes Sendegrammofon. Die Leitung zum Sender ist getrennt, sodass jedes Experiment in diesem Raum bleibt." CR>
@@ -563,6 +584,7 @@
 		(<AND <NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <HELD? ,LB-STYLUS>> <TELL "Der Tonabnehmer ist leer. Du trägst die Abtastnadel bei dir; befestige sie zuerst am Grammofon." CR>)
 		(<NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <TELL "Der Tonabnehmer ist leer. Hole die Abtastnadel aus der Werkstatt und befestige sie an " THE ,LB-PLAYER ,PERIOD>)
 		(T <COND (<NOT ,LB-SOUND> <SCORE-UPD 3>)> <SETG LB-SOUND T>
+        <SETG LB-RUNOUT T> <ENABLE <QUEUE I-LB-RUNOUT 2>>
 		<TELL "Die Platte dreht sich. Adas Stimme bittet das Festland um Hilfe. Eine Möwe hustet zweimal; Ada sagt: „Selbst diese alte Insel kann sprechen lernen.“|Zwei Huster, dann dieser Satz: die Folge, die du im Fallbuch notiert hast, dreht sich nun unter einer Nadel. Später wiederholt ein Hänger die erste Silbe mit mechanischer Geduld. Diesen Aufruf gab es schon als Rille auf einer Platte, bevor er angeblich live gesprochen wurde.|In der Mitte markiert ein Bleistiftstrich den Beginn um 9:17 Uhr. Sechs Minuten würden die Stimme bis nach 9:22 Uhr tragen. Ruth im Studio könnte die Probe erkennen; das Schneideregister kann ihre Herkunft belegen." CR>)>
 	<RTRUE>>
 
@@ -683,7 +705,9 @@
 
 <ROUTINE LB-BAG-F ()
 	<COND
-		(<VERB? OPEN SEARCH LOOK-INSIDE>
+		(<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,LB-BAG> <NOT <EQUAL? ,PRSO ,LB-DRESSING>>>
+               <TELL "Edith hält den Verschluss fest. „Nachsehen, ja. Aber Ihre Beweisstücke gehören nicht zwischen meine Instrumente.“" CR> <RTRUE>)
+        (<VERB? OPEN SEARCH LOOK-INSIDE>
 		<COND (<NOT <FSET? ,LB-BAG ,OPENBIT>>
 			<FSET ,LB-BAG ,OPENBIT> <TELL "Edith öffnet für dich den Verschluss. ">)>
 		<COND (<IN? ,LB-DRESSING ,LB-BAG>

@@ -62,7 +62,7 @@
 	 <TELL "The brass weather vane stands on Weathercock Perch.">
 	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " The arrow is stuck.">)
 	       (T <TELL " Aster the rook admires his new treasure on the rail.">)>
-	 <TELL " The ladder descends to the terrace and the rookery is west. A gray flag tugs at the rail east." CR>)>>
+	 <TELL " The ladder descends to the terrace and the rookery is west." CR>)>>
 <ROUTINE ROOKERY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "Lemon soap drifts up through the Button Rookery.">
@@ -81,7 +81,7 @@
 		   <TELL " at its foot">)
 		  (<AND <FSET? ,RIBBON ,NDESCBIT> <IN? ,RIBBON ,LAUNDRY>> <TELL ", a soft ribbon at its foot">)>
 	    <TELL ".">)>
-	 <TELL " The kitchen is east and the rookery north above you. Steps descend to a rinse mat." CR>)>>
+	 <TELL " The kitchen is east and the rookery north above you." CR>)>>
 <ROUTINE KITCHEN-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "A kettle puffs in the Steam Kitchen. Baker Pip ">
@@ -96,7 +96,7 @@
 	 <COND (,GUTTER-READY <TELL " A clear gutter curls around their roots.">)
 	 (T <TELL " A dry crust of soil blocks their gutter.">)>
 	 <TELL " The terrace is west, the seed shed east." CR>
-        <TELL "Channels run down to the Sill of Twelve Saucers. A stepping stone leads north." CR>)>>
+        <TELL "Channels run down to the Sill of Twelve Saucers." CR>)>>
 <ROUTINE SHED-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK> <TELL "A large rain chart hangs over the seed sacks. The garden is back west, and a low opening goes north between the pots." CR>)>>
 <ROUTINE ARCH-F (RARG)
@@ -117,8 +117,7 @@
 	 <TELL "Water drips in the Folded Yesterday Archive.">
 	 <COND (<FSET? ,WEATHERBOX ,OPENBIT> <TELL " The brass weatherbox stands open.">)
 	       (T <TELL " A brass weatherbox beads with damp.">)>
-	 <TELL " Steps climb north to the post." CR>
-        <TELL "Light leaks from the public intake upstairs." CR>)>>
+	 <TELL " Steps climb north to the post." CR>)>>
 <ROUTINE BROADCAST-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "Bunting snaps below the forecast balcony.">
@@ -181,7 +180,8 @@
 	 (<VERB? RUB> <TELL "Aster lets you stroke one glossy black wing, then shuffles politely out of reach. “Feathers are not for trading.”" CR>)
 	 (<VERB? KICK ATTACK> <TELL "Aster gives you a long, offended look. You decide that fair trades work better." CR>)>>
 <ROUTINE VANE-F ()
-	<COND (<VERB? EXAMINE READ>
+    <COND (<EQUAL? ,HERE ,TERRACE> <OVERHEAD-VANE-F>)
+          (<VERB? EXAMINE READ>
 	 <COND (,WIND-KNOWN <TELL "The vane shows a steady breeze toward the garden below. A cloud can travel that way without crossing the parade." CR>)
 	 (<IN? ,ROOK ,ROOKERY> <TELL "A brass rooster rides an arrow held perfectly still. Its counterweight reaches into the rookery west, where something is gripping it. Once free, the vane can be turned to test the wind." CR>)
 	 (T <TELL "A brass rooster rides the arrow. The counterweight is free. Turn the vane gently and let the breeze find its own direction." CR>)>)
@@ -270,7 +270,7 @@
 	 (T <TELL "A narrow baking spoon would work. Bring it into reach and hold it before digging." CR>)>)
 	 (<NOT <AND <HELD? ,SPOON> <ACCESSIBLE? ,SPOON>>> <TELL "You need to hold the spoon where you can reach it." CR>)
 	 (T <COND (<NOT ,GUTTER-READY> <SCORE-UPD 3>)> <SETG GUTTER-READY T> <TELL "You scoop the dry soil with the spoon, making a winding gutter around the seedlings. No roots break. A very small amount of rain will now reach them all." CR>
-         <PW-CURL-HOME>)> <RTRUE>)>>
+         <PW-DRIP> <PW-CURL-HOME>)> <RTRUE>)>>
 <ROUTINE SEEDLINGS-F ()
 	<COND (<VERB? EXAMINE>
 	 <COND (<IN? ,PW-CURL ,GARDEN> <TELL "The little pill bug is not eating the shoots. It is dragging a shred of old husk over the edge of a hollow where the leaves shade the soil." CR>)
@@ -446,8 +446,9 @@
 	 (T <COND (<NOT ,AGREED> <SCORE-UPD 5>)> <SETG AGREED T> <FCLEAR ,COMMA-BISCUITS ,INVISIBLE> <MOVE ,CLOUD ,TERRACE> <FCLEAR ,HOLLOW-SCENT ,INVISIBLE>
 	 <TELL "You promise rain for the garden, a clear gutter for the roots, and a pause whenever anyone asks. Including Nimbus. The cloud unfolds. “Then I would like to come back.” It slips west and south to the warm terrace, keeping pace with no one but itself." CR>)> <RTRUE>>
 <ROUTINE CARD-F ()
-	<COND (<VERB? EXAMINE READ>
-	 <COND (,CARD-APPROVED <TELL "Mica has approved your card: rain in the garden, measured by need; pause on request; Nimbus may pause too. It belongs in the broadcast slot east of the post." CR>)
+    <COND (<VERB? EXAMINE READ>
+     <COND (,PUBLISHED <TELL "The words are yours. Now every rooftop is repeating them: PAUSE WHEN ANYONE ASKS. INCLUDING THE CLOUD." CR>)
+           (,CARD-APPROVED <TELL "Mica has approved your card: rain in the garden, measured by need; pause on request; Nimbus may pause too. It belongs in the broadcast slot east of the post." CR>)
 	 (,CARD-WRITTEN <TELL "Your card records the garden route, the clear gutter, and the pause rule. Mica needs to read it before publication." CR>)
 	 (T <TELL "An apprentice's blank weather card. Its soft surface takes words when a promise is ready. You can write on it once you and Nimbus have agreed." CR>)>)
 	 (<VERB? RUB> <TELL "The card is soft and slightly furry, the kind of surface that drinks ink without smudging." CR>)
@@ -489,7 +490,8 @@
 	 (T <MOVE ,CARD ,MICA> <COND (<NOT ,CARD-APPROVED> <SCORE-UPD 3>)> <SETG CARD-APPROVED T> <MOVE ,CARD ,WINNER>
 	 <TELL "Mica reads every line, approves the card, and hands it back. “I am sorry about yesterday. An instruction should never be louder than someone asking to stop. Put this in the broadcast slot east of the post.”" CR>)>)>>
 <ROUTINE SLOT-F ()
-	<COND (<VERB? EXAMINE LOOK-INSIDE>
+    <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,SLOT>> <PUBLISH-CARD>)
+          (<VERB? EXAMINE LOOK-INSIDE>
 	 <COND (,PUBLISHED
 	 <COND (<IN? ,CARD ,SLOT> <TELL "The card rests in the slot.">)
 	 (T <TELL "The slot is empty again.">)>
@@ -528,7 +530,7 @@
     <TELL "Score: " N ,SCORE " of " N ,SCORE-MAX " points, in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " move.">) (T <TELL " moves.">)>
     <CRLF>
-    <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 20> 1>> "." CR>
+    <TELL "Rank: " <GET ,RANKINGS <+ </ <* ,SCORE 4> ,SCORE-MAX> 1>> "." CR>
     ,SCORE>
 <ROUTINE V-WEATHER-HINT ("AUX" STAGE NEED-PADDING)
 	<SET NEED-PADDING <AND <NOT ,AGREED> <NOT <IN? ,RIBBON ,CHIME>>>>
@@ -571,14 +573,19 @@
 <ROUTINE V-SHOW () <TELL "That does not answer the question here. Try showing evidence to someone who needs it." CR>>
 
 <ROUTINE OVERHEAD-VANE-F ()
-    <COND (<VERB? READ SPIN> <TELL "The arrow is too high overhead. Climb up to the perch to reach it and read the wind." CR>)
+    <COND (<VERB? READ SPIN PUSH MOVE RUB TAKE> <TELL "The arrow is too high overhead. Climb up to the perch to reach it and read the wind." CR>)
           (<VERB? EXAMINE>
            <COND (<IN? ,ROOK ,ROOKERY> <TELL "The arrow stays put even when a feather blows past. You could see what holds it from the perch above." CR>)
                  (T <TELL "The tip of the arrow swings freely. From the perch you could read exactly where it points." CR>)>)>>
 
 <ROUTINE ROOK-WEIGHT-F ()
-    <COND (<VERB? RUB> <TELL "Smooth brass, rubbed bright on top where Aster likes to stand." CR>)
-          (<VERB? PUSH MOVE> <PERFORM ,V?MOVE ,DETAIL-BRASS-PEAR>)
+    <COND (<AND <EQUAL? ,HERE ,VANE-DECK> <VERB? EXAMINE> <NOT <IN? ,ROOK ,ROOKERY>>>
+           <TELL "The counterweight is free. Its arm dips every time a gust lifts the arrow." CR> <RTRUE>)
+          (<EQUAL? ,HERE ,VANE-DECK> <TELL "The arm goes through a slot to the west. You can reach the brass weight from the rookery." CR> <RTRUE>)
+          (<VERB? RUB> <TELL "Smooth brass, rubbed bright on top where Aster likes to stand." CR>)
+          (<VERB? PUSH TAKE MOVE SPIN>
+           <COND (<IN? ,ROOK ,ROOKERY> <TELL "Aster tightens his toes over the brass pear. The arm stays put." CR>)
+                 (T <TELL "The pear swings back on its arm when you let go. Its stalk is screwed in tight." CR>)>)
           (<VERB? EXAMINE>
            <COND (<IN? ,ROOK ,ROOKERY> <TELL "Aster’s toes curl around a brass pear at the end of the arm. With his weight on it the arrow cannot turn." CR>)
                  (T <TELL "The brass pear swings clear of the perch now. It balances the arrow at the other end." CR>)>)>>
@@ -598,11 +605,6 @@
 <ROUTINE FORECAST-F ()
     <COND (<VERB? READ> <PERFORM ,V?EXAMINE ,FORECAST>)
           (T <TOPIC-F>)>>
-
-<ROUTINE DETAIL-BRASS-PEAR-F ()
-    <COND (<VERB? TAKE MOVE SPIN>
-           <COND (<IN? ,ROOK ,ROOKERY> <TELL "Aster tightens his toes over the brass pear. The arm stays put." CR>)
-                 (T <TELL "The pear swings back on its arm when you let go. Its stalk is screwed in tight." CR>)>)>>
 
 <ROUTINE DETAIL-BRASS-LIP-F ()
     <COND (<VERB? OPEN RAISE> <PERFORM ,V?OPEN ,WEATHERBOX>)>>
@@ -721,6 +723,27 @@
 <GLOBAL PW-SAUCER-WATER <>>
 <GLOBAL PW-WET-BRICK <>>
 
+<GLOBAL PW-DRIP-PENDING <>>
+<GLOBAL PW-MOTH-DRANK <>>
+
+<ROUTINE PW-DRIP ()
+ <COND (<AND ,GUTTER-READY <NOT ,PW-DRIP-PENDING> <NOT ,PW-SAUCER-WATER>>
+        <SETG PW-DRIP-PENDING T>
+        <ENABLE <QUEUE I-PW-TEST-DROP 3>>)>>
+
+<ROUTINE I-PW-TEST-DROP ()
+ <DISABLE <INT I-PW-TEST-DROP>>
+ <SETG PW-DRIP-PENDING <>>
+ <COND (,PW-SAUCER-TILTED
+        <SETG PW-SAUCER-WATER T>
+        <COND (<NOT ,PW-MOTH-DRANK> <SETG PW-MOTH-DRANK T> <SCORE-UPD 2>)>
+        <COND (<EQUAL? ,HERE ,PW-SILL-OF-TWELVE-SAUCERS>
+               <TELL CR "Plip. A bead of dew makes it all the way down the gutter. A moth lands on the dry lip and dips its curled tongue in." CR> <RTRUE>)>)
+       (T <SETG PW-WET-BRICK T>
+          <COND (<EQUAL? ,HERE ,PW-SILL-OF-TWELVE-SAUCERS>
+                 <TELL CR "A bead of dew slips straight through the crack. A moth tries to drink from the wet brick instead." CR> <RTRUE>)>)>
+ <RFALSE>>
+
 <ROUTINE PW-CRACKED-SAUCER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CRACKED-SAUCER>
         <TELL "Children used the rings to compare how much landed at different levels. The lower channel ends directly above the saucer.">
@@ -736,8 +759,8 @@
         <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-CRACKED-SAUCER>
         <COND (,PW-SAUCER-TILTED <TELL "The crack already faces uphill. You leave it there." CR>)
-              (T <SETG PW-SAUCER-TILTED T>
-                 <TELL "You turn the crack uphill. This time the saucer holds enough for one thirsty moth." CR>)>
+              (T <SETG PW-SAUCER-TILTED T> <PW-DRIP>
+                 <TELL "You turn the crack uphill. A moth waits beside the channel for a drop from the garden gutter." CR>)>
         <RTRUE>)
        (<VERB? PUSH>
         <COND (,PW-SAUCER-TILTED
@@ -765,6 +788,9 @@
         <TELL "It dips at the touch, then comes to rest just above your wrist." CR> <RTRUE>)>>
 
 <ROUTINE PW-ROUNDS-EPILOGUE ()
+ <COND (,PW-LINING-DRY <TELL "Up in the loft the lining catches a breath of wind and bellies out like a sail." CR>)>
+ <COND (,PW-MOTH-DRANK <TELL "A moth folds its wings like a little roof over the saucer." CR>)>
+ <COND (<IN? ,PW-CURL ,GARDEN> <TELL "Curl rides out the rain under a leaf. Fourteen feet stay dry." CR>)>
  <COND (,PW-ROOF-SPYGLASS-DONE <TELL "From the eaves, the parade route is clear to the last doorway. Everyone can see the moment rain finds the garden." CR>)>
  <COND (,PW-GLASS-BOB-DONE <TELL "The Steam Balance settles into a steady whisper. Pip nods from the kitchen doorway: a good breath is better than a loud one." CR>)>>
 
@@ -780,6 +806,7 @@
         <CHOICE "pw.1.2.action" "Turn the roof spyglass" "turn roof spyglass" ,CHOICE-EXPERIMENT 86>
         <CHOICE "pw.1.2.south" "Head south toward Gutter Crown" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,PW-SILL-OF-TWELVE-SAUCERS>
+        <CHOICE "pw.2.1.search" "Look inside the saucer" "search saucer" ,CHOICE-INVESTIGATE 81>
         <CHOICE "pw.2.1.inspect" "Look closely at the cracked saucer" "examine cracked saucer" ,CHOICE-INVESTIGATE 92>
         <CHOICE "pw.2.1.action" "Turn the cracked saucer" "turn cracked saucer" ,CHOICE-EXPERIMENT 86>
         <CHOICE "pw.2.1.up" "Head up toward Thimble Rain Garden" "up" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
@@ -798,6 +825,8 @@
         <CHOICE "pw.5.1.action" "Touch the wool line" "touch wool line" ,CHOICE-EXPERIMENT 86>
         <CHOICE "pw.5.1.down" "Head down toward Cloud Hollow" "down" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,PW-PEBBLE-SHELF>
+        <COND (<IN? ,PW-CURL ,HERE>
+               <CHOICE "pw.6.1.listen" "Stay still and listen to Curl" "listen to Curl" ,CHOICE-INTERACT 85>)>
         <CHOICE "pw.6.1.inspect" "Look closely at the pebbles" "examine pebbles" ,CHOICE-INVESTIGATE 92>
         <CHOICE "pw.6.1.south" "Head south toward Seed Shed" "south" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,PW-CLOTH-LOFT>
@@ -809,7 +838,8 @@
 
 ;"Book state."
 
-<GLOBAL SCORE-MAX 80>
+; The forecast earns 40; five optional observations earn 2 each.
+<GLOBAL SCORE-MAX 50>
 <GLOBAL RANKINGS
     <LTABLE "Fair Weather Friend"
          "Rain Watcher"
@@ -833,6 +863,17 @@
 
 ;"Curl the pill bug lives on the pebble shelf and may visit the garden."
 <GLOBAL PW-CURL-CALM <>>
+<GLOBAL PW-CURL-PENDING <>>
+<ROUTINE I-PW-CURL-UNROLLS ()
+ <DISABLE <INT I-PW-CURL-UNROLLS>>
+ <SETG PW-CURL-PENDING <>>
+ <SETG PW-CURL-CALM T>
+ <PW-CURL-HOME>
+ <COND (<EQUAL? ,HERE ,PW-PEBBLE-SHELF>
+        <COND (<IN? ,PW-CURL ,GARDEN>
+               <TELL CR "One leg, then thirteen more in a hurry. Curl takes the shady path between the pots to the garden." CR>)
+              (T <TELL CR "Curl unfolds a foot at a time. At the end of the shade a crust of dry earth blocks the path to the seedlings." CR>)> <RTRUE>)>
+ <RFALSE>>
 
 <ROUTINE V-PW-STAND-ON ()
  <TELL "You stay where you are." CR> <RTRUE>>
@@ -847,13 +888,15 @@
 <ROUTINE PW-CURL-HOME ()
  <COND (<AND ,GUTTER-READY ,PW-CURL-CALM
              <NOT <IN? ,PW-CURL ,GARDEN>>>
-        <MOVE ,PW-CURL ,GARDEN>
+        <MOVE ,PW-CURL ,GARDEN> <SCORE-UPD 2>
         <COND (<EQUAL? ,HERE ,GARDEN>
                <TELL "A gray curve comes out between two pots. Curl follows the side of the new gutter." CR>)>)>>
 
 <ROUTINE PW-CURL-DESC (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
-        <COND (<IN? ,PW-CURL ,GARDEN>
+        <COND (<AND ,PW-CURL-CALM <IN? ,PW-CURL ,PW-PEBBLE-SHELF>>
+               <TELL "Curl waits at the edge of the shade, facing the seedlings." CR>)
+              (<IN? ,PW-CURL ,GARDEN>
                <TELL "Curl noses under one of the curlier leaves. It has left a little roof of soil intact on the far side of the new gutter." CR>)
               (T <TELL "Curl the pill bug stops between two pale stones, with one hind foot still held off the grit." CR>)>
         <RTRUE>)>>
@@ -868,9 +911,13 @@
         <RTRUE>)
        (<VERB? TAKE RUB PUSH ATTACK KICK>
         <TELL "Your shadow crosses its back. Curl folds itself into a bead and tucks under the pots." CR>
+        <COND (,PW-CURL-PENDING
+               <DISABLE <INT I-PW-CURL-UNROLLS>> <SETG PW-CURL-PENDING <>>)>
         <SETG PW-CURL-CALM <>>
         <RTRUE>)
        (<VERB? TELL LISTEN>
+        <COND (<AND <NOT ,PW-CURL-CALM> <NOT ,PW-CURL-PENDING>>
+               <SETG PW-CURL-PENDING T> <ENABLE <QUEUE I-PW-CURL-UNROLLS 3>>)>
         <TELL "Curl neither calls nor answers. When you hold completely still you can hear it pick one foot up off the grit." CR> <RTRUE>)>>
 
 <ROUTINE PW-PEBBLE-PATTERNS-F ()
@@ -888,7 +935,7 @@
  <DISABLE <INT I-PW-LINING-SETTLES>>
  <SETG PW-LINING-PENDING <>>
  <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT>
-        <SETG PW-LINING-DRY T>
+        <SETG PW-LINING-DRY T> <SCORE-UPD 2>
         <COND (<EQUAL? ,HERE ,PW-CLOTH-LOFT>
                <TELL CR "A corner of the lining lifts from its own weight and settles back dry." CR> <RTRUE>)>)
        (T <SETG PW-LINING-STICKY T>

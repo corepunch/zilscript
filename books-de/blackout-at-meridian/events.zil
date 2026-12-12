@@ -39,7 +39,7 @@
  <RTRUE>>
 
 <ROUTINE MSG-CONSOLE-WIN ()
- <TELL "Auf der Brücke zeigt der Junge im gelben Regenmantel auf das erste erleuchtete Fenster, und das Rettungsteam jubelt." CR CR
+ <TELL "Unter der Brücke zeigt der Junge im gelben Regenmantel auf das erste erleuchtete Fenster, und das Rettungsteam jubelt." CR CR
        "Dein Funk knistert. »Leitstelle an die Brücke. Wir sehen die Lichter.«" CR CR
        "DAS ENDE: DIE LICHTER VON MERIDIAN" CR CR>>
 

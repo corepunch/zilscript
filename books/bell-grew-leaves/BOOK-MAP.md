@@ -32,10 +32,9 @@ sense of who is waiting across the hollow, not make them another lock.
 | Area | Dramatic job | Code anchors |
 | --- | --- | --- |
 | Bell Court, Reed Store, Spring Walk, Shutter Landing | Short original route: learn the code, wet the wick, and let leaves out. Looking under and touching the tile is a separate remembered beat. | `BELL-F`, `WICK-F`, `SHUTTER-F`, `PATTERN-KNOWN` |
-| Lamps of the Near Village | Keep actual walkers low and visible on the bridge. Align the hood and windows, not a brighter signal. | `BL-THREE-WINDOW-COVER-F`, `BL-TIN-LANTERN-HOOD-DONE` |
+| Green Tile Shelf | Trace a familiar pattern on the way to the practice rail. | `BL-GREEN-TILE-F` |
 | Roof Gardens | Learn which side of a leaf counts as an answer. The spare russet leaf can be launched and recovered at the upper net or lower snag cord; lowering the net is reversible. | `BL-FOLDED-TEST-LEAF-F`, `BL-KNIT-LANDING-NET-F`, `I-BL-PRACTICE-LEAF` |
-| Canal Reeds and Upper Reed Walk | Explore weak versus stiff material: a sleeve bends around the hard reed; makers leave visible marks so the next person can read the work. | `BL-BROWN-BINDING-F`, `BL-DOVE-GREY-TAG-DONE` |
-| Spring Houses and Ridge of Listening | Trace the source of a flow or sound before changing how much goes out. The repair chain belongs to each district; the main bowl and shutter remain independent. | `BL-ROUNDS-EPILOGUE` and district routines in [actions.zil](actions.zil) |
+| Damp Store Foot and Sleeve Rack | Feel how the binding gives around a hard reed. | `BL-BROWN-BINDING-F` |
 | Tapping Walk | Change how a knock carries, then wait for an actual neighbor to answer. Hearing the child across the hollow can affect the ending; missing it is not falsely credited. | `BL-TAP-BLOCK-F`, `I-BL-QUIET-TAPPING` |
 | Bakehouse to bridge | Mother and Gran have dinner to think about while the bell needs an answer. Offer the soft middle at the bench or through the wicket; keep the crust. | `V-SPLIT-BREAD`, `BL-GRAN-F`, `BL-SILL-WICKET-F` |
 
@@ -72,6 +71,8 @@ quiet-air curtain instead of requiring a visit to the sleeper. Leave the
 ordinary face-to-face offer valid; change only where the actual gift ends
 up and what is heard. Do not copy Bell’s loaf pieces into Pocket’s report
 or use an offer as a mandatory dialogue-menu unlock.
+
+The [net and score](test/test_walkthrough_net_score.lua) route reaches 73 points. Lowering the net changes the destination of a drifting leaf, never the credit for having raised it.
 
 Run the [original story](test/test_walkthrough_story.lua), [field
 routes](test/test_walkthrough_field_routes.lua), [practice

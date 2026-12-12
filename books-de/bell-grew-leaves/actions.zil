@@ -138,21 +138,27 @@
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BELL> <EQUAL? ,PRSO ,WICK>>
         <MOVE ,WICK ,BELL> <FSET ,WICK ,NDESCBIT>
         <TELL "Du schiebst den Schilfdocht in das Loch, und die Wurzel hält ihn fest. Genug schaut noch heraus, um ihn wieder herauszuziehen." CR>)
+       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BELL>>
+        <TELL "Das Loch ist gerade so breit wie ein Schilfhalm. Du behältst es in der Hand." CR>)
        (<VERB? RING>
         <COND (<NOT <IN? ,WICK ,BELL>> <TELL "Tuk. Die Holzglocke gibt einen dumpfen Schlag von sich, der nicht einmal die Mauer erreicht. Eine blasse Wurzel krümmt sich wie ein trockener Finger. Festeres Läuten hilft nicht. Diese Glocke muss anders sprechen." CR>)
               (<NOT ,WET-WICK> <TELL "Der trockene Schilfdocht klappert im Loch. Das Holz ist durstig, nicht locker, und ein trockener Docht hat ihm nichts zu geben." CR>)
               (<AND <NOT <FSET? ,SHUTTER ,OPENBIT>> ,LEAF-GROWN>
                <TELL "Das kleine Blatt hebt sich und fällt dann wieder an den Rand. Es braucht einen Luftzug bis zur Senke, kein weiteres Läuten." CR>)
               (<NOT <FSET? ,SHUTTER ,OPENBIT>>
-               <SETG LEAF-GROWN T>
+               <SETG LEAF-GROWN T> <SCORE-UPD 10>
                <TELL "Wasser steigt durch den nassen Docht ins Holz, und mit leisem Rascheln entfaltet sich am Rand ein winziges blasses Blatt. Es neigt sich zur Senke, hält dann inne und sinkt herab. Etwas Eckiges hält den Nebel zurück, und das Blatt findet keinen Ausweg." CR>)
               (T <SCORE-UPD 10> <TELL "Die Glocke gibt keinen Laut von sich. ">
                  <COND (,LEAF-GROWN <TELL "Das hängende Blatt hebt sich in den Luftzug. Zwei weitere entfalten sich daneben.">)
                        (T <TELL "Wasser steigt durch den nassen Docht, und drei kleine Blätter entfalten sich am Rand.">)>
                  <TELL " Alle drei lösen sich und segeln durch den Laden. Das erste dreht seine weiße Seite nach oben, dann das zweite und das dritte. Du wartest, bis deine Finger kalt werden. Dann drehen sich weit draußen im Nebel drei weiße Blätter zur Antwort. Die ganze Zeit hat jemand mit dir in der Kälte gestanden." CR CR>
+                 <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
+                        <TELL "Ein vierter Fleck kommt aus dem Nebel. Einen Augenblick lang hältst du ihn für ein weiteres Blatt. Dann landet der Spatz auf deinem Schuh." CR CR>)>
                  <COND (,BL-TAP-HEARD <TELL "Du denkst an das Lachen, das die Schale auffing, und daran, wie schnell es wieder verstummte. Du winkst, statt zu rufen." CR CR>)>
                  <TELL "ENDE – DREI BLÄTTER FÜR JA" CR>
                  <FINISH> <RTRUE>)>)
+       (<AND <VERB? RUB> ,WET-WICK <IN? ,WICK ,BELL>>
+        <TELL "Die Wurzel schwillt unter deinem Daumen an. Ein Tropfen läuft deinen Nagel hinauf. Für einen Tropfen ist das die falsche Richtung." CR>)
        (<VERB? RUB>
         <TELL "Das Holz ist glatt und kühl, die Wurzeln fühlen sich trocken an wie alte Brotkrusten. Eine Wurzel krümmt sich sanft zu deinen Fingern, als hätte sie Durst." CR>)
        (<VERB? BRUSH>
@@ -408,6 +414,8 @@
 <GLOBAL BL-GREEN-TILE-DONE <>>
 <GLOBAL BL-FOLDED-TEST-LEAF-DONE <>>
 <GLOBAL BL-KNIT-LANDING-NET-DONE <>>
+<GLOBAL BL-NET-SCORED <>>
+<GLOBAL BL-LEAF-CAUGHT <>>
 
 <ROUTINE BL-GREEN-TILE-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GREEN-TILE> <TELL "Die Blattseiten sind mit Hell für Antwort und Grün für Warten markiert. Halte jede Kante in denselben Wind, bevor du ein Blatt in die eine oder andere Richtung bewegst." CR> <RTRUE>)
@@ -452,7 +460,11 @@
         <COND (<NOT ,BL-FOLDED-TEST-LEAF-DONE> <TELL "Der Faden hängt schlaff. Erst muss etwas zeigen, was der Wind tragen kann, bevor sich das Heben des Fängers lohnt." CR> <RTRUE>)>
         <COND (,BL-KNIT-LANDING-NET-DONE
                <TELL "Es ist bereits eingestellt. Der weiße Faden bleibt gespannt." CR> <RTRUE>)>
-        <SETG BL-KNIT-LANDING-NET-DONE T> <SCORE-UPD 2>
+        <SETG BL-KNIT-LANDING-NET-DONE T>
+        <COND (,BL-NET-SCORED
+               <TELL "Der weiße Faden spannt sich wieder. Diesmal finden deine Finger den richtigen Knoten von selbst." CR>
+               <RTRUE>)>
+        <SETG BL-NET-SCORED T> <SCORE-UPD 2>
         <TELL "Das Probeblatt schwebt flach auf den Faden. Eine echte Antwort ließe sich leicht festhalten, ohne sie zu zerreißen." CR> <RTRUE>)>>
 
 <GLOBAL BL-BROWN-BINDING-DONE <>>
@@ -566,6 +578,7 @@
  <SETG BL-TEST-LEAF-IN-FLIGHT <>>
  <COND (,BL-KNIT-LANDING-NET-DONE
         <MOVE ,BL-RUSSET-LEAF ,BL-KNIT-LANDING-NET>
+        <COND (<NOT ,BL-LEAF-CAUGHT> <SETG BL-LEAF-CAUGHT T> <SCORE-UPD 10>)>
         <COND (<EQUAL? ,HERE ,BL-LEAF-CATCHER>
                <TELL CR "Plopp. Das rotbraune Blatt zuckt einmal und bleibt still auf dem weißen Faden liegen." CR> <RTRUE>)
               (<EQUAL? ,HERE ,BL-KNITTER-STEP>
@@ -632,8 +645,18 @@
 <GLOBAL BL-TAP-ANSWERED <>>
 <GLOBAL BL-TAP-HEARD <>>
 
+<ROUTINE BL-DRY-CUBBY-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <COND (<IN? ,BL-FELT-TONGUE ,HERE> <TELL "Unter dem niedrigen Dach hängt eine genähte Filzzunge an einem Pflock.">)
+              (T <TELL "Ein trockener Streifen im Holz zeigt, wo der Filz hing.">)>
+        <TELL " Im Norden liegt der Klopfbogen, im Westen die Wärmhütte." CR>)>>
+
 <ROUTINE BL-FELT-TONGUE-F ()
- <COND (<VERB? EXAMINE RUB>
+ <COND (<VERB? DROP>
+        <COND (<EQUAL? ,HERE ,BL-DRY-CUBBY> <FSET ,BL-FELT-TONGUE ,NDESCBIT>)
+              (T <FCLEAR ,BL-FELT-TONGUE ,NDESCBIT>)>
+        <RFALSE>)
+       (<VERB? EXAMINE RUB>
         <TELL "Der Filz wird am genähten Ende dünner. Ein wenig Birnbaumstaub hängt in der Naht, als hätte jemand ihn aus einer Holzfassung genommen und zum Trocknen aufgehängt." CR> <RTRUE>)
        (<VERB? SMELL>
         <TELL "Es riecht wie ein Mantel in dem Augenblick, in dem du ihn aus der Kälte hereinbringst." CR> <RTRUE>)>>
@@ -665,7 +688,7 @@
  <SETG BL-TAP-PENDING <>>
  <SETG BL-TAP-ANSWERED T>
  <COND (<EQUAL? ,HERE ,BL-KNOCKING-ARCH>
-        <SETG BL-TAP-HEARD T>
+        <COND (<NOT ,BL-TAP-HEARD> <SETG BL-TAP-HEARD T> <SCORE-UPD 10>)>
         <TELL CR "Eine tiefe Antwort kommt durch die Halme, gefolgt vom Anfang eines Lachens." CR> <RTRUE>)>
  <RFALSE>>
 
@@ -716,7 +739,9 @@
 <ROUTINE BL-BAKE-SHARE ()
  <COND (<EQUAL? ,HERE ,BL-PANTRY-WINDOW>
         <TELL "Du legst die warme Mitte auf die Fensterbank und schiebst sie so weit, dass Omas Finger sie finden." CR>)>
+ <COND (<NOT <FSET? ,BL-LOAF-HEART ,INVISIBLE>> <SCORE-UPD 10>)>
  <MOVE ,BL-LOAF-HEART ,BL-GRAN>
+ <FSET ,BL-LOAF-HEART ,INVISIBLE>
  <FCLEAR ,BL-SUPPER-SPARROW ,INVISIBLE>
  <FCLEAR ,BL-SUPPER-CRUMBS ,INVISIBLE>
  <TELL "Oma hört auf, an ihrer Socke zu ziehen. „Das Stück genügt.“ Sie isst es in kleinen Zupfen und lässt den letzten für einen Spatz, der ihren Fuß beobachtet hat." CR>>

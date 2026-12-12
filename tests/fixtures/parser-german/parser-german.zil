@@ -5,7 +5,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<DIRECTIONS NORTH SOUTH>
+<DIRECTIONS NORTH SOUTH EAST WEST UP DOWN>
 <INSERT-FILE "zork-de.main">
 <INSERT-FILE "zork-de.clock">
 <INSERT-FILE "zork-de.parser">
@@ -27,14 +27,16 @@
 <ROUTINE V-FIXTURE-SHOW () <TELL "Gezeigt: " D ,PRSO "." CR>>
 <ROUTINE V-FIXTURE-COMPARE () <TELL "Verglichen: " D ,PRSO " und " D ,PRSI "." CR>>
 
-<ROOM PARLOUR (IN ROOMS) (DESC "Stube") (FLAGS RLANDBIT ONBIT) (NORTH TO GARDEN)
+<ROOM PARLOUR (IN ROOMS) (DESC "Stube") (FLAGS RLANDBIT ONBIT)
+ (NORTH TO GARDEN) (EAST TO GARDEN) (DOWN TO GARDEN)
  (LDESC "Eine kleine Stube. Ruth Bell sitzt am Feuer; auf dem Tisch steht eine Blechkiste. Im Norden liegt der Garten.")>
 <OBJECT RUTH (IN PARLOUR) (DESC "Ruth Bell") (SYNONYM RUTH BELL WOMAN FRAU) (ADJECTIVE RUTH)
  (FLAGS ACTORBIT NDESCBIT ARTICLEBIT) (ACTION RUTH-F)>
 <ROUTINE RUTH-F ()
  <COND (<AND <VERB? TELL> <PRSI? ROSE>> <TELL "\"Meine Rosen sind der Stolz des Gartens,\" sagt Ruth." CR>)
        (<AND <VERB? TELL> <PRSI? ADA>> <TELL "\"Ada pflegt den Garten,\" sagt Ruth." CR>)>>
-<ROOM GARDEN (IN ROOMS) (DESC "Garten") (FLAGS RLANDBIT ONBIT) (SOUTH TO PARLOUR)
+<ROOM GARDEN (IN ROOMS) (DESC "Garten") (FLAGS RLANDBIT ONBIT)
+ (SOUTH TO PARLOUR) (WEST TO PARLOUR) (UP TO PARLOUR)
  (LDESC "Ein ummauerter Garten. Ada Finch jätet neben einem Rosenstrauch. Die Stube liegt im Süden.")>
 <OBJECT ADA (IN GARDEN) (DESC "Ada Finch") (SYNONYM ADA FINCH) (ADJECTIVE ADA)
  (FLAGS ACTORBIT NDESCBIT ARTICLEBIT) (ACTION ADA-F)>

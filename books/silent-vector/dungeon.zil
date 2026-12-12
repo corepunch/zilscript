@@ -46,7 +46,7 @@
 	(FLAGS RLANDBIT ONBIT)>
 
 <ROOM SERVICE (IN ROOMS) (DESC "Service Spine")
-	(LDESC "A draught rattles the grille in the Service Spine. A ladder climbs to the junction. The coolant well lies west, the receive relay east. A crawlway continues north to the air plenum.")
+	(LDESC "A draught rattles the grille in the Service Spine. A ladder climbs to the junction. The coolant well lies west, the receive relay east.")
 	(WEST TO COOLANT)
 	(EAST TO RELAY)
 	(UP TO HUB)
@@ -342,4 +342,3 @@
 	(FLAGS NDESCBIT) (INTERACTIONS "")
 	(TEXT "Heavy grey shielding hangs on every wall, seamed like quilting. The only furniture is a single steel bench.")
 	(ACTION SHIELDING-F)>
-

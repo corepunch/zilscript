@@ -138,21 +138,27 @@
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BELL> <EQUAL? ,PRSO ,WICK>>
         <MOVE ,WICK ,BELL> <FSET ,WICK ,NDESCBIT>
         <TELL "You push the reed wick into the hole, and the root takes hold of it. There's enough left showing to pull it free again." CR>)
+       (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BELL>>
+        <TELL "The hole is only a reed wide. You keep hold of it." CR>)
        (<VERB? RING>
         <COND (<NOT <IN? ,WICK ,BELL>> <TELL "Tuk. The wooden bell gives one dull knock that doesn't even reach the wall, and a pale root curls away like a dry finger. Ringing harder won't help. This bell will have to speak some other way." CR>)
               (<NOT ,WET-WICK> <TELL "The dry reed wick rattles in its hole. The wood is thirsty, not loose, and a dry wick has nothing to give it." CR>)
               (<AND <NOT <FSET? ,SHUTTER ,OPENBIT>> ,LEAF-GROWN>
                <TELL "The little leaf lifts, then slumps back against the rim. It needs a draft that reaches the hollow, not another ring." CR>)
               (<NOT <FSET? ,SHUTTER ,OPENBIT>>
-               <SETG LEAF-GROWN T>
+               <SETG LEAF-GROWN T> <SCORE-UPD 10>
                <TELL "Water climbs up the wet wick into the wood, and with a soft rustle a tiny pale leaf unfolds on the rim. It leans away toward the hollow, then stops and droops. Something square is holding the fog in, and the leaf has nowhere to go." CR>)
               (T <SCORE-UPD 10> <TELL "The bell makes no sound at all. ">
                  <COND (,LEAF-GROWN <TELL "The drooping leaf lifts into the draft. Two more uncurl beside it.">)
                        (T <TELL "Water climbs the wet wick and three small leaves uncurl from the rim.">)>
                  <TELL " All three let go and sail through the shutter. The first turns its white side up, then the second, then the third. You wait until your fingers go cold. Then, in the far fog, three white leaves turn over in answer. Someone has been standing out in the cold with you this whole time." CR CR>
+                 <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
+                        <TELL "A fourth speck comes back through the fog. For a moment you mistake it for another leaf. Then the sparrow lands on your shoe." CR CR>)>
                  <COND (,BL-TAP-HEARD <TELL "You think of the laugh the bowl caught and how quickly it went quiet again. You wave instead of calling." CR CR>)>
                  <TELL "THE END -- THREE LEAVES FOR YES" CR>
                  <FINISH> <RTRUE>)>)
+       (<AND <VERB? RUB> ,WET-WICK <IN? ,WICK ,BELL>>
+        <TELL "The root swells under your thumb. A bead of water runs up your nail, the wrong way for a drop to go." CR>)
        (<VERB? RUB>
         <TELL "The wood is smooth and cool, and the roots feel as dry as old bread crusts. One root curls gently toward your fingers, as if it is thirsty." CR>)
        (<VERB? BRUSH>
@@ -408,6 +414,8 @@
 <GLOBAL BL-GREEN-TILE-DONE <>>
 <GLOBAL BL-FOLDED-TEST-LEAF-DONE <>>
 <GLOBAL BL-KNIT-LANDING-NET-DONE <>>
+<GLOBAL BL-NET-SCORED <>>
+<GLOBAL BL-LEAF-CAUGHT <>>
 
 <ROUTINE BL-GREEN-TILE-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-GREEN-TILE> <TELL "Leaf sides are marked Pale for Answer and Green for Wait. Hold each edge in the same wind before moving a leaf one way or the other." CR> <RTRUE>)
@@ -452,7 +460,11 @@
         <COND (<NOT ,BL-FOLDED-TEST-LEAF-DONE> <TELL "The strand lies slack. Something needs to prove what the wind can carry before the catcher is worth raising." CR> <RTRUE>)>
         <COND (,BL-KNIT-LANDING-NET-DONE
                <TELL "It is already set. The white strand stays taut." CR> <RTRUE>)>
-        <SETG BL-KNIT-LANDING-NET-DONE T> <SCORE-UPD 2>
+        <SETG BL-KNIT-LANDING-NET-DONE T>
+        <COND (,BL-NET-SCORED
+               <TELL "The white strand tightens again. This time your fingers find the right knot without looking." CR>
+               <RTRUE>)>
+        <SETG BL-NET-SCORED T> <SCORE-UPD 2>
         <TELL "The dummy floats flat onto the strand. It would be easy to pinch a real answer without tearing it." CR> <RTRUE>)>>
 
 <GLOBAL BL-BROWN-BINDING-DONE <>>
@@ -566,6 +578,7 @@
  <SETG BL-TEST-LEAF-IN-FLIGHT <>>
  <COND (,BL-KNIT-LANDING-NET-DONE
         <MOVE ,BL-RUSSET-LEAF ,BL-KNIT-LANDING-NET>
+        <COND (<NOT ,BL-LEAF-CAUGHT> <SETG BL-LEAF-CAUGHT T> <SCORE-UPD 10>)>
         <COND (<EQUAL? ,HERE ,BL-LEAF-CATCHER>
                <TELL CR "Thrup. The russet leaf flicks once and lies still on the white strand." CR> <RTRUE>)
               (<EQUAL? ,HERE ,BL-KNITTER-STEP>
@@ -632,8 +645,18 @@
 <GLOBAL BL-TAP-ANSWERED <>>
 <GLOBAL BL-TAP-HEARD <>>
 
+<ROUTINE BL-DRY-CUBBY-F (R)
+ <COND (<EQUAL? .R ,M-LOOK>
+        <COND (<IN? ,BL-FELT-TONGUE ,HERE> <TELL "A stitched felt tongue hangs from a peg under the low roof.">)
+              (T <TELL "A dark stripe of dry wood shows where the felt hung.">)>
+        <TELL " The Knocking Arch is north, the warming hut west." CR>)>>
+
 <ROUTINE BL-FELT-TONGUE-F ()
- <COND (<VERB? EXAMINE RUB>
+ <COND (<VERB? DROP>
+        <COND (<EQUAL? ,HERE ,BL-DRY-CUBBY> <FSET ,BL-FELT-TONGUE ,NDESCBIT>)
+              (T <FCLEAR ,BL-FELT-TONGUE ,NDESCBIT>)>
+        <RFALSE>)
+       (<VERB? EXAMINE RUB>
         <TELL "The felt thins at the stitched end. A little pearwood dust is caught in the seam, as if someone took this out of a wooden socket and hung it up to dry." CR> <RTRUE>)
        (<VERB? SMELL>
         <TELL "It smells like a coat the instant you bring it in from cold air." CR> <RTRUE>)>>
@@ -665,7 +688,7 @@
  <SETG BL-TAP-PENDING <>>
  <SETG BL-TAP-ANSWERED T>
  <COND (<EQUAL? ,HERE ,BL-KNOCKING-ARCH>
-        <SETG BL-TAP-HEARD T>
+        <COND (<NOT ,BL-TAP-HEARD> <SETG BL-TAP-HEARD T> <SCORE-UPD 10>)>
         <TELL CR "A low reply comes through the reeds, followed by the beginning of a laugh." CR> <RTRUE>)>
  <RFALSE>>
 
@@ -715,7 +738,9 @@
 <ROUTINE BL-BAKE-SHARE ()
  <COND (<EQUAL? ,HERE ,BL-PANTRY-WINDOW>
         <TELL "You lay the warm middle on the sill and push it far enough for Gran's fingers to find." CR>)>
+ <COND (<NOT <FSET? ,BL-LOAF-HEART ,INVISIBLE>> <SCORE-UPD 10>)>
  <MOVE ,BL-LOAF-HEART ,BL-GRAN>
+ <FSET ,BL-LOAF-HEART ,INVISIBLE>
  <FCLEAR ,BL-SUPPER-SPARROW ,INVISIBLE>
  <FCLEAR ,BL-SUPPER-CRUMBS ,INVISIBLE>
  <TELL "Gran stops tugging at her sock. “That bit'll do.” She eats it in little pinches and leaves the last one for a sparrow that's been watching her foot." CR>>

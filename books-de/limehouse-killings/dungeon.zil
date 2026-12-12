@@ -124,7 +124,7 @@
       (SOUTH TO SERVANTS-QUARTERS)
 	  (NE TO STUDY IF WINDOW IS OPEN ELSE "Das Studienfenster ist geschlossen.")
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL FOUNTAIN HEDGES FOG)>
+      (GLOBAL FOUNTAIN HEDGES FOG WINDOW)>
 
 <ROOM GREENHOUSE
       (IN ROOMS)
@@ -140,7 +140,7 @@
       (ACTION SERVANTS-QUARTERS-FCN)
       (NORTH TO GARDEN)
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL BEDS TRUNK UNIFORMS FOG
+      (GLOBAL BEDS TRUNK FOG
               MASTER-TOPIC ALIBI-TOPIC KEY-TOPIC MORIARTY-TOPIC)>
 
 <ROOM SECRET-PASSAGE
@@ -371,7 +371,8 @@
       (IN STUDY)
       (DESC "Fenster")
       (LDESC "Das Glas im hohen Fenster ist über die Jahre blind geworden. Der rostige Riegel ist heil. Dahinter liegt der Garten.")
-      (SYNONYM WINDOW GLASS LATCH CATCH FENSTER RIEGEL)
+      (SYNONYM WINDOW GLASS LATCH CATCH SILL SIMS FENSTERBRETT GLAS FENSTER RIEGEL)
+      (ADJECTIVE STUDY GARDEN)
       
       (FLAGS NDESCBIT)
       (INTERACTIONS "OPEN:LOCKPICK-SET;UNLOCK:LOCKPICK-SET")
@@ -599,10 +600,10 @@
 
 <OBJECT UNIFORMS
       (INTERACTIONS "")
-      (IN TRUNK)
+      (IN SERVANTS-QUARTERS)
       (DESC "Livreen")
       (LDESC "Abgetragene Livreen hängen an Haken. Sie warten auf den nächsten, der sie anzieht.")
-      (SYNONYM UNIFORMS CLOTHES UNIFORM CLOTHING LIVREEN)
+      (SYNONYM UNIFORMS CLOTHES UNIFORM CLOTHING LIVREEN LIVREE JACKEN HAKEN SCHÜRZEN)
       (ADJECTIVE SERVANT WORN)
       (FLAGS NDESCBIT PLURALBIT)
       (ACTION UNIFORMS-F)>
@@ -811,16 +812,16 @@
 ; about someone who is in another room.
 <OBJECT HUDSON-NAME
       (IN GLOBAL-OBJECTS)
-      (DESC "Mr. Hudson")
+      (DESC "Name Hudson")
       (SYNONYM HUDSON BUTLER)
-      (ADJECTIVE MR MISTER)
+      (ADJECTIVE MR MISTER NAME NAMEN)
       (FLAGS NDESCBIT)
 	  (ACTION CONVERSATION-TOPIC-F)>
 <OBJECT ASHWORTH-NAME
       (IN GLOBAL-OBJECTS)
-      (DESC "Lady Ashworth")
+      (DESC "Name Ashworth")
       (SYNONYM ASHWORTH WIDOW)
-      (ADJECTIVE LADY)
+      (ADJECTIVE LADY NAME NAMEN)
       (FLAGS NDESCBIT)
 	  (ACTION CONVERSATION-TOPIC-F)>
 <OBJECT MARRIAGE-TOPIC
@@ -894,12 +895,6 @@
     (FLAGS NDESCBIT) (INTERACTIONS "")
     (TEXT "Ein schwarzer Halbmond im Regal hat genau den Durchmesser des Holzkohleglases. Selbst die Finger des Kochs haben helle Flecken hinterlassen.")
     (ACTION PANTRY-DUST-F)>
-
-<OBJECT OUTSIDE-WINDOW (IN GARDEN) (DESC "Fenster des Arbeitszimmers")
-    (SYNONYM WINDOW SILL FENSTER) (ADJECTIVE STUDY GARDEN)
-    (FLAGS NDESCBIT) (INTERACTIONS "")
-    (TEXT "Das Fensterbrett ist niedrig genug, um vom Blumenbeet hinüberzusteigen. Ein rostiger Halbmond zeigt, wo der Riegel am Rahmen geschabt hat.")
-    (ACTION OUTSIDE-WINDOW-F)>
 
 <OBJECT WEDDING-RING (IN DINING-ROOM) (DESC "Ehering")
     (SYNONYM RING BAND EHERING) (ADJECTIVE WEDDING GOLD)

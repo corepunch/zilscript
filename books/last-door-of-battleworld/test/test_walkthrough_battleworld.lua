@@ -46,6 +46,9 @@ for hero=1,3 do
       play(w,t.mirror,true)
       play(w,t.turn,true)
       assert(e.BW_ALIGNED and not e.BW_CHARGED)
+      local alignedScore = e.SCORE
+      play(w,t.turn,false)
+      assert(e.SCORE == alignedScore, "realigning the mirror cannot earn more points")
     else
       play(w,t.box,true)
       play(w,t.cell,true)

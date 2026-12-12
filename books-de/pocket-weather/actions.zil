@@ -1,4 +1,6 @@
 <SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) OBJECT (HELD HAVE) = V-PW-ZEIGEN>
+<ROUTINE V-PW-ZEIGEN () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
 <SYNTAX HINT = V-WEATHER-HINT>
 <SYNONYM HINT HINTS HELP>
 <SYNTAX TURN OBJECT = V-SPIN>
@@ -78,7 +80,7 @@
 	 <TELL "Auf dem Wetterhahnsteg steht die Wetterfahne aus Messing.">
 	 <COND (<IN? ,ROOK ,ROOKERY> <TELL " Der Pfeil steckt fest.">)
 	       (T <TELL " Krähe Aster bewundert ihren neuen Schatz auf dem Geländer.">)>
-	 <TELL " Die Leiter führt zur Terrasse hinunter, das Krähennest liegt im Westen. Im Osten zerrt eine graue Fahne am Geländer." CR>)>>
+	 <TELL " Die Leiter führt zur Terrasse hinunter, das Krähennest liegt im Westen." CR>)>>
 <ROUTINE ROOKERY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "Zitronenseifenduft steigt ins Knopfkrähennest.">
@@ -97,7 +99,7 @@
 		   <TELL " zu ihren Füßen">)
 		  (<AND <FSET? ,RIBBON ,NDESCBIT> <IN? ,RIBBON ,LAUNDRY>> <TELL ", ein weiches Band zu ihren Füßen">)>
 	    <TELL ".">)>
-	 <TELL " Die Küche liegt im Osten, das Krähennest oben im Norden. Stufen führen zu einer Spülmatte hinunter." CR>)>>
+	 <TELL " Die Küche liegt im Osten, das Krähennest oben im Norden." CR>)>>
 <ROUTINE KITCHEN-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "In der Dampfküche dampft ein Kessel. Bäcker Pip ">
@@ -112,7 +114,7 @@
 	 <COND (,GUTTER-READY <TELL " Eine freie Rinne schlängelt sich um ihre Wurzeln.">)
 	 (T <TELL " Eine trockene Erdkruste verstopft ihre Rinne.">)>
 	 <TELL " Die Terrasse liegt im Westen, der Samenschuppen im Osten." CR>
-        <TELL "Rinnen führen hinunter zur Schwelle der zwölf Untertassen. Ein Trittstein führt nach Norden." CR>)>>
+        <TELL "Rinnen führen hinunter zur Schwelle der zwölf Untertassen." CR>)>>
 <ROUTINE SHED-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK> <TELL "Über den Samensäcken hängt eine große Regentafel. Im Westen geht es zurück zum Garten, im Norden führt eine niedrige Öffnung zwischen den Töpfen hindurch." CR>)>>
 <ROUTINE ARCH-F (RARG)
@@ -133,8 +135,7 @@
 	 <TELL "Im Archiv des gefalteten Gestern tropft Wasser.">
 	 <COND (<FSET? ,WEATHERBOX ,OPENBIT> <TELL " Die Wetterkiste aus Messing steht offen.">)
 	       (T <TELL " Auf einer Wetterkiste aus Messing perlt Feuchtigkeit.">)>
-	 <TELL " Im Norden führen Stufen hinauf zur Wetterpost." CR>
-        <TELL "Von der öffentlichen Annahme oben fällt Licht herein." CR>)>>
+	 <TELL " Im Norden führen Stufen hinauf zur Wetterpost." CR>)>>
 <ROUTINE BROADCAST-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "Unter dem Vorhersagebalkon flattert eine Wimpelkette.">
@@ -197,7 +198,8 @@
 	 (<VERB? RUB> <TELL "Aster lässt dich einen glänzend schwarzen Flügel streicheln und rückt dann höflich außer Reichweite. „Federn werden nicht getauscht.“" CR>)
 	 (<VERB? KICK ATTACK> <TELL "Aster sieht dich lange und beleidigt an. Du beschließt, dass faire Tauschgeschäfte besser funktionieren." CR>)>>
 <ROUTINE VANE-F ()
-	<COND (<VERB? EXAMINE READ>
+    <COND (<EQUAL? ,HERE ,TERRACE> <OVERHEAD-VANE-F>)
+          (<VERB? EXAMINE READ>
 	 <COND (,WIND-KNOWN <TELL "Die Wetterfahne zeigt einen stetigen Wind zum Garten hinunter. Eine Wolke kann so reisen, ohne den Umzug zu kreuzen." CR>)
 	 (<IN? ,ROOK ,ROOKERY> <TELL "Ein Messinghahn sitzt auf einem völlig stillstehenden Pfeil. Sein Gegengewicht reicht ins Krähennest im Westen, wo etwas es festhält. Wenn es frei ist, lässt sich die Wetterfahne drehen, um den Wind zu prüfen." CR>)
 	 (T <TELL "Ein Messinghahn sitzt auf dem Pfeil. Das Gegengewicht ist frei. Drehe die Wetterfahne behutsam und lass den Wind seine eigene Richtung finden." CR>)>)
@@ -286,7 +288,7 @@
 	 (T <TELL "Ein schmaler Backlöffel würde funktionieren. Bring ihn in Reichweite und halte ihn beim Graben fest." CR>)>)
 	 (<NOT <AND <HELD? ,SPOON> <ACCESSIBLE? ,SPOON>>> <TELL "Du musst den Löffel griffbereit in der Hand halten." CR>)
 	 (T <COND (<NOT ,GUTTER-READY> <SCORE-UPD 3>)> <SETG GUTTER-READY T> <TELL "Du schaufelst die trockene Erde mit dem Löffel beiseite und formst eine gewundene Rinne um die Setzlinge. Keine Wurzel bricht. Nun erreicht schon wenig Regen alle Pflanzen." CR>
-         <PW-CURL-HOME>)> <RTRUE>)>>
+         <PW-DRIP> <PW-CURL-HOME>)> <RTRUE>)>>
 <ROUTINE SEEDLINGS-F ()
     <COND (<VERB? DIG> <TELL "Grabe in der trockenen Rinne neben den Setzlingen, nicht an ihren Wurzeln." CR>)
           (<VERB? EXAMINE>
@@ -462,8 +464,9 @@
 	 (T <COND (<NOT ,AGREED> <SCORE-UPD 5>)> <SETG AGREED T> <FCLEAR ,COMMA-BISCUITS ,INVISIBLE> <MOVE ,CLOUD ,TERRACE> <FCLEAR ,HOLLOW-SCENT ,INVISIBLE>
 	 <TELL "Du versprichst Regen für den Garten, eine freie Rinne für die Wurzeln und eine Pause, sobald jemand darum bittet. Auch Nimbus. Die Wolke entfaltet sich. „Dann möchte ich zurückkommen.“ Sie gleitet nach Westen und Süden zur warmen Terrasse, ganz in ihrem eigenen Tempo." CR>)> <RTRUE>>
 <ROUTINE CARD-F ()
-	<COND (<VERB? EXAMINE READ>
-	 <COND (,CARD-APPROVED <TELL "Mica hat deine Karte genehmigt: Regen im Garten, so viel wie nötig; Pause auf Wunsch; auch Nimbus darf pausieren. Sie gehört in den Sendeschlitz östlich der Wetterpost." CR>)
+    <COND (<VERB? EXAMINE READ>
+     <COND (,PUBLISHED <TELL "Es sind deine Worte. Jetzt wiederholt sie jedes Dach: PAUSE, WENN JEMAND DARUM BITTET. AUCH DIE WOLKE." CR>)
+           (,CARD-APPROVED <TELL "Mica hat deine Karte genehmigt: Regen im Garten, so viel wie nötig; Pause auf Wunsch; auch Nimbus darf pausieren. Sie gehört in den Sendeschlitz östlich der Wetterpost." CR>)
 	 (,CARD-WRITTEN <TELL "Auf deiner Karte stehen der Weg zum Garten, die freie Rinne und die Pausenregel. Mica muss sie vor dem Senden lesen." CR>)
 	 (T <TELL "Die leere Wetterkarte eines Lehrlings. Ihre weiche Oberfläche nimmt Worte auf, wenn ein Versprechen bereit ist. Du kannst darauf schreiben, sobald Nimbus und du euch geeinigt habt." CR>)>)
 	 (<VERB? RUB> <TELL "Die Karte ist weich und leicht flauschig. Ihre Oberfläche trinkt Tinte, ohne sie zu verschmieren." CR>)
@@ -505,7 +508,8 @@
 	 (T <MOVE ,CARD ,MICA> <COND (<NOT ,CARD-APPROVED> <SCORE-UPD 3>)> <SETG CARD-APPROVED T> <MOVE ,CARD ,WINNER>
 	 <TELL "Mica liest jede Zeile, genehmigt die Karte und gibt sie dir zurück. „Es tut mir leid, was gestern geschehen ist. Eine Anweisung darf niemals lauter sein als jemand, der um eine Pause bittet. Stecke die Karte in den Sendeschlitz östlich der Wetterpost.“" CR>)>)>>
 <ROUTINE SLOT-F ()
-	<COND (<VERB? EXAMINE LOOK-INSIDE>
+    <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,SLOT>> <PUBLISH-CARD>)
+          (<VERB? EXAMINE LOOK-INSIDE>
 	 <COND (,PUBLISHED
 	 <COND (<IN? ,CARD ,SLOT> <TELL "Die Karte liegt im Schlitz.">)
 	 (T <TELL "Der Schlitz ist wieder leer.">)>
@@ -544,7 +548,7 @@
     <TELL "Punktzahl: " N ,SCORE " von " N ,SCORE-MAX " Punkten in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " Zug.">) (T <TELL " Zügen.">)>
     <CRLF>
-    <TELL "Rang: " <GET ,RANKINGS <+ </ ,SCORE 20> 1>> "." CR>
+    <TELL "Rang: " <GET ,RANKINGS <+ </ <* ,SCORE 4> ,SCORE-MAX> 1>> "." CR>
     ,SCORE>
 <ROUTINE V-WEATHER-HINT ("AUX" STAGE NEED-PADDING)
 	<SET NEED-PADDING <AND <NOT ,AGREED> <NOT <IN? ,RIBBON ,CHIME>>>>
@@ -587,14 +591,19 @@
 <ROUTINE V-SHOW () <TELL "Das beantwortet die Frage hier nicht. Zeig einen Beweis jemandem, der ihn braucht." CR>>
 
 <ROUTINE OVERHEAD-VANE-F ()
-    <COND (<VERB? READ SPIN> <TELL "Der Pfeil ist hoch über dir. Klettere zum Sitzplatz hinauf, um ihn zu erreichen und den Wind abzulesen." CR>)
+    <COND (<VERB? READ SPIN PUSH MOVE RUB TAKE> <TELL "Der Pfeil ist hoch über dir. Klettere zum Sitzplatz hinauf, um ihn zu erreichen und den Wind abzulesen." CR>)
           (<VERB? EXAMINE>
            <COND (<IN? ,ROOK ,ROOKERY> <TELL "Der Pfeil bleibt stehen, obwohl eine Feder vorbeifliegt. Vom Sitzplatz oben könntest du sehen, was ihn festhält." CR>)
                  (T <TELL "Die Pfeilspitze schwingt frei. Vom Sitzplatz aus könntest du genau ablesen, wohin sie zeigt." CR>)>)>>
 
 <ROUTINE ROOK-WEIGHT-F ()
-    <COND (<VERB? RUB> <TELL "Glattes Messing, oben blank gerieben, wo Aster gern steht." CR>)
-          (<VERB? PUSH MOVE> <PERFORM ,V?MOVE ,DETAIL-BRASS-PEAR>)
+    <COND (<AND <EQUAL? ,HERE ,VANE-DECK> <VERB? EXAMINE> <NOT <IN? ,ROOK ,ROOKERY>>>
+           <TELL "Das Gegengewicht ist frei. Sein Arm senkt sich, sobald ein Windstoß den Pfeil hebt." CR> <RTRUE>)
+          (<EQUAL? ,HERE ,VANE-DECK> <TELL "Der Arm ragt durch einen Schlitz nach Westen. Vom Krähennest aus erreichst du das Messinggewicht." CR> <RTRUE>)
+          (<VERB? RUB> <TELL "Glattes Messing, oben blank gerieben, wo Aster gern steht." CR>)
+          (<VERB? PUSH TAKE MOVE SPIN>
+           <COND (<IN? ,ROOK ,ROOKERY> <TELL "Aster krallt seine Zehen fester um die Messingbirne. Der Arm bleibt stehen." CR>)
+                 (T <TELL "Die Birne schwingt an ihrem Arm zurück, als du loslässt. Ihr Stiel ist festgeschraubt." CR>)>)
           (<VERB? EXAMINE>
            <COND (<IN? ,ROOK ,ROOKERY> <TELL "Asters Zehen umklammern eine Messingbirne am Ende des Arms. Mit seinem Gewicht darauf kann sich der Pfeil nicht drehen." CR>)
                  (T <TELL "Die Messingbirne schwingt jetzt frei neben dem Sitzplatz. Sie hält den Pfeil am anderen Ende im Gleichgewicht." CR>)>)>>
@@ -614,11 +623,6 @@
 <ROUTINE FORECAST-F ()
     <COND (<VERB? READ> <PERFORM ,V?EXAMINE ,FORECAST>)
           (T <TOPIC-F>)>>
-
-<ROUTINE DETAIL-BRASS-PEAR-F ()
-    <COND (<VERB? TAKE MOVE SPIN>
-           <COND (<IN? ,ROOK ,ROOKERY> <TELL "Aster krallt seine Zehen fester um die Messingbirne. Der Arm bleibt stehen." CR>)
-                 (T <TELL "Die Birne schwingt an ihrem Arm zurück, als du loslässt. Ihr Stiel ist festgeschraubt." CR>)>)>>
 
 <ROUTINE DETAIL-BRASS-LIP-F ()
     <COND (<VERB? OPEN RAISE> <PERFORM ,V?OPEN ,WEATHERBOX>)>>
@@ -739,6 +743,27 @@
 <GLOBAL PW-SAUCER-WATER <>>
 <GLOBAL PW-WET-BRICK <>>
 
+<GLOBAL PW-DRIP-PENDING <>>
+<GLOBAL PW-MOTH-DRANK <>>
+
+<ROUTINE PW-DRIP ()
+ <COND (<AND ,GUTTER-READY <NOT ,PW-DRIP-PENDING> <NOT ,PW-SAUCER-WATER>>
+        <SETG PW-DRIP-PENDING T>
+        <ENABLE <QUEUE I-PW-TEST-DROP 3>>)>>
+
+<ROUTINE I-PW-TEST-DROP ()
+ <DISABLE <INT I-PW-TEST-DROP>>
+ <SETG PW-DRIP-PENDING <>>
+ <COND (,PW-SAUCER-TILTED
+        <SETG PW-SAUCER-WATER T>
+        <COND (<NOT ,PW-MOTH-DRANK> <SETG PW-MOTH-DRANK T> <SCORE-UPD 2>)>
+        <COND (<EQUAL? ,HERE ,PW-SILL-OF-TWELVE-SAUCERS>
+               <TELL CR "Plipp. Ein Tautropfen hat es durch die ganze Rinne geschafft. Eine Motte landet auf dem trockenen Rand und tunkt ihren Rüssel ein." CR> <RTRUE>)>)
+       (T <SETG PW-WET-BRICK T>
+          <COND (<EQUAL? ,HERE ,PW-SILL-OF-TWELVE-SAUCERS>
+                 <TELL CR "Ein Tautropfen rinnt durch den Riss. Eine Motte versucht, vom nassen Ziegel zu trinken." CR> <RTRUE>)>)>
+ <RFALSE>>
+
 <ROUTINE PW-CRACKED-SAUCER-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,PW-CRACKED-SAUCER>
         <TELL "Kinder verglichen mit den Ringen, wie viel auf verschiedenen Höhen ankam. Die untere Rinne endet direkt über der Untertasse.">
@@ -754,8 +779,8 @@
         <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,PW-CRACKED-SAUCER>
         <COND (,PW-SAUCER-TILTED <TELL "Der Riss zeigt bereits bergauf. Du lässt ihn dort." CR>)
-              (T <SETG PW-SAUCER-TILTED T>
-                 <TELL "Du drehst den Riss bergauf. Diesmal hält die Untertasse genug Wasser für eine durstige Motte." CR>)>
+              (T <SETG PW-SAUCER-TILTED T> <PW-DRIP>
+                 <TELL "Du drehst den Riss bergauf. Neben der Rinne wartet eine Motte auf einen Tropfen aus dem Garten." CR>)>
         <RTRUE>)
        (<VERB? PUSH>
         <COND (,PW-SAUCER-TILTED
@@ -785,6 +810,9 @@
         <TELL "Bei deiner Berührung senkt sie sich und kommt knapp über deinem Handgelenk zur Ruhe." CR> <RTRUE>)>>
 
 <ROUTINE PW-ROUNDS-EPILOGUE ()
+ <COND (,PW-LINING-DRY <TELL "Oben auf dem Dachboden fängt das trockene Futter den Wind und bläht sich auf wie ein Segel." CR>)>
+ <COND (,PW-MOTH-DRANK <TELL "Über der Untertasse faltet eine Motte die Flügel zu einem kleinen Dach." CR>)>
+ <COND (<IN? ,PW-CURL ,GARDEN> <TELL "Unter einem Blatt wartet Curl den Regen ab. Vierzehn Füße bleiben trocken." CR>)>
  <COND (,PW-ROOF-SPYGLASS-DONE <TELL "Von der Traufe aus ist die Paradestrecke bis zur letzten Türöffnung frei. Alle können den Moment sehen, wenn der Regen den Garten findet." CR>)>
  <COND (,PW-GLASS-BOB-DONE <TELL "Die Dampfwaage beruhigt sich zu einem gleichmäßigen Flüstern. Pip nickt von der Küchentür: Ein guter Atemzug ist besser als ein lauter." CR>)>>
 
@@ -859,6 +887,7 @@
         <CHOICE "pw.1.2.action" "Das Dachfernrohr drehen" "drehe dachfernrohr" ,CHOICE-EXPERIMENT 86>
         <CHOICE "pw.1.2.south" "Weiter: Rinnenkrone" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,PW-SILL-OF-TWELVE-SAUCERS>
+        <CHOICE "pw.2.1.search" "In die Untertasse sehen" "durchsuche Untertasse" ,CHOICE-INVESTIGATE 81>
         <CHOICE "pw.2.1.inspect" "Die gesprungene Untertasse ansehen" "untersuche untertasse" ,CHOICE-INVESTIGATE 92>
         <CHOICE "pw.2.1.action" "Die gesprungene Untertasse drehen" "drehe untertasse" ,CHOICE-EXPERIMENT 86>
         <CHOICE "pw.2.1.up" "Weiter: Fingerhut-Regengarten" "oben" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
@@ -877,8 +906,10 @@
         <CHOICE "pw.5.1.action" "Die Wollleine berühren" "berühre wollleine" ,CHOICE-EXPERIMENT 86>
         <CHOICE "pw.5.1.down" "Weiter: Wolkenmulde" "unten" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,PW-PEBBLE-SHELF>
+        <COND (<IN? ,PW-CURL ,HERE>
+               <CHOICE "pw.6.1.listen" "Stillhalten und Curl lauschen" "höre Curl" ,CHOICE-INTERACT 85>)>
         <CHOICE "pw.6.1.inspect" "Die Kieselsteine ansehen" "untersuche kieselsteine" ,CHOICE-INVESTIGATE 92>
-        <CHOICE "pw.6.1.south" "Weiter: Samenlager" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
+        <CHOICE "pw.6.1.south" "Weiter: Samenschuppen" "süden" ,CHOICE-RETURN 65> <CHOICE-DETAILS "group" "move">)
        (<EQUAL? ,HERE ,PW-CLOTH-LOFT>
         <CHOICE "pw.7.1.inspect" "Das Segelfutter ansehen" "untersuche segelfutter" ,CHOICE-INVESTIGATE 92>
         <CHOICE "pw.7.1.action" "Den hohen Fensterladen öffnen" "öffne fensterladen" ,CHOICE-EXPERIMENT 86>
@@ -888,7 +919,8 @@
 
 ;"Book state."
 
-<GLOBAL SCORE-MAX 80>
+; The forecast earns 40; five optional observations earn 2 each.
+<GLOBAL SCORE-MAX 50>
 <GLOBAL RANKINGS
     <LTABLE "Schönwetterfreund"
          "Regenbeobachter"
@@ -915,17 +947,30 @@
 
 ;"Curl antwortet auf körperlichen Schutz, nicht auf Befehle."
 <GLOBAL PW-CURL-CALM <>>
+<GLOBAL PW-CURL-PENDING <>>
+<ROUTINE I-PW-CURL-UNROLLS ()
+ <DISABLE <INT I-PW-CURL-UNROLLS>>
+ <SETG PW-CURL-PENDING <>>
+ <SETG PW-CURL-CALM T>
+ <PW-CURL-HOME>
+ <COND (<EQUAL? ,HERE ,PW-PEBBLE-SHELF>
+        <COND (<IN? ,PW-CURL ,GARDEN>
+               <TELL CR "Erst ein Bein, dann ganz viele auf einmal. Curl huscht im Schatten der Töpfe zum Garten." CR>)
+              (T <TELL CR "Curl streckt ein Bein nach dem anderen aus. Am Ende des Schattens versperrt eine Erdkruste den Weg zu den Setzlingen." CR>)> <RTRUE>)>
+ <RFALSE>>
 
 <ROUTINE PW-CURL-HOME ()
  <COND (<AND ,GUTTER-READY ,PW-CURL-CALM
              <NOT <IN? ,PW-CURL ,GARDEN>>>
-        <MOVE ,PW-CURL ,GARDEN>
+        <MOVE ,PW-CURL ,GARDEN> <SCORE-UPD 2>
         <COND (<EQUAL? ,HERE ,GARDEN>
                <TELL "Zwischen zwei Töpfen erscheint eine graue Rundung. Curl folgt der Seite der neuen Rinne." CR>)>)>>
 
 <ROUTINE PW-CURL-DESC (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
-        <COND (<IN? ,PW-CURL ,GARDEN>
+        <COND (<AND ,PW-CURL-CALM <IN? ,PW-CURL ,PW-PEBBLE-SHELF>>
+               <TELL "Curl wartet am Rand des Schattens und schaut zu den Setzlingen." CR>)
+              (<IN? ,PW-CURL ,GARDEN>
                <TELL "Curl schnuppert unter einem der stärker eingerollten Blätter. Auf der fernen Seite der neuen Rinne hat sie ein kleines Erddach unversehrt gelassen." CR>)
               (T <TELL "Die Assel Curl hält zwischen zwei hellen Steinen an und hält einen Hinterfuß noch über dem Kies." CR>)>
         <RTRUE>)>>
@@ -940,9 +985,13 @@
         <RTRUE>)
        (<VERB? TAKE RUB PUSH ATTACK KICK>
         <TELL "Dein Schatten streicht über ihren Rücken. Curl rollt sich zur Kugel zusammen und zwängt sich unter die Töpfe." CR>
+        <COND (,PW-CURL-PENDING
+               <DISABLE <INT I-PW-CURL-UNROLLS>> <SETG PW-CURL-PENDING <>>)>
         <SETG PW-CURL-CALM <>>
         <RTRUE>)
        (<VERB? TELL LISTEN>
+        <COND (<AND <NOT ,PW-CURL-CALM> <NOT ,PW-CURL-PENDING>>
+               <SETG PW-CURL-PENDING T> <ENABLE <QUEUE I-PW-CURL-UNROLLS 3>>)>
         <TELL "Curl ruft nicht und antwortet nicht. Wenn du ganz still hältst, hörst du, wie sie einen Fuß vom Kies hebt." CR> <RTRUE>)>>
 
 <ROUTINE PW-PEBBLE-PATTERNS-F ()
@@ -960,7 +1009,7 @@
  <DISABLE <INT I-PW-LINING-SETTLES>>
  <SETG PW-LINING-PENDING <>>
  <COND (<FSET? ,PW-HIGH-SHUTTER ,OPENBIT>
-        <SETG PW-LINING-DRY T>
+        <SETG PW-LINING-DRY T> <SCORE-UPD 2>
         <COND (<EQUAL? ,HERE ,PW-CLOTH-LOFT>
                <TELL CR "Eine Ecke des Futters hebt sich durch ihr eigenes Gewicht und legt sich trocken wieder hin." CR> <RTRUE>)>)
        (T <SETG PW-LINING-STICKY T>

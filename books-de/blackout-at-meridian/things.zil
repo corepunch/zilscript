@@ -3,7 +3,23 @@
 <OBJECT TRAM (IN BRIDGE) (DESCFCN TRAM-F) (ACTION TRAM-F)
  (DESC "Straßenbahn")
  (SYNONYM TRAM CARRIAGE PASSENGERS PEOPLE STRASSENBAHN BAHN PASSAGIERE)
- (ADJECTIVE FRONT)>
+ (ADJECTIVE FRONT DISTANT FERNE ENTFERNTE)>
+
+<OBJECT MD-TRAM-WINDOW (IN BRIDGE) (DESC "Wagenfenster")
+ (SYNONYM WAGENFENSTER FENSTER SCHEIBE GLAS) (ADJECTIVE HOHE HOHEN)
+ (FLAGS NDESCBIT) (ACTION MD-TRAM-WINDOW-F)>
+
+<ROUTINE MD-TRAM-WINDOW-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,MD-TRAM-WINDOW>> <RFALSE>)
+       (<VERB? KNOCK> <PERFORM ,V?KNOCK ,TRAM> <RTRUE>)
+       (<VERB? EXAMINE LOOK-INSIDE>
+        <COND (,RESCUED <TELL "Leere Sitze. Am unteren Rand der Scheibe trocknen zwei kleine Fingerabdrücke." CR>)
+              (,MD-BOY-TAPPED <TELL "Zwei helle Kreise im beschlagenen Glas, genau da, wo der Junge zurückgeklopft hat." CR>)
+              (T <TELL "Die Scheibe ist von innen beschlagen. Hinter einem Streifen klarem Glas wartet ein Junge im gelben Mantel." CR>)>)
+       (<VERB? RUB TOUCH>
+        <COND (,RESCUED <TELL "Die Abdrücke sind auf der anderen Seite der Scheibe." CR>)
+              (T <TELL "Eine kleine Hand legt sich von drinnen gegen deine. Zwischen euch wird das Glas warm." CR>)>)
+       (<VERB? OPEN TAKE> <TELL "Die Scheibe sitzt fest im Rahmen." CR>)>>
 
 <OBJECT RAILS (IN BRIDGE) (FLAGS NDESCBIT PLURALBIT OPENBIT) (ACTION RAILS-F)
  (DESC "Schienen")
@@ -46,11 +62,6 @@
  (DESC "Brücke")
  (SYNONYM BRIDGE BRUECKE)
  (ADJECTIVE MERIDIAN)>
-
-<OBJECT DISTANT-TRAM (IN LOCAL-GLOBALS) (FLAGS NDESCBIT) (ACTION DISTANT-TRAM-F)
- (DESC "Straßenbahn")
- (SYNONYM TRAM STRASSENBAHN BAHN)
- (ADJECTIVE DISTANT)>
 
 <OBJECT STATION (IN LOCAL-GLOBALS) (FLAGS NDESCBIT) (ACTION STATION-F)
  (DESC "Relaisstation")
@@ -300,6 +311,7 @@
         <CRLF> <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<NOT <EQUAL? ,PRSO ,TRAM>> <RFALSE>)
+       (<EQUAL? ,HERE ,MD-HANDOVER-PORCH ,MD-HANDWHEEL-ARCH> <MD-TRAM-BELOW>)
        (<VERB? EXAMINE LOOK-INSIDE>
         <COND (,RESCUED <MSG-TRAM-EXAMINE-RESCUED>)
               (T <MSG-TRAM-EXAMINE>)>)
@@ -315,6 +327,7 @@
         <COND (,RESCUED <MSG-TRAM-RESCUE-RESCUED>)
               (<MD-STRAP-TAUT?>
                <SETG RESCUED T>
+               <MOVE ,MD-YELLOW-BOY ,MD-HANDOVER-PORCH>
                <SCORE-UPD 5>
                <MSG-TRAM-RESCUED-NOW>)
               (T <TELL "Die Straßenbahn schwankt zu heftig, um die Passagiere zu erreichen. Jeder Windstoß trägt den Wagen weiter vom Netz weg." CR>)>
@@ -448,10 +461,13 @@
         <RTRUE>)
        (<VERB? LEAP> <PERFORM ,V?SWIM ,RIVER> <RTRUE>)>>
 
-<ROUTINE DISTANT-TRAM-F ()
- <COND (<VERB? EXAMINE>
+<ROUTINE MD-TRAM-BELOW ()
+ <COND (<VERB? LISTEN>
+        <TELL "Über dir tickt ein Rad. Durch den Stahl hörst du, wie ein leerer Sitz zurückklappt." CR>)
+       (<VERB? EXAMINE LOOK-INSIDE>
         <TELL "Das Brückendeck liegt zwischen dir und der Straßenbahn. Das letzte Geräusch von ihrem Kabel dringt durch den Stahl, nicht durch eine Öffnung, durch die du klettern könntest." CR>)
-       (<VERB? RPG-RESCUE> <MSG-TRAM-RESCUE-RESCUED>)>>
+       (<VERB? RPG-RESCUE> <MSG-TRAM-RESCUE-RESCUED>)
+       (T <TELL "Die Straßenbahn hängt außer Reichweite über dir. Du würdest nur das Brückendeck treffen." CR>)>>
 
 <ROUTINE STATION-F ()
  <COND (<VERB? EXAMINE>

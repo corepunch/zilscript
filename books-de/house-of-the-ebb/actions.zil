@@ -11,7 +11,7 @@
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T> <SETG HERE ,CAUSEWAY> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Du und dein Bruder Kit seid nicht mehr hier gewesen seit die letzte Fähre verloren ging. Das war vor neun Wintern." CR CR> <TELL D ,HERE CR>
+ <TELL "Vor neun Wintern ging die letzte Fähre unter. Seither seid ihr beide nicht mehr hier gewesen, du und dein Bruder Kit." CR CR> <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <SYNTAX HINWEIS = V-BOOK-HINT>
@@ -19,28 +19,28 @@
 <SYNTAX RIECHEN = V-EBB-SMELL>
 
 <ROUTINE V-EBB-LISTEN ()
- <COND (<EQUAL? ,HERE ,CAUSEWAY> <PERFORM ,V?LAUSCHEN ,ECAUSE>)
-       (<EQUAL? ,HERE ,HALL> <PERFORM ,V?LAUSCHEN ,ESTAIRS>)
+ <COND (<EQUAL? ,HERE ,CAUSEWAY> <PERFORM ,V?LISTEN ,ECAUSE>)
+       (<EQUAL? ,HERE ,HALL> <PERFORM ,V?LISTEN ,ESTAIRS>)
        (<EQUAL? ,HERE ,KITCHEN> <TELL "Ein leises Ticken kommt vom Herd, das Geräusch, das Eisen macht, wenn ein Feuer gerade erloschen ist." CR>)
        (<EQUAL? ,HERE ,OFFICE> <TELL "Die untere Ecke des Zählblatts schlägt gegen sein Brett. Es klingt wie jemand, der darauf wartet, gezählt zu werden." CR>)
        (<EQUAL? ,HERE ,LANTERN-LANDING> <TELL "Du lauschst auf ein Tropfen. Das Wasser fällt niemals." CR>)
-       (<EQUAL? ,HERE ,LANTERN> <PERFORM ,V?LAUSCHEN ,ESHUT>)
-       (<EQUAL? ,HERE ,GALLERY> <PERFORM ,V?LAUSCHEN ,EGALLERY>)
+       (<EQUAL? ,HERE ,LANTERN> <PERFORM ,V?LISTEN ,ESHUT>)
+       (<EQUAL? ,HERE ,GALLERY> <PERFORM ,V?LISTEN ,EGALLERY>)
        (T <TELL "Nichts ändert sich, während du stillstehst." CR>)>
  <RTRUE>>
 
 <ROUTINE V-EBB-SMELL ()
- <COND (<EQUAL? ,HERE ,CAUSEWAY> <PERFORM ,V?RIECHEN ,ESEA>)
-       (<EQUAL? ,HERE ,HALL> <PERFORM ,V?RIECHEN ,EBENCH>)
-       (<EQUAL? ,HERE ,KITCHEN> <PERFORM ,V?RIECHEN ,ERANGE>)
-       (<EQUAL? ,HERE ,OFFICE> <PERFORM ,V?RIECHEN ,ETALLY>)
-       (<EQUAL? ,HERE ,LANTERN-LANDING> <PERFORM ,V?RIECHEN ,EWATER>)
-       (<EQUAL? ,HERE ,LANTERN> <TELL "Salz hat auf den Fensterrahmen getrocknet, aber das Glas riecht warm, wie das Innere einer Lampe." CR>)
+ <COND (<EQUAL? ,HERE ,CAUSEWAY> <PERFORM ,V?SMELL ,ESEA>)
+       (<EQUAL? ,HERE ,HALL> <PERFORM ,V?SMELL ,EBENCH>)
+       (<EQUAL? ,HERE ,KITCHEN> <PERFORM ,V?SMELL ,ERANGE>)
+       (<EQUAL? ,HERE ,OFFICE> <PERFORM ,V?SMELL ,ETALLY>)
+       (<EQUAL? ,HERE ,LANTERN-LANDING> <PERFORM ,V?SMELL ,EWATER>)
+       (<EQUAL? ,HERE ,LANTERN> <TELL "Auf den Fensterrahmen ist Salz getrocknet. Das Glas riecht warm wie das Innere einer Lampe." CR>)
        (<EQUAL? ,HERE ,GALLERY> <TELL "Der Wind riecht nach Seetang, wo er die Galerie betritt, und nach nassem Eisen, wo er sie verlässt." CR>)
        (T <TELL "Nichts ändert sich, während du stillstehst." CR>)>
  <RTRUE>>
 <SYNTAX DREHE OBJECT = V-SPIN>
-<SYNTAX SITZ AUF OBJECT = V-CLIMB-ON>
+<SYNTAX SITZ ON OBJECT = V-CLIMB-ON>
 
 <ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
     <COND (<EQUAL? ,HINT-KEY .KEY>
@@ -94,21 +94,23 @@
            "LÄUTE GLOCKE oder ZIEHE BREMSE auf der Galerie.">)>>
 
 <ROUTINE CAUSEWAY-F (RARG)
- <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY>> <MOVE ,EKIT ,CAUSEWAY> <RFALSE>)
+ <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY>> <MOVE ,EKIT ,CAUSEWAY> <MOVE ,EBAG ,CAUSEWAY> <RFALSE>)
   (<EQUAL? .RARG ,M-LOOK> <TELL "Das Meer saugt an beiden Seiten des Damms.">
  <COND (,LENS-READY <TELL " Nur deine eigenen Stiefel antworten dem Stein.">)
        (T <TELL " Kit läuft einen Schritt hinter dir.">)>
- <TELL " Ein Licht brennt im Fluthaus nach Norden." CR>)>>
+ <TELL " Im Norden brennt Licht im Fluthaus." CR>)>>
 
 <ROUTINE HALL-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY> <NOT <IN? ,EKIT ,HALL>>>
-        <MOVE ,EKIT ,HALL>
+        <MOVE ,EKIT ,HALL> <MOVE ,EBAG ,HALL>
         <TELL "Kit stellt seine Tasche neben die Bank." CR>
         <RFALSE>)
   (<EQUAL? .RARG ,M-LOOK> <TELL "Regen sammelt sich auf der Wartebank.">
- <COND (<IN? ,EKIT ,HALL> <TELL " Kit steht bei seiner Tasche und beobachtet, wie Regenwasser näher kriecht.">)
+ <COND (<AND <IN? ,EKIT ,HERE> <FSET? ,EBENCH ,TOUCHBIT>>
+        <TELL " Kit sitzt am anderen Ende. Neben ihm, auf der Bank, steht seine Tasche.">)
+       (<IN? ,EKIT ,HALL> <TELL " Kit schaut zu, wie das Wasser auf seine Tasche zukriecht.">)
        (T <TELL " Kits Tasche ist weg. Die Bank ist trocken, wo sie stand.">)>
- <TELL " Ein Stiefel kratzt auf der Treppe nach Norden. Die Küche ist westlich, das Zählbüro östlich und der Damm südlich." " Ein Modellboot markiert die Nische im Nordosten." CR>)>>
+ <TELL " Im Norden die Treppe, im Westen die Küche, im Osten das Zählbüro, im Süden der Damm. Nordöstlich glänzt ein Modellboot, nordwestlich ein Namensschild." CR>)>>
 
 <ROUTINE KITCHEN-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Mondlicht fällt über den kalten eisernen Herd. Ein Kinderbecher steht auf dem staubigen Regal. Die Wartehalle liegt östlich." CR>)>>
@@ -137,7 +139,11 @@
 <ROUTINE EBENCH-F ()
  <COND
   (<VERB? EXAMINE> <TELL "Eine lange Holzbank, an beiden Enden glänzend abgenutzt. Niemand saß in der Mitte, es sei denn, eine ganze Familie wartete auf das Boot." CR>)
-  (<VERB? CLIMB-ON CLIMB-FOO> <TELL "Du setzt dich an ein Ende. Nach einem Moment merkst du, dass du am anderen Ende Platz gelassen hast, wie du es immer getan hast." CR>)
+  (<VERB? CLIMB-ON CLIMB-FOO> <TELL "Du setzt dich an ein Ende. Nach einem Moment merkst du, dass du am anderen Ende Platz gelassen hast, wie du es immer getan hast." CR>
+   <COND (<AND ,EBB-KNOCK-ANSWERED <NOT <FSET? ,EBENCH ,TOUCHBIT>> <IN? ,EKIT ,HALL>>
+          <FSET ,EBENCH ,TOUCHBIT> <SCORE-UPD 5>
+          <TELL "Du klopfst aufs Holz. Kit setzt sich. Unter dir knarrt die Bank einmal. Unter ihm gar nicht." CR>)>
+   <RTRUE>)
   (<VERB? RUB> <TELL "Das Holz ist entlang der ganzen Länge feucht, außer an einer trockenen Stelle, wo Kits Tasche abgestellt wurde." CR>)
   (<VERB? LOOK-UNDER> <TELL "Staub, eine tote Motte und ein Kreidezeichen eines Kindes, das zeigt, wie weit die Flut einmal hereinkam." CR>)
   (<VERB? SMELL> <TELL "Nasses Holz und Teer, der Geruch jedes Winters, den du hier wartend verbracht hast." CR>)
@@ -162,7 +168,7 @@
           <TELL "Er hört zu, ohne aufzusehen. „Du musst nicht warten, bis jemand am Ufer antwortet. Ich kann dich von hier aus hören.“" CR>)
          (,LENS-READY <TELL "Kits Mantel ist durchnässt, obwohl die Galerie ein Dach hat. „Du musst es nicht schön machen,“ sagt er. „Du musst nur sagen, was passiert ist.“ Du kannst dich nicht daran erinnern, wie er die Treppe hinaufkam." CR>)
     (,TALLY-READ <TELL "Kit sieht noch neunzehn aus, in seinem alten Ölzeugmantel. „Sie löschen nicht jeden Namen,“ sagt er. „Nur die, von denen sie denken, dass niemand danach fragen wird.“" CR>)
-    (T <TELL "Kit sieht noch neunzehn aus, in seinem alten Ölzeugmantel, Regen auf dem Kragen. „Du hast versprochen, dass du nicht wieder von mir verschwindest,“ sagt er. Seltsam: Du hattest dieses Versprechen immer als eines erinnert, das er dir gegeben hatte." CR>)>)
+    (T <TELL "In seinem alten Ölzeug sieht Kit immer noch aus wie neunzehn. „Du hast versprochen, nicht wieder einfach zu verschwinden“, sagt er. Seltsam. In deiner Erinnerung war er es, der dir das versprochen hatte." CR>)>)
   (<VERB? RUB> <TELL "Du streckst die Hand nach seinem Ärmel aus. Er bewegt sich genau in diesem Moment, wie er es immer tat, und deine Hand schließt sich auf kalter Luft." CR>)
   (<VERB? LISTEN> <TELL "Unter dem Regen hörst du die Schnalle an seinem Stiefel, und sonst nichts. Nicht einmal seinen Atem." CR>)
   (<VERB? SMELL> <TELL "Nasses Ölzeug und Meerwasser, als wäre er gerade vom Boot hereingekommen." CR>)
@@ -172,6 +178,20 @@
   (<VERB? TAKE PUSH MOVE> <TELL "Du streckst die Hand aus, um ihn zu lenken, und irgendwie ist er schon einen Schritt zur Seite." CR>)
   (<VERB? ATTACK KICK> <TELL "Du hast deinen Bruder seit du zwölf warst nicht mehr geschlagen, und heute Nacht fängst du nicht damit an." CR>)>>
 
+;"Kit keeps the other half of a childhood signal. He answers from the
+hall, never from the gallery or an empty room."
+<GLOBAL EBB-KNOCK-PENDING <>>
+<GLOBAL EBB-KNOCK-ANSWERED <>>
+<ROUTINE I-EBB-KITCHEN-WALL ()
+ <SETG EBB-KNOCK-PENDING <>>
+ <COND (<NOT <IN? ,EKIT ,HALL>> <RFALSE>)>
+ <SETG EBB-KNOCK-ANSWERED T> <SCORE-UPD 5>
+ <COND (<EQUAL? ,HERE ,KITCHEN>
+        <TELL "Zweimal klopft es von der anderen Seite der Wand. Eine Pause. Noch einmal. Deine Finger wissen es vor dir: das Zeichen für „Halt mir einen Platz frei“." CR>)
+       (<EQUAL? ,HERE ,HALL>
+        <TELL "Kit klopft zweimal an die Küchenwand, wartet und klopft noch einmal. Früher hieß das: „Halt mir einen Platz frei.“" CR>)
+       (T <RFALSE>)>>
+
 <ROUTINE EMUG-F ()
  <COND
   (<VERB? EXAMINE SEARCH READ LOOK-UNDER> <COND (<NOT ,MUG-SEEN> <SCORE-UPD 3>)> <SETG MUG-SEEN T> <TELL "Die weiße Glasur ist am Rand sauber und dort abgeplatzt, wo Kit seine Zähne immer dagegen gestoßen hat. Jemand hat seine Initialen von der Seite abgekratzt. Aber unter dem Henkel, wo sonst niemand hinschaut, hat er sie selbst wieder eingeritzt: K. R." CR>)
@@ -179,7 +199,11 @@
   (<VERB? SMELL> <TELL "Schwach, unmöglich, nach warmem Kakao." CR>)
   (<VERB? RUB> <TELL "Der Rand ist glatt und leicht warm, als wäre er gerade erst hingestellt worden." CR>)
   (<VERB? LOOK-INSIDE> <TELL "Er ist leer, trocken und sauber. In neun Wintern hat sich kein Staub darin niedergelassen." CR>)
-  (<VERB? KNOCK> <TELL "Du tippst auf die Glasur. Zwei Töne antworten: einer vom Becher, und ein leiserer von der Wand dahinter." CR>)
+  (<VERB? KNOCK> <TELL "Du tippst auf die Glasur. Zwei Töne antworten: einer vom Becher, und ein leiserer von der Wand dahinter." CR>
+   <COND (<AND <IN? ,EKIT ,HALL> <NOT ,EBB-KNOCK-PENDING> <NOT ,EBB-KNOCK-ANSWERED>>
+          <SETG EBB-KNOCK-PENDING T>
+          <ENABLE <QUEUE I-EBB-KITCHEN-WALL 2>>)>
+   <RTRUE>)
   (<VERB? DRINK DRINK-FROM> <TELL "Es ist nichts drin, und er gehört dir nicht." CR>)>>
 
 <ROUTINE ERANGE-F ()
@@ -252,7 +276,7 @@
   (<VERB? RING> <COND (<NOT ,LENS-READY> <TELL "Nicht ins dunkle Meer. Leuchte den fehlenden Liegeplatz zuerst mit der Linse aus; die Laternenkammer liegt zurück im Westen." CR>)
     (T <COND (<NOT ,EBB-ENDING> <SCORE-UPD 6>)> <SETG EBB-ENDING T> <EBB-RETURN-DETAIL> <EBB-SIGHT-CODA> <EBB-DRIFT-CODA>
        <COND (<FSET? ,EBELL ,TOUCHBIT> <TELL "Du lässt die Worte weg, mit denen du aus einem verängstigten Jungen einen anderen Jungen gemacht hast." CR CR>)>
-       <TELL "Der erste Ton ist hässlich. Der zweite weckt ein Licht jenseits des Wassers. Zwischen dem zweiten und dem dritten Ton rufst du: „Kit Rook war an Bord! Ich habe dich ihn herausschreiben lassen.“ Du bleibst auf der Galerie, bis die erste Lampe am Ufer sich hierher dreht. Jemand am Ufer wird das Zählbuch öffnen müssen, um die Stelle zu finden, wo sein Name abgekratzt wurde." CR CR "ENDE: DAS UFER HÖRT" CR> <FINISH>)>)
+       <TELL "Der erste Ton ist hässlich. Der zweite weckt ein Licht jenseits des Wassers. Zwischen dem zweiten und dem dritten Ton rufst du: „Kit Rook war an Bord! Ich habe zugelassen, dass ihr ihn aus der Liste streicht.“ Du bleibst auf der Galerie, bis die erste Lampe am Ufer sich hierher dreht. Jemand am Ufer wird das Zählbuch öffnen müssen, um die Stelle zu finden, wo sein Name abgekratzt wurde." CR CR "ENDE: DAS UFER HÖRT" CR> <FINISH>)>)
   (<VERB? RUB> <TELL "Das Messing ist nass und kalt, und es summt unter deiner Hand im Wind." CR>)
   (<VERB? LISTEN> <TELL "Selbst ungeläutet gibt die Glocke einen leisen, hohen Ton ab, wenn der Wind über ihre Mündung streicht." CR>)
   (<VERB? KNOCK>
@@ -307,8 +331,8 @@
 
 <ROUTINE EBAG-F ()
  <COND
-  (<VERB? EXAMINE> <TELL "Kits alte Leinwand-Segeltuchtasche, die er auf der Fähre hatte. Sie ist dunkel durchnässt, obwohl sie seit deiner Ankunft unter einem Dach war." CR>)
-  (<VERB? OPEN SEARCH LOOK-INSIDE TAKE MOVE> <COND (<IN? ,EKIT ,HALL> <TELL "Kit legt die Hand flach auf die Tasche, bevor du sie berühren kannst. „Noch nicht,“ sagt er." CR>)
+  (<VERB? EXAMINE> <TELL "Kits alter Seesack von der Fähre. Das Segeltuch ist so nass, dass die roten Nähte schwarz aussehen." CR>)
+  (<VERB? OPEN SEARCH LOOK-INSIDE TAKE MOVE> <COND (<IN? ,EKIT ,HERE> <TELL "Kit legt die Hand auf die Tasche. „Noch nicht“, sagt er." CR>)
     (T <TELL "Du gleitest kurz zur Tür, halb erwartest du, dass Kit dich aufhält. Er tut es nicht, und trotzdem lässt du die Tasche in Ruhe. Es ist seine, um sie zu öffnen." CR>)>)
   (<VERB? SMELL> <TELL "Nasse Leinwand und Meerwasser." CR>)
   (<VERB? LISTEN> <TELL "Wasser tropft vom Riemen, aber du hörst es nie auf den Boden treffen." CR>)>>
@@ -366,7 +390,7 @@
   (<VERB? EXAMINE SEARCH> <TELL "Die Kerbe wurde genau dort eingeschnitten, wo Zeugen vom Ufer ein Kind sehen konnten, das beide Hände ans Geländer presste." CR>)
   (<VERB? RUB>
    <COND (,EBB-WITNESS-1-USED <TELL "Der Einschnitt ist alt, auch wenn die Oberfläche nass ist." CR>)
-         (T <SETG EBB-WITNESS-1-USED T> <TELL "In der Kerbe ist Salz, kein frisches Holz. Kit stand hier im Sturm, lange bevor er groß genug war, die Glocke zu läuten." CR>)>)
+         (T <SETG EBB-WITNESS-1-USED T> <SCORE-UPD 5> <TELL "In der Kerbe ist Salz, kein frisches Holz. Kit stand hier im Sturm, lange bevor er groß genug war, die Glocke zu läuten." CR>)>)
   (T <RFALSE>)>>
 
 <ROUTINE EBB-WITNESS-1-LOOK (RARG)
@@ -378,21 +402,24 @@
   (<VERB? EXAMINE SEARCH> <TELL "Seine Schrauben wurden mehr als einmal überlackiert. Zwischen den Schrauben ist Platz für zwei Namen." CR>)
   (<VERB? RUB>
    <COND (,EBB-KEEP-9-USED <TELL "Die zweite Stelle bleibt auf dem Namensschild frei." CR>)
-         (T <SETG EBB-KEEP-9-USED T> <SCORE-UPD 5> <TELL "Du wischt das Salz des Zimmers weg. Der zweite Name wurde von einer anderen Hand geschrieben, aber nicht von einer weniger sorgfältigen." CR>)>)
+         (T <SETG EBB-KEEP-9-USED T> <SCORE-UPD 5> <TELL "Du wischst die Salzkruste ab. Der zweite Name wurde von einer anderen Hand geschrieben, aber nicht von einer weniger sorgfältigen." CR>)>)
   (T <RFALSE>)>>
 
 <ROUTINE EBB-KEEP-9-LOOK (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Das emaillierte Namensschild fängt ein Rechteck grauen Lichts knapp über dem Rand des Schreibtischs." CR>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Das emaillierte Namensschild fängt ein Rechteck grauen Lichts knapp über dem Rand des Schreibtischs. Im Südosten liegt die Wartehalle." CR>
   <RTRUE>)>>
 
 <ROUTINE EBB-ANNEX-HINT ()
  <RFALSE>>
 
 <ROUTINE EBB-RETURN-DETAIL ()
+ <COND (<FSET? ,EBENCH ,TOUCHBIT>
+        <TELL "Diesmal weißt du genau, wo er saß." CR>)>
  <RFALSE>>
 
 <ROUTINE EBB-DRIFT-CODA ()
- <RFALSE>>
+ <COND (<AND ,EBB-WITNESS-1-USED ,EBB-KEEP-9-USED>
+        <TELL "Die Kerbe im Geländer ist so hoch, wie seine Hand mit sieben reichte. Neben deinem Namen am Schreibtisch steht seine erwachsene Schrift. Beides gehört zu ihm." CR>)>>
 
 ;"Leserseitige Vorschläge für offene Routen."
 <ROUTINE SUGGEST-ACTIONS ()
@@ -461,7 +488,7 @@
         <COND (,EBB-SIGHT-SHARED
                <TELL "Kit gibt die Karte zurück und achtet darauf, sie nicht an der alten Falte zu knicken." CR>)
               (<AND ,EBB-SIGHT-SAW-NORMAL ,EBB-SIGHT-SAW-REFLECTION>
-               <SETG EBB-SIGHT-SHARED T>
+               <SETG EBB-SIGHT-SHARED T> <SCORE-UPD 5>
                <TELL "Du hältst die Karte so, dass Kit das eine kleine Loch sehen kann. Er dreht sich halb weg, dann schaut er zurück. „Ich dachte, das Ersatzlicht bedeutete, sie hätten ein weiteres Boot geschickt. Ich habe ihm einen Platz freigehalten.“ Er bewegt seine Hand ein kleines Stück entlang der Bank und lässt den Platz zwischen euch." CR>)
               (T <TELL "„Ich dachte früher, es gäbe zwei Löcher.“ Kit fängt die Karte an ihrer Kante, dann lässt er sie los. „Steck sie in die Haube und schau mit der Klappe in beide Richtungen. Ich möchte, dass du siehst, warum.“" CR>)>)
        (<AND <EQUAL? ,PRSO ,EBB-SIGHT-CARD> <VERB? EXAMINE READ>>
@@ -485,9 +512,9 @@
               (,EBB-SIGHT-COVERED
                <TELL "Du siehst nur das Gewebe des Leinwandschirms von innen der Haube; das Fenster muss freigemacht werden, damit der Test funktioniert." CR>)
               (,EBB-SIGHT-INWARD
-               <SETG EBB-SIGHT-SAW-REFLECTION T>
+               <COND (<NOT ,EBB-SIGHT-SAW-REFLECTION> <SCORE-UPD 5>)> <SETG EBB-SIGHT-SAW-REFLECTION T>
                <TELL "Ein zweites Licht hängt eine Handbreite hinter dem ersten. Wenn du den Kopf bewegst, gleitet es am Nadelloch vorbei. Es bewegt sich mit dieser Scheibe, nicht mit dem Wasser." CR>)
-              (T <SETG EBB-SIGHT-SAW-NORMAL T>
+              (T <COND (<NOT ,EBB-SIGHT-SAW-NORMAL> <SCORE-UPD 5>)> <SETG EBB-SIGHT-SAW-NORMAL T>
                  <TELL "Ein heller Punkt füllt das Nadelloch, direkt über dem schwarzen Wasser. Wenn du den Kopf bewegst, bleibt der ferne Punkt, wo er war." CR>)>)
        (<VERB? EXAMINE>
         <TELL "Zwei Nuten stehen einem einzelnen Lichtpunkt vom Fenster gegenüber. Um zu schauen, steck dein Gesicht in die Haube; um die Aussicht zu ändern, drehe die Schwenkklappe." CR>)>>

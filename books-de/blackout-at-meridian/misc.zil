@@ -47,9 +47,9 @@
 
 <ROUTINE SCENE-REACTION ()
  <COND (,PRSI <RFALSE>)
-       (<AND <EQUAL? ,PRSO ,TRAM> <VERB? KNOCK>>
+       (<AND <EQUAL? ,HERE ,BRIDGE> <EQUAL? ,PRSO ,TRAM> <VERB? KNOCK>>
         <COND (,RESCUED <TELL "Du klopfst einmal. Die leere Straßenbahn antwortet wie eine riesige Blechtrommel." CR>)
-              (T <TELL "Ein Kind im gelben Mantel klopft zweimal zurück. Dann legt ein Erwachsener eine beruhigende Hand auf seine Schulter." CR>)>)
+              (T <SETG MD-BOY-TAPPED T> <TELL "Ein Kind im gelben Mantel klopft zweimal zurück. Dann legt ein Erwachsener eine beruhigende Hand auf seine Schulter." CR>)>)
        (<AND <EQUAL? ,PRSO ,SUPPLIES> <VERB? SMELL>>
         <TELL "Das Behältnis riecht nach Desinfektionsmittel und nassem Beton. Das ist keine Verbesserung gegenüber beiden." CR>)>>
 

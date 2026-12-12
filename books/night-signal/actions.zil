@@ -39,14 +39,43 @@
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP> <AGAIN>>
 
+<GLOBAL RIDGE-CHECKED <>>
+<ROUTINE RIDGE-REPORT ()
+    <STORY-SOUND "static"> <STORY-SPEECH "ivo" "Saw your light. I walked down to the bend. The road is gone past it, but the gravel turnout is dry."> <CRLF> <RTRUE>>
+
+<ROUTINE I-RIDGE-REPORT ()
+    <DISABLE <INT I-RIDGE-REPORT>>
+    <SETG RIDGE-CHECKED T>
+    <COND (<EQUAL? ,HERE ,LOOKOUT ,GATEHOUSE> <CRLF> <RIDGE-REPORT>) (T <RFALSE>)>>
+
+<ROUTINE GATEHOUSE-F (RARG)
+    <COND (<EQUAL? .RARG ,M-LOOK>
+           <COND (,FUSE-SEATED <TELL "A line of light shows under the relay door. ">)
+                 (T <TELL "The station lights are out. ">)>
+           <TELL <GETP ,HERE ,P?LDESC> CR> <RTRUE>)>>
+
+<ROUTINE DRAIN-LANDING-F (RARG)
+    <COND (<EQUAL? .RARG ,M-LOOK>
+           <TELL <GETP ,HERE ,P?LDESC> " ">
+           <COND (<FSET? ,GRILLE ,OPENBIT> <TELL "The grille stands open. A ladder leads down to the sluice." CR>)
+                 (T <TELL "A grille covers a shaft down." CR>)> <RTRUE>)>>
+
+<ROUTINE VALLEY-MAP-F ()
+    <COND (<VERB? EXAMINE READ SEARCH>
+           <COND (,TURNOUT-MARKED <TELL "A thick pencil loop catches the last patch of gravel before the bend. Mina has written the three stop tones beside it." CR>)
+                 (T <TELL "The road bends out of sight of the ridge. A thumb has rubbed the paper almost through where the bus route should be." CR>)> <RTRUE>)
+          (<VERB? TAKE MOVE> <TELL "Mina pins the corners down with both elbows." CR> <RTRUE>)>>
+
 <ROUTINE RADIO-F ()
-	<COND (<VERB? LISTEN>
+    <COND (<AND <VERB? LISTEN> ,RIDGE-CHECKED> <RIDGE-REPORT>)
+          (<VERB? LISTEN>
 	       <STORY-SOUND "static"> <TELL "Mina comes through in a whisper. ">
 	       <STORY-SPEECH "whisper" "I'm in the studio. The bus is already on the valley road. I'll stay by the microphone."> <CRLF> <RTRUE>)
 	      (<VERB? EXAMINE> <TELL "The hand radio runs on its own battery. Three knocks come through the speaker, then a pause." CR> <RTRUE>)>>
 
 <ROUTINE RECEIVER-F ()
-	<COND (<VERB? LISTEN>
+    <COND (<AND <VERB? LISTEN> ,RIDGE-CHECKED> <RIDGE-REPORT>)
+          (<VERB? LISTEN>
 	       <STORY-SOUND "static"> <TELL "Ivo answers from the road crew. ">
 	       <COND (,IVO-SAW-LIGHT <STORY-SPEECH "ivo" "Saw your light. I know where to look for you after this.">)
 	             (T <STORY-SPEECH "ivo" "We're on the ridge. We can see the bus, but it can't see us. The station signal reaches the driver.">)> <CRLF> <RTRUE>)
@@ -61,12 +90,13 @@
 
 <ROUTINE BOARD-F ()
 	<COND (<VERB? PUSH MOVE>
-	       <COND (<EQUAL? ,HERE ,LOOKOUT> <TELL "The plank is on the other side. You can't reach it from here." CR>)
-	             (,CROSSING-OPEN <TELL "The plank is already across the gap." CR>)
+	       <COND (,CROSSING-OPEN <TELL "The plank is already across the gap." CR>)
+                 (<EQUAL? ,HERE ,LOOKOUT> <TELL "The plank is on the other side. You can't reach it from here." CR>)
 	             (T <SETG CROSSING-OPEN T>
 	                <STORY-SOUND "clank"> <TELL "The plank swings out and hits the far ledge. The crossing to the lookout is open." CR>)>
 	       <RTRUE>)
-	      (<AND <VERB? EXAMINE> <EQUAL? ,HERE ,LOOKOUT>> <TELL "The hinge is on the station side. From there the plank can swing across the gap." CR> <RTRUE>)
+	      (<AND <VERB? EXAMINE> ,CROSSING-OPEN> <TELL "Both ends rest on stone. Boot prints run across the wet grain." CR> <RTRUE>)
+          (<AND <VERB? EXAMINE> <EQUAL? ,HERE ,LOOKOUT>> <TELL "The hinge is on the station side. From there the plank can swing across the gap." CR> <RTRUE>)
 	      (<VERB? EXAMINE> <TELL "One end is bolted to a hinge. The other end can reach the far ledge." CR> <RTRUE>)>>
 
 <ROUTINE METER-F ()
@@ -325,7 +355,8 @@
 <ROUTINE MAST-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	       <TELL <GETP ,HERE ,P?LDESC> " ">
-	       <COND (,CROSSING-OPEN <TELL "A plank spans the gap." " ">)>
+	       <COND (,CROSSING-OPEN <TELL "A plank spans the gap." " ">)
+                   (T <TELL "A plank is hinged at the lip of the gap. ">)>
 	       <COND (,AERIAL-RAISED <TELL "The antenna stands clear of the roof." CR>)
 	             (T <TELL "The antenna sags against the roof." CR>)>
 	       <RTRUE>)>>
@@ -359,6 +390,7 @@
 <ROUTINE GRILLE-F ()
 	<COND (<VERB? KNOCK> <STORY-SOUND "clank"> <TELL "The knock rings down the shaft toward the sluice." CR> <RTRUE>)
 	      (<VERB? OPEN> <RELEASE-GRILLE ,PRSI>)
+          (<AND <VERB? CLOSE> <FSET? ,GRILLE ,OPENBIT>> <TELL "The grille is secured open. The ladder is the way out if the water rises." CR> <RTRUE>)
 	      (<VERB? LISTEN> <TELL "You hear the sluice water through the shaft." CR> <RTRUE>)
 	      (<VERB? SEARCH>
 	       <COND (<FSET? ,GRILLE ,OPENBIT> <TELL "The grille is secured open. The ladder joins the drain landing to the sluice." CR>)
@@ -421,7 +453,7 @@
 	       <COND (<NOT <FSET? ,SIGNAL-LAMP ,ONBIT>> <TELL "The lamp is off. Nobody can see the signal." CR>)
 	             (<NOT <EQUAL? ,HERE ,LOOKOUT>> <TELL "The beam finds only the station wall from here." CR>)
 	             (,IVO-SAW-LIGHT <TELL "Ivo answers with one flash from the ridge." CR>)
-	             (T <SETG IVO-SAW-LIGHT T> <TELL "You sweep the beam across the ridge. A light blinks back. Ivo knows where you are." CR>)>
+	             (T <SETG IVO-SAW-LIGHT T> <ENABLE <QUEUE I-RIDGE-REPORT 3>> <TELL "You sweep the beam across the ridge. A light blinks back. Ivo knows where you are." CR>)>
 	       <RTRUE>)>>
 
 <ROUTINE V-SHOW ()

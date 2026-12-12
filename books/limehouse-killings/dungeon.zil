@@ -124,7 +124,7 @@
       (SOUTH TO SERVANTS-QUARTERS)
 	  (NE TO STUDY IF WINDOW IS OPEN ELSE "The study window is closed.")
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL FOUNTAIN HEDGES FOG)>
+      (GLOBAL FOUNTAIN HEDGES FOG WINDOW)>
 
 <ROOM GREENHOUSE
       (IN ROOMS)
@@ -140,7 +140,7 @@
       (ACTION SERVANTS-QUARTERS-FCN)
       (NORTH TO GARDEN)
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL BEDS TRUNK UNIFORMS FOG
+      (GLOBAL BEDS TRUNK FOG
               MASTER-TOPIC ALIBI-TOPIC KEY-TOPIC MORIARTY-TOPIC)>
 
 <ROOM SECRET-PASSAGE
@@ -371,8 +371,8 @@
       (IN STUDY)
       (DESC "window")
       (LDESC "A tall window, its glass clouded with age. The latch is rusted but intact, looking out to the garden.")
-      (SYNONYM WINDOW GLASS LATCH CATCH)
-      (ADJECTIVE TALL CLOUDED RUSTED)
+      (SYNONYM WINDOW GLASS LATCH CATCH SILL)
+      (ADJECTIVE TALL CLOUDED RUSTED STUDY GARDEN)
       (FLAGS NDESCBIT)
       (INTERACTIONS "OPEN:LOCKPICK-SET;UNLOCK:LOCKPICK-SET")
       (ACTION WINDOW-F)>
@@ -599,10 +599,10 @@
 
 <OBJECT UNIFORMS
       (INTERACTIONS "")
-      (IN TRUNK)
+      (IN SERVANTS-QUARTERS)
       (DESC "servant uniforms")
       (LDESC "Servant uniforms, their fabric worn from use. They hang on hooks, waiting for their next wearer.")
-      (SYNONYM UNIFORMS CLOTHES UNIFORM CLOTHING)
+      (SYNONYM UNIFORMS CLOTHES UNIFORM CLOTHING JACKETS APRONS HOOKS)
       (ADJECTIVE SERVANT WORN)
       (FLAGS NDESCBIT PLURALBIT)
       (ACTION UNIFORMS-F)>
@@ -811,16 +811,16 @@
 ; about someone who is in another room.
 <OBJECT HUDSON-NAME
       (IN GLOBAL-OBJECTS)
-      (DESC "Mr. Hudson")
+      (DESC "the name Hudson")
       (SYNONYM HUDSON BUTLER)
-      (ADJECTIVE MR MISTER)
+      (ADJECTIVE MR MISTER NAME)
       (FLAGS NDESCBIT)
 	  (ACTION CONVERSATION-TOPIC-F)>
 <OBJECT ASHWORTH-NAME
       (IN GLOBAL-OBJECTS)
-      (DESC "Lady Ashworth")
+      (DESC "the name Ashworth")
       (SYNONYM ASHWORTH WIDOW)
-      (ADJECTIVE LADY)
+      (ADJECTIVE LADY NAME)
       (FLAGS NDESCBIT)
 	  (ACTION CONVERSATION-TOPIC-F)>
 <OBJECT MARRIAGE-TOPIC
@@ -894,12 +894,6 @@
     (FLAGS NDESCBIT) (INTERACTIONS "")
     (TEXT "A black crescent on the shelf matches the base of the charcoal jar. Even the cook’s fingerprints have left pale gaps in it.")
     (ACTION PANTRY-DUST-F)>
-
-<OBJECT OUTSIDE-WINDOW (IN GARDEN) (DESC "study window")
-    (SYNONYM WINDOW SILL) (ADJECTIVE STUDY GARDEN)
-    (FLAGS NDESCBIT) (INTERACTIONS "")
-    (TEXT "The sill is low enough to step over from the flower bed. A rusty crescent shows where the catch scraped across the frame.")
-    (ACTION OUTSIDE-WINDOW-F)>
 
 <OBJECT WEDDING-RING (IN DINING-ROOM) (DESC "wedding ring")
     (SYNONYM RING BAND) (ADJECTIVE WEDDING GOLD)

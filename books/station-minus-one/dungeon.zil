@@ -248,7 +248,7 @@
 ;"Water, heat, and the practical cost of a stop"
 
 <ROOM SN-RADIANT (IN ROOMS) (DESC "Heater Manifold") (FLAGS RLANDBIT ONBIT)
- (LDESC "Warmth reaches you in uneven waves. The narrow heater manifold has a notch for an older, larger supply pipe. The Heater Sump is north and Low Water Cut is south.")
+ (LDESC "Heat comes in uneven waves. On the heater manifold a vent flap reads WAITING ROOM. The sump is north, the low cut south.")
  (NORTH TO SN-DRAINPLUG) (SOUTH TO SN-BYPASS)>
 
 <OBJECT SN-RADIANT-PROP (IN SN-RADIANT) (DESC "heater manifold")
@@ -316,7 +316,7 @@
 
 <ROOM SN-WINDOW (IN ROOMS) (DESC "Second Shift Window") (FLAGS RLANDBIT ONBIT)
  (ACTION SN-WINDOW-F)
- (LDESC "A blind leaves a narrow slot. The catch is greasy. Staff Room is south and the route box east.")
+ (LDESC "A blind leaves a narrow slot. A brass penny is caught in the change pocket. Staff Room is south and the route box east.")
  (SOUTH TO STAFF-ROOM)
  (EAST TO SN-PANEL)>
 
@@ -370,3 +370,11 @@
 <OBJECT SN-BOGIE-TWILL (IN SN-BOGIE-FRAME) (DESC "strip of blue twill")
  (SYNONYM TWILL STRIP CLOTH FABRIC) (ADJECTIVE BLUE SPARE)
  (FLAGS TAKEBIT) (SIZE 1) (ACTION SN-BOGIE-TWILL-F)>
+
+<OBJECT SN-BOXED-PROP (IN SN-WINDOW) (DESC "brass penny")
+ (SYNONYM PENNY COIN POCKET) (ADJECTIVE BRASS)
+ (FLAGS NDESCBIT) (ACTION SN-BOXED-PROP-F)>
+
+<OBJECT SN-LOUVER-PROP (IN SN-RADIANT) (DESC "vent flap")
+ (SYNONYM VENT FLAP LOUVER)
+ (FLAGS NDESCBIT) (ACTION SN-LOUVER-PROP-F)>

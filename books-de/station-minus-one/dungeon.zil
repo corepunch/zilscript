@@ -23,7 +23,7 @@
 <ROOM LOWER-PLATFORM (IN ROOMS) (DESC "Unterer Bahnsteig") (FLAGS RLANDBIT ONBIT)
  (WEST TO SN-COATWIRE) (EAST TO SN-BUNK)
  (SOUTH TO TICKET-HALL) (UP TO TICKET-HALL)
- (LDESC "Wärme steigt aus leeren Schienen. Ein roter Rettungsschalter und ein grauer Quarantäneriegel stehen an der Bahnsteigkante. Stufen im Süden führen zur Schalterhalle, und die Eisbrücke führt nach Westen.")>
+ (LDESC "Wärme steigt aus leeren Schienen. Ein roter Rettungsschalter und ein grauer Quarantäneriegel stehen an der Bahnsteigkante. Stufen im Süden führen zur Schalterhalle, und die Eisbrücke führt nach Westen. Im Osten liegt die Tragenbucht.")>
 
 <OBJECT STATION-CLOCK (IN TICKET-HALL) (DESC "Bahnhofsuhr") (SYNONYM UHR BAHNHOFSUHR ZEIGER KABEL) (ADJECTIVE BAHNHOFS ZWEITE DICK GRAU)
  (FLAGS NDESCBIT) (ACTION STATION-CLOCK-F)>
@@ -177,12 +177,12 @@
  (FLAGS TAKEBIT) (FDESC "Eine Ledertrage hängt außermittig am niedrigen Wandhaken.") (ACTION SN-BUNK-PROP-F)>
 
 <ROOM SN-DOCKET (IN ROOMS) (DESC "Frachtbüro") (FLAGS RLANDBIT ONBIT)
- (LDESC "Ein Glasgewicht hält ein verspätetes Frachtpapier flach. Der Tragebereich liegt südlich, die Datumspresse östlich.")
+ (LDESC "Unter einem Glasgewicht liegt ein Frachtbrief. Im Süden liegt die Tragenbucht, im Norden das Ausgabefenster und im Osten die Datumspresse.")
  (SOUTH TO SN-BUNK) (NORTH TO SN-CLAIM-OFFICE)
  (EAST TO SN-STAMP)>
 
 <OBJECT SN-DOCKET-PROP (IN SN-DOCKET) (DESC "Frachtpapier")
- (SYNONYM PAPIER FRACHTPAPIER MANIFEST BESTELLUNG) (ADJECTIVE VERSPÄTET)
+ (SYNONYM PAPIER FRACHTPAPIER MANIFEST BESTELLUNG FRACHTBRIEF) (ADJECTIVE VERSPÄTET)
  (FLAGS NDESCBIT READBIT) (ACTION SN-DOCKET-PROP-F)>
 
 <ROOM SN-BOGIE (IN ROOMS) (DESC "Drehgestelle auf Böcken") (FLAGS RLANDBIT ONBIT)
@@ -211,7 +211,7 @@
  (FLAGS NDESCBIT READBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-LEDGER-PROP-F)>
 
 <ROOM SN-STAMP (IN ROOMS) (DESC "Datumspresse") (FLAGS RLANDBIT ONBIT)
- (LDESC "Der gelbe Boden ist mit verblasster Tinte gestreift. Ein Datumsstempel ragt über einer kartenweit Vertiefung im Pressbett. Das Überführungsarchiv liegt östlich, das Regal der abgesagten Haltestellen nördlich. Das Frachtbüro liegt westlich.")
+ (LDESC "Tintenstreifen auf gelbem Boden. Unter dem Datumsstempel ist eine Vertiefung für eine Karte. Im Osten liegt das Überführungsarchiv, im Norden das Regal der abgesagten Haltestellen, im Westen das Frachtbüro.")
  (EAST TO SN-LEDGER)
  (NORTH TO SN-DRAWER)
  (WEST TO SN-DOCKET)>
@@ -221,11 +221,11 @@
  (FLAGS NDESCBIT CONTBIT OPENBIT SEARCHBIT) (ACTION SN-STAMP-PROP-F)>
 
 <ROOM SN-DRAWER (IN ROOMS) (DESC "Regal der abgesagten Haltestellen") (FLAGS RLANDBIT ONBIT)
- (LDESC "Reihen aufgerollter Karten drängen sich in einem mit GESCHLOSSEN markierten Fach. Der Messingleser hat einen eingravierten Daumenabdruck. Die Datumspresse liegt südlich.")
+ (LDESC "Reihen aufgerollter Karten drängen sich in einem mit GESCHLOSSEN markierten Fach. Tausend Daumen haben eine Mulde in die Messingklammer gerieben. Die Datumspresse liegt südlich.")
  (SOUTH TO SN-STAMP)>
 
 <OBJECT SN-DRAWER-PROP (IN SN-DRAWER) (DESC "Ruffahrkarte")
- (SYNONYM FAHRKARTE RUF KARTE RUFFAHRKARTE) (ADJECTIVE RUF BLAU ABGESAGT)
+ (SYNONYM FAHRKARTE RUF RUFZETTEL KARTE RUFFAHRKARTE) (ADJECTIVE RUF BLAU ABGESAGT)
  (FLAGS READBIT TAKEBIT TRYTAKEBIT) (FDESC "Eine unfertige blaue Ruffahrkarte ist an ihrer Lasche festgeklemmt.")
  (ACTION SN-DRAWER-PROP-F)>
 
@@ -246,7 +246,7 @@
 ;"Water, heat, and the practical cost of a stop"
 
 <ROOM SN-RADIANT (IN ROOMS) (DESC "Heizungsverteiler") (FLAGS RLANDBIT ONBIT)
- (LDESC "Wärme erreicht dich in ungleichmäßigen Wellen. Der schmale Heizungsverteiler hat eine Kerbe für ein älteres, größeres Versorgungsrohr. Der Heizsumpf liegt nördlich.")
+ (LDESC "Wärme erreicht dich in ungleichmäßigen Wellen. Der schmale Heizungsverteiler hat eine Kerbe für ein älteres, größeres Versorgungsrohr. Eine Lüftungsklappe trägt die Aufschrift WARTESAAL. Zum Heizsumpf geht es nach Norden, zum Niedrigwasserkanal nach Süden.")
  (NORTH TO SN-DRAINPLUG) (SOUTH TO SN-BYPASS)>
 
 <OBJECT SN-RADIANT-PROP (IN SN-RADIANT) (DESC "Heizungsverteiler")
@@ -295,7 +295,7 @@
  (FLAGS NDESCBIT) (ACTION SN-PANEL-PROP-F)>
 
 <ROOM SN-CRYSTAL (IN ROOMS) (DESC "Schrägglas") (FLAGS RLANDBIT ONBIT)
- (LDESC "Eine Reihe Dachglas hat eine andere Farbe als der Rest. Ein kleiner Glasresonator rasselt in seinem Kupferrahmen. Das Doppelroutenpult liegt westlich.")
+ (LDESC "Eine Reihe Dachglas hat eine andere Farbe als der Rest. Ein kleiner Glasresonator rasselt in seinem Kupferrahmen. Das Doppelroutenpult liegt im Westen, der alte Signalraum im Norden.")
  (WEST TO SN-PANEL) (NORTH TO SN-CURRENT)>
 
 <OBJECT SN-CRYSTAL-PROP (IN SN-CRYSTAL) (DESC "Glasresonator")
@@ -303,7 +303,7 @@
  (FLAGS NDESCBIT) (ACTION SN-CRYSTAL-PROP-F)>
 
 <ROOM SN-CURRENT (IN ROOMS) (DESC "Alter Signalraum") (FLAGS RLANDBIT ONBIT)
- (LDESC "Das große Zifferblatt bewegt sich jedes Mal, wenn die Glocke ertönt. Ein isolierter Antwortschlüssel steht deutlich davon entfernt. Eine Treppe steigt zur geteilten Scheibe.")
+ (LDESC "Das große Zifferblatt bewegt sich jedes Mal, wenn die Glocke ertönt. Ein isolierter Antwortschlüssel steht deutlich davon entfernt. Im Süden liegt das Schrägglas. Eine Treppe führt hinauf zur geteilten Scheibe.")
  (UP TO SN-GOODBYE-PANE) (SOUTH TO SN-CRYSTAL)>
 
 <OBJECT SN-CURRENT-PROP (IN SN-CURRENT) (DESC "Antwortschlüssel")
@@ -314,7 +314,7 @@
 
 <ROOM SN-WINDOW (IN ROOMS) (DESC "Spätschichtfenster") (FLAGS RLANDBIT ONBIT)
  (ACTION SN-WINDOW-F)
- (LDESC "Eine Jalousie lässt einen schmalen Schlitz. Der Verschluss ist fettig. Der Personalraum liegt südlich und das Doppelroutenpult östlich.")
+ (LDESC "Eine Jalousie lässt einen schmalen Schlitz. Eine Messingmünze klemmt in der Wechseltasche. Der Personalraum liegt südlich und das Doppelroutenpult östlich.")
  (SOUTH TO STAFF-ROOM)
  (EAST TO SN-PANEL)>
 
@@ -368,3 +368,11 @@
 <OBJECT SN-BOGIE-TWILL (IN SN-BOGIE-FRAME) (DESC "Streifen blauer Köper")
  (SYNONYM KÖPER STREIFEN TUCH STOFF BLAUKÖPER) (ADJECTIVE BLAU ERSATZ)
  (FLAGS TAKEBIT) (SIZE 1) (ACTION SN-BOGIE-TWILL-F)>
+
+<OBJECT SN-BOXED-PROP (IN SN-WINDOW) (DESC "Messingmünze")
+ (SYNONYM MÜNZE MUENZE MESSINGMÜNZE WECHSELTASCHE)
+ (FLAGS NDESCBIT) (ACTION SN-BOXED-PROP-F)>
+
+<OBJECT SN-LOUVER-PROP (IN SN-RADIANT) (DESC "Lüftungsklappe")
+ (SYNONYM LÜFTUNGSKLAPPE KLAPPE LUEFTUNGSKLAPPE)
+ (FLAGS NDESCBIT) (ACTION SN-LOUVER-PROP-F)>

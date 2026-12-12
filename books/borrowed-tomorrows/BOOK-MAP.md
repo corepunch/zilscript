@@ -21,7 +21,7 @@ allows, rather than overpowering a villain or finding a second tomorrow.
    reversible; reading it while mounted is the actual commitment. The market
    answers and the baker finally sets down her chair.
 
-The short route never goes to the six districts. For transcripts rather than
+The short route needs none of the side trips. For transcripts rather than
 dependency rules, see [walkthrough.txt](walkthrough.txt).
 
 ## Districts and scenes
@@ -31,9 +31,9 @@ dependency rules, see [walkthrough.txt](walkthrough.txt).
 | Lending Hall west | Scribes' Step holds Ivo's blank maple tag beneath a short stool. Read it, return it to the shared step, and take it again when needed. | `BT-OPEN-TAG`, `BT-IVO`; the tag remains physically recoverable. |
 | Lending Hall north / Dry Basin west | Appeals Seat and Last Fitting let the player offer time as a hand. Edda can sit on the bench or use the waiting cushion to steady its short leg. | `BT-FIT-BENCH`, `BT-WAITING-CUSHION`, `BT-EDDA-STITCH`. |
 | Folding Room south | Tile Locker and Common Oven share the trivet's heat across the whole surface. Bread Court opens the roof service way after the tile is warmed. | Proof tile and communal trivet; keep the implement retrievable. |
-| Folding Room east | Second Floor, Day Drum, Rag Table and Cabinet Ledge preserve the repair and slow-clock scenes. Last Ledge opens after the binding seam is mended. | Pendulum, drum, ribbon and repair tally; return along the same route. |
-| Reading Terrace east | Moon Turn and Story Wall preserve the mirror and waiting stencil route. Paper-Cut Landing returns to Story Wall. | Wall mirror and two-moon stencil; no extra room or signal timer. |
-| Appeals Seat south / Ember Shelf west | Last Fitting: Edda wants light enough for the walk home, not the player's private tomorrow. Sit on the bench or wedge its short leg with the old cushion; she makes two stitches and carries the boot east. | `BT-FIT-BENCH`, `BT-WAITING-CUSHION`, `BT-EDDA-STITCH`; both entrances and the cushion remain usable. |
+| Folding Room east | Second Floor, Day Drum, Rag Table and Cabinet Ledge preserve the repair and slow-clock scenes. Mending the binding seam with the linen ribbon opens the hatch to Last Ledge. | Pendulum, drum, ribbon and repair tally; return along the same route. |
+| Reading Terrace east | Moon Turn and Story Wall preserve the mirror and waiting stencil route. Paper-Cut Landing returns to Story Wall, which also leads south to Last Ledge. | Wall mirror and two-moon stencil; no extra room or signal timer. |
+| Reading Terrace | Wave before clipping the leaf into the frame, or once the page is up. The baker can see a wide page and signal that she is listening. | `I-BT-BAKER-ANSWER` checks the frame when she turns around, not when you wave. Removing the page clears her readiness. |
 
 ## State and boundaries
 
@@ -43,10 +43,9 @@ dependency rules, see [walkthrough.txt](walkthrough.txt).
 - `RECEIPT-READ` and `BOARD-READ` affect cues, not ownership or publication.
   `LEAF-F` and `FRAME-F` publish via `PUBLISH-LOAN` only with a mounted leaf.
 - `BT-DISTRICT-CODA` may notice repairs, but does not gate the market's answer.
-  Ivo's location reflects the tag placement; Edda's location and custody of
-  `BT-RED-BOOT` record her choice. Keep them separate from the loan state.
-- The roof outlet and last ledge are conditional exits: the shared trivet opens
-  the former and the mended binding opens the latter. Keep both exits usable
+  Ivo leaves the shared tag on the step; Edda keeps the mended boot in her lap. Keep them separate from the loan state.
+- The roof outlet and binding hatch are conditional exits: the shared trivet opens
+  the outlet and the mended binding opens the hatch. Keep both exits usable
   in reverse after they open.
 
 ## Where to edit
@@ -74,6 +73,7 @@ confiscate the unique leaf, grant an extra ending, or become a required stop.
   [adversarial](test/test_walkthrough_adversarial.lua), and
   [companion](test/test_walkthrough_companion.lua): short-route, recovery,
   typed and assisted interfaces.
+- [Market and full score](test/test_walkthrough_market.lua): check the loan, the hatch, leaving mid-response, restoring and the 50-point route.
 - [Districts](test/test_walkthrough_districts.lua),
   [first listener](test/test_walkthrough_first_listener.lua), [Ivo's tag](test/test_walkthrough_ivo_tag.lua),
   [fitting](test/test_walkthrough_last_fitting.lua): local detours and return to

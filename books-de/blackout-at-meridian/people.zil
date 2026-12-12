@@ -129,7 +129,7 @@
         <COND (,RESCUED
                <TELL "»Lass die Straßenbahn, wo sie ist.« Die Chefin hält eine Ecke der Decke über die Stiefel eines Jungen. »Wenn er aufschaut, soll er dich sehen, nicht das Ding, das wieder schwingt.«" CR>)
               (T <MSG-CREW-TELL>)>)
-       (<EQUAL? .TOPIC ,MD-PASSENGER-TOPIC>
+       (<EQUAL? .TOPIC ,MD-YELLOW-BOY>
         <COND (,RESCUED <TELL "Die Chefin steckt die letzte Decke in den Netzkorb. »Er ist die Treppe runter. Er wollte wissen, wohin du gehst.«" CR>)
               (T <TELL "Die Chefin hört beim letzten Fenster auf zu zählen. »Ich sehe seinen gelben Ärmel. Wenn du die Kabine stabilisiert hast, streck eine leere Hand aus, damit er weiß, welche er nehmen soll.«" CR>)>)
        (<EQUAL? .TOPIC ,CABLE ,RAILS ,MD-RESCUE-STRAP>
@@ -263,19 +263,22 @@
               (T
                <TELL "Nabil findet den verblichenen blauen Faden, ohne das Tuch umzudrehen. »Deine Nachtwimpel der Fähre. Weiß für Stehplätze; blau für Sitzplätze. Sie wurde ausgebessert, seit ich derjenige war, dem erlaubt war, sie zu binden.«" CR>)>)>>
 
-<OBJECT MD-PASSENGER-TOPIC (IN LOCAL-GLOBALS) (DESC "Junge im Gelben")
- (SYNONYM BOY CHILD JUNGE KIND) (ADJECTIVE YELLOW)
- (FLAGS NDESCBIT) (ACTION MD-BOY-FROM-BRIDGE-F)>
-
+<GLOBAL MD-BOY-TAPPED <>>
 <ROUTINE MD-BOY-FROM-BRIDGE-F ()
- <COND (<NOT <EQUAL? ,PRSO ,MD-PASSENGER-TOPIC>> <RFALSE>)
+ <COND (<NOT <EQUAL? ,PRSO ,MD-YELLOW-BOY>> <RFALSE>)
        (<VERB? EXAMINE>
         <COND (,RESCUED <TELL "Der Junge ist mit dem Team hinuntergegangen. Von hier oben siehst du nicht unter die Brücke." CR>)
               (T <TELL "Ein nasser gelber Ärmel ist über das hohe Fenster der Straßenbahn gefaltet. Manchmal siehst du, wie sich die Hand bewegt." CR>)>)
+       (<AND <VERB? WAVE> <NOT ,RESCUED>>
+        <TELL "Ein gelber Ärmel hebt sich vom Fensterbrett. Der Junge beobachtet deine Hände." CR>)
+       (<AND <VERB? WAVE TELL HELLO YELL> ,RESCUED>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
+        <TELL "Er ist jetzt unter dem Brückendeck, außer Sicht. Neben dem Netz führt eine Treppe hinunter." CR>)
        (<VERB? TELL HELLO YELL>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <TELL "Der Wind trägt eine sprechende Stimme hier oben weg. Die Chefin neben dem Netz hält eine Hand ans Ohr." CR>)>>
 
-<OBJECT MD-YELLOW-BOY (IN MD-HANDOVER-PORCH) (DESC "Junge im gelben Regenmantel")
+<OBJECT MD-YELLOW-BOY (IN TRAM) (DESC "Junge im gelben Regenmantel")
  (SYNONYM BOY CHILD PASSENGER JUNGE KIND PASSAGIER) (ADJECTIVE YELLOW SMALL)
  (FLAGS ACTORBIT) (DESCFCN MD-YELLOW-BOY-F) (ACTION MD-YELLOW-BOY-F)>
 <ROUTINE MD-YELLOW-BOY-F ("OPT" (CONTEXT <>))
@@ -285,13 +288,17 @@
               (T <TELL "Der Junge versucht, seinen nassen Ärmel zurückzurollen, ohne das Geländer loszulassen." CR>)>
         <RTRUE>)
        (.CONTEXT <RFALSE>)
+       (<AND <EQUAL? ,HERE ,BRIDGE> <EQUAL? ,PRSO ,MD-YELLOW-BOY>>
+        <MD-BOY-FROM-BRIDGE-F>)
+       (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? WAVE HELLO> ,MD-BOY-TAPPED>
+        <TELL "Er klopft zweimal auf deinen Handschuh. „Du hast mich durch die Scheibe gehört. Ich weiß es, weil du aufgehört hast zu klopfen, um zuzuhören.“" CR>)
        (<AND <EQUAL? ,PRSI ,MD-YELLOW-BOY> <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <VERB? MD-SHOW>>
         <TELL "Er schaut durch den roten Kreis. »Ist das das, was die niedere Tür öffnet? Die erste Stufe dort ist fast auf meiner Höhe. Ich kann jemandem helfen, darüber zu sehen.«" CR>)
        (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? EXAMINE>>
         <TELL "Die nassen Ärmel des Regenmantels reichen weit über seine Finger hinaus. Es ist derselbe Junge, der gewartet hat, bis beide Stiefel auf dem Boden waren, bevor er losließ." CR>)
        (<AND <EQUAL? ,PRSO ,MD-YELLOW-BOY> <VERB? TELL HELLO LISTEN>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
-        <COND (<AND <EQUAL? ,PRSI ,DISTANT-TRAM> <NOT ,MD-UNDERBRIDGE-OPEN>>
+        <COND (<AND <EQUAL? ,PRSI ,TRAM> <NOT ,MD-UNDERBRIDGE-OPEN>>
                <TELL "Er schaut auf den Boden statt auf das Brückendeck über ihm. »Als es aufgehört hatte zu schwingen, konnte ich deinen Handschuh sehen. Davor sah ich nur, worauf ich fallen könnte.«" CR>)
               (,MD-UNDERBRIDGE-OPEN
                <TELL "Er lehnt im Türrahmen und schaut nach drüben statt nach unten. »Jemand muss ihnen den unteren Handlauf zeigen. Ich bleibe, bis die letzte Person es weiß.«" CR>)

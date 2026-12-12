@@ -3,7 +3,23 @@
 <OBJECT TRAM (IN BRIDGE) (DESCFCN TRAM-F) (ACTION TRAM-F)
  (DESC "tram")
  (SYNONYM TRAM CARRIAGE PASSENGERS PEOPLE)
- (ADJECTIVE FRONT)>
+ (ADJECTIVE FRONT DISTANT)>
+
+<OBJECT MD-TRAM-WINDOW (IN BRIDGE) (DESC "tram window")
+ (SYNONYM WINDOW GLASS PANE) (ADJECTIVE TRAM HIGH)
+ (FLAGS NDESCBIT) (ACTION MD-TRAM-WINDOW-F)>
+
+<ROUTINE MD-TRAM-WINDOW-F ()
+ <COND (<NOT <EQUAL? ,PRSO ,MD-TRAM-WINDOW>> <RFALSE>)
+       (<VERB? KNOCK> <PERFORM ,V?KNOCK ,TRAM> <RTRUE>)
+       (<VERB? EXAMINE LOOK-INSIDE>
+        <COND (,RESCUED <TELL "Empty seats. Two small fingerprints are drying at the foot of the pane." CR>)
+              (,MD-BOY-TAPPED <TELL "Two clear circles in the steam, just where the boy tapped back." CR>)
+              (T <TELL "Breath has fogged the inside. In one clear streak you can see a boy in a yellow coat waiting." CR>)>)
+       (<VERB? RUB TOUCH>
+        <COND (,RESCUED <TELL "The prints are on the inside of the pane." CR>)
+              (T <TELL "A smaller hand meets yours from inside. The glass between you warms." CR>)>)
+       (<VERB? OPEN TAKE> <TELL "The pane is fixed in its frame." CR>)>>
 
 <OBJECT RAILS (IN BRIDGE) (FLAGS NDESCBIT PLURALBIT OPENBIT) (ACTION RAILS-F)
  (DESC "rails")
@@ -46,11 +62,6 @@
  (DESC "bridge")
  (SYNONYM BRIDGE)
  (ADJECTIVE MERIDIAN)>
-
-<OBJECT DISTANT-TRAM (IN LOCAL-GLOBALS) (FLAGS NDESCBIT) (ACTION DISTANT-TRAM-F)
- (DESC "tram")
- (SYNONYM TRAM)
- (ADJECTIVE DISTANT)>
 
 <OBJECT STATION (IN LOCAL-GLOBALS) (FLAGS NDESCBIT) (ACTION STATION-F)
  (DESC "relay station")
@@ -300,6 +311,7 @@
         <CRLF> <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<NOT <EQUAL? ,PRSO ,TRAM>> <RFALSE>)
+       (<EQUAL? ,HERE ,MD-HANDOVER-PORCH ,MD-HANDWHEEL-ARCH> <MD-TRAM-BELOW>)
        (<VERB? EXAMINE LOOK-INSIDE>
         <COND (,RESCUED <MSG-TRAM-EXAMINE-RESCUED>)
               (T <MSG-TRAM-EXAMINE>)>)
@@ -315,6 +327,7 @@
         <COND (,RESCUED <MSG-TRAM-RESCUE-RESCUED>)
               (<MD-STRAP-TAUT?>
                <SETG RESCUED T>
+               <MOVE ,MD-YELLOW-BOY ,MD-HANDOVER-PORCH>
                <SCORE-UPD 5>
                <MSG-TRAM-RESCUED-NOW>)
               (T <TELL "The tram lurches too wildly to reach the passengers. Every gust takes the carriage further from the net." CR>)>
@@ -448,10 +461,13 @@
         <RTRUE>)
        (<VERB? LEAP> <PERFORM ,V?SWIM ,RIVER> <RTRUE>)>>
 
-<ROUTINE DISTANT-TRAM-F ()
- <COND (<VERB? EXAMINE>
+<ROUTINE MD-TRAM-BELOW ()
+ <COND (<VERB? LISTEN>
+        <TELL "A wheel ticks overhead. Between ticks, the steel carries the soft slap of an empty seat folding back." CR>)
+       (<VERB? EXAMINE LOOK-INSIDE>
         <TELL "The bridge deck lies between you and the tram. The last sound of its cable comes through the steel, not through any opening you could climb." CR>)
-       (<VERB? RPG-RESCUE> <MSG-TRAM-RESCUE-RESCUED>)>>
+       (<VERB? RPG-RESCUE> <MSG-TRAM-RESCUE-RESCUED>)
+       (T <TELL "The tram is overhead, out of reach. Only the bridge deck would feel that." CR>)>>
 
 <ROUTINE STATION-F ()
  <COND (<VERB? EXAMINE>

@@ -194,6 +194,12 @@
 				  <SETG P-CONT <+ .PTR ,P-LEXELEN>>>
 			      <PUTB ,P-LEXV ,P-LEXWORDS ,P-LEN>
 			      <RETURN>)
+			     ;"In GEH NACH NORDEN, NACH belongs to the direction.
+			       Keep it as a preposition in FRAG ADA NACH DER ROSE."
+			     (<AND <EQUAL? .VERB ,ACT?WALK>
+				   <EQUAL? .WRD ,W?NACH>
+				   <WT? .NW ,PS?DIRECTION ,P1?DIRECTION>>
+			      <SET LEN <- .LEN 1>>)
 			     (<AND <SET VAL
 					<WT? .WRD
 					     ,PS?DIRECTION

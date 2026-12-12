@@ -46,7 +46,7 @@
 	(FLAGS RLANDBIT ONBIT)>
 
 <ROOM SERVICE (IN ROOMS) (DESC "Versorgungsgang")
-	(LDESC "Ein Luftzug lässt das Gitter im Versorgungsgang klappern. Eine Leiter führt hinauf zur Wohnsektion. Im Westen liegt der Kühlmittelschacht, im Osten das Empfangsrelais. Ein Kriechgang führt nach Norden zum Luftkammervorraum.")
+	(LDESC "Ein Luftzug lässt das Gitter im Versorgungsgang klappern. Eine Leiter führt hinauf zur Wohnsektion. Im Westen liegt der Kühlmittelschacht, im Osten das Empfangsrelais.")
 	(WEST TO COOLANT)
 	(EAST TO RELAY)
 	(UP TO HUB)
@@ -342,4 +342,3 @@
 	(FLAGS NDESCBIT) (INTERACTIONS "")
 	(TEXT "An jeder Wand hängt schwere graue Abschirmung, deren Nähte an eine Steppdecke erinnern. Das einzige Möbelstück ist eine Stahlbank.")
 	(ACTION SHIELDING-F)>
-

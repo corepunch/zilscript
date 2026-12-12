@@ -47,9 +47,9 @@
 
 <ROUTINE SCENE-REACTION ()
  <COND (,PRSI <RFALSE>)
-       (<AND <EQUAL? ,PRSO ,TRAM> <VERB? KNOCK>>
+       (<AND <EQUAL? ,HERE ,BRIDGE> <EQUAL? ,PRSO ,TRAM> <VERB? KNOCK>>
         <COND (,RESCUED <TELL "You knock once. The empty tram answers like an enormous tin drum." CR>)
-              (T <TELL "A child in a yellow coat taps back twice. Then a grown-up puts a steadying hand on his shoulder." CR>)>)
+              (T <SETG MD-BOY-TAPPED T> <TELL "A child in a yellow coat taps back twice. Then a grown-up puts a steadying hand on his shoulder." CR>)>)
        (<AND <EQUAL? ,PRSO ,SUPPLIES> <VERB? SMELL>>
         <TELL "The case smells like disinfectant and wet concrete. It isn't an improvement on either." CR>)>>
 

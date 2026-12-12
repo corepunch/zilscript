@@ -3,9 +3,9 @@
 <ROOM FOLDING (EAST TO BT-SECOND-FLOOR) (DESC "Faltzimmer") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
  (WEST TO LENDING) (NORTH TO TERRACE) (SOUTH TO BT-TILE-LOCKER) (ACTION FOLDING-F)>
 <ROOM BASIN (DESC "Trockenes Becken") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (SOUTH TO LENDING) (EAST TO TERRACE) (WEST TO BT-APPEALS-SEAT) (GLOBAL MARKET) (ACTION BASIN-F)>
+ (SOUTH TO LENDING) (EAST TO TERRACE) (WEST TO BT-APPEALS-SEAT) (GLOBAL MARKET BT-BAKER) (ACTION BASIN-F)>
 <ROOM TERRACE (EAST TO BT-MOON-TURN) (DESC "Leseterrasse") (IN ROOMS) (FLAGS RLANDBIT ONBIT)
- (SOUTH TO FOLDING) (WEST TO BASIN) (GLOBAL MARKET) (ACTION TERRACE-F)>
+ (SOUTH TO FOLDING) (WEST TO BASIN) (GLOBAL MARKET BT-BAKER BT-MARKET-CHAIR) (ACTION TERRACE-F)>
 
 
 <OBJECT CASE (IN LENDING) (DESC "Ausleihschrank") (SYNONYM CABINET CASE CUPBOARD LABEL DOOR AUSLEIHSCHRANK SCHRANK SCHRANKTÜR)
@@ -40,7 +40,14 @@
  (ADJECTIVE GOLDEN NARROW BIG)
  (FLAGS NDESCBIT) (ACTION STRIPES-F)>
 
-<OBJECT MARKET (IN LOCAL-GLOBALS) (DESC "Marktplatz") (SYNONYM MARKET STALLS STALL SQUARE BAKERY SHADOWS PEOPLE BAKER CHAIR HILLS APPLES PIGEON MARKTPLATZ MARKT STÄNDE BÄCKERIN)
+<OBJECT BT-MARKET-CHAIR (IN LOCAL-GLOBALS) (DESC "Stuhl") (SYNONYM STUHL CHAIR)
+ (FLAGS NDESCBIT) (ACTION BT-MARKET-CHAIR-F)>
+
+<OBJECT BT-BAKER (IN LOCAL-GLOBALS) (DESC "Bäckerin")
+ (SYNONYM BAKER BÄCKERIN)
+ (FLAGS NDESCBIT ACTORBIT) (ACTION BT-BAKER-F)>
+
+<OBJECT MARKET (IN LOCAL-GLOBALS) (DESC "Marktplatz") (SYNONYM MARKET STALLS STALL SQUARE BAKERY SHADOWS PEOPLE HILLS APPLES PIGEON MARKTPLATZ MARKT STÄNDE)
  (ADJECTIVE BUSY CROWDED)
  (FLAGS NDESCBIT) (ACTION MARKET-F)>
 
@@ -99,21 +106,21 @@
 <ROOM BT-BREAD-COURT (IN ROOMS) (DESC "Brothof") (FLAGS RLANDBIT ONBIT)
  (NORTH TO BT-COMMON-OVEN)
  (UP TO BT-ROOF-OUTLET IF BT-HEAT-DONE ELSE "Der Durchgang öffnet sich erst, wenn der Topfuntersetzer an beiden Seiten warm ist.")
- (LDESC "Ein Brotblech steht mitten zwischen zwei Bänken, gerade so, dass man es von beiden Seiten erreicht. Eine Betriebstreppe führt zum Dachauslauf hinauf. Vielleicht ist sie noch versperrt.")>
+ (ACTION BT-BREAD-COURT-F)>
 
 <OBJECT BT-BREAD-TRAY (IN BT-BREAD-COURT) (DESC "Brotblech") (SYNONYM TRAY BROTBLECH BLECH) (ADJECTIVE BREAD)
  (FLAGS NDESCBIT) (ACTION BT-BREAD-TRAY-F)>
 
 <ROOM BT-ROOF-OUTLET (IN ROOMS) (DESC "Dachauslauf") (FLAGS RLANDBIT ONBIT)
  (DOWN TO BT-BREAD-COURT IF BT-HEAT-DONE ELSE "Der Durchgang öffnet sich erst, wenn der Topfuntersetzer an beiden Seiten warm ist.")
- (LDESC "Eine Kupfertülle ragt über die Kante. Der Weg hinunter zum Brothof könnte versperrt sein.")>
+ (LDESC "Eine Kupfertülle ragt über die Kante. Warme Luft steigt durch die offene Treppe vom Brothof herauf.")>
 
 <OBJECT BT-COPPER-SPOUT (IN BT-ROOF-OUTLET) (DESC "Kupfertülle") (SYNONYM SPOUT KUPFERTÜLLE KUPFERTUELLE TÜLLE) (ADJECTIVE COPPER)
  (FLAGS NDESCBIT) (ACTION BT-COPPER-SPOUT-F)>
 
 <ROOM BT-SECOND-FLOOR (IN ROOMS) (DESC "Obergeschoss") (FLAGS RLANDBIT ONBIT)
  (WEST TO FOLDING) (SOUTH TO BT-DAY-DRUM) (EAST TO BT-RAG-TABLE)
- (LDESC "Ein Sekundenpendel schwingt langsam genug vor der Treppenöffnung, dass man es mit den Augen verfolgen kann. Im Westen liegt das Faltzimmer, unten die Tagestrommel und im Osten der Lumpentisch.")>
+ (LDESC "Ein Sekundenpendel schwingt langsam genug vor der Treppenöffnung, dass man es mit den Augen verfolgen kann. Im Westen liegt das Faltzimmer, im Süden die Tagestrommel und im Osten der Lumpentisch.")>
 
 <OBJECT BT-SECOND-PENDULUM (IN BT-SECOND-FLOOR) (DESC "Sekundenpendel") (SYNONYM PENDULUM SEKUNDENPENDEL PENDEL) (ADJECTIVE SECOND)
  (FLAGS NDESCBIT) (ACTION BT-SECOND-PENDULUM-F)>
@@ -130,12 +137,16 @@
  (ACTION BT-RAG-TABLE-F)>
 
 <OBJECT BT-LINEN-RIBBON (IN BT-RAG-TABLE) (DESC "Leinenband") (SYNONYM RIBBON LEINENBAND BAND) (ADJECTIVE LINEN)
- (FLAGS NDESCBIT TAKEBIT) (INTERACTIONS "PUT-ON:BT-MENDING-COMB") (ACTION BT-LINEN-RIBBON-F)>
+ (FLAGS NDESCBIT TAKEBIT) (INTERACTIONS "PUT-ON:BT-BINDING-SEAM") (ACTION BT-LINEN-RIBBON-F)>
 
 <ROOM BT-CABINET-LEDGE (IN ROOMS) (DESC "Schranksims") (FLAGS RLANDBIT ONBIT)
  (WEST TO BT-RAG-TABLE)
  (UP TO BT-LAST-LEDGE IF BT-MEND-DONE ELSE "Die Naht am Einband muss erst geflickt sein, ehe du die Luke benutzen kannst.")
- (LDESC "An der Flickliste hängt ein Bleistift an einer Schnur. Er hängt niedrig genug, dass jeder drankommt. Oben ist der letzte Sims, falls der Betriebsweg offen ist.")>
+ (LDESC "Ein Bleistift baumelt an der Flickliste. Die Einbandnaht der Luke zum letzten Sims ist gerade noch zu erreichen. Im Westen steht der Lumpentisch.")>
+
+<OBJECT BT-BINDING-SEAM (IN BT-CABINET-LEDGE) (DESC "Einbandnaht")
+ (SYNONYM SEAM BINDING HATCH NAHT EINBANDNAHT LUKE EINBAND)
+ (FLAGS NDESCBIT) (ACTION BT-BINDING-SEAM-F)>
 
 <OBJECT BT-REPAIR-TALLY (IN BT-CABINET-LEDGE) (DESC "Flickliste") (SYNONYM TALLY FLICKLISTE LISTE) (ADJECTIVE REPAIR)
  (FLAGS NDESCBIT READBIT) (ACTION BT-REPAIR-TALLY-F)>
@@ -150,7 +161,7 @@
 <ROOM BT-STORY-WALL (IN ROOMS) (DESC "Geschichtenwand") (FLAGS RLANDBIT ONBIT)
  (NORTH TO BT-MOON-TURN) (SOUTH TO BT-LAST-LEDGE)
  (DOWN TO BT-PAPER-CUT)
- (LDESC "Der bewegliche Wandspiegel ist auf ein tieferes Fenster gerichtet. Südlich liegt der letzte Sims. Drei Stufen führen zum Scherenschnittabsatz hinunter.")>
+ (ACTION BT-STORY-WALL-F)>
 
 <OBJECT BT-WALL-MIRROR (IN BT-STORY-WALL) (DESC "Wandspiegel") (SYNONYM MIRROR WANDSPIEGEL SPIEGEL) (ADJECTIVE WALL)
  (FLAGS NDESCBIT TURNBIT) (ACTION BT-WALL-MIRROR-F)>
@@ -158,7 +169,7 @@
 <ROOM BT-LAST-LEDGE (IN ROOMS) (DESC "Letzter Sims") (FLAGS RLANDBIT ONBIT)
  (NORTH TO BT-STORY-WALL)
  (DOWN TO BT-CABINET-LEDGE IF BT-MEND-DONE ELSE "Die Naht am Einband muss erst geflickt sein, ehe du die Luke benutzen kannst.")
- (LDESC "Die Nachtliste endet am Falz der letzten Seite. Eine Zeile hätte noch Platz. Im Norden steht die Geschichtenwand. Nach unten führt, falls offen, ein Betriebsweg zum Schranksims.")>
+ (ACTION BT-LAST-LEDGE-F)>
 
 <OBJECT BT-NIGHT-LIST (IN BT-LAST-LEDGE) (DESC "Nachtliste") (SYNONYM LIST NACHTLISTE LISTE) (ADJECTIVE NIGHT)
  (FLAGS NDESCBIT READBIT) (ACTION BT-NIGHT-LIST-F)>

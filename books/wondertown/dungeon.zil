@@ -171,7 +171,7 @@
         (IN WORKSHOP-FLOOR)
         (SYNONYM CLOCK CUCKOO STAIRS STAIRCASE WALL)
         (ADJECTIVE OLD WOODEN WALL CUCKOO TICKING WORKSHOP OPEN)
-        (DESC "old cuckoo clock")
+        (DESC "workshop wall clock")
         (LDESC "An old cuckoo clock hangs on the wall, ticking softly.")
         (FLAGS NDESCBIT)
         (ACTION CLOCK-FACE-F)>
@@ -343,7 +343,7 @@
         (IN STORAGE-LOFT)
         (SYNONYM CLOCK CUCKOO TICK BIRD LATCH WALL)
         (ADJECTIVE OLD DUSTY CUCKOO WOODEN LOFT FROZEN HIDDEN)
-        (DESC "old cuckoo clock")
+        (DESC "loft cuckoo clock")
         (INTERACTIONS "TELL:TOLLIVER-JOURNAL,LETTER,TOLLIVER-COAT,STUDY-JOURNAL")
         (LDESC "An old cuckoo clock, dusty and still, its hands frozen at five to midnight.")
         (DESCFCN OLD-TICK-DESC-F)
@@ -760,9 +760,9 @@
 <OBJECT TOPIC-KEY
     (IN LOCAL-GLOBALS)
     (SYNONYM KEY)
-    (ADJECTIVE WORKSHOP MAGIC)
-    (DESC "workshop key")
-    (FLAGS NDESCBIT)>
+    (ADJECTIVE WORKSHOP MAGIC MISSING)
+    (DESC "missing key")
+    (FLAGS NDESCBIT) (ACTION WT-KEY-TOPIC-F)>
 
 <OBJECT TOPIC-FOX
     (IN LOCAL-GLOBALS)

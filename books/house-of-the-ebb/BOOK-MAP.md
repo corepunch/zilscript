@@ -32,15 +32,10 @@ and local walks don't imply a required visit order.
 
 | Spine entrance | Optional beat |
 | --- | --- |
-| Causeway west, `EBB-SLIP-1` | Rescue shore: the emergency chart and launch line show that the rescuers went out twice. The soaked button can be brought back. |
-| Causeway east, `EBB-FARE-1` | Ticket shore: try the child's fare punch and recover the stub; this side also reaches the outer channel. |
-| Waiting Hall northwest, `EBB-KEEP-1` | Keeper's quarters: warm and clear a nameplate; distinguish care at home from what went in the record. |
-| Kitchen west, `EBB-AID-1` | First-aid pantry: linen and basin preserve evidence of care the tally omitted. |
-| Office east, `EBB-WIRE-1` | Station wire: follow the backwards feed and hear another voice repeat Kit's name. |
-| Lantern Landing east, `EBB-PUMP-1` | Underfloor works: test the alarm and open the dry route. |
-| Gallery east, `EBB-WITNESS-1` | Witness walk: try pointing a flap shoreward or preparing quiet, without selecting a real ending. |
-| Waiting Hall northeast / Tally Office north | Sight rehearsal: model lamp, card, hood, flap and canvas let the player distinguish a real light from a moving reflection before Kit explains what he remembers. |
-| Causeway south / ticket shore | The night return: watch a cork approach and recover it at the sweep or catch grate; Kit tells you what the keeper counted. |
+| Cold Kitchen / Waiting Hall | Knock on the mug. Answering from the hall, Kit asks you to save a seat without using a word. Sit on the bench before turning the lens. |
+| Waiting Hall northwest | Keeper’s Desk: rub the enameled nameplate to uncover the second name. |
+| Waiting Hall northeast / Tally Office north | Sight rehearsal: use the card and flap to compare a direct light with its reflection; show Kit the card. |
+| Outside Gallery east | Low Witness Rail: feel the salt inside the nick left at a child's height. |
 
 ## State and boundaries
 
@@ -53,8 +48,10 @@ and local walks don't imply a required visit order.
   Neither is needed for an ending. `EKIT-F` tells the player which sort of
   attention they're practicing, and they can switch back.
 - `EBB-SIGHT-SAW-NORMAL` and `EBB-SIGHT-SAW-REFLECTION` belong to the sight
-  box. `I-EBB-DRIFT` and `EBB-DRIFT-PHASE` belong to the optional cork.
-  Let that object strand safely if no one watches; the core has no tide clock.
+  box. Showing Kit the card is independent of finding the official records.
+- `I-EBB-KITCHEN-WALL` delivers one reply to either side of the kitchen wall.
+  The bench remembers the shared seat for both endings. Kit and his bag move
+  between Causeway and Hall together; only Kit reappears in the gallery.
 
 ## Where to edit
 
@@ -78,7 +75,7 @@ witness. Rehearse with ordinary verbs before asking for an irreversible input.
 - [Typed story](test/test_walkthrough_story.lua) and
   [pure ZIL route](test/test-walkthrough.zil): replay both endings, including
   early bell and premature lens.
-- [Annexes](test/test_walkthrough_annexes.lua), [sight box](test/test_walkthrough_sight_box.lua),
-  [night return](test/test_walkthrough_night_return.lua), and
+- [Keeper](test/test_walkthrough_keep_route.lua), [sight box](test/test_walkthrough_sight_box.lua),
+  [wall and bench](test/test_walkthrough_wall.lua), and
   [witness words](test/test_walkthrough_witness_words.lua): optional state,
-  return travel, partial knowledge, offstage drift, and changing your mind.
+  return travel, both sides of the wall, and the 60-point route.

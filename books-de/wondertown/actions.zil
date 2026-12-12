@@ -295,6 +295,7 @@
            <COND (<NOT ,OLD-TICK-HEARD>
                   <TELL "Pip streckt sich und zieht die alte Kuckucksuhr auf. Ihre Zeiger zittern und setzen sich in Bewegung. Ein winziger Holzvogel erscheint in seiner Tür und ruft: „Die Stunde der Entscheidung naht. Mein Bruder an der Werkstattwand bewacht den Weg, doch nur die Füchsin weiß, wie er sich öffnen lässt.“" CR>
                   <SETG OLD-TICK-HEARD T>
+                  <ENABLE <QUEUE I-WT-TWIN 2>>
                   <SETG OLD-TICK-RIDDLES <+ ,OLD-TICK-RIDDLES 1>>)
                  (T
                   <TELL "Old Tick schlägt erneut, und sein Holzvogel späht Pip an. „Du hast mich zweimal aufgezogen, Kleiner. Nur wenige zeigen so viel Geduld. Der Riegel hinter mir öffnet meinen Bruder unten – aber nur eine kleine Pfote kann ihn erreichen. Hast du dich mit einer Füchsin angefreundet?“" CR>
@@ -556,8 +557,36 @@
           (<VERB? SHAKE>
            <TELL "Pip schüttelt den Besen. Goldenes Sägemehl fällt wie Schnee von den Borsten." CR>)>>
 
+<ROUTINE WT-KEY-TOPIC-F ()
+    <COND (<OR <VERB? ASK TELL> <NOT <==? ,PRSO ,TOPIC-KEY>>> <RFALSE>)
+          (,KEY-WOUND <TELL "Der Schlüssel dreht sich noch im Herzen." CR>)
+          (,KEY-FOUND <TELL "Pip spürt noch die Wärme des Schlüssels. Er selbst ist nicht hier." CR>)
+          (T <TELL "Pip kann nach dem Schlüssel fragen. Wo er hing, ist nur eine ausgefranste Schnur geblieben." CR>)>>
+
+<GLOBAL WT-TWIN-ANSWER <>>
+
+<ROUTINE I-WT-TWIN ()
+    <DISABLE <INT I-WT-TWIN>>
+    <COND (,STUDY-ACCESS <RFALSE>)>
+    <SETG WT-TWIN-ANSWER T>
+    <COND (<==? ,HERE ,WORKSHOP-FLOOR ,STORAGE-LOFT>
+           <TELL CR "Zweimal klopft die Wanduhr. Ein drittes, viel leiseres Klopfen kommt von hinter dem Vogel oben. Da klemmt etwas." CR>)
+          (T <RFALSE>)>>
+
+<SYNTAX LISTEN = V-WT-LISTEN>
+<ROUTINE V-WT-LISTEN ()
+    <COND (<==? ,HERE ,WORKSHOP-FLOOR> <PERFORM ,V?LISTEN ,CLOCK-FACE>)
+          (<==? ,HERE ,STORAGE-LOFT> <PERFORM ,V?LISTEN ,OLD-TICK>)
+          (<==? ,HERE ,FOX-DEN> <PERFORM ,V?LISTEN ,NUTMEG>)
+          (<==? ,HERE ,WORKSHOP-HEART> <PERFORM ,V?LISTEN ,HEART-MECH>)
+          (<FSET? ,WT-SCARRED-CLAMP ,TOUCHBIT>
+           <TELL "Seit der Draht still ist, hört Pip, dass jedes Spielzeug ein wenig anders tickt." CR>)
+          (T <TELL "Hoch über der Werkbank quietscht etwas bei jedem zweiten Ticken." CR>)>>
+
 <ROUTINE CLOCK-FACE-F ()
-    <COND (<VERB? THROUGH CLIMB-FOO CLIMB-UP>
+    <COND (<AND <VERB? LISTEN> ,WT-TWIN-ANSWER <NOT ,STUDY-ACCESS>>
+           <TELL "Tick, tick, stock. Ein Draht führt hinauf zum Riegel hinter der Dachbodenuhr. Eine kleine Pfote käme wohl heran." CR>)
+          (<VERB? THROUGH CLIMB-FOO CLIMB-UP>
            <COND (,STUDY-ACCESS
                   <TELL "Pip schlüpft hinter die offene Uhr und steigt die schmale Treppe hinauf." CR>
                   <GOTO ,TOLLIVER-STUDY>)
@@ -1920,37 +1949,55 @@ coat, and the pages in his handwriting."
 ;"Adventure-specific optional routes. Each repair is monotone and cannot make the original route unwinnable."
 
 <ROUTINE WT-SCARRED-CLAMP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-SCARRED-CLAMP> <TELL "Tolliver sägte eine Seite der Klemme so niedrig, dass ein Lehrling sie erreichen konnte. Seit Jahren ist sie nicht mehr so geschlossen worden." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE SPIN TURN> <FSET? ,WT-SCARRED-CLAMP ,TOUCHBIT>>
+        <TELL "Der Draht hängt frei über der Kerbe. Kein Quietschen." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-SCARRED-CLAMP> <TELL "Tolliver sägte eine Seite der Klemme so niedrig, dass ein Lehrling sie erreichen konnte. Seit Jahren ist sie nicht mehr so geschlossen worden." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-SCARRED-CLAMP>
+        <FSET ,WT-SCARRED-CLAMP ,TOUCHBIT>
         <TELL "Pip dreht die Klemme eine halbe Umdrehung. Der Draht reibt nicht länger an der Schramme." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-LACED-RUNG-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-LACED-RUNG> <TELL "Ein alter Draht bindet die gesprungene Sprosse an den stabilsten Balken. Sie wird halten, wenn Pip sein Gewicht nahe ihrer Mitte lässt." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE MOVE> <FSET? ,WT-LACED-RUNG ,TOUCHBIT>>
+        <TELL "Pips Zeh passt genau in die Drahtschlaufe." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-LACED-RUNG> <TELL "Ein alter Draht bindet die gesprungene Sprosse an den stabilsten Balken. Sie wird halten, wenn Pip sein Gewicht nahe ihrer Mitte lässt." CR> <RTRUE>)
        (<VERB? MOVE> <THIS-IS-IT ,WT-LACED-RUNG>
+        <FSET ,WT-LACED-RUNG ,TOUCHBIT>
         <TELL "Pip zieht das lose Drahtende durch die Bindung und schafft genug Platz für die Zehenspitzen." CR> <RTRUE>)>>
 
 <ROUTINE WT-YELLOW-LENS-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-YELLOW-LENS> <TELL "Die matte Seite mildert das Licht. Sie sollte zu den Schlafenden zeigen, nicht zum kalten Spiegel." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE SPIN TURN> <FSET? ,WT-YELLOW-LENS ,TOUCHBIT>>
+        <TELL "Ein einziger bernsteinfarbener Lichtkreis liegt auf dem Platz." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-YELLOW-LENS> <TELL "Die matte Seite mildert das Licht. Sie sollte zu den Schlafenden zeigen, nicht zum kalten Spiegel." CR> <RTRUE>)
        (<VERB? SPIN TURN> <THIS-IS-IT ,WT-YELLOW-LENS>
+        <FSET ,WT-YELLOW-LENS ,TOUCHBIT>
         <TELL "Pip dreht die trübe Seite zum Platz. Aus zwei grellen Punkten wird ein weicher Lichtkreis." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-HINGED-SLOT-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-HINGED-SLOT> <TELL "Ein Stück Draht repariert die Feder, ohne die abgeplatzte Aufschrift RÜCKSENDUNG zu verdecken." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE OPEN> <FSET? ,WT-HINGED-SLOT ,OPENBIT>>
+        <TELL "Ein Luftzug streicht durch den offenen Schlitz." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-HINGED-SLOT> <TELL "Ein Stück Draht repariert die Feder, ohne die abgeplatzte Aufschrift RÜCKSENDUNG zu verdecken." CR> <RTRUE>)
        (<VERB? OPEN> <THIS-IS-IT ,WT-HINGED-SLOT>
+        <FSET ,WT-HINGED-SLOT ,OPENBIT>
         <TELL "Der Schlitz knarrt auf und bleibt einen Finger breit geöffnet." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-RUNG-CRADLE-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-RUNG-CRADLE> <TELL "Hinter der Halterung liegt eine stumpfe Stufe, die Hufe von den Metallspänen fernhält. Der untere Weg ist für lockere Gelenke markiert." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE PUSH> <FSET? ,WT-RUNG-CRADLE ,TOUCHBIT>>
+        <TELL "Die Halterung liegt flach an. Hier könnte ein Huf sicher stehen." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-RUNG-CRADLE> <TELL "Hinter der Halterung liegt eine stumpfe Stufe, die Hufe von den Metallspänen fernhält. Der untere Weg ist für lockere Gelenke markiert." CR> <RTRUE>)
        (<VERB? PUSH> <THIS-IS-IT ,WT-RUNG-CRADLE>
+        <FSET ,WT-RUNG-CRADLE ,TOUCHBIT>
         <TELL "Pip drückt die Halterung flach an die Wand und macht ihre stumpfste Kante zu einem Tritt." CR> <RTRUE>)>>
 
 
 <ROUTINE WT-WOVEN-HASP-F ()
- <COND (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOVEN-HASP> <TELL "Die Zunge besteht aus Wolle statt aus Eisen. Wer die Kiste verschließen wollte, rechnete damit, dass der Deckel etwas nachgibt." CR> <RTRUE>)
+ <COND (<AND <VERB? EXAMINE RAISE> <FSET? ,WT-WOVEN-HASP ,TOUCHBIT>>
+        <TELL "Die Wollzunge liegt frei. Noch immer duftet es nach Zimt." CR> <RTRUE>)
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOVEN-HASP> <TELL "Die Zunge besteht aus Wolle statt aus Eisen. Wer die Kiste verschließen wollte, rechnete damit, dass der Deckel etwas nachgibt." CR> <RTRUE>)
        (<VERB? RAISE> <THIS-IS-IT ,WT-WOVEN-HASP>
+        <FSET ,WT-WOVEN-HASP ,TOUCHBIT>
         <TELL "Pip hebt die Zunge. Der Deckel öffnet sich einen Spalt und duftet nach Zimt." CR> <RTRUE>)>>
 
 
@@ -1958,7 +2005,11 @@ coat, and the pages in his handwriting."
  <COND (,REPAIR-BOOK-OPEN <TELL "Schließe das Reparaturbuch, bevor du die Werkbank verlässt." CR> <RFALSE>)
        (T <RETURN ,WT-LAMP-PLATFORM>)>>
 
-<ROUTINE WT-ROUNDS-EPILOGUE () <RTRUE>>
+<ROUTINE WT-ROUNDS-EPILOGUE ()
+ <COND (<FSET? ,WT-YELLOW-LENS ,TOUCHBIT>
+        <TELL "Im weichen gelben Licht öffnen sich die bemalten Augen, ein Paar nach dem anderen." CR>)>
+ <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
+        <TELL "Zum ersten Mal seit Jahren kommt die Morgenpost zu spät. Purl verschläft das erste Läuten." CR>)>>
 
 <ROUTINE WT-ROUNDS-CHOICES ()
  <COND
@@ -3160,7 +3211,7 @@ coat, and the pages in his handwriting."
                    "Auf dem Schrottplatz versperrt ein Wagen zwischen zerbrochenem Spielzeug den Weg.">)>)
 
     (<EQUAL? ,HERE ,FOX-DEN>
-     <COND (<G? ,NUTMEG-TRUST 2>
+     <COND (<G? ,NUTMEG-TRUST 0>
             <SCENE "fox-den.trusting"
                    "In einem gemütlichen Bau sieht Nutmeg dich mit sanften, vertrauensvollen Augen an.">)
            (<EQUAL? ,NUTMEG-TRUST -1>
@@ -3183,7 +3234,7 @@ coat, and the pages in his handwriting."
                    "In der riesigen, stillen Herzkammer warten Spielzeuge im Schatten.">)>)>>
 
 ;"The tray changes thresholds with the weight itself."
-<ROUTINE WT-BENCH-RAISED? () <RFALSE>>
+<ROUTINE WT-BENCH-RAISED? () <FIRST? ,WT-COUNTER-CUP>>
 
 <ROUTINE WT-BENCH-TO-REST () <RETURN ,WT-GROUND-REST>>
 
@@ -3194,7 +3245,9 @@ coat, and the pages in his handwriting."
         <TELL "An der schwenkbaren Bank hängt eine Gegengewichtsschale. Die Briefkastenecke liegt im Westen; die Bank reicht zum Ruheplatz im Osten." CR>)>>
 
 <ROUTINE WT-PORTER-TRAY-F ()
- <COND (<VERB? EXAMINE>
+ <COND (<AND <VERB? EXAMINE PUSH MOVE> <WT-BENCH-RAISED?>>
+        <TELL "Das Gewicht in der Schale hält die Bank auf Höhe der Schwelle. Pip kommt darunter noch zum Ruheplatz." CR> <RTRUE>)
+       (<VERB? EXAMINE>
         <TELL "Die Latten und die Schale liegen auf entgegengesetzten Seiten des Drehstifts. Ein Gewicht in der Schale drückt ein Ende hinab und hebt die Latten zur Schwelle." CR> <RTRUE>)
        (<VERB? LOOK-UNDER>
         <TELL "Zwei Holzanschläge begrenzen die Bewegung. Die Bank kann weder in den Spalt fallen noch höher als bis zur Lieferschwelle steigen." CR> <RTRUE>)

@@ -91,6 +91,7 @@
       (VALUE 10)>
 
 <ROOM BASEMENT-STAIRS
+      (GLOBAL STONE-STEPS)
       (IN ROOMS)
       (DESC "Kellertreppe")
       (LDESC "Wasser tropft auf die schmale Steintreppe. Die Eingangshalle liegt oben, und jede Stufe hinunter zum Kellerflur ist kälter als die vorherige.")
@@ -99,6 +100,7 @@
       (FLAGS RLANDBIT ONBIT)>
 
 <ROOM BASEMENT-CORRIDOR
+      (GLOBAL STONE-STEPS)
       (IN ROOMS)
       (DESC "Kellerflur")
       (ACTION BASEMENT-CORRIDOR-FCN)
@@ -148,6 +150,7 @@
       (VALUE 5)>
 
 <ROOM ELECTROSHOCK-THEATER
+      (GLOBAL THEATER-STEPS)
       (IN ROOMS)
       (DESC "Elektroschocksaal")
       (LDESC "Ein Metallstuhl steht vor einer Bank von Elektroden im verkohlten Saal. Steintreppen führen östlich zur Beobachtungsgalerie. Eine schwere Tür steht westlich zur Polsterzelle offen. Die Station liegt zurück im Süden.")
@@ -166,6 +169,7 @@
       (VALUE 5)>
 
 <ROOM OBSERVATION-DECK
+      (GLOBAL THEATER-STEPS)
       (IN ROOMS)
       (DESC "Beobachtungsraum")
       (LDESC "Ein schmaler Schreibtisch steht unter dem Einwegspiegel. Steintreppen führen westlich zum Elektroschocksaal hinunter. Eine filzgefütterte Tür führt nördlich in das Direktionsbüro.")
@@ -379,10 +383,10 @@
         (ACTION DISTABLE-F)>
 
 <OBJECT STONE-STEPS
-	(IN BASEMENT-STAIRS) (DESC "Steintreppe")
-	(SYNONYM TREPPE TREPPEN STUFE STUFEN STEIN) (ADJECTIVE SCHMAL STEIN NASS KALT)
+	(IN LOCAL-GLOBALS) (DESC "Steintreppe")
+	(SYNONYM TREPPE TREPPEN STUFE STUFEN STEIN) (ADJECTIVE SCHMAL STEIN NASS KALT ABGENUTZT)
 	(INTERACTIONS "") (FLAGS NDESCBIT) (ACTION STONE-STEPS-F)
-	(TEXT "Wasser perlt auf jeder Stufe. Am Boden läuft es in zwei dünnen Spuren, wo Streckerräder den Stein abgefahren haben.")>
+	(TEXT "Wasser perlt auf jeder Stufe. Am Boden läuft es in zwei dünnen Spuren, wo die Räder einer Trage den Stein abgeschliffen haben.")>
 
 <OBJECT CANVAS-BUNDLE
         (IN DISSECTION-TABLE)
@@ -651,7 +655,7 @@
 
 <OBJECT SHOCK-CHAIR
         (IN ELECTROSHOCK-THEATER)
-        (SYNONYM STUHL SITZ)
+        (SYNONYM STUHL SITZ SCHNALLE RIEMEN)
         (ADJECTIVE SCHOCK ELEKTRISCH METALL ELEKTROSCHOCK KALT VERSCHRAUBT)
         (DESC "Elektroschockstuhl")
         (INTERACTIONS "")
@@ -1103,23 +1107,11 @@
     (ACTION STAFF-BEDS-F) (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
     (TEXT "Jedes Bett hat einen Haken für eine Uniform an seinem Fußende. Die Haken zeigen zur Tür, bereit für einen Nachtanruf.")>
 
-<OBJECT CORRIDOR-STEPS (IN BASEMENT-CORRIDOR) (DESC "Steinstufen")
-    (SYNONYM TREPPEN STUFEN TREPPE) (ADJECTIVE STEIN ABGENUTZT)
+<OBJECT THEATER-STEPS (IN LOCAL-GLOBALS) (DESC "Beobachtungstreppe")
+    (SYNONYM TREPPEN STUFEN TREPPE BEOBACHTUNGSTREPPE) (ADJECTIVE STEIN ABGENUTZT)
     (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
-    (TEXT "Die unterste Stufe hat zwei abgenutzte Rillen, so weit auseinander wie ein Streckerrad.")
-    (ACTION CORRIDOR-STEPS-F)>
-
-<OBJECT THEATER-STEPS (IN ELECTROSHOCK-THEATER) (DESC "Steinstufen")
-    (SYNONYM TREPPEN STUFEN TREPPE) (ADJECTIVE STEIN ABGENUTZT)
-    (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
-    (TEXT "Die ersten Stufen klettern neben dem Stuhl. Weiter oben drehen sie sich hinter dem Beobachtungsglas.")
+    (TEXT "Neben dem Stuhl beginnt die Treppe. Weiter oben biegt sie hinter dem Beobachtungsfenster ab.")
     (ACTION THEATER-STEPS-F)>
-
-<OBJECT DECK-STEPS (IN OBSERVATION-DECK) (DESC "Steinstufen")
-    (SYNONYM TREPPEN STUFEN TREPPE) (ADJECTIVE STEIN ABGENUTZT)
-    (FLAGS NDESCBIT PLURALBIT) (INTERACTIONS "")
-    (TEXT "Die Treppe nimmt eine scharfe Biegung hinter dem Spiegel. Von unten konnte ein Patient Schritte hören, ohne sehen zu können, wer kam.")
-    (ACTION DECK-STEPS-F)>
 
 <OBJECT DETAIL-WHEEL-RUTS (IN SANITARIUM-GATE) (DESC "Radspuren")
     (SYNONYM SPUREN SPUR) (ADJECTIVE RAD BREIT)

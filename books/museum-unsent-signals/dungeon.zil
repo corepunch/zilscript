@@ -1,6 +1,7 @@
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 
-<GLOBAL SCORE-MAX 60>
+; One ending (12), lens and first audition (8), two circuit tests (10), Mira and the bench (10).
+<GLOBAL SCORE-MAX 40>
 <GLOBAL RANKINGS
     <LTABLE "Museum Visitor"
          "Gallery Browser"

@@ -60,14 +60,43 @@
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP> <AGAIN>>
 
+<GLOBAL RIDGE-CHECKED <>>
+<ROUTINE RIDGE-REPORT ()
+    <STORY-SOUND "static"> <STORY-SPEECH "ivo" "Ich habe dein Licht gesehen. Ich bin zur Kurve hinuntergegangen. Dahinter fehlt die Straße, aber die Schotterbucht ist trocken."> <CRLF> <RTRUE>>
+
+<ROUTINE I-RIDGE-REPORT ()
+    <DISABLE <INT I-RIDGE-REPORT>>
+    <SETG RIDGE-CHECKED T>
+    <COND (<EQUAL? ,HERE ,LOOKOUT ,GATEHOUSE> <CRLF> <RIDGE-REPORT>) (T <RFALSE>)>>
+
+<ROUTINE GATEHOUSE-F (RARG)
+    <COND (<EQUAL? .RARG ,M-LOOK>
+           <COND (,FUSE-SEATED <TELL "Ein Lichtstreifen fällt unter der Relaistür hindurch. ">)
+                 (T <TELL "In der Funkstation ist das Licht ausgefallen. ">)>
+           <TELL <GETP ,HERE ,P?LDESC> CR> <RTRUE>)>>
+
+<ROUTINE DRAIN-LANDING-F (RARG)
+    <COND (<EQUAL? .RARG ,M-LOOK>
+           <TELL <GETP ,HERE ,P?LDESC> " ">
+           <COND (<FSET? ,GRILLE ,OPENBIT> <TELL "Das Gitter steht offen. Eine Leiter führt hinunter zur Schleuse." CR>)
+                 (T <TELL "Unter einem Gitter führt ein Schacht nach unten." CR>)> <RTRUE>)>>
+
+<ROUTINE VALLEY-MAP-F ()
+    <COND (<VERB? EXAMINE READ SEARCH>
+           <COND (,TURNOUT-MARKED <TELL "Ein dicker Bleistiftkreis umschließt den letzten Schotterplatz vor der Kurve. Daneben hat Mina die drei Stopptöne notiert." CR>)
+                 (T <TELL "Hinter der Kurve ist die Straße vom Grat aus nicht mehr zu sehen. Wo die Buslinie verlaufen müsste, ist das Papier fast durchgerieben." CR>)> <RTRUE>)
+          (<VERB? TAKE MOVE> <TELL "Mina hält die Ecken mit beiden Ellbogen fest." CR> <RTRUE>)>>
+
 <ROUTINE RADIO-F ()
-	<COND (<VERB? LISTEN>
+    <COND (<AND <VERB? LISTEN> ,RIDGE-CHECKED> <RIDGE-REPORT>)
+          (<VERB? LISTEN>
 	       <STORY-SOUND "static"> <TELL "Minas Stimme kommt als Flüstern durch. ">
 	       <STORY-SPEECH "whisper" "Ich bin im Studio. Der Bus ist schon auf der Talstraße. Ich bleibe am Mikrofon."> <CRLF> <RTRUE>)
 	      (<VERB? EXAMINE> <TELL "Das Funkgerät hat eine eigene Batterie. Aus dem Lautsprecher kommen drei Klopfzeichen, dann ist es still." CR> <RTRUE>)>>
 
 <ROUTINE RECEIVER-F ()
-	<COND (<VERB? LISTEN>
+    <COND (<AND <VERB? LISTEN> ,RIDGE-CHECKED> <RIDGE-REPORT>)
+          (<VERB? LISTEN>
 	       <STORY-SOUND "static"> <TELL "Ivo vom Straßendienst antwortet. ">
 	       <COND (,IVO-SAW-LIGHT <STORY-SPEECH "ivo" "Ich habe dein Licht gesehen. Ich weiß jetzt, wo ich euch nachher finde.">)
 	             (T <STORY-SPEECH "ivo" "Wir sind auf dem Grat. Wir sehen den Bus, aber er sieht uns nicht. Den Sender kann der Fahrer empfangen.">)> <CRLF> <RTRUE>)
@@ -82,12 +111,13 @@
 
 <ROUTINE BOARD-F ()
 	<COND (<VERB? PUSH MOVE>
-	       <COND (<EQUAL? ,HERE ,LOOKOUT> <TELL "Das Brett ist auf der anderen Seite. Von hier aus erreichst du es nicht." CR>)
-	             (,CROSSING-OPEN <TELL "Das Brett liegt schon über der Lücke." CR>)
+	       <COND (,CROSSING-OPEN <TELL "Das Brett liegt schon über der Lücke." CR>)
+                 (<EQUAL? ,HERE ,LOOKOUT> <TELL "Das Brett ist auf der anderen Seite. Von hier aus erreichst du es nicht." CR>)
 	             (T <SETG CROSSING-OPEN T>
 	                <STORY-SOUND "clank"> <TELL "Das Brett schwenkt aus und schlägt auf dem anderen Absatz auf. Der Weg zum Ausguck ist frei." CR>)>
 	       <RTRUE>)
-	      (<AND <VERB? EXAMINE> <EQUAL? ,HERE ,LOOKOUT>> <TELL "Das Scharnier sitzt auf der Stationsseite. Von dort lässt sich das Brett über die Lücke schwenken." CR> <RTRUE>)
+	      (<AND <VERB? EXAMINE> ,CROSSING-OPEN> <TELL "Beide Enden liegen auf Stein. Stiefelspuren ziehen sich über das nasse Holz." CR> <RTRUE>)
+          (<AND <VERB? EXAMINE> <EQUAL? ,HERE ,LOOKOUT>> <TELL "Das Scharnier sitzt auf der Stationsseite. Von dort lässt sich das Brett über die Lücke schwenken." CR> <RTRUE>)
 	      (<VERB? EXAMINE> <TELL "Ein Ende hängt in einem Scharnier. Das andere reicht bis zum gegenüberliegenden Absatz." CR> <RTRUE>)>>
 
 <ROUTINE METER-F ()
@@ -346,7 +376,8 @@
 <ROUTINE MAST-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	       <TELL <GETP ,HERE ,P?LDESC> " ">
-	       <COND (,CROSSING-OPEN <TELL "Ein Brett überbrückt die Lücke." " ">)>
+	       <COND (,CROSSING-OPEN <TELL "Ein Brett überbrückt die Lücke." " ">)
+                   (T <TELL "An der Lücke ist ein Brett mit einem Scharnier befestigt. ">)>
 	       <COND (,AERIAL-RAISED <TELL "Die Antenne steht frei über dem Dach." CR>)
 	             (T <TELL "Die Antenne hängt bis aufs Dach herab." CR>)>
 	       <RTRUE>)>>
@@ -380,6 +411,7 @@
 <ROUTINE GRILLE-F ()
 	<COND (<VERB? KNOCK> <STORY-SOUND "clank"> <TELL "Der Schlag hallt durch den Schacht bis zur Schleuse." CR> <RTRUE>)
 	      (<VERB? OPEN> <RELEASE-GRILLE ,PRSI>)
+          (<AND <VERB? CLOSE> <FSET? ,GRILLE ,OPENBIT>> <TELL "Das Gitter steht fest offen. Falls das Wasser steigt, bleibt die Leiter als Fluchtweg frei." CR> <RTRUE>)
 	      (<VERB? LISTEN> <TELL "Durch den Schacht hörst du das Wasser an der Schleuse." CR> <RTRUE>)
 	      (<VERB? SEARCH>
 	       <COND (<FSET? ,GRILLE ,OPENBIT> <TELL "Das Gitter steht fest offen. Die Leiter verbindet den Ablauf mit der Schleuse." CR>)
@@ -442,7 +474,7 @@
 	       <COND (<NOT <FSET? ,SIGNAL-LAMP ,ONBIT>> <TELL "Die Lampe ist aus. Niemand kann das Zeichen sehen." CR>)
 	             (<NOT <EQUAL? ,HERE ,LOOKOUT>> <TELL "Von hier aus trifft der Lichtstrahl nur die Stationsmauer." CR>)
 	             (,IVO-SAW-LIGHT <TELL "Ivo antwortet vom Grat mit einem Lichtblitz." CR>)
-	             (T <SETG IVO-SAW-LIGHT T> <TELL "Du lässt den Lichtstrahl über den Grat wandern. Ein Licht blinkt zurück. Ivo weiß jetzt, wo du bist." CR>)>
+	             (T <SETG IVO-SAW-LIGHT T> <ENABLE <QUEUE I-RIDGE-REPORT 3>> <TELL "Du lässt den Lichtstrahl über den Grat wandern. Ein Licht blinkt zurück. Ivo weiß jetzt, wo du bist." CR>)>
 	       <RTRUE>)>>
 
 <ROUTINE V-SHOW ()
