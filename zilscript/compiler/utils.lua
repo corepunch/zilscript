@@ -2,6 +2,20 @@
 
 local Utils = {}
 
+local operators = {
+	["+"] = "ADD", ["-"] = "SUB", ["/"] = "DIV", ["*"] = "MULL",
+	["=?"] = "EQUALQ", ["==?"] = "EQUALQ", ["N=?"] = "NEQUALQ",
+	["N==?"] = "NEQUALQ", ["0?"] = "ZEROQ", ["1?"] = "ONEQ",
+	["G=?"] = "GEQ", ["L=?"] = "LEQ",
+}
+local noReturn = {COND=true, PROG=true, REPEAT=true, AGAIN=true, RETURN=true,
+	RTRUE=true, RFALSE=true, GLOBAL=true, LET=true}
+local replacements = { ["-"] = "_", ["&"] = "_", ["?"] = "Q", ["$"] = "_DOLLAR_",
+	["!"] = "_BANG_", ["/"] = "_", ["\\"] = "_" }
+local function replaceNameCharacter(char)
+	return replacements[char] or string.format("_%02X", string.byte(char))
+end
+
 -- Safe node attribute getter
 function Utils.safeget(node, attr)
   return node and node[attr] or nil
@@ -24,36 +38,14 @@ end
 
 -- Normalize identifier to Lua-safe name
 function Utils.normalizeIdentifier(str)
-  return Utils.asciiName(str)
-    :gsub(":.*$", "")          -- Strip optional ZIL type annotation
-    :gsub("^[,.]+", "")        -- Remove leading commas/dots
-    :gsub("[,.]", "")          -- Remove internal commas/dots
-    :gsub("%-", "_")           -- Replace - with _
-    :gsub("&", "_")            -- Replace & with _ (e.g. GO&LOOK -> GO_LOOK)
-    :gsub("%?", "Q")           -- Question mark to Q
-    :gsub("%$", "_DOLLAR_")    -- Dollar sign to _DOLLAR_
-    :gsub("!", "_BANG_")       -- MDL/ZIL atom escape marker
-    :gsub("/", "_")            -- Slash in compound identifiers
-    :gsub("\\", "_")           -- Backslash in compound identifiers
+	local name = str:gsub(":.*$", ""):gsub("[,.]", "")
+	local _, backslashes = name:gsub("\\", "")
+	return (name:gsub("[%-%&%?%$!/\\\128-\255]", replaceNameCharacter)), backslashes
 end
 
 -- Convert ZIL function name to Lua function name
 function Utils.normalizeFunctionName(name)
-  local OPERATOR_MAP = {
-    ["+"] = "ADD",
-    ["-"] = "SUB",
-    ["/"] = "DIV",
-    ["*"] = "MULL",
-    ["=?"] = "EQUALQ",
-    ["==?"] = "EQUALQ",
-    ["N=?"] = "NEQUALQ",
-    ["N==?"] = "NEQUALQ",
-    ["0?"] = "ZEROQ",
-    ["1?"] = "ONEQ",
-    ["G=?"] = "GEQ",
-    ["L=?"] = "LEQ",
-  }
-  return OPERATOR_MAP[name] or Utils.asciiName(name):gsub(":.*$", ""):gsub("%-", "_"):gsub("&", "_"):gsub("%?", "Q"):gsub("%$", "_DOLLAR_"):gsub("!", "_BANG_"):gsub("/", "_"):gsub("\\", "_")
+	return operators[name] or (name:gsub(":.*$", ""):gsub("[%-%&%?%$!/\\\128-\255]", replaceNameCharacter))
 end
 
 -- Check if node is a COND expression
@@ -63,8 +55,7 @@ end
 
 -- Check if node needs a return wrapper
 function Utils.needReturn(node)
-  local nodes = {COND=true,PROG=true,REPEAT=true,AGAIN=true,RETURN=true,RTRUE=true,RFALSE=true,GLOBAL=true,LET=true}
-  return node.value ~= "" and (node.type ~= "expr" or not nodes[node.name])
+	return node.value ~= "" and (node.type ~= "expr" or not noReturn[node.name])
 end
 
 -- Get source line number from AST node

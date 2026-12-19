@@ -68,7 +68,76 @@ local function string_stream(str, filename)
     offset = offset or 0
     return str:sub(pos + offset, pos + offset)
   end
-  
+
+	-- Move across a span at once while retaining the same byte-based source
+	-- locations as getchar. Most ZIL input is whitespace, atoms and prose.
+	local function advance(last, singleLine)
+		local start = pos
+		local span = not singleLine and str:sub(start, last)
+		local newline = span and span:find('\n', 1, true)
+		if newline then
+			local mostRecent = newline
+			repeat
+				line = line + 1
+				mostRecent = newline
+				newline = span:find('\n', newline + 1, true)
+			until not newline
+			col = #span - mostRecent
+		else
+			col = col + last - start + 1
+		end
+		pos = last + 1
+	end
+
+	local function skipWhitespace()
+		local _, last = str:find('^%s+', pos)
+		if last then advance(last) end
+	end
+
+	local function readAtom()
+		local parts = {}
+		while pos <= len do
+			local special = str:find('[%s<>"();!\\]', pos)
+			local last = special and special - 1 or len
+			if last >= pos then
+				table.insert(parts, str:sub(pos, last))
+				advance(last, true)
+			end
+			if not special then break end
+			local ch = str:sub(pos, pos)
+			if ch == '!' then
+				table.insert(parts, getchar())
+				if peek() == '\\' then table.insert(parts, getchar()) end
+				if pos <= len then table.insert(parts, getchar()) end
+			elseif ch == '\\' then
+				getchar()
+				local quoted = getchar()
+				if quoted then table.insert(parts, quoted) end
+			else
+				break
+			end
+		end
+		return table.concat(parts)
+	end
+
+	local function readString()
+		local parts = {}
+		while pos <= len do
+			local special = str:find('["\\]', pos)
+			local last = special and special - 1 or len
+			if last >= pos then
+				table.insert(parts, str:sub(pos, last))
+				advance(last)
+			end
+			if not special then break end
+			local ch = getchar()
+			if ch == '"' then break end
+			local quoted = getchar()
+			if quoted then table.insert(parts, quoted) end
+		end
+		return table.concat(parts)
+	end
+
   local function source()
     return {line = line, col = col, file = filename}
   end
@@ -78,18 +147,23 @@ local function string_stream(str, filename)
     ungetchar = ungetchar,
     peek = peek,
     source = source,
+		skipWhitespace = skipWhitespace,
+		readAtom = readAtom,
+		readString = readString,
     at_end = function() return pos > len end
   }
 end
 
 -- Parser implementation
 function ZIL.parser(stream_or_string, filename)
-  local stream = type(stream_or_string) == "string" 
+	local isString = type(stream_or_string) == "string"
+	local stream = isString
     and string_stream(stream_or_string, filename)
     or stream_or_string
   
   -- Helper functions
   local function skip_whitespace()
+		if isString then return stream.skipWhitespace() end
     while not stream.at_end() and stream.peek():match("%s") do
       stream.getchar()
     end
@@ -104,6 +178,7 @@ function ZIL.parser(stream_or_string, filename)
   end
 
   local function read_atom()
+		if isString then return stream.readAtom() end
     local chars = {}
     while not stream.at_end() do
       local ch = stream.peek()
@@ -290,6 +365,7 @@ function ZIL.parser(stream_or_string, filename)
   -- String literals: "..."
   parsers['"'] = function(src)
     stream.getchar()
+		if isString then return String(stream.readString(), src) end
     local chars = {}
     
     while not stream.at_end() and stream.peek() ~= '"' do
