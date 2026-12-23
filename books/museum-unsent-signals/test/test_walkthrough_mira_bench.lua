@@ -5,9 +5,14 @@ local function holding()
   assert(e.INQ(e.MESSAGE_SPOOL, e.WINNER) and not e.SIGNAL_HEARD and e.MUSEUM_END == 0)
 end
 w:play({{"show spool to wooden table", expect = "nobody there"}})
+w:play({{"ask Mira about spool", expect = "show it to me"}})
+-- Only the item-to-recipient syntax presents the spool.
+w:command("show Mira the spool")
 assert(not e.MS_MIRA_BENCH)
 holding()
 w:play({{"examine Mira", expect = "scraper stops"}, {"show wooden spool to conservator", expect = "I only know the fold"}})
+w:play({{"ask Mira about sister", expect = "stayed there beside her"},
+        {"tell Mira about the bench", expect = "hands flat"}})
 assert(e.MS_MIRA_BENCH)
 holding()
 w:play({{"show spool to Mira", expect = "remembered who made it"}})

@@ -1,8 +1,21 @@
+;"Showing a possession brings it into the conversation. Only GIVE offers it."
+<SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<ROUTINE V-SHOW ()
+ <COND (<AND <EQUAL? ,PRSI ,BT-IVO> <EQUAL? ,PRSO ,LEAF>>
+        <COND (,WIDE-LOAN <TELL "Ivo points to the space beside your name. “Who else gets to go there?”" CR>)
+              (T <TELL "Ivo studies the little box. “There’s only room for your name. Where would mine go?”" CR>)>)
+       (<AND <EQUAL? ,PRSI ,BT-EDDA> <EQUAL? ,PRSO ,LEAF ,BT-RED-BOOT>>
+        <PERFORM ,V?TELL ,PRSI ,PRSO>)
+       (<FSET? ,PRSI ,ACTORBIT> <TELL "That draws little interest." CR>)
+       (T <TELL "Who do you want to show it to?" CR>)>
+ <RTRUE>>
+
 <SYNTAX WAVE TO OBJECT = V-WAVE>
 <SYNTAX UNFOLD OBJECT = V-UNFOLD>
 <SYNTAX UNFOLD OUT OBJECT = V-UNFOLD>
 <SYNONYM UNFOLD SPREAD FLATTEN>
 <SYNTAX FOLD OBJECT = V-FOLD>
+<SYNTAX READ ALOUD OBJECT (FIND READBIT) (HELD CARRIED ON-GROUND IN-ROOM) = V-READ>
 <SYNTAX UNCLIP OBJECT = V-UNCLIP>
 <SYNTAX CLIP OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
 <SYNTAX CLIP OBJECT (HELD HAVE) TO OBJECT = V-PUT PRE-PUT>
@@ -27,7 +40,7 @@
         <PERFORM ,V?TAKE ,LEAF> <RTRUE>)
        (T <TELL "There's nothing clipped in there to take out." CR>)>>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
            <COND (<L? ,HINT-LEVEL 4>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
@@ -37,7 +50,7 @@
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
           (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-BOOK-HINT ()
@@ -47,57 +60,57 @@
         <SHOW-HINT 1
            "The lending hall keeps something for the market."
            "The cabinet has a little door."
-           "Open the cabinet to find tomorrow's page."
-           "OPEN CABINET.">)
+           "The little door has a handle and no keyhole."
+           "The gold light slips through the seam around the cabinet door.">)
        (<IN? ,LEAF ,CASE>
         <SHOW-HINT 2
            "The page is waiting."
            "It is inside the cabinet."
-           "Take the tomorrow leaf and carry it into the library."
-           "TAKE LEAF.">)
+           "The paper looks folded."
+           "The little page in the cabinet is the same color as the light outside it.">)
        (<IN? ,LEAF ,FRAME>
         <SHOW-HINT 8
            "The page is spread for the whole market."
            "The reading terrace faces the street."
-           "Read the page aloud from the reading frame."
-           "READ LEAF.">)
+           "The frame holds the page at just the right height for a speaker."
+           "A voice at the reading frame will carry to everyone below the terrace.">)
        (<AND <NOT ,WIDE-LOAN> <NOT ,RECEIPT-READ>>
         <SHOW-HINT 3
            "The tomorrow leaf is old and stiff."
            "The dry basin holds a record of what happened to this page."
-           "Read the old loan receipt to learn what went wrong."
-           "READ RECEIPT in the basin.">)
+           "Someone added a note in the margin of the old loan receipt."
+           "The receipt by the basin records who gets the sun on a day loaned to one person.">)
        (<NOT <HELD? ,LEAF>>
         <SHOW-HINT 4
            "You set the leaf down somewhere."
            "Retrace your steps through the library."
-           "Find the tomorrow leaf and pick it up."
-           "TAKE LEAF.">)
+           "Its light is brighter than anything around it."
+           "The library has no other supply of tomorrow’s daylight.">)
        (<AND <NOT ,WIDE-LOAN> <NOT ,BOARD-READ>>
         <SHOW-HINT 5
            "The folds are stubborn."
            "The folding room has something built for paper."
-           "Read the words on the folding board to understand its purpose."
-           "READ BOARD in the folding room.">)
+           "Tiny letters run along the rim of the folding board."
+           "The words carved into the board tell how the old folds can give way.">)
        (<NOT ,WIDE-LOAN>
         <SHOW-HINT 6
            "The page needs a flat, steady surface."
            "The folding board is built for exactly this."
-           "Lay the tomorrow leaf on the folding board to open its folds."
-           "PUT LEAF ON BOARD.">)
+           "The board is wider than the folded page. There is room for the corners to spread out."
+           "The folding board has space for all four corners of the leaf at once.">)
        (T
         <SHOW-HINT 7
            "The page is open and wide."
            "The reading terrace faces the market."
-           "Carry the wide page to the terrace and clip it into the reading frame."
-           "PUT LEAF IN FRAME on the reading terrace.">)>>
+           "The reading frame on the terrace has a clip at each end."
+           "The clips on the reading frame are exactly as far apart as the edges of the unfolded leaf.">)>>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T>
  <SETG HERE ,LENDING> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "You promised the baker you'd fetch tomorrow for the whole market. When you call for a librarian, nobody answers." CR CR>
+ <TELL "You promised the baker you'd fetch the tomorrow leaf from the library so the whole market could share its day. When you call for a librarian, nobody answers." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -105,7 +118,7 @@
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "The lending cabinet stands against the window. ">
         <COND (,ON-LOAN <TELL "Only today's stripe of sunlight falls on the boards.">)
-              (T <TELL "Today's sunlight falls beside a narrow gold stripe of tomorrow's.">)>
+              (T <TELL "A narrow stripe of gold light slips through the cabinet door and falls beside today's sunlight.">)>
         <TELL " An arch opens east into the folding room. The basin is north and Scribes' Step is west." CR>)>>
 <ROUTINE FOLDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
@@ -123,6 +136,12 @@
               (,ON-LOAN <TELL " The market's shadows have stopped lengthening.">)
               (T <TELL " Market shadows lengthen below.">)>
         <TELL " Stairs south descend to the folding room. The basin is west and Moon Turn east." CR>)>>
+
+<ROUTINE BT-CASE-HANDLE-F ()
+ <COND (<VERB? EXAMINE> <TELL "A small wooden handle is screwed to the cabinet door. There is no keyhole." CR>)
+       (<VERB? MOVE OPEN> <PERFORM ,V?OPEN ,CASE> <RTRUE>)
+       (<VERB? PUSH CLOSE> <PERFORM ,V?CLOSE ,CASE> <RTRUE>)
+       (<VERB? TAKE> <TELL "The handle is screwed to the door." CR>)>>
 
 <ROUTINE CASE-F ()
  <COND
@@ -167,7 +186,7 @@
 <ROUTINE STRIPES-F ()
  <COND (<VERB? EXAMINE>
         <COND (,ON-LOAN <TELL "Today's stripe of sunlight lies on the floor, ordinary and yellow. Next to it, where tomorrow's narrow golden stripe used to be, the boards look grey and cold." CR>)
-              (T <TELL "Today's sunlight lies on the floor in a wide yellow stripe. Beside it runs a narrow stripe of deeper gold, coming in through the very same window. That must be tomorrow, shining a little early." CR>)>)
+              (T <TELL "Today’s sunlight lies on the floor in a wide yellow stripe. Beside it a thin band of deeper gold shines through the seam of the cabinet door. That must be tomorrow, shining a little early." CR>)>)
        (<VERB? RUB>
         <COND (,ON-LOAN <TELL "You put your hand where tomorrow's stripe used to be. The floor is cold, like a seat nobody has sat in." CR>)
               (T <TELL "You hold your hand in the golden stripe. It's warmer than today's light, like a promise someone means to keep." CR>)>)
@@ -184,13 +203,13 @@
        (<VERB? EXAMINE READ>
         <COND (<NOT ,BOARD-READ> <SCORE-UPD 3>)>
         <SETG BOARD-READ T>
-        <TELL "The edges shine from years of elbows. Words are carved into the wood: LAY A LEAF ON THE BOARD, GOLD SIDE UP. TO SHARE YOUR DAY, OPEN THE OLD FOLDS. Nothing anywhere says you aren't allowed to.">
+        <TELL "The edges shine from years of elbows. A golden leaf is carved into the wood. The inscription reads, ONLY THE WEIGHT OF A WHOLE DAY CAN OPEN THE OLD FOLDS. Nothing anywhere says you aren't allowed to.">
         <COND (<HELD? ,LEAF> <TELL " You have the tomorrow leaf in your hand.">)>
         <CRLF>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BOARD> <EQUAL? ,PRSO ,LEAF>>
         <COND (,WIDE-LOAN <TELL "You've already opened every fold." CR>)
               (T <COND (<NOT ,BT-WIDE-SCORED> <SETG BT-WIDE-SCORED T> <SCORE-UPD 5>)> <SETG WIDE-LOAN T>
-                 <TELL "You lay the tomorrow leaf on the board, gold side up, and smooth the old folds open with your palm. Fold after fold lets go, and the little square opens out to the width of your arms. Your name is still there in its corner, with plenty of room alongside it now. You lift it back up carefully." CR>)>)
+                 <TELL "You lay the tomorrow leaf on the board, gold side up, and smooth the old folds open with your palm. Fold after fold lets go, and the little square opens out to the width of your arms. Your name is still there in its corner, with plenty of room alongside it now. You lift it back up carefully. From the stairs north you can see the terrace railing above the market." CR>)>)
        (<VERB? RUB>
         <TELL "The edges are worn smooth by a thousand hands, but the middle still feels rough and new. People have folded things here for years. Hardly anyone has unfolded anything." CR>)
        (<VERB? KNOCK>
@@ -205,7 +224,7 @@
  <COND (<VERB? EXAMINE READ>
         <COND (<NOT ,RECEIPT-READ> <SCORE-UPD 3>)>
         <SETG RECEIPT-READ T>
-        <TELL "It's an old library receipt, written in careful letters: SUN ON A PRIVATE LOAN IS SUN THE VILLAGE CAN'T USE. FOR EVERYONE, FIT AN UNFOLDED PAGE IN THE FRAME AND READ FROM THE FRAME. Underneath, in a different, scratchier hand, someone has added: I was here first." CR>)
+        <TELL "It's an old library receipt, written in careful letters: SUN ON A PRIVATE LOAN IS SUN THE VILLAGE CAN'T USE. A DAY BELONGS TO EVERYONE WHO HEARS ITS STORY FROM THE TERRACE. Underneath, in a different, scratchier hand, someone has added: I was here first." CR>)
        (<VERB? TAKE MOVE>
         <TELL "It's stuck fast. It has been pressed against the stone so long that it's almost part of the wall." CR>)
        (<VERB? RUB>
@@ -380,7 +399,7 @@ in the frame when she looks up, not what the player was carrying earlier."
        (<AND <VERB? TAKE> <IN? ,LEAF ,CASE>>
         <COND (<FSET? ,CASE ,OPENBIT>
                <MOVE ,LEAF ,WINNER> <COND (<NOT ,BT-LOAN-SCORED> <SETG BT-LOAN-SCORED T> <SCORE-UPD 6>)> <SETG ON-LOAN T>
-               <TELL "As you lift it out, the leaf records your name: it appears in the little box in gold. At the same moment the narrow stripe of tomorrow's sunlight on the floor goes out, so neatly that for a moment you think you blinked. Tomorrow is on loan now, to you, and only to you." CR>)>)
+               <TELL "As you lift it out, the leaf records your name: it appears in the little box in gold. At the same moment the narrow stripe of tomorrow's sunlight on the floor goes out, so neatly that for a moment you think you blinked. Tomorrow is on loan now, to you, and only to you. The box has room for only one name, but you can feel the rest of the folds under your thumb." CR>)>)
        (<VERB? EXAMINE>
         <COND (,WIDE-LOAN <TELL "The gold page is opened out now, as wide as your arms. Your name sits in one corner, and all the rest is blank, waiting." CR>)
               (T <TELL "A small page of gold paper, folded over and over into a tight little square. On the front is a single box, big enough for just one name." CR>)>)

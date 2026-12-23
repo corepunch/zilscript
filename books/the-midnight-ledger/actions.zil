@@ -9,14 +9,16 @@
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T> <SETG HERE ,VESTIBULE> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Lot 9 vanished from a sealed crate. The auction house blames Porter Ives. You've been called to find out who took it, when and how." CR CR>
+ <TELL "Lot 9 vanished from a sealed crate. The auction house blames Porter Ives. Venn wants proof. Her evidence panel has spaces for place, time and name." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <SYNTAX HINT = V-BOOK-HINT>
+<SYNONYM HINT HINTS HELP>
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 <SYNTAX TURN OBJECT = V-SPIN>
+<SYNTAX CHOOSE OBJECT (IN-ROOM) = V-CHOOSE-FINDING>
 ; The classic rules only know ATTACK WITH a weapon; a hearing has none, so
 ; a bare "attack ives" reaches the actor's own reply.
 <SYNTAX ATTACK OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) = V-ATTACK>
@@ -28,50 +30,54 @@
  <COND (<EQUAL? ,HERE ,CHAMBER> <PERFORM ,V?CLIMB-ON ,MTABLE> <RTRUE>)
        (T <TELL "There is nothing here to sit on or climb, and the hearing is waiting." CR>)>>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
           (T
            <SETG HINT-KEY .KEY>
            <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-BOOK-HINT ()
- <COND (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>>
+ <COND (<NOT ,SCALE-SEEN>
         <SHOW-HINT 1
-           "The crate lost weight at a specific time."
-           "The weigh room and records room each have a clock of sorts."
-           "Compare the scale strip in the weigh room with the midnight ledger in the records room."
-           "EXAMINE SCALE in the weigh room; READ LEDGER in the records room.">)
-       (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>>
+           "The sealed crate changed weight between two weighings."
+           "The weigh room is west of the hearing chamber."
+           "The scale’s paper strip records each weighing.">)
+       (<NOT ,LEDGER-READ>
+        <SHOW-HINT 6
+           "The eleven pounds went missing between two weighings."
+           "The records room is east of the chamber."
+           "The midnight ledger records the weigh-in times.">)
+       (<NOT ,SEAL-SEEN>
         <SHOW-HINT 2
-           "Something opened the crate without leaving a mark."
-           "The transit cage and its records explain how."
-           "Examine the seal and the key cabinet to learn how the crate could change undisturbed."
-           "EXAMINE SEAL and EXAMINE CABINET in the transit cage.">)
+           "A seal covers only the seam it crosses."
+           "The transit cage is north of the records room."
+           "The crate carries two different marks.">)
+       (<NOT ,CAB-SEEN>
+        <SHOW-HINT 7
+           "The assay hinge has its own bolt."
+           "The transit cage keys hang in the records room."
+           "Each key hangs by its own named tag.">)
        (<NOT ,REG-READ>
         <SHOW-HINT 3
            "The hearing needs a name and a time."
            "The public registry records who signed in and out."
-           "Read the shift register to see who left during the interval of the loss."
-           "READ REGISTER in the registry.">)
+           "Only a departure between the two weighings matters. The shift register gives the times.">)
        (<NOT ,CASE-READY>
         <SHOW-HINT 4
-           "The evidence panel has three columns."
+           "The evidence panel has three columns; the reverse faces the hearing."
            "Every column must be filled before you can present a finding."
-           "Turn the evidence panel when WHERE, WHEN and WHO are all established."
-           "TURN PANEL in the hearing chamber.">)
+           "The hinged panel can show the assembled finding to the whole hearing.">)
        (T
         <SHOW-HINT 5
            "The finding is yours to make."
            "Two tabs hang from the panel."
-           "Choose the tab whose name the evidence supports."
-           "TURN IVES TAB or TURN ORR TAB.">)>>
+           "Choose the tab whose name the evidence supports.">)>>
 
 <SYNTAX LISTEN = V-LEDGER-LISTEN>
 <SYNTAX SMELL = V-LEDGER-SMELL>
@@ -102,7 +108,9 @@
 
 <ROUTINE CHAMBER-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In the hearing chamber, Clerk Venn waits beside the evidence panel.">
- <COND (,CASE-READY <TELL " Tabs offer verdicts for Ives and Orr.">)>
+ <COND (,CASE-READY <TELL " Two tabs are ready for a finding against Ives or Orr.">)
+       (<AND ,SCALE-SEEN ,LEDGER-READ ,SEAL-SEEN ,CAB-SEEN ,REG-READ>
+        <TELL " Venn sets a record beside each column and rests her hand on the hinge.">)>
  <TELL " The weigh room is west and the records room east. The registry is north, the vestibule south." CR>)>>
 
 <ROUTINE CLOAKROOM-F (RARG)
@@ -151,7 +159,9 @@
 
 <ROUTINE MIVES-F ()
  <COND
-  (<AND <VERB? TELL> <EQUAL? ,PRSI ,MCOAT ,MPOCKETS>>
+   (<AND <VERB? TELL> <EQUAL? ,PRSO ,MIVES> <EQUAL? ,PRSI ,MLOT>>
+   <TELL "“I marked the lid before the crate went to the scale,” Ives says. “The mark was still there when they found it empty.”" CR>)
+ (<AND <VERB? TELL> <EQUAL? ,PRSI ,MCOAT ,MPOCKETS>>
    <TELL "“One piece of chalk for a whole shift.” Ives holds finger and thumb an inch apart. “If I'd taken the crate apart, don't you think I'd have had more than that in my pockets?”" CR>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,MRADIATOR>>
    <TELL "“It bangs all night,” Ives says. “The clock goes wrong, the pipes complain. Somehow only the porter ever gets written up.”" CR>)
@@ -164,7 +174,13 @@
 
 <ROUTINE MVENN-F ()
  <COND
-  (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL "“The finding goes on paper under your name, not mine,” Venn says. “Turn the tab that matches it.”" CR>)
+   (<AND <VERB? TELL> <EQUAL? ,PRSO ,MVENN> <EQUAL? ,PRSI ,MLEDGER>>
+   <TELL "“Two weighings in the ledger,” says Venn. “Make sure you know what Ives actually signed.”" CR>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSO ,MVENN> <EQUAL? ,PRSI ,MSCALE>>
+   <TELL "“Look at both readings on the scale strip,” says Venn. “The difference is what matters.”" CR>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSO ,MVENN> <EQUAL? ,PRSI ,MLOT>>
+   <TELL "“The astrolabe and its tray are missing,” Venn says. “Start with what the crate weighed before and after.”" CR>)
+ (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL "“The finding goes on paper under your name, not mine,” Venn says. “Turn the tab that matches it.”" CR>)
   (,SEAL-SEEN <TELL "“A borrowed seal can make one of us look guilty,” Venn says. “Work out who could actually reach the crate at the moment it changed weight.”" CR>)
   (T <TELL "Venn caps her pen. “The papers are all out for you,” she says. “Turn the panel when you can show where, when and who so plainly that a liar couldn't tell the same story with them.”" CR>)>)
   (<VERB? LISTEN> <TELL "Her pen scratches steadily. She is writing down everything anyone says, including you." CR>)
@@ -173,7 +189,9 @@
 
 <ROUTINE MORR-F ()
  <COND
-  (<AND <VERB? TELL> <EQUAL? ,PRSI ,MREG>>
+   (<AND <VERB? TELL> <EQUAL? ,PRSO ,MORR> <EQUAL? ,PRSI ,MLOT>>
+   <TELL "“A brass astrolabe,” says Orr. “Anyone at the viewing could tell you that.”" CR>)
+ (<AND <VERB? TELL> <EQUAL? ,PRSI ,MREG>>
    <COND (,REG-READ
           <TELL "Orr puts a finger just above his 11:55 signature. “This records when I left the room, not where I went.” He leaves a clean gap between his finger and the line for the missing key." CR>)
          (T <TELL "Orr turns the shift register to face you. “The entries are public. Read the times for yourself.”" CR>)>)
@@ -352,9 +370,13 @@
   (<VERB? CLOSE> <TELL "You hold the covers together for a moment. The wet pages begin to stick, so you leave the signatures open to the air." CR>)
   (<VERB? TAKE> <TELL "The register is chained to its desk, as public registers are." CR>)>>
 
+<ROUTINE V-CHOOSE-FINDING ()
+ <COND (<EQUAL? ,PRSO ,MIVES-TAB ,MORR-TAB> <PERFORM ,V?SPIN ,PRSO> <RTRUE>)
+       (T <TELL "Venn records a finding on one of the two evidence tabs." CR>)>>
+
 <ROUTINE MPANEL-F ()
  <COND
-  (<VERB? EXAMINE> <TELL "The panel is a hinged board with three columns, headed WHERE, WHEN and WHO. When all three can be filled in, turning it lays out a reconstruction of the theft for the whole room to see, before anyone signs a finding." CR>)
+  (<VERB? EXAMINE READ> <TELL "The panel is a hinged board with three columns, headed WHERE, WHEN and WHO. When all three can be filled in, turning it lays out a reconstruction of the theft for the whole room to see, before anyone signs a finding." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <TELL "The Ives tab and Orr tab already hang from it. The choice is still yours." CR>)
      (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "WHEN is blank. The crate lost weight, but you have no interval to show." CR>)
      (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WHERE is incomplete. Something opened the crate without disturbing the dispatch mark." CR>)
@@ -487,3 +509,20 @@
    <CHOICE "registry.smell" "Step close enough to catch Orr's scent" "smell assessor orr" ,CHOICE-INVESTIGATE 97>
    <CHOICE "registry.3" "Return to the hearing" "south" ,CHOICE-INVESTIGATE 97>)
  >>
+
+<SYNTAX SHOW OBJECT TO OBJECT (FIND ACTORBIT) = V-LEDGER-SHOW>
+<SYNONYM SHOW PRESENT>
+
+<ROUTINE V-LEDGER-SHOW ()
+ <COND (<NOT <FSET? ,PRSI ,ACTORBIT>>
+        <TELL "Whom do you want to show it to?" CR>)
+       (<NOT <ACCESSIBLE? ,PRSO>>
+        <TELL "That evidence isn’t within reach." CR>)
+       (<AND <EQUAL? ,PRSI ,MIVES> <EQUAL? ,PRSO ,MCOAT ,MPOCKETS>>
+        <TELL "“That chalk was for the dispatch mark,” Ives says. “Check the lid if you doubt it.”" CR>)
+       (<AND <EQUAL? ,PRSI ,MVENN> <EQUAL? ,PRSO ,MPAPERS ,MPANEL>>
+        <TELL "Venn runs a finger over the headings. “Where, when and who. Each needs its own evidence.”" CR>)
+       (<AND <EQUAL? ,PRSI ,MORR> <EQUAL? ,PRSO ,MREG>>
+        <TELL "Orr rests a finger beside his signatures. “Those are the times I left and came back. That’s all they say.”" CR>)
+       (T
+        <TELL "There’s no response to the evidence you point out." CR>)>>

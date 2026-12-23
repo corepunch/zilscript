@@ -21,7 +21,7 @@ assert(e.HERE == e.SN_RING and choices()["station.annex.ring.act"])
 local save = os.tmpname()
 local ok, failure = pcall(function()
   w:play({{"pull signal handle", expect = "Not your fingers, love"},
-    {"ask Nella about passengers", expect = "keeping a mitten against the glass"}})
+    {"ask Nella Vale about passengers", expect = "keeping a mitten against the glass"}})
   assert(choices()["station.annex.ring.act"])
   assert(e.SAVE(save))
   w:play({"north"})

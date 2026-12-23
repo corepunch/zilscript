@@ -7,7 +7,7 @@ local function repair(offer, recheck)
   local w = Walk.new(story)
   local e = w.env
   w:play({"west", "take puck", "east", "east", "put puck in cradle", "push stud", "take puck",
-    "west", "north", "east", "north", "east", "east", "sw",
+    "west", "north", "east", "north", {"listen", expect = "ventilation"}, "east", "east", "sw",
     {"climb on wagon", expect = "before the wheels can find the floor"},
     {"look under wagon", expect = "strip of blue twill"},
     {"feel twill", expect = "put your wrist under the drawbar"},
@@ -30,12 +30,14 @@ local function repair(offer, recheck)
     w:play({{"raise drawbar", expect = "single click"}, "take strip", "untie sling", "take sling",
       "ne", "west", "west", "north",
       {"look", expect = "counting the teeth on a receipt"},
+      {"ask Venn about twill", expect = "down by the bogies"},
       {"examine Venn", expect = "her cuff somebody has cross-stitched"},
       {"show twill to Venn", expect = "I can turn this sleeve down again"}})
     assert(e.HELDQ(e.SN_BOGIE_TWILL))
     if offer then
       w:play({{"give twill to Venn", expect = "I can leave the other sleeve alone now"},
         {"examine Venn", expect = "already more blue than grey"},
+        {"talk to Venn", expect = "thread just reaches"},
         "south", {"north", expect = "she stops and lets the fold go slack"}})
       assert(e.SAVE(file) and e.RESTORE(file))
       assert(e.INQ(e.SN_BOGIE_TWILL, e.SN_CLAIM_PORTER))

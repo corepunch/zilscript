@@ -12,7 +12,7 @@ local function play(ending, expected)
 		"westen", "norden",
 		{ "lies signalschild", expect = "Bremse" },
 		"oben",
-		{ "untersuche fenster", expect = "Scheibe" },
+		{ "untersuche die Scheiben", expect = "Scheibe" },
 		{ "drehe die signallinse", expect = "geschlossen" },
 		{ "öffne laden", expect = "Wind tritt" },
 		{ "drehe die signallinse", expect = "leeren Liegeplatz" },

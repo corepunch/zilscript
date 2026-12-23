@@ -41,6 +41,15 @@ local ok, failure = pcall(function()
 	assert(not horror.RESTORE(old_path))
 	assert(horror.HERE == horrorRoom and horror.SNAPSHOT_LAYOUT == horrorLayout)
 	assert(horror.SAVE(path) and horror.RESTORE(path))
+	-- The German grammar now has fewer actions and a different dictionary.
+	local de = Walk.new("books-de.last-broadcast.last-broadcast").env
+	local start, currentLayout = de.HERE, assert(de.SNAPSHOT_LAYOUT)
+	de.SNAPSHOT_LAYOUT = "last-broadcast:de-conversation-7"
+	assert(de.SAVE(old_path))
+	de.SNAPSHOT_LAYOUT = currentLayout
+	assert(not de.RESTORE(old_path))
+	assert(de.HERE == start and de.SNAPSHOT_LAYOUT == currentLayout)
+	assert(de.SAVE(path) and de.RESTORE(path))
 end)
 os.remove(path)
 os.remove(old_path)

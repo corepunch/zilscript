@@ -6,7 +6,7 @@ local story = "books.wondertown.wondertown"
 local route = {
 	-- Workshop: the oil can under the bench frees the loft ladder.
 	{ "examine enormous bench", expect = "tiny copper oil can" },
-	{ "take tiny can", expect = "Taken" },
+	{ "take tiny can", expect = "rusted hinge" },
 	{ "examine folding ladder", expect = "rusted solid" },
 	{ "lubricate rusty mechanism", expect = "loosens" },
 	{ "climb folding ladder", expect = "storage loft" },
@@ -60,11 +60,17 @@ local route = {
 	{ "examine winding diagram", expect = "surround the heart with companions" },
 	{ "down", expect = "keyhole waits" },
 	{ "finish rewind", expect = "Wind it first" },
-	{ "wind giant mechanism", expect = "PLACE TIN SOLDIER BESIDE HEART" },
+	{ "put workshop key in keyhole", expect = "waiting for a turn" },
+	{ "put music box on footprints", expect = "not yet wound" },
+	{ "wind giant mechanism", expect = "room beside the heart" },
+	{ "examine footprints", expect = "one of the toys Pip brought along" },
+	{ "wind heart", expect = "floor beside it" },
 	{ "finish rewind", expect = "needs a companion" },
 	"look",
 	{ "examine workshop key", expect = "one notch" },
-	{ "position music box", expect = "FINISH REWIND now and leave some toys asleep" },
+	{ "put music box on heart", expect = "circle of small footprints" },
+	{ "play music box", expect = "tiny crank" },
+	{ "put music box on footprints", expect = "FINISH REWIND now and leave some toys asleep" },
 }
 
 local walk = Walk.new(story, 97):play(route)

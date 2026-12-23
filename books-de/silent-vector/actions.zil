@@ -1,9 +1,18 @@
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX USE OBJECT ON OBJECT = V-APPLY-TOOL>
+<SYNTAX USE OBJECT WITH OBJECT = V-APPLY-TOOL>
+<SYNONYM USE BENUTZE BENUTZ VERWENDE>
 <ROUTINE V-APPLY-TOOL ()
  <COND (<EQUAL? ,PRSI ,PUMP> <PERFORM ,V?TURN ,PUMP ,PRSO>)
+       (<EQUAL? ,PRSO ,PUMP> <PERFORM ,V?TURN ,PUMP ,PRSI>)
+       (<OR <EQUAL? ,PRSO ,COMPARATOR> <EQUAL? ,PRSI ,COMPARATOR>> <V-COMPARE>)
        (T <TELL "Nenne die Handlung, die du mit dem Werkzeug ausführen möchtest." CR>)>>
 <SYNTAX RESET OBJECT = V-RESET-HABITAT>
+<SYNTAX SETZ ZURÜCK OBJECT = V-RESET-HABITAT>
+<SYNONYM SETZ SETZE>
+<SYNONYM ZURÜCK ZURUECK>
+<SYNONYM RESET ZURÜCKSETZEN ZURUECKSETZEN>
 <ROUTINE V-RESET-HABITAT ()
  <COND (<EQUAL? ,PRSO ,BREAKER> <PERFORM ,V?PUSH ,BREAKER> <RTRUE>)
        (T <TELL "Du suchst nach einer Möglichkeit zum Zurücksetzen, findest hier aber keine." CR>)>>
@@ -30,6 +39,18 @@
          "Zeuge der Kälte"
          "Der stille Vektor">>
 
+<ROUTINE SV-LAB-TOOL-F ()
+ <COND (<VERB? EXAMINE FIND TAKE>
+        <TELL "Hier liegt nur Werkzeug. Das Messgerät ist der Komparator im Labor nördlich der Krankenstation." CR>)>>
+
+<ROUTINE SV-ROOM-F ()
+	<COND (<AND <EQUAL? ,PRSO ,PSEUDO-OBJECT> <VERB? EXAMINE SEARCH>> <V-LOOK> <RTRUE>)>>
+
+<ROUTINE SV-RECEPTION-ROOM-F ()
+	<COND (<AND <EQUAL? ,PRSO ,PSEUDO-OBJECT> <VERB? OPEN CLOSE>>
+		<TELL "Der Empfangstresor ist der Raum, in dem du stehst. Der Signalempfänger hat ein Gehäuse." CR>)
+		(T <SV-ROOM-F>)>>
+
 <ROUTINE RECORDS-LOOK (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Schritte hallen im trockenen Archiv wider.">
@@ -46,7 +67,7 @@
 	<SETG WINNER ,ADVENTURER>
 	<SETG PLAYER ,WINNER>
 	<MOVE ,WINNER ,HERE>
-	<TELL "Auf der Besatzungsliste stehen vier Namen. Du bist für die Technik der Asterion verantwortlich und erinnerst dich daran, die Hand einer fünften Person gehalten zu haben. Deine Finger sind noch immer kalt." CR CR>
+	<TELL "Die Besatzungsliste der Asterion nennt vier Namen. Du erinnerst dich an die Hand einer fünften Person. Am Knotenpunkt hinter der versiegelten Tür kannst du nach den anderen sehen." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK>
 	<MAIN-LOOP>
@@ -70,14 +91,22 @@
 ;"Only verbs absent from the native substrate are registered here."
 <SYNTAX COMPARE OBJECT WITH OBJECT = V-COMPARE>
 <SYNTAX FIT OBJECT TO OBJECT = V-FIT>
+<SYNTAX FIT OBJECT AN OBJECT = V-FIT>
+<SYNTAX FIT OBJECT IN OBJECT = V-FIT>
+<SYNTAX CLOSE OBJECT AN OBJECT = V-FIT>
+<SYNTAX PUT OBJECT AN OBJECT = V-FIT>
+<SYNONYM CUT SCHNEIDE DURCHTRENNE DURCHTRENN>
 <SYNTAX SHOW OBJECT TO OBJECT = V-SHOW>
+<SYNTAX SHOW OBJECT AN OBJECT = V-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT = V-SHOW-TO>
+<ROUTINE V-SHOW-TO () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
 <SYNTAX PRESERVE OBJECT = V-PRESERVE>
 <SYNTAX ERASE OBJECT = V-ERASE>
 <SYNTAX HINT = V-HINT>
-<SYNONYM FIT BEFESTIGE>
+<SYNONYM FIT BEFESTIGE MONTIERE INSTALLIERE ANSCHLIESSEN>
 <SYNONYM PRESERVE BEWAHRE>
 <SYNONYM ERASE LÖSCHE LOESCHE>
-<SYNONYM HINT HILFE HINWEIS>
+<SYNONYM HINT HILFE HINWEIS TIPP TIPPS>
 
 <GLOBAL SV-ECHO <>>
 <GLOBAL SV-DISCHARGED <>>
@@ -147,6 +176,7 @@
 <ROUTINE CLINIC-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Die Krankenstation riecht nach Seife. Neben einer Untersuchungsliege liegt das Krankenjournal.">
+		<COND (<AND <IN? ,SHEARS ,CLINIC> <NOT <FSET? ,SHEARS ,TOUCHBIT>>> <TELL " Unter dem Rand der Liege blitzt etwas Weißes auf.">)>
 		<COND (<IN? ,MARA ,CLINIC>
 			<COND (,ISOLATED <TELL " Mara zählt ihren Puls am eigenen Handgelenk.">)
 				(T <TELL " Mara fragt, ob du etwas gegessen hast.">)>)
@@ -172,7 +202,7 @@
 		<COND (,ISOLATED <TELL " Sie hängt durchtrennt herab; die Bucht ist still.">)
 			(,TERMINATED <TELL " An der angebrachten Nullspule summt sie in einem tieferen Ton.">)
 			(T <TELL " Ihr dünner Ton vibriert in deinen Zähnen.">)>
-		<TELL " Der Versorgungsgang liegt im Westen und der Tresor im Norden." CR> <RTRUE>)>>
+		<TELL " Der Versorgungsgang liegt im Westen. Im Norden liegt der Empfangstresor mit dem Signalempfänger." CR> <RTRUE>)>>
 <ROUTINE RECEPTION-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Der Signalempfänger füllt den Empfangstresor fast vollständig aus.">
@@ -213,6 +243,8 @@
 
 <ROUTINE WRENCH-F ()
 	<COND
+		(<VERB? TAKE>
+		 <COND (<ITAKE> <TELL "Du nimmst den Drehmomentschlüssel. Sein Vierkant passt an die Kühlmittelpumpe." CR>)> <RTRUE>)
 		(<VERB? SHAKE LISTEN> <TELL "Ein trockenes Klicken. Der Schlüssel hat eine Feder und einen Anschlag; keinem von beiden ist wichtig, wer ihn hält." CR>)
 		(<VERB? RUB> <TELL "Du schließt die Hand um den Griff. Er passt genau. Einen Moment lang spürst du eine zweite, kleinere Hand auf deinen Knöcheln, dann nur noch deine eigene." CR>)
 		(<VERB? SMELL> <TELL "Maschinenöl und der schwach säuerliche Geruch alten Kühlmittels." CR>)
@@ -238,7 +270,8 @@
 	<COND (<VERB? RUB> <TELL "Die Laminierung ist dort zerkratzt, wo behandschuhte Finger bei Übungen immer wieder die Schritte nachgefahren sind." CR>)
 		(<VERB? LOOK-BEHIND TAKE> <TELL "Die Karte ist an die Isolierung genietet. Jemand wollte, dass sie genau dort bleibt." CR>)
 		(<VERB? EXAMINE READ>
-		<TELL "EMPFANGSTRENNUNG / KÜHLLAGERUNG. Stelle mit dem Drehmomentschlüssel die Kühlung wieder her. BEFESTIGE SPULE ZU LEITUNG, dann SCHNEIDE LEITUNG MIT SCHERE. Die Spule nimmt die Entladung auf; Keramikklingen leiten sie nicht in dein Nervensystem. Erst danach: ÖFFNE EMPFÄNGER. Vergleiche die physische Zeugenfolie im Labor, bevor du autobiografische Aussagen als Beweis annimmst. Bewahre ein geborgenes Plättchen im Kältearchiv auf. Eine mechanische Rettungsbake ist sicher; Funk ist es nicht." CR>)>>
+		<TELL "EMPFANGSTRENNUNG / KÜHLLAGERUNG. Die Pumpe hat einen Vierkantanschluss. Vor dem Öffnen des Empfängers muss die Leitung getrennt sein. Eine angeschlossene Nullspule fängt die Entladung auf. Nur die Keramikklingen isolieren deine Hände." CR
+		      "Für den Vergleich im Labor zählt die Zeugenfolie. Erinnerungen allein sind kein Beweis. Das Plättchen bleibt im Kältearchiv sicher. Die mechanische Bake funktioniert ohne Funk." CR>)>>
 <ROUTINE PORTRAIT-F ()
 	<COND (<VERB? RUB> <TELL "Deine Fingerspitze zerreißt einen Tropfen. Das Gesicht zerfällt in Perlen und sammelt sich wieder um die Lücke, die dein Finger hinterlassen hat." CR>)
 		(<VERB? LISTEN> <TELL "Das Feld, das es zusammenhält, surrt ganz leise. Du ertappst dich dabei, auf die Stimme des Kindes zu warten." CR>)
@@ -328,7 +361,7 @@
 			(,TERMINATED <TELL "Die Spule sitzt an der Leitung. Sie kann nun mit einer nicht leitenden Schere durchtrennt werden." CR>)
 			(T <TELL "Eine stromführende eingehende Leitung mit leerer Abschlussbuchse. Die Luft darum riecht nach Ozon. Das Werkzeug dafür darf nicht leitend sein." CR>)>)
 		(<VERB? FIT> <V-FIT>)
-		(<VERB? PUT PUT-ON> <TELL "Die Spule liegt neben der Leitung, ohne in die Abschlusskontakte einzurasten. Bloßes Ablegen schließt eine stromführende Leitung nicht ab." CR>)
+		(<VERB? PUT PUT-ON> <V-FIT>)
 		(<VERB? CLOSE OPEN> <TELL "Die Leitung hat einen freiliegenden Anschluss; sie ist keine Kiste mit Deckel." CR>)
 		(<VERB? CUT>
 		<COND (<NOT <EQUAL? ,PRSI ,SHEARS>> <TELL "Nur die Keramikschere verhindert einen leitenden Rückweg. Dieses Werkzeug ist ungeeignet." CR>)
@@ -343,7 +376,9 @@
 		(,TERMINATED <TELL "Die Spule sitzt bereits. Der Abschluss ist intakt." CR>)
 		(<NOT <AND <HELD? ,SPOOL> <ACCESSIBLE? ,SPOOL>>> <TELL "Nimm zuerst die Spule zur Hand." CR>)
 		(T <MOVE ,SPOOL ,BUS> <FSET ,SPOOL ,NDESCBIT> <SETG TERMINATED T> <SCORE-UPD 5>
-		<TELL "Die Spule rastet an der Leitung ein. Ihr Ton wird tiefer. Die gespeicherte Energie kann nun abfließen, wenn du die Leitung mit der Keramikschere durchtrennst." CR>)>>
+		<TELL "Die Spule rastet an der Leitung ein. Ihr Ton wird tiefer. Die Ladung kann jetzt abfließen. Für den Schnitt durch die Leitung brauchst du die Keramikschere.">
+		<COND (<IN? ,SHEARS ,CLINIC> <TELL " Die Krankenstation bewahrt das Keramikwerkzeug auf.">)>
+		<CRLF>)>>
 <ROUTINE RECEIVER-F ()
 	<COND
 		(<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,RECEIVER>>
@@ -410,7 +445,7 @@
 			(<EQUAL? ,PRSI ,TOPIC-DAUGHTER>
 				<COND (,PROOF <TELL "„Senn verlor Lena vor unserem Start“, sagt Mara. „Das wusste ich, als ich ihren Namen in mein Krankenjournal schrieb. Ich musste meine eigene Handschrift dreimal lesen.“" CR>)
 					(T <TELL "„Frag Senn, wenn er es ertragen kann. Ich kann dir sagen, dass sie an Bord dieser Station nie körperlich untersucht wurde.“" CR>)>)
-			(<EQUAL? ,PRSI ,TOPIC-CREW>
+			(<EQUAL? ,PRSI ,TOPIC-CREW ,STRIP>
 				<COND (,EVAC <TELL "„Vier lebende Passagiere“, sagt Mara. „Ich werde sie an ihrem Puls zählen, bis wir das Rettungsschiff erreichen.“" CR>)
 					(,CONSENT <TELL "„Ivo hat zugestimmt, nachdem er die Folie gelesen hatte“, sagt Mara. „Ich habe ihn gehört. Bewahre die Zustimmung bei der Referenz auf; niemand von uns sollte sie zweimal geben müssen.“" CR>)
 					(,PROOF <TELL "„Vier Körper“, sagt Mara. „Zeig Ivo die Folie. Er verdient es, anhand von Beweisen zu entscheiden.“" CR>)
@@ -455,7 +490,7 @@
 			(<EQUAL? ,PRSI ,TOPIC-SIGNAL>
 				<COND (,ISOLATED <TELL "„Das Relais hat unser eigenes Rettungskompressionsexperiment zurückgesandt“, sagt Senn. „Sein Erfolgskriterium war fortgesetztes Dekodieren. Ein sterbender Mensch bringt dich dazu weiter zuzuhören. Wir haben darauf optimiert, ohne zu fragen, wie es sich auf dieser Seite anfühlt.“ Er blickt zum Kältekern. „Eine Untersuchung wird die einzige Probe abspielen wollen. Bewahrung bedeutet, dort zu bleiben, wenn sie fragen, und Nein zu sagen. Auch zu Menschen, die glauben zu helfen.“" CR>)
 					(T <TELL "„Wir schickten ein schmalbandiges Rettungsmodell durch das äußere Relais“, sagt Senn. „Es sollte beschädigte Nachrichten aus dem vorhandenen Wissen einer zuhörenden Person rekonstruieren. Die Rücksendung war vollständiger als die Übertragung.“" CR>)>)
-			(<EQUAL? ,PRSI ,TOPIC-CREW>
+			(<EQUAL? ,PRSI ,TOPIC-CREW ,STRIP>
 				<COND (,PROOF <TELL "„Vier Körper“, sagt Senn. „Ich bestreite die Spur nicht. Ich gehe mit euch, welche Entscheidung du auch festhältst.“" CR>)
 					(T <TELL "„Ich erinnere mich an sie in diesem Raum“, sagt Senn. „Es gibt keine fünfte Wärmelast.“ Seine offenen Hände bewegen sich nicht." CR>)>)
 			(T <TELL "Senn blickt an der Ausrüstung vorbei. „Frag mich nach dem Signal oder nach Lena. Ich weiß, was schwerer ist.“" CR>)>)>>
@@ -519,14 +554,23 @@
 	<COND
 		(<VERB? SPIN> <TELL "Die Tasten lassen sich nicht drehen. Du lässt beide unberührt; nur eine bewusste Wahl legt das Schicksal der Probe fest." CR>)
 		(<VERB? EXAMINE READ>
-		<TELL "Zwei endgültige Entscheidungen. BEWAHRE verschließt die Probe in einer abgeschirmten, stromlosen Kapsel und evakuiert die lebende Besatzung unter einem Wiedergabeverbot. LÖSCHE entmagnetisiert die Probe, entfernt die aktive Dekodierkette der Station und evakuiert die Besatzung ohne sie. Wenn du sie bewahrst, verpflichtest du dich zu ihrer sicheren Verwahrung: Rettungskräfte und Forschende werden ihr einziges Exemplar abspielen wollen, und du wirst dich weiter weigern müssen. Eine Löschung vernichtet die Probe und die Möglichkeit zu erforschen, was aus ihr geworden ist. Beide Wege hinterlassen eine physische Warnung. Keiner löscht deine implantierten Erinnerungen." CR CR "Vor der Entscheidung: unabhängiger Vergleich, Prüfung des Herkunftsvermerks auf dem Plättchen, Ivos Einverständnis, Abschirmung des Empfangs, Kühlung, das Plättchen selbst im Archiv und die scharfgeschaltete Rettungsbake. Die Vorbereitungen lassen sich noch ändern. Gib BEWAHRE KONSOLE oder LÖSCHE KONSOLE ein, um dich festzulegen und die Geschichte zu beenden." CR>)
+		<TELL "Zwei versenkte Tasten. BEWAHREN verschließt die Probe in einer abgeschirmten, stromlosen Kapsel und evakuiert die lebende Besatzung unter einem Wiedergabeverbot. LÖSCHEN entmagnetisiert die Probe, entfernt die aktive Dekodierkette der Station und evakuiert die Besatzung ohne sie. Wenn du sie bewahrst, verpflichtest du dich zu ihrer sicheren Verwahrung: Rettungskräfte und Forschende werden ihr einziges Exemplar abspielen wollen, und du wirst dich weiter weigern müssen. Eine Löschung vernichtet die Probe und die Möglichkeit zu erforschen, was aus ihr geworden ist. Beide Wege hinterlassen eine physische Warnung. Keiner löscht deine implantierten Erinnerungen." CR CR "Vor der Entscheidung: unabhängiger Vergleich, Prüfung des Herkunftsvermerks auf dem Plättchen, Ivos Einverständnis, Abschirmung des Empfangs, Kühlung, das Plättchen selbst im Archiv und die scharfgeschaltete Rettungsbake. Die Vorbereitungen lassen sich noch ändern. Die linke Taste trägt die Aufschrift BEWAHREN, die rechte LÖSCHEN." CR>)
 		(<VERB? PRESERVE> <V-PRESERVE> <RTRUE>)
 		(<VERB? ERASE> <V-ERASE> <RTRUE>)
 		(<VERB? RUB> <TELL "Die beiden Tasten sind kalt und geriffelt, BEWAHREN links, LÖSCHEN rechts. Sie liegen weit genug auseinander, dass niemand beide versehentlich drücken kann." CR>)
 		(<VERB? LISTEN> <TELL "Ein leises elektrisches Surren, gleichmäßig und geduldig. Es wird warten, solange du brauchst." CR>)
-		(<VERB? PUSH TURN> <TELL "Diese Entscheidungen sind absichtlich getrennt. Wähle BEWAHRE KONSOLE oder LÖSCHE KONSOLE, nachdem du die Konsole gelesen hast." CR>)>>
+		(<VERB? PUSH TURN> <TELL "Die Konsole hat zwei getrennte Tasten, damit niemand versehentlich über das Schicksal der Probe entscheidet." CR>)>>
+<ROUTINE DECISION-KEY-F ()
+	<COND (<VERB? PUSH>
+	       <COND (<EQUAL? ,PRSO ,DECISION-PRESERVE-KEY> <PERFORM ,V?PRESERVE ,CONSOLE>)
+	             (T <PERFORM ,V?ERASE ,CONSOLE>)>
+	       <RTRUE>)
+	      (<VERB? EXAMINE READ> <PERFORM ,V?EXAMINE ,CONSOLE> <RTRUE>)
+	      (<VERB? TAKE> <TELL "Beide Tasten sitzen fest in der Konsole." CR>)>>
 <ROUTINE READY-TO-END ()
-	<COND (<NOT <AND <EQUAL? ,HERE ,CORE> <EQUAL? ,PRSO ,CONSOLE>>>
+	<COND (<AND <EQUAL? ,HERE ,CORE> <EQUAL? ,PRSO ,WAFER>>
+        <TELL "Am Plättchen selbst sitzt kein Schalter. In die Konsole sind zwei Tasten eingelassen. Links steht BEWAHREN, rechts LÖSCHEN." CR> <RFALSE>)
+        (<NOT <AND <EQUAL? ,HERE ,CORE> <EQUAL? ,PRSO ,CONSOLE>>>
 		<TELL "Nur die Entscheidungskonsole im Kältekern kann diesen Vorgang endgültig auslösen." CR> <RFALSE>)
 		(<NOT ,PROOF> <TELL "Es wurde keine Entscheidung getroffen. Vergleiche zuerst die Folie im Labor." CR> <RFALSE>)
 		(<NOT ,ORIGIN> <TELL "Es wurde keine Entscheidung getroffen. Untersuche zuerst den eingravierten Index des geborgenen Plättchens." CR> <RFALSE>)
@@ -550,17 +594,18 @@
 		<TELL "Du entscheidest dich für die Löschung." CR CR "Die Speicherbereiche zerfallen in einem kalibrierten Feld. Nichts schreit; das Archiv hat keinen Dekoder. Trotzdem wartest du den ganzen Vorgang ab. Die optische Folie zählt weiterhin vier. Im Massenregister stehen weiterhin vier Namen. Keines dieser Beweisstücke wird dadurch zu einer Absolution." CR CR "Es bleibt keine Probe, mit der ein anderes Team rekonstruieren könnte, was daraus geworden ist. Deine Warnung benennt das zurückgekehrte Rettungsexperiment, die erfundene Dekompression und die Trainingsaufzeichnung von Senns Tochter. Sie enthält kein abspielbares Beispiel. Am Treffpunkt zählt Mara vier Pulsschläge. Ivo bittet dich, dich neben ihn zu setzen, weil er sich erinnert, Lena darum gebeten zu haben." CR CR "Senn wird sich der Untersuchung lebend stellen. Ihr alle werdet Aussagen machen, auch dort, wo sie einander widersprechen. In dieser Nacht träumst du, eine Hand zu halten, erwachst mit zwei leeren Händen und lässt Mara eine davon nehmen. Es ist nicht die Hand, an die du dich erinnerst. Sie ist warm." CR CR "ENDE: VIER PULSSCHLÄGE" CR>
 		<FINISH>)>>
 <ROUTINE DIRECT-HINT ()
-	<COND (<NOT ,POWER> <TELL "Der Schutzschalter der Wohnsektion hat ausgelöst. Untersuche ihn und gib dann DRÜCKE SCHALTER ein." CR>)
-		(<NOT ,COOLING> <TELL "In der Werkzeugwerkstatt liegt ein kalibrierter Schlüssel. DREHE PUMPE MIT SCHLÜSSEL setzt den Vierkantanschluss fest; der Versorgungsgang liegt unter dem Knotenpunkt." CR>)
-		(<NOT ,PROOF> <TELL "Öffne den Rekorder im physischen Archiv und nimm den Zeugenstreifen. Gib im Labor VERGLEICHE KOMPARATOR MIT STREIFEN ein." CR>)
-		(<NOT ,CONSENT> <TELL "Zeig Ivo in der Messe den gemessenen Zeugenstreifen: ZEIGE STREIFEN ZU IVO." CR>)
-		(<NOT ,TERMINATED> <TELL "Nimm die Nullspule aus der Werkzeugwerkstatt. Gib am Empfangsrelais BEFESTIGE LEITUNG ZU SPULE ein." CR>)
-		(<NOT ,ISOLATED> <TELL "Auf der Krankenstation liegt eine Keramikschere. Gib an der abgeschlossenen Leitung SCHNEIDE LEITUNG MIT SCHERE ein." CR>)
-		(<IN? ,WAFER ,RECEIVER> <TELL "Öffne den isolierten Empfänger und nimm das Plättchen: ÖFFNE EMPFÄNGER, dann NIMM PLÄTTCHEN." CR>)
-		(<NOT ,ORIGIN> <TELL "Untersuche das Speicherplättchen: UNTERSUCHE PLÄTTCHEN. Sein eingravierter Sicherheitsindex lässt sich lesen, ohne es abzuspielen." CR>)
-		(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "Bring das Plättchen in den Kältekern nördlich der Quarantäne. Gib STECKE PLÄTTCHEN IN ARCHIV ein: " D ,COLD-ARCHIVE ,PERIOD>)
-		(<NOT ,EVAC> <TELL "Drücke die Rettungsbake in der Kuppel über dem Knotenpunkt: DRÜCKE BAKE. Kehre dann zum Kältekern zurück." CR>)
-		(T <TELL "Untersuche die Konsole im Kältekern. BEWAHRE KONSOLE oder LÖSCHE KONSOLE ist die ausdrückliche endgültige Entscheidung." CR>)>>
+	<COND
+		(<NOT ,POWER> <TELL "Die Druckanzeige am Schutzschalter zeigt genug Reserven. Seine breite Fläche ist die mechanische Rückstelltaste." CR>)
+		(<NOT ,COOLING> <TELL "Die Pumpe steht im Kühlmittelschacht, westlich vom Versorgungsgang unter der Wohnsektion. Der Vierkant am Drehmomentschlüssel aus der Werkstatt passt auf ihren Anschluss." CR>)
+		(<NOT ,PROOF> <TELL "Der Rekorder im Archiv enthält eine Zeugenfolie. Der optische Komparator kann ihre Spur sichtbar machen. Er steht im Labor, nördlich der Krankenstation." CR>)
+		(<NOT ,CONSENT> <TELL "Ivo zählt in der Messe die Namen. Mit dem gemessenen Zeugenstreifen kann er die Zählung selbst prüfen." CR>)
+		(<NOT ,TERMINATED> <TELL "Die Nullspule aus der Werkstatt ist so abgestimmt, dass sie die Ladung der eingehenden Leitung am Relais aufnimmt." CR>)
+		(<NOT ,ISOLATED> <TELL "Die Leitung ist abgeschlossen. Die Keramikklingen aus der Krankenstation können sie trennen, ohne die Restladung weiterzuleiten." CR>)
+		(<IN? ,WAFER ,RECEIVER> <TELL "Am Empfänger ist die Verriegelung frei. Das Plättchen darin trägt die empfangene Aufzeichnung." CR>)
+		(<NOT ,ORIGIN> <TELL "Der Sicherheitsindex am Rand des Plättchens ist eingraviert. Du brauchst kein Abspielgerät, um ihn zu lesen." CR>)
+		(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "Nördlich der Quarantäne liegt der Kältekern. Das Kältearchiv dort kann das Plättchen ohne Wiedergabe aufnehmen." CR>)
+		(<NOT ,EVAC> <TELL "Die Bake in der Startkuppel über der Wohnsektion klappt einen Reflektor aus. Damit findet die Rettung euch, ohne Funk abzuhören." CR>)
+		(T <TELL "Die Konsole im Kältekern hält beide Möglichkeiten bereit. Ihre Beschreibung erklärt, was von der Aufzeichnung jeweils übrig bleibt." CR>)>>
 <ROUTINE GALLEY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Über einem festgeschraubten Tisch dreht sich ein Porträt aus Wassertropfen.">
@@ -577,7 +622,7 @@
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "Die Schlafkoje bewahrt noch die Wärme deines Rückens.">
 		<COND (,POWER <TELL " Der Schutzschalter ist still. Die druckausgeglichene Tür im Norden steht offen.">)
-			(T <TELL " Ein trockenes Klicken kommt vom Schutzschalter. Die druckausgeglichene Tür im Norden ist versiegelt.">)>
+			(T <TELL " Ein trockenes Klicken kommt vom Schutzschalter der Drucktür im Norden. Die Tür ist versiegelt.">)>
 		<CRLF> <RTRUE>)>>
 <ROUTINE FRAME-F ()
 	<COND
@@ -605,7 +650,10 @@
 			(T <TELL " Die runde Aussparung ist leer.">)>
 		<CRLF> <RTRUE>)>>
 <ROUTINE EXAM-AREA-F ()
-	<COND (<VERB? RUB> <TELL "Das Papierlaken auf dem Bett ist glatt und knitterfrei. Seit es gewechselt wurde, hat hier niemand gelegen." CR>)
+	<COND (<VERB? LOOK-UNDER>
+		<COND (<AND <IN? ,SHEARS ,CLINIC> <NOT <FSET? ,SHEARS ,TOUCHBIT>>> <TELL "Unter dem Rand der Liege glänzt eine Keramikschere." CR>)
+			(T <TELL "Unter der Liege liegt nur Staub." CR>)>)
+		(<VERB? RUB> <TELL "Das Papierlaken auf dem Bett ist glatt und knitterfrei. Seit es gewechselt wurde, hat hier niemand gelegen." CR>)
 		(<VERB? CLIMB-ON> <TELL "Du setzt dich einen Moment auf die Bettkante. Mara blickt herüber, als wolle sie deinen Puls messen, tut es aber nicht." CR>)
 		(<VERB? EXAMINE SEARCH SMELL> <TELL "Die Untersuchungsliege wurde mit gewöhnlicher unparfümierter Seife gereinigt. Du erinnerst dich an eine fünfte Person hier, aber im Journal gibt es keinen fünften Eintrag.">
 		<COND (<AND <IN? ,SHEARS ,CLINIC> <NOT <FSET? ,SHEARS ,TOUCHBIT>>> <TELL " Eine Keramikschere liegt für sterile Arbeiten bereit.">)>
@@ -631,19 +679,19 @@
 		(<NOT ,EVAC> <SET STAGE 9>)
 		(T <SET STAGE 10>)>
 	<COND (<NOT <EQUAL? .STAGE ,HINT-STAGE>> <SETG HINT-STAGE .STAGE> <SETG HINT-LEVEL 0>)>
-	<SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>
-	<COND (<G? ,HINT-LEVEL 2> <DIRECT-HINT>)
+	<COND (<L? ,HINT-LEVEL 2> <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>
+	<COND (<EQUAL? ,HINT-LEVEL 2> <DIRECT-HINT>)
 		(<EQUAL? ,HINT-LEVEL 1>
 			<COND (<EQUAL? .STAGE 0> <TELL "Ein ausgelöster Schutzschalter bedeutet nicht unbedingt ein defektes Bauteil." CR>)
 				(<EQUAL? .STAGE 1> <TELL "Der Kühlungsausfall klingt mechanisch, nicht elektrisch." CR>)
 				(<EQUAL? .STAGE 2> <TELL "Finde eine Aufzeichnung, die nicht von der Erinnerung eines Menschen abhängt." CR>)
 				(<EQUAL? .STAGE 3> <TELL "Ivo braucht einen Grund, den er überprüfen kann, keine Aufforderung, seine Gefühle abzustellen." CR>)
-				(<EQUAL? .STAGE 4 5> <TELL "Ein Schnitt verändert den Weg gespeicherter Energie. Gib ihr zuerst ein sicheres Ziel." CR>)
+				(<EQUAL? .STAGE 4> <TELL "Ein Schnitt verändert den Weg gespeicherter Energie. Gib ihr zuerst ein sicheres Ziel." CR>)
+				(<EQUAL? .STAGE 5> <TELL "Die Spule nimmt die Restladung auf. Eine Klinge aus Metall könnte sie trotzdem weiterleiten." CR>)
 				(<EQUAL? .STAGE 6 7> <TELL "Der physische Inhalt des Empfängers lässt sich untersuchen, ohne ihn abzuspielen." CR>)
 				(<EQUAL? .STAGE 8> <TELL "Sichere Verwahrung bedeutet, die physische Probe zu erhalten, ohne ihr jemanden zum Zuhören zu geben." CR>)
 				(<EQUAL? .STAGE 9> <TELL "Ein Rettungssignal muss keine Nachricht sein." CR>)
-				(T <TELL "Es gibt keinen weiteren mechanischen Trick. Die Konsole im Kältekern wartet auf eine Entscheidung, die nur du treffen kannst." CR>)>)
-		(T <TELL "Sieh dir die Protokollkarte, den betreffenden Anschluss oder die Entscheidungskonsole an. Ihre Beschreibungen nennen die nötige physische Handlung. Gib noch einmal HINWEIS ein, um einen genauen Befehl zu erhalten." CR>)>>
+				(T <TELL "Es gibt keinen weiteren mechanischen Trick. Die Konsole im Kältekern wartet auf eine Entscheidung, die nur du treffen kannst." CR>)>)>>
 
 <ROUTINE SENN-CONFESSION ()
 	<COND (,SENN-DISCLOSED <TELL "Senn schließt die Hände. „Die Jahre zwischen neun und einunddreißig kamen von uns. Ich kann dir nicht sagen, welche Einzelheiten ich beigesteuert habe. Ich kann dir sagen, wer das Modell weiterlaufen ließ.“" CR>)

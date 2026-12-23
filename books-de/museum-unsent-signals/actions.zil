@@ -1,22 +1,26 @@
 ;"Story actions."
 
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
 <SYNTAX TILT OBJECT = V-TILT-LENS>
-<SYNONYM TILT ADJUST ANGLE KIPPE KIPP>
+<SYNONYM TILT ADJUST ANGLE KIPPE KIPP NEIGE NEIG>
+<SYNTAX TILT OBJECT TO OBJECT = V-TILT-TOWARD>
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX SIT ON OBJECT = V-MUSEUM-SIT>
 <SYNTAX PRESS OBJECT = V-PUSH>
 <SYNTAX PLAY OBJECT = V-MUSEUM-PLAY>
+<SYNTAX PLAY AB OBJECT = V-MUSEUM-PLAY>
+<SYNONYM PLAY SPIELE SPIEL>
 <SYNTAX SHOW OBJECT (HELD HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
-<SYNTAX SHOW OBJECT (FIND ACTORBIT) OBJECT (HELD HAVE) = V-MS-ZEIGEN>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HELD HAVE) = V-MS-ZEIGEN>
 <ROUTINE V-MS-ZEIGEN () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
 <SYNTAX LISTEN = V-MUSEUM-LISTEN>
 <SYNTAX HINT = V-HINTS>
-<SYNONYM HINT HINTS HELP TIPP HILFE>
+<SYNONYM HINT HINTS HELP TIPP HILFE HINWEIS>
 
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
            <COND (<L? ,HINT-LEVEL 4>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
@@ -26,34 +30,39 @@
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
           (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
- <COND (<NOT ,LENS-READ>
+ <COND (<AND <NOT ,MS-RETURN-DONE> <HERE? MS-REGISTER-LANDING MS-LEAD-LOCKER MS-CIRCUIT-BAY MS-TONE-FOLD>>
+        <COND (,MS-RETURN-LOOP <TELL "Der Prüfkontakt steht hoch. Im Tonfalz südlich des Kabelschranks wartet die Prüfglocke auf einen Schlag." CR>)
+              (<HELD? ,MS-PRACTICE-LEAD> <TELL "In der Kreisbucht östlich des Kabelschranks liegt die Rücklaufbuchse. Sie hat dieselbe Rundung wie ein Ende des Prüfkabels." CR>)
+              (<IN? ,MS-PRACTICE-LEAD ,MS-LEAD-LOCKER> <TELL "Am Prüfkreis lässt sich eine Antwort erproben, ohne etwas zu senden. Das Prüfkabel liegt im Kabelschrank südlich des Registervorplatzes. Nach unten geht es zum Empfang." CR>)
+              (T <TELL "Der Prüfkreis braucht das lose Prüfkabel. Die Signalkabine unten beim Empfang funktioniert auch ohne den Test." CR>)>)
+       (<NOT ,LENS-READ>
         <SHOW-HINT 1
          "Bei der unzustellbaren Post fällt etwas nur in einem bestimmten Winkel ins Licht."
-         "Die Prüflupe stand noch nie schräg zum Deckenlicht."
-         "Kipp die Prüflupe aus Messing und lies, was ins Glas geritzt ist."
-         "KIPPE PRÜFLUPE">)
+         "Zwischen den Vitrinen östlich vom Empfang steht eine Prüflupe. Ihr Gelenk lässt sie schräg zum Deckenlicht stehen."
+         "Die Spuren sind im Glas. Wenn das Licht gerade hindurchfällt, verschwinden sie."
+         "Die Messingfassung der Prüflupe gibt nach. Im schrägen Licht heben sich die Ritzungen vom Glas ab.">)
        (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
         <SHOW-HINT 2
          "Die Holzspule hat eine private Adresse. Hör sie dir an."
          "In der Signalkabine kannst du die Spule in der Abspielmulde hören."
-         "Leg die Spule zuerst in die Mulde."
-         "STECKE HOLZSPULE IN ABSPIELMULDE">)
+         "Durch die Mitte der Spule führt ein kleines Loch."
+         "Der Stift in der Abspielmulde passt genau durch das Loch in der Holzspule.">)
        (<NOT ,SIGNAL-HEARD>
         <SHOW-HINT 3
          "Auf dem Band wartet eine Stimme."
          "Die Abhörtaste neben der Mulde steuert die Wiedergabe."
-         "Drück die Abhörtaste, um die Aufnahme zu hören."
-         "DRÜCKE ABHÖRTASTE">)
+         "Nur eine Taste leuchtet. Die beiden Sendetasten sind noch dunkel."
+         "Die beleuchtete Abhörtaste spielt die Aufnahme in der Kabine ab. Die beiden Sendetasten bleiben bis dahin dunkel.">)
        (<ROUTE-ARMED?>
         <SHOW-HINT 4
          "Zwei Sendetasten leuchten. Bei beiden bleibt die Stimme in der Kabine."
          "Die Antworttaste sendet eine Nachricht an eine Person. Die Gedenktaste teilt die Stille mit dem Saal."
-         "Wähle die Taste, die ihrer Absicht am ehesten entspricht."
-         "DRÜCKE ANTWORTTASTE oder DRÜCKE GEDENKTASTE">)
+         "Sie hat eine private Anschrift hinterlassen. Für wen war die Nachricht bestimmt?"
+         "Die Antworttaste sendet eine Antwort an das private Register. Die Gedenktaste wahrt die Stille im Saal.">)
        (T <TELL "Für heute hat dir das Museum alles erzählt, was es erzählen kann." CR>)>>
 
 <GLOBAL LENS-READ <>>
@@ -144,12 +153,12 @@
 <ROUTINE RETURN-LENS-F ()
  <COND (<VERB? EXAMINE LOOK-INSIDE>
   <COND (,LENS-READ <TELL "Die zum Licht geneigte Lupe zeigt die eingeritzte Anweisung deutlich: Drei Kerben am Holzrand einer Spule bedeuten NUR ZURÜCKSENDEN. Keine öffentliche Weiterleitung." CR>)
-        (T <TELL "Wenn du gerade durch die Lupe schaust, erscheint die Karte der leeren Vitrine groß und deutlich. Bei der Spule steht nur LEER. Die Lupe hängt lose in ihrer Messingfassung. Du könntest sie zum Licht kippen." CR>)>)
+        (T <TELL "Wenn du gerade durch die Lupe schaust, erscheint die Karte der leeren Vitrine groß und deutlich. Bei der Spule steht nur LEER. Die Messingfassung sitzt auf einem beweglichen Gelenk. Auf der Glaskante liegen matte Kratzer im Schatten der Deckenleuchte." CR>)>)
        (<AND <VERB? TILT-LENS MOVE PUSH PULL SPIN> ,LENS-READ>
   <TELL "Die Lupe ist schon zum Licht geneigt. Die eingeritzte Anweisung leuchtet deutlich: Drei Kerben am Holzrand bedeuten NUR ZURÜCKSENDEN." CR>)
        (<VERB? TILT-LENS MOVE PUSH PULL SPIN>
         <SETG LENS-READ T> <SCORE-UPD 3>
-        <TELL "Du kippst die Lupe zur Deckenleuchte. Vorher unsichtbare Kratzer im Glas fangen das Licht ein. Eine alte Anweisung der Relaiswarte: Drei Kerben am Holzrand bedeuten NUR ZURÜCKSENDEN. Keine öffentliche Weiterleitung. Jemand hat Rand unterstrichen." CR>)
+        <TELL "Du kippst die Lupe zur Deckenleuchte. Vorher unsichtbare Kratzer im Glas fangen das Licht ein. Eine alte Anweisung der Relaiswarte: Drei Kerben am Holzrand bedeuten NUR ZURÜCKSENDEN. Keine öffentliche Weiterleitung. Jemand hat das Wort »Holzrand« unterstrichen." CR>)
        (<VERB? RUB>
   <TELL "Das Glas ist kühl und makellos. Eine Seite der Messingfassung ist blank gerieben. Dort haben schon viele Hände die Lupe gekippt." CR>)
        (<VERB? KNOCK>
@@ -167,6 +176,8 @@
                <SETG SIGNAL-HEARD <>>
                <TELL "Du hebst die Spule heraus. Das Band hält an, die Zielanzeige erlischt und beide Sendetasten werden dunkel." CR>)>
         <RTRUE>)
+       (<AND <VERB? TAKE> <NOT <FSET? ,MESSAGE-SPOOL ,TOUCHBIT>> <NOT <HELD? ,MESSAGE-SPOOL>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "Du nimmst die Holzspule. Dein Daumen streift drei gleichmäßige Kerben am Rand. Durch das Loch in der Mitte passt ein schmaler Stift." CR>)> <RTRUE>)
        (<AND <VERB? MUSEUM-PLAY> <EQUAL? ,PRSO ,MESSAGE-SPOOL>>
         <COND (<IN? ,MESSAGE-SPOOL ,READING-BASIN>
                <PERFORM ,V?PUSH ,AUDITION-STUD>)
@@ -293,7 +304,12 @@
 
 <ROUTINE ROUTING-READY ()
  <COND (<ROUTE-ARMED?> <RTRUE>)
-       (T <TELL "Die Tasten bleiben dunkel. Im Register ist noch kein Ziel für das Signal eingetragen." CR> <RFALSE>)>>
+       (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
+        <TELL "Die Tasten bleiben dunkel. In der leeren Abspielmulde dreht sich die Spindel ohne Band." CR>)
+       (<NOT ,LENS-READ>
+        <TELL "Die Tasten bleiben dunkel. Die Anzeige blinkt. ÖFFENTLICH ODER PRIVAT? Drei Kerben am Spulenrand fangen das Licht ein wie die Kratzer auf der Prüflupe." CR>)
+       (T <TELL "Die Tasten bleiben dunkel. Du kennst jetzt die Bedeutung der drei Kerben. Das Register liest sie erst beim Abspielen der Aufnahme. Die Abhörtaste leuchtet." CR>)>
+ <RFALSE>>
 
 <ROUTINE RETURN-KEY-F ()
  <COND (<VERB? EXAMINE READ>
@@ -331,7 +347,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,ADMISSIONS> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Das Museum schließt für immer. Im Morgengrauen verstummt das Relais. »Du musst nicht alles zum Sprechen bringen«, hat der Hausmeister gesagt." CR CR>
+ <TELL "Im Morgengrauen schließt das Museum für immer. Der Hausmeister sorgt sich um eine Holzspule bei der unzustellbaren Post. In der Signalkabine liegt die Entscheidung bei dir." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -341,6 +357,10 @@
     <CRLF>
     <TELL "Rang: " <GET ,RANKINGS <+ </ ,SCORE 10> 1>> "." CR>
     ,SCORE>
+
+<ROUTINE V-TILT-TOWARD ()
+ <COND (<EQUAL? ,PRSI ,MS-CEILING-LIGHT> <PERFORM ,V?TILT-LENS ,PRSO> <RTRUE>)
+       (T <TELL "Die Deckenleuchte wirft das einzige Licht auf das Glas." CR>)>>
 
 <ROUTINE V-TILT-LENS ()
  <TELL "Das lässt sich nicht kippen. Die Prüflupe sitzt in einer beweglichen Fassung." CR>>
@@ -380,6 +400,16 @@
         <COND (,MS-RETURN-DONE <TELL "Du weißt jetzt, wie eine Antwort anders sein kann, ohne das Erste auszulöschen." CR>)>
         <COND (,MS-DOME-DONE <TELL "Das Intervall wird gemessen, ohne jemandes Stille durch die Stadt zu senden." CR>)>)>>
 
+<ROUTINE MS-RACK-WEIGHT-F ()
+ <COND (<VERB? EXAMINE TAKE PULL MOVE>
+        <TELL "Das Gewicht sitzt fest an einer Schiene. Früher hielt es die Adressbücher geschlossen. Auf der Rückseite steht: Prüfkreis ohne Adressen im Kabelschrank im Süden." CR>)>>
+
+<ROUTINE MS-CABLE-CABINET-F ()
+ <COND (<VERB? EXAMINE SEARCH OPEN LOOK-INSIDE>
+        <TELL "Die Schranktüren stehen offen.">
+        <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL " In der Vertiefung liegt das Prüfkabel.">)>
+        <TELL " Eine Zeichnung verbindet die Rücklaufbuchse im Osten mit der Prüfglocke im Süden." CR>)>>
+
 <ROUTINE MS-REGISTER-RACK-F ()
  <COND (<VERB? EXAMINE> <TELL "Adressbücher wurden hier im Registergestell flach aufbewahrt, damit eine eingerollte Kante keinen Namen preisgibt." CR>)
        (<VERB? SEARCH> <TELL "Ein Trennblatt trägt die Aufschrift EINLEGEN IST KEINE ERLAUBNIS. Darunter befinden sich Schalen zum Erlernen der Geräte, ohne ein echtes Ziel zu berühren." CR>)
@@ -389,7 +419,7 @@
  <COND (<EQUAL? .R ,M-LOOK>
         <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL "Ein Prüfkabel liegt in einer flachen Vertiefung. Seine Schutzhülle wurde mit einem Papieretikett repariert.">)
               (T <TELL "Die Vertiefung ist leer bis auf den Umriss zweier Steckverbinder.">)>
-        <TELL " Im Norden der Registervorplatz. Im Osten die Kreisbucht. Im Süden der Tonfalz." CR>)>>
+        <TELL " Vom Kabelschrank geht es nach Norden zum Registervorplatz, nach Osten zur Kreisbucht und nach Süden zum Tonfalz." CR>)>>
 
 <ROUTINE MS-PRACTICE-LEAD-F ()
  <COND (<VERB? EXAMINE> <TELL "Das Prüfkabel hat ein flaches und ein rundes Ende; das runde gehört zur Prüfschaltung. Du könntest es mitnehmen, ohne einen Datensatz preiszugeben." CR>)
@@ -403,8 +433,8 @@
  <COND (<VERB? EXAMINE> <TELL "Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, das Prüfkabel einzusetzen, keine Aufnahme." CR>)
        (<AND <VERB? PUT> <EQUAL? ,PRSI ,MS-RETURN-SOCKET>>
         <COND (<NOT <EQUAL? ,PRSO ,MS-PRACTICE-LEAD>> <TELL "Die Rücklaufbuchse nimmt das Prüfkabel auf, keine Aufnahme oder einen anderen persönlichen Gegenstand." CR>)
-              (,MS-RETURN-LOOP <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du nimmst das Blei wieder mit; die abgeschirmte Schleife bleibt gespannt." CR>)
-              (T <SETG MS-RETURN-LOOP T> <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du nimmst das Blei wieder mit; die abgeschirmte Schleife bleibt gespannt." CR>)>)
+              (,MS-RETURN-LOOP <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du ziehst das Prüfkabel wieder ab. Die Schleife bleibt geschlossen. Aus dem Tonfalz südlich des Kabelschranks antwortet ein leises Klingen." CR>)
+              (T <SETG MS-RETURN-LOOP T> <TELL "Das runde Ende passt. Ein kleiner Prüfkontakt schnellt hoch. Du ziehst das Prüfkabel wieder ab. Die Schleife bleibt geschlossen. Aus dem Tonfalz südlich des Kabelschranks antwortet ein leises Klingen." CR>)>)
        (<VERB? LISTEN> <TELL "Du hörst einen Mitnehmer, der einen Kontakt schließt und den anderen offen lässt. Mit dem eingesteckten Stecker sendet der andere Kontakt einen Prüfton an sich selbst zurück." CR>)
        (<AND <VERB? TAKE> <EQUAL? ,PRSO ,MS-RETURN-SOCKET>> <TELL "Du lässt die Rücklaufbuchse an ihrem Platz. Zwei Federkontakte sitzen in unterschiedlichen Tiefen. Das Etikett sagt, das Prüfkabel einzusetzen, keine Aufnahme." CR>)>>
 
@@ -582,7 +612,12 @@
        (<VERB? HELLO>
         <TELL "»Guten Abend.« Sie zieht das letzte Stück Band mit beiden Daumen ab. »Entschuldigung. Es hatte vierzig Jahre Zeit, gut zu kleben.«" CR>)
        (<VERB? TELL>
-        <COND (<EQUAL? ,PRSI ,MS-LOAN-TOPIC>
+        <COND (<EQUAL? ,PRSI ,MESSAGE-SPOOL>
+               <COND (,MS-MIRA-BENCH <TELL "»Die Falte erkenne ich«, sagt Mira. »Wer das Band besprochen hat, kann ich dir nicht sagen.«" CR>)
+                     (T <TELL "»In der Kartei steht leer. Wenn du wissen willst, ob ich die Spule erkenne, zeig sie mir.«" CR>)>)
+              (<AND ,MS-MIRA-BENCH <EQUAL? ,PRSI ,MS-SISTER-TOPIC>>
+               <TELL "»Auf der Bank legte sie die Hände flach hin. Ich hätte einfach neben ihr sitzen bleiben können.«" CR>)
+              (<EQUAL? ,PRSI ,MS-LOAN-TOPIC>
                <TELL "Mira wischt die letzten grauen Krümel in ihre Handfläche. »Die Ausleihe kam rechtzeitig zurück. Der Tisch ist, was von diesem Abend übrig bleibt.« Sie schmirgelt weiter." CR>)
               (<EQUAL? ,PRSI ,MS-RETURN-SLIP>
                <TELL "»Ein Häkchen für das Ding. Eine Leerstelle für den Ausleiher.« Mira tippt auf den unbedruckten Rand. »Eine leere Zeile kann ordentlich geleistete Arbeit bedeuten.«" CR>)
@@ -607,8 +642,11 @@
 
 <ROUTINE MS-PUBLIC-NICHE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
-        <TELL "Eine Hörkappe hat einen blassen Oval auf dem Ausstellungsfilz hinterlassen. Das Schild lautet ZURÜCKGEGEBEN. Der Annahmetisch liegt östlich." CR>
+        <TELL "Eine Hörkappe hat ein blasses Oval auf dem Ausstellungsfilz hinterlassen. Das Schild lautet ZURÜCKGEGEBEN. Der Annahmetisch liegt östlich." CR>
         <RTRUE>)>>
+
+<ROUTINE MS-EARCAP-MARK-F ()
+ <COND (<VERB? EXAMINE SEARCH TAKE RUB> <TELL "Die Hörkappe ist fort. Nur der helle Abdruck im Filz und das Emailschild sind geblieben." CR>)>>
 
 <ROUTINE MS-CUSTODY-LABEL-F ()
  <COND (<VERB? EXAMINE READ>

@@ -188,12 +188,13 @@ player never stands in the dark."
 
 <SYNTAX SAY HELLO = V-SAY-HELLO>
 <SYNTAX HINT = V-HINTS>
-<SYNONYM HINT HINTS>
+<SYNONYM HINT HINTS HELP>
 <SYNTAX PEEL OBJECT = V-MOVE PRE-MOVE>
 <SYNTAX SCRAPE OBJECT = V-SCRAPE>
 <SYNTAX SCRAPE OBJECT WITH OBJECT = V-SCRAPE>
 <SYNTAX INJECT OBJECT WITH OBJECT = V-INJECT>
 <SYNTAX SHOW OBJECT (HELD CARRIED HAVE) TO OBJECT = V-SHOW>
+<SYNTAX SEARCH OBJECT IN OBJECT = V-BLACKWOOD-INDEX-LOOKUP>
 <SYNTAX KINDLE OBJECT WITH OBJECT = V-IGNITE>
 <SYNTAX TURN OBJECT (FIND TURNBIT) (HELD CARRIED ON-GROUND IN-ROOM) = V-TURN-BARE>
 <SYNTAX LISTEN = V-LISTEN-AROUND>
@@ -1132,10 +1133,10 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
            <REMOVE ,PATIENT-189>
            <FINISH>)
           (<AND <BLACKWOOD-AT-HAND? ,ANCIENT-RELIC> <BLACKWOOD-AT-HAND? ,STRANGE-SERUM>>
-           <TELL "The relic glows warm and Patient 189 stills, its eyes on the vial of serum. But you have nothing to deliver the dose with." CR>
+           <TELL "The relic glows warm and Patient 189 stills, its eyes on the vial of serum. But you have nothing to deliver the dose with. The cabinet in hydrotherapy held the glass syringes." CR>
            <RTRUE>)
           (<BLACKWOOD-AT-HAND? ,ANCIENT-RELIC>
-           <TELL "The relic glows warm. Patient 189 shivers, eyes flickering. But something still binds it. The serum—if returned to its source..." CR>
+           <TELL "The relic glows warm. Patient 189 shivers, eyes flickering. A shaking finger traces 237 in the dust. The serum from the morgue had that number on its label." CR>
            <RTRUE>)
           (<G? ,PATIENT-STATE 1>
            <TELL "Patient 189 acknowledges you—a slight inclination of the head. But words alone won't end this. Something still holds it here." CR>
@@ -1144,56 +1145,62 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
            <TELL "Patient 189 tilts its head. Green light flares in its eyes. Something cold reaches into your chest. You are not ready." CR>
            <RTRUE>)>>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
           (T
            <SETG HINT-KEY .KEY>
            <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
-    <COND (<NOT ,CHAINS-CUT-FLAG>
+    <COND (<AND <NOT ,PATIENT-FILE-LORE> <NOT ,CHAINS-CUT-FLAG>
+                <NOT <HERE? OPERATING-THEATER PATIENT-WARD MORGUE>>>
+           <SHOW-HINT 7
+              "The voice in your dream gave you a number."
+              "There may still be records in reception."
+              "Something catches the light among the papers on the floor.">)
+          (<NOT ,CHAINS-CUT-FLAG>
            <SHOW-HINT 1
-              "The chained morgue door is meant to be opened."
+              "Something is holding the morgue door handles together."
               "The operating theater contains a cutting instrument."
-              "Take the scalpel and use it on the chains."
-              "ATTACK CHAINS WITH SCALPEL">)
+              "The iron hangs loose. A narrow edge could slip under the leather strap.">)
+          (<AND <NOT <IN? ,STRANGE-SERUM ,WINNER>>
+                <HERE? PATIENT-WARD MORGUE>>
+           <TELL "Beyond the open door is the morgue. A faint green light leaks around one refrigerated drawer." CR>)
           (<NOT ,VALVE-TURNED-FLAG>
            <SHOW-HINT 2
               "The sealed eastern door needs more than muscle."
               "Follow the basement pipes back toward their valve."
-              "Open the valve in the basement corridor to release steam."
-              "TURN VALVE">)
+              "The valve in the basement corridor sits on the steam pipe leading to the sealed door.">)
+          (<AND <NOT ,CABINET-THAWED> ,BOILER-LIT>
+           <TELL "The boiler is burning. Heat is traveling north through the pipes. The frost on the medicine cabinet shows how far it has reached." CR>)
+          (<AND <NOT ,CABINET-THAWED> <IN? ,LUMP-OF-COAL ,IRON-BOILER>>
+           <TELL "Fresh coal sits in the firebox. There is an oil lantern in the storeroom west of the basement corridor." CR>)
           (<NOT ,CABINET-THAWED>
            <SHOW-HINT 3
-              "The syringe is visible, but the frozen cabinet will not open."
+              "The medicine cabinet in hydrotherapy needs sustained heat."
               "The boiler-room pipes run toward hydrotherapy."
-              "Use the shovel to recover coal, put it in the boiler, then kindle it with the lit lantern."
-              "TAKE SHOVEL; TAKE COAL; PUT COAL IN BOILER; LIGHT LANTERN; KINDLE BOILER WITH LANTERN; WAIT">)
+              "The coal lies deep in the bin. There is a shovel beside the boiler.">)
           (<NOT ,CHAPEL-UNLOCKED>
            <SHOW-HINT 4
               "The chapel key was kept somewhere only Mordecai could reach."
-              "Search the director's office carefully."
-              "A conspicuous book hides the safe key; the safe contains the chapel key."
-              "OPEN BOOK; TAKE SAFE KEY; UNLOCK SAFE WITH SAFE KEY; TAKE CHAPEL KEY">)
+              "Mordecai had the director’s office to himself."
+              "The red book is unusually thick. The portrait beside it hangs on hinges.">)
           (<NOT <FSET? ,WOODEN-BOX ,OPENBIT>>
            <SHOW-HINT 5
               "Patient 189 keeps looking toward the altar."
-              "Examine the wooden box beneath it."
-              "The scalpel can pry the rusted clasp apart."
-              "OPEN BOX">)
+              "A streak of rust runs down the wooden box beneath it."
+              "The scalpel can pry the rusted clasp apart.">)
           (<NOT ,GAME-WON>
            <SHOW-HINT 6
               "Three objects connect Mordecai's experiment to Patient 189."
               "You need the relic, the serum, and the syringe."
-              "Carry all three to Patient 189 and use the syringe."
-              "INJECT PATIENT WITH SYRINGE">)
+              "At the sight of the relic, Patient 189 looks up from the altar. The syringe is empty, and the serum came from his treatment.">)
           (T
            <TELL "The ordinary night air is answer enough." CR>)>>
 
@@ -1262,7 +1269,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
     <V-SAY-HELLO>>
 
 <ROUTINE V-BARE-HELLO ()
-    <TELL "Your greeting receives no answer, but at least the building does not mistake it for a farewell. If you mean to address someone, try SAY HELLO." CR>
+    <TELL "Your greeting receives no answer, but at least the building does not mistake it for a farewell." CR>
     <RTRUE>>
 
 <ROUTINE V-GREET-OBJECT ()
@@ -1327,7 +1334,7 @@ moved: its frame sits proud of the paneling, and it swings on a hinge."
            <RTRUE>)>>
 
 <ROUTINE TOPIC-CHAPEL-F ()
-    <COND (<AND <VERB? LOOK-UNDER> <EQUAL? ,HERE ,CHAPEL>>
+    <COND (<AND <VERB? LOOK-UNDER SEARCH> <EQUAL? ,HERE ,CHAPEL>>
            <COND (<AND <IN? ,WOODEN-BOX ,CHAPEL> <FSET? ,WOODEN-BOX ,NDESCBIT>>
                   <TELL "A wooden box sits in the recess beneath the altar." CR>)
                  (T <TELL "A clean rectangle interrupts the dust in the recess beneath the altar." CR>)>
@@ -1595,7 +1602,10 @@ lost name."
            <TELL "The swollen leather gives under your fingers like something living." CR>)>>
 
 <ROUTINE SCALPEL-F ()
-         <COND (<VERB? EXAMINE>
+         <COND (<AND <VERB? TAKE> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+           <COND (<EQUAL? <ITAKE> T> <TELL "You take the scalpel by the handle. Under the rust the edge is still sharp, and the narrow tip is rigid." CR>)>
+           <RTRUE>)
+          (<VERB? EXAMINE>
                 <TELL "The scalpel's blade is rusty but still razor-sharp along one edge. The handle is stained with something dark." CR>
                 <RTRUE>)
                (<VERB? RUB>
@@ -1743,7 +1753,11 @@ lost name."
            <TELL "The pages are pulp. Ink comes off on your fingers." CR>)>>
 
 <ROUTINE SYRINGE-F ()
-         <COND (<VERB? EXAMINE>
+         <COND (<AND <VERB? PUT> <EQUAL? ,PRSO ,STRANGE-SERUM> <EQUAL? ,PRSI ,SYRINGE>>
+                <COND (<NOT <AND <BLACKWOOD-AT-HAND? ,SYRINGE> <BLACKWOOD-AT-HAND? ,STRANGE-SERUM>>>
+                       <TELL "You need both the syringe and the vial in hand." CR>)
+                      (T <TELL "You hold the vial ready. There will be time to draw the dose when the patient holds still. The glass trembles in your hand." CR>)>)
+               (<VERB? EXAMINE>
                 <TELL "A medical syringe with a sharp steel needle. The glass chamber is empty.">
                 <COND (<BLACKWOOD-AT-HAND? ,STRANGE-SERUM>
                        <TELL " You can draw a dose directly from the vial when you use it.">)>
@@ -1962,6 +1976,20 @@ lost name."
 ;"CLOCKER stops a multi-turn WAIT at the first reported event. Silent
    rescheduling or a change the player cannot perceive is not an event."
 
+<ROUTINE BH-WHISPER-F ()
+ <COND (<AND <EQUAL? ,PRSO ,BH-WHISPER> <VERB? LISTEN TELL HELLO EXAMINE>>
+        <COND (,GAME-WON
+               <TELL "The whisper has gone. Only the wind answers." CR>)
+              (<EQUAL? ,HERE ,SANITARIUM-ENTRANCE>
+               <TELL "A breath catches somewhere east, through the doorway to the ward. You can’t make out the words from here." CR>)
+              (<EQUAL? ,HERE ,PATIENT-WARD>
+               <TELL "The whisper rises through a pipe beside the bed. “The chapel. Beyond the staff quarters.” The next words dissolve in a rattle of metal." CR>)
+              (<EQUAL? ,HERE ,MORGUE>
+               <TELL "The whisper comes through the ceiling pipes. “The director kept the key.” You hear nothing more." CR>)
+              (<IN? ,PATIENT-189 ,CHAPEL>
+               <TELL "The sound dies at the altar. The figure standing there is close enough to speak to." CR>)
+              (T <TELL "There is no voice now. The chapel holds only the echo of your breath." CR>)>)>>
+
 <ROUTINE I-WHISPER ()
 	<QUEUE I-WHISPER 8>
 	<COND (<AND <NOT ,GAME-WON>
@@ -2070,7 +2098,7 @@ test of whether the points were given; the VALUE, zeroed, is."
 
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
-	<TELL "For three weeks you've dreamed of these gates and a voice asking you to remember." CR CR>
+	<TELL "For three weeks you've dreamed of these gates and a voice asking you to remember. Tonight, for the first time, it whispered a number: 189." CR CR>
 	<SETG COMPACT-ROOM-LISTS T>
 	<SETG HERE ,SANITARIUM-GATE>
 	<SETG VERBOSE T>
@@ -2302,8 +2330,13 @@ test of whether the points were given; the VALUE, zeroed, is."
 	<COND (<VERB? READ EXAMINE>
 		<COND (,BLACKWOOD-TRANSFER-READ
 			<SETG BLACKWOOD-ASH-IDENTIFIED T>
-			<TELL "The black triangle on the transfer slip matches the margin entry for 1 November. Patient 189 was filed as ASH after the discharge request. In smaller writing: 'Ward receipt under alias. Keep the receipt out of his file.'" CR>)
+			<TELL "The black triangle on the transfer slip matches the margin entry for 1 November. Patient 189 was filed as ASH after the discharge request. In smaller writing: 'Ward receipt behind the ASH divider in the card index. Keep it out of his file.'" CR>)
 		      (T <TELL "The ledger lists hundreds of dates. Some entries have triangles beside them instead of names. You need a transfer reference to know which one to follow." CR>)>)>>
+
+<ROUTINE V-BLACKWOOD-INDEX-LOOKUP ()
+	<COND (<AND <EQUAL? ,PRSO ,BLACKWOOD-ASH-DIVIDER> <EQUAL? ,PRSI ,BLACKWOOD-CARD-INDEX>>
+		<PERFORM ,V?SEARCH ,BLACKWOOD-CARD-INDEX>)
+	      (T <TELL "You find no entry for that there." CR>)>>
 
 <ROUTINE BLACKWOOD-INDEX-F ()
 	<COND (<VERB? EXAMINE>

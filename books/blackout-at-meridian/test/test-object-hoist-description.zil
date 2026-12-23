@@ -9,7 +9,9 @@
  <CO-RESUME ,CO "south">
  <ASSERT "The retained cradle is the room south of relay"
          <EQUAL? ,HERE ,MD-INSPECTION-CRADLE>>
- <CO-RESUME ,CO "pull travel handle">
+ <ASSERT-TEXT "relay hall to the north" <CO-RESUME ,CO "aim lamp">>
+ <ASSERT-TEXT "controls the hoist" <CO-RESUME ,CO "examine cradle">>
+ <CO-RESUME ,CO "use cradle">
  <ASSERT-TEXT "drops toward the net" <CO-RESUME ,CO "wait">>
  <ASSERT "The object description can follow moved cargo"
          <IN? ,MD-CHALK-TUBE ,MD-HOIST-NET>>

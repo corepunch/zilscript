@@ -13,7 +13,7 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 
-<GLOBAL SNAPSHOT-LAYOUT "blackwood-horror:visiting-passage-1">
+<GLOBAL SNAPSHOT-LAYOUT "blackwood-horror:de-index-9">
 
 <INSERT-FILE "zork-de.main">
 <INSERT-FILE "zork-de.clock">

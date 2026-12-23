@@ -23,6 +23,7 @@
  <ASSERT-TEXT "Ask the archive for the blue call ticket" <CO-RESUME ,CO "ask Nella about stop">>
  <ASSERT-TEXT "keeping a mitten against the glass" <CO-RESUME ,CO "ask Nella about passengers">>
  <ASSERT-TEXT "I can talk about the stop or the passengers" <CO-RESUME ,CO "ask Nella about handle">>
+ <ASSERT-TEXT "Nella is on the line" <CO-RESUME ,CO "talk to the handle">>
  <ASSERT-TEXT "I've still got the wrapper" <CO-RESUME ,CO "listen to Nella">>
  <ASSERT-TEXT "only a voice coming out of the mouthpiece" <CO-RESUME ,CO "examine driver">>
  <ASSERT "Speaking does not answer the old call or commit the berth"

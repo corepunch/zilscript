@@ -1,4 +1,16 @@
+<SYNTAX TAP OBJECT = V-KNOCK>
+;"Showing a possession brings it into the conversation. Only GIVE offers it."
+<SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<ROUTINE V-SHOW ()
+ <COND (<AND <EQUAL? ,PRSI ,BL-GRAN ,BL-MOTHER> <EQUAL? ,PRSO ,WICK ,BL-SUPPER-LOAF ,BL-LOAF-HEEL ,BL-LOAF-HEART>>
+        <PERFORM ,V?TELL ,PRSI ,PRSO>)
+       (<FSET? ,PRSI ,ACTORBIT> <TELL "That draws little interest." CR>)
+       (T <TELL "Who do you want to show it to?" CR>)>
+ <RTRUE>>
+
 <SYNTAX TURN OBJECT = V-SPIN>
+<SYNTAX TURN ON OBJECT = V-SET-SPOUT-ON>
+<SYNTAX TURN OFF OBJECT = V-SET-SPOUT-OFF>
 <SYNTAX WALK ACROSS OBJECT = V-CROSS>
 <SYNTAX PULL OBJECT FROM OBJECT = V-TAKE PRE-TAKE>
 ;"Words a child reaches for: the tile shows the wick fitted and dipped."
@@ -24,7 +36,7 @@
        (<EQUAL? ,HERE ,SPRING> <PERFORM ,V?PUT ,WICK ,TROUGH> <RTRUE>)
        (T <TELL "There's no water here. The spring walk is the place for soaking things." CR>)>>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
            <COND (<L? ,HINT-LEVEL 4>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
@@ -34,65 +46,65 @@
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
           (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-BOOK-HINT ()
  <COND (<NOT ,PATTERN-KNOWN>
         <SHOW-HINT 1
-           "The bell has been silent a long time."
+           "The root bell is silent, and the dry roots curl away from its rim."
            "Something in the reed store explains its care."
-           "Look for a painted tile near the supplies."
-           "EXAMINE TILE in the reed store.">)
+           "There is a painted tile above the shelf in the reed store."
+           "The three pictures on the signal tile show what makes a wooden bell answer.">)
        (<AND <NOT ,WET-WICK> <IN? ,WICK ,BELL>>
         <SHOW-HINT 2
            "The wick does not sound right in its place."
            "Water changes what a reed can do."
-           "Take the wick out and soak it at the spring."
-           "TAKE WICK; go to Spring Walk; SOAK WICK.">)
+           "The loose end sticks out far enough for two fingers to get a grip."
+           "The end of the wick still sticks out of the root. A dry wick cannot carry water into the wood.">)
        (<AND <NOT ,WET-WICK> <NOT <HELD? ,WICK>>>
         <SHOW-HINT 3
            "The first step of the tile picture shows something to hold."
            "The wick is waiting nearby."
-           "Pick up the reed wick."
-           "TAKE WICK.">)
+           "The bundles are tied together. One short reed lies apart from them."
+           "One reed on the shelf has been cut to a different shape from the bundles.">)
        (<AND <NOT ,WET-WICK> <NOT ,FLOWING>>
         <SHOW-HINT 4
            "The wick needs water, but the water is not running."
            "The spring walk has a brass spout."
-           "Look at where the spout points and turn the tap."
-           "EXAMINE SPOUT; TURN TAP at the spring walk.">)
+           "The tap is the only part of the spout that moves."
+           "The brass tap turns. Its spout ends just above the soaking bowl.">)
        (<NOT ,WET-WICK>
         <SHOW-HINT 5
            "The wick is dry and the water is running."
            "The soaking bowl catches the stream."
-           "Put the wick in the soaking bowl while the water runs."
-           "PUT WICK IN BOWL.">)
+           "A few drops on one end leave the rest of the reed dry."
+           "The bowl is just long enough for the whole reed wick.">)
        (<NOT <FSET? ,SHUTTER ,OPENBIT>>
         <SHOW-HINT 6
            "The leaves need somewhere to go."
            "The shutter landing has a frost shutter."
-           "Open the shutter to give the hollow an exit."
-           "OPEN SHUTTER.">)
+           "A thin line of daylight shows around the edge of the shutter."
+           "Beyond the frost shutter, a breeze runs straight out into the hollow.">)
        (<NOT <IN? ,WICK ,BELL>>
         <SHOW-HINT 7
            "The bell is empty."
            "The wick is wet and ready."
-           "Put the wet wick back in the bell."
-           "PUT WICK IN BELL.">)
+           "One end of the wet reed is cut perfectly round."
+           "The hole in the root is exactly as wide as the wet reed.">)
        (T
         <SHOW-HINT 8
            "Everything is in place."
            "The bell is ready."
-           "Ring the bell."
-           "RING BELL.">)>>
+           "The only thing missing from the last picture is the sound."
+           "When the bell moves, water can rise out of the wick and a leaf can lift into the breeze.">)>>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T>
  <SETG HERE ,COURT> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Three taps through the fog. The village across the hollow is waiting for an answer. The grown-ups have left the bell to you." CR CR>
+ <TELL "Three taps through the fog. The village across the hollow is waiting for an answer. The grown-ups left you in charge of the silent root bell." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -111,9 +123,9 @@
         <TELL "The store foot is below, a leaf rail is above, and the knocking arch lies south." CR>)>>
 <ROUTINE SPRING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "A turning spout sticks out of the mossy rock beside a soaking bowl.">
+        <TELL "A turning spout hangs above a soaking bowl.">
         <COND (,FLOWING <TELL " Water shakes in the bowl.">)
-              (T <TELL " The bowl is dry.">)>
+              (T <TELL " The bowl is dry. The brass tap sits crosswise to the pipe.">)>
         <TELL " The court is south, a green tile shelf lies west, and stone steps run east to the shutter." CR>
         <TELL "Water sounds from the path up to the warming hut." CR>)>>
 <ROUTINE LANDING-F (R)
@@ -123,6 +135,11 @@
                <TELL " Fog drifts through the open frost shutter.">)
               (T <TELL " A closed frost shutter faces the hollow.">)>
         <TELL " Stone steps descend west to Spring Walk." CR>)>>
+
+<ROUTINE BL-COURT-LEAVES-F ()
+ <COND (<AND <VERB? EXAMINE> ,LEAF-GROWN> <PERFORM ,V?EXAMINE ,BELL> <RTRUE>)
+       (<VERB? EXAMINE> <TELL "The pale leaves on the roof catch the light high above the court." CR>)
+       (<VERB? TAKE> <TELL "The leaves on the roof are out of reach." CR>)>>
 
 <ROUTINE BELL-F ()
  <COND (<VERB? EXAMINE>
@@ -179,6 +196,8 @@
         <TELL "You would never hurt the village bell. It is so old and brittle that one hard blow would crack it, and it's the only voice the village has." CR>)>>
 <ROUTINE WICK-F ()
  <COND (<AND <VERB? TAKE> <FSET? ,WICK ,NDESCBIT>> <FCLEAR ,WICK ,NDESCBIT> <RFALSE>)
+       (<AND <VERB? TAKE> <NOT <FSET? ,WICK ,TOUCHBIT>> <NOT <HELD? ,WICK>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "You pick up the reed wick. The stem is hollow, and one end has been cut to fit the round hole in the root bell." CR>)> <RTRUE>)
        (<AND <VERB? MOVE> <IN? ,WICK ,BELL>>
         <MOVE ,WICK ,WINNER> <FCLEAR ,WICK ,NDESCBIT>
         <TELL "You pull the reed wick free of the root. It comes out easily." CR>)
@@ -234,6 +253,14 @@
         <TELL "They smell like a hayloft in summer." CR>)
        (<VERB? RUB LISTEN>
         <TELL "When you brush them, the reeds whisper against each other like people sharing a secret." CR>)>>
+<ROUTINE V-SET-SPOUT-ON ()
+ <COND (<NOT <EQUAL? ,PRSO ,SPOUT>> <TELL "There is no tap there." CR>)
+       (,FLOWING <TELL "Water is already running into the bowl." CR>)
+       (T <PERFORM ,V?SPIN ,SPOUT> <RTRUE>)>>
+<ROUTINE V-SET-SPOUT-OFF ()
+ <COND (<NOT <EQUAL? ,PRSO ,SPOUT>> <TELL "There is no tap there." CR>)
+       (<NOT ,FLOWING> <TELL "The bowl is already dry." CR>)
+       (T <PERFORM ,V?SPIN ,SPOUT> <RTRUE>)>>
 <ROUTINE SPOUT-F ()
  <COND (<VERB? EXAMINE>
         <SETG SPOUT-SEEN T>
@@ -278,7 +305,7 @@
         <TELL "It smells of wet stone, like the air after rain." CR>)
        (<VERB? DRINK DRINK-FROM>
         <COND (,FLOWING <TELL "You cup your hands in the bowl and drink. The water is so cold it makes your teeth ache." CR>)
-              (T <TELL "The bowl is dry. There's nothing in it to drink." CR>)>)
+              (T <TELL "The bowl is dry. The brass tap sits crosswise to the pipe. There's nothing in it to drink." CR>)>)
        (<AND <VERB? TAKE MOVE> <EQUAL? ,PRSO ,TROUGH>>
         <TELL "The bowl is carved right out of the rock. It isn't going anywhere." CR>)>>
 <ROUTINE SHUTTER-F ()
@@ -326,7 +353,9 @@
        (<VERB? TAKE RUB>
         <TELL "You close your hand around a wisp of fog. When you open it, there is only a cool damp spot on your palm." CR>)>>
 <ROUTINE HOLLOW-F ()
- <COND (<VERB? EXAMINE>
+ <COND (<VERB? SHOW> <TELL "The fog hides even the roof opposite. They can hear the reeds, but they can't see what you're holding." CR>)
+       (<VERB? TELL HELLO> <TELL "Your voice dies in the fog. Three taps come back across the hollow, as clear as the notes of the root bell." CR>)
+       (<VERB? EXAMINE>
         <TELL "Below the village the hill drops away into a wide hollow, filled to the brim with fog. The other village is somewhere on the far side, close enough to hear but much too far to shout to.">
         <COND (<AND <EQUAL? ,HERE ,LANDING> <FSET? ,SHUTTER ,OPENBIT>> <TELL " Through the open shutter you can see a small lamp glowing over there.">)>
         <CRLF>)
@@ -405,6 +434,11 @@
 
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
+
+<ROUTINE BL-OVEN-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <TELL "Warm ash lies behind the brick. The iron peel rests across the mouth of the oven." CR>)
+       (<VERB? TAKE MOVE> <TELL "The oven is built into the stone wall." CR>)>>
 
 <ROUTINE BL-IRON-PEEL-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-IRON-PEEL> <TELL "Without the brick, the opening is big enough to let in enough fog to put the flame out." CR> <RTRUE>)
@@ -709,6 +743,10 @@
         <COND (<VERB? GIVE>
                <TELL "She shows you her white palms. “Leave it there a moment. I haven't finished cleaning up.”" CR>)
               (T <RFALSE>)>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,WICK ,BELL>>
+        <TELL "“Gran grew up with that bell. She can see the wick from the pantry window.”" CR>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,BL-GRAN>>
+        <TELL "“She can hardly manage the crust now. See where the loaf split as it rose?”" CR>)
        (<VERB? HELLO TELL EXAMINE>
         <TELL "“I wish I'd baked it bigger,” she says, pushing the flour into a thin line. “The two of you can share it. Keep the crust for yourself. Don't tell Gran I said that. She'll insist she can still bite a walnut.”" CR>)>>
 
@@ -759,6 +797,9 @@
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
                <TELL "Gran points to the three crumbs on her knee. “Ask the one with the feathers. Between us, we finished it.”" CR>)
               (T <TELL "“If it's got a soft bit in the middle, that'll do,” says Gran. “I won't hear of you giving up the good crust.”" CR>)>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,WICK ,BELL>>
+        <COND (,WET-WICK <TELL "“See how dark the reed is, right to the tip? That's the end that fits the hole in the root.”" CR>)
+              (T <TELL "“A dry reed is just a straw. When it drinks from the trough, it goes dark right to the tip.”" CR>)>)
        (<VERB? HELLO TELL EXAMINE>
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
                <TELL "“I did save you a bit,” she says. On her knee there are three crumbs and the faint mark of a sparrow's feet." CR>)

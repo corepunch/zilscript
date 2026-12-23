@@ -9,10 +9,36 @@
  <CO-RESUME ,CO "rescue passengers">
  <CO-RESUME ,CO "east">
  <ASSERT-TEXT "inspection lamp" <CO-RESUME ,CO "look">>
+ <ASSERT-TEXT "eye follows the light" <CO-RESUME ,CO "look">>
+ <ASSERT-TEXT "manual bypass lever" <CO-RESUME ,CO "read console">>
+ <ASSERT-TEXT "within the sweep" <CO-RESUME ,CO "examine wall">>
+ <ASSERT-TEXT "locked from above" <CO-RESUME ,CO "examine gate">>
+ <ASSERT-TEXT "onto the bridge" <CO-RESUME ,CO "use console">>
+ <ASSERT "The stun puts the reader back on the bridge" <EQUAL? ,HERE ,BRIDGE>>
+ <ASSERT-TEXT "across the bridge" <CO-RESUME ,CO "hint">>
+ <CO-RESUME ,CO "east">
+ <ASSERT-TEXT "guard drone watches" <CO-RESUME ,CO "help">>
+ <ASSERT-TEXT "brightest moving" <CO-RESUME ,CO "hint">>
+ <ASSERT-TEXT "pivots" <CO-RESUME ,CO "hint">>
+ <ASSERT-TEXT "well away from the lever" <CO-RESUME ,CO "hint">>
+ <ASSERT-TEXT "hinge" <CO-RESUME ,CO "turn on lamp">>
+ <ASSERT-TEXT "hinge" <CO-RESUME ,CO "use lamp on kit">>
+ <ASSERT "Mis-aiming leaves the drone on guard" <NOT ,MD-LAMP-AIMED>>
  <ASSERT-TEXT "drone's red eye flicks" <CO-RESUME ,CO "examine inspection lamp">>
  <ASSERT-TEXT "eye flicks each time" <CO-RESUME ,CO "examine console">>
- <ASSERT-TEXT "fixed to the wall" <CO-RESUME ,CO "take inspection lamp">>
+ <ASSERT-TEXT "drone turns with the beam" <CO-RESUME ,CO "take inspection lamp">>
  <ASSERT "Looking and taking do not move the lamp" <NOT ,MD-LAMP-AIMED>>
+ <ASSERT-TEXT "red eye follows" <CO-RESUME ,CO "swivel lamp">>
+ <CO-RESUME ,CO "turn lamp">
+ <ASSERT-TEXT "red eye follows" <CO-RESUME ,CO "shine lamp at drone">>
+ <ASSERT-TEXT "Nothing stands" <CO-RESUME ,CO "hint">>
+ <ASSERT-TEXT "already on the far wall" <CO-RESUME ,CO "point lamp at far wall">>
+ <ASSERT "A second aim preserves the diversion" <MD-DRONE-WATCHING-WALL?>>
+ <CO-RESUME ,CO "turn lamp">
+ <ASSERT-TEXT "red eye follows" <CO-RESUME ,CO "use lamp on drone">>
+ <CO-RESUME ,CO "turn lamp">
+ <ASSERT-TEXT "red eye follows" <CO-RESUME ,CO "distract drone with lamp">>
+ <CO-RESUME ,CO "turn lamp">
  <ASSERT-TEXT "red eye follows it" <CO-RESUME ,CO "turn inspection lamp">>
  <ASSERT-TEXT "even when you move" <CO-RESUME ,CO "examine drone">>
  <ASSERT-TEXT "not over the lever" <CO-RESUME ,CO "listen">>

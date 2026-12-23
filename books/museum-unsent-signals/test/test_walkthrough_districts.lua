@@ -47,6 +47,14 @@ local function route(target)
 	error("unreachable museum room: " .. target)
 end
 
+route("MS_REGISTER_LANDING")
+assert(w:command("examine rack weight"):find("ADDRESS%-FREE TEST CIRCUIT"))
+route("MS_LEAD_LOCKER")
+assert(w:command("open cable cabinet"):find("A practice lead lies in the recess", 1, true))
+w:command("take practice lead")
+local cabinet = w:command("search cable cabinet")
+assert(cabinet:find("verification bell", 1, true) and not cabinet:find("practice lead", 1, true))
+
 local count = 0
 for code, data in pairs(rooms) do
 	new()

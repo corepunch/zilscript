@@ -6,7 +6,7 @@ for _, endgame in ipairs({{"ring bell", "THE SHORE HEARS"}, {"pull brake", "THE 
   local e = w.env
   w:play({"north", "northeast", {"examine model", expect = "One light"}, "take card", "east",
     {"examine hood", expect = "Two grooves"}, "put card in hood",
-    {"look through hood", expect = "far point stays"}, "turn pivot flap", "south",
+    {"put my face in sight hood", expect = "far point stays"}, "turn pivot flap", "south",
     {"rub sight window", expect = "fogged oval"}, {"examine screen", expect = "hangs in folds"},
     "pull screen", "north"})
   assert(e.EBB_SIGHT_INWARD and e.EBB_SIGHT_COVERED and e.LOC(e.EBB_SIGHT_CARD) == e.EBB_SIGHT_HOOD)

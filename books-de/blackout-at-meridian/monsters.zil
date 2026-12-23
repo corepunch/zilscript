@@ -2,22 +2,31 @@
 
 <OBJECT DRONE (IN RELAY) (FLAGS ACTORBIT) (DESCFCN DRONE-F) (ACTION DRONE-F)
  (DESC "Wachdrohne")
- (SYNONYM DRONE EYE DROHNE AUGE WAECHTER)
+ (SYNONYM DRONE EYE DROHNE WACHDROHNE AUGE WAECHTER WÄCHTER)
  (ADJECTIVE GUARD RED)>
 
 <ROUTINE DRONE-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
-        <COND (,DISABLED <TELL "Die Wachdrohne liegt dunkel auf dem Boden.">)
-              (<MD-DRONE-WATCHING-WALL?> <TELL "Die Wachdrohne beobachtet die gegenüberliegende Wand.">)
-              (T <TELL "Die Wachdrohne schwebt bei der Konsole.">)>
+        <COND (,DISABLED <TELL "Die Drohne liegt reglos am Boden." CR>)
+              (<MD-DRONE-WATCHING-WALL?> <TELL "Die Drohne starrt auf den Lichtfleck an der Wand. Der Hebel ist frei." CR>)
+              (T <TELL "Eine schwarze Drohne bewacht den Hebel. Ihr rotes Auge folgt dem Licht der Prüflampe." CR>)>
         <CRLF> <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<NOT <EQUAL? ,PRSO ,DRONE>> <RFALSE>)
+       (<AND <VERB? MD-AIM> <NOT ,PRSI>>
+        <COND (,DISABLED <MSG-DRONE-EXAMINE-DISABLED>)
+              (<MD-DRONE-WATCHING-WALL?> <TELL "Die Drohne folgt schon dem Licht an der Wand. Der Hebel ist frei." CR>)
+              (T <TELL "Das rote Auge folgt dem Lichtstrahl bis zu deiner Hand. Solange das Licht am Hebel bleibt, bewacht sie ihn." CR>)>)
+       (<VERB? MD-DISTRACT>
+        <COND (,DISABLED <MSG-DRONE-EXAMINE-DISABLED>)
+              (<EQUAL? ,PRSI ,MD-INSPECTION-LAMP> <MD-AIM-LAMP>)
+              (<MD-DRONE-WATCHING-WALL?> <TELL "Ihr Auge ist schon auf die Wand gerichtet." CR>)
+              (T <TELL "Auf deine Stimme reagiert sie nicht. Doch als der Lichtfleck zittert, zuckt ihr Auge mit." CR>)>)
        (<VERB? EXAMINE>
         <COND (,DISABLED <MSG-DRONE-EXAMINE-DISABLED>)
               (<MD-DRONE-WATCHING-WALL?>
-               <TELL "Eine schwarze Wachdrohne in der Größe einer Autotür, die auf vier Rotoren schwebt. Ihr rotes Auge verfolgt das Oval an der Wand, auch wenn du dich bewegst. Der Konsolenhebel ist unbewacht." CR>)
-              (T <TELL "Eine schwarze Wachdrohne in der Größe einer Autotür, die auf vier Rotoren schwebt. Ihr rotes Auge verfolgt jede deiner Bewegungen. Sie bewacht den Konsolenhebel." CR>)>)
+               <TELL "Die Drohne hat dir den Rücken zugewandt. Der Hebel ist frei." CR>)
+              (T <TELL "Die Drohne schwebt vor dem Hebel. Ihr rotes Auge folgt dem Lichtkegel der schwenkbaren Lampe." CR>)>)
        (<VERB? LISTEN>
         <COND (,DISABLED <MSG-DRONE-LISTEN-DISABLED>) (T <MSG-DRONE-LISTEN>)>)
        (<VERB? TELL HELLO ANSWER YELL>
@@ -32,9 +41,9 @@
        (<VERB? RPG-ATTACK>
         <COND (,DISABLED <MSG-DRONE-ATTACK-DISABLED> <RTRUE>)>
         <COND (<MD-DRONE-WATCHING-WALL?>
-               <TELL "Du schlägst die Drohne an, während sie die gegenüberliegende Wand beobachtet. Sie stürzt zu Boden und ihr rotes Auge erlischt. Die Konsole ist unbewacht." CR>
+               <TELL "Ein Schlag trifft die abgelenkte Drohne. Sie fällt zu Boden." CR>
                <SETG DISABLED T>)
-              (T <TELL "Die Drohne weicht aus und ihr Betäubungsstrahl trifft dich. Du taumelst rückwärts durch den Türrahmen." CR>
+              (T <TELL "Die Drohne weicht aus und versetzt dir einen Stromstoß." CR>
                  <WALK-TO-BRIDGE>)>
         <RTRUE>)>>
 

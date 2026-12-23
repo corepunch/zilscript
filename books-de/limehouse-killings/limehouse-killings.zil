@@ -32,7 +32,7 @@
 
 ;"Book-specific overrides"
 
-<GLOBAL SNAPSHOT-LAYOUT "limehouse-killings:covered-crescent-1">
+<GLOBAL SNAPSHOT-LAYOUT "limehouse-killings:de-grammar-9">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">
 

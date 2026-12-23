@@ -1,4 +1,21 @@
+;"Showing a possession brings it into the conversation. Only GIVE offers it."
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
+<SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<SYNTAX SHOW OBJECT (HAVE) AN OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<ROUTINE V-SHOW ()
+ <COND (<AND <EQUAL? ,PRSI ,BL-GRAN ,BL-MOTHER> <EQUAL? ,PRSO ,WICK ,BL-SUPPER-LOAF ,BL-LOAF-HEEL ,BL-LOAF-HEART>>
+        <PERFORM ,V?TELL ,PRSI ,PRSO>)
+       (<FSET? ,PRSI ,ACTORBIT> <TELL "Das weckt kein besonderes Interesse." CR>)
+       (T <TELL "Wem möchtest du das zeigen?" CR>)>
+ <RTRUE>>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HAVE) = V-SHOW-TO>
+<ROUTINE V-SHOW-TO () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
+
 <SYNTAX TURN OBJECT = V-SPIN>
+<SYNTAX TURN ON OBJECT = V-SET-SPOUT-ON>
+<SYNTAX TURN TO OBJECT = V-SET-SPOUT-OFF>
+<SYNTAX WEICHE EIN OBJECT = V-SOAK>
+<SYNONYM WEICHE WEICH>
 <SYNTAX WALK ACROSS OBJECT = V-CROSS>
 <SYNTAX PULL OBJECT FROM OBJECT = V-TAKE PRE-TAKE>
 ;"Words a child reaches for: the tile shows the wick fitted and dipped."
@@ -8,6 +25,44 @@
 <SYNTAX HANG OBJECT (HELD HAVE) ON OBJECT = V-PUT PRE-PUT>
 <SYNTAX DIP OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
 <SYNTAX DIP OBJECT = V-SOAK>
+<SYNTAX LOOK AN OBJECT (HELD CARRIED ON-GROUND IN-ROOM MANY) = V-EXAMINE>
+<SYNTAX KNOCK AN OBJECT = V-KNOCK>
+<SYNTAX BENUTZE OBJECT (HELD HAVE) WITH OBJECT = V-BL-USE>
+<SYNTAX BENUTZE OBJECT (HELD HAVE) AN OBJECT = V-BL-USE>
+<SYNONYM BENUTZE BENUTZ>
+
+<ROUTINE V-BL-USE ()
+ <COND (<EQUAL? ,PRSO ,WICK>
+        <COND (<EQUAL? ,PRSI ,WATER ,TROUGH ,BELL>
+               <PERFORM ,V?PUT ,WICK ,PRSI> <RTRUE>)>)>
+ <TELL "Sag genauer, was du damit tun willst." CR>>
+
+<ROUTINE BL-COURT-LEAVES-F ()
+ <COND (<AND <VERB? EXAMINE> ,LEAF-GROWN> <PERFORM ,V?EXAMINE ,BELL> <RTRUE>)
+       (<VERB? EXAMINE> <TELL "Die blassen Dachblätter fangen das Licht ein. Sie sitzen hoch über dem Hof." CR>)
+       (<VERB? TAKE> <TELL "Die Blätter auf dem Dach sind außer Reichweite." CR>)>>
+
+<ROUTINE BL-ASH-GATE-F ()
+ <TELL "Das untere Tor liegt auf dem Weg ins Dorf. Der Duft nach Asche kommt aus der Backstube westlich des Hofs." CR>>
+
+<ROUTINE BL-SPRING-PATH-F ()
+ <COND (<VERB? WALK-TO> <GOTO ,SPRING> <RTRUE>)
+       (<VERB? EXAMINE> <TELL "Der Quellweg führt vom Hof nach Norden hinauf." CR>)>>
+
+<ROUTINE BL-OVEN-F ()
+ <COND (<VERB? EXAMINE> <TELL "Warme Asche liegt im Ofen. Quer darüber ruht der eiserne Brotschieber." CR>)
+       (<VERB? TAKE MOVE> <TELL "Der Ofen ist aus schwerem Stein gemauert." CR>)>>
+
+<ROUTINE BL-RACK-APPROACH-F ()
+ <TELL "Das Hülsengestell steht am Nordende des feuchten Lagerfußes." CR>>
+
+<ROUTINE BL-RACK-F ()
+ <COND (<VERB? EXAMINE> <TELL "Im Gestell stehen Bündel von Schilf. Dazwischen liegt eine braune Bindung neben einem geraden Halm." CR>)
+       (<VERB? TAKE MOVE> <TELL "Das Gestell bleibt hier. Es hält die Schilfbündel aufrecht." CR>)>>
+
+<ROUTINE BL-RACK-REED-F ()
+ <COND (<VERB? EXAMINE> <TELL "Ein schlanker gerader Halm steckt zwischen den Bündeln. Sein Ende liegt neben der braunen Bindung." CR>)
+       (<VERB? TAKE MOVE> <TELL "Der Halm steckt fest im Bündel. Nur sein Ende gibt ein wenig nach." CR>)>>
 <SYNONYM DIP SOAK DUNK>
 <SYNTAX ATTACK OBJECT = V-ATTACK>
 <SYNTAX HINT = V-BOOK-HINT>
@@ -17,14 +72,14 @@
 <ROUTINE V-CALL-ACROSS ()
  <COND (<EQUAL? ,PRSO ,HOLLOW> <TELL "Du höhlst die Hände und rufst. Der Nebel gibt deine Stimme zurück, ein wenig kleiner. Die Nachbarn antworten nicht." CR>)
        (T <TELL "Deine Stimme trägt bis zum nächsten Stein, dann verliert sie sich im Nebel." CR>)>>
-<SYNONYM HINT HINTS HELP>
+<SYNONYM HINT HINTS HELP TIPP HILFE HINWEIS>
 <ROUTINE V-SOAK ()
  <COND (<NOT <EQUAL? ,PRSO ,WICK>> <TELL "Das muss nicht nass werden." CR>)
        (<NOT <HELD? ,WICK>> <TELL "Zuerst müsstest du den Docht in der Hand halten." CR>)
        (<EQUAL? ,HERE ,SPRING> <PERFORM ,V?PUT ,WICK ,TROUGH> <RTRUE>)
        (T <TELL "Hier gibt es kein Wasser. Der Quellweg ist der richtige Ort zum Einweichen." CR>)>>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
            <COND (<L? ,HINT-LEVEL 4>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
@@ -34,65 +89,65 @@
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
           (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-BOOK-HINT ()
  <COND (<NOT ,PATTERN-KNOWN>
         <SHOW-HINT 1
-           "Die Glocke schweigt schon lange."
+           "Die Wurzelglocke bleibt stumm. Im Schilflager haben die Erwachsenen eine bemalte Tafel aufgehängt."
            "Im Schilflager erfährst du, wie man sie versorgt."
-           "Suche bei den Vorräten nach einer bemalten Tafel."
-           "UNTERSUCHE SIGNALTAFEL im Schilflager.">)
+           "Über dem Regal im Schilflager hängt eine bemalte Tafel."
+           "Die drei Bilder auf der Tafel zeigen, was eine Holzglocke zum Antworten braucht.">)
        (<AND <NOT ,WET-WICK> <IN? ,WICK ,BELL>>
         <SHOW-HINT 2
            "Der Docht klingt an seinem Platz nicht richtig."
            "Wasser verändert, was Schilf vermag."
-           "Nimm den Docht heraus und weiche ihn an der Quelle ein."
-           "NIMM DOCHT; geh zum Quellweg; LEGE DOCHT IN SCHALE.">)
+           "Das freie Ende ragt weit genug heraus, um es mit zwei Fingern zu fassen."
+           "Das freie Ende des Dochts ragt noch aus der Wurzel. Ein trockener Docht leitet kein Wasser ins Holz.">)
        (<AND <NOT ,WET-WICK> <NOT <HELD? ,WICK>>>
         <SHOW-HINT 3
            "Das erste Bild auf der Tafel zeigt etwas, das du halten kannst."
            "Der Docht wartet ganz in der Nähe."
-           "Heb den Schilfdocht auf."
-           "NIMM DOCHT.">)
+           "Die langen Halme sind zusammengebunden. Ein kurzer liegt für sich."
+           "Auf dem Regal liegt ein Halm, der anders aussieht als das gebündelte Schilf.">)
        (<AND <NOT ,WET-WICK> <NOT ,FLOWING>>
         <SHOW-HINT 4
-           "Der Docht braucht Wasser, aber es fließt nicht."
+           "Der Docht braucht Wasser. Der Quellweg beginnt nördlich vom Glockenhof."
            "Am Quellweg gibt es einen Messingauslauf."
-           "Sieh nach, wohin der Auslauf zeigt, und dreh den Hahn."
-           "UNTERSUCHE AUSLAUF; DREHE HAHN am Quellweg.">)
+           "Am Auslauf ist nur der Hahn beweglich."
+           "Der Messinghahn lässt sich drehen. Sein Rohr endet genau über der Schale.">)
        (<NOT ,WET-WICK>
         <SHOW-HINT 5
            "Der Docht ist trocken und das Wasser fließt."
            "Die Einweichschale fängt das Wasser auf."
-           "Leg den Docht in die Einweichschale, während das Wasser fließt."
-           "LEGE DOCHT IN SCHALE.">)
+           "Ein paar Tropfen an der Spitze lassen den Rest des Halms trocken."
+           "Die Schale ist gerade lang genug für den ganzen Schilfdocht.">)
        (<NOT <FSET? ,SHUTTER ,OPENBIT>>
         <SHOW-HINT 6
            "Die Blätter brauchen einen Weg nach draußen."
            "Am Ladenabsatz gibt es einen Frostladen."
-           "Öffne den Laden als Ausgang zur Senke."
-           "ÖFFNE LADEN.">)
+           "Am Rand des Ladens schimmert ein schmaler Streifen Tageslicht."
+           "Hinter dem Frostladen führt der Luftzug direkt hinaus in die Senke.">)
        (<NOT <IN? ,WICK ,BELL>>
         <SHOW-HINT 7
            "Die Glocke ist leer."
            "Der Docht ist nass und bereit."
-           "Leg den nassen Docht zurück in die Glocke."
-           "LEGE DOCHT IN GLOCKE.">)
+           "Ein Ende des nassen Halms ist kreisrund zugeschnitten."
+           "Das kleine Loch in der Wurzel hat genau den Durchmesser des nassen Halms.">)
        (T
         <SHOW-HINT 8
            "Alles ist an seinem Platz."
            "Die Glocke ist bereit."
-           "Läute die Glocke."
-           "LÄUTE GLOCKE.">)>>
+           "Zum letzten Bild fehlt nur noch der Klang."
+           "Beim Läuten kann das Wasser aus dem Docht ins Holz steigen und das Blatt mit dem Wind fortfliegen.">)>>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T>
  <SETG HERE ,COURT> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Drei Klopfzeichen dringen durch den Nebel. Das Dorf jenseits der Senke wartet auf eine Antwort. Die Erwachsenen haben dir die Glocke anvertraut." CR CR>
+ <TELL "Drei Klopfzeichen im Nebel. Das Dorf jenseits der Senke wartet auf Antwort. Die Erwachsenen haben dir die Wurzelglocke anvertraut. Warum bleibt sie stumm?" CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -106,14 +161,14 @@
         <TELL "Asche treibt vom unteren Tor herauf. Über dir fangen blasse Blätter auf dem Dach das Licht ein." CR>)>>
 <ROUTINE STORE-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <TELL "Die Schilfbündel duften wie ein Feld im August. Über einem Regal hängt eine bemalte Signaltafel.">
+        <TELL "Die Rohrbündel duften wie ein Feld im August. Über einem Regal hängt eine bemalte Signaltafel.">
         <TELL " Im Westen geht es zurück zum Hof." CR>
         <TELL "Unten liegt der Lagerfuß, oben die Übungsschiene und im Süden der Klopfbogen." CR>)>>
 <ROUTINE SPRING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "Neben einer Einweichschale ragt ein Drehauslauf aus dem moosigen Fels.">
         <COND (,FLOWING <TELL " Wasser zittert in der Schale.">)
-              (T <TELL " Die Schale ist trocken.">)>
+              (T <TELL " Die Schale ist trocken. Der Hahn davor sitzt quer zum Rohr.">)>
         <TELL " Der Hof liegt im Süden, ein grünes Fliesenbrett im Westen; Steinstufen führen nach Osten zum Laden." CR>
         <TELL "Vom Weg hinauf zur Wärmhütte klingt Wasser herüber." CR>)>>
 <ROUTINE LANDING-F (R)
@@ -137,11 +192,12 @@
               (T <TELL "Mit dem Ohr am Holz hörst du deinen Herzschlag und dann drei sehr ferne Klopfzeichen von jenseits der Senke." CR>)>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BELL> <EQUAL? ,PRSO ,WICK>>
         <MOVE ,WICK ,BELL> <FSET ,WICK ,NDESCBIT>
-        <TELL "Du schiebst den Schilfdocht in das Loch, und die Wurzel hält ihn fest. Genug schaut noch heraus, um ihn wieder herauszuziehen." CR>)
+        <TELL "Du schiebst den Schilfdocht in das Loch, und die Wurzel hält ihn fest. Ein Ende bleibt frei.">
+        <COND (,WET-WICK <TELL " Am Rand der Wurzel zieht ein Tropfen aufwärts ins Holz.">)> <CRLF>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BELL>>
         <TELL "Das Loch ist gerade so breit wie ein Schilfhalm. Du behältst es in der Hand." CR>)
        (<VERB? RING>
-        <COND (<NOT <IN? ,WICK ,BELL>> <TELL "Tuk. Die Holzglocke gibt einen dumpfen Schlag von sich, der nicht einmal die Mauer erreicht. Eine blasse Wurzel krümmt sich wie ein trockener Finger. Festeres Läuten hilft nicht. Diese Glocke muss anders sprechen." CR>)
+        <COND (<NOT <IN? ,WICK ,BELL>> <TELL "Tuk. Die Holzglocke gibt einen dumpfen Schlag von sich, der nicht einmal die Mauer erreicht. Eine blasse Wurzel krümmt sich wie ein trockener Finger. Festeres Läuten hilft nicht. Die Wurzeln sind bis ins Holz trocken." CR>)
               (<NOT ,WET-WICK> <TELL "Der trockene Schilfdocht klappert im Loch. Das Holz ist durstig, nicht locker, und ein trockener Docht hat ihm nichts zu geben." CR>)
               (<AND <NOT <FSET? ,SHUTTER ,OPENBIT>> ,LEAF-GROWN>
                <TELL "Das kleine Blatt hebt sich und fällt dann wieder an den Rand. Es braucht einen Luftzug bis zur Senke, kein weiteres Läuten." CR>)
@@ -179,6 +235,8 @@
         <TELL "Du würdest der Dorfglocke niemals wehtun. Sie ist so alt und brüchig, dass ein harter Schlag sie zerbrechen würde; dabei ist sie die einzige Stimme des Dorfes." CR>)>>
 <ROUTINE WICK-F ()
  <COND (<AND <VERB? TAKE> <FSET? ,WICK ,NDESCBIT>> <FCLEAR ,WICK ,NDESCBIT> <RFALSE>)
+       (<AND <VERB? TAKE> <NOT <FSET? ,WICK ,TOUCHBIT>> <NOT <HELD? ,WICK>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "Du nimmst den Schilfdocht. Der Halm ist innen hohl und an einem Ende so rund zugeschnitten wie das Loch in der Wurzelglocke." CR>)> <RTRUE>)
        (<AND <VERB? MOVE> <IN? ,WICK ,BELL>>
         <MOVE ,WICK ,WINNER> <FCLEAR ,WICK ,NDESCBIT>
         <TELL "Du ziehst den Schilfdocht aus der Wurzel. Er löst sich leicht." CR>)
@@ -234,6 +292,14 @@
         <TELL "Sie riechen wie ein Heuboden im Sommer." CR>)
        (<VERB? RUB LISTEN>
         <TELL "Als du sie streifst, flüstern die Halme aneinander wie Menschen, die ein Geheimnis teilen." CR>)>>
+<ROUTINE V-SET-SPOUT-ON ()
+ <COND (<NOT <EQUAL? ,PRSO ,SPOUT>> <TELL "Daran ist kein Wasserhahn." CR>)
+       (,FLOWING <TELL "Das Wasser läuft bereits in die Schale." CR>)
+       (T <PERFORM ,V?SPIN ,SPOUT> <RTRUE>)>>
+<ROUTINE V-SET-SPOUT-OFF ()
+ <COND (<NOT <EQUAL? ,PRSO ,SPOUT>> <TELL "Daran ist kein Wasserhahn." CR>)
+       (<NOT ,FLOWING> <TELL "Die Schale ist bereits trocken." CR>)
+       (T <PERFORM ,V?SPIN ,SPOUT> <RTRUE>)>>
 <ROUTINE SPOUT-F ()
  <COND (<VERB? EXAMINE>
         <SETG SPOUT-SEEN T>
@@ -278,7 +344,7 @@
         <TELL "Es riecht nach nassem Stein, wie die Luft nach Regen." CR>)
        (<VERB? DRINK DRINK-FROM>
         <COND (,FLOWING <TELL "Du schöpfst mit den Händen Wasser aus der Schale und trinkst. Es ist so kalt, dass deine Zähne schmerzen." CR>)
-              (T <TELL "Die Schale ist trocken. Es gibt nichts darin zu trinken." CR>)>)
+              (T <TELL "Die Schale ist trocken. Der Hahn davor sitzt quer zum Rohr. Es gibt nichts darin zu trinken." CR>)>)
        (<AND <VERB? TAKE MOVE> <EQUAL? ,PRSO ,TROUGH>>
         <TELL "Die Schale ist direkt aus dem Fels gehauen. Sie bleibt, wo sie ist." CR>)>>
 <ROUTINE SHUTTER-F ()
@@ -326,7 +392,9 @@
        (<VERB? TAKE RUB>
         <TELL "Du schließt die Hand um einen Nebelfetzen. Als du sie öffnest, bleibt nur ein kühler feuchter Fleck auf deiner Handfläche." CR>)>>
 <ROUTINE HOLLOW-F ()
- <COND (<VERB? EXAMINE>
+ <COND (<VERB? SHOW> <TELL "Im Nebel verschwindet sogar das Dach gegenüber. Die Nachbarn hören die Schilfrohre, aber was du hochhältst, können sie nicht sehen." CR>)
+       (<VERB? TELL HELLO> <TELL "Der Nebel schluckt deine Worte. Von drüben kommen drei leise Schläge, so klar wie der Klang der Wurzelglocke." CR>)
+       (<VERB? EXAMINE>
         <TELL "Unter dem Dorf fällt der Hang in eine weite, bis zum Rand mit Nebel gefüllte Senke ab. Irgendwo auf der anderen Seite liegt das andere Dorf, nah genug zum Hören, aber viel zu weit zum Rufen.">
         <COND (<AND <EQUAL? ,HERE ,LANDING> <FSET? ,SHUTTER ,OPENBIT>> <TELL " Durch den offenen Laden siehst du dort drüben eine kleine Lampe leuchten.">)>
         <CRLF>)
@@ -476,6 +544,7 @@
 
 <ROUTINE BL-BROWN-BINDING-F ()
  <COND (<VERB? EXAMINE> <THIS-IS-IT ,BL-BROWN-BINDING> <TELL "Eine weiche Hülse aus braunem Stoff, locker genug, um sie über einen nassen Halm zu schieben, ohne ihn einzuklemmen." CR> <RTRUE>)
+       (<VERB? TAKE> <TELL "Die braune Bindung hängt mit einem Ende am Gestell. Du kannst sie verschieben, aber nicht mitnehmen." CR>)
        (<VERB? MOVE> <THIS-IS-IT ,BL-BROWN-BINDING>
         <COND (,BL-BROWN-BINDING-DONE <TELL "Es ist bereits eingestellt. ">) (T <SETG BL-BROWN-BINDING-DONE T> <SCORE-UPD 2>)>
         <TELL "Du ziehst die Hülse über das angehobene Ende. Der Halm biegt sich und richtet sich ohne Knacken wieder auf." CR> <RTRUE>)>>
@@ -710,6 +779,10 @@
         <COND (<VERB? GIVE>
                <TELL "Sie zeigt dir ihre weißen Handflächen. „Lass es einen Moment dort. Ich bin mit dem Aufräumen noch nicht fertig.“" CR>)
               (T <RFALSE>)>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,WICK ,BELL>>
+        <TELL "„Deine Oma kennt den Klang der Glocke seit ihrer Kindheit. Am Speisekammerfenster kannst du ihr den Docht zeigen.“" CR>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,BL-GRAN>>
+        <TELL "„Die Kruste schafft sie kaum noch. Sieh mal, wo das Brot aufgesprungen ist.“" CR>)
        (<VERB? HELLO TELL EXAMINE>
         <TELL "„Ich wünschte, ich hätte es größer gebacken“, sagt sie und schiebt das Mehl zu einer dünnen Linie. „Ihr beide könnt es teilen. Behalte die Kruste für dich. Sag Oma nicht, dass ich das gesagt habe. Sie behauptet sonst wieder, sie könne noch eine Walnuss beißen.“" CR>)>>
 
@@ -760,6 +833,9 @@
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
                <TELL "Oma zeigt auf die drei Krümel auf ihrem Knie. „Frag den mit den Federn. Zusammen haben wir es aufgegessen.“" CR>)
               (T <TELL "„Wenn es in der Mitte ein weiches Stück hat, genügt das“, sagt Oma. „Ich lasse nicht zu, dass du auf die gute Kruste verzichtest.“" CR>)>)
+       (<AND <VERB? TELL> <EQUAL? ,PRSI ,WICK ,BELL>>
+        <COND (,WET-WICK <TELL "„Jetzt ist das Schilf dunkel bis zur Spitze. Genau die passt ins Loch der Wurzel.“" CR>)
+              (T <TELL "„Ein trockener Halm ist nur ein Strohhalm. Wenn er aus der Rinne trinkt, wird er bis zur Spitze dunkel.“" CR>)>)
        (<VERB? HELLO TELL EXAMINE>
         <COND (<IN? ,BL-LOAF-HEART ,BL-GRAN>
                <TELL "„Ich habe dir wirklich etwas aufgehoben“, sagt sie. Auf ihrem Knie liegen drei Krümel und die schwache Spur von Spatzenfüßen." CR>)

@@ -2,7 +2,7 @@ local Walk = require("tests.story_walk")
 local w = Walk.new("books.borrowed-tomorrows.borrowed-tomorrows", 97)
 local e = w.env
 w:play({"open cabinet", "take leaf", {"look", expect="Only today's stripe"}, "put leaf in cabinet",
-        {"look", expect="narrow gold stripe"}, "take leaf", "west", "look under stool",
+        {"look", expect="narrow stripe of gold light"}, "take leaf", "west", "look under stool",
         "offer tag to Ivo", "take tag", "offer tag to Ivo", {"offer leaf to ivo", expect="You keep the page"}, "east", "north", "read receipt",
         "west", "south", "sit on bench", {"look", expect="mended boot"}, {"sit on bench", expect="Still holding"},
         "north", "east", "south", "east", "read board", "unfold leaf",

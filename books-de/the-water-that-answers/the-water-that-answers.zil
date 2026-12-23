@@ -11,7 +11,7 @@
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
-<GLOBAL SNAPSHOT-LAYOUT "the-water-that-answers:quay-tally-2">
+<GLOBAL SNAPSHOT-LAYOUT "the-water-that-answers:de-grammar-8">
 <INSERT-FILE "zork-de.main">
 <INSERT-FILE "zork-de.clock">
 <INSERT-FILE "zork-de.parser">

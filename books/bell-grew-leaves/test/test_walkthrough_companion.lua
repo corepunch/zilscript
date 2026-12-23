@@ -67,7 +67,7 @@ local route = {
   { "court.ring", "Tuk" },
   { "court.store", "signal tile" },
   { "store.tile", "three white leaves" },
-  { "wick.take", "Taken" },
+  { "wick.take", "stem is hollow" },
   { "store.court", "root bell" },
   { "court.spring", "turning spout" },
   { "spring.spout", "points past" },

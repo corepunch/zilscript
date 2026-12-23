@@ -15,7 +15,7 @@ assert(env.HERE == env.MD_BELL_BENCH)
 
 walk:play({
 	{"examine practice bell", expect = "bare metal"},
-	{"take pad", expect = "Taken."}, {"take practice bell", expect = "Taken."}, "north", "look",
+	{"take pad", expect = "crescent"}, {"take practice bell", expect = "groove"}, "north", "look",
 })
 assert(env.LOC(env.MD_PRACTICE_BELL) == env.WINNER and env.LOC(env.MD_FELT_PAD) == env.WINNER,
 	("bell=%s pad=%s room=%s"):format(tostring(env.LOC(env.MD_PRACTICE_BELL)), tostring(env.LOC(env.MD_FELT_PAD)), tostring(env.HERE)))
@@ -27,9 +27,12 @@ walk:play({
 })
 assert(not env.MD_PRACTICE_HEARD)
 walk:play({
+	{"give practice bell to Mina", expect = "Mina flinches"},
 	{"put felt in practice bell", expect = "flexes around the rim"},
+	{"examine practice bell", expect = "felt crescent sits snug"},
+	{"give practice bell to Mina", expect = "without taking it"},
 	{"ring practice bell", expect = "one low note"},
-	{"show practice bell to Edda", expect = "try a ring here"},
+	{"show practice bell to Edda", expect = "That's the note we needed"},
 	{"give practice bell to Mina", expect = "takes it in both hands"},
 	{"examine bell hook", expect = "leaves room for her knuckles"},
 })

@@ -10,7 +10,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<GLOBAL SNAPSHOT-LAYOUT "station-minus-one:object-views-2">
+<GLOBAL SNAPSHOT-LAYOUT "station-minus-one:de-grammar-8">
 <INSERT-FILE "zork-de.main">
 <INSERT-FILE "zork-de.clock">
 <INSERT-FILE "zork-de.parser">

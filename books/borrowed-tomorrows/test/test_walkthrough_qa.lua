@@ -34,8 +34,8 @@ do
   play(game, {
     { "help", "The lending hall keeps something" },
     { "hint", "cabinet has a little door" },
-    { "hint", "Open the cabinet to find tomorrow" },
-    { "hint", "OPEN CABINET" },
+    { "hint", "a handle and no keyhole" },
+    { "hint", "gold light slips through the seam" },
     { "attack cabinet", "would never hurt" },
     { "examine door", "little door" },
     { "examine clock", "Lending Hall" },

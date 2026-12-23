@@ -10,7 +10,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<GLOBAL SNAPSHOT-LAYOUT "museum-unsent-signals:transfer-run-2">
+<GLOBAL SNAPSHOT-LAYOUT "museum-unsent-signals:de-niche-9">
 <INSERT-FILE "zork-de.main">
 <INSERT-FILE "zork-de.clock">
 <INSERT-FILE "zork-de.parser">

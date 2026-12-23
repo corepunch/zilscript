@@ -24,7 +24,7 @@
 <INSERT-FILE "zork-de.extra-verbs">
 <INSERT-FILE "zork-de.scenery">
 <INSERT-FILE "zork-de.book-banner">
-<GLOBAL SNAPSHOT-LAYOUT "bell-grew-leaves:bread-wicket-2">
+<GLOBAL SNAPSHOT-LAYOUT "bell-grew-leaves:de-grammar-8">
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

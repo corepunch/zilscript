@@ -29,7 +29,7 @@
 <INSERT-FILE "zork.extra-verbs">
 <INSERT-FILE "zork.scenery">
 <INSERT-FILE "zork.book-banner">
-<GLOBAL SNAPSHOT-LAYOUT "blackwood-horror:visiting-passage-1">
+<GLOBAL SNAPSHOT-LAYOUT "blackwood-horror:en-conversation-7">
 
 ;"Book-specific overrides"
 <INSERT-FILE "dungeon">

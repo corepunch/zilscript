@@ -5,9 +5,9 @@
 	<ASSERT-TEXT "one atmosphere" <CO-RESUME ,CO "push breaker">>
 	<ASSERT-TEXT "junction tastes" <CO-RESUME ,CO "north">>
 	<ASSERT-TEXT "warm insulation" <CO-RESUME ,CO "west">>
-	<ASSERT-TEXT "Taken" <CO-RESUME ,CO "take wrench">>
+	<ASSERT-TEXT "fits the coolant pump" <CO-RESUME ,CO "take wrench">>
 	<ASSERT-TEXT "Taken" <CO-RESUME ,CO "take spool">>
-	<ASSERT-TEXT "FIT SPOOL TO BUS" <CO-RESUME ,CO "read protocol">>
+	<ASSERT-TEXT "null spool seated in the bus socket" <CO-RESUME ,CO "read protocol">>
 	<ASSERT-TEXT "junction tastes" <CO-RESUME ,CO "east">>
 	<ASSERT-TEXT "draught" <CO-RESUME ,CO "down">>
 	<ASSERT-TEXT "pump" <CO-RESUME ,CO "west">>
@@ -51,7 +51,7 @@
 	<ASSERT-TEXT "Lena died at nine" <CO-RESUME ,CO "ask senn about daughter">>
 	<ASSERT-TEXT "breath hangs" <CO-RESUME ,CO "north">>
 	<ASSERT-TEXT "Frost" <CO-RESUME ,CO "put wafer in archive">>
-	<ASSERT-TEXT "PRESERVE CONSOLE or ERASE CONSOLE" <CO-RESUME ,CO "examine console">>
+	<ASSERT-TEXT "PRESERVE on the left and ERASE on the right" <CO-RESUME ,CO "examine console">>
 	<ASSERT-TEXT "Senn" <CO-RESUME ,CO "south">>
 	<ASSERT-TEXT "comparator" <CO-RESUME ,CO "west">>
 	<ASSERT-TEXT "soap" <CO-RESUME ,CO "south">>

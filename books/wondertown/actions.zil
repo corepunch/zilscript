@@ -13,7 +13,7 @@
 <SYNTAX HINT = V-HINTS>
 <SYNTAX EASY = V-EASY-TOGGLE>
 <SYNTAX FINISH REWIND = V-FINISH-REWIND>
-<SYNONYM HINT HINTS>
+<SYNONYM HINT HINTS HELP>
 <SYNONYM SQUEEZE HUG CUDDLE>
 
 <ROUTINE STORAGE-LOFT-LOOK (RARG)
@@ -59,7 +59,7 @@
            <ENABLE <QUEUE I-TICK 1>>
            <ENABLE <QUEUE I-DAWN-WARNING 25>>)>
     <ENABLE <QUEUE I-NUTMEG-AUTONOMY 8>>
-    <TELL "You are Pip, Tolliver's apprentice. The toys are going still. Find the key and wind the workshop's heart before dawn." CR CR>
+    <TELL "You are Pip, Tolliver's apprentice. The workshop heart is slowing, its brass key is gone, and the toys are falling silent." CR CR>
     <COND (<NOT ,TIMER-ACTIVE>
            <TELL "Type EASY to start the optional countdown." CR CR>)>
     <TELL D ,HERE CR>
@@ -169,7 +169,7 @@
            <TELL " Clock Square is north.">
            <COND (,CART-MOVED <TELL " An iron gate to the east stands open now." CR>)
                  (T <TELL " An iron gate leads east, but the way is blocked." CR>)>
-        <TELL "A stair with one small step goes west. A dry run descends." CR>)>>
+        <TELL "A dry passage leads down to the swarf stoop." CR>)>>
 
 "The doll head lies INVISIBLE in the scrap piles until Pip searches them."
 
@@ -294,12 +294,12 @@
            <COND (<NOT ,KEY-FOUND>
                   <TELL "The heart mechanism is silent. Its keyhole is dark and empty. The workshop key is needed to bring it back to life." CR>)
                  (,KEY-WOUND
-                  <TELL "The heart is already turning. Its gears are moving -- but too slowly. Place companions beside the heart. Try PLACE TIN SOLDIER BESIDE HEART with a toy Pip is carrying." CR>)
+                  <TELL "The heart is already turning. Each beat lights up the empty places on the floor beside it. They’re just the right size for the toys Pip can carry." CR>)
                  (<NOT <IN? ,WORKSHOP-KEY ,WINNER>>
                   <TELL "Pip must be holding the workshop key to wind the heart." CR>)
                  (T
                   <TELL "Pip inserts the workshop key into the brass keyhole. It fits perfectly -- a click, then a deep shudder runs through the chamber. Gears begin to turn, slowly at first, then faster. The heart is beating." CR>
-                   <TELL "But something is still missing. The heart is turning, but it needs more than mechanical power to truly beat. It needs the love the toys carry -- the companions you have made along your journey. Each friend you have helped can lend their strength. Place each toy you are carrying beside the heart, for example PLACE TIN SOLDIER BESIDE HEART.">
+                   <TELL "Little footprints light up on the floor. They form a ring with room beside the heart for the toys Pip is carrying. Each time the heart falters, the empty places flash.">
                    ;"Name what Pip carries that can stand by the heart, so the
                      next step is in the prose and not only in the inventory."
                    <COND (<IN? ,TIN-SOLDIER ,WINNER>
@@ -364,8 +364,8 @@
                (,KEY-WOUND 4)
                (<AND ,KEY-FOUND ,STUDY-ACCESS> 5)
                (<AND ,KEY-FOUND ,LADDER-OILED> 6)
-               (<NOT ,BERTRAND-WOUND> 7)
-               (<NOT ,LADDER-OILED> 8)
+               (<AND <EQUAL? ,HERE ,TOOL-BENCH> <NOT ,BERTRAND-WOUND>> 7)
+               (<AND <EQUAL? ,HERE ,WORKSHOP-FLOOR> <NOT ,LADDER-OILED>> 8)
                (<NOT ,KEY-FOUND> 9)
                (T 10)>>
     <COND (<NOT <EQUAL? .STAGE ,HINT-KEY>>
@@ -375,49 +375,49 @@
            <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>
     <COND (<EQUAL? .STAGE 1>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Nutmeg is frightened. Frightened friends need a gentle word." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Pip can say sorry. Talking to her is the way to do it." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Talk to Nutmeg. Saying sorry brings back the trust Pip's gifts had earned." CR>)
-                 (T <TELL "TELL FOX ABOUT TOLLIVER. Then give her a gift if she still needs one." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Nutmeg is still listening, even as she backs away." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "An apology can bring back the trust Pip's gifts had earned." CR>)
+                 (T <TELL "Nutmeg needs to hear that Pip will not hurt her. Then something familiar may help her settle again." CR>)>)
           (<EQUAL? .STAGE 2>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The fox has been alone a very long time. She needs kindness, not demands." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Try giving her something -- the red scarf from the mailbox corner, or the ball of yarn in her den." CR>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "The red scarf from the mailbox corner would keep her warm. There is also a ball of yarn in her den." CR>)
                  (<EQUAL? ,HINT-LEVEL 3> <TELL "Gifts and kind words build trust. She needs to know someone cares." CR>)
-                 (T <TELL "GIVE SCARF TO FOX. TELL FOX ABOUT TOLLIVER. Then TAKE WORKSHOP KEY." CR>)>)
+                 (T <TELL "The key keeps Nutmeg company. When someone comes back just for her, she no longer needs to hold on to it." CR>)>)
           (<EQUAL? .STAGE 3>
-           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The cart is not unfriendly. Look at it more carefully." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "The cart carries broken toys. One doll is missing its head. Search the piles." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Give the doll head to the cart. Kindness moves it, not pushing." CR>)
-                 (T <TELL "SEARCH PILES. TAKE DOLL HEAD. GIVE HEAD TO CART." CR>)>)
+           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The cart keeps its wheels still beside the broken toys." CR>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "The cart carries broken toys. One doll is missing its head." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "The cart is waiting for the missing part of the doll." CR>)
+                 (T <TELL "A doll’s head lies in one of the piles. The cart gathers lost toys and gives them a place to rest." CR>)>)
           (<EQUAL? .STAGE 4>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The heart is turning, but it needs more than mechanical power." CR>)
                  (<EQUAL? ,HINT-LEVEL 2> <TELL "The toys you have helped can lend their strength." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Place your companions around the heart. Each one adds their love to the magic. The tin soldier, the music box and the porcelain doll arm can all help." CR>)
-                 (T <TELL "POSITION TIN SOLDIER. POSITION MUSIC BOX. POSITION ARM. Nutmeg will join in if you were kind to her." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "The beat falters until another toy lends its strength. Pip's companions carry the magic he helped restore." CR>)
+                 (T <TELL "There is room by the heart for the tin soldier, the music box or the doll’s arm. Nutmeg will join in if she trusts Pip." CR>)>)
           (<EQUAL? .STAGE 5>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The study behind the open clock holds Grandfather's plans." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Read the diagram in the study, then follow the ticking down to the heart." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "In the heart chamber, wind the heart with the workshop key." CR>)
-                 (T <TELL "From the workshop floor go IN, then DOWN, then WIND HEART." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "The diagram in the study shows a chamber below. The ticking comes from there." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "The heart is an enormous clockwork with a small brass winding slot." CR>)
+                 (T <TELL "A stair leads from the study behind the cuckoo clock down to the heart. The brass key fits the winding slot." CR>)>)
           (<EQUAL? .STAGE 6>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Now that you have the key, the cuckoo clock seems different. The way to the heart is behind it." CR>)
                  (<EQUAL? ,HINT-LEVEL 2> <TELL "Old Tick, the clock in the storage loft, spoke of a latch behind him." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Wind Old Tick in the storage loft. Nutmeg can reach the hidden latch, or the tin soldier can if she will not help." CR>)
-                 (T <TELL "Climb UP to the storage loft and WIND CLOCK." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Old Tick's spring is slack. The latch behind him is only within reach of a fox or a tin soldier." CR>)
+                 (T <TELL "Old Tick and the cuckoo clock downstairs are connected. Old Tick knows about the hidden latch." CR>)>)
           (<EQUAL? .STAGE 7>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The nutcracker on the tool bench is blocking the steps. He looks... stuck." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Examine the nutcracker closely. He has something in his back." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Turn the little key in his back to wind him up." CR>)
-                 (T <TELL "Go EAST to the tool bench and WIND NUTCRACKER." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "A small brass piece sticks out of the nutcracker's back." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "The little key is connected to the spring that moves his legs." CR>)
+                 (T <TELL "The little key in the nutcracker’s back can tension his spring. Then Bertrand can step away from the stairs." CR>)>)
           (<EQUAL? .STAGE 8>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The folding loft ladder will not rise. Something is rusted." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "The lifting mechanism needs oil. Look under the workbench." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Take the oil can from under the workbench, then oil the mechanism." CR>)
-                 (T <TELL "LOOK UNDER WORKBENCH. TAKE OIL CAN. LUBRICATE MECHANISM." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "The lifting mechanism is dry. Something copper glints under the workbench." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "The copper can under the workbench still has oil in it." CR>)
+                 (T <TELL "The copper can’s nozzle is fine enough to drip oil between the rusted hinges." CR>)>)
           (<EQUAL? .STAGE 9>
-           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Someone small took the key. Look at the empty hook, then follow the trail outside." CR>)
+           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Someone small took the key. There are traces below the empty hook and outside in the snow." CR>)
                  (<EQUAL? ,HINT-LEVEL 2> <TELL "Tiny footprints in the snowy alley lead to Clock Square. The mailbox at the corner saw where they went." CR>)
                  (<EQUAL? ,HINT-LEVEL 3> <TELL "The fox is hiding past the scrap-yard, south of Clock Square. The scrap cart must be helped out of the way first." CR>)
-                 (T <TELL "Go NORTH, EAST and SOUTH to the scrap-yard. SEARCH PILES, GIVE HEAD TO CART, then go EAST to the fox." CR>)>)
+                 (T <TELL "The alley leads east to Clock Square. The scrap cart blocks the fox’s den in the yard south of the square." CR>)>)
           (T
            <TELL "Grandfather's diagram is the best guide now. Every toy Pip has helped can stand by the heart." CR>)>
     <RTRUE>>
@@ -491,7 +491,9 @@
            <TELL "Pip pushes with all his might. The workbench is as big as a house to Pip, and it does not move one hair." CR>)>>
 
 <ROUTINE OIL-CAN-F ()
-    <COND (<VERB? EXAMINE>
+    <COND (<AND <VERB? TAKE> <NOT <FSET? ,OIL-CAN ,TOUCHBIT>> <NOT <HELD? ,OIL-CAN>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "Pip picks up the oil can. Oil sloshes inside, and its nozzle is fine enough to reach into a rusted hinge." CR>)> <RTRUE>)
+       (<VERB? EXAMINE>
            <TELL "A tiny copper oil can, no bigger than Pip's thumb. It is about half full. The label reads: “Tolliver's Finest -- For Squeaks and Stiff Joints.”" CR>)
           (<VERB? SHAKE>
            <TELL "Pip shakes the can gently. Oil sloshes inside -- enough for a few uses." CR>)
@@ -535,6 +537,14 @@
            <TELL "The handle is worn smooth in two places, exactly where Pip's hands always hold it." CR>)
           (<VERB? SHAKE>
            <TELL "Pip shakes the broom. A puff of golden sawdust falls from the bristles like snow." CR>)>>
+
+<ROUTINE WT-SQUARE-LADDER-F ()
+    <COND (<VERB? CLIMB-FOO CLIMB-UP CLIMB-ON THROUGH> <DO-WALK ,P?UP> <RTRUE>)
+          (<VERB? EXAMINE> <TELL "The ladder leads up from Clock Square to the tin lamps." CR>)>>
+
+<ROUTINE WT-FOX-TOPIC-F ()
+    <COND (<AND <EQUAL? ,PRSO ,TOPIC-FOX> <VERB? EXAMINE TELL HELLO>>
+           <TELL "There’s no fox in sight here. Her tracks cross the snow to the scrap-yard. The den is behind the crates." CR>)>>
 
 <ROUTINE WT-KEY-TOPIC-F ()
     <COND (<OR <VERB? ASK TELL> <NOT <==? ,PRSO ,TOPIC-KEY>>> <RFALSE>)
@@ -683,7 +693,7 @@ coat, and the pages in his handwriting."
                          <TELL "“The master's key? Gone from its hook, I noticed. Most irregular. I would have investigated myself, but...” He gestures at his wooden legs. “Limited mobility, I am afraid.”" CR>)
                         (<EQUAL? ,PRSI ,BERTRAND-KEY>
                          <TELL "“My winding key! Keep it safe, small apprentice. A captain is only as good as his spring, and the Grandfather is not here to wind me at six.”" CR>)
-                        (<EQUAL? ,PRSI ,HEART-MECH>
+                        (<EQUAL? ,PRSI ,HEART-MECH ,TOPIC-WORKSHOP-HEART>
                          <TELL "“The heart needs company when it beats,” says Bertrand. “Grandfather always placed a toy beside it after winding it.”" CR>)
                         (<TOLLIVER-TOPIC? ,PRSI>
                          <TELL "“The Grandfather? Finest toymaker in three counties. He wound me himself, every evening at six.” His voice softens. “He has not come down tonight. I am... concerned.”" CR>)
@@ -819,7 +829,9 @@ coat, and the pages in his handwriting."
                   <COND (<AND <IN? ,BUTTON ,COUNTERTOP> <NOT <FSET? ,BUTTON ,TOUCHBIT>>> <TELL " A spare button lies by her foot.">)>
                   <CRLF>)>)
           (<VERB? ASK TELL>
-           <COND (,MARZIPAN-BUTTON
+           <COND (<TOLLIVER-TOPIC? ,PRSI>
+                  <TELL "“Grandfather taught me the song,” Marzipan says. “He hummed it while he sewed on my patches.”" CR>)
+                 (,MARZIPAN-BUTTON
                   <COND (<EQUAL? ,PRSI ,NUTMEG ,TOPIC-FOX ,FOOTPRINTS>
                          <TELL "Marzipan sings: “Foxy, foxy, all alone / Colder than a stepping stone / Give her something warm and red / And she might trust a word you have said.”" CR>)
                         (<OR <EQUAL? ,PRSI ,WORKSHOP-KEY ,TOPIC-KEY> <EQUAL? ,PRSI ,KEY-HOOK ,KEY-STRING>>
@@ -897,8 +909,7 @@ coat, and the pages in his handwriting."
            <TELL "Pip taps the soldier's tin hat. Ting! It rings bright and brave, like a tiny bugle." CR>)>>
 
 <ROUTINE MUSIC-BOX-F ()
-    <COND (<VERB? SPIN> <V-WIND>)
-          (<VERB? WIND> <V-WIND>)
+    <COND (<VERB? SPIN WIND PLAY> <V-WIND>)
           (<VERB? PLACE-HEART> <V-PLACE-HEART>)
           (<VERB? EXAMINE>
            <COND (<AND <IN? ,MUSIC-BOX ,WORKSHOP-HEART> <NOT <FSET? ,MUSIC-BOX ,TAKEBIT>>>
@@ -1348,7 +1359,7 @@ coat, and the pages in his handwriting."
                  (<AND ,KEY-FOUND <NOT ,STUDY-ACCESS>>
                   <TELL "Nutmeg touches Pip's sleeve. “The old clock in the loft -- wind him again. His bird can call me to the latch. I will meet you there.”" CR>)
                  (,KEY-FOUND
-                  <TELL "“You kept your promise,” Nutmeg says. “I am coming with you. No more waiting alone.”" CR>)
+                  <TELL "“I know a shortcut,” says Nutmeg. “When the first toy stands beside the heart, I’ll come out of hiding and join it.”" CR>)
                  (<G? ,NUTMEG-TRUST 0>
                   <TELL "Nutmeg uncurls a little. “You can ask me for the key now,” she says. “Or show me something of the toymaker's. I think I can talk about him.”" CR>)
                  (T
@@ -1483,7 +1494,7 @@ coat, and the pages in his handwriting."
            <COND (<NOT ,DIAGRAM-READ>
                   <SETG DIAGRAM-READ T>
                   <SCORE-UPD 3>)>
-           <TELL "A hand-drawn diagram of the workshop's inner workings. Tolliver mapped the heart chamber carefully. The instructions read: “Wind the heart with the workshop key. For full rewinding, surround the heart with companions -- the more love present, the stronger the magic. Each toy carries memories of the children who loved them. Those memories are power.”" CR>)>>
+           <TELL "Tolliver drew the workshop key beside a keyhole in the heart. A ring of little footprints marks places for the toys. In the margin he wrote, “If I could surround the heart with companions, their memories of being loved might give it strength.”" CR>)>>
 
 <ROUTINE STUDY-JOURNAL-F ()
     <COND (<VERB? READ EXAMINE>
@@ -1525,7 +1536,10 @@ coat, and the pages in his handwriting."
            <RTRUE>)>>
 
 <ROUTINE HEART-MECH-F ()
-    <COND (<VERB? WIND SPIN> <V-WIND>)
+    <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,HEART-MECH> <EQUAL? ,PRSO ,MUSIC-BOX ,TIN-SOLDIER ,DOLL-ARM>>
+           <COND (,KEY-WOUND <TELL "The gears would catch the toy. Beside the heart, a circle of small footprints marks the floor." CR>)
+                 (T <TELL "The gears are still. A brass keyhole waits in the middle of the heart." CR>)>)
+          (<VERB? WIND SPIN> <V-WIND>)
           (<VERB? EXAMINE>
            <COND (,KEY-WOUND
                   <TELL "The workshop heart is turning now -- slowly, but steadily. Its brass gears catch the candlelight. A deep, resonant ticking fills the chamber. It sounds like hope.">
@@ -1550,7 +1564,9 @@ coat, and the pages in his handwriting."
            <TELL "Pip leans on the heart with all his weight. It is bigger than a house to Pip and does not budge. Only its key can make it turn." CR>)>>
 
 <ROUTINE KEY-SLOT-F ()
-    <COND (<VERB? EXAMINE>
+    <COND (<AND <VERB? PUT> <EQUAL? ,PRSO ,WORKSHOP-KEY> <EQUAL? ,PRSI ,KEY-SLOT>>
+           <TELL "The workshop key fits the square hole. Pip feels the spring catch, waiting for a turn." CR>)
+          (<VERB? EXAMINE>
            <COND (,KEY-WOUND
                   <TELL "The workshop key is in the keyhole, turning steadily. The brass gleams with renewed warmth." CR>)
                   (T
@@ -1560,13 +1576,20 @@ coat, and the pages in his handwriting."
           (<VERB? RUB>
            <TELL "The edges of the keyhole are smooth and shiny, worn by years of Grandfather's careful winding." CR>)>>
 
+<ROUTINE WT-HEART-PRINTS-F ()
+    <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,WT-HEART-PRINTS>>
+           <V-PLACE-HEART> <RTRUE>)
+          (<VERB? EXAMINE SEARCH>
+           <COND (,KEY-WOUND <TELL "The gaps light up in time with the heart. Each is just big enough for one of the toys Pip brought along." CR>)
+                 (T <TELL "The faint prints surround the silent heart. Its brass keyhole is empty." CR>)>)>>
+
 <ROUTINE SILENT-TOYS-F ()
     <COND (<VERB? EXAMINE>
            <COND (,KEY-WOUND
                   <COND (,GAME-WON
                          <TELL "The toys around the heart are stirring. Paint is brightening. Joints are loosening. They are waking up." CR>)
                         (T
-                         <TELL "The silent toys around the chamber walls. Their painted eyes seem to follow Pip. They are waiting -- hoping -- that the magic will return." CR>)>)
+                         <TELL "The toys are watching the gaps in the ring on the floor beside the heart. Each gap is just big enough for a toy." CR>)>)
                   (T
                    <TELL "Dozens of toy figures stand around the heart chamber. Soldiers, dolls, wooden animals -- all of them motionless. Their paint is dull. Their joints are stiff. They are waiting for the heart to beat again." CR>)>)
           (<VERB? RUB>
@@ -1687,7 +1710,7 @@ coat, and the pages in his handwriting."
 
 <ROUTINE V-PLACE-HEART ()
     <COND (<OR <NOT <EQUAL? ,HERE ,WORKSHOP-HEART>>
-               <AND ,PRSI <NOT <EQUAL? ,PRSI ,HEART-MECH>>>>
+               <AND ,PRSI <NOT <EQUAL? ,PRSI ,HEART-MECH ,WT-HEART-PRINTS>>>>
            <TELL "There is no reason to place that here." CR>)
           (,GAME-WON
            <TELL "The heart is already beating strongly. There is nothing more to do." CR>)
@@ -1917,7 +1940,7 @@ coat, and the pages in his handwriting."
     <COND (<EQUAL? .RARG ,M-LOOK>
            <TELL "Toys stand in a ring around the great brass machine.">
            <COND (,KEY-WOUND
-                  <TELL " The pipes hum. A toy twitches.">)
+                  <TELL " The pipes hum. Little footprints mark empty places on the floor beside the heart.">)
                  (T
                   <TELL " The brass pipes are silent and cold.">)>
            <TELL " The narrow passage leads back up to the study." CR>)>>
@@ -1971,10 +1994,10 @@ coat, and the pages in his handwriting."
 
 
 <ROUTINE WT-WOVEN-HASP-F ()
- <COND (<AND <VERB? EXAMINE RAISE> <FSET? ,WT-WOVEN-HASP ,TOUCHBIT>>
+ <COND (<AND <VERB? EXAMINE RAISE OPEN> <FSET? ,WT-WOVEN-HASP ,TOUCHBIT>>
         <TELL "The wool tongue is clear of the catch. Cinnamon still lingers." CR> <RTRUE>)
        (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOVEN-HASP> <TELL "The tongue is wool instead of iron. Whoever wanted the box shut expected a little give in the lid." CR> <RTRUE>)
-       (<VERB? RAISE> <THIS-IS-IT ,WT-WOVEN-HASP>
+       (<VERB? RAISE OPEN> <THIS-IS-IT ,WT-WOVEN-HASP>
         <FSET ,WT-WOVEN-HASP ,TOUCHBIT>
         <TELL "Pip raises the tongue. The lid opens a breath and smells of cinnamon." CR> <RTRUE>)>>
 
@@ -3240,7 +3263,7 @@ coat, and the pages in his handwriting."
 <ROUTINE WT-PURL-DESC (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
-               <TELL "Purl has tucked one paper paw under the carpet. The other is still out, as though he has not quite decided to stop working." CR>)
+               <TELL "Purl is resting by the peg, one paper paw tucked under the carpet, the other still holding his rolled-up list." CR>)
               (T <TELL "Purl rocks on his heels at the end of the slats." CR>)>
         <RTRUE>)>>
 
@@ -3249,8 +3272,17 @@ coat, and the pages in his handwriting."
         <TELL "Purl is folded from an old delivery list. Half a dozen names run across his white back, and there is one fold right through his own." CR> <RTRUE>)
        (<VERB? TAKE RUB>
         <TELL "Purl takes half a step back. “I can carry a parcel. I don't want to be the parcel.”" CR> <RTRUE>)
-       (<VERB? TELL>
-        <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
+       (<VERB? ASK TELL>
+        <COND (<TOLLIVER-TOPIC? ,PRSI>
+               <TELL "“Tolliver folded me,” Purl says. “He left my name on the paper.”" CR>)
+              (<EQUAL? ,PRSI ,TOPIC-WORKSHOP-HEART>
+               <TELL "“I can usually hear the heart ticking from the bench,” Purl says. “It’s gone quiet tonight.”" CR>)
+              (<EQUAL? ,PRSI ,WT-REST-CARPET ,WT-COAT-PEG>
+               <TELL "“There’s room for both paws on the carpet. And the peg is low enough that I can reach it.”" CR>)
+              (<EQUAL? ,PRSI ,TOPIC-KEY>
+               <TELL "“Nobody left a key with me,” Purl says, glancing down at his delivery list." CR>)
+              (,PRSI <TELL "“I know my delivery list,” Purl says. “You can ask me about Tolliver or the key.”" CR>)
+              (<IN? ,WT-PURL ,WT-GROUND-REST>
                <TELL "Purl glances toward the window, then tucks his second paw under the carpet. “It can wait till morning. There'll still be letters.”" CR>)
               (T <MOVE ,WT-PURL ,WT-GROUND-REST>
                  <TELL "Purl puts one foot on the carpet, then the other. “I can stop here without falling short of anything.” He goes off toward the peg under his own power." CR>)>

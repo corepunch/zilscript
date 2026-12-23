@@ -26,7 +26,8 @@
          <IN? ,MD-EDDA ,MD-COMMON-LANDING> <EQUAL? ,HERE ,MD-COMMON-LANDING>>
  <ASSERT-TEXT "thin, sharp note" <CO-RESUME ,CO "ring practice bell">>
  <ASSERT "The bare bell does not mark a usable note" <NOT ,MD-PRACTICE-HEARD>>
- <ASSERT-TEXT "flexes around the rim" <CO-RESUME ,CO "put felt in practice bell">>
+ <ASSERT-TEXT "flexes around the rim" <CO-RESUME ,CO "use felt on practice bell">>
+ <ASSERT-TEXT "felt crescent sits snug" <CO-RESUME ,CO "examine practice bell">>
  <ASSERT-TEXT "one low note" <CO-RESUME ,CO "ring practice bell">>
  <ASSERT "The padded note is heard only at the curtain" ,MD-PRACTICE-HEARD>
  <ASSERT-TEXT "takes it in both hands" <CO-RESUME ,CO "give practice bell to Mina">>

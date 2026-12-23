@@ -29,7 +29,7 @@
 	<SETG COMPACT-ROOM-LISTS T>
 	<SETG HERE ,DISPATCH> <SETG VERBOSE T> <SETG LIT T>
 	<SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
-	<TELL "Your first forecast got away from you. Nimbus, the town's only rain cloud, is hiding. The Postmaster needs the rain sorted before the parade." CR CR>
+	<TELL "Your first forecast got away from you. Nimbus is hiding. Before the parade, your weather card must show where it rains and how to stop it." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP> <AGAIN>>
 <ROUTINE DISPATCH-F (RARG)
@@ -38,7 +38,7 @@
 	 <COND (<AND ,AGREED <IN? ,MICA ,DISPATCH>> <TELL " Mica waits for your revised forecast.">)
 	       (<IN? ,MICA ,DISPATCH> <TELL " Mica taps one foot beside an unfinished forecast.">)
 	       (T <TELL " The Postmaster is out just now.">)>
-	 <TELL " The terrace is north. Baking drifts in from the kitchen west. The archive steps descend south, and the forecast balcony is east." CR>)>>
+	 <TELL " The terrace is north. Baking drifts in from the kitchen west. The archive door is south, with steps just beyond it. The forecast balcony is east." CR>)>>
 <ROUTINE TERRACE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "Red tiles tick on Warm Tile Terrace.">
@@ -309,9 +309,11 @@
 	 (<VERB? SMELL> <TELL "Hot water, tin and a hint of peppermint tea." CR>)
 	 (<VERB? RUB> <TELL "Pip catches your wrist just in time. “Hot! Steam is for paper, not fingers.”" CR>)>>
 <ROUTINE REPORT-F ()
-	<COND (<VERB? EXAMINE> <TELL "The old paper is folded so tightly it remembers the fold. ">
+	<COND (<AND <VERB? TAKE> <NOT <FSET? ,REPORT ,TOUCHBIT>> <NOT <HELD? ,REPORT>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "You pick up the folded report. The brittle paper crackles along the crease." CR>)> <RTRUE>)
+       (<VERB? EXAMINE> <TELL "The old paper is folded so tightly it remembers the fold. ">
 	 <COND (,REPORT-SOFT <TELL "It is soft enough to read now." CR>)
-	 (T <TELL "Opening it dry would tear it. Warm steam could help: hold the report over the kettle in the kitchen." CR>)>)
+	 (T <TELL "Opening it dry would tear it. A steady plume of warm steam rises from the kitchen kettle." CR>)>)
 	 (<VERB? STEAM> <STEAM-REPORT>)
 	 (<VERB? CLOSE>
 	  <COND (<FSET? ,REPORT ,OPENBIT> <FCLEAR ,REPORT ,OPENBIT>
@@ -339,7 +341,8 @@
 	 (<VERB? RUB> <TELL "The petals are thin as tissue. You touch them with one careful fingertip." CR>)
 	 (<VERB? EAT> <TELL "This is somebody's gift. You keep it safe instead." CR>)>>
 <ROUTINE PIP-F ()
-	<COND (<VERB? PLAY> <TELL "Pip lets you shape a scrap of dough. You make a little cloud, and he sets it on the tray beside the real biscuits." CR>)
+	<COND (<AND <VERB? SHOW> <EQUAL? ,PRSI ,PIP> <EQUAL? ,PRSO ,SPOON>> <TELL "“Keep it for now,” Pip says. “It’s narrow enough to clear the garden gutter without pulling up the seedlings.”" CR>)
+	      (<VERB? PLAY> <TELL "Pip lets you shape a scrap of dough. You make a little cloud, and he sets it on the tray beside the real biscuits." CR>)
 	      (<VERB? LISTEN> <COND (,REPORT-READ <TELL "Pip is quiet, but his fingers still tap a small, thoughtful beat on the table." CR>) (T <TELL "Pip hums a tune that is mostly wrong notes in exactly the right places." CR>)>)
 	 (<VERB? SMELL> <TELL "Pip smells of warm butter and flour. He always does." CR>)
 	 (<VERB? RUB> <TELL "Pip pats your hand and leaves a floury print on it. “There. Now you're part of the kitchen.”" CR>)
@@ -349,7 +352,7 @@
 	 (T <TELL "Pip measures very small things with great care.">
 	 <COND (<IN? ,SPOON ,KITCHEN> <TELL " You may borrow the spoon.">)>
 	 <TELL " Ask him about the forecast, yesterday, or a promise." CR>)>)
-	 (<VERB? TELL>
+	 (<AND <VERB? TELL> <EQUAL? ,PRSO ,PIP>>
 	 <COND (<EQUAL? ,PRSI ,YESTERDAY>
 	        <COND (,AGREED
 	               <TELL "“I baked another batch today,” says " D ,PIP ", counting with a knuckle. “This time I made enough for the cloud.”" CR>)
@@ -385,7 +388,8 @@
 	 (T <TELL "The tune keeps tripping over two words that sound alike: “whether” and “weather”. Aster is saving the last line. Ask him for it." CR>)>)>>
 
 <ROUTINE CLOUD-F ()
-	<COND (<VERB? PLAY> <TELL "You blow gently. Nimbus drifts back a little, then drifts closer, as if playing tag. A single drop lands on your nose." CR>)
+	<COND (<AND <VERB? GIVE> <EQUAL? ,PRSI ,CLOUD>> <TELL "Nimbus drifts back a little. “It would get soaked. You keep it.”" CR>)
+	      (<VERB? PLAY> <TELL "You blow gently. Nimbus drifts back a little, then drifts closer, as if playing tag. A single drop lands on your nose." CR>)
 	      (<VERB? SMELL> <TELL "The air beside Nimbus smells of rain on dry earth." CR>)
           (<VERB? EXAMINE>
 	 <COND (,PUBLISHED <TELL "Nimbus is light around the edges. “Shall we drizzle or make a puddle-sized shower? Either way, anyone may ask for a pause.”" CR>)
@@ -404,9 +408,11 @@
 	 (T <COND (<NOT ,APOLOGY> <SCORE-UPD 5>)> <SETG APOLOGY T> <TELL "Nimbus reads the report. “Ludo wasn't cross with me?” The rain inside loosens. You say the Bureau should have listened when Ludo asked. For the first time, Nimbus stops apologizing. “Then we need a different promise. One with a pause.”" CR>)>)
 	 (<EQUAL? ,PRSO ,FLOWER> <TELL "Nimbus touches the flower with a cool edge. “Ludo kept the blue one for me.” A little of yesterday becomes something worth keeping." CR>)
 	 (T <TELL "Nimbus looks, but it needs understanding rather than equipment. The old report might explain yesterday." CR>)>)
-	 (<VERB? TELL>
+	 (<AND <VERB? TELL> <EQUAL? ,PRSO ,CLOUD>>
 	 <COND (<AND <EQUAL? ,HERE ,HOLLOW> <NOT <IN? ,RIBBON ,CHIME>>> <TELL "The chime breaks every sentence. Soften it before a conversation." CR>)
-	 (<EQUAL? ,PRSI ,PAUSE> <COND (<NOT ,PAUSE-KNOWN> <SCORE-UPD 3>)> <SETG PAUSE-KNOWN T>
+	 (<EQUAL? ,PRSI ,PW-GARDEN-TOPIC>
+          <TELL "“The garden could use a little rain,” Nimbus says. “But I want to be able to stop before the seedlings are underwater.”" CR>)
+         (<EQUAL? ,PRSI ,PAUSE> <COND (<NOT ,PAUSE-KNOWN> <SCORE-UPD 3>)> <SETG PAUSE-KNOWN T>
 	 <TELL "“If anyone says pause, I stop,” Nimbus says. “Including me. We listen, then decide together whether to continue.">
 	 <COND (,AGREED <TELL " That is our promise now.”" CR>)
 	 (T <TELL " Could that be part of the promise?”" CR>)>)
@@ -446,7 +452,9 @@
 	 (T <COND (<NOT ,AGREED> <SCORE-UPD 5>)> <SETG AGREED T> <FCLEAR ,COMMA-BISCUITS ,INVISIBLE> <MOVE ,CLOUD ,TERRACE> <FCLEAR ,HOLLOW-SCENT ,INVISIBLE>
 	 <TELL "You promise rain for the garden, a clear gutter for the roots, and a pause whenever anyone asks. Including Nimbus. The cloud unfolds. “Then I would like to come back.” It slips west and south to the warm terrace, keeping pace with no one but itself." CR>)> <RTRUE>>
 <ROUTINE CARD-F ()
-    <COND (<VERB? EXAMINE READ>
+    <COND (<AND <VERB? TAKE> <NOT <FSET? ,CARD ,TOUCHBIT>> <NOT <HELD? ,CARD>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "You pick up the weather card. There is room for a plan for the rain, and a box at the edge for Mica’s seal." CR>)> <RTRUE>)
+       (<VERB? EXAMINE READ>
      <COND (,PUBLISHED <TELL "The words are yours. Now every rooftop is repeating them: PAUSE WHEN ANYONE ASKS. INCLUDING THE CLOUD." CR>)
            (,CARD-APPROVED <TELL "Mica has approved your card: rain in the garden, measured by need; pause on request; Nimbus may pause too. It belongs in the broadcast slot east of the post." CR>)
 	 (,CARD-WRITTEN <TELL "Your card records the garden route, the clear gutter, and the pause rule. Mica needs to read it before publication." CR>)
@@ -460,7 +468,8 @@
 	 (T <COND (<NOT ,CARD-WRITTEN> <SCORE-UPD 3>)> <SETG CARD-WRITTEN T> <TELL "You write the wind route you measured and the gutter you cleared, then the part in the largest letters: PAUSE WHEN ANYONE ASKS. INCLUDING THE CLOUD. Mica should read this card before it goes out." CR>)>)
 	 (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,SLOT>> <PUBLISH-CARD>)>>
 <ROUTINE MICA-F ()
-	<COND (<VERB? PLAY> <TELL "Mica almost starts a game of I-spy, then remembers the parade. “Later,” she says, and very nearly smiles." CR>)
+	<COND (<AND <VERB? TELL> <EQUAL? ,PRSO ,MICA> <EQUAL? ,PRSI ,PW-PARADE-TOPIC>> <TELL "“They’re setting out chairs below the balcony,” Mica says. “If the rain has to go somewhere, let’s find somewhere that needs it.”" CR>)
+	      (<VERB? PLAY> <TELL "Mica almost starts a game of I-spy, then remembers the parade. “Later,” she says, and very nearly smiles." CR>)
 	      (<VERB? LISTEN> <COND (,PUBLISHED <TELL "Mica is humming along with the broadcast, a little off key." CR>) (T <TELL "Tap, tap, tap goes Mica's foot. She is counting the minutes until the parade." CR>)>)
 	 (<VERB? SMELL> <TELL "Mica smells of ink, sealing wax and the rain on her sleeves." CR>)
 	 (<VERB? EXAMINE>
@@ -469,7 +478,7 @@
 	 (,CARD-WRITTEN <TELL "Mica listens without interrupting. “Show me the card. I should learn to sign a promise I did not invent.”" CR>)
 	 (,AGREED <TELL "Mica listens without interrupting. “Write the card. I should learn to sign a promise I did not invent.”" CR>)
 	 (T <TELL "Mica's fingers tap an impatient rhythm, then stop when you look. Ask about the forecast, yesterday, or a promise." CR>)>)
-	 (<VERB? TELL>
+	 (<AND <VERB? TELL> <EQUAL? ,PRSO ,MICA>>
 	 <COND (<EQUAL? ,PRSI ,YESTERDAY> <TELL "“I filed the report without asking how Nimbus felt,” Mica admits. “It is in the archive south of the dispatch post. I should have opened yesterday before writing tomorrow.”" CR>)
 	 (<OR <EQUAL? ,PRSI ,PROMISE> <EQUAL? ,PRSI ,PAUSE>>
 	 <TELL "“If we can ask a cloud to work, it can ask us to stop,” Mica says slowly.">
@@ -535,23 +544,24 @@
 <ROUTINE V-WEATHER-HINT ("AUX" STAGE NEED-PADDING)
 	<SET NEED-PADDING <AND <NOT ,AGREED> <NOT <IN? ,RIBBON ,CHIME>>>>
 	<SET STAGE <COND (<AND .NEED-PADDING <EQUAL? ,HERE ,ARCH ,HOLLOW>> 4)
-		(<NOT ,WIND-KNOWN> 1) (<NOT ,GUTTER-READY> 2) (<NOT ,REPORT-READ> 3) (.NEED-PADDING 4) (<NOT ,LISTENED> 5) (<NOT ,APOLOGY> 6) (<NOT ,PAUSE-KNOWN> 7) (<NOT ,AGREED> 8) (<NOT ,CARD-WRITTEN> 9) (<NOT ,CARD-APPROVED> 10) (<NOT ,PUBLISHED> 11) (T 12)>>
+		(<NOT ,WIND-KNOWN> <COND (<IN? ,BUTTON ,ROOK> 13) (T 1)>) (<NOT ,GUTTER-READY> 2) (<NOT ,REPORT-READ> 3) (.NEED-PADDING 4) (<NOT ,LISTENED> 5) (<NOT ,APOLOGY> 6) (<NOT ,PAUSE-KNOWN> 7) (<NOT ,AGREED> 8) (<NOT ,CARD-WRITTEN> 9) (<NOT ,CARD-APPROVED> 10) (<NOT ,PUBLISHED> 11) (T 12)>>
 	<COND (<NOT <EQUAL? .STAGE ,HINT-STAGE>> <SETG HINT-STAGE .STAGE> <SETG HINT-LEVEL 0>)>
 	<COND (<L? ,HINT-LEVEL 3> <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>
 	<TELL "Hint " N ,HINT-LEVEL " of 3: ">
 	<COND
-	 (<EQUAL? .STAGE 1> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Who is holding the wind still?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Aster in the rookery wants a fair trade. Search " THE ,APRON ,PERIOD>) (T <TELL "GIVE BUTTON TO ROOK, then TURN VANE on the perch." CR>)>)
-	 (<EQUAL? .STAGE 2> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Look at the garden roots. How could a little rain reach them all?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "A narrow scoop can clear the gutter without pulling roots. Borrow the kitchen spoon." CR>) (T <TELL "DIG GUTTER WITH SPOON." CR>)>)
-	 (<EQUAL? .STAGE 3> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "What happened yesterday? Look for what the Bureau filed away." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Open the archive weatherbox. Bring its folded report to the warm kitchen." CR>) (T <TELL "STEAM REPORT OVER KETTLE, then READ REPORT." CR>)>)
-	 (<EQUAL? .STAGE 4> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "A voice needs room between sounds. Listen at the whisper arch." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Something soft can pad the chime. The laundry apron has soft ribbon." CR>) (T <TELL "At the arch, TIE RIBBON TO CHIME." CR>)>)
-	 (<EQUAL? .STAGE 5> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Before another instruction, give Nimbus time to finish." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Cloud Hollow is east of the whisper arch. Listening is an action, too." CR>) (T <TELL "LISTEN TO CLOUD." CR>)>)
-	 (<EQUAL? .STAGE 6> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Nimbus needs to know you understand yesterday." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Old evidence can be kinder than saying someone should feel differently." CR>) (T <TELL "SHOW REPORT TO CLOUD." CR>)>)
-	 (<EQUAL? .STAGE 7> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "How could the cloud safely stop doing a good job?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Ask Nimbus what a pause would mean." CR>) (T <TELL "ASK CLOUD ABOUT PAUSE." CR>)>)
-	 (<EQUAL? .STAGE 8> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "A route, a prepared garden, and permission to pause can become one promise." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Talk to Nimbus about making that promise together." CR>) (T <TELL "TELL CLOUD ABOUT PROMISE." CR>)>)
-	 (<EQUAL? .STAGE 9> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The town needs to hear what you and Nimbus agreed." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Take the weather card from the dispatch post. Give the promise written words." CR>) (T <TELL "WRITE CARD." CR>)>)
-	 (<EQUAL? .STAGE 10> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Mica must listen to the new promise too." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Bring the written card to Mica at the dispatch post." CR>) (T <TELL "GIVE CARD TO MICA." CR>)>)
-	 (<EQUAL? .STAGE 11> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "A private promise should become public responsibility." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "The forecast balcony east of the post has a broadcast slot." CR>) (T <TELL "PUT CARD IN SLOT." CR>)>)
-	 (<EQUAL? .STAGE 12> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "What size of rain would you and Nimbus like?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus waits on the terrace. Both choices keep " THE ,PAUSE ,PERIOD>) (T <TELL "DRIZZLE CLOUD or SHOWER CLOUD." CR>)>)
+	 (<EQUAL? .STAGE 1> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Who is holding the wind still?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Aster in the rookery wants a fair trade. Something is making the pockets of the laundry apron bulge." CR>) (T <TELL "Aster will let go of the counterweight for the shiny button. Then the vane on the deck can show which way the wind blows." CR>)>)
+	 (<EQUAL? .STAGE 2> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The garden plants are thirsty. How could a little rain reach them all?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "A narrow spoon hangs beside the kettle in the kitchen." CR>) (T <TELL "The narrow kitchen spoon fits the gutter without touching the roots." CR>)>)
+	 (<EQUAL? .STAGE 3> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The Bureau kept a record of what happened yesterday." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "The archive weatherbox holds a report with a stiff fold. The kitchen air is warm and damp." CR>) (T <TELL "Steam rising from the kitchen kettle can soften the hard fold in the paper." CR>)>)
+	 (<EQUAL? .STAGE 4> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The chime at the whisper arch drowns out a voice." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Something soft can pad the chime. The laundry apron has soft ribbon." CR>) (T <TELL "The wool ribbon in the apron is long enough to pad the clapper at the arch." CR>)>)
+	 (<EQUAL? .STAGE 5> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Nimbus has something to say before the Bureau gives another instruction." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Cloud Hollow is east of the whisper arch. Listening is an action, too." CR>) (T <TELL "When the chime quiets, there is room to hear Nimbus speak in Cloud Hollow." CR>)>)
+	 (<EQUAL? .STAGE 6> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Nimbus needs to know you understand yesterday." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Old evidence can be kinder than saying someone should feel differently." CR>) (T <TELL "The report records who asked for a pause yesterday. Nimbus has only heard one side of that story." CR>)>)
+	 (<EQUAL? .STAGE 7> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "How could the cloud safely stop doing a good job?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus remembers what happened when Ludo asked the rain to stop." CR>) (T <TELL "Yesterday Ludo asked the rain to stop. What would let Nimbus call a pause, too?" CR>)>)
+	 (<EQUAL? .STAGE 8> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "A route, a prepared garden, and permission to pause can become one promise." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus has a say in how the promise will work." CR>) (T <TELL "There is a safe route, a clear gutter and a way to ask for a pause. Those are the parts of a promise Nimbus can keep." CR>)>)
+	 (<EQUAL? .STAGE 9> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "The town needs to hear what you and Nimbus agreed." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "The Dispatch Post keeps blank weather cards for promises like yours." CR>) (T <TELL "The blank weather card has space for the promise and the pause rule." CR>)>)
+	 (<EQUAL? .STAGE 10> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Mica must listen to the new promise too." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Mica is waiting at the Dispatch Post with the bureau seal." CR>) (T <TELL "The written weather card still needs Mica’s seal. Mica is waiting at the Dispatch Post." CR>)>)
+	 (<EQUAL? .STAGE 11> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "A private promise should become public responsibility." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "The forecast balcony east of the post has a broadcast slot." CR>) (T <TELL "The broadcast slot on the balcony is exactly as wide as a signed weather card." CR>)>)
+	 (<EQUAL? .STAGE 13> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Since Aster let go of the counterweight, the weather vane can move." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "The vane deck is east of the rookery. A ladder climbs there from the terrace." CR>) (T <TELL "A nudge will let the free vane swing into the wind. Its arrow shows a way from Cloud Hollow to the garden." CR>)>)
+	 (<EQUAL? .STAGE 12> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "What size of rain would you and Nimbus like?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus waits on the terrace. Both choices keep " THE ,PAUSE ,PERIOD>) (T <TELL "Nimbus is waiting on the terrace. A drizzle falls gently; a short shower would fill the gutter faster." CR>)>)
 	>>
 <ROUTINE V-STEAM () <TELL "Warm damp air is useful for a stubborn paper fold, not for that." CR>>
 <ROUTINE V-WRITE-ON ()

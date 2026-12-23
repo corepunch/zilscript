@@ -6,10 +6,14 @@
     <CO-RESUME ,CO "look">
 
     ;"Hints reveal help progressively instead of dumping the solution."
-    <ASSERT-TEXT "meant to be opened" <CO-RESUME ,CO "hint">>
-    <ASSERT-TEXT "cutting instrument" <CO-RESUME ,CO "hints">>
-    <ASSERT-TEXT "use it on the chains" <CO-RESUME ,CO "hint">>
-    <ASSERT-TEXT "ATTACK CHAINS WITH SCALPEL" <CO-RESUME ,CO "hint">>
+    <ASSERT-TEXT "voice in your dream gave you a number" <CO-RESUME ,CO "hint">>
+    <ASSERT-TEXT "records in reception" <CO-RESUME ,CO "hints">>
+    <ASSERT-TEXT "papers on the floor" <CO-RESUME ,CO "hint">>
+    <SETG HERE ,PATIENT-WARD>
+    <MOVE ,WINNER ,PATIENT-WARD>
+    <ASSERT-TEXT "holding the morgue door handles" <CO-RESUME ,CO "hint">>
+    <ASSERT-TEXT "cutting instrument" <CO-RESUME ,CO "hint">>
+    <ASSERT-TEXT "narrow edge" <CO-RESUME ,CO "hint">>
 
     ;"Coal cannot be recovered bare-handed."
     <SETG HERE ,BOILER-ROOM>

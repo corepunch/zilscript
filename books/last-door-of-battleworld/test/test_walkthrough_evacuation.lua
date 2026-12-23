@@ -10,6 +10,25 @@ local function choose(command)
 end
 local function select(_, command) return choose(command) end
 
+-- A player can feed the families before discovering the signal flags.
+local late = Walk.new("books.last-door-of-battleworld.last-door-of-battleworld", 97)
+late:play({
+    "storm", "take coil", "north", "put coil in relay",
+    { "north", expect = "guards the gatehouse steps" },
+    { "climb steps", expect = "Read the passenger board" },
+    "north", "pull winch", "north", "east", "north",
+    { "use board", expect = "above the schoolyard" },
+    "south", "west", "west", "north", "use board", "north", "pull grain scoop",
+    "north", "open ration chest", "north", { "examine roll", expect = "gatehouse steps" },
+    "east", { "open gate", expect = "bridge south of the market" },
+    "down", "south", { "south", expect = "steps up to the gatehouse are open" },
+    { "examine gatehouse", expect = "lever handles" }, "climb steps",
+})
+assert(late.env.HERE == late.env.BWX_GATEHOUSE and not late.env.BW_EVAC_ROUTE)
+late:play({ "pull canal lever", "down", "north", "north", "up", "west",
+    "read muster roll", "east", { "open gate", expect = "ferry crew" } })
+assert(late.env.BW_EVAC_ROUTE == 2)
+
 walk:play({ "choose storm", "take coil", "north", "put coil in relay", "north", "north", "pull winch", "north" })
 assert(walk.env.HERE == walk.env.MARKET)
 walk:play({ "south", "south" })

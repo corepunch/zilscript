@@ -2,7 +2,7 @@
 
 <OBJECT CREW (IN BRIDGE) (FLAGS ACTORBIT) (DESCFCN CREW-F) (ACTION CREW-F)
  (DESC "rescue crew")
- (SYNONYM CREW RESCUERS NET CHIEF)
+ (SYNONYM CREW RESCUERS NET CHIEF FIREFIGHTERS)
  (ADJECTIVE RESCUE)>
 
 <OBJECT MD-DECKHAND (IN MD-FERRY-LANDING) (DESC "deckhand")
@@ -10,21 +10,22 @@
  (FLAGS ACTORBIT NDESCBIT) (DESCFCN MD-DECKHAND-F) (ACTION MD-DECKHAND-F)>
 
 <OBJECT MD-PATIENTS (IN MD-CLINIC-WARD) (DESC "clinic patients")
- (SYNONYM PATIENT PATIENTS PEOPLE) (ADJECTIVE CLINIC WARD)
- (FLAGS NDESCBIT) (ACTION MD-PATIENTS-F)>
+ (SYNONYM PATIENT PATIENTS PEOPLE MARA) (ADJECTIVE CLINIC WARD)
+ (FLAGS ACTORBIT NDESCBIT) (ACTION MD-PATIENTS-F)>
 
 <OBJECT MD-STALLHOLDERS (IN MD-MARKET-HALL) (DESC "stallholders")
- (SYNONYM STALLHOLDERS VENDORS PEOPLE) (ADJECTIVE MARKET)
- (FLAGS NDESCBIT) (ACTION MD-STALLHOLDERS-F)>
+ (SYNONYM STALLHOLDER STALLHOLDERS VENDOR VENDORS PEOPLE TOMAS) (ADJECTIVE MARKET)
+ (FLAGS ACTORBIT NDESCBIT) (ACTION MD-STALLHOLDERS-F)>
 
 <ROUTINE CREW-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <COND (,RESCUED <TELL CTHE ,CREW " is below the bridge." CR>)
-              (T <TELL CTHE ,CREW " holds a net below." CR>)>)
+              (<MD-STRAP-TAUT?> <TELL CTHE ,CREW " holds the net just below the door." CR>)
+              (T <TELL CTHE ,CREW " braces below." CR>)>)
        (.CONTEXT <RFALSE>)
        (<VERB? EXAMINE>
         <COND (,RESCUED <MSG-CREW-EXAMINE-RESCUED>)
               (T <MSG-CREW-EXAMINE>)>)
-       (<VERB? TELL HELLO ANSWER YELL>
+       (<OR <AND <VERB? TELL> <EQUAL? ,PRSO ,CREW>> <VERB? HELLO ANSWER YELL>>
         <COND (<AND <VERB? TELL> ,PRSI> <MSG-CREW-TOPIC ,PRSI>)
               (,RESCUED <MSG-CREW-TELL-RESCUED>)
               (T <MSG-CREW-TELL>)>
@@ -38,31 +39,33 @@
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <MD-INEZ-APPEARANCE>)
        (.CONTEXT <RFALSE>)
        (<AND <VERB? RPG-RESCUE PULL MOVE> <EQUAL? ,PRSO ,MD-DECKHAND>>
-        <COND (,MD-FERRY <TELL "Inez is already ashore. Her crew can answer one of the signals in the cabin." CR>)
-              (<NOT ,MD-PLATFORM> <TELL "The boat is still below the landing. Use the pump walk to raise the ferry platform first." CR>)
-              (<NOT ,MD-LINE> <TELL "The ferry slips out of reach. Secure its line with the hook from the pump store first." CR>)
+        <COND (,MD-FERRY <TELL "Inez plants both boots on dry boards. 'I'm all right. Still work to do, though.'" CR>)
+              (<NOT ,MD-PLATFORM> <TELL "The deckhand reaches up, but the platform is under water and there's nowhere for her to put a foot. 'The pump bay's flooded,' she says." CR>)
+              (<NOT ,MD-LINE> <TELL "The ferry sheers away as the deckhand reaches for you. The loose end of the line skitters across the platform." CR>)
               (T <SETG MD-FERRY T>
                  <SCORE-UPD 5>
                  <FCLEAR ,MD-DECKHAND ,NDESCBIT>
                  <MOVE ,MD-DECKHAND ,MD-QUAY>
-                 <TELL "You bring the deckhand over the last strip of moving water. 'Inez,' she says as she climbs. 'My crew can get one district moving. Signal from the cabin. I'll check in at the quay shelter first.'" CR>)>)
+                 <TELL "You brace your boots as the deckhand steps off the ferry. 'Inez,' she says, wringing one mitt. 'My crew can get one district moving. The signal cabin is west. I'll wait in the quay shelter just south of it.'" CR>)>)
        (<AND <EQUAL? ,PRSI ,MD-DECKHAND> <EQUAL? ,PRSO ,MD-CHALK-TUBE> <VERB? MD-SHOW>>
         <TELL "Inez watches the chalk dust gather in the join of her thumb. “The old marks kept us off the wrong step, before they put lamps along the quay.” She presses her clear hand against your sleeve. “Keep it dry.”" CR>)
        (<AND <EQUAL? ,PRSO ,MD-DECKHAND> <VERB? EXAMINE TELL TALK LISTEN HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <COND (<AND ,MD-CREW <L? ,MD-CREW-PHASE 3>>
                <COND (<EQUAL? ,MD-CREW 1>
-                      <TELL "Inez walks briskly enough to keep the rest of the crew together. “Clinic,” she says, without breaking step. “Mara's tram is a trolley and it needs a ramp.”" CR>)
-                     (T <TELL "Inez signals left with a wet mitt. “We're going to take the weight at the market. If you get there first, read the load board before you touch the brake.”" CR>)>)
+                      <TELL "Inez walks briskly enough to keep the crew together. “Mara has a trolley full of patients. We're going to lift their ramp.”" CR>)
+                     (T <TELL "Inez signals left with a wet mitt. “Tomas has people stranded on the high stalls. My crew will clear the dry aisle.”" CR>)>)
               (<EQUAL? ,MD-CREW 1>
                <COND (,MD-CLINIC <TELL "Inez shakes water out of the ward blankets and folds the dry sides in. “Mara counted everyone. I'm waiting to hear Tomas do the same.”" CR>)
-                     (,MD-RAMP <TELL "Inez braces a hand on the raised ramp. “It'll hold. Mara will need you inside, where the cuts in the handrail are.”" CR>)
-                     (T <TELL "Inez is on the clinic call. Her crew is spread across the ward." CR>)>)
+                     (,MD-RAMP <TELL "Inez braces a hand on the raised ramp. “It'll hold. Mara has the trolley inside.”" CR>)
+                     (T <TELL "Inez lifts her shoulder under the ramp rail. “I've got the crew in place. We can hear the intercom out here.”" CR>)>)
               (<EQUAL? ,MD-CREW 2>
                <COND (,MD-MARKET <TELL "Inez puts the baker's paper bag inside her jacket. “I'm only keeping the starter warm until Tomas gets the stoves going.”" CR>)
-                     (,MD-CART <TELL "Inez's crew has opened the stock passage. Tomas is waiting for you in the market hall." CR>)
-                     (T <TELL "Inez's crew has the cart braced. Pull its brake when you've checked " THE ,MD-LOAD-BOARD ,PERIOD>)>)
-              (,MD-FERRY <TELL "Inez is safe. Her crew can take one call from the signal cabin." CR>)
+                     (,MD-BENCH <TELL "Inez's crew holds the dry aisle clear while Tomas counts people onto the bench." CR>)
+                     (T <TELL "Inez's crew has cleared the dry aisle, but the floodwater still cuts it off from the stallholders." CR>)>)
+              (,MD-FERRY <TELL "Inez points at the cabin windows. 'Two calls, one crew. We can lift the clinic's ramp or clear the dry aisle at the market.'" CR>)
+              (<NOT ,MD-PLATFORM>
+               <TELL "The deckhand has both hands on the rail. 'The ferry's afloat. It's the platform that's under. The pumps are below the landing.'" CR>)
               (,MD-LINE <TELL "'The line's holding,' the deckhand says. 'Can you help me onto the landing?'" CR>)
               (T <TELL "The deckhand keeps one foot braced against the ferry rail. The boat slides out each time she reaches for the landing." CR>)>)>>
 
@@ -70,50 +73,66 @@
  <COND (<EQUAL? ,HERE ,MD-QUAY>
         <TELL "Inez is wringing the river out of one mitt, waiting for a call from the cabin." CR>)
        (<EQUAL? ,HERE ,MD-TRIAGE>
-        <TELL "Inez waits beside the incident board until the last person has reached the junction." CR>)
+        <TELL "Inez waits while her crew catches up." CR>)
        (<EQUAL? ,HERE ,MD-AMBULANCE-BAY>
-        <COND (,MD-RAMP <TELL "Inez stands clear of the raised ramp to leave Mara all its width." CR>)
-              (T <TELL "Inez puts a shoulder beneath the ramp's lifting rail and waits for a voice on the intercom." CR>)>)
+        <COND (,MD-RAMP <TELL "Inez keeps the ramp clear." CR>)
+              (T <TELL "Inez shoulders the ramp rail." CR>)>)
        (<EQUAL? ,HERE ,MD-MARKET-HALL>
-        <COND (,MD-CART <TELL "Inez has both hands off the cart now. She checks the stock doorway with one boot." CR>)
-              (T <TELL "Inez sets her heels against the street while the others take the cart's weight." CR>)>)
+        <COND (,MD-BENCH <TELL "Inez holds the aisle clear beside the braced bench." CR>)
+              (T <TELL "Inez clears the dry aisle." CR>)>)
        (<EQUAL? ,HERE ,MD-MARKET-ROOF>
-        <TELL "Inez holds her jacket closed around the baker's paper bag, as if the bread were already rising inside." CR>)
+        <TELL "Inez keeps the baker's starter warm inside her jacket." CR>)
        (T <RFALSE>)>
  <RTRUE>>
 
 <ROUTINE MD-PATIENTS-F ()
- <COND (<VERB? EXAMINE LISTEN>
-        <COND (,MD-CLINIC <TELL "Mara is taking names upstairs. Everyone made it out of the ward." CR>)
-              (T <TELL "Mara keeps a hand on the trolley. She needs a clear way upstairs and the names from " THE ,MD-MANIFEST ,PERIOD>)>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-CLINIC <TELL "The patients are safe upstairs. Mara stands at the foot of the stairs with her list." CR>)
+              (,MD-TROLLEY <TELL "Mara folds a blanket around the smallest patient. The others stand by the braked trolley." CR>)
+              (T <TELL "Mara grips the trolley handle with both hands. An empty blanket trails from the foot of the trolley into the water." CR>)>)
+       (<VERB? TELL TALK HELLO LISTEN>
+        <COND (,MD-CLINIC-REPORT <TELL "'Heights has our all-clear,' Mara says. 'I can get back to my patients.' " CR>)
+              (,MD-CLINIC <TELL "'I've counted everyone,' Mara says. 'The Heights will be waiting for our all-clear on the bay intercom.' " CR>)
+              (<NOT ,MD-RAMP> <TELL "'There's a drop at the end of the ramp,' Mara says. 'A trolley wheel would catch.' " CR>)
+              (<NOT ,MD-TROLLEY> <TELL "'It keeps slipping out of my hands,' Mara says, gripping the trolley handle." CR>)
+              (<NOT ,MD-MANIFEST-READ> <TELL "'Inez has the full list at the quay shelter,' Mara says. 'I need to know who I'm looking for.' " CR>)
+              (T <TELL "'I have every name,' Mara says. She makes room beside the trolley." CR>)>)
        (<VERB? RPG-RESCUE PULL MOVE>
         <COND (,MD-CLINIC <TELL "The patients are already safe." CR>)
-              (<NOT ,MD-MANIFEST-READ> <TELL "Mara won't leave anyone behind. Read Inez's manifest at the quay shelter." CR>)
-              (<NOT ,MD-RAMP> <TELL "The ramp must be up first. Use the intercom or the hand pump in the bay." CR>)
-              (<NOT ,MD-TROLLEY> <TELL "The trolley could skid. Set its catch before moving anybody." CR>)
+              (<NOT ,MD-RAMP> <TELL "The trolley stops at the drop to the receiving ramp. Mara draws it back before the front wheels can tip over." CR>)
+              (<NOT ,MD-TROLLEY> <TELL "The trolley skids sideways as the first patient reaches for it. Mara hauls it back by the handle." CR>)
+              (<NOT ,MD-MANIFEST-READ> <TELL "'I won't leave anyone behind,' Mara says. 'Inez has the manifest at the quay shelter.' " CR>)
               (T <SETG MD-CLINIC T>
                  <SCORE-UPD 5>
                  <COND (<EQUAL? ,MD-CREW 1> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
-                 <TELL "Mara calls each name as you help the patients upstairs. At the last landing a boy asks if he can be in charge of the blankets. Mara gives him two and goes back for more. The cabinet in the linen store can now spare its insulated link." CR>)>)>>
+                 <TELL "Mara calls each name as you help the patients upstairs. She puts a boy in charge of two blankets. 'That's everyone. The Heights is waiting on the bay intercom.' She points out the ward's spare insulated link on the shelf." CR>)>)>>
 
 <ROUTINE MD-STALLHOLDERS-F ()
- <COND (<VERB? EXAMINE LISTEN>
-        <COND (,MD-MARKET <TELL "Tomas has walked the stallholders upstairs and gone back to count empty stalls." CR>)
-              (T <TELL "Tomas takes the names of people waiting above the water. He needs a way down and a clear route out." CR>)>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-MARKET <TELL "Tomas looks up from his tally. All the stalls are empty now." CR>)
+              (,MD-BENCH <TELL "The first stallholder balances a foot on the braced bench. Tomas keeps his eyes on her shoe." CR>)
+              (T <TELL "Tomas counts the stallholders stranded on their ledges. One of them reaches a foot toward the aisle and draws it back from the water." CR>)>)
+       (<VERB? TELL TALK HELLO LISTEN>
+        <COND (,MD-MARKET-REPORT <TELL "'Even the baker made it,' Tomas says. 'The Heights saw our light.' " CR>)
+              (,MD-MARKET <TELL "'Everyone's upstairs,' Tomas says. 'There's a beacon on the roof for our all-clear.' " CR>)
+              (<NOT ,MD-BENCH> <TELL "'It's too far to step down from there,' Tomas says. 'The aisle on this side is dry.' " CR>)
+              (<NOT ,MD-MANIFEST-READ> <TELL "'I want to count them against the names on Inez's manifest at the quay shelter,' Tomas says." CR>)
+              (T <TELL "Tomas puts a finger against the first name on his list. 'I'm ready to count.' " CR>)>)
        (<VERB? RPG-RESCUE PULL MOVE>
         <COND (,MD-MARKET <TELL "The stallholders are upstairs and dry." CR>)
+              (<NOT ,MD-BENCH> <TELL "You reach for a stallholder's hand, but the gap is too wide to step across." CR>)
               (<NOT ,MD-MANIFEST-READ> <TELL "Tomas wants to check his names against Inez's manifest at the quay shelter." CR>)
-              (<NOT ,MD-BENCH> <TELL "The stallholders need a step down. The rescue bench is nearby." CR>)
               (T <SETG MD-MARKET T>
                  <SCORE-UPD 5>
                  <COND (<EQUAL? ,MD-CREW 2> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
-                 <TELL "You steady the bench while Tomas calls the first name. People come down in pairs. A baker comes last with a paper bag held over her head. 'Tomorrow's starter,' she says. 'We can feed people with that.' The cold store can spare its buffer cell now." CR>)>)>>
+                 <TELL "You steady the bench while Tomas calls each name. A baker comes last with a bag held over her head. 'Tomorrow's starter,' she says. 'We can feed people with that.' Tomas counts her onto the roof stair. 'That's everyone. The beacon's up there, with the spare buffer cell.' " CR>)>)>>
 
 <ROUTINE MSG-CREW-EXAMINE-RESCUED ()
  <TELL "The crew is wrapping the passengers in foil blankets on the riverbank. The chief gives you a thumbs-up." CR>>
 
 <ROUTINE MSG-CREW-EXAMINE ()
- <TELL "Firefighters in yellow coats hold a net over the river. Their chief looks from the overhead cable to the broken rails, then shouts up through the rain." CR>>
+ <COND (<MD-STRAP-TAUT?> <TELL "The firefighters brace their boots and stretch the net wide. The chief nods to the waiting passengers." CR>)
+       (T <TELL "Firefighters in yellow coats strain at the net. Their chief looks from the overhead cable to the broken rails." CR>)>>
 
 <ROUTINE MSG-CREW-TELL-RESCUED ()
  <COND (,MD-RELAY
@@ -122,7 +141,8 @@
         <TELL "\"Everybody's out,\" the chief calls, squeezing river water from a glove. \"That drone came from the relay station. Go and shut it down. I'll count them again.\"" CR>)>>
 
 <ROUTINE MSG-CREW-TELL ()
- <TELL "\"We've got the net,\" the chief calls. She takes a wrap of wet rope around her wrist. \"That cable won't hold for long. Get the people out; leave the tram to the river.\"" CR>>
+ <COND (<MD-STRAP-TAUT?> <TELL "\"We've got the net right under them!\" the chief calls. \"One at a time!\"" CR>)
+       (T <TELL "\"That cable won't hold for long,\" the chief calls. \"We can't keep the net under them while they're swinging!\"" CR>)>>
 
 <ROUTINE MSG-CREW-TOPIC (TOPIC)
  <COND (<EQUAL? .TOPIC ,TRAM>
@@ -137,7 +157,7 @@
                <TELL "The chief tests the net line, then eases it off her wrist. \"Nobody on the cable now. We can let go one hand at a time.\"" CR>)
               (<MD-STRAP-TAUT?>
                <TELL "\"That's held it,\" the chief calls as the net comes up square. \"Keep the strap there. Pass them down one at a time.\"" CR>)
-              (T <TELL "\"Don't pull on the cable,\" the chief says. She points past it, to the nearest rail. \"Clip the orange strap to that. The tram needs to stop swinging before little feet can find the step.\"" CR>)>)
+              (T <TELL "\"The cable moves with the tram!\" The chief points to the rail beside you. \"That one's still bolted down.\"" CR>)>)
        (<EQUAL? .TOPIC ,STATION ,STATION-DOOR>
         <COND (,MD-RELAY <MSG-CREW-TELL-RESCUED>)
               (,RESCUED
@@ -165,12 +185,12 @@
        (<VERB? TELL HELLO>
         <COND (<EQUAL? ,PRSI ,MD-COAT-CLAIM>
                <COND (,MD-CLAIM-DRY
-                      <TELL "Jude presses his pencil down until the point breaks. “Red button. I know whose that is. Leave the ticket on the return clips; someone should get to say the coat is theirs.”" CR>)
-                     (T <TELL "Jude catches the soggy corner before it tears. “Not over the kettle. There's dry heat under the drip rug. Give the paper time before you pick it up again.”" CR>)>)
+                      <TELL "Jude stops with his pencil halfway to the page. “Red button. The girl at the hatch asked for that one twice. She has her eye on the return clips.”" CR>)
+                     (T <TELL "Jude keeps his fingers clear of the soggy corner. “Wet ink comes away on your thumb. My cuffs were blue the first night I did this.”" CR>)>)
               (<EQUAL? ,PRSI ,MD-SORTING-HOOKS>
                <TELL "Jude runs his finger along the empty hooks. “The tags count coats going in. The claims tell me who came back for them.”" CR>)
               (T
-               <TELL "Jude pulls his sleeve out from under a hanger. “Try the hooks, or the wet claim on the bridge. I'll keep the empty hook for them.”" CR>)>
+               <TELL "Jude pulls his sleeve out from under a hanger. “I've got the coats sorted. Now I've got to match the voices at the hatch to the claims.”" CR>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
 
 <OBJECT MD-SALMA (IN MD-INSPECTION-CRADLE) (DESC "Salma")
@@ -178,7 +198,7 @@
  (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-SALMA-F) (ACTION MD-SALMA-F)>
 
 <ROUTINE MD-SALMA-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-SALMA " stands beside " THE ,MD-TOOL-CUP "." CR>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL "Salma braces herself against the rail." CR>)
        (.CONTEXT <RFALSE>)
        (<VERB? EXAMINE>
         <TELL "A grease line runs from Salma's little finger to the seam of her sleeve. She keeps one boot on a loose floorboard and looks for somewhere to hold on without reaching outside." CR>)
@@ -186,10 +206,11 @@
         <COND (<EQUAL? ,PRSI ,MD-CAGE-KEEPER ,MD-CHALK-TUBE>
                <COND (<IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>
                       <TELL "Salma flicks the pin with one finger. “Now the beam can knock. It can't take the chalk with it.”" CR>)
-                     (T <TELL "Salma holds up two fingers, as far apart as the pinholes. “We keep a retaining pin in the locker. Without it, anything in that cup will make the trip without us.”" CR>)>)
+                     (T <TELL "Salma rattles the loose keeper against the cup. “That joint opens right where we ride under the beam.”" CR>)>)
               (<NOT <0? ,MD-CAGE-PHASE>>
                <TELL "“Wait till you're level,” Salma says. She keeps her eyes on the uprights, not on you." CR>)
-              (T <TELL "Salma tries a flake of chalk against her thumbnail; it powders white. “I need a fresh mark on the upper beam, not a guess made in the dark.”" CR>)>
+              (,MD-CAGE-HIGH <TELL "Salma sights along the sill. “I can see the underside from here. The mark goes on top of the beam, at the Feeder Landing inspection bench.”" CR>)
+              (T <TELL "Salma looks up the guide track. “I need a fresh mark on the upper beam. The spare chalk isn't much good down here.”" CR>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
 
 <OBJECT MD-EDDA (IN MD-BELL-BENCH) (DESC "Edda")
@@ -197,26 +218,30 @@
  (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-EDDA-F) (ACTION MD-EDDA-F)>
 
 <ROUTINE MD-EDDA-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-EDDA " is at the bell bench." CR>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<IN? ,MD-EDDA ,MD-BELL-BENCH> <TELL "Edda checks the jaws of the vise." CR>)
+              (T <TELL "Edda stands beside the rehearsal curtain." CR>)>)
        (.CONTEXT <RFALSE>)
        (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? EXAMINE>>
         <TELL "Edda uses the side of her hand to test a surface, like someone who has learned not to put splinters where she grips a tool." CR>)
        (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? TELL HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <COND (<EQUAL? ,PRSI ,MD-PRACTICE-BELL ,MD-FELT-PAD>
-               <TELL "“It's not the sound we want to lose,” Edda says. “Just the bite at the end of it. Try a crescent of felt inside the bell.”" CR>)
+               <TELL "Edda squeezes the felt lining of the vise. “I need the clinic to hear the bell and still hear each other afterwards.”" CR>)
               (<EQUAL? ,PRSI ,MD-REHEARSAL-CURTAIN>
                <TELL "“The curtain isn't a door. It's insurance against a big voice being the only one you hear.”" CR>)
               (T
-               <TELL "Edda sets her palm against the wall. “Try the little bell, not an alarm bell. We're teaching the clinic how to walk out, not how to bolt.”" CR>)>)
+               <TELL "Edda sets her palm against the wall. “We're teaching the clinic how to walk out. Last time an alarm sounded, people ran straight past the landing.”" CR>)>)
        (<AND <EQUAL? ,PRSI ,MD-EDDA> <VERB? MD-SHOW GIVE>>
         <COND (<NOT <EQUAL? ,PRSO ,MD-PRACTICE-BELL>>
                <TELL "Edda wipes her hands, then waits to see what you mean to do with " THE ,PRSO ,PERIOD>)
               (<VERB? GIVE>
                <TELL "“Don't give it to me. I've got a grown-up reach.” Edda points low. “Let Mina decide what she can ring herself.”" CR>)
+              (<AND ,MD-PRACTICE-HEARD <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
+               <TELL "Edda is quiet long enough to hear Mina shift her feet. “That's the note we needed.”" CR>)
               (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
-               <TELL "Edda traces the crescent with a finger just short of touching it. “Now try a ring here. Can you hear anything afterwards?”" CR>)
-              (T <TELL "Edda leans just far enough to see the bare rim. “That edge will scream. Put the felt pad in first.”" CR>)>)>>
+               <TELL "Edda traces the crescent with a finger without touching it. “The clapper still has room. I wonder what it'll sound like from the curtain.”" CR>)
+              (T <TELL "Edda leans far enough to see the bare rim. “That's the edge that screamed last time.”" CR>)>)>>
 
 <OBJECT MD-MINA (IN MD-COMMON-LANDING) (DESC "Mina")
  (SYNONYM MINA GIRL) (ADJECTIVE PATIENT)
@@ -255,7 +280,7 @@
         <COND (,MD-LOW-WALK-OPEN
                <TELL "“It'll stay open,” says Nabil. “I checked the far step myself. Leave the pennant if you can; from the water you can't see a gate.”" CR>)
               (T
-               <TELL "He points at the white pier stone. “I can see a pennant on the signal arm from here. If I see someone needs the walk, I'll check the step and open it.”" CR>)>)
+               <TELL "Nabil keeps his eyes on the water. “The low step's for people getting off the ferry. From here I'd see a white flash over the pier before I'd see a passenger.”" CR>)>)
        (<AND <EQUAL? ,PRSO ,MD-RIVER-PENNANT> <EQUAL? ,PRSI ,MD-NABIL>
              <VERB? MD-SHOW GIVE>>
         <COND (<VERB? GIVE>
@@ -266,8 +291,10 @@
 <GLOBAL MD-BOY-TAPPED <>>
 <ROUTINE MD-BOY-FROM-BRIDGE-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-YELLOW-BOY>> <RFALSE>)
+       (<VERB? RPG-RESCUE LOWER> <PERFORM ,V?RPG-RESCUE ,TRAM> <RTRUE>)
        (<VERB? EXAMINE>
         <COND (,RESCUED <TELL "The boy has gone down with the crew. You can't see under the bridge from up here." CR>)
+              (<MD-STRAP-TAUT?> <TELL "The boy stretches a hand out of his yellow sleeve. He can almost reach you." CR>)
               (T <TELL "A wet yellow sleeve is folded over the tram's high window. Now and then, you see the hand move." CR>)>)
        (<AND <VERB? WAVE> <NOT ,RESCUED>>
         <TELL "One yellow sleeve lifts off the sill. The boy is watching your hands." CR>)

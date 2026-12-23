@@ -60,6 +60,7 @@
       (ACTION GATE-FCN)
       (NORTH TO ASHWORTH-ENTRANCE-HALL)
       (FLAGS RLANDBIT ONBIT)
+      (PSEUDO "STEG" LH-FOG-LANDING-NAME-F "NEBELSTEG" LH-FOG-LANDING-NAME-F)
       (GLOBAL FOG GATES PATH)>
 
 <ROOM ASHWORTH-ENTRANCE-HALL
@@ -72,6 +73,7 @@
       (WEST TO DINING-ROOM)
       (DOWN TO KITCHEN)
       (FLAGS RLANDBIT ONBIT)
+      (PSEUDO "BIBLIOTHEK" LH-LIBRARY-EXIT-F "SPEISEZIMMER" LH-DINING-EXIT-F)
       (GLOBAL CHANDELIER PORTRAITS RUG STUDY-DOOR BELL-WIRE FOG
               CASE-TOPIC EXPERIMENTS-TOPIC POISON-TOPIC)>
 
@@ -90,6 +92,7 @@
       (IN ROOMS)
       (DESC "Bibliothek")
       (ACTION LIBRARY-FCN)
+      (PSEUDO "BIBLIOTHEK" LH-LIBRARY-NAME-F)
       (WEST TO ASHWORTH-ENTRANCE-HALL)
       (EAST TO SECRET-PASSAGE IF CIPHER-SOLVED)
       (FLAGS RLANDBIT ONBIT)
@@ -178,8 +181,8 @@
       (IN LOCAL-GLOBALS)
       (DESC "Arbeitszimmertür")
       (LDESC "Eine massive Eichentür trennt das Arbeitszimmer von der Eingangshalle. Ihr Messingschloss ist alt und solide.")
-      (SYNONYM DOOR ENTRANCE BOLT ARBEITSZIMMERTÜR ARBEITSZIMMERTUER TÜR TUER)
-      (ADJECTIVE EICHEN VERSCHLOSSEN)
+      (SYNONYM DOOR ENTRANCE BOLT ARBEITSZIMMERTÜR ARBEITSZIMMERTUER EICHENTÜR EICHENTUER TÜR TUER)
+      (ADJECTIVE EICHEN VERSCHLOSSEN MASSIV MASSIVE)
       (FLAGS DOORBIT NDESCBIT)
       ;"Only a key or a pick is a sensible thing to try in this lock."
       (INTERACTIONS "OPEN:KEYRING,LOCKPICK-SET;UNLOCK:KEYRING,LOCKPICK-SET")
@@ -210,7 +213,7 @@
 <OBJECT LOCKED-BOX
       (IN STUDY)
       (DESC "verschlossenes Kästchen")
-      (SYNONYM BOX CONTAINER DIAL ENGRAVINGS ENGRAVING KÄSTCHEN KAESTCHEN SCHATULLE DREHSCHEIBE)
+      (SYNONYM BOX CONTAINER DIAL ENGRAVINGS ENGRAVING KÄSTCHEN KAESTCHEN SCHATULLE DREHSCHEIBE NAMENSSCHEIBE SCHEIBE)
       (ADJECTIVE VERSCHLOSSEN GRAVIERT)
       (FLAGS NDESCBIT CONTBIT SEARCHBIT TURNBIT)
       ;"The dial takes a name and nothing else; the box has no keyhole."
@@ -383,7 +386,7 @@
       (IN LIBRARY)
       (DESC "Bücherregal")
       (LDESC "Die Bücherregale reichen vom Boden bis zur Decke und sind voller Bände aller Art. Zwischen den Buchrücken deuten farbige Bänder auf eine verborgene Ordnung hin.")
-      (SYNONYM BOOKSHELVES BOOKSHELF SHELVES BOOKCASE SHELF BOOKS FOLIOS TITLES SPINE SPINES BÜCHERREGAL BUECHERREGAL REGAL)
+      (SYNONYM BOOKSHELVES BOOKSHELF SHELVES BOOKCASE SHELF BOOKS FOLIOS TITLES SPINE SPINES BÜCHER BUECHER BÜCHERREGAL BUECHERREGAL REGAL)
       
       (FLAGS NDESCBIT)
       (ACTION BOOKSHELF-F)>
@@ -393,7 +396,8 @@
       (IN LIBRARY)
       (DESC "Lesepult")
       (LDESC "Auf dem hölzernen Lesepult liegen Papiere verstreut. Darunter stecken beschriebene Seiten.")
-      (SYNONYM DESK PAPERS LESEPULT PULT)
+      (SYNONYM DESK PAPERS LESEPULT PULT PAPIERE BLÄTTER BLAETTER)
+      (ADJECTIVE LOSE LOSEN)
       
       (FLAGS NDESCBIT)
       (ACTION READING-DESK-F)>
@@ -490,7 +494,7 @@
       (IN LOCAL-GLOBALS)
       (DESC "blauer Wasserkessel")
       (LDESC "Auf dem Herd steht ein blauer Emaillekessel. Er ist noch so warm, dass an der Tülle Dampf aufsteigt.")
-      (SYNONYM KETTLE POT TEA CARD STEAM WASSERKESSEL KESSEL)
+      (SYNONYM KETTLE POT TEA CARD STEAM WASSERKESSEL KESSEL TEE)
       (ADJECTIVE BLUE ENAMEL WARM HOT)
       (FLAGS NDESCBIT READBIT)
       (ACTION KETTLE-F)>
@@ -500,7 +504,7 @@
       (IN ASHWORTH-ENTRANCE-HALL)
       (DESC "Klingeldraht")
       (LDESC "Neben der Tür zum Arbeitszimmer verläuft ein dünner Glockendraht.")
-      (SYNONYM WIRE CORD KLINGELDRAHT DRAHT)
+      (SYNONYM WIRE CORD KLINGELDRAHT GLOCKENDRAHT DRAHT)
       (ADJECTIVE BELL SERVANT THIN SERVANT-BELL CROOKED)
       (FLAGS NDESCBIT)
       (ACTION BELL-WIRE-F)>
@@ -750,7 +754,7 @@
       (DESC "Mr. Hudson")
       (LDESC "Der Butler wartet nervös im Zimmer der Bediensteten. Sein Blick ist unruhig. Zwischen seinen Fingern klimpert der Schlüsselbund.")
       (SYNONYM HUDSON BUTLER MR-HUDSON MAN)
-      
+      (ADJECTIVE MR)
       ;"He never leaves his quarters, whose description follows his mood."
       (FLAGS ACTORBIT NDESCBIT)
       (ACTION MR-HUDSON-F)>
@@ -768,7 +772,7 @@
       (DESC "Dr. Moriarty")
       (LDESC "Dr. Moriarty steht am Bücherregal. Er mustert dich mit kühlem, wachem Blick. Sein Gesicht lässt erkennen, wie wenig er von deinem Besuch hält.")
       (SYNONYM MORIARTY DR-MORIARTY DOCTOR SCIENTIST MAN ARZT)
-      
+      (ADJECTIVE DR)
       (FLAGS ACTORBIT NDESCBIT)
       (ACTION DR-MORIARTY-F)>
 
@@ -776,7 +780,7 @@
       (DESC "Inspektor Lestrade")
       (LDESC "Inspektor Lestrade von Scotland Yard wartet in der Eingangshalle auf deine Beweise. Sein Blick ist höflich und skeptisch.")
       (SYNONYM LESTRADE OFFICER DETECTIVE POLICE SCOTLAND-YARD YARDMAN INSPECTOR POLICEMAN INSPEKTOR POLIZIST)
-      
+      (ADJECTIVE INSPEKTOR)
       (FLAGS ACTORBIT NDESCBIT ARTICLEBIT)
       (ACTION INSPECTOR-F)>
 
@@ -991,7 +995,8 @@
 <ROOM LH-FOG-LANDING
  (IN ROOMS) (DESC "Nebelsteg") (FLAGS RLANDBIT ONBIT)
  (LDESC "Die matten Streben der Laterne werfen schwarze Schatten über das Geländer. Im Norden steht das Tor von Ashworth Manor.")
- (NORTH TO ASHWORTH-MANOR-GATE)>
+ (NORTH TO ASHWORTH-MANOR-GATE)
+ (PSEUDO "STEG" LH-FOG-LANDING-NAME-F "NEBELSTEG" LH-FOG-LANDING-NAME-F)>
 
 <OBJECT LH-FOG-LANDING-PROP
  (IN LH-FOG-LANDING) (DESC "gestreifte Schiffslaterne") (SYNONYM LANTERN SCHIFFSLATERNE) (ADJECTIVE GESTREIFT GESTREIFTE)

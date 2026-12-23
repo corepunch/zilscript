@@ -3,10 +3,10 @@
 <ROUTINE RUN-TEST ()
 	<CO-RESUME ,CO "look" T>
 	<ASSERT-TEXT "casebook" <CO-RESUME ,CO "read my casebook">>
-	<ASSERT-TEXT "The stopped office clock" <CO-RESUME ,CO "help">>
+	<ASSERT-TEXT "another clock has stopped" <CO-RESUME ,CO "help">>
 	<ASSERT-TEXT "voltage chart" <CO-RESUME ,CO "help">>
-	<ASSERT-TEXT "date the power fault" <CO-RESUME ,CO "help">>
-	<ASSERT-TEXT "TAKE CHART" <CO-RESUME ,CO "help">>
+	<ASSERT-TEXT "clock can stop during a power failure" <CO-RESUME ,CO "help">>
+	<ASSERT-TEXT "chart would record the failure" <CO-RESUME ,CO "help">>
 	;"ENTER STATION used to pick the station clock by its adjective."
 	<ASSERT-NOT-TEXT "hit your head" <CO-RESUME ,CO "enter station">>
 	<ASSERT "Entering the station walks into the hall" <EQUAL? ,HERE ,LB-HALL>>

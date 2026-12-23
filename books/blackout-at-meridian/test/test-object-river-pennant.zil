@@ -14,7 +14,7 @@
  <ASSERT "The pennant and signal arm meet in Turn Arch"
          <EQUAL? ,HERE ,MD-TURN-ARCH>
          <IN? ,MD-RIVER-PENNANT ,WINNER>>
- <ASSERT-TEXT "wind pulls the white cloth" <CO-RESUME ,CO "put pennant on signal arm">>
+ <ASSERT-TEXT "wind pulls the white cloth" <CO-RESUME ,CO "use pennant on signal arm">>
  <ASSERT "The signal is a real transfer, not a room flag"
          <IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM> <NOT ,MD-LOW-WALK-OPEN>>
  <CO-RESUME ,CO "wait"> <CO-RESUME ,CO "wait"> <CO-RESUME ,CO "wait">

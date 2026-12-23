@@ -6,14 +6,21 @@ local registry = Walk.new(story, 97)
 local e = registry.env
 registry:command("oben")
 assert(e.HERE == e.MS_REGISTER_LANDING)
+registry:play({
+	{ "nimm Gewicht", expect = "an einer Schiene" },
+	{ "tipp", expect = "Kabelschrank südlich" },
+})
 registry:command("süden")
 assert(e.HERE == e.MS_LEAD_LOCKER)
+registry:play({ { "untersuche Kabelschrank", expect = "Rücklaufbuchse im Osten" } })
 local lead = registry:command("untersuche Übungsblei")
 assert(lead:find("flaches und ein rundes Ende", 1, true), lead)
 registry:command("nimm Übungsblei")
+registry:play({ { "tipp", expect = "Rundung" } })
 registry:command("osten")
 local loop = registry:command("stecke Übungsblei in Rücklaufbuchse")
 assert(loop:find("Prüfkontakt", 1, true) and e.MS_RETURN_LOOP, loop)
+registry:play({ { "tipp", expect = "Prüfglocke" } })
 registry:command("westen")
 registry:command("süden")
 local bell = registry:command("klopfe an Prüfglocke")

@@ -46,7 +46,23 @@ Target: **2–4 exits for most rooms, up to 6 for hubs.** A single-exit room nee
 
 EXAMINE and TEXT responses describe what the player sees — they never tell the player what to do. Zork's dam has "a large wheel" and "a sluice gate"; it never says "turn the wheel to open the gate." Failed actions describe what goes wrong ("The door is locked."), never prescribe solutions.
 
-Every book has a **HINT** command with progressive 4-level hints (attention → direction → action → command). The game never volunteers solutions inline — players type HINT when stuck. See the [no-hand-holding rules](references/zork-prose-metrics.md#no-hand-holding--examine-describes-state-hint-gives-guidance) for the full verification checklist.
+Use **HINT** for progressive clues. Move from an observable problem to a place, a connection and finally the missing inference. Keep exact commands in the author's walkthrough unless the brief explicitly asks for a solution reveal. See the [hint examples](references/zork-prose-metrics.md#the-hint-command).
+
+### Can a first-time reader discover the next move?
+
+Before reading the solution, play from arrival through the next scene. Record the reader's first guesses, including the ones the parser rejected. If you already know the solution, label the replay as informed. Use the [testing checklist](../testing/SKILL.md#play-the-scene-in-the-readers-words) to turn those guesses into regressions.
+
+1. **Show the obstacle.** Give the reader a reason to act and a visible sign of what has to change. A drone between you and a lever tells you more than a drone hovering in a hall.
+2. **Reward handling.** A first pickup can reveal a hook's span, a part's destination or which end is worn. Let a fixed tool resist in a way that reveals how it moves. Where could the player learn this if they skip EXAMINE?
+3. **Honor the language of the scene.** Try the words in the description, dialogue and last failure, plus everyday alternatives. If a lamp swings, expect “swing lamp” and “point light at wall”. Use native Zork syntax, synonyms, scenery and object actions. Route equivalent intentions through the same physical checks. A wrong tool should reveal why it fails.
+4. **Show the consequence.** Distinguish an intermediate success from a finished rescue. Update LOOK, dialogue, inspection and hints. After a forced move, name the destination and make the return route visible. After a gate opens, show where it leads.
+5. **Leave the inference to the player.** A clue should respond to the reader's room, held items and current obstacle. Once the lamp has turned, point out what the drone has stopped guarding. Check optional detours, either order of parallel objectives and undoing a step.
+
+### Writing another language
+
+Keep word order in the story's `SYNTAX` declarations. For example, German can follow Zork's `GIVE` pattern with the recipient first and a separate item-first form using a preposition. Let each form pass fixed object slots to one action. If two bare nouns are ambiguous, keep the grammar limit. Avoid guessing roles from nearby actors, scanning input or changing the shared parser to make a particular sentence work.
+
+Play the opening in the target language before looking at the source-language walkthrough. Write down what you would say to a person in that scene. Keep one form of address throughout the narration and let the characters use the same names for things that the reader sees. In German, someone who sees *Fahrgäste* may offer help to *den Fahrgästen*. Someone holding a hook may think of *einhaken*, *befestigen* or *aufhängen*. Give the natural forms that fit the scene a shared object action. Keep the final clue about the physical relationship, even in a journal or a character's reply.
 
 ## Build one connected moment
 

@@ -5,7 +5,7 @@ local walk, env = hero.w, hero.env
 walk:play({
 	"take rescue strap", "tie strap to rails", "rescue tram", "east",
 	"turn inspection lamp", "pull lever", "west", "west", "south", "north",
-	{"examine ferry pennant", expect = "blue repair"}, "take pennant", "south",
+	{"examine ferry pennant", expect = "blue repair"}, {"take pennant", expect = "by its loop"}, "south",
 	"south", {"examine signal arm", expect = "slot at the tip"},
 	{"put pennant on signal arm", expect = "wind pulls the white cloth"},
 })

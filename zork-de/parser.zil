@@ -323,6 +323,19 @@
 
 <GLOBAL P-POSTNOMINAL-ADJECTIVE <>>
 
+;"An attached period after a title belongs to a following name.
+  Check the offsets in the lexical table so a separate dot still ends a command."
+<ROUTINE TITLE-PERIOD? (PTR LW NW "AUX" PREV)
+	<AND <EQUAL? .LW ,W?DR ,W?MR ,W?MS>
+	     <WT? .LW ,PS?ADJECTIVE>
+	     <NOT <WT? .LW ,PS?OBJECT>>
+	     <NOT <ZERO? .NW>>
+	     <NOT <WT? .NW ,PS?VERB>>
+	     <OR <WT? .NW ,PS?OBJECT> <WT? .NW ,PS?ADJECTIVE>>
+	     <SET PREV <REST ,P-LEXV <* <- .PTR ,P-LEXELEN> 2>>>
+	     <EQUAL? <+ <GETB .PREV 3> <GETB .PREV 2>>
+		     <GETB <REST ,P-LEXV <* .PTR 2>> 3>>>>
+
 <ROUTINE CLAUSE (PTR VAL WRD "AUX" OFF NUM (ANDFLG <>) (FIRST?? T) NW (LW 0))
 	<SET OFF <* <- ,P-NCN 1> 2>>
 	<COND (<NOT <EQUAL? .VAL 0>>
@@ -347,6 +360,8 @@
 			      <COND (<EQUAL? .NW ,W?OF>
 				     <SETG P-LEN <- ,P-LEN 1>>
 				     <SET PTR <+ .PTR ,P-LEXELEN>>)>)
+			     (<AND <EQUAL? .WRD ,W?PERIOD>
+				   <TITLE-PERIOD? .PTR .LW .NW>>)
 			     (<OR <EQUAL? .WRD ,W?THEN ,W?PERIOD>
 				  <AND <WT? .WRD ,PS?PREPOSITION>
 				       <GET ,P-ITBL ,P-VERB>

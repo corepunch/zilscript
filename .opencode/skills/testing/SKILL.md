@@ -28,11 +28,11 @@ and use the separate host tests for reader transport and saved-session replay.
 4. Categorize failures (parser/disambiguation/synonym/state/softlock/etc.).
 5. Fix and retest until transcript suite is stable.
 6. Validate interactions between timed systems and global mechanics.
-7. For each major puzzle, test commands the text actually suggests: a reasonable wrong hypothesis, alternate phrasing, success and repeat. Add adversarial cases for stateful branches.
+7. [Play the scene in the reader's words](#play-the-scene-in-the-readers-words) before using the walkthrough. Preserve failed first guesses as parser regressions.
 8. Run unwinnable-state probes (missed objects, irreversible actions, timer pressure) and document mitigation behavior.
 9. Verify danger telegraphing appears before lethal or high-cost consequences.
 10. Add transcript cases for playful/silly inputs to validate tone-preserving parser feedback.
-11. Verify hint escalation triggers only after repeated failure.
+11. Request every hint level and one extra. Check progression, the cap, and reset after progress or reversal. Ordinary failed actions should give physical feedback without advancing a requested hint sequence.
 12. Run the game through `llm.lua` one command per process using the same save file.
 13. For every new room or puzzle, run a fresh-game micro-playthrough before implementing the next slice.
 14. Promote each passing slice into an automated parser-driven walkthrough.
@@ -131,6 +131,24 @@ For direct ZIL tests, keep each assertion atomic. A successful coroutine resume 
 
 Missing prose vocabulary is a release-blocking parser defect. Follow "Object
 vocabulary is a prose contract" in `docs/WRITING_ADVENTURES.md`.
+
+## Play the scene in the reader's words
+
+Separate a missing story response from an unsupported sentence. Try the same objects with the book's declared syntax. If that works, record the grammar limit and verify that the rejected attempt left inventory, score and puzzle state intact. For German names, test the full name and a short name followed by an article. Check dotted titles and ordinary command breaks in the same scene.
+
+Start with the player-facing arrival text. Before opening source or a solved route, record what you think is wrong, what you try and the exact reply. If already familiar, distinguish that run from a fresh reader's. Record where outside help first became necessary. A solved route alone cannot establish discoverability.
+
+| Probe | Evidence to keep |
+| --- | --- |
+| Follow the wording | Try the noun and verb the narrator or NPC used, a common alternative, and the short form a beginner might try. If the ledger says to listen at the lookout, test bare `listen` there. |
+| Pick up or inspect | Check what the player learns after a direct pickup without prior examination. Try the wrong target, a missing tool and reversed order. Verify unchanged location, inventory, gates and score where appropriate. |
+| Cross the obstacle | Compare two phrasings from equivalent starting states. Assert a concrete effect through the parser. Repeat to catch duplicate awards and accidental reversals. Check deliberate reversals separately. |
+| Reorient | After success, interruption or forced movement, read LOOK and try the next action suggested by the reply. Verify the destination, way back, newly open routes, and the state of nearby people and objects. |
+| Ask for help | Check bare `help` alongside `help <person>`, and bare `save` alongside rescue vocabulary. Exercise hints before pickup, while holding the item, after use, after undoing it, and on a side route. Reject stale steps, impossible directions and literal solutions at every level, including the last. |
+
+Use the native parser for these checks. Exercise scenery declared before its action routine, two-object forms, and verbs shared across scenes. For example, a lamp used on a drone and a hook used on a line must each reach their own action. Retest a previous failure with the original wording, then replay through the following room without borrowing commands from the solution.
+
+Repeat the first play in each published language. For German, probe short and long imperatives, articles and inflected nouns, contractions, umlauts and their ASCII alternatives, and particles at the end of the sentence. Include forms like `zieh am Hebel`, `ziehe die Bremse an` and `hilf dem Jungen` where the scene calls for them. Try the full printed compound alongside its short noun. Two objects can share the same dictionary prefix. Test with both in scope. Check that the verb still works elsewhere, that a wrong tool preserves state and that a repeated success gives no extra points. Keep these probes in transcript tests. Use native vocabulary, syntax and object actions for fixes.
 
 ## Outputs
 - Updated transcripts

@@ -24,7 +24,7 @@
 <INSERT-FILE "zork-de.extra-verbs">
 <INSERT-FILE "zork-de.scenery">
 <INSERT-FILE "zork-de.book-banner">
-<GLOBAL SNAPSHOT-LAYOUT "pocket-weather:stove-scoop-1">
+<GLOBAL SNAPSHOT-LAYOUT "pocket-weather:de-rain-9">
 <DIRECTIONS NORTH EAST WEST SOUTH NE NW SE SW UP DOWN IN OUT LAND>
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

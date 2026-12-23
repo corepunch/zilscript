@@ -4,7 +4,7 @@
  <CO-RESUME ,CO "look" T>
  <ASSERT-TEXT "Hint 1 of 3" <CO-RESUME ,CO "hint">>
  <ASSERT-TEXT "Hint 2 of 3" <CO-RESUME ,CO "hint">>
- <ASSERT-TEXT "GIVE BUTTON TO ROOK" <CO-RESUME ,CO "hint">>
+ <ASSERT-TEXT "let go of the counterweight" <CO-RESUME ,CO "hint">>
  <CO-RESUME ,CO "take card"> <CO-RESUME ,CO "east">
  <ASSERT-TEXT "must approve" <CO-RESUME ,CO "put card in slot">>
  <ASSERT "unapproved card retained" <HELD? ,CARD>>
@@ -20,7 +20,7 @@
  <CO-RESUME ,CO "turn vane">
  <ASSERT-TEXT "Hint 1 of 3" <CO-RESUME ,CO "hint">>
  <CO-RESUME ,CO "down"> <CO-RESUME ,CO "north">
- <ASSERT-TEXT "Listen at the whisper arch" <CO-RESUME ,CO "help">>
+ <ASSERT-TEXT "chime at the whisper arch drowns out a voice" <CO-RESUME ,CO "help">>
  <ASSERT-TEXT "laundry apron has soft ribbon" <CO-RESUME ,CO "hints">>
  <ASSERT "looking for help does not solve the chime" <NOT <IN? ,RIBBON ,CHIME>>>
  <ASSERT-TEXT "ribbon can pad" <CO-RESUME ,CO "tie chime to spoon">>

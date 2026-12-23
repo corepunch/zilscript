@@ -1,13 +1,42 @@
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
+<SYNTAX GIVE OBJECT (MANY HELD HAVE) AN OBJECT (FIND ACTORBIT) (ON-GROUND) = V-GIVE PRE-GIVE>
+<SYNTAX LOOK AN OBJECT (HELD CARRIED ON-GROUND IN-ROOM MANY) = V-EXAMINE>
+<SYNTAX BENUTZE OBJECT (HELD HAVE) = V-PW-USE>
+<SYNTAX BENUTZE OBJECT (HELD HAVE) AN OBJECT = V-PW-USE>
+<SYNTAX BENUTZE OBJECT (HELD HAVE) IN OBJECT = V-PW-USE>
+<SYNONYM BENUTZE BENUTZ>
+<SYNONYM DRIZZLE GIESSE GIEßE GIESS GIEß>
+
+<ROUTINE V-PW-USE ()
+ <COND (<AND <EQUAL? ,PRSO ,SPOON> <EQUAL? ,HERE ,GARDEN>
+              <OR <NOT ,PRSI> <EQUAL? ,PRSI ,GUTTER>>>
+        <PERFORM ,V?DIG ,GUTTER ,SPOON> <RTRUE>)
+       (<AND <EQUAL? ,PRSO ,SPOON> <NOT ,PRSI>>
+        <TELL "Wo willst du mit dem schmalen Backlöffel graben? Der Regengarten liegt östlich der Terrasse." CR>)
+       (T <TELL "Sag genauer, was du damit tun willst." CR>)>>
+
+<ROUTINE PW-STEG-F ()
+ <COND (<VERB? EXAMINE> <TELL "Der schmale Steg trägt die Wetterfahne. Die Leiter führt zur Terrasse hinunter, das Krähennest liegt im Westen." CR>)>>
+
+<ROUTINE PW-STEG-WIND-F ()
+ <COND (<VERB? EXAMINE LISTEN> <PERFORM ,V?EXAMINE ,VANE> <RTRUE>)>>
+
+<ROUTINE PW-TERRACE-SKY-F ()
+ <COND (<VERB? EXAMINE> <TELL "Über der Terrasse weht der Wind am Messinghahn vorbei. Von hier unten ist sein Pfeil schwer zu erkennen." CR>)>>
+
 <SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
-<SYNTAX SHOW OBJECT (FIND ACTORBIT) OBJECT (HELD HAVE) = V-PW-ZEIGEN>
+<SYNTAX SHOW OBJECT (HAVE) AN OBJECT (FIND ACTORBIT) = V-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HAVE) = V-PW-ZEIGEN>
 <ROUTINE V-PW-ZEIGEN () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
 <SYNTAX HINT = V-WEATHER-HINT>
 <SYNONYM HINT HINTS HELP>
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX TIE OBJECT AROUND OBJECT = V-TIE>
+<SYNTAX TIE OBJECT AN OBJECT = V-TIE>
 <SYNTAX WRAP OBJECT AROUND OBJECT = V-TIE>
 <SYNTAX STEAM OBJECT OVER OBJECT = V-STEAM>
 <SYNTAX CLEAR OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
+<SYNTAX REINIGE OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
 <SYNTAX SCOOP OBJECT WITH OBJECT (HELD CARRIED HAVE) = V-DIG>
 <SYNTAX WRITE OBJECT = V-WRITE>
 <SYNTAX WRITE ON OBJECT = V-WRITE>
@@ -19,11 +48,12 @@
 <SYNTAX STAND ON OBJECT (FIND SURFACEBIT IN-ROOM ON-GROUND) = V-PW-STAND-ON>
 
 <SYNTAX TIE OBJECT OBJECT = V-TIE>
-<SYNONYM HINT TIPP HILFE>
+<SYNONYM HINT TIPP HILFE HINWEIS>
 <SYNONYM STEAM DÄMPFE DAEMPFE>
-<SYNONYM WRITE SCHREIBE SCHREIB>
+<SYNONYM WRITE SCHREIBE SCHREIB BESCHREIBE>
 <SYNONYM CHOOSE WÄHLE WAEHLE>
-<SYNONYM TIE BINDE>
+<SYNONYM TIE BINDE BIND WICKLE WICKEL>
+<SYNONYM CLEAR RÄUME RAEUME>
 <SYNONYM UNTIE LÖSE LOESE>
 <SYNTAX STEAM OBJECT WITH OBJECT = V-STEAM>
 <SYNTAX HALT OBJECT ABOUT OBJECT = V-STEAM>
@@ -47,7 +77,7 @@
 	<SETG COMPACT-ROOM-LISTS T>
 	<SETG HERE ,DISPATCH> <SETG VERBOSE T> <SETG LIT T>
 	<SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
-	<TELL "Deine erste Wettervorhersage ist dir davongelaufen. Nimbus, die einzige Regenwolke der Stadt, hat sich versteckt. Bis der Umzug beginnt, braucht die Postmeisterin einen Plan für den Regen." CR CR>
+	<TELL "Deine erste Wettervorhersage ist davongelaufen. Nimbus versteckt sich. Vor dem Umzug braucht die Postmeisterin eine Wetterkarte. Wo darf es regnen und wie hört es wieder auf?" CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP> <AGAIN>>
 <ROUTINE DISPATCH-F (RARG)
@@ -56,7 +86,7 @@
 	 <COND (<AND ,AGREED <IN? ,MICA ,DISPATCH>> <TELL " Mica wartet auf deine überarbeitete Vorhersage.">)
 	       (<IN? ,MICA ,DISPATCH> <TELL " Mica steht neben einer unfertigen Vorhersage und wippt ungeduldig mit dem Fuß.">)
 	       (T <TELL " Die Postmeisterin ist gerade unterwegs.">)>
-	 <TELL " Im Norden liegt die Terrasse. Aus der Küche im Westen duftet es nach Gebäck. Die Treppe zum Archiv führt nach Süden hinunter, der Vorhersagebalkon liegt im Osten." CR>)>>
+	 <TELL " Im Norden liegt die Terrasse. Aus der Küche im Westen duftet es nach Gebäck. Südlich geht es zum Archiv hinunter, östlich zum Vorhersagebalkon." CR>)>>
 <ROUTINE TERRACE-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 	 <TELL "Auf der Terrasse knacken die sonnenwarmen Ziegel.">
@@ -186,7 +216,7 @@
 	 <COND (<EQUAL? ,PRSO ,BUTTON>
 	 <COND (<AND <HELD? ,BUTTON> <ACCESSIBLE? ,BUTTON>>
 	 <MOVE ,BUTTON ,ROOK> <MOVE ,ROOK ,VANE-DECK>
-	 <TELL "Aster nimmt den Messingknopf an. Er lässt das Gegengewicht los und hüpft nach Osten auf den Steg. „Ein fairer Tausch! Jetzt kannst du die Wetterfahne drehen.“" CR>)
+	 <TELL "Aster nimmt den Messingknopf an. Er lässt das Gegengewicht los und hüpft nach Osten auf den Steg. „Ein fairer Tausch!“ Die Wetterfahne knarrt und schwingt ein Stück." CR>)
 	 (T <TELL "Für den Tausch musst du den Knopf in der Hand halten." CR>)>)
 	 (T <TELL "Aster möchte etwas Kleines, Glänzendes, das er behalten darf. Er lehnt höflich ab." CR>)>)
 	 (<VERB? TELL>
@@ -269,7 +299,7 @@
           (<VERB? EXAMINE LISTEN>
 	 <COND (<IN? ,RIBBON ,CHIME> <TELL "Das Band dämpft jeden Schlag zu einem Tok. Der Klöppel schwingt in seiner Wollhülle. Aus dem Osten ist Nimbus zu hören." CR>)
 	 (T <TELL "Der harte Klöppel schlägt mit einem SCHEPPER an. Etwas Weiches darum würde dich die Stimme dahinter im Osten hören lassen." CR>)>)
-	 (<VERB? TIE> <PAD-CHIME>)
+	 (<VERB? TIE STEAM> <PAD-CHIME>)
 	 (<VERB? UNTIE> <UNPAD-CHIME>)
 	 (<AND <VERB? TAKE> <EQUAL? ,PRSO ,CHIME>> <TELL "Das Windspiel ist hier befestigt. Sein Klöppel muss gepolstert und nicht weggenommen werden." CR>)
 	 (<VERB? RUB> <COND (<IN? ,RIBBON ,CHIME> <TELL "Du hältst die Röhren mit der Hand still. Unter der Wolle stößt der Klöppel dumpf an." CR>) (T <TELL "Du hältst die Röhren mit der Hand fest. Einen Moment sind sie still, dann lässt die nächste Bö sie wieder scheppern." CR>)>)
@@ -280,7 +310,9 @@
 	 (<VERB? EXAMINE SEARCH>
 	 <COND (,GUTTER-READY <TELL "Eine flache Rinne schlängelt sich um die Setzlinge herum, nicht durch sie hindurch. Der Regen kann jede Wurzel erreichen." CR>)
 	 (T <TELL "Trockene Erde verstopft die kleine Rinne. Mit einer schmalen Schaufel könntest du sie freilegen; an den Wurzeln zu ziehen würde ihnen wehtun." CR>)>)
-	 (<VERB? DIG>
+	 (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSO ,SPOON> <EQUAL? ,PRSI ,GUTTER>>
+         <PERFORM ,V?DIG ,GUTTER ,SPOON> <RTRUE>)
+         (<VERB? DIG>
 	 <COND (,GUTTER-READY <TELL "Die Rinne ist schon frei. Die Wurzeln brauchen keine weitere Störung." CR>)
 	 (<NOT <EQUAL? ,PRSI ,SPOON>>
 	 <TELL "Damit kannst du die benötigte schmale, sanfte Rinne nicht graben. ">
@@ -327,9 +359,11 @@
 	 (<VERB? SMELL> <TELL "Heißes Wasser, Zinn und ein Hauch Pfefferminztee." CR>)
 	 (<VERB? RUB> <TELL "Pip fängt dein Handgelenk gerade noch rechtzeitig. „Heiß! Dampf ist für Papier, nicht für Finger.“" CR>)>>
 <ROUTINE REPORT-F ()
-	<COND (<VERB? EXAMINE> <TELL "Das alte Papier ist so fest gefaltet, dass es sich an die Falte erinnert. ">
+	<COND (<AND <VERB? TAKE> <NOT <FSET? ,REPORT ,TOUCHBIT>> <NOT <HELD? ,REPORT>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "Du nimmst den gefalteten Bericht. Das Papier knistert spröde an der Falte." CR>)> <RTRUE>)
+       (<VERB? EXAMINE> <TELL "Das alte Papier ist so fest gefaltet, dass es sich an die Falte erinnert. ">
 	 <COND (,REPORT-SOFT <TELL "Es ist jetzt weich genug zum Lesen." CR>)
-	 (T <TELL "Trockenes Öffnen würde es zerreißen. Warmer Dampf könnte helfen: Halte den Bericht über den Kessel in der Küche." CR>)>)
+	 (T <TELL "Trockenes Öffnen würde es zerreißen. Die Falte fühlt sich trocken an wie ein Blatt im Herbst. Bei Pips Kessel in der Küche steigt ständig warmer Dampf auf." CR>)>)
 	 (<VERB? STEAM> <STEAM-REPORT>)
 	 (<VERB? CLOSE>
 	  <COND (<FSET? ,REPORT ,OPENBIT> <FCLEAR ,REPORT ,OPENBIT>
@@ -357,7 +391,8 @@
 	 (<VERB? RUB> <TELL "Die Blütenblätter sind dünn wie Seidenpapier. Du berührst sie vorsichtig mit einer Fingerspitze." CR>)
 	 (<VERB? EAT> <TELL "Das ist ein Geschenk für jemanden. Du bewahrst es lieber sicher auf." CR>)>>
 <ROUTINE PIP-F ()
-	<COND (<VERB? PLAY> <TELL "Pip lässt dich ein Stückchen Teig formen. Du machst eine kleine Wolke, und er legt sie neben die richtigen Kekse aufs Blech." CR>)
+	<COND (<AND <VERB? SHOW> <EQUAL? ,PRSI ,PIP> <EQUAL? ,PRSO ,SPOON>> <TELL "„Behalt ihn erst mal“, sagt Pip. „Er ist schmal genug für die Gartenrinne. Damit kannst du sie freimachen, ohne die Setzlinge auszureißen.“" CR>)
+	      (<VERB? PLAY> <TELL "Pip lässt dich ein Stückchen Teig formen. Du machst eine kleine Wolke, und er legt sie neben die richtigen Kekse aufs Blech." CR>)
 	      (<VERB? LISTEN> <COND (,REPORT-READ <TELL "Pip ist still, aber seine Finger klopfen noch einen leisen, nachdenklichen Takt auf den Tisch." CR>) (T <TELL "Pip summt eine Melodie, die hauptsächlich aus falschen Tönen an genau den richtigen Stellen besteht." CR>)>)
 	 (<VERB? SMELL> <TELL "Pip riecht nach warmer Butter und Mehl. Das tut er immer." CR>)
 	 (<VERB? RUB> <TELL "Pip tätschelt deine Hand und hinterlässt einen mehligen Abdruck. „So. Jetzt gehörst du zur Küche.“" CR>)
@@ -367,7 +402,7 @@
 	 (T <TELL "Pip misst sehr kleine Dinge mit großer Sorgfalt ab.">
 	 <COND (<IN? ,SPOON ,KITCHEN> <TELL " Du darfst dir den Löffel ausleihen.">)>
 	 <TELL " Frag ihn nach der Vorhersage, gestern oder einem Versprechen." CR>)>)
-	 (<VERB? TELL>
+	 (<AND <VERB? TELL> <EQUAL? ,PRSO ,PIP>>
 	 <COND (<EQUAL? ,PRSI ,YESTERDAY>
 	        <COND (,AGREED
 	               <TELL "„Heute habe ich noch ein Blech gebacken“, sagt " D ,PIP ", und zählt mit einem Fingerknöchel. „Diesmal habe ich genug für die Wolke gemacht.“" CR>)
@@ -403,7 +438,8 @@
 	 (T <TELL "Die Melodie stolpert immer wieder über „Wetter“ und „wieder“. Aster hebt sich die letzte Zeile auf. Frag ihn danach." CR>)>)>>
 
 <ROUTINE CLOUD-F ()
-	<COND (<VERB? PLAY> <TELL "Du pustest sanft. Nimbus schwebt ein wenig zurück und kommt dann näher, als würdet ihr Fangen spielen. Ein einzelner Tropfen landet auf deiner Nase." CR>)
+	<COND (<AND <VERB? GIVE> <EQUAL? ,PRSI ,CLOUD>> <TELL "Nimbus schwebt ein Stück zurück. „Bei mir würde das ganz nass. Behalte es lieber.“" CR>)
+	      (<VERB? PLAY> <TELL "Du pustest sanft. Nimbus schwebt ein wenig zurück und kommt dann näher, als würdet ihr Fangen spielen. Ein einzelner Tropfen landet auf deiner Nase." CR>)
 	      (<VERB? SMELL> <TELL "Die Luft neben Nimbus riecht nach Regen auf trockener Erde." CR>)
           (<VERB? EXAMINE>
 	 <COND (,PUBLISHED <TELL "Nimbus ist an den Rändern ganz leicht. „Sollen wir nieseln oder einen pfützengroßen Schauer machen? So oder so darf jeder um eine Pause bitten.“" CR>)
@@ -422,9 +458,11 @@
 	 (T <COND (<NOT ,APOLOGY> <SCORE-UPD 5>)> <SETG APOLOGY T> <TELL "Nimbus liest den Bericht. „Ludo war mir nicht böse?“ Der Regen in der Wolke lockert sich. Du sagst, das Wetterbüro hätte zuhören sollen, als Ludo darum bat. Zum ersten Mal hört Nimbus auf, sich zu entschuldigen. „Dann brauchen wir ein anderes Versprechen. Eines mit einer Pause.“" CR>)>)
 	 (<EQUAL? ,PRSO ,FLOWER> <TELL "Nimbus berührt die Blume mit einem kühlen Rand. „Ludo hat die blaue für mich aufgehoben.“ Ein kleines Stück von gestern wird zu etwas, das man bewahren möchte." CR>)
 	 (T <TELL "Nimbus sieht hin, braucht aber Verständnis statt Ausrüstung. Der alte Bericht könnte das Gestern erklären." CR>)>)
-	 (<VERB? TELL>
+	 (<AND <VERB? TELL> <EQUAL? ,PRSO ,CLOUD>>
 	 <COND (<AND <EQUAL? ,HERE ,HOLLOW> <NOT <IN? ,RIBBON ,CHIME>>> <TELL "Das Windspiel zerschlägt jeden Satz. Dämpfe es vor einem Gespräch." CR>)
-	 (<EQUAL? ,PRSI ,PAUSE> <COND (<NOT ,PAUSE-KNOWN> <SCORE-UPD 3>)> <SETG PAUSE-KNOWN T>
+	 (<EQUAL? ,PRSI ,PW-GARDEN-TOPIC>
+          <TELL "„Der Garten könnte etwas Regen brauchen“, sagt Nimbus. „Aber ich möchte aufhören können, bevor die Setzlinge unter Wasser stehen.“" CR>)
+         (<EQUAL? ,PRSI ,PAUSE> <COND (<NOT ,PAUSE-KNOWN> <SCORE-UPD 3>)> <SETG PAUSE-KNOWN T>
 	 <TELL "„Wenn jemand Pause sagt, höre ich auf“, sagt Nimbus. „Auch wenn ich es selbst sage. Wir hören zu und entscheiden dann gemeinsam, ob es weitergeht.">
 	 <COND (,AGREED <TELL " Das ist jetzt unser Versprechen.“" CR>)
 	 (T <TELL " Könnte das Teil des Versprechens sein?“" CR>)>)
@@ -464,7 +502,9 @@
 	 (T <COND (<NOT ,AGREED> <SCORE-UPD 5>)> <SETG AGREED T> <FCLEAR ,COMMA-BISCUITS ,INVISIBLE> <MOVE ,CLOUD ,TERRACE> <FCLEAR ,HOLLOW-SCENT ,INVISIBLE>
 	 <TELL "Du versprichst Regen für den Garten, eine freie Rinne für die Wurzeln und eine Pause, sobald jemand darum bittet. Auch Nimbus. Die Wolke entfaltet sich. „Dann möchte ich zurückkommen.“ Sie gleitet nach Westen und Süden zur warmen Terrasse, ganz in ihrem eigenen Tempo." CR>)> <RTRUE>>
 <ROUTINE CARD-F ()
-    <COND (<VERB? EXAMINE READ>
+    <COND (<AND <VERB? TAKE> <NOT <FSET? ,CARD ,TOUCHBIT>> <NOT <HELD? ,CARD>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "Du nimmst die Wetterkarte. Sie hat Platz für den Regenplan, den du mit Nimbus vereinbarst. Am Rand ist ein Feld für Micas Siegel frei." CR>)> <RTRUE>)
+       (<VERB? EXAMINE READ>
      <COND (,PUBLISHED <TELL "Es sind deine Worte. Jetzt wiederholt sie jedes Dach: PAUSE, WENN JEMAND DARUM BITTET. AUCH DIE WOLKE." CR>)
            (,CARD-APPROVED <TELL "Mica hat deine Karte genehmigt: Regen im Garten, so viel wie nötig; Pause auf Wunsch; auch Nimbus darf pausieren. Sie gehört in den Sendeschlitz östlich der Wetterpost." CR>)
 	 (,CARD-WRITTEN <TELL "Auf deiner Karte stehen der Weg zum Garten, die freie Rinne und die Pausenregel. Mica muss sie vor dem Senden lesen." CR>)
@@ -478,7 +518,8 @@
 	 (T <COND (<NOT ,CARD-WRITTEN> <SCORE-UPD 3>)> <SETG CARD-WRITTEN T> <TELL "Du schreibst den gemessenen Windweg und die gesäuberte Rinne auf. Dann folgt der wichtigste Teil in großen Buchstaben: PAUSE, WENN JEMAND DARUM BITTET. AUCH DIE WOLKE. Mica soll die Karte vor dem Senden lesen." CR>)>)
 	 (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,SLOT>> <PUBLISH-CARD>)>>
 <ROUTINE MICA-F ()
-	<COND (<VERB? PLAY> <TELL "Mica beginnt fast ein Spiel „Ich sehe was, was du nicht siehst“, dann erinnert sie sich an den Umzug. „Später“, sagt sie und lächelt beinahe." CR>)
+	<COND (<AND <VERB? TELL> <EQUAL? ,PRSO ,MICA> <EQUAL? ,PRSI ,PW-PARADE-TOPIC>> <TELL "„Unter dem Balkon stellen sie schon Stühle auf“, sagt Mica. „Wenn es irgendwo regnen muss, dann dort, wo der Regen gebraucht wird.“" CR>)
+	      (<VERB? PLAY> <TELL "Mica beginnt fast ein Spiel „Ich sehe was, was du nicht siehst“, dann erinnert sie sich an den Umzug. „Später“, sagt sie und lächelt beinahe." CR>)
 	      (<VERB? LISTEN> <COND (,PUBLISHED <TELL "Mica summt zur Sendung mit, ein wenig daneben." CR>) (T <TELL "Tipp, tipp, tipp macht Micas Fuß. Sie zählt die Minuten bis zum Umzug." CR>)>)
 	 (<VERB? SMELL> <TELL "Mica riecht nach Tinte, Siegellack und dem Regen auf ihren Ärmeln." CR>)
 	 (<VERB? EXAMINE>
@@ -487,7 +528,7 @@
 	 (,CARD-WRITTEN <TELL "Mica hört zu, ohne zu unterbrechen. „Zeig mir die Karte. Ich sollte lernen, ein Versprechen zu unterschreiben, das ich mir nicht selbst ausgedacht habe.“" CR>)
 	 (,AGREED <TELL "Mica hört zu, ohne zu unterbrechen. „Schreib die Karte. Ich sollte lernen, ein Versprechen zu unterschreiben, das ich mir nicht selbst ausgedacht habe.“" CR>)
 	 (T <TELL "Micas Finger klopfen einen ungeduldigen Rhythmus und halten an, als du hinsiehst. Frag nach der Vorhersage, gestern oder einem Versprechen." CR>)>)
-	 (<VERB? TELL>
+	 (<AND <VERB? TELL> <EQUAL? ,PRSO ,MICA>>
 	 <COND (<EQUAL? ,PRSI ,YESTERDAY> <TELL "„Ich habe den Bericht abgelegt, ohne zu fragen, wie Nimbus sich fühlte“, gibt Mica zu. „Er ist im Archiv südlich der Wetterpost. Ich hätte gestern öffnen sollen, bevor ich morgen aufschreibe.“" CR>)
 	 (<OR <EQUAL? ,PRSI ,PROMISE> <EQUAL? ,PRSI ,PAUSE>>
 	 <TELL "„Wenn wir eine Wolke bitten können zu arbeiten, kann sie uns bitten aufzuhören“, sagt Mica langsam.">
@@ -553,23 +594,24 @@
 <ROUTINE V-WEATHER-HINT ("AUX" STAGE NEED-PADDING)
 	<SET NEED-PADDING <AND <NOT ,AGREED> <NOT <IN? ,RIBBON ,CHIME>>>>
 	<SET STAGE <COND (<AND .NEED-PADDING <EQUAL? ,HERE ,ARCH ,HOLLOW>> 4)
-		(<NOT ,WIND-KNOWN> 1) (<NOT ,GUTTER-READY> 2) (<NOT ,REPORT-READ> 3) (.NEED-PADDING 4) (<NOT ,LISTENED> 5) (<NOT ,APOLOGY> 6) (<NOT ,PAUSE-KNOWN> 7) (<NOT ,AGREED> 8) (<NOT ,CARD-WRITTEN> 9) (<NOT ,CARD-APPROVED> 10) (<NOT ,PUBLISHED> 11) (T 12)>>
+		(<NOT ,WIND-KNOWN> <COND (<IN? ,BUTTON ,ROOK> 13) (T 1)>) (<NOT ,GUTTER-READY> 2) (<NOT ,REPORT-READ> 3) (.NEED-PADDING 4) (<NOT ,LISTENED> 5) (<NOT ,APOLOGY> 6) (<NOT ,PAUSE-KNOWN> 7) (<NOT ,AGREED> 8) (<NOT ,CARD-WRITTEN> 9) (<NOT ,CARD-APPROVED> 10) (<NOT ,PUBLISHED> 11) (T 12)>>
 	<COND (<NOT <EQUAL? .STAGE ,HINT-STAGE>> <SETG HINT-STAGE .STAGE> <SETG HINT-LEVEL 0>)>
 	<COND (<L? ,HINT-LEVEL 3> <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>
 	<TELL "Tipp " N ,HINT-LEVEL " von 3: ">
 	<COND
-	 (<EQUAL? .STAGE 1> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Wer hält den Wind fest?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Aster im Krähennest möchte einen fairen Tausch. Durchsuche: " D ,APRON ,PERIOD>) (T <TELL "GIB KNOPF ZU ASTER, dann DREHE FAHNE auf dem Steg." CR>)>)
-	 (<EQUAL? .STAGE 2> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Sieh dir die Wurzeln im Garten an. Wie könnte ein wenig Regen sie alle erreichen?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Ein schmaler Löffel kann die Rinne säubern, ohne an den Wurzeln zu ziehen. Hole ihn aus der Küche." CR>) (T <TELL "GRABE RINNE MIT LÖFFEL." CR>)>)
-	 (<EQUAL? .STAGE 3> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Was ist gestern geschehen? Suche, was das Wetterbüro abgelegt hat." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Öffne die Wetterkiste im Archiv. Bringe den gefalteten Bericht in die warme Küche." CR>) (T <TELL "DÄMPFE BERICHT MIT KESSEL, dann LIES BERICHT." CR>)>)
-	 (<EQUAL? .STAGE 4> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Eine Stimme braucht Platz zwischen den Geräuschen. Höre am Flüsterbogen zu." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Etwas Weiches kann das Windspiel dämpfen. In der Waschschürze steckt ein weiches Band." CR>) (T <TELL "Am Bogen: BINDE BAND UM WINDSPIEL." CR>)>)
-	 (<EQUAL? .STAGE 5> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Gib Nimbus Zeit auszureden, bevor du eine weitere Anweisung gibst." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Die Wolkenmulde liegt östlich des Flüsterbogens. Zuhören ist auch eine Handlung." CR>) (T <TELL "HÖRE NIMBUS." CR>)>)
-	 (<EQUAL? .STAGE 6> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Nimbus muss wissen, dass du das Geschehen von gestern verstehst." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Ein alter Beweis kann freundlicher sein, als jemandem seine Gefühle auszureden." CR>) (T <TELL "ZEIGE BERICHT ZU NIMBUS." CR>)>)
-	 (<EQUAL? .STAGE 7> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Wie könnte die Wolke sicher anhalten und trotzdem ihre Arbeit gut machen?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Frage Nimbus, was eine Pause bedeuten würde." CR>) (T <TELL "FRAGE NIMBUS NACH PAUSE." CR>)>)
-	 (<EQUAL? .STAGE 8> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Ein Weg, ein vorbereiteter Garten und die Erlaubnis zur Pause können ein Versprechen werden." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Sprich mit Nimbus darüber, dieses Versprechen gemeinsam zu geben." CR>) (T <TELL "FRAGE NIMBUS NACH VERSPRECHEN." CR>)>)
-	 (<EQUAL? .STAGE 9> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Die Stadt muss hören, was Nimbus und du vereinbart habt." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimm die Wetterkarte aus der Wetterpost. Schreibe das Versprechen auf." CR>) (T <TELL "SCHREIBE KARTE." CR>)>)
-	 (<EQUAL? .STAGE 10> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Auch Mica muss das neue Versprechen hören." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Bring die beschriebene Karte zu Mica in der Wetterpost." CR>) (T <TELL "ZEIGE KARTE ZU MICA." CR>)>)
-	 (<EQUAL? .STAGE 11> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Aus einem persönlichen Versprechen soll eine gemeinsame Verantwortung werden." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Auf dem Vorhersagebalkon östlich der Wetterpost gibt es einen Sendeschlitz." CR>) (T <TELL "STECKE KARTE IN SCHLITZ." CR>)>)
-	 (<EQUAL? .STAGE 12> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Wie stark soll es nach eurem Wunsch regnen?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus wartet auf der Terrasse. Bei beiden Möglichkeiten gilt: " D ,PAUSE ,PERIOD>) (T <TELL "WÄHLE NIESELREGEN oder WÄHLE SCHAUER." CR>)>)
+	 (<EQUAL? .STAGE 1> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Wer hält den Wind fest?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Aster im Krähennest möchte einen fairen Tausch. Die Taschen der Waschschürze in der Kleinen Wäscherei sind ausgebeult." CR>) (T <TELL "Für den glänzenden Knopf lässt Aster das Gegengewicht los. Dann kann die Fahne auf dem Steg den Wind anzeigen." CR>)>)
+	 (<EQUAL? .STAGE 2> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Die Pflanzen im Garten haben Durst. Wie könnte ein wenig Regen sie alle erreichen?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Westlich von der Wetterpost liegt die Dampfküche. Auf einer Untertasse neben dem Kessel liegt ein schmaler Backlöffel." CR>) (T <TELL "Im Regengarten östlich der Terrasse ist die Rinne voller trockener Erde. Ein schmaler Backlöffel passt genau in die Rinne, ohne die Wurzeln zu berühren." CR>)>)
+	 (<EQUAL? .STAGE 3> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Das Wetterbüro hat aufgeschrieben, was gestern geschehen ist." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "In der Wetterkiste liegt ein Bericht mit einer steifen Falte. Die Luft in der Küche ist warm und feucht." CR>) (T <TELL "Über dem Kessel steigt warmer Dampf auf. Er kann die harte Falte im Papier aufweichen." CR>)>)
+	 (<EQUAL? .STAGE 4> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Das Windspiel am Flüsterbogen übertönt eine Stimme." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Etwas Weiches kann das Windspiel dämpfen. In der Waschschürze steckt ein weiches Band." CR>) (T <TELL "Das Wollband aus der Schürze ist lang genug, um den Klöppel am Flüsterbogen zu polstern." CR>)>)
+	 (<EQUAL? .STAGE 5> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Nimbus hat etwas zu sagen, bevor das Wetterbüro wieder Anweisungen gibt." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Die Wolkenmulde liegt östlich des Flüsterbogens. Zuhören ist auch eine Handlung." CR>) (T <TELL "Wenn das Windspiel leiser wird, kannst du Nimbus in der Wolkenmulde endlich verstehen." CR>)>)
+	 (<EQUAL? .STAGE 6> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Nimbus muss wissen, dass du das Geschehen von gestern verstehst." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Ein alter Beweis kann freundlicher sein, als jemandem seine Gefühle auszureden." CR>) (T <TELL "Der alte Bericht hält fest, wer gestern um eine Pause bat. Wenn Nimbus ihn selbst lesen kann, erfährt die Wolke, wie Ludo den Regen erlebt hat." CR>)>)
+	 (<EQUAL? .STAGE 7> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Wie könnte die Wolke sicher anhalten und trotzdem ihre Arbeit gut machen?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus erinnert sich daran, was geschah, als Ludo darum bat, dass der Regen aufhört." CR>) (T <TELL "Gestern konnte Ludo keine Pause einlegen. Welche Abmachung würde Nimbus heute Sicherheit geben?" CR>)>)
+	 (<EQUAL? .STAGE 8> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Ein Weg, ein vorbereiteter Garten und die Erlaubnis zur Pause können ein Versprechen werden." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus hat selbst eine Vorstellung davon, wie das Versprechen funktionieren kann." CR>) (T <TELL "Nimbus kennt den sicheren Weg zum Garten, dort ist die Rinne frei, und ihr wisst beide, was eine Pause bedeutet. Das sind die Teile eures Versprechens." CR>)>)
+	 (<EQUAL? .STAGE 9> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Die Stadt muss hören, was Nimbus und du vereinbart habt." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "In der Wetterpost liegen leere Karten für eine neue Vorhersage." CR>) (T <TELL "Die leere Wetterkarte bietet Platz für euer Versprechen und die Pausenregel." CR>)>)
+	 (<EQUAL? .STAGE 10> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Auch Mica muss das neue Versprechen hören." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Mica wartet mit dem Siegel des Wetterbüros in der Wetterpost." CR>) (T <TELL "Auf der beschriebenen Karte fehlt noch Micas Siegel. Sie wartet in der Wetterpost." CR>)>)
+	 (<EQUAL? .STAGE 11> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Aus einem persönlichen Versprechen soll eine gemeinsame Verantwortung werden." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Auf dem Vorhersagebalkon östlich der Wetterpost gibt es einen Sendeschlitz." CR>) (T <TELL "Der Sendeschlitz auf dem Balkon hat genau die Breite der unterschriebenen Wetterkarte." CR>)>)
+	 (<EQUAL? .STAGE 13> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Seit Aster das Gegengewicht losgelassen hat, kann sich die Wetterfahne bewegen." CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Der Wetterhahnsteg liegt gleich östlich vom Nest. Von der Terrasse führt eine Leiter hinauf." CR>) (T <TELL "Die freie Fahne lässt sich behutsam drehen. Wenn du sie loslässt, richtet der Wind den Pfeil aus." CR>)>)
+	 (<EQUAL? .STAGE 12> <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Wie stark soll es nach eurem Wunsch regnen?" CR>) (<EQUAL? ,HINT-LEVEL 2> <TELL "Nimbus wartet auf der Terrasse. Bei beiden Möglichkeiten gilt: " D ,PAUSE ,PERIOD>) (T <TELL "Nimbus wartet auf der Terrasse. Nieselregen fällt sanft, ein kurzer Schauer füllt die Rinne schneller." CR>)>)
 	>>
 <ROUTINE V-STEAM () <TELL "Warme feuchte Luft hilft bei einer hartnäckigen Papierfalte, aber nicht dabei." CR>>
 <ROUTINE V-WRITE-ON ()
@@ -614,7 +656,7 @@
            <COND (<IN? ,RIBBON ,CHIME> <TELL "In der Wolle ist dort eine Delle, wo sie den Rand trifft. Selbst am Ende eines Schwungs berührt nur das Band das Metall." CR>)
                  (T <TELL "Die Spitze glänzt wie ein frisch polierter Löffel. Innen am Rand hat sie eine passende helle Stelle gerieben." CR>)>)
           (<VERB? LISTEN> <PERFORM ,PRSA ,CHIME>)
-          (<VERB? TIE> <PAD-CHIME>)
+          (<VERB? TIE STEAM> <PAD-CHIME>)
           (<VERB? UNTIE> <UNPAD-CHIME>)>>
 
 <ROUTINE PICTURE-F ()

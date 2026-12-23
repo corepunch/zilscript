@@ -1,7 +1,8 @@
 local Walk = require("tests.story_walk")
 local walk = Walk.new("books.museum-unsent-signals.museum-unsent-signals"):play({
   "read museum plaque", "east", "examine inspection lens",
-  {"tilt inspection lens", expect="RETURN ONLY"}, "take wooden spool",
+  {"tilt the inspection lens toward the light", expect="RETURN ONLY"},
+  {"take the wooden spool", expect="three evenly spaced cuts"},
   "west", "north", "inventory",
   {"put wooden spool in reading basin", expect="starts to turn"},
   {"push audition stud", expect="private return register"},

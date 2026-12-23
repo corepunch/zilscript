@@ -291,6 +291,7 @@
 
 
 ;"Main station and investigation."
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX LISTEN = V-LB-LISTEN>
 <SYNTAX LOOK THROUGH OBJECT = V-LOOK-INSIDE>
@@ -317,7 +318,7 @@
 		<COND (<NOT <IN? ,LB-BLUE-CUP ,LB-KITCHEN>>
 		       <TELL "Der Becher hinterließ einen blassen Ring im Holz. ">)>
 		<COND (<FSET? ,LB-BAG ,OPENBIT> <TELL "Ihre Arzttasche steht neben ihr offen.">)
-			(T <TELL "Ihre Arzttasche ist verschlossen.">)>
+			(T <TELL "Ihre Arzttasche ist geschlossen.">)>
 		<TELL " Im Osten liegt die Halle, im Westen der Telegrafenraum." CR> <RTRUE>)>>
 
 <ROUTINE LB-ARCHIVE-LOOK (RARG)
@@ -372,7 +373,7 @@
 	<SETG FUMBLE-PROB 0>
 	<SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER>
 	<MOVE ,WINNER ,HERE>
-	<TELL "Du bist gekommen, um den Sender von Saint Bride zu schätzen. Jetzt ist Vane tot, und ein Sturm hat die Insel abgeschnitten. Die letzte Sendung hast du in deinem Fallbuch notiert." CR CR>
+	<TELL "Ein Sturm hat Saint Bride abgeschnitten. Im Büro liegt Vane tot neben einer stehen gebliebenen Uhr. In deinem Fallbuch steht die Zeit seiner letzten Sendung." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP>>
 
@@ -384,10 +385,14 @@
 <SYNONYM HINT HINTS HELP>
 <SYNTAX ACCUSE OBJECT (FIND ACTORBIT) (IN-ROOM) = V-ACCUSE>
 <SYNTAX SHOW OBJECT TO OBJECT (FIND ACTORBIT) = V-SHOW>
+<SYNTAX SHOW OBJECT AN OBJECT (FIND ACTORBIT) = V-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT = V-LB-SHOW-TO>
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) NACH OBJECT = V-TELL>
+<SYNTAX CLIMB OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
 <SYNONYM USE BENUTZE VERWENDE>
 <SYNONYM RECONSTRUCT REKONSTRUIERE>
 <SYNONYM ACCUSE BESCHULDIGE>
-<SYNONYM HINT HILFE>
+<SYNONYM HINT HILFE TIPP HINWEIS>
 
 <ROUTINE V-USE-WITH () <TELL "Dieses Werkzeug passt nicht zu diesem Mechanismus." CR>>
 <ROUTINE V-USE-ON () <TELL "Das ist nicht das richtige Werkzeug für diesen Job." CR>>
@@ -396,88 +401,83 @@
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
           (T
            <SETG HINT-KEY .KEY>
            <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
- <COND (<NOT ,LB-CLOCK>
+ <COND (<AND <NOT ,LB-CLOCK> <HELD? ,LB-CHART>>
+        <TELL "Die Kerbe im Spannungsdiagramm und die stehen gebliebenen Zeiger der Bürouhr könnten denselben Moment festhalten." CR>)
+       (<NOT ,LB-CLOCK>
         <SHOW-HINT 1
-           "Die stehen gebliebene Bürouhr könnte ein anderes Ereignis festhalten."
-           "Im Generatorraum liegt ein Spannungsdiagramm."
-           "Vergleiche das Diagramm mit der Bürouhr, um die elektrische Störung zu datieren."
-           "NIMM DIAGRAMM im Generatorraum; VERGLEICHE UHR MIT DIAGRAMM im Büro.">)
+           "Die Uhr auf dem Anleger läuft noch. In Vanes Büro steht eine andere Uhr still."
+           "Im Generatorraum unter der Werkstatt zeichnet ein Gerät jede Spannungsschwankung auf."
+           "Eine elektrische Uhr kann bei einem Stromausfall stehen bleiben. Das Spannungsdiagramm hält den Ausfall fest.">)
+       (<AND <NOT ,LB-SOUND> <IN? ,LB-DISC ,LB-PLAYER> <IN? ,LB-STYLUS ,LB-PLAYER>>
+        <TELL "Die Lackplatte liegt auf dem Teller. Die Abtastnadel sitzt im Tonabnehmer. Das Grammofon ist abspielbereit." CR>)
        (<NOT ,LB-SOUND>
         <SHOW-HINT 2
            "Du hast den sechsminütigen Aufruf gehört, aber noch nicht untersucht."
-           "Im Archiv über dem Studio liegt eine Plattenhülle."
-           "Finde die Platte und eine Abtastnadel und spiele die Platte auf dem Grammofon im Kontrollraum."
-           "ÖFFNE HÜLLE; NIMM LACKPLATTE; NIMM NADEL in der Werkstatt; BENUTZE NADEL AUF GRAMMOFON; STECKE LACKPLATTE IN GRAMMOFON; SPIELE GRAMMOFON.">)
+           "Östlich vom Schneideraum liegt das Archiv mit den Aufnahmen des Senders."
+           "In der Plattenhülle im Archiv steckt eine Lackplatte. Auf der Werkbank liegt eine Abtastnadel für das Grammofon im Kontrollraum.">)
        (<NOT ,LB-PROVENANCE>
         <SHOW-HINT 3
            "Wer hat die Platte aufgenommen?"
            "Der Schneideraum führt ein Register aller Aufnahmen."
-           "Nimm die Platte zum Schneideregister und vergleiche beide."
-           "VERGLEICHE REGISTER MIT LACKPLATTE im Schneideraum.">)
+           "Die Nummer und die Laufzeit am Plattenrand haben eine Entsprechung im Aufnahmeregister.">)
        (<NOT ,LB-ROUTE>
-        <SHOW-HINT 4
+         <COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "Unter der offenen Luke im Büro verläuft ein Gang, der am Studio vorbeiführt." CR>)
+              (T <SHOW-HINT 4
            "Jemand erreichte das Büro, ohne durch das Studio zu gehen."
            "Eine verschraubte Luke verbindet zwei Räume."
-           "Benutze den Wartungsschlüssel aus der Werkstatt an der Luke und gehe hindurch."
-           "BENUTZE LUKE MIT SCHLÜSSEL im Büro oder im Wartungsgang; gehe durch die Luke.">)
+           "Der Riegel der Luke hat vier Kanten wie die Öffnung im Wartungsschlüssel.">)>)
        (<NOT ,LB-WEAPON>
         <SHOW-HINT 5
            "Vane wurde mit einem schweren, runden Gegenstand geschlagen."
            "Im Schneideraum steht eine Maschine mit beweglichen Teilen."
-           "Untersuche die Schneidemaschine; nimm ihr loses Gegengewicht zur Leiche und vergleiche es mit der Wunde."
-           "UNTERSUCHE MASCHINE; NIMM GEWICHT; VERGLEICHE LEICHE MIT GEWICHT.">)
+           "Unter der Abdeckung der Schneidemaschine sitzt ein loses Gegengewicht. Sein Messingrand ist so breit wie Vanes Wunde.">)
        (<NOT ,LB-TRACE>
         <SHOW-HINT 6
            "Blut markiert den Wartungsgang."
            "Eine Zeugin besitzt reparierte Stiefel."
-           "Bring die Stiefel in den Gang und vergleiche die Absatzreparatur mit dem Abdruck."
-           "UNTERSUCHE FLECK; NIMM STIEFEL; VERGLEICHE FLECK MIT STIEFEL im Gang.">)
+           "Am Rand des Abdrucks zeichnet sich der Umriss eines geflickten Absatzes ab.">)
        (<NOT ,LB-RUTH-CLEARED>
         <SHOW-HINT 7
            "Ruth war am Mikrofon, aber es war nicht ihre Stimme."
-           "Zeige ihr, was du gehört hast."
-           "Zeige Ruth die Platte und prüfe ihre Aussage über die rote Lampe."
-           "ZEIGE LACKPLATTE ZU RUTH.">)
+           "Ihre Aussage beruht auf einer roten Lampe neben dem Mikrofon."
+           "An der Stimme und den zwei Hustern auf der Platte würde Ruth eine Probe wiedererkennen.">)
        (<NOT ,LB-EDITH-CLEARED>
         <SHOW-HINT 8
            "Edith behandelte einen Schnitt. Wessen Blut ist auf dem Verband?"
-           "Öffne ihre Arzttasche."
-           "Untersuche den Verband darin und zeige ihn Edith."
-           "ÖFFNE TASCHE; NIMM VERBAND; UNTERSUCHE VERBAND; ZEIGE VERBAND ZU EDITH.">)
+           "Ihre Arzttasche steht noch neben ihr."
+           "Der blutige Verband in ihrer Tasche trägt eine Uhrzeit, aber keinen Namen. Edith weiß, wem die Wunde gehört.">)
        (<NOT ,LB-TOMAS-CLEARED>
         <SHOW-HINT 9
            "Tomas war am Telegrafen. Jemand war am anderen Ende."
            "Ein Beleg nennt einen Kontakt auf dem Festland."
-           "Lies den Telegrafenbeleg und zeige ihn Tomas."
-           "NIMM BELEG; UNTERSUCHE BELEG; ZEIGE BELEG ZU TOMAS.">)
+           "Die Stempel auf dem Telegrafenbeleg decken den Zeitraum ab, in dem Tomas am Schlüssel gewesen sein will.">)
        (<NOT ,LB-MOTIVE>
         <SHOW-HINT 10
            "Ada hat einen Grund, aber ein Grund ist kein Beweis."
            "Das Lohnbuch im Archiv erzählt eine Geschichte."
-           "Lies das Lohnbuch und zeige es Ada."
-           "NIMM LOHNBUCH; UNTERSUCHE LOHNBUCH; ZEIGE LOHNBUCH ZU ADA.">)
+           "Im Lohnbuch steht ein Name, der Ada mehr bedeutet als den anderen Zeugen.">)
+       (,LB-RECONSTRUCTED <TELL "Die Rekonstruktion steht im Fallbuch. Wer Zugang, Tatwaffe und das Zeitfenster zusammenbringt, muss sich persönlich verantworten." CR>)
        (T
         <SHOW-HINT 11
            "Die Beweise sind vollständig."
            "Das Fallbuch kann rekonstruiert werden."
-           "Rekonstruiere das Fallbuch und konfrontiere eine verdächtige Person."
-           "REKONSTRUIERE FALLBUCH; dann BESCHULDIGE die verdächtige Person.">)>>
+           "Im Fallbuch steht jetzt alles, was du für eine zusammenhängende Rekonstruktion brauchst.">)>>
 <ROUTINE V-RECONSTRUCT () <TELL "Rekonstruieren Sie die Beweise in Ihrem Fallbuch." CR>>
-<ROUTINE V-SHOW () <TELL "Diese Ausstellung beantwortet nicht die Schwierigkeit dieser Person." CR>>
+<ROUTINE V-LB-SHOW-TO () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
+<ROUTINE V-SHOW () <TELL "Du brauchst einen Zeugen, dem du das Beweisstück zeigen kannst." CR>>
 <ROUTINE V-ACCUSE () <LB-ACCUSE>>
 
 <ROUTINE LB-SLEEVE-F ()
@@ -524,6 +524,9 @@
 		(<VERB? LOOK-UNDER> <TELL "Unter der Bank befinden sich Kisten von Ersatzventilen, die in Stroh verpackt sind." CR> <RTRUE>)>>
 <ROUTINE LB-STYLUS-F ()
 	<COND (<AND <VERB? TAKE> <IN? ,LB-STYLUS ,LB-PLAYER>> <LB-STOP-PLATTER>)
+          (<AND <VERB? TAKE> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+           <COND (<EQUAL? <ITAKE> T> <TELL "Du hebst die Abtastnadel am Schaft auf. Die Spitze aus Saphir ist unversehrt." CR>)>
+           <RTRUE>)
           (<VERB? EXAMINE>
 		<TELL "Eine Saphir-Abtastnadel, getrennt von der Schneidnadel aufbewahrt, um eine kostspielige Verwechslung zu vermeiden. Ihr Saphir passt zum Tonabnehmer des Grammofons im Kontrollraum. Sie ist klein genug, um ein Vermögen zu verlieren." CR> <RTRUE>)
 		(<VERB? USE-ON>
@@ -585,7 +588,7 @@
 		(<NOT <IN? ,LB-STYLUS ,LB-PLAYER>> <TELL "Der Tonabnehmer ist leer. Hole die Abtastnadel aus der Werkstatt und befestige sie an " THE ,LB-PLAYER ,PERIOD>)
 		(T <COND (<NOT ,LB-SOUND> <SCORE-UPD 3>)> <SETG LB-SOUND T>
         <SETG LB-RUNOUT T> <ENABLE <QUEUE I-LB-RUNOUT 2>>
-		<TELL "Die Platte dreht sich. Adas Stimme bittet das Festland um Hilfe. Eine Möwe hustet zweimal; Ada sagt: „Selbst diese alte Insel kann sprechen lernen.“|Zwei Huster, dann dieser Satz: die Folge, die du im Fallbuch notiert hast, dreht sich nun unter einer Nadel. Später wiederholt ein Hänger die erste Silbe mit mechanischer Geduld. Diesen Aufruf gab es schon als Rille auf einer Platte, bevor er angeblich live gesprochen wurde.|In der Mitte markiert ein Bleistiftstrich den Beginn um 9:17 Uhr. Sechs Minuten würden die Stimme bis nach 9:22 Uhr tragen. Ruth im Studio könnte die Probe erkennen; das Schneideregister kann ihre Herkunft belegen." CR>)>
+		<TELL "Die Platte dreht sich. Adas Stimme bittet das Festland um Hilfe. Eine Möwe hustet zweimal; Ada sagt: „Selbst diese alte Insel kann sprechen lernen.“|Zwei Huster, dann dieser Satz: die Folge, die du im Fallbuch notiert hast, dreht sich nun unter einer Nadel. Später wiederholt ein Hänger die erste Silbe mit mechanischer Geduld. Diesen Aufruf gab es schon als Rille auf einer Platte, bevor er angeblich live gesprochen wurde.|In der Mitte markiert ein Bleistiftstrich den Beginn um 9:17 Uhr. Sechs Minuten würden die Stimme bis nach 9:22 Uhr tragen. Ruth im Studio könnte die Probe erkennen; das Aufnahmeregister kann ihre Herkunft belegen." CR>)>
 	<RTRUE>>
 
 <ROUTINE LB-BOARD-F ()
@@ -679,7 +682,10 @@
 		(<VERB? KICK> <TELL "Du würdest nur deinen Fuß verletzen, und jedes Licht in der Station hängt an diesem Motor." CR> <RTRUE>)>>
 
 <ROUTINE LB-CHART-F ()
-	<COND (<VERB? EXAMINE READ>
+	<COND (<AND <VERB? TAKE> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+           <COND (<EQUAL? <ITAKE> T> <TELL "Du nimmst das Diagramm. In der Spannungskurve ist eine einzige tiefe Kerbe." CR>)>
+           <RTRUE>)
+          (<VERB? EXAMINE READ>
 		<TELL "Das Spannungsdiagramm verzeichnet um 9:12 Uhr einen kurzen Abfall unter die Betriebsspannung der Uhr und um 9:13 Uhr wieder normale Versorgung. Danach bleibt sie konstant. Das mechanische Schreibgerät und die Stationsuhr stimmen überein. Die Zeiger im Büro erzählen eine andere Geschichte." CR> <RTRUE>)
 		(<VERB? COMPARE> <LB-COMPARE>)
 		(<VERB? SMELL> <TELL "Violette Schreibertinte und warmes Maschinenöl." CR> <RTRUE>)
@@ -791,11 +797,16 @@
 		<TELL "Vane besaß Saint Bride und behandelte seine Bewohner als austauschbare Komponenten. Jeder der vier Überlebenden hat einen Grund, ihn zu hassen. Ein Grund ist kein Weg durch eine Büromauer." CR> <RTRUE>)>>
 
 <ROUTINE LB-BROADCAST-F ()
-	<COND (<VERB? EXAMINE>
+	<COND (<AND <HERE? LB-STUDIO> <VERB? LISTEN>>
+		<TELL "Im Studio hörst du nur Ruth und den Sturm. Das Grammofon steht hinter der Glastür im Kontrollraum östlich." CR>)
+	(<VERB? EXAMINE>
 		<TELL "Um 9:17 Uhr begann Adas Stimme den sechsminütigen Aufruf. Ruth fand Vane um 9:21 Uhr. Die Untersuchung muss die anhaltende Stimme von der anhaltenden Anwesenheit ihres Besitzers unterscheiden. Ihr Fallbuch kann die Beweise nach Abschluss der Experimente rekonstruieren." CR> <RTRUE>)>>
 
 <ROUTINE LB-SPANNER-F ()
-	<COND (<VERB? EXAMINE> <TELL "Ein Wartungsschlüssel mit Vierkantaufnahme, passend für die Büroluke. Es gibt nur einen; er ist groß genug, dass sein Fehlen auffiele." CR> <RTRUE>)
+	<COND (<AND <VERB? TAKE> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+           <COND (<EQUAL? <ITAKE> T> <TELL "Du nimmst den Wartungsschlüssel. Innen ist seine quadratische Öffnung blank gescheuert." CR>)>
+           <RTRUE>)
+          (<VERB? EXAMINE> <TELL "Ein Wartungsschlüssel mit Vierkantaufnahme, passend für die Büroluke. Es gibt nur einen; er ist groß genug, dass sein Fehlen auffiele." CR> <RTRUE>)
 		(<VERB? USE-ON>
 			<COND (<EQUAL? ,PRSI ,LB-HATCH> <LB-OPEN-HATCH>)
 				(T <TELL "Der Schlüssel bedient die Wartungsluke, nicht das." CR> <RTRUE>)>)
@@ -805,11 +816,11 @@
 <ROUTINE LB-HATCH-F ()
 	<COND (<VERB? EXAMINE>
 		<COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "Die Luke steht offen. An der Unterseite ihrer Vierkantspindel ist frisches Blut getrocknet, wo eine Hand oder ein Absatz sie streifte. Gang und Büro sind nun verbunden." CR>)
-			(T <TELL "Eine bündige Serviceluke mit einer quadratischen Spindel. Gewöhnliche Finger können sie nicht drehen. Der Serviceschlüssel in der Werkstatt wurde für den Job gemacht." CR>)> <RTRUE>)
+			(T <TELL "Eine bündige Serviceluke mit einer quadratischen Spindel. Gewöhnliche Finger können sie nicht drehen. Die quadratische Öffnung des Wartungsschlüssels passt genau auf die Spindel." CR>)> <RTRUE>)
 		(<VERB? USE-ON USE-WITH OPEN UNLOCK>
 			<COND (<OR <AND <VERB? USE-ON> <EQUAL? ,PRSO ,LB-SPANNER>> <AND <VERB? USE-WITH OPEN UNLOCK> <EQUAL? ,PRSI ,LB-SPANNER>>> <LB-OPEN-HATCH>)
 				(<FSET? ,LB-HATCH ,OPENBIT> <TELL "Die Luke ist bereits geöffnet." CR> <RTRUE>)
-				(T <TELL "Nur der quadratische Serviceschlüssel passt; die Luke wird ohne ihn nicht geöffnet." CR> <RTRUE>)>)
+				(T <TELL "Der Vierkantriegel rührt sich nicht. Er greift nur mit einem Schlüssel, der genau über die Spindel passt." CR> <RTRUE>)>)
 		(<VERB? CLOSE>
 			<COND (<FSET? ,LB-HATCH ,OPENBIT> <FCLEAR ,LB-HATCH ,OPENBIT> <TELL "Du senkst die Luke. Der Vierkantbolzen fällt in seine Fassung." CR>)
 				(T <TELL "Die Luke ist bereits zugeschraubt." CR>)>
@@ -823,6 +834,10 @@
 			<RTRUE>)
 		(<VERB? LISTEN> <LB-HATCH-AUDIO>)
 		(<VERB? RUB> <TELL "Das Eisen ist kalt. Die Vierkantspindel ragt aus der Platte; ihre Ecken sind blank gescheuert." CR> <RTRUE>)>>
+<ROUTINE LB-DESK-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Auf der Löschunterlage liegt ein angeketteter Füllfederhalter in einer Filzrille." CR>)>>
+
 <ROUTINE LB-PEN-F ()
 	<COND (<VERB? EXAMINE>
 		<TELL "Ein schwarzer Füllfederhalter an einer kurzen Schreibtischkette. Die Löschunterlage hat eine Filzrille, genau groß genug dafür. ">
@@ -878,7 +893,7 @@
 	<COND (<NOT <AND <HELD? ,LB-SPANNER> <ACCESSIBLE? ,LB-SPANNER> <ACCESSIBLE? ,LB-HATCH>>>
 		<TELL "Halte den Wartungsschlüssel in Reichweite der Luke." CR>)
 		(<FSET? ,LB-HATCH ,OPENBIT> <TELL "Die Luke ist bereits geöffnet." CR>)
-		(T <FSET ,LB-HATCH ,OPENBIT> <TELL "Der Riegel dreht sich. Du hebst die Luke an ihren ausbalancierten Scharnieren an. Warme Luft steigt auf und trägt den Geruch von Öl und nassem Ziegel mit sich." CR>
+		(T <FSET ,LB-HATCH ,OPENBIT> <TELL "Der Riegel dreht sich. Du hebst die Luke an ihren ausbalancierten Scharnieren an. Eine Leiter verbindet Vanes Büro mit dem Kabelgang." CR>
 		   <ENABLE <QUEUE I-LB-GOVERNOR 3>>)>
 	<RTRUE>>
 
@@ -912,7 +927,11 @@
 			<COND (<EQUAL? ,PRSI ,LB-TEA-TOPIC ,LB-BLUE-CUP> <LB-RUTH-TEA-TOPIC>)
 				(<EQUAL? ,PRSI ,LB-MICROPHONE>
 				<TELL "„Ada bat mich, die Lampe an zu lassen. Ich tat es. Vane wollte nicht kommen: Um 9:16 ließ ich ihn lebend zurück, dann zerbrach ich in der Küche ein Glas. Edith verband meine Hand.“ Ruth reibt einen Filzfleck von der gestanzten Platte. „Ich dachte, das Rot meinte live. Es steht HEATER. Lustig, wie klein ein Wort werden kann, wenn man es nicht lesen will.“" CR>)
-				(<EQUAL? ,PRSI ,LB-DISC ,LB-BROADCAST>
+				(<EQUAL? ,PRSI ,LB-EDITH>
+				 <TELL "„Edith hat mir in der Küche die Hand verbunden. Die Glasscherben steckten noch drin.“ Ruth schließt die Finger." CR>)
+				(<EQUAL? ,PRSI ,LB-LEDGER>
+				 <TELL "„Vane schuldete uns allen Geld. Ada hat die Zahlen im Lohnbuch gesehen. Fragen Sie sie, was er ihr dazu gesagt hat.“" CR>)
+				(<EQUAL? ,PRSI ,LB-DISC ,LB-BROADCAST ,LB-ADA>
 					<COND (,LB-RUTH-CLEARED <TELL "Ruth beugt sich zum Schutzgitter und tritt dann zurück. „Sechs Minuten ihrer Stimme. Ich habe sie während des Aufrufs nie am Mikrofon gesehen; ich habe sie nur gehört. Das lässt ihr genug Zeit, um nach unten zu gehen und zurückzukommen. Schreib das in deine Notizen, nicht „Ruth sah Ada“." CR>)
 						(T <TELL "„Ich habe Ada während des gesamten Aufrufs gehört.“ Ruth dreht sich zum Mikrofon, als ob jemand kurz davor wäre, hinein zu sprechen. „Ich war in der Küche. Wenn Sie mir die Aufnahme bringen, fragen Sie mich, was ich erkenne. Fragen Sie mich nicht, wo sie saß.“" CR>)>)
 				(<EQUAL? ,PRSI ,LB-VANE> <TELL "\"Um 9:16 ließ ich ihn lebend im Büro zurück. Edith sah mich sofort in die Küche kommen. Um 9:21 ließ ich sie dort stehen und fand ihn tot vor. Er schuldete uns Löhne. Das macht das, was passiert ist, nicht zu einer Lohnerhöhung.\"" CR>)
@@ -995,7 +1014,7 @@
 <ROUTINE LB-MANNERS (WHO)
 	<COND (<OR <VERB? ATTACK MUNG KICK STRIKE> <AND <VERB? THROW> <EQUAL? ,PRSI .WHO>>>
 		<TELL "Heute Abend wurde bereits ein Schlag gegen Saint Bride geschlagen, und Sie sind gekommen, um darüber Rechenschaft abzulegen, nicht um einen weiteren hinzuzufügen, und " D .WHO " weiß es." CR>)
-		(<VERB? HELLO> <TELL D .WHO " Antwortet mit einem kurzen Nicken. Niemand in der Station hat heute Abend viel Nutzen für Annehmlichkeiten." CR>)
+		(<VERB? HELLO> <TELL D .WHO " nickt dir kurz zu. Heute Abend ist hier niemandem nach einem Plausch zumute." CR>)
 		(<VERB? KISS> <TELL "Kaum der Moment und kaum das Verhalten eines Versicherungsdetektivs." CR>)
 		(<VERB? TAKE PUSH MOVE> <TELL D .WHO " ist ein Zeuge, kein Ausstellungsstück. Man lässt jeden genau dort, wo er ist." CR>)
 		(<VERB? FOLLOW> <TELL "Niemand geht heute Abend irgendwo hin. Der Sturm hat dafür gesorgt." CR>)
@@ -1021,25 +1040,13 @@
 		(T <TELL "Dieses Beweisstück löst den Widerspruch bei diesem Zeugen nicht auf. Jeder Überlebende hat etwas Bestimmtes zu erklären." CR>)>
 	<RTRUE>>
 
-<ROUTINE LB-NEXT ()
-	<COND (<NOT ,LB-CLOCK> <TELL "Die Bürouhr kann einen Stromfehler datieren. Bringen Sie das Spannungsdiagramm des Generatorraums dazu und vergleichen Sie sie." CR>)
-		(<NOT ,LB-SOUND> <TELL "Testen Sie die Stimme, öffnen Sie die Archivhülse, bringen Sie die Disc und den Werkstattstift in den Kontrollraum, passen Sie den Stift an, stecken Sie die Disc in das Grammophon und spielen Sie es ab." CR>)
-		(<NOT ,LB-PROVENANCE> <TELL "Authentifizieren Sie die gehörte Aufzeichnung: Nehmen Sie die Disc in das Schneidregister und vergleichen Sie sie." CR>)
-		(<NOT ,LB-ROUTE> <TELL "Testen Sie die Serviceroute. Verwenden Sie den Werkstattschlüssel auf der Büroluke und gehen Sie dann durch, um zu überprüfen, wohin die Passage führt." CR>)
-		(<NOT ,LB-WEAPON> <TELL "Untersuchen Sie den Scheibenschneider und nehmen Sie sein loses Gegengewicht zum Körper, vergleichen Sie den Messingrand mit der Wunde." CR>)
-		(<NOT ,LB-TRACE> <TELL "Untersuchen Sie den Durchgangsfleck. Bringen Sie Adas Stiefel dorthin und vergleichen Sie ihre Fersenreparatur mit dem Aufdruck." CR>)
-		(<NOT ,LB-RUTH-CLEARED> <TELL "Zeigen Sie Ruth die gehörte Scheibe. Testen Sie ihre Interpretation der roten Lampe des Mikrofons." CR>)
-		(<NOT ,LB-EDITH-CLEARED> <TELL "Öffne Ediths medizinische Tasche, untersuche ihr Dressing und zeige sie ihr." CR>)
-		(<NOT ,LB-TOMAS-CLEARED> <TELL "Lesen Sie den Telegraphenbeleg und zeigen Sie ihn Tomas. Ein entfernter Zeuge kann ein lokales Alibi überprüfen." CR>)
-		(<NOT ,LB-MOTIVE> <TELL "Lesen Sie das Archiv-Lohnbuch und zeigen Sie es Ada. Ihre Antwort gehört zu dem Fall, obwohl ein Motiv allein es nie tut." CR>)
-		(T <TELL "Die Beweise sind ausreichend. Rekonstruieren Sie das Fallbuch, dann konfrontieren Sie einen Verdächtigen persönlich. Eine falsche Anschuldigung wird die Untersuchung nicht abschließen." CR> <RFALSE>)>
-	<RTRUE>>
 <ROUTINE LB-COMPLETE? ()
 	<AND ,LB-CLOCK ,LB-SOUND ,LB-PROVENANCE ,LB-ROUTE ,LB-WEAPON ,LB-TRACE
 		,LB-RUTH-CLEARED ,LB-EDITH-CLEARED ,LB-TOMAS-CLEARED ,LB-MOTIVE>>
 <ROUTINE LB-RECONSTRUCT ()
 	<COND (<NOT <LB-COMPLETE?>>
-		<TELL "Es gibt immer noch eine Lücke in der Rekonstruktion. Das Fallbuch zeichnet etablierte Beobachtungen auf; eine unbeantwortete Messung oder ein ungetesteter Zeuge kann nicht zu einer Tatsache werden, indem er ordentlich geschrieben wird. Der optionale Hinweis des Fallbuchs gibt eine explizite Anleitung, wenn Sie es wollen." CR>)
+		<TELL "Es gibt immer noch eine Lücke in der Rekonstruktion. Das Fallbuch zeichnet etablierte Beobachtungen auf; eine unbeantwortete Messung oder ein ungetesteter Zeuge kann nicht zu einer Tatsache werden, indem er ordentlich geschrieben wird. Die leere Stelle bleibt im Fallbuch sichtbar." CR>
+		<COND (<AND ,LB-LEDGER-SEEN <NOT ,LB-MOTIVE>> <TELL "Der Eintrag unter Mercer hält die Abzüge fest. Ada weiß vielleicht noch, was Vane ihr über die Konten gesagt hat." CR>)>)
 		(T <COND (<NOT ,LB-RECONSTRUCTED> <SCORE-UPD 5>)> <SETG LB-RECONSTRUCTED T>
 		<TELL "Du ziehst zwei Zeilen im Fallbuch: TON und PERSON.|Fest steht: Die Bürouhr blieb um 9:12 Uhr aus einem elektrischen Grund stehen. Vane lebte um 9:16 Uhr und wurde um 9:21 Uhr gefunden. Ein sechsminütiger Aufruf begann um 9:17 Uhr; die Aufnahme existierte schon vor diesem Zeitraum.|Physische Fakten: Der eingekerbte Messingrand passt zur Wunde. Blut gelangte vom Büro weg in die Nähte eines auffällig reparierten Absatzes und durch den Wartungsgang. Dieser Weg führt nicht ins Studio.|Zeugen: Ein datierter Verband überprüft die Aussagen der beiden Frauen in der Küche; unvorhersehbare Prüfgruppen vom Festland überprüfen die Aussage des Telegrafisten. Die Lohnkonten erklären, was auf dem Spiel stand, aber Zorn allein identifiziert keine Täterhand.|Lass die letzte Zeile frei. Wessen behauptete Anwesenheit besteht nur als Ton, während die physischen Beweise diese Person anderswo zeigen? Entscheide, welcher Name dorthin gehört. Beschuldige die Person direkt; das Fallbuch wird dir die Wahl nicht abnehmen." CR>)>
 	<RTRUE>>
@@ -1057,7 +1064,7 @@
 			<TELL "Das Festland forderte Tomas 'Telegrafenhand während 9:16-9:22 heraus. Ihre Theorie verlangt ihn sowohl am Schlüssel als auch im Büro. Die Anklage scheitert, ohne Sie Beweise zu kosten; setzen Sie die Untersuchung fort." CR>)
 			(T <TELL "Ein nervöser Operator ist keine gemessene Abwesenheit. Sie haben sein angegebenes Intervall nicht getestet oder ihn physisch mit dem Töten in Verbindung gebracht. Die Anschuldigung ist fehlgeschlagen; Sie können weitermachen." CR>)>)
 		(<EQUAL? ,PRSO ,LB-ADA>
-			<COND (<NOT ,LB-RECONSTRUCTED> <TELL "Ada wartet. Eine Theorie braucht eine rekonstruierte Sequenz, keine Ansammlung von Verdächtigungen. Konsultieren Sie Ihr Fallbuch und rekonstruieren Sie es, bevor Sie diese Anklage erheben." CR>)
+			<COND (<NOT ,LB-RECONSTRUCTED> <TELL "Ada wartet. Eine Theorie braucht eine rekonstruierte Sequenz, keine Ansammlung von Verdächtigungen. Die Beobachtungen im Fallbuch ergeben noch keinen Ablauf, für den sie sich verantworten muss." CR>)
 				(T <SETG LB-WON T> <SCORE-UPD 10>
 				<TELL "„Die Stimme blieb hier“, sagst du. „Du nicht.“|Ada blickt einmal auf den reparierten Absatz. „Ich habe einen Aufruf aufgenommen, um den Sender zu retten. Dann sagte er, er würde den Namen meines Vaters mit den Konten verbrennen. Ich startete die Platte, weil ich wusste, was ich vorhatte. Nicht, weil die Maschine versagte. Sondern weil sie funktionierte.“|Sie beschreibt das Gegengewicht, die Luke und den Schraubenschlüssel, den sie um zwanzig nach neun zurücklegte. Du schreibst das Geständnis unter die Fakten, die es möglich gemacht haben. Das Lohnbuch geht an die Beschäftigten, der Rest an die Polizei. Sorgfältig trennst du den Durchschlag an der Perforation ab; Adas Geständnis bleibt bei den Beweisen. Keines von beidem hebt das andere auf.|Ruth macht eine letzte Durchsage. Keine Musik, keine Probe: Julian Vane ist tot; der Sender bleibt bis zum Morgen still. Draußen sind die Möwen zurückgekehrt. Sie haben nichts vorbereitet.||DIE LETZTE SENDUNG – FALL GELÖST.||" >
 				<LB-TEA-CODA> <LX-CODA> <FINISH>)>)
@@ -1081,8 +1088,8 @@
 		<LB-RECORD-CROSSING>)
 		(<EQUAL? .RARG ,M-LOOK>
 		<TELL "Vanes Leiche ist unter der Bürouhr zusammengesunken. Ein angeketteter Füllfederhalter liegt auf dem Schreibtisch. ">
-		<COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "Warme Luft steigt durch die offene Wartungsluke auf.">)
-			(T <TELL "Die Wartungsluke ist zugeschraubt.">)>
+		<COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "Warme Luft steigt durch die offene Büroluke auf.">)
+			(T <TELL "Die Büroluke ist zugeschraubt.">)>
 		<TELL " Im Süden geht es zurück in die Halle." CR> <RTRUE>)>>
 <ROUTINE LB-PASSAGE-F (RARG)
 	<COND (<AND <EQUAL? .RARG ,M-ENTER> <VERB? WALK> <EQUAL? ,PRSO ,P?DOWN>>
@@ -1760,7 +1767,7 @@
        (<VERB? EXAMINE SEARCH LOOK-INSIDE>
         <COND (<IN? ,LB-BLUE-CUP ,LB-STUDIO-LEDGE>
                <TELL "Der blaue Becher steht auf dem Filz, sein Chip zur Wand gedreht." CR>)
-              (T <TELL "Das gefühl ist da, so dass ein ansager etwas niederlegen kann, ohne den ton zu senden." CR>)>
+              (T <TELL "Der Filz dämpft jedes Klappern, wenn Ruth neben dem offenen Mikrofon etwas ablegt." CR>)>
         <RTRUE>)>>
 
 <ROUTINE LB-TEA-CODA ()
@@ -1874,3 +1881,22 @@
         <TELL "Die Kanten des Ausschnitts sind sauber und absichtlich geschnitten. Der Rahmen misst eine Lücke; dahinter ist nichts verborgen." CR>)
        (T <RFALSE>)>
  <RTRUE>>
+
+<ROUTINE LB-LANDING-STEPS-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "Nasse Stufen führen vom Anleger hinunter zur Rinnenkante." CR>)
+       (<VERB? CLIMB CLIMB-FOO CLIMB-DOWN>
+        <DO-WALK ,P?DOWN>)>>
+
+<ROUTINE LB-STATION-CLOCK-LOCATION-F ()
+ <COND (<VERB? EXAMINE FIND>
+        <TELL "Die Stationsuhr steht draußen am Anleger. Die Tür dorthin liegt im Süden." CR>)>>
+
+<ROUTINE LB-STUDIO-LOCATION-F ()
+ <COND (<VERB? EXAMINE FIND>
+        <COND (<HERE? LB-HALL> <TELL "Der Eingang zum Studio liegt im Osten." CR>)
+              (T <TELL "Vom Büro kommst du nach Süden in die Halle. Dort liegt das Studio im Osten." CR>)>)>>
+
+<ROUTINE LB-PLAYER-LOCATION-F ()
+ <COND (<VERB? EXAMINE FIND LISTEN>
+        <TELL "Das Grammofon steht hinter der Glastür im Kontrollraum östlich." CR>)>>

@@ -315,7 +315,7 @@
 
 <ROUTINE TORN-PAGE-F ()
     <COND (<VERB? EXAMINE READ>
-           <TELL "The page reads: “Among the marked books, follow the rainbow order: red, yellow, green, blue. Only then will the way open.”" CR>
+           <TELL "The page reads: “The marked spines fall into rainbow order: red, yellow, green, blue. Only in that order do they release the passage.”" CR>
            <RTRUE>)
           (<VERB? TAKE>
            <TELL "You take " THE ,TORN-PAGE ,PERIOD>
@@ -1413,6 +1413,8 @@ player has had the lid up, a closed trunk stays closed to a glance."
                           <SCORE-UPD 5>
                           <CHECK-CASE-PROGRESS>)>
                    <RTRUE>)
+                 (<EQUAL? ,PRSI ,TELEGRAM>
+                  <TELL "“Yes, that’s my handwriting.” Lady Ashworth smooths the fold. “He marked anything intended for one person. Look for a name.”" CR>)
                  (<EQUAL? ,PRSI ,CASE-TOPIC>
                   <TELL "“Call it a case if that helps you keep your distance,” Lady Ashworth says. “To me it is my husband's murder. Find who crossed that locked door.”" CR>
                   <RTRUE>)
@@ -1450,7 +1452,9 @@ player has had the lid up, a closed trunk stays closed to a glance."
                   <TELL "“I don't know anything about that,” Lady Ashworth says." CR>
                   <RTRUE>)>)
           (<VERB? SHOW GIVE>
-           <COND (<EQUAL? ,PRSO ,DEAD-LETTER>
+           <COND (<EQUAL? ,PRSO ,TELEGRAM>
+                  <TELL "“Yes, that’s my handwriting.” Lady Ashworth smooths the fold. “He marked anything intended for one person. Look for a name.”" CR>)
+                 (<EQUAL? ,PRSO ,DEAD-LETTER>
                   <COND (,LADY-CONFRONTED
                          <TELL "Lady Ashworth presses one finger to the old fold. “The first draft named the laboratory account as well. I remember the sum: five hundred pounds.”" CR>)
                         (T
@@ -1496,6 +1500,8 @@ player has had the lid up, a closed trunk stays closed to a glance."
            <COND (<NOT ,PRSI>
                   <TELL "Moriarty closes the folio. “My experiments? Or have you come to ask about poison?” The second word comes rather more sharply." CR>
                   <RTRUE>)
+                 (<EQUAL? ,PRSI ,CASE-TOPIC>
+                  <TELL "“A locked room establishes that someone threw a bolt,” Moriarty says. “Assuming, of course, that the bolt was thrown.”" CR>)
                  (<EQUAL? ,PRSI ,EXPERIMENTS-TOPIC>
                   <TELL "My experiments concern medicinal plants. Lord Ashworth financed some of the work." CR>
                   <RTRUE>)
@@ -1687,8 +1693,10 @@ player has had the lid up, a closed trunk stays closed to a glance."
     <COND (<FSET? ,PRSO ,TAKEBIT>
            <MOVE ,PRSO ,WINNER>
            <FCLEAR ,PRSO ,NDESCBIT>
+           <COND (<AND <EQUAL? ,PRSO ,TELEGRAM> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+                  <TELL "You slip the telegram out from under the stone. Beneath the printed lines, Lady Ashworth has added a note in pencil." CR>)
+                 (T <TELL "You take the " D ,PRSO "." CR>)>
            <FSET ,PRSO ,TOUCHBIT>
-           <TELL "You take the " D ,PRSO "." CR>
            <RTRUE>)
           (T
            <TELL "You can't take that." CR>
@@ -1769,6 +1777,13 @@ pantry charcoal restores a step, and the third taste ends the story."
            <TELL "You can't close that." CR>
            <RTRUE>)>>
 
+<GLOBAL AWAITING-EVIDENCE <>>
+
+<ROUTINE V-LEAD-CASE ()
+    <COND (<AND ,AWAITING-EVIDENCE <IN? ,INSPECTOR ,HERE> <IN? ,DR-MORIARTY ,HERE>>
+           <PERFORM ,V?ACCUSE ,DR-MORIARTY ,PRSO>)
+          (T <TELL "Lestrade needs to hear the case against a suspect before he can ask for your opening proof." CR>)>>
+
 <ROUTINE V-ACCUSE ()
     <COND (<EQUAL? ,PRSO ,DR-MORIARTY>
            <COND (<NOT ,INSPECTOR-PRESENT>
@@ -1786,7 +1801,8 @@ pantry charcoal restores a step, and the third taste ends the story."
                   <TELL "Lestrade closes his notebook. “You have discoveries, but not yet an argument. Show me the threat, the poison, and the financial motive.”" CR>
                   <RTRUE>)
                  (<NOT ,PRSI>
-                  <TELL "Lestrade nods toward your evidence. “Which proof leads the charge? Accuse him with the unsent letter for Ashworth's own voice, or with the poison bottle for the physical case.”" CR>
+                  <SETG AWAITING-EVIDENCE T>
+                  <TELL "Lestrade opens his notebook to a clean page. “Which proof leads the charge? Choose between Ashworth’s letter and the poison bottle. I'll put your choice first.”" CR>
                   <RTRUE>)
                  (<OR <EQUAL? ,PRSI ,DEAD-LETTER>
                       <EQUAL? ,PRSI ,POISON-BOTTLE>>
@@ -1859,30 +1875,107 @@ pantry charcoal restores a step, and the third taste ends the story."
                  <PUTP .OBJ ,P?VALUE 0>
                  <FSET .OBJ ,TOUCHBIT>)>)>>
 
-"Hints follow the case in order and name the next step, never the whole
-solution at once."
+<GLOBAL LH-HINT-KEY 0>
+<GLOBAL LH-HINT-LEVEL 0>
+
+<ROUTINE LH-SHOW-HINT (KEY OBSERVATION PLACE CONNECTION)
+    <COND (<EQUAL? ,LH-HINT-KEY .KEY>
+           <COND (<L? ,LH-HINT-LEVEL 3>
+                  <SETG LH-HINT-LEVEL <+ ,LH-HINT-LEVEL 1>>)>)
+          (T <SETG LH-HINT-KEY .KEY> <SETG LH-HINT-LEVEL 1>)>
+    <TELL "Hint " N ,LH-HINT-LEVEL " of 3: ">
+    <COND (<EQUAL? ,LH-HINT-LEVEL 1> <TELL .OBSERVATION CR>)
+          (<EQUAL? ,LH-HINT-LEVEL 2> <TELL .PLACE CR>)
+          (T <TELL .CONNECTION CR>)>
+    <RTRUE>>
 
 <ROUTINE V-HINTS ()
-    <COND (<AND <NOT ,CIPHER-SOLVED> <NOT ,STUDY-UNLOCKED>>
-           <TELL "Hint: the study is locked from the hall. Mr. Hudson keeps the household keys, and the library may hide another way in: compare the torn page with the ribbons on the marked books." CR>)
+    <COND (<AND <NOT ,CIPHER-SOLVED> <NOT ,STUDY-UNLOCKED> <HELD? ,KEYRING>>
+           <LH-SHOW-HINT 1
+              "The oak door is still locked."
+              "Hudson’s ring carries one key longer than the rest."
+              "The long key has wards as deep as the lock on Ashworth’s study.">)
+          (<AND <NOT ,CIPHER-SOLVED> <NOT ,STUDY-UNLOCKED> <EQUAL? ,HERE ,LIBRARY>>
+           <LH-SHOW-HINT <+ 20 ,CIPHER-STAGE>
+              <COND (<0? ,CIPHER-STAGE> "Four books stand out from the others.")
+                    (T "The spines that clicked stay recessed. The others still stand out.")>
+              "The torn page on the reading desk records a sequence of colors."
+              "Each ribbon matches one color on the page. The marked spines give inward under pressure.">)
+          (<AND <NOT ,CIPHER-SOLVED> <NOT ,STUDY-UNLOCKED>>
+           <LH-SHOW-HINT 3
+              "The study is locked from the hall. A bell wire runs beside the door."
+              "The wire runs toward the library, east of the entrance hall."
+              "There is space behind the library shelving where a way into the study could fit.">)
           (<NOT ,DEAD-LETTER-FOUND>
-           <TELL "Hint: go through the papers on the study desk. Lord Ashworth wrote something he never sent." CR>)
+           <LH-SHOW-HINT 4
+              "Ashworth left something unsent on his study desk."
+              "Loose papers cover the mahogany desk."
+              "The unfinished letter among the papers records a threat in Ashworth’s own hand.">)
+          (<AND <NOT ,POISON-BOTTLE-FOUND> <NOT ,POISON-IDENTIFIED>>
+           <LH-SHOW-HINT 5
+              "A glass vial stands on the study mantel."
+              "One corner of its paper label has curled away."
+              "The remaining marks on the label may identify what was in the vial.">)
           (<NOT ,POISON-IDENTIFIED>
-           <TELL "Hint: compare the poison bottle with the labeled greenhouse plants." CR>)
+           <LH-SHOW-HINT 6
+              "The vial’s label records only part of a name."
+              "There are labeled specimens in the greenhouse north of the garden."
+              "One of the labels by the plants completes the name on the vial.">)
           (<NOT ,MORIARTY-INTERVIEWED>
-           <TELL "Hint: interview every suspect. Dr. Moriarty will talk about his experiments, but ask him about poison." CR>)
+           <LH-SHOW-HINT 7
+              "Moriarty’s account is still missing."
+              "His experiments used substances he kept himself."
+              "Knowing why Moriarty kept poison would establish how he was able to obtain it.">)
           (<NOT ,LADY-INTERVIEWED>
-           <TELL "Hint: interview every suspect. Ask Lady Ashworth where she was: her alibi." CR>)
+           <LH-SHOW-HINT 8
+              "Lady Ashworth’s account is still missing."
+              "She is in the dining room west of the entrance hall."
+              "Her alibi would account for where she was at the time of Ashworth’s death.">)
           (<NOT ,HUDSON-INTERVIEWED>
-           <TELL "Hint: interview every suspect. Ask Mr. Hudson in the servants' quarters for his alibi." CR>)
+           <LH-SHOW-HINT 9
+              "Hudson’s account is still missing."
+              "His quarters are south of the garden."
+              "His alibi would explain where he was when he stopped hearing movement upstairs.">)
           (<NOT ,INSPECTOR-PRESENT>
-           <TELL "Hint: Lestrade comes once every suspect has been interviewed and you hold at least three pieces of evidence. The garden hedges and the library desk both hide some." CR>)
+           <LH-SHOW-HINT 10
+              "Lestrade needs testimony and at least three pieces of evidence before he joins the inquiry."
+              "The garden hedges and the library reading desk still hold evidence."
+              "The disturbed hedge conceals a blade. The library ledger records Ashworth’s financial dealings.">)
+          (<AND <NOT ,BANK-STATEMENT-FOUND> ,LOCKED-BOX-OPENED>
+           <LH-SHOW-HINT 11
+              "The bank statement is still inside the unlocked box."
+              "The box is in the study fireplace."
+              "The statement is the record of debts Ashworth kept out of sight.">)
+          (<AND <NOT ,BANK-STATEMENT-FOUND> <NOT ,SECRET-LEDGER-FOUND>>
+           <LH-SHOW-HINT 12
+              "The dial on the box bears an engraving of debts."
+              "The books on the library desk record Ashworth’s accounts."
+              "One account contains a name that also belongs to the threat and the poison.">)
           (<NOT ,BANK-STATEMENT-FOUND>
-           <TELL "Hint: the box in the study fireplace opens to the one name that connects a letter, a purple flower and a debt." CR>)
-          (<NOT <AND ,LETTER-PRESENTED ,POISON-PRESENTED ,MOTIVE-PRESENTED>>
-           <TELL "Hint: Lestrade wants a chain: show him the threat, the method and the motive, the unsent letter, the poison bottle and the bank statement." CR>)
+           <LH-SHOW-HINT 13
+              "There is a locked box in the study fireplace."
+              "The three marks on its name dial are a letter, a purple flower, and a debt."
+              "Only one name connects Ashworth’s letter, the source of the poison, and the financial record.">)
+          (<NOT ,LETTER-PRESENTED>
+           <LH-SHOW-HINT 14
+              "Lestrade is missing evidence of the threat."
+              "Ashworth’s unfinished letter records the threat."
+              "The letter links the threat to a person in Ashworth’s own words.">)
+          (<NOT ,POISON-PRESENTED>
+           <LH-SHOW-HINT 15
+              "Lestrade is missing evidence of the method."
+              "The study vial and the greenhouse specimen identify the same poison."
+              "The vial connects the substance Ashworth swallowed to the plant in the greenhouse.">)
+          (<NOT ,MOTIVE-PRESENTED>
+           <LH-SHOW-HINT 16
+              "Lestrade is missing evidence of the motive."
+              "The hidden bank statement records who owed money."
+              "Ashworth’s death could prevent those debts from becoming public.">)
           (T
-           <TELL "Hint: accuse Dr. Moriarty before Lestrade, and lead with the unsent letter or the poison bottle." CR>)>
+           <LH-SHOW-HINT 17
+              "Lestrade has accepted all three pieces of evidence."
+              "The threat and the method point to the same person."
+              "Either the letter or the poison can open the accusation. Each starts from a different fact.">)>
     <RTRUE>>
 
 ; === HELPER ROUTINES ===
@@ -1974,6 +2067,9 @@ had been pressed correctly."
 <SYNTAX ATTACK OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) = V-ATTACK>
 <SYNTAX ACCUSE OBJECT (FIND ACTORBIT) (IN-ROOM) = V-ACCUSE>
 <SYNTAX ACCUSE OBJECT (FIND ACTORBIT) (IN-ROOM) WITH OBJECT (HAVE) = V-ACCUSE>
+<SYNTAX CHOOSE OBJECT (HAVE) = V-LEAD-CASE>
+<SYNTAX LEAD WITH OBJECT (HAVE) = V-LEAD-CASE>
+<SYNONYM CHOOSE SELECT>
 <SYNTAX LOOK AT OBJECT (HELD CARRIED ON-GROUND IN-ROOM) = V-EXAMINE>
 <SYNTAX SEARCH OBJECT (HELD CARRIED ON-GROUND IN-ROOM) = V-EXAMINE>
 <SYNTAX PULL OBJECT (ON-GROUND IN-ROOM) = V-MOVE PRE-LIMEHOUSE-MOVE>
@@ -2029,7 +2125,7 @@ had been pressed correctly."
 	<VOC-EXACT "MURDER" "CASE">
 	<VOC-EXACT "INVESTIGATION" "CASE">
 	<MOVE ,WINNER ,HERE>
-	<TELL "London, November 1888. Lady Ashworth hired you to find out who killed her husband. He was stabbed in his study, with the door bolted from inside." CR CR>
+	<TELL "London, November 1888. Lady Ashworth hired you to investigate her husband's murder. His study was bolted from inside. Her telegram awaits you at the gate." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK>
 	<MAIN-LOOP>>
@@ -2379,4 +2475,3 @@ witness is asked about, shown or accused while they are in another room."
           (<VERB? LOOK-INSIDE>
            <TELL "Through the misted glass you can make out green leaves and a splash of purple." CR>
            <RTRUE>)>>
-

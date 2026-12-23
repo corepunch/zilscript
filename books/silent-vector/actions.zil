@@ -46,7 +46,7 @@
 	<SETG WINNER ,ADVENTURER>
 	<SETG PLAYER ,WINNER>
 	<MOVE ,WINNER ,HERE>
-	<TELL "The crew list has four names. You're Asterion's engineer, and you remember holding a fifth person's hand. Your fingers are still cold." CR CR>
+	<TELL "Asterion’s crew list has four names. You remember holding a fifth person’s hand. Beyond the sealed door, the junction can tell you who’s still aboard." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK>
 	<MAIN-LOOP>
@@ -74,6 +74,7 @@
 <SYNTAX PRESERVE OBJECT = V-PRESERVE>
 <SYNTAX ERASE OBJECT = V-ERASE>
 <SYNTAX HINT = V-HINT>
+<SYNONYM HINT HINTS HELP>
 
 <GLOBAL SV-ECHO <>>
 <GLOBAL SV-DISCHARGED <>>
@@ -143,6 +144,7 @@
 <ROUTINE CLINIC-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "The clinic smells of soap. The clinical log lies by an exam bed.">
+		<COND (<AND <IN? ,SHEARS ,CLINIC> <NOT <FSET? ,SHEARS ,TOUCHBIT>>> <TELL " Something white gleams under the rim of the bed.">)>
 		<COND (<IN? ,MARA ,CLINIC>
 			<COND (,ISOLATED <TELL " Mara counts at her own wrist.">)
 				(T <TELL " Mara asks whether you've eaten.">)>)
@@ -209,6 +211,8 @@
 
 <ROUTINE WRENCH-F ()
 	<COND
+		(<VERB? TAKE>
+		 <COND (<ITAKE> <TELL "You take the calibrated wrench. Its square drive fits the coolant pump." CR>)> <RTRUE>)
 		(<VERB? SHAKE LISTEN> <TELL "One dry click. The wrench has a spring and a stop, neither of which cares who is holding it." CR>)
 		(<VERB? RUB> <TELL "You close your hand around the grip. It fits exactly. For a moment you feel a second, smaller hand settle over your knuckles, and then only your own." CR>)
 		(<VERB? SMELL> <TELL "Machine oil and the faint sourness of old coolant." CR>)
@@ -234,7 +238,7 @@
 	<COND (<VERB? RUB> <TELL "The lamination is scratched where gloved fingers have traced the steps, over and over, during drills." CR>)
 		(<VERB? LOOK-BEHIND TAKE> <TELL "The card is riveted to the insulation. Someone wanted it to stay exactly where it is." CR>)
 		(<VERB? EXAMINE READ>
-		<TELL "RECEIVE ISOLATION / COOL STORAGE. Restore coolant with the torque wrench. FIT SPOOL TO BUS, then CUT BUS WITH SHEARS. The spool absorbs discharge; ceramic blades cannot feed it into your nervous system. Only then OPEN RECEIVER. Compare physical witness foil in the laboratory before accepting autobiographical evidence. Store a recovered wafer in the cold archive. A mechanical rendezvous beacon is safe; radio is not." CR>)>>
+		<TELL "RECEIVE ISOLATION / COOL STORAGE. The torque wrench fits the coolant pump. A sketch shows the null spool seated in the bus socket, a cut on the station side. The spool takes the discharge. Only ceramic shears insulate the operator. The receiver unlocks when the line goes dead. The archive recorder holds the witness strip for the lab comparator. Store the wafer cold. Rescue can see a mechanical beacon without opening a radio link." CR>)>>
 <ROUTINE PORTRAIT-F ()
 	<COND (<VERB? RUB> <TELL "Your fingertip breaks a droplet. The face comes apart into beads, then gathers itself again around the gap your finger left." CR>)
 		(<VERB? LISTEN> <TELL "The field that holds it whines very softly. You catch yourself waiting for the child to speak." CR>)
@@ -406,7 +410,7 @@
 			(<EQUAL? ,PRSI ,TOPIC-DAUGHTER>
 				<COND (,PROOF <TELL "“Senn lost Lena before we launched,” Mara says. “I knew that when I wrote her name in my clinical log. I had to read my own handwriting three times.”" CR>)
 					(T <TELL "“Ask Senn when he can bear it. I can tell you she never received a physical examination aboard this station.”" CR>)>)
-			(<EQUAL? ,PRSI ,TOPIC-CREW>
+			(<EQUAL? ,PRSI ,TOPIC-CREW ,STRIP>
 				<COND (,EVAC <TELL "“Four living passengers,” Mara says. “I will count them by pulse until we reach the rescue ship.”" CR>)
 					(,CONSENT <TELL "“Ivo agreed after reading the foil,” Mara says. “I heard him. Keep that consent with the reference; none of us should have to give it twice.”" CR>)
 					(,PROOF <TELL "“Four bodies,” Mara says. “Show Ivo the foil. He deserves to decide with evidence.”" CR>)
@@ -451,7 +455,7 @@
 			(<EQUAL? ,PRSI ,TOPIC-SIGNAL>
 				<COND (,ISOLATED <TELL "“The relay returned our own rescue-compression experiment,” Senn says. “Its success criterion was continued decoding. A dying person makes you keep listening. We optimized for that without asking what it would feel like from this end.” He looks toward the cold core. “An inquiry will want to play the only specimen. Preservation means staying there when they ask, and saying no. Even to people who believe they are helping.”" CR>)
 					(T <TELL "“We sent a low-bandwidth rescue model through the outer relay,” Senn says. “It was meant to rebuild damaged messages from a listener's existing knowledge. The return was more complete than the transmission.”" CR>)>)
-			(<EQUAL? ,PRSI ,TOPIC-CREW>
+			(<EQUAL? ,PRSI ,TOPIC-CREW ,STRIP>
 				<COND (,PROOF <TELL "“Four bodies,” Senn says. “I won't dispute the trace. I will leave with you, whichever decision you record.”" CR>)
 					(T <TELL "“I remember her in this room,” Senn says. “There is no fifth thermal load.” His open hands do not move." CR>)>)
 			(T <TELL "Senn looks past the equipment. “Ask me about the signal, or about Lena. I know which one is harder.”" CR>)>)>>
@@ -515,14 +519,23 @@
 	<COND
 		(<VERB? SPIN> <TELL "The keys do not turn. You leave them both untouched; only a deliberate choice will commit the sample." CR>)
 		(<VERB? EXAMINE READ>
-		<TELL "Two final commitments. PRESERVE seals the sample in a blind, unpowered capsule and evacuates the living crew with a prohibition on playback. ERASE degausses the sample, removes the station's powered decoding chain, and evacuates the living crew without it. Preservation commits you to guarded custody: rescuers and investigators will want to play their only specimen, and you will have to keep refusing. Erasure destroys that specimen and the possibility of studying what it became. Both leave a physical warning. Neither erases your implanted memories." CR CR "Before either commitment: independent comparison, examination of the wafer's origin index, Ivo's consent, receive isolation, cooling, the wafer physically in the archive, and the rendezvous beacon armed. Preparation can still be changed. Enter PRESERVE CONSOLE or ERASE CONSOLE to commit and end the story." CR>)
+		<TELL "Two final commitments. PRESERVE seals the sample in a blind, unpowered capsule and evacuates the living crew with a prohibition on playback. ERASE degausses the sample, removes the station's powered decoding chain, and evacuates the living crew without it. Preservation commits you to guarded custody: rescuers and investigators will want to play their only specimen, and you will have to keep refusing. Erasure destroys that specimen and the possibility of studying what it became. Both leave a physical warning. Neither erases your implanted memories." CR CR "Before either commitment: independent comparison, examination of the wafer's origin index, Ivo's consent, receive isolation, cooling, the wafer physically in the archive, and the rendezvous beacon armed. Preparation can still be changed. The keys are labeled PRESERVE on the left and ERASE on the right." CR>)
 		(<VERB? PRESERVE> <V-PRESERVE> <RTRUE>)
 		(<VERB? ERASE> <V-ERASE> <RTRUE>)
 		(<VERB? RUB> <TELL "The two keys are cold and ridged, PRESERVE on the left, ERASE on the right, far enough apart that no one could press both by accident." CR>)
 		(<VERB? LISTEN> <TELL "A faint electrical whine, steady and patient. It will wait as long as you need." CR>)
-		(<VERB? PUSH TURN> <TELL "These commitments are deliberately distinct. Choose PRESERVE CONSOLE or ERASE CONSOLE after reading the console." CR>)>>
+		(<VERB? PUSH TURN> <TELL "The console has two separate keys so no one can commit the sample by accident." CR>)>>
+<ROUTINE DECISION-KEY-F ()
+	<COND (<VERB? PUSH>
+	       <COND (<EQUAL? ,PRSO ,DECISION-PRESERVE-KEY> <PERFORM ,V?PRESERVE ,CONSOLE>)
+	             (T <PERFORM ,V?ERASE ,CONSOLE>)>
+	       <RTRUE>)
+	      (<VERB? EXAMINE READ> <PERFORM ,V?EXAMINE ,CONSOLE> <RTRUE>)
+	      (<VERB? TAKE> <TELL "Both keys are fixed in the console." CR>)>>
 <ROUTINE READY-TO-END ()
-	<COND (<NOT <AND <EQUAL? ,HERE ,CORE> <EQUAL? ,PRSO ,CONSOLE>>>
+	<COND (<AND <EQUAL? ,HERE ,CORE> <EQUAL? ,PRSO ,WAFER>>
+        <TELL "The wafer has no controls. The decision console has two recessed keys, PRESERVE on the left and ERASE on the right." CR> <RFALSE>)
+        (<NOT <AND <EQUAL? ,HERE ,CORE> <EQUAL? ,PRSO ,CONSOLE>>>
 		<TELL "Only the decision console in the cold core can commit that operation." CR> <RFALSE>)
 		(<NOT ,PROOF> <TELL "No commitment is made. Compare the foil in the laboratory first." CR> <RFALSE>)
 		(<NOT ,ORIGIN> <TELL "No commitment is made. First examine the recovered wafer's engraved index." CR> <RFALSE>)
@@ -546,17 +559,18 @@
 		<TELL "You commit to erasure." CR CR "The domains collapse in a calibrated field. Nothing screams; the archive has no decoder. You wait through the whole cycle anyway. The optical foil still counts four. The mass ledger still has four names. None of the evidence becomes a pardon." CR CR "There is no remaining specimen with which another team can reconstruct what it became. The warning you leave names the returned rescue experiment, the fabricated decompression, and Senn's daughter's training record. It contains no playable example. At rendezvous Mara counts four pulses. Ivo asks you to sit beside him because he remembers asking Lena." CR CR "Senn will face the inquiry alive. You will all give statements, including where the statements disagree. That night you dream of holding a hand, wake with both hands empty, and let Mara take one. It is not the hand you remember. It is warm." CR CR "ENDING: FOUR PULSES" CR>
 		<FINISH>)>>
 <ROUTINE DIRECT-HINT ()
-	<COND (<NOT ,POWER> <TELL "The habitat breaker is tripped. Examine it, then push it." CR>)
-		(<NOT ,COOLING> <TELL "The torque shop has a calibrated wrench. TURN PUMP WITH WRENCH seats the square fitting; the service spine is below the junction." CR>)
-		(<NOT ,PROOF> <TELL "Open the physical archive's recorder, take its witness strip, and compare the strip with the laboratory comparator." CR>)
-		(<NOT ,CONSENT> <TELL "Show the measured witness strip to Ivo in the galley." CR>)
-		(<NOT ,TERMINATED> <TELL "Take the null spool from the torque shop. Fit it to the incoming bus in the relay." CR>)
-		(<NOT ,ISOLATED> <TELL "The clinic has ceramic shears. Cut the terminated incoming bus with those shears." CR>)
-		(<IN? ,WAFER ,RECEIVER> <TELL "Open the isolated receiver and take the wafer." CR>)
-		(<NOT ,ORIGIN> <TELL "Examine the memory wafer. Its engraved safety index can be read without playing it." CR>)
-		(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "Take the wafer to the cold core, north of quarantine. Put it in " THE ,COLD-ARCHIVE ,PERIOD>)
-		(<NOT ,EVAC> <TELL "Push the rendezvous beacon in the cupola above the junction. Then return to the cold core." CR>)
-		(T <TELL "Examine the cold-core console. Preserve console or erase console is the explicit final commitment." CR>)>>
+	<COND
+		(<NOT ,POWER> <TELL "The breaker’s pressure gauge shows enough reserve. Its broad face doubles as a mechanical reset." CR>)
+		(<NOT ,COOLING> <TELL "The service spine below the junction leads to the pump. The calibrated wrench in the shop matches its square fitting." CR>)
+		(<NOT ,PROOF> <TELL "The physical archive’s recorder holds a witness strip. The lab comparator can check it against the mass ledger." CR>)
+		(<NOT ,CONSENT> <TELL "Ivo is counting the names in the galley. The measured witness strip would let him check that count for himself." CR>)
+		(<NOT ,TERMINATED> <TELL "The shop’s null spool has a resistor matched to the incoming bus at the relay. It can absorb the stored charge." CR>)
+		(<NOT ,ISOLATED> <TELL "The incoming bus is terminated. Ceramic blades from the clinic can separate it without carrying the remaining charge." CR>)
+		(<IN? ,WAFER ,RECEIVER> <TELL "The receiver’s catch is free. The memory wafer inside holds the recording." CR>)
+		(<NOT ,ORIGIN> <TELL "The wafer’s safety index is engraved on its edge. You can read it without playing the recording." CR>)
+		(<NOT <IN? ,WAFER ,COLD-ARCHIVE>> <TELL "The cold core is north of quarantine. Its cold archive can hold the wafer without playing it." CR>)
+		(<NOT ,EVAC> <TELL "The cupola above the junction has a beacon that exposes a reflector. Rescuers can find it without listening to a broadcast." CR>)
+		(T <TELL "The cold-core console explains what remains of the recording after either decision." CR>)>>
 <ROUTINE GALLEY-F (RARG)
 	<COND (<EQUAL? .RARG ,M-LOOK>
 		<TELL "A portrait turns in droplets over a bolted table.">
@@ -601,7 +615,10 @@
 			(T <TELL " The round slot is empty.">)>
 		<CRLF> <RTRUE>)>>
 <ROUTINE EXAM-AREA-F ()
-	<COND (<VERB? RUB> <TELL "The paper sheet on the bed is crisp and unwrinkled. Nobody has lain here since it was changed." CR>)
+	<COND (<VERB? LOOK-UNDER>
+		<COND (<AND <IN? ,SHEARS ,CLINIC> <NOT <FSET? ,SHEARS ,TOUCHBIT>>> <TELL "A pair of ceramic shears gleams beneath the rim of the bed." CR>)
+			(T <TELL "There is only dust under the bed." CR>)>)
+		(<VERB? RUB> <TELL "The paper sheet on the bed is crisp and unwrinkled. Nobody has lain here since it was changed." CR>)
 		(<VERB? CLIMB-ON> <TELL "You sit on the edge of the bed for a moment. Mara glances over, as if about to take your pulse, and does not." CR>)
 		(<VERB? EXAMINE SEARCH SMELL> <TELL "The exam bed has been washed with ordinary unscented soap. You remember a fifth patient here, but there is no fifth entry in the log.">
 		<COND (<AND <IN? ,SHEARS ,CLINIC> <NOT <FSET? ,SHEARS ,TOUCHBIT>>> <TELL " A pair of ceramic shears lies ready for sterile work.">)>
@@ -627,19 +644,19 @@
 		(<NOT ,EVAC> <SET STAGE 9>)
 		(T <SET STAGE 10>)>
 	<COND (<NOT <EQUAL? .STAGE ,HINT-STAGE>> <SETG HINT-STAGE .STAGE> <SETG HINT-LEVEL 0>)>
-	<SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>
-	<COND (<G? ,HINT-LEVEL 2> <DIRECT-HINT>)
+	<COND (<L? ,HINT-LEVEL 2> <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>
+	<COND (<EQUAL? ,HINT-LEVEL 2> <DIRECT-HINT>)
 		(<EQUAL? ,HINT-LEVEL 1>
 			<COND (<EQUAL? .STAGE 0> <TELL "A protection trip does not necessarily mean a broken component." CR>)
 				(<EQUAL? .STAGE 1> <TELL "The cooling failure has a mechanical sound, not an electrical one." CR>)
 				(<EQUAL? .STAGE 2> <TELL "Find a record that does not depend on anyone's memory." CR>)
 				(<EQUAL? .STAGE 3> <TELL "Ivo needs a reason he can examine, not an instruction to stop caring." CR>)
-				(<EQUAL? .STAGE 4 5> <TELL "A cut changes where stored energy can go. Give it a safe destination first." CR>)
+				(<EQUAL? .STAGE 4> <TELL "A cut changes where stored energy can go. Give it somewhere safe first." CR>)
+				(<EQUAL? .STAGE 5> <TELL "The spool can absorb the remaining charge. A metal blade could still conduct it." CR>)
 				(<EQUAL? .STAGE 6 7> <TELL "The receiver's physical contents can be inspected without being played." CR>)
 				(<EQUAL? .STAGE 8> <TELL "Containment means preserving the physical sample without giving it a listener." CR>)
 				(<EQUAL? .STAGE 9> <TELL "A rescue signal need not be a message." CR>)
-				(T <TELL "There is no further mechanical trick. The cold-core console is waiting for a decision only you can make." CR>)>)
-		(T <TELL "Look at the protocol card, the relevant fitting, or the decision console. Their descriptions identify the required physical operation. Ask for HINT once more for an exact next command." CR>)>>
+				(T <TELL "There is no further mechanical trick. The cold-core console is waiting for a decision only you can make." CR>)>)>>
 
 <ROUTINE SENN-CONFESSION ()
 	<COND (,SENN-DISCLOSED <TELL "Senn closes his hands. “The years between nine and thirty-one came from us. I can't tell you which details I supplied. I can tell you who allowed the model to keep running.”" CR>)

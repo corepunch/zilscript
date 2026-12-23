@@ -3,7 +3,7 @@
 local Walk = require("tests.story_walk")
 local cases = {
 	{ "WT_LAMP_PLATFORM", { "climb workbench", "up" }, "down", "scarred clamp", "turn scarred clamp" },
-	{ "WT_LADDER_OF_AMBER", { "north", "east", "up" }, "down", "laced rung", "pull laced rung" },
+	{ "WT_LADDER_OF_AMBER", { "north", "east", "climb ladder" }, "down", "laced rung", "pull laced rung" },
 	{ "WT_PAINTED_LANTERN_STEP", { "north", "east", "up", "north" }, "south", "yellow lens", "turn yellow lens" },
 	{ "WT_WARM_POST_STEP", { "north", "east", "east", "down" }, "up", "hinged slot", "open hinged slot" },
 	{ "WT_SWARF_STOOP", { "north", "east", "south", "down" }, "up", "rung cradle", "push rung cradle" },
@@ -16,6 +16,11 @@ for _, case in ipairs(cases) do
 	assert(walk.env.HERE == walk.env[case[1]], "route failed to reach " .. case[1] .. ": " .. walk.output)
 	local inspection = walk:command("examine " .. case[4])
 	assert(type(inspection) == "string" and #inspection > 0, case[4] .. " was not examined")
+	if case[1] == "WT_RAFTER_NOOK" then
+		walk:play({{ "examine chest", expect = "wool" }, { "open chest", expect = "cinnamon" }})
+		local slot = walk:command("examine rafter slot")
+		assert(slot:find("falls through the narrow slot onto the chest", 1, true), slot)
+	end
 	local action = walk:command(case[5])
 	assert(type(action) == "string" and #action > 0, case[5] .. " returned no response")
 	walk:command(case[3])

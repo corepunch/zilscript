@@ -2,7 +2,7 @@
 
 <OBJECT TRAM (IN BRIDGE) (DESCFCN TRAM-F) (ACTION TRAM-F)
  (DESC "Straßenbahn")
- (SYNONYM TRAM CARRIAGE PASSENGERS PEOPLE STRASSENBAHN BAHN PASSAGIERE)
+ (SYNONYM TRAM CARRIAGE PASSENGERS PEOPLE STRASSENBAHN BAHN PASSAGIERE FAHRGÄSTE FAHRGAESTE FAHRGÄSTEN FAHRGAESTEN PASSAGIEREN WAGEN ZUG STRAßENBAHN MENSCHEN LEUTE HALTESTANGE STANGE)
  (ADJECTIVE FRONT DISTANT FERNE ENTFERNTE)>
 
 <OBJECT MD-TRAM-WINDOW (IN BRIDGE) (DESC "Wagenfenster")
@@ -23,7 +23,7 @@
 
 <OBJECT RAILS (IN BRIDGE) (FLAGS NDESCBIT PLURALBIT OPENBIT) (ACTION RAILS-F)
  (DESC "Schienen")
- (SYNONYM RAILS RAIL RAILING TRACKS SCHIENEN SCHIENE SCHIENENSTRANG)
+ (SYNONYM RAILS RAIL RAILING TRACKS SCHIENEN SCHIENE SCHIENENSTRANG GELÄNDER GELAENDER BRÜCKENGELÄNDER BRUECKENGELAENDER BRÜSTUNG BRUESTUNG)
  (ADJECTIVE BENT BROKEN)>
 
 <OBJECT CABLE (IN BRIDGE) (FLAGS NDESCBIT) (ACTION CABLE-F)
@@ -33,16 +33,28 @@
 
 <OBJECT CONSOLE (IN RELAY) (FLAGS NDESCBIT) (ACTION CONSOLE-F)
  (DESC "Relaiskonsole")
- (SYNONYM CONSOLE RELAY LEVER SCREENS KONSOLE RELAISKONSOLE HEBEL)
+ (SYNONYM CONSOLE RELAY LEVER SCREENS KONSOLE RELAISKONSOLE HEBEL SCHALTER RELAIS BEDIENFELD TAFEL BILDSCHIRM STROMHEBEL UMGEHUNGSHEBEL)
  (ADJECTIVE RELAY MANUAL)>
 
+<OBJECT MD-RELAY-WALL (IN RELAY) (DESC "gegenüberliegende Wand")
+ (SYNONYM WAND BETON BETONWAND)
+ (ADJECTIVE GEGENÜBERLIEGENDE GEGENÜBERLIEGENDEN GEGENUEBERLIEGENDE GEGENUEBERLIEGENDEN NACKT NACKTEN)
+ (FLAGS NDESCBIT) (ACTION MD-RELAY-WALL-F)>
+
+<ROUTINE MD-RELAY-WALL-F ()
+ <COND (<AND <EQUAL? ,PRSO ,MD-INSPECTION-LAMP> <VERB? TURN MD-AIM USE>>
+        <MD-AIM-LAMP>)
+       (<NOT <EQUAL? ,PRSO ,MD-RELAY-WALL>> <RFALSE>)
+       (,MD-LAMP-AIMED <TELL "Der Lichtfleck steht auf dem nackten Beton." CR>)
+       (T <TELL "Die gegenüberliegende Wand liegt weit genug vom Hebel entfernt. Die Lampe lässt sich bis dorthin schwenken." CR>)>>
+
 <OBJECT MD-INSPECTION-LAMP (IN RELAY) (DESC "Prüflampe")
- (SYNONYM LAMP LIGHT SPOTLIGHT PRUEFLAMPE LAMPE) (ADJECTIVE INSPECTION HINGED WORK)
- (FLAGS NDESCBIT) (ACTION MD-INSPECTION-LAMP-F)>
+ (SYNONYM LAMP LIGHT SPOTLIGHT PRUEFLAMPE LAMPE PRÜFLAMPE LICHT LICHTFLECK STRAHL LICHTKEGEL SCHARNIER LICHTSTRAHL SCHEINWERFER) (ADJECTIVE INSPECTION HINGED WORK)
+ (FLAGS NDESCBIT TURNBIT LIGHTBIT ONBIT) (ACTION MD-INSPECTION-LAMP-F)>
 
 <OBJECT SUPPLIES (IN RELAY) (FLAGS NDESCBIT) (ACTION KIT-F)
  (DESC "Notfallkoffer")
- (SYNONYM KIT KOFFER NOTFALLKOFFER)
+ (SYNONYM KIT KOFFER NOTFALLKOFFER PFLASTER SCHMERZPFLASTER)
  (ADJECTIVE EMERGENCY RECOVERY)>
 
 <OBJECT RAIN (IN LOCAL-GLOBALS) (FLAGS NDESCBIT) (ACTION RAIN-F)
@@ -60,7 +72,7 @@
 
 <OBJECT BRIDGE-SPAN (IN LOCAL-GLOBALS) (FLAGS NDESCBIT) (ACTION BRIDGE-SPAN-F)
  (DESC "Brücke")
- (SYNONYM BRIDGE BRUECKE)
+ (SYNONYM BRIDGE BRUECKE BRÜCKE)
  (ADJECTIVE MERIDIAN)>
 
 <OBJECT STATION (IN LOCAL-GLOBALS) (FLAGS NDESCBIT) (ACTION STATION-F)
@@ -70,51 +82,52 @@
 
 <OBJECT STATION-DOOR (IN LOCAL-GLOBALS) (FLAGS NDESCBIT) (ACTION STATION-DOOR-F)
  (DESC "Stationstür")
- (SYNONYM DOOR DOORWAY TUR STATIONSTUR)
+ (SYNONYM DOOR DOORWAY TUR STATIONSTUR TÜR TUER STATIONSTÜR)
  (ADJECTIVE STATION STEEL)>
 
 <OBJECT MD-FERRY-LINE (IN MD-FERRY-LANDING) (DESC "Fährleine")
- (SYNONYM LINE ROPE LEINE FAEHRLEINE) (ADJECTIVE FERRY)
+ (SYNONYM LINE ROPE LEINE FAEHRLEINE FÄHRLEINE SEIL TAU ÖSE OESE SCHLAUFE) (ADJECTIVE FERRY)
  (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 6) (ACTION MD-FERRY-LINE-F)>
 
 <OBJECT MD-FERRY-HOOK (IN MD-X-PUMP-WALK) (DESC "Fährhaken")
- (SYNONYM HOOK CATCH HAKEN FAEHRHAKEN) (ADJECTIVE FERRY)
+ (SYNONYM HOOK CATCH HAKEN FAEHRHAKEN FÄHRHAKEN BOOTSHAKEN) (ADJECTIVE FERRY)
  (FLAGS TAKEBIT) (ACTION MD-FERRY-HOOK-F)>
 
-<OBJECT MD-CLINIC-LEVER (IN MD-SIGNAL-CABIN) (DESC "Klinkhebel")
- (SYNONYM LEVER SIGNAL HEBEL KLINKHEBEL KLINIK) (ADJECTIVE CLINIC RED)
+<OBJECT MD-CLINIC-LEVER (IN MD-SIGNAL-CABIN) (DESC "Klinikhebel")
+ (SYNONYM LEVER SIGNAL HEBEL KLINKHEBEL KLINIK KLINIKHEBEL) (ADJECTIVE CLINIC RED ROT ROTEN ROTE)
  (FLAGS NDESCBIT TURNBIT) (ACTION MD-CLINIC-LEVER-F)>
 
 <OBJECT MD-MARKET-LEVER (IN MD-SIGNAL-CABIN) (DESC "Markthebel")
- (SYNONYM LEVER SIGNAL HEBEL MARKTHEBEL MARKT) (ADJECTIVE MARKET WHITE)
+ (SYNONYM LEVER SIGNAL HEBEL MARKTHEBEL MARKT) (ADJECTIVE MARKET WHITE WEISSEN WEIßEN WEIßE WEISSE)
  (FLAGS NDESCBIT TURNBIT) (ACTION MD-MARKET-LEVER-F)>
 
 <OBJECT MD-MANIFEST (IN MD-QUAY) (DESC "Kaiverzeichnis")
  (SYNONYM MANIFEST REGISTER VERZEICHNIS KAIVERZEICHNIS) (ADJECTIVE QUAY)
  (FLAGS NDESCBIT READBIT) (ACTION MD-MANIFEST-F)>
 
-<OBJECT MD-INCIDENT-BOARD (IN MD-TRIAGE) (DESC "Vorfallstafel")
- (SYNONYM BOARD STATUS TAFEL VORFALLSTAFEL) (ADJECTIVE INCIDENT)
+<OBJECT MD-INCIDENT-BOARD (IN MD-TRIAGE) (DESC "Einsatztafel")
+ (SYNONYM BOARD STATUS TAFEL VORFALLSTAFEL EINSATZTAFEL) (ADJECTIVE INCIDENT)
  (FLAGS NDESCBIT READBIT) (ACTION MD-INCIDENT-BOARD-F)>
 
 <OBJECT MD-INTERCOM (IN MD-AMBULANCE-BAY) (DESC "Gegensprechanlage")
- (SYNONYM INTERCOM SPEAKER GEGENSPRECHANLAGE LAUTSPRECHER SPRECHANLAGE) (ADJECTIVE BAY)
+ (SYNONYM INTERCOM SPEAKER GEGENSPRECHANLAGE RUFKNOPF KNOPF LAUTSPRECHER SPRECHANLAGE ENTWARNUNG FUNKGERÄT FUNK FUNKGERAET) (ADJECTIVE BAY)
  (FLAGS NDESCBIT) (ACTION MD-INTERCOM-F)>
 
 <OBJECT MD-HAND-PUMP (IN MD-AMBULANCE-BAY) (DESC "Handpumpe")
- (SYNONYM PUMP HANDPUMPE) (ADJECTIVE HAND)
+ (SYNONYM PUMP HANDPUMPE RAMPE PUMPE) (ADJECTIVE HAND)
  (FLAGS NDESCBIT TURNBIT) (ACTION MD-HAND-PUMP-F)>
 
 <OBJECT MD-WARD-TROLLEY (IN MD-CLINIC-WARD) (DESC "Stationswagen")
- (SYNONYM TROLLEY STRETCHER WAGEN STATIONSWAGEN) (ADJECTIVE WARD)
+ (SYNONYM TROLLEY STRETCHER WAGEN STATIONSWAGEN BREMSE FESTSTELLBREMSE FUßBREMSE FUSSBREMSE SPERRE TRAGE TRANSPORTWAGEN) (ADJECTIVE WARD)
  (FLAGS NDESCBIT TURNBIT) (ACTION MD-WARD-TROLLEY-F)>
 
 <OBJECT MD-INSULATED-LINK (IN MD-CLINIC-WARD) (DESC "isolierte Verbindung")
- (SYNONYM LINK CONNECTOR VERBINDUNG ANSCHLUSS LEITUNG) (ADJECTIVE INSULATED CLINIC)
- (FLAGS TAKEBIT NDESCBIT) (ACTION MD-INSULATED-LINK-F)>
+ (SYNONYM LINK CONNECTOR VERBINDUNG ANSCHLUSS LEITUNG VERBINDER KABEL BRÜCKE BRUECKE) (ADJECTIVE INSULATED CLINIC ISOLIERTE ISOLIERTEN)
+ (FDESC "Im Regal liegt eine isolierte Verbindung. Auf dem Etikett steht »Verstärker«.")
+ (FLAGS TAKEBIT) (ACTION MD-INSULATED-LINK-F)>
 
 <OBJECT MD-RESCUE-BENCH (IN MD-MARKET-HALL) (DESC "Rettungsbank")
- (SYNONYM BENCH SEAT BANK RETTUNGSBANK) (ADJECTIVE RESCUE)
+ (SYNONYM BENCH SEAT BANK RETTUNGSBANK STUFE) (ADJECTIVE RESCUE)
  (FLAGS NDESCBIT TURNBIT) (ACTION MD-RESCUE-BENCH-F)>
 
 <OBJECT MD-LOAD-BOARD (IN MD-MARKET-HALL) (DESC "Lastentafel")
@@ -122,43 +135,44 @@
  (FLAGS NDESCBIT READBIT) (ACTION MD-LOAD-BOARD-F)>
 
 <OBJECT MD-ROOF-BEACON (IN MD-MARKET-ROOF) (DESC "Dachbake")
- (SYNONYM BEACON LIGHT BAKE DACHBAKE) (ADJECTIVE ROOF)
+ (SYNONYM BEACON LIGHT BAKE DACHBAKE SCHALTER LAMPE SIGNAL LEUCHTFEUER ENTWARNUNG LICHT) (ADJECTIVE ROOF)
  (FLAGS NDESCBIT TURNBIT) (ACTION MD-ROOF-BEACON-F)>
 
 <OBJECT MD-BUFFER-CELL (IN MD-MARKET-ROOF) (DESC "Pufferzelle")
- (SYNONYM CELL BATTERY ZELLE BATTERIE AKKU) (ADJECTIVE BUFFER MARKET)
- (FLAGS TAKEBIT NDESCBIT) (ACTION MD-BUFFER-CELL-F)>
+ (SYNONYM CELL BATTERY ZELLE BATTERIE AKKU PUFFERZELLE) (ADJECTIVE BUFFER MARKET)
+ (FDESC "Neben der Bake liegt eine geladene Pufferzelle für die Höhenstation.")
+ (FLAGS TAKEBIT) (ACTION MD-BUFFER-CELL-F)>
 
 <OBJECT MD-CIRCUIT-LEDGER (IN MD-HEIGHTS-STEPS) (DESC "Schaltungsbuch")
  (SYNONYM LEDGER RECORD BUCH SCHALTUNGSBUCH) (ADJECTIVE CIRCUIT)
  (FLAGS NDESCBIT READBIT) (ACTION MD-CIRCUIT-LEDGER-F)>
 
 <OBJECT MD-BOOSTER-MOUNT (IN MD-BOOSTER-GALLERY) (DESC "Verstärkerhalter")
- (SYNONYM MOUNT SOCKET HALTER VERSTAERKERHALTER) (ADJECTIVE BOOSTER)
+ (SYNONYM MOUNT SOCKET HALTER VERSTAERKERHALTER VERSTÄRKERHALTER HALTERUNG VERSTÄRKER VERSTAERKER) (ADJECTIVE BOOSTER)
  (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 6) (ACTION MD-BOOSTER-MOUNT-F)>
 
-<OBJECT MD-BUFFER-SOCKET (IN MD-ACCUMULATOR) (DESC "Pufferbuchse")
- (SYNONYM SOCKET CONTACT BUCHSE PUFFERBUCHSE) (ADJECTIVE BUFFER)
+<OBJECT MD-BUFFER-SOCKET (IN MD-ACCUMULATOR) (DESC "Ladebuchse")
+ (SYNONYM SOCKET CONTACT BUCHSE LADEBUCHSE KONTAKT FASSUNG) (ADJECTIVE BUFFER)
  (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 6) (ACTION MD-BUFFER-SOCKET-F)>
 
 <OBJECT MD-CROSSOVER-HORN (IN MD-LOOKOUT) (DESC "Weichenhorn")
- (SYNONYM HORN SIGNAL WEICHENHORN) (ADJECTIVE CROSSOVER)
+ (SYNONYM HORN SIGNAL WEICHENHORN FUNK) (ADJECTIVE CROSSOVER)
  (FLAGS NDESCBIT) (ACTION MD-CROSSOVER-HORN-F)>
 
 <OBJECT MD-TRANSFER-DRUM (IN MD-TRANSFER-HOUSE) (DESC "Übertragungstrommel")
- (SYNONYM DRUM CONTROL TROMMEL UEBERTRAGUNGSTROMMEL) (ADJECTIVE TRANSFER)
+ (SYNONYM DRUM CONTROL TROMMEL UEBERTRAGUNGSTROMMEL ÜBERTRAGUNGSTROMMEL SCHALTTROMMEL) (ADJECTIVE TRANSFER)
  (FLAGS NDESCBIT TURNBIT) (ACTION MD-TRANSFER-DRUM-F)>
 
 <OBJECT MD-INSPECTION-LATCH (IN MD-LINE-WALK) (DESC "Prüfriegel")
- (SYNONYM LATCH CATCH RIEGEL PRUEFRIEGEL) (ADJECTIVE SURVEY NARROW)
+ (SYNONYM LATCH CATCH RIEGEL PRUEFRIEGEL PRÜFRIEGEL) (ADJECTIVE SURVEY NARROW)
  (FLAGS NDESCBIT TURNBIT) (ACTION MD-INSPECTION-LATCH-F)>
 
-<OBJECT MD-FEEDER-HANDSET (IN MD-FEEDER-LANDING) (DESC "Speisehörer")
- (SYNONYM HANDSET PHONE HOERER HÖRER SPEISEHOERER SPEISEHÖRER) (ADJECTIVE FEEDER)
+<OBJECT MD-FEEDER-HANDSET (IN MD-FEEDER-LANDING) (DESC "Hörer")
+ (SYNONYM HANDSET PHONE HOERER HÖRER SPEISEHOERER SPEISEHÖRER ENTWARNUNG TELEFON FERNHÖRER FUNK) (ADJECTIVE FEEDER)
  (FLAGS NDESCBIT) (ACTION MD-FEEDER-HANDSET-F)>
 
-<OBJECT MD-INSPECTION-BENCH (IN MD-FEEDER-LANDING) (DESC "Beobachtungsbank")
- (SYNONYM BENCH TABLE BANK TISCH) (ADJECTIVE INSPECTION)
+<OBJECT MD-INSPECTION-BENCH (IN MD-FEEDER-LANDING) (DESC "Prüfbank")
+ (SYNONYM BENCH TABLE BANK TISCH PRÜFBANK PRUEFBANK WERKBANK BEOBACHTUNGSBANK) (ADJECTIVE INSPECTION)
  (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 5) (ACTION MD-INSPECTION-BENCH-F)>
 
 <OBJECT MD-X-BOLLARD (IN MD-X-TIDE-ARCADE) (DESC "Festmachpoller")
@@ -173,12 +187,22 @@
  (SYNONYM SLATE TABLET TAFEL GEZEITENTAFEL) (ADJECTIVE TIDE)
  (FLAGS NDESCBIT READBIT) (ACTION MD-X-SLATE-F)>
 
-<OBJECT MD-RIVER-PENNANT (IN MD-X-DROWNED-READING-ROOM) (DESC "weiße Wimpel")
+<OBJECT MD-RIVER-PENNANT (IN MD-X-DROWNED-READING-ROOM) (DESC "weißer Wimpel")
  (SYNONYM PENNANT FLAG CLOTH BUNTING WIMPEL FAHNE TUCH) (ADJECTIVE WHITE BLUE RIVER WET)
  (FLAGS TAKEBIT) (ACTION MD-RIVER-PENNANT-F)>
 
+<OBJECT MD-X-PUMP-GATE (IN MD-X-PUMP-WALK) (DESC "Pumpentor")
+ (SYNONYM PUMPENTOR TOR SCHLEUSE)
+ (FLAGS NDESCBIT) (ACTION MD-X-PUMP-GATE-F)>
+
+<ROUTINE MD-X-PUMP-GATE-F ()
+ <COND (<VERB? EXAMINE OPEN PUSH MOVE PULL USE>
+        <COND (,MD-X-RIVER-OPEN <TELL "Das Tor steht offen. Über der Arkade liegt die Plattform wieder am Anleger." CR>)
+              (,MD-X-RIVER-READY <TELL "Das Wasser drückt gegen das Tor. Der rote Fußriegel steht noch unten, anders als auf der Zeichnung im Lesesaal." CR>)
+              (T <TELL "Ein roter Fußriegel sperrt das Tor. Seine Kerben tragen dieselben Zeichen wie die Gezeitentafel im Lesesaal im Westen." CR>)>)>>
+
 <OBJECT MD-X-FOOTBOLT (IN MD-X-PUMP-WALK) (DESC "roter Fußriegel")
- (SYNONYM FOOTBOLT BOLT RIEGEL FUSSRIEGEL) (ADJECTIVE RED)
+ (SYNONYM FOOTBOLT BOLT RIEGEL FUSSRIEGEL FUßRIEGEL BOLZEN) (ADJECTIVE RED)
  (FLAGS NDESCBIT) (ACTION MD-X-FOOTBOLT-F)>
 
 <OBJECT MD-X-BASKET (IN MD-X-PUMP-WALK) (DESC "Weidenkorb")
@@ -186,23 +210,23 @@
  (FLAGS NDESCBIT) (ACTION MD-X-BASKET-F)>
 
 <OBJECT MD-CAGE-CONTROL (IN MD-INSPECTION-CRADLE) (DESC "Fahrgriff")
- (SYNONYM HANDLE LEVER GRIFF HEBEL) (ADJECTIVE TRAVEL HOIST)
+ (SYNONYM HANDLE LEVER GRIFF HEBEL FAHRGRIFF FAHRHEBEL) (ADJECTIVE TRAVEL HOIST)
  (FLAGS NDESCBIT) (ACTION MD-CAGE-CONTROL-F)>
 
 <OBJECT MD-CAGE-KEEPER (IN MD-INSPECTION-CRADLE) (DESC "Messingsicherung")
- (SYNONYM KEEPER CATCH FASTENER SICHERUNG) (ADJECTIVE BRASS TOOL)
+ (SYNONYM KEEPER CATCH FASTENER SICHERUNG MESSINGSICHERUNG MESSINGHALTER) (ADJECTIVE BRASS TOOL)
  (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 2) (ACTION MD-CAGE-KEEPER-F)>
 
 <OBJECT MD-TOOL-CUP (IN MD-INSPECTION-CRADLE) (DESC "Werkzeugschale")
- (SYNONYM CUP HOLDER SCHALE) (ADJECTIVE TOOL)
+ (SYNONYM CUP HOLDER SCHALE WERKZEUGSCHALE WERKZEUGBECHER) (ADJECTIVE TOOL)
  (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 5) (ACTION MD-TOOL-CUP-F)>
 
 <OBJECT MD-CHALK-TUBE (IN MD-TOOL-CUP) (DESC "Kreiderohr")
- (SYNONYM TUBE CHALK CARRIER ROHR KREIDE) (ADJECTIVE CHALK WHITE)
+ (SYNONYM TUBE CHALK CARRIER ROHR KREIDE KREIDEROHR) (ADJECTIVE CHALK WHITE)
  (FLAGS TAKEBIT) (ACTION MD-CHALK-TUBE-F)>
 
 <OBJECT MD-CAGE-PIN (IN MD-INSPECTION-CRADLE) (DESC "Haltestift")
- (SYNONYM PIN PEG STIFT BOLZEN) (ADJECTIVE RETAINING STEEL)
+ (SYNONYM PIN PEG STIFT BOLZEN HALTESTIFT) (ADJECTIVE RETAINING STEEL)
  (FLAGS TAKEBIT) (ACTION MD-CAGE-PIN-F)>
 
 <OBJECT MD-HOIST-NET (IN MD-INSPECTION-CRADLE) (DESC "Sicherheitsnetz")
@@ -211,103 +235,110 @@
  (ACTION MD-HOIST-NET-F)>
 
 <OBJECT MD-SORTING-HOOKS (IN MD-SORTING-LOFT) (DESC "Kleiderhaken")
- (SYNONYM HOOK HOOKS PEGS HAKEN BOLZEN) (ADJECTIVE COAT SORTING)
+ (SYNONYM HOOK HOOKS PEGS HAKEN BOLZEN KLEIDERHAKEN) (ADJECTIVE COAT SORTING)
  (FLAGS PLURALBIT NDESCBIT) (ACTION MD-SORTING-HOOKS-F)>
 
 <OBJECT MD-WET-CLOTHESLINE (IN MD-SORTING-LOFT) (DESC "Wäscheleine")
- (SYNONYM LINE CLOTHESLINE CORD LEINE SCHNUR) (ADJECTIVE WET LAUNDRY)
+ (SYNONYM LINE CLOTHESLINE CORD LEINE SCHNUR WÄSCHELEINE WAESCHELEINE) (ADJECTIVE WET LAUNDRY)
  (FLAGS NDESCBIT) (ACTION MD-WET-CLOTHESLINE-F)>
 
 <OBJECT MD-COAT-CLAIM (IN MD-SORTING-LOFT) (DESC "Mantelschein")
- (SYNONYM CLAIM TICKET SLIP SCHEIN ZETTEL) (ADJECTIVE COAT WET BLUE PAPER)
+ (SYNONYM CLAIM TICKET SLIP SCHEIN ZETTEL MANTELSCHEIN ANHÄNGER ANHAENGER BELEG) (ADJECTIVE COAT WET BLUE PAPER BLAU BLAUE BLAUEN NASS NASSEN)
  (FLAGS NDESCBIT READBIT TAKEBIT) (ACTION MD-COAT-CLAIM-F)>
 
-<OBJECT MD-RETURN-CLIPS (IN MD-SORTING-LOFT) (DESC "Rückgabeclips")
- (SYNONYM CLIP CLIPS KLAMMER KLAMMERN) (FLAGS NDESCBIT CONTBIT OPENBIT)
+<OBJECT MD-RETURN-CLIPS (IN MD-SORTING-LOFT) (DESC "Rückgabeklammern")
+ (SYNONYM CLIP CLIPS KLAMMER KLAMMERN RÜCKGABEKLAMMERN RUECKGABEKLAMMERN RÜCKGABECLIPS) (FLAGS NDESCBIT CONTBIT OPENBIT)
  (CAPACITY 2) (ACTION MD-RETURN-CLIPS-F)>
 
-<OBJECT MD-BELL-MOULD (IN MD-BELL-BENCH) (DESC "Glockenform")
- (SYNONYM MOULD MOLD VISE JAWS FORM) (ADJECTIVE BELL EMPTY)
+<OBJECT MD-BELL-MOULD (IN MD-BELL-BENCH) (DESC "Gussform")
+ (SYNONYM MOULD MOLD VISE JAWS FORM GUSSFORM SCHRAUBSTOCK) (ADJECTIVE BELL EMPTY)
  (FLAGS NDESCBIT) (ACTION MD-BELL-MOULD-F)>
 
 <OBJECT MD-PRACTICE-BELL (IN MD-BELL-BENCH) (DESC "Übungsglocke")
- (SYNONYM BELL CHIME GLOCKE LAEUTEL GELAEUTEL) (ADJECTIVE PRACTICE LITTLE BRASS)
+ (SYNONYM BELL CHIME GLOCKE LAEUTEL GELAEUTEL ÜBUNGSGLOCKE UEBUNGSGLOCKE PROBENGLOCKE) (ADJECTIVE PRACTICE LITTLE BRASS)
  (FLAGS TAKEBIT CONTBIT OPENBIT) (CAPACITY 2) (ACTION MD-PRACTICE-BELL-F)>
 
 <OBJECT MD-FELT-PAD (IN MD-BELL-BENCH) (DESC "Filzstreifen")
- (SYNONYM PAD FELT CRESCENT FILZ STREIFEN HALBMOND) (ADJECTIVE FELT GREY GRAY)
+ (SYNONYM PAD FELT CRESCENT FILZ STREIFEN HALBMOND FILZHALBMOND FILZSTREIFEN) (ADJECTIVE FELT GREY GRAY)
  (FLAGS TAKEBIT) (ACTION MD-FELT-PAD-F)>
 
-<OBJECT MD-REHEARSAL-HOOK (IN MD-COMMON-LANDING) (DESC "Glockenhaken")
- (SYNONYM HOOK HANGER HAKEN) (ADJECTIVE LOW BELL)
+<OBJECT MD-REHEARSAL-HOOK (IN MD-COMMON-LANDING) (DESC "Wandhaken")
+ (SYNONYM HOOK HANGER HAKEN WANDHAKEN PROBENHAKEN) (ADJECTIVE LOW BELL)
  (FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT) (CAPACITY 10)
  (ACTION MD-REHEARSAL-HOOK-F)>
 
 <OBJECT MD-REHEARSAL-CURTAIN (IN MD-COMMON-LANDING) (DESC "Probenvorhang")
- (SYNONYM CURTAIN CLOTH DRAPE VORHANG TUCH) (FLAGS NDESCBIT) (ACTION MD-REHEARSAL-CURTAIN-F)>
+ (SYNONYM CURTAIN CLOTH DRAPE VORHANG TUCH PROBENVORHANG) (FLAGS NDESCBIT) (ACTION MD-REHEARSAL-CURTAIN-F)>
 
 <OBJECT MD-TURN-GATE (IN MD-TURN-ARCH) (DESC "Wendetor")
- (SYNONYM GATE LATCH TOR RIEGEL) (ADJECTIVE TURN LOW)
+ (SYNONYM GATE LATCH TOR RIEGEL WENDETOR) (ADJECTIVE TURN LOW)
  (FLAGS NDESCBIT) (ACTION MD-TURN-GATE-F)>
 
 <OBJECT MD-SIGNAL-ARM (IN MD-TURN-ARCH) (DESC "Signalausleger")
- (SYNONYM ARM SIGNAL POST BRACKET AUSLEGER HALTER) (ADJECTIVE SIGNAL IRON)
+ (SYNONYM ARM SIGNAL POST BRACKET AUSLEGER HALTER SIGNALAUSLEGER) (ADJECTIVE SIGNAL IRON)
  (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 2) (ACTION MD-SIGNAL-ARM-F)>
 
 <OBJECT MD-HANDOVER-SLATE (IN MD-HANDOVER-PORCH) (DESC "Übergabetafel")
- (SYNONYM SLATE BOARD TAFEL BRETT) (ADJECTIVE HANDOVER CHALK)
+ (SYNONYM SLATE BOARD TAFEL BRETT ÜBERGABETAFEL UEBERGABETAFEL) (ADJECTIVE HANDOVER CHALK)
  (FLAGS NDESCBIT READBIT) (ACTION MD-HANDOVER-SLATE-F)>
 
 <OBJECT MD-SUPPLY-WELL (IN MD-HANDWHEEL-ARCH) (DESC "eingelassene Luke")
- (SYNONYM HATCH RECESS WELL LUKE AUSSPARUNG SCHACHT) (FLAGS NDESCBIT CONTBIT OPENBIT)
+ (SYNONYM HATCH RECESS WELL LUKE AUSSPARUNG SCHACHT KLAPPE GERÄTELUKE GERAETELUKE) (FLAGS NDESCBIT CONTBIT OPENBIT)
  (CAPACITY 20) (ACTION MD-SUPPLY-WELL-F)>
 
-<OBJECT MD-RESCUE-COT (IN MD-SUPPLY-WELL) (DESC "Rettungsbett")
- (SYNONYM COT STRETCHER BED TRAGE LIEGE BETT) (ADJECTIVE RESCUE CANVAS)
+<OBJECT MD-RESCUE-COT (IN MD-SUPPLY-WELL) (DESC "Rettungstrage")
+ (SYNONYM COT STRETCHER BED TRAGE LIEGE BETT RETTUNGSTRAGE RETTUNGSBETT) (ADJECTIVE RESCUE CANVAS)
  (FLAGS NDESCBIT VEHBIT CONTBIT SURFACEBIT OPENBIT) (CAPACITY 16)
  (ACTION MD-RESCUE-COT-F)>
 
 <OBJECT MD-COT-BRAKE (IN MD-RESCUE-COT) (DESC "Fußbremse")
- (SYNONYM BRAKE PEDAL BREMSE) (ADJECTIVE FOOT)
+ (SYNONYM BRAKE PEDAL BREMSE FUSSBREMSE FUẞBREMSE FUßBREMSE) (ADJECTIVE FOOT)
  (FLAGS NDESCBIT) (ACTION MD-COT-BRAKE-F)>
 
-<OBJECT MD-DOOR-STEM (IN MD-HANDWHEEL-ARCH) (DESC "quadratischer Schaft")
- (SYNONYM STEM SPINDLE SOCKET SHAFT SPINDEL BUCHSE WELLE) (ADJECTIVE SQUARE DOOR)
+<OBJECT MD-DOOR-STEM (IN MD-HANDWHEEL-ARCH) (DESC "Vierkantdorn")
+ (SYNONYM STEM SPINDLE SOCKET SHAFT SPINDEL BUCHSE WELLE SCHAFT DORN VIERKANTDORN) (ADJECTIVE SQUARE DOOR QUADRATISCH QUADRATISCHEN)
  (FLAGS NDESCBIT CONTBIT OPENBIT TURNBIT) (CAPACITY 6)
  (ACTION MD-DOOR-STEM-F)>
 
 <OBJECT MD-UNDERBRIDGE-DOOR (IN MD-HANDWHEEL-ARCH) (DESC "Unterbrückentür")
- (SYNONYM DOOR BAR ESCAPE TUR STANGE FLUCHT) (ADJECTIVE UNDERBRIDGE BARRED HEAVY LOW)
+ (SYNONYM DOOR BAR ESCAPE TUR TÜR TUER STANGE FLUCHT DIENSTTÜR DIENSTTUER SPERRBALKEN) (ADJECTIVE UNDERBRIDGE BARRED HEAVY LOW)
  (FLAGS NDESCBIT DOORBIT) (ACTION MD-UNDERBRIDGE-DOOR-F)>
 
 <ROUTINE MD-RESCUE-STRAP-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL "Ein orangefarbener " D ,MD-RESCUE-STRAP " liegt neben der Schiene." CR>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL "Am Geländer liegt ein orangefarbener Rettungsgurt mit zwei Stahlhaken." CR>)
        (.CONTEXT <RFALSE>)
        (<NOT <EQUAL? ,PRSO ,MD-RESCUE-STRAP>> <RFALSE>)
        (<VERB? EXAMINE>
         <COND (<MD-STRAP-TAUT?>
-               <TELL "Der Gurt hält die Straßenbahn an der Schiene fest. Das Oberkabel ruckt nicht mehr, wenn der Wagen sich bewegt." CR>)
-              (T <TELL "Der Gurt hat an jedem Ende einen Haken. Einer passt an die Schienen." CR>)>)
+               <TELL "Der Gurt hält den Wagen am Geländer fest. Unter der Tür spannt sich das Netz." CR>)
+              (T <TELL "Die beiden Haken haben genau die richtige Weite für die Haltestange am Wagen und das Geländer." CR>)>)
        (<AND <MD-STRAP-TAUT?> <VERB? TAKE UNTIE>>
-        <COND (,RESCUED <TELL "'s Griffstange. Der andere könnte sich um eine der unversehrten " ,PERIOD>)
-              (<ITAKE> <TELL " klemmen" ,PERIOD>)>
+        <COND (,RESCUED <TELL "Der Gurt bleibt für den Reparaturtrupp an Ort und Stelle." CR>)
+              (<ITAKE> <TELL "Du löst die Haken. Sofort schwingt der Wagen wieder übers Wasser." CR>)>
         <RTRUE>)
-       (<VERB? TIE PUT-ON>
-        <COND (,RESCUED <TELL "Lass den Gurt für die Reparaturmannschaft an Ort und Stelle" ,PERIOD>)
-              (<NOT <EQUAL? ,PRSI ,RAILS>>
-               <TELL "Du löst den Gurt. Die Straßenbahn schwankt wieder" ,PERIOD>)
-              (<MD-STRAP-TAUT?> <TELL "Die Passagiere sind in Sicherheit. Lass die Straßenbahn für die Reparaturmannschaft" ,PERIOD>)
-              (<NOT <HELD? ,MD-RESCUE-STRAP>> <TELL "Der Gurt braucht etwas Stabiles, das nicht mit der Straßenbahn mitschwingt" ,PERIOD>)
-              (T <MOVE ,MD-RESCUE-STRAP ,RAILS>
-                 <FSET ,MD-RESCUE-STRAP ,NDESCBIT>
-                 <TELL "Du befestigst den Gurt. Die Straßenbahn schwingt nicht mehr." CR>)>)
-       (<VERB? USE> <TELL "Heb zuerst den orangefarbenen Gurt auf" ,PERIOD>)>>
+       (<VERB? TAKE>
+        <COND (<EQUAL? <ITAKE> T>
+               <TELL "Du nimmst den Gurt. Ein Haken passt um die Haltestange am Wagen. Der andere schlägt gegen das feste Brückengeländer." CR>)>
+        <RTRUE>)
+       (<VERB? TIE PUT-ON USE MD-FIT> <MD-SECURE-TRAM ,PRSI>)>>
+
+<ROUTINE MD-SECURE-TRAM (TARGET)
+ <COND (,RESCUED <TELL "Die Fahrgäste sind in Sicherheit. Den Wagen übernimmt der Reparaturtrupp." CR>)
+       (<MD-STRAP-TAUT?> <TELL "Der Gurt hält. Jetzt brauchen die Fahrgäste deine Hilfe beim Aussteigen." CR>)
+       (<NOT <HELD? ,MD-RESCUE-STRAP>> <TELL "Der orangefarbene Gurt liegt noch neben dem Geländer." CR>)
+       (<NOT .TARGET>
+        <TELL "Ein Haken greift um die Haltestange am Wagen. Eine Bö reißt dich fast mit. Für das andere Ende brauchst du einen festen Halt." CR>)
+       (<NOT <EQUAL? .TARGET ,RAILS ,TRAM>>
+        <TELL "Der Haken rutscht ab. Das andere Ende muss den ganzen Wagen halten." CR>)
+       (T <MOVE ,MD-RESCUE-STRAP ,RAILS>
+          <FSET ,MD-RESCUE-STRAP ,NDESCBIT>
+          <TELL "Du hakst den Gurt am Wagen und am Geländer ein. Er strafft sich. Der Wagen steht still. Die Retter schieben das Netz unter die Tür. Ein Junge im gelben Regenmantel streckt dir die Hand hin. »Einer nach dem anderen!«, ruft die Chefin." CR>)>>
 
 <ROUTINE TRAM-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
-        <COND (,RESCUED <TELL "Die leere " D ,TRAM " hängt noch über dem Fluss.">)
-              (<MD-STRAP-TAUT?> <TELL "Der Gurt hält die gestrandete " D ,TRAM " ruhig.">)
-              (T <TELL "Die Straßenbahn voller Passagiere schwingt über dem Fluss.">)>
+        <COND (,RESCUED <TELL "Der leere Wagen hängt noch am Brückenrand." CR>)
+              (<MD-STRAP-TAUT?> <TELL "Der Gurt hält den Wagen ruhig. Ein Junge in Gelb wartet mit ausgestreckter Hand über dem Netz." CR>)
+              (T <TELL "Die Straßenbahn schwingt übers Wasser. Das Netz verfehlt die Tür. »Der Wagen muss stillstehen!«, ruft die Chefin." CR>)>
         <CRLF> <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<NOT <EQUAL? ,PRSO ,TRAM>> <RFALSE>)
@@ -320,17 +351,21 @@
               (T <MSG-TRAM-LISTEN>)>)
        (<VERB? PUSH> <MSG-TRAM-PUSH>)
        (<VERB? RPG-ATTACK> <MSG-TRAM-ATTACK>)
+       (<OR <AND <VERB? TIE> <NOT ,PRSI>>
+            <AND <VERB? TIE USE> <EQUAL? ,PRSI ,MD-RESCUE-STRAP ,RAILS>>>
+        <MD-SECURE-TRAM ,TRAM>)
        (<VERB? TAKE CLIMB-ON CLIMB-FOO THROUGH USE>
         <COND (,RESCUED <MSG-TRAM-RESCUE-RESCUED>)
               (T <MSG-TRAM-TRY-RESCUE>)>)
-       (<VERB? RPG-RESCUE PULL MOVE RAISE>
+       (<AND <VERB? UNTIE> <MD-STRAP-TAUT?>> <PERFORM ,V?UNTIE ,MD-RESCUE-STRAP> <RTRUE>)
+       (<VERB? RPG-RESCUE PULL MOVE RAISE LOWER>
         <COND (,RESCUED <MSG-TRAM-RESCUE-RESCUED>)
               (<MD-STRAP-TAUT?>
                <SETG RESCUED T>
                <MOVE ,MD-YELLOW-BOY ,MD-HANDOVER-PORCH>
                <SCORE-UPD 5>
                <MSG-TRAM-RESCUED-NOW>)
-              (T <TELL "Die Straßenbahn schwankt zu heftig, um die Passagiere zu erreichen. Jeder Windstoß trägt den Wagen weiter vom Netz weg." CR>)>
+              (T <TELL "Die Straßenbahn schwingt zu wild. Ohne festen Halt würde sie dich mitreißen." CR>)>
         <RTRUE>)>>
 
 <ROUTINE RAILS-F ()
@@ -362,53 +397,66 @@
               (T <PERFORM ,V?RPG-RESCUE ,TRAM>)>
         <RTRUE>)>>
 
+<ROUTINE MD-AIM-LAMP ()
+ <COND (,MD-LAMP-AIMED
+        <TELL "Der Lichtfleck liegt schon auf der Wand." CR>
+        <COND (<NOT ,DISABLED> <TELL "Die Drohne starrt noch immer auf die Wand. Der Hebel ist frei." CR>)>)
+       (T <SETG MD-LAMP-AIMED T>
+          <TELL "Du schwenkst den Lichtkegel zur Wand." CR>
+          <COND (<NOT ,DISABLED>
+                 <TELL "Das rote Auge folgt dem Licht. Die Drohne dreht dir den Rücken zu. Der Hebel ist frei." CR>)>)>
+ <CRLF> <RTRUE>>
+
 <ROUTINE MD-INSPECTION-LAMP-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-INSPECTION-LAMP>> <RFALSE>)
-       (<VERB? EXAMINE LOOK-BEHIND>
+       (<VERB? LAMP-OFF> <TELL "Die Lampe hängt direkt am Notstrom. Ihr Kopf sitzt auf einem beweglichen Gelenk." CR>)
+       (<VERB? EXAMINE LOOK-BEHIND LAMP-ON>
         <COND (,MD-LAMP-AIMED
-               <TELL "Sein helles Oval liegt an der gegenüberliegenden Wand. Das Scharnier kann zurück zur Tür schwingen" ,PERIOD>)
-              (T <TELL "Es wirft ein scharfes Oval über die Schwelle. Das rote Auge der Drohne zuckt bei jedem Regenstrahl zum Lichtstrahl. Die Lampe dreht sich auf einem Scharnier" ,PERIOD>)>)
-       (<AND <VERB? MOVE PUSH TURN> <NOT ,PRSI>>
-        <COND (,MD-LAMP-AIMED
-               <SETG MD-LAMP-AIMED <>>
-               <TELL "Du schwingst die Lampe zurück zur Tür.">
-               <COND (<NOT ,DISABLED> <TELL " Die Drohne verlässt die Wand und hängt wieder vor dem Hebel.">)>
-               <CRLF>)
-              (T <SETG MD-LAMP-AIMED T>
-                 <TELL "Du schwingst die Lampe zur gegenüberliegenden Wand. Der Lichtfleck gleitet über den Beton.">
-                 <COND (<NOT ,DISABLED>
-                        <TELL " Das rote Auge folgt ihm, bleibt dann dort und durchsucht die Wand. Der Hebel ist frei.">)>
-                 <CRLF>)>
+               <TELL "Der Lichtfleck steht auf der gegenüberliegenden Wand, weit weg vom Hebel." CR>)
+              (,DISABLED <TELL "Die Lampe wirft einen hellen Fleck an die Wand." CR>)
+              (T <TELL "Der Lichtkegel streift den Hebel. Bei jedem Zittern der Lampe zuckt das rote Auge mit. Das Gelenk reicht bis zur gegenüberliegenden Wand." CR>)>)
+       (<AND <VERB? MOVE PUSH TURN PULL> <NOT ,PRSI> ,MD-LAMP-AIMED>
+        <SETG MD-LAMP-AIMED <>>
+        <TELL "Du schwenkst die Lampe zum Hebel zurück." CR>
+        <COND (<NOT ,DISABLED> <TELL "Die Drohne kehrt an ihren Posten zurück." CR>)>
+        <CRLF> <RTRUE>)
+       (<VERB? MOVE PUSH TURN PULL MD-AIM MD-DISTRACT USE>
+        <COND (<OR <NOT ,PRSI> <EQUAL? ,PRSI ,DRONE>> <MD-AIM-LAMP>)
+              (T <TELL "Das Gelenk reicht von der Tür bis zur gegenüberliegenden Wand." CR>)>
         <RTRUE>)
-       (<VERB? TAKE> <TELL "Sie ist an der Wand befestigt, aber das Scharnier bewegt sich" ,PERIOD>)>>
+       (<VERB? TAKE>
+        <TELL "Der Fuß sitzt fest. Der Lampenkopf lässt sich schwenken." CR>
+        <COND (<NOT ,DISABLED> <TELL "Die Drohne folgt dem Licht." CR>)>
+        <CRLF> <RTRUE>)>>
 
 <ROUTINE CONSOLE-F ("AUX" DISTRACTED)
  <COND (<NOT <EQUAL? ,PRSO ,CONSOLE>> <RFALSE>)
-       (<VERB? EXAMINE OPEN LOOK-INSIDE SEARCH>
+       (<VERB? EXAMINE OPEN LOOK-INSIDE SEARCH READ>
         <MSG-CONSOLE-EXAMINE>
         <COND (<MD-DRONE-WATCHING-WALL?>
-               <TELL " Die Drohne beobachtet das Licht an der gegenüberliegenden Wand. Du kannst den Hebel erreichen, während sie wegschaut" ,PERIOD>)
+               <TELL "Die Drohne schaut zur Wand. Der Hebel ist frei." CR>)
               (<NOT ,DISABLED> <MSG-CONSOLE-EXAMINE-NOT-DISABLED> <CRLF>)
-              (T <CRLF>)>)
+              (T <RTRUE>)>)
        (<VERB? RUB LISTEN> <MSG-CONSOLE-RUB>)
        (<VERB? TAKE> <MSG-CONSOLE-TAKE>)
        (<VERB? RPG-ATTACK> <MSG-CONSOLE-ATTACK>)
-       (<VERB? RPG-DISABLE PULL MOVE PUSH TURN USE>
+       (<VERB? RPG-DISABLE PULL MOVE PUSH TURN USE LAMP-ON>
         <COND (,MD-CLEAR
                <MD-CITY-ENDING>
                <MSG-CONSOLE-WIN>
                <FINISH>)
               (,MD-RELAY
-               <TELL "Das Relais wartet auf die Freigabe der Stadt. Zwei Bezirksleitungen zeigen noch Rot auf dem Tableau." CR>)
+               <TELL "Die Anzeigen leuchten auf." CR>
+               <MSG-CONSOLE-EXAMINE>)
               (<OR ,DISABLED <SET DISTRACTED <MD-DRONE-WATCHING-WALL?>>>
                <COND (.DISTRACTED
-                      <TELL "Du erreichst den Hebel, während die Drohne die Wand durchsucht. Als die Umgehung übernimmt, klappt sie ihre Rotoren ein und setzt sich ohne Schuss auf den Boden" ,PERIOD>)>
+                      <TELL "Während die Drohne zur Wand schaut, erreichst du den Hebel." CR>)>
                <SETG DISABLED T>
                <SETG MD-RELAY T>
                <SCORE-UPD 5>
-               <TELL "Die Konsole erwacht. Der letzte Befehl des Wächters lautete, das Relais zu halten, bis die Straßen frei waren. Zwei Bezirksleitungen zeigen noch Rot auf dem Tableau." CR>
+               <TELL "Die Konsole erwacht. Klinik und Markt blinken rot. Im Westen ist der Weg über die Brücke zum Fähranleger jetzt frei." CR>
                <RTRUE>)
-              (T <TELL "Die Drohne blockiert deine Hand. Ihr Betäubungsstrahl leuchtet auf und du taumelst zurück." CR>
+              (T <TELL "Die Drohne drängt dich durch die Westtür zurück auf die Brücke. Dabei folgt ihr Auge kurz dem Licht der Prüflampe." CR>
                  <WALK-TO-BRIDGE>)>
         <RTRUE>)>>
 
@@ -487,22 +535,54 @@
         <COND (<EQUAL? ,HERE ,RELAY> <WALK-TO-BRIDGE>) (T <WALK-TO-RELAY>)>
         <RTRUE>)>>
 
+<ROUTINE MD-FERRY-BOAT-F ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <COND (,MD-FERRY <TELL "Nur die nassen Fußspuren der Matrosin sind noch zu sehen." CR>)
+              (<NOT ,MD-PLATFORM>
+               <TELL "Die Fähre schwimmt, doch die Plattform ist abgesackt. Unter dem Anleger dröhnt eine Pumpe." CR>)
+              (,MD-LINE <TELL "Die Fähre liegt fest an der Plattform. Die Matrosin wartet auf deine Hand." CR>)
+              (T <TELL "Die Fähre ist auf gleicher Höhe, treibt aber an der losen Leine ab." CR>)>)>>
+
+<ROUTINE MD-FERRY-PLATFORM-F ()
+ <COND (<VERB? WALK-TO THROUGH> <TELL "Du stehst schon am Anleger. Im Süden führt die Treppe unter die Plattform." CR>)
+       (<VERB? EXAMINE TOUCH>
+        <COND (,MD-PLATFORM <TELL "Die Plattform steht auf Höhe des Anlegers." CR>)
+              (T <TELL "Wasser bedeckt die Plattform. Unter dem Anleger staut es sich am Pumpentor." CR>)>)>>
+
+<ROUTINE MD-CATCH-FERRY-LINE ()
+ <COND (,MD-LINE <TELL "Der Haken hält die Fähre bereits fest." CR>)
+       (<NOT <HELD? ,MD-FERRY-HOOK>>
+        <TELL "Jedes Mal, wenn du nach der Öse greifst, taucht sie unter. Ein langer Haken könnte sie fassen." CR>)
+       (T <MOVE ,MD-FERRY-HOOK ,MD-FERRY-LINE>
+          <SETG MD-LINE T>
+          <SCORE-UPD 3>
+          <COND (,MD-PLATFORM
+                 <TELL "Du fängst die Öse mit dem Haken ein. Die Fähre gleitet an den Steg. Die Matrosin streckt dir die Hand hin." CR>)
+                (T <TELL "Du erwischst die Öse mit dem Haken. Die Fähre liegt jetzt ruhig, aber die Plattform ist noch zu tief." CR>)>)>>
+
 <ROUTINE MD-FERRY-LINE-F ()
- <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSO ,MD-FERRY-HOOK> <EQUAL? ,PRSI ,MD-FERRY-LINE>>
-        <COND (,MD-LINE <TELL "Die Fähre ist bereits gesichert." CR>)
-              (T <MOVE ,MD-FERRY-HOOK ,MD-FERRY-LINE>
-                 <SETG MD-LINE T>
-                 <SCORE-UPD 3>
-                 <TELL "Sie fangen die lose Öse mit dem Haken. Das Boot liegt an. Jetzt können Sie MATROSIN RETTEN." CR>)>)
+ <COND (<AND <VERB? PUT PUT-ON TIE USE MD-SNAG>
+             <OR <AND <EQUAL? ,PRSO ,MD-FERRY-HOOK> <EQUAL? ,PRSI ,MD-FERRY-LINE>>
+                 <AND <EQUAL? ,PRSO ,MD-FERRY-LINE> <EQUAL? ,PRSI <> ,MD-FERRY-HOOK>>>>
+        <MD-CATCH-FERRY-LINE>)
        (<AND <VERB? EXAMINE PULL MOVE> <EQUAL? ,PRSO ,MD-FERRY-LINE>>
-        <COND (,MD-LINE <TELL "Die Leine hält die Fähre am Anleger." CR>)
-              (T <TELL "Die Leine braucht einen Fährhaken. Stecken Sie den Haken in die Fährleine, um das Boot zu halten." CR>)>)>>
+        <COND (,MD-LINE <TELL "Die Leine ist straff. Ihre eiserne Öse sitzt fest im Haken." CR>)
+              (<VERB? EXAMINE>
+               <TELL "Am losen Ende sitzt eine eiserne Öse. Sie hüpft über die Planken, wenn die Fähre abtreibt." CR>)
+              (T <TELL "Die nasse Leine gleitet dir durch die Finger. Die Öse schnellt außer Reichweite." CR>)>)>>
 
 <ROUTINE MD-FERRY-HOOK-F ()
- <COND (<AND <VERB? TAKE> <IN? ,MD-FERRY-HOOK ,MD-FERRY-LINE>>
-        <TELL "Lassen Sie den Haken in der Leine. Er hält die Fähre." CR>)
+ <COND (<NOT <EQUAL? ,PRSO ,MD-FERRY-HOOK>> <RFALSE>)
+       (<AND <VERB? TAKE UNTIE> <IN? ,MD-FERRY-HOOK ,MD-FERRY-LINE>>
+        <TELL "Der Haken muss in der Öse bleiben, solange die Fähre hier liegt." CR>)
+       (<VERB? TAKE>
+        <COND (<EQUAL? <ITAKE> T>
+               <TELL "Du nimmst den langen Fährhaken. Seine gebogene Spitze passt durch die Öse der Fährleine." CR>)>
+        <RTRUE>)
        (<VERB? EXAMINE>
-        <TELL "Der Haken greift in die Öse am Ende einer Fährleine. In die Leine eingehängt, kann er das Boot gegen den Anleger halten." CR>)>>
+        <TELL "Die schmale Spitze ist dafür gemacht, eine Öse aus dem Wasser zu fischen." CR>)
+       (<AND <VERB? TIE USE> <NOT ,PRSI> <EQUAL? ,HERE ,MD-FERRY-LANDING>>
+        <MD-CATCH-FERRY-LINE>)>>
 
 <ROUTINE MD-CLINIC-LEVER-F ()
  <MD-SEND-CREW 1>>
@@ -512,175 +592,235 @@
 
 <ROUTINE MD-SEND-CREW (ROUTE)
  <COND (<VERB? EXAMINE>
-        <COND (<EQUAL? .ROUTE 1> <TELL "Dieses Signal schickt Inez' Mannschaft zur Klinik. Sie können die Aufnahmerampe hochziehen, während Sie drinnen arbeiten." CR>)
-              (T <TELL "Dieses Signal schickt Inez' Mannschaft zum Markt. Sie können den Wagen sichern und den Lagergang freimachen." CR>)>
-        <TELL "Die Mannschaft kann einen Einsatz annehmen. Der andere Bezirk hat einen manuellen Durchweg." CR>)
+        <COND (<EQUAL? .ROUTE 1> <TELL "Auf dem Schild steht »Klinik – Rampe«.">)
+              (T <TELL "Auf dem Schild steht »Markt – Durchgang«.">)>
+        <COND (<EQUAL? .ROUTE ,MD-CREW> <TELL " Der Hebel steht unten. Inez hat den Ruf beantwortet." CR>)
+              (,MD-CREW <TELL " Der Hebel steht oben. Das Team ist schon im anderen Bezirk." CR>)
+              (T <TELL " Der Hebel steht oben. Für beide Einsätze gibt es nur ein Team." CR>)>)
        (<VERB? PULL PUSH MOVE TURN USE>
-        <COND (,MD-CREW <TELL "Die Mannschaft ist bereits im Einsatz. Der andere Bezirk hat einen manuellen Durchweg." CR>)
-              (<NOT ,MD-FERRY> <TELL "Sie brauchen eine Mannschaft für dieses Signal. Retten Sie zuerst die Matrosin an der Fähranlegestelle." CR>)
+        <COND (,MD-CREW
+               <TELL "Die Retter sind schon unterwegs zum Einsatz ">
+               <COND (<EQUAL? ,MD-CREW 1> <TELL "in der Klinik">)
+                     (T <TELL "auf dem Markt">)>
+               <TELL ". Im Kaiverzeichnis südlich von hier steht, wer dort Hilfe braucht." CR>)
+              (<NOT ,MD-FERRY>
+               <TELL "Der Hebel bewegt sich, aber niemand antwortet. Durch das Ostfenster siehst du die Matrosin auf der Fähre." CR>)
               (T
                <MD-DISPATCH-CREW .ROUTE>
-               <COND (<EQUAL? .ROUTE 1> <TELL "Inez antwortet vom Kai. Ihre Mannschaft ist auf dem Weg zur Klinik. Wenn Sie dort ankommen, nutzen Sie das Sprechgerät an der Bucht, um den Rampenaufzug zu koordinieren." CR>)
-                     (T <TELL "Inez antwortet vom Kai. Ihre Mannschaft ist auf dem Weg zum Markt. Wenn Sie dort ankommen, ziehen Sie die Karrensperre, während die Mannschaft die Last hält." CR>)>)>)>>
+               <COND (<EQUAL? .ROUTE 1> <TELL "Inez meldet sich vom Kai. »Klinik. Wir übernehmen die Rampe.">)
+                     (T <TELL "Inez meldet sich vom Kai. »Markt. Wir räumen den Gang unter den Ständen frei.">)>
+               <TELL " Meine Notizen stehen im Kaiverzeichnis unter dem Schutzdach im Süden.«" CR>)>)>>
 
 <ROUTINE MD-MANIFEST-F ()
  <COND (<VERB? READ EXAMINE>
-        <COND (<NOT ,MD-FERRY> <TELL "Es ist ein Platz für die Matrosin der Fähre frei. Ihr Boot liegt noch am Anleger." CR>)
-              (<NOT ,MD-CREW> <TELL "Inez hat sich eingetragen und wartet im Signalhäuschen auf Ihre Entscheidung." CR>)
+        <COND (<NOT ,MD-FERRY> <TELL "Die Unterschrift der Matrosin fehlt. Ihre Fähre liegt noch am Anleger." CR>)
+              (<NOT ,MD-CREW> <TELL "Inez hat unterschrieben. Neben ihrem Namen sind zwei Einsätze offen. Darüber ist das Signalhaus im Norden eingezeichnet." CR>)
               (T <COND (<NOT ,MD-MANIFEST-READ> <SCORE-UPD 1>)>
                  <SETG MD-MANIFEST-READ T>
-                 <TELL "Inez hat sich eingetragen. Ihre Notizen besagen, dass Mara die Klinik zusammenhält und Tomas sich um den Markt kümmert. Die Klinik hat ihre Patienten auf den Wagen verlegt. Der Markt braucht etwas, um die letzte Lücke unter den Marktständen zu überbrücken." CR>)>)>>
+                 <TELL "Inez hat zwei Namen eingetragen. Mara wartet mit den Patienten am Wagen auf der Isolierstation. Tomas sucht einen Weg von den hohen Marktständen übers Wasser. Beide Wege beginnen am Triagepunkt im Osten." CR>)>)>>
 
 <ROUTINE MD-INCIDENT-BOARD-F ()
  <COND (<VERB? READ EXAMINE>
-        <TELL "Mannschaft: ">
+        <TELL "Rettungsteam – ">
         <COND (<EQUAL? ,MD-CREW 1> <TELL "Klinik">)
               (<EQUAL? ,MD-CREW 2> <TELL "Markt">)
               (T <TELL "wartet auf ein Signal">)>
         <COND (<AND ,MD-CREW <L? ,MD-CREW-PHASE 3>>
                <TELL " (unterwegs)">)>
-        <TELL ". Klinikdach: ">
-        <COND (,MD-CLINIC-REPORT <TELL "gemeldet">) (T <TELL "unbestätigt">)>
-        <TELL ". Marktdach: ">
-        <COND (,MD-MARKET-REPORT <TELL "gemeldet">) (T <TELL "unbestätigt">)>
-        <TELL "." CR>)>>
+        <TELL "." CR "Klinik – ">
+        <COND (,MD-CLINIC-REPORT <TELL "Entwarnung bestätigt">)
+              (,MD-CLINIC <TELL "Station geräumt, Meldung im Krankenwagenhof fehlt">)
+              (,MD-RAMP <TELL "Rampe oben, Patienten warten auf der Station">)
+              (T <TELL "Rampe im Krankenwagenhof abgesackt">)>
+        <TELL "." CR "Markt – ">
+        <COND (,MD-MARKET-REPORT <TELL "Entwarnung bestätigt">)
+              (,MD-MARKET <TELL "Halle geräumt, Meldung vom Dach fehlt">)
+              (,MD-BENCH <TELL "Bank steht fest, Händler warten">)
+              (T <TELL "Händler auf den Ständen eingeschlossen">)>
+        <TELL "." CR>
+        <COND (,MD-ROOFS <TELL "Die Treppe zur Höhenstation ist frei." CR>)>)>>
 
 <ROUTINE MD-INTERCOM-F ()
- <COND (<VERB? EXAMINE LISTEN> <TELL "Das Sprechgerät verbindet zur Rampenmannschaft. Benutzen Sie es, um sie zu bitten, die Rampe anzuheben." CR>)
-       (<VERB? USE PUSH TALK RPG-POWER>
+ <COND (<VERB? EXAMINE> <TELL "Ein Rufknopf unter dem Lautsprecher verbindet den Hof mit der Höhenstation und dem Rampenteam." CR>)
+       (<VERB? LISTEN>
+        <COND (,MD-CLINIC-REPORT <TELL "Die Höhenstation bestätigt die Entwarnung für die Klinik." CR>)
+              (,MD-CLINIC <TELL "Die Höhenstation fragt immer wieder, ob die Station leer ist." CR>)
+              (T <TELL "Zwischen den Störgeräuschen hörst du Mara und das Rampenteam." CR>)>)
+       (<VERB? USE PUSH TALK RPG-POWER MD-REPORT>
         <COND (<AND ,MD-CLINIC ,MD-RAMP <NOT ,MD-CLINIC-REPORT>>
                <SETG MD-CLINIC-REPORT T>
                <SCORE-UPD 1>
-               <TELL "Die Klinik meldet über das Sprechgerät: Alle Patienten sind in Sicherheit. Eine Stimme aus den Höhen bestätigt die Meldung. Die Station kann nun ihre isolierte Verbindung abgeben." CR>
+               <TELL "Du meldest Entwarnung für die Klinik. Die Höhenstation bestätigt und fragt nach der isolierten Verbindung aus dem Regal auf der Station. Der Verstärker braucht sie." CR>
                <MD-CHECK-ROOFS>)
-              (,MD-CLINIC-REPORT <TELL "Die Klinik hat bereits Entwarnung gegeben. Mara hält die Leitung für den Markt offen." CR>)
-              (,MD-RAMP <TELL "»Die Rampe ist oben. Mara hat die Station«, antwortet jemand." CR>)
+              (,MD-CLINIC-REPORT <TELL "Die Meldung ist schon durch. Mara hält den Kanal für den Markt frei." CR>)
+              (<VERB? MD-REPORT> <TELL "»Wie viele sind noch auf der Station?«, fragt die Leitstelle." CR>)
+              (,MD-RAMP <TELL "»Die Rampe steht. Die Patienten warten im Norden.«" CR>)
               (<AND <EQUAL? ,MD-CREW 1> <G=? ,MD-CREW-PHASE 3>>
                <SETG MD-RAMP T>
                <SCORE-UPD 3>
-               <TELL "Inez antwortet durch das Sprechgerät. Die Mannschaft hebt die Rampe gemeinsam an. Sie hören Mara, wie sie einen Weg für den ersten Wagen freimacht." CR>)
+               <TELL "Inez antwortet. »Wir übernehmen die Rampe. Hilf Mara mit dem Wagen.«" CR>)
               (<EQUAL? ,MD-CREW 1>
-               <TELL "Schritte am anderen Ende. Die Mannschaft ist noch unterwegs. Sie können die Rampe stattdessen mit der Handpumpe anheben, statt zu warten." CR>)
-              (T <TELL "»Noch niemand an der Hebebühne«, sagt Mara. »Drehen Sie hier in der Bucht die Handpumpe, und ich treffe Sie drinnen.«" CR>)>)>>
+               <TELL "Schritte nähern sich dem Mikrofon. »Wir sind gleich bei der Rampe.«" CR>)
+              (T <TELL "»Niemand an der Rampe. Die Handpumpe steht im Hof.«" CR>)>)>>
 
 <ROUTINE MD-HAND-PUMP-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Handpumpe hebt die Aufnahmerampe von der Bucht aus an. Ihr Griff ist in Reichweite." CR>)
-       (<VERB? TURN USE MOVE PULL PUSH>
-        <COND (,MD-RAMP <TELL "Die Rampe ist oben und hält." CR>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-RAMP <TELL "Der Kolben steht oben. Die Rampe liegt waagerecht." CR>)
+              (T <TELL "Die Rampe hängt eine Radbreite zu tief. Unter ihr führt eine Leitung zum Kolben der Handpumpe." CR>)>)
+       (<VERB? TURN USE MOVE PULL PUSH RAISE PUMP>
+        <COND (,MD-RAMP <TELL "Die Rampe ist schon oben und hält." CR>)
               (T <SETG MD-RAMP T>
                  <SCORE-UPD 3>
-                 <TELL "Sie betätigen die Pumpe, bis die Rampe bündig mit dem Boden liegt. Mara ruft, dass sie jetzt einen Wagen darüberfahren kann." CR>)>)>>
+                 <TELL "Du pumpst, bis die Rampe einrastet. Jetzt kann der Wagen von der Station im Norden hinunterrollen." CR>)>)>>
 
 <ROUTINE MD-WARD-TROLLEY-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Wagen hat eine Sperre am äußeren Rad. Schiebe sie vor dem Transport der Patienten hinein." CR>)
-       (<VERB? PUSH MOVE TURN USE>
-        <COND (,MD-TROLLEY <TELL "Der Wagen ist unter Kontrolle." CR>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-TROLLEY <TELL "Die Bremse hält das Rad fest." CR>)
+              (T <TELL "Der Wagen rutscht über den nassen Boden. Über dem Rad sitzt eine kleine Bremse." CR>)>)
+       (<VERB? PUSH MOVE TURN USE TIE LOCK>
+        <COND (,MD-TROLLEY <TELL "Die Bremse ist bereits angezogen." CR>)
               (T <SETG MD-TROLLEY T>
                  <SCORE-UPD 3>
-                 <TELL "Du schiebst die Sperre am äußeren Rad hinein. Der Wagen dreht sich von der offenen Kante weg." CR>)>)>>
+                 <TELL "Du drückst die Bremse ans Rad. Der Wagen steht fest. Mara nickt den Patienten zu." CR>)>)>>
 
 <ROUTINE MD-INSULATED-LINK-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Die Klinikverbindung ist Teil der Einspeisung. Lass sie eingesetzt." CR>)>>
+        <TELL "Zwei Messingkontakte ragen aus der Isolierung. Auf der Hülle steht »Verstärkergalerie«." CR>)
+       (<VERB? MD-FIT USE> <MD-FIT-PART>)
+       (<VERB? TAKE>
+        <COND (,MD-LINK <TELL "Die Halterung hält die Verbindung fest." CR>)
+              (<EQUAL? <ITAKE> T>
+               <TELL "Du nimmst die isolierte Verbindung. Die Messingkontakte sind für den Verstärker der Höhenstation bestimmt." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE MD-LOAD-BOARD-F ()
  <COND (<VERB? READ EXAMINE>
         <COND (<NOT ,MD-LOAD> <SCORE-UPD 3>)>
         <SETG MD-LOAD T>
-        <TELL "Eine Kreidezeichnung zeigt den beladenen Wagen, der am Rad abgestützt ist, bevor die Sperre gelöst wird. Ohne etwas unter dem Rad rollt das volle Gewicht frei." CR>)>>
+        <TELL "Eine Kreidezeichnung zeigt die Bank quer zum Gang. Mit einem Ende unter dem Stand und dem anderen an der Wand wird sie zur festen Stufe." CR>)>>
 
 <ROUTINE MD-RESCUE-BENCH-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Bank reicht von der hohen Reihe bis zum trockenen Boden, wenn Sie sie aufstellen." CR>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-BENCH <TELL "Ein Ende sitzt unter dem Stand, das andere fest an der Wand." CR>)
+              (T <TELL "Die breiten Füße rutschen auf den Fliesen. Unter dem Stand ist eine passende Lücke." CR>)>)
        (<VERB? MOVE PUSH PULL TURN USE>
-        <COND (,MD-BENCH <TELL "Die Bank steht bereits stabil unter den Ständen." CR>)
+        <COND (,MD-BENCH <TELL "Die Bank sitzt schon fest." CR>)
               (T <SETG MD-BENCH T>
                  <SCORE-UPD 2>
-                 <TELL "Die Bank kommt auf ihren Beinen zu stehen, nah genug, damit zwei Personen eine dritte beim Herabsteigen stützen können." CR>)>)>>
+                 <TELL "Du schiebst die Bank unter den Stand, bis sie sich an der Wand verkeilt. Jetzt kommen die Händler über das Wasser." CR>)>)>>
 
 <ROUTINE MD-BUFFER-CELL-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Die Zelle hält eine Last. Lass sie eingesetzt." CR>)>>
+        <TELL "Der Zeiger steht auf voll. Die Kontakte sind für die Buchse in der Akkumulatorhalle bestimmt." CR>)
+       (<VERB? MD-FIT USE> <MD-FIT-PART>)
+       (<VERB? TAKE>
+        <COND (,MD-BUFFER <TELL "Die Buchse hält die Zelle fest." CR>)
+              (<EQUAL? <ITAKE> T>
+               <TELL "Du nimmst die geladene Pufferzelle. Auf der Rückseite steht »Akkumulatorhalle«." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE MD-ROOF-BEACON-F ()
- <COND (<VERB? EXAMINE> <TELL "Das Leuchtfeuer ist die Verbindung des Markts zu den Höhen. Sein Griff ist kalt und steif." CR>)
-       (<VERB? MOVE PULL PUSH TURN USE>
-        <COND (,MD-MARKET-REPORT <TELL "Das Leuchtfeuer meldet den Markt als frei." CR>)
-              (<NOT ,MD-MARKET> <TELL "Tomas zählt noch die Menschen in der Halle. Das Leuchtfeuer würde einen leeren Markt signalisieren." CR>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-MARKET-REPORT <TELL "Die Lampe blinkt zur Höhenstation hinüber." CR>)
+              (T <TELL "Die dunkle Lampe ist auf die Höhenstation gerichtet. An ihrer Seite sitzt ein Schalter." CR>)>)
+       (<VERB? MOVE PULL PUSH TURN USE MD-REPORT>
+        <COND (,MD-MARKET-REPORT <TELL "Die Bake gibt schon Entwarnung." CR>)
+              (<NOT ,MD-MARKET> <TELL "Tomas ruft aus der Halle. »Hier unten warten noch Leute!«" CR>)
               (T <SETG MD-MARKET-REPORT T>
                  <SCORE-UPD 1>
-                 <TELL "Das Leuchtfeuer blitzt über die Dächer. Die Höhen wiederholen das Signal. Tomas sagt leise das Wort »alle«, als hätte er soeben diese Zahl erreicht." CR>
+                 <TELL "Die Bake blinkt. Die Höhenstation bestätigt die Entwarnung für den Markt. Oben braucht man noch die Pufferzelle vom Dach." CR>
                  <MD-CHECK-ROOFS>)>)>>
 
 <ROUTINE MD-CIRCUIT-LEDGER-F ()
  <COND (<VERB? READ EXAMINE>
         <COND (<NOT ,MD-LEDGER> <SCORE-UPD 1>)>
         <SETG MD-LEDGER T>
-        <TELL "Die Klinik hat einen isolierten Verbinder für den Höhenverstärkerhalter geschickt. Die Marktzelle gehört in die Akkumulatorenhalle. Sobald beide drin sind, horchen Sie am Aussichtspunkt auf eine Antwort. Die Antwort sagt Ihnen, wann Sie die Übergabetrommel drehen sollen." CR>)>>
+        <TELL "Zwei Stromkreise versorgen das Weichenhorn. Die Verbindung aus der Klinik passt in den Verstärkerhalter im Norden. Die Zelle vom Markt gehört in die Buchse der Akkumulatorhalle dahinter." CR>
+        <COND (<AND <NOT ,MD-LINK> <NOT <HELD? ,MD-INSULATED-LINK>>>
+               <TELL "Letzter Standort der Verbindung – " D <LOC ,MD-INSULATED-LINK> "." CR>)>
+        <COND (<AND <NOT ,MD-BUFFER> <NOT <HELD? ,MD-BUFFER-CELL>>>
+               <TELL "Letzter Standort der Zelle – " D <LOC ,MD-BUFFER-CELL> "." CR>)>
+        <RTRUE>)>>
 
 <ROUTINE MD-BOOSTER-MOUNT-F ()
  <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,MD-BOOSTER-MOUNT>>
-        <COND (<EQUAL? ,PRSO ,MD-BUFFER-CELL> <TELL "Die Pufferzelle gehört in die Akkumulatorenhalle im Norden. Dieser Halter nimmt nur den Klinikverbinder." CR>)
-              (<NOT <EQUAL? ,PRSO ,MD-INSULATED-LINK>> <TELL "Der Halter nimmt nur den isolierten Verbinder der Klinik." CR>)
-              (,MD-LINK <TELL "Der Klinikverbinder sitzt." CR>)
-              (<NOT ,MD-LEDGER> <TELL "Prüfen Sie das Schaltungsbuch an der Höhentreppe, bevor Sie den Verbinder einsetzen." CR>)
+        <COND (<EQUAL? ,PRSO ,MD-BUFFER-CELL> <TELL "Die Zelle gehört in die Ladebuchse der Akkumulatorhalle im Norden." CR>)
+              (<NOT <EQUAL? ,PRSO ,MD-INSULATED-LINK>> <TELL "Zwischen die beiden Kontakte passt nur die isolierte Verbindung aus der Klinik." CR>)
+              (,MD-LINK <TELL "Die Verbindung sitzt schon fest." CR>)
+              (<NOT ,MD-LEDGER> <TELL "Auf den Stufen im Süden liegt das Schaltungsbuch. Ohne den Schaltplan riskierst du einen Kurzschluss." CR>)
               (T <SETG MD-LINK T>
                  <SCORE-UPD 3>
                  <MOVE ,MD-INSULATED-LINK ,MD-BOOSTER-MOUNT>
-                 <TELL "Der Klinikverbinder sitzt in seinem Halter. Warmes Licht breitet sich in Richtung Klinikdach aus." CR>)>)
-       (<VERB? EXAMINE>
-        <COND (,MD-LINK <TELL "Der Klinikverbinder sitzt. Ein gleichmäßiges Licht umrahmt den Halter." CR>)
-              (T <TELL "Jemand hat einen sauberen Kreis um die leere Buchse geputzt. Sie nimmt den isolierten Verbinder der Klinik." CR>)>)>>
+                 <TELL "Die Verbindung rastet ein. Ein heller Ring leuchtet auf. Im Norden summt die Akkumulatorhalle." CR>)>)
+       (<AND <VERB? USE> <EQUAL? ,PRSO ,MD-BOOSTER-MOUNT> <HELD? ,MD-INSULATED-LINK>>
+        <PERFORM ,V?PUT ,MD-INSULATED-LINK ,MD-BOOSTER-MOUNT> <RTRUE>)
+       (<AND <VERB? EXAMINE USE> <EQUAL? ,PRSO ,MD-BOOSTER-MOUNT>>
+        <COND (,MD-LINK <TELL "Die Verbindung sitzt fest. Der Verstärker läuft." CR>)
+              (T <TELL "Die beiden blanken Kontakte liegen genau so weit auseinander wie die Enden der isolierten Verbindung." CR>)>)>>
 
 <ROUTINE MD-BUFFER-SOCKET-F ()
  <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,MD-BUFFER-SOCKET>>
-        <COND (<EQUAL? ,PRSO ,MD-INSULATED-LINK> <TELL "Der isolierte Verbinder gehört in die Verstärkergalerie im Süden. Diese Buchse nimmt nur die Pufferzelle." CR>)
-              (<NOT <EQUAL? ,PRSO ,MD-BUFFER-CELL>> <TELL "Die Buchse nimmt nur die Pufferzelle des Markts." CR>)
-              (,MD-BUFFER <TELL "Die Marktzelle sitzt." CR>)
-              (<NOT ,MD-LEDGER> <TELL "Prüfen Sie das Schaltungsbuch an der Höhentreppe, bevor Sie die Zelle einsetzen." CR>)
+        <COND (<EQUAL? ,PRSO ,MD-INSULATED-LINK> <TELL "Die Verbindung gehört in den Verstärkerhalter im Süden." CR>)
+              (<NOT <EQUAL? ,PRSO ,MD-BUFFER-CELL>> <TELL "Die Fassung ist für die Pufferzelle vom Marktdach gebaut." CR>)
+              (,MD-BUFFER <TELL "Die Pufferzelle sitzt schon fest." CR>)
+              (<NOT ,MD-LEDGER> <TELL "Das Schaltungsbuch auf den Höhenstufen zeigt, wie die beiden Stromkreise zusammengehören." CR>)
               (T <SETG MD-BUFFER T>
                  <SCORE-UPD 3>
                  <MOVE ,MD-BUFFER-CELL ,MD-BUFFER-SOCKET>
-                 <TELL "Die Pufferzelle fällt in die Buchse und übernimmt die Last. Der Raum hält sein Licht durch die nächste Böe." CR>)>)
-       (<VERB? EXAMINE>
-        <COND (,MD-BUFFER <TELL "Die Pufferzelle des Markts hält es durch die Böen stabil." CR>)
-              (T <TELL "Die Buchse flackert bei jeder Böe. Sie nimmt die geladene Pufferzelle vom Markt." CR>)>)>>
+                 <TELL "Die Zelle gleitet in die Buchse. Der Zeiger schlägt aus." CR>
+                 <COND (,MD-LINK <TELL "Vom Aussichtspunkt im Norden dringt eine Stimme durch das Rauschen des Weichenhorns." CR>)>
+                 <RTRUE>)>)
+       (<AND <VERB? USE> <EQUAL? ,PRSO ,MD-BUFFER-SOCKET> <HELD? ,MD-BUFFER-CELL>>
+        <PERFORM ,V?PUT ,MD-BUFFER-CELL ,MD-BUFFER-SOCKET> <RTRUE>)
+       (<AND <VERB? EXAMINE USE> <EQUAL? ,PRSO ,MD-BUFFER-SOCKET>>
+        <COND (,MD-BUFFER <TELL "Die Zelle sitzt fest in der Buchse." CR>)
+              (T <TELL "Das unruhige Licht fällt auf die Umrisse einer Pufferzelle." CR>)>)>>
 
 <ROUTINE MD-CROSSOVER-HORN-F ()
  <COND (<VERB? LISTEN EXAMINE USE>
-        <COND (<NOT <AND ,MD-LINK ,MD-BUFFER>>
-               <TELL "Sie hören den Wind und ein dünnes Pfeifen. Das Horn überträgt die Antworten der Mannschaften, sobald Verstärker und Akkumulator bereit sind." CR>)
+        <COND (,MD-HORN <TELL "Die beiden kurzen Töne wiederholen sich. Beide Teams sind in Sicherheit." CR>)
+              (<NOT <AND ,MD-LINK ,MD-BUFFER>>
+               <TELL "Du hörst nur Wind und ein dünnes Pfeifen. Das Horn braucht Strom vom Verstärker und vom Akkumulator." CR>)
               (T <SETG MD-HORN T>
                  <SCORE-UPD 3>
                  <COND (<EQUAL? ,MD-CREW 1>
-                        <TELL "Mara kommt zuerst durch. Sie hält Inez' Funkgerät. »Die Klinik ist frei. Warten Sie auf Tomas.« Eine zweite Stimme antwortet vom Markt. Beide Dächer sind bereit." CR>)
-                       (T <TELL "Tomas kommt zuerst auf Inez' Funkgerät. »Der Markt ist frei. Geben Sie Mara einen Moment.« Dann antwortet die Klinik. Beide Dächer sind bereit." CR>)>
-                 <TELL "Die beiden kurzen Töne sind das Zeichen: Dreh jetzt die Übertragungstrommel." CR>)>)>>
+                        <TELL "Mara meldet sich über Inez’ Funkgerät. »Klinik geräumt. Tomas?« Vom Markt kommt die Antwort. Beide Dächer sind bereit." CR>)
+                       (T <TELL "Tomas meldet sich über Inez’ Funkgerät. »Markt geräumt. Mara, hörst du mich?« Dann antwortet die Klinik. Beide Dächer sind bereit." CR>)>
+                 <TELL "Zwei kurze Töne. Im Umspannhaus im Norden klickt die Sperre der Trommel." CR>)>)>>
 
 <ROUTINE MD-TRANSFER-DRUM-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Trommel überträgt den aktiven Stromkreis zum Haupteinspeiser. Das Aussichtshorn übermittelt das Bereitschaftssignal der Mannschaften." CR>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-TRANSFER <TELL "Die Nadel steht ruhig. Die Trommel ist eingerastet." CR>)
+              (,MD-HORN <TELL "Die Sperre ist frei. Am Rand der Trommel sind tiefe Griffmulden." CR>)
+              (T <TELL "Die Trommel ist gesperrt. Neben der Sperre sind zwei kurze Töne eingezeichnet." CR>)>)
        (<VERB? TURN MOVE PULL PUSH USE>
-        <COND (,MD-TRANSFER <TELL "Der Haupteinspeiser hält stabil." CR>)
-              (<NOT ,MD-HORN> <TELL "Horchen Sie am Aussichtspunkt, bevor Sie übertragen. Sie brauchen Meldungen von beiden Dächern." CR>)
+        <COND (,MD-TRANSFER <TELL "Die Hauptleitung ist schon stabil." CR>)
+              (<NOT ,MD-HORN> <TELL "Die Sperre sitzt fest. Das Signal muss vom Weichenhorn im Süden kommen." CR>)
               (T <SETG MD-TRANSFER T>
                  <SCORE-UPD 3>
-                 <TELL "Die Trommel greift beim zweiten Ton. Der Einspeiser hält unter Last. Geh östlich am Leitungsweg entlang zum Prüfriegel." CR>)>)>>
+                 <TELL "Die Trommel rastet ein. Die Leitung hält. Im Leitungsgang im Osten leuchtet über dem Prüfriegel ein grünes Licht." CR>)>)>>
 
 <ROUTINE MD-INSPECTION-LATCH-F ()
- <COND (<VERB? EXAMINE> <TELL "Der Prüfriegel hält den Einspeisungsweg geschlossen, solange der Stromkreis ungeprüft ist." CR>)
-       (<VERB? OPEN MOVE PUSH PULL USE>
-        <COND (,MD-LATCH <TELL "Der Einspeisungsweg ist bereits frei." CR>)
-              (<NOT ,MD-TRANSFER> <TELL "Testen Sie den Einspeiser zuerst mit der Übergabetrommel." CR>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-LATCH <TELL "Der Riegel ist oben. Der Weg nach Osten ist frei." CR>)
+              (,MD-TRANSFER <TELL "Der Stift ist zurückgezogen. Der Riegel hebt sich leicht unter deinen Fingern." CR>)
+              (T <TELL "Ein Stahlstift blockiert den Riegel. Ein rotes Licht warnt vor der ungeprüften Leitung." CR>)>)
+       (<VERB? OPEN MOVE PUSH PULL USE RAISE TURN>
+        <COND (,MD-LATCH <TELL "Der Weg ist schon frei." CR>)
+              (<NOT ,MD-TRANSFER> <TELL "Der Stift sitzt fest. Im Umspannhaus im Westen steht die Prüftrommel für die Leitung." CR>)
               (T <SETG MD-LATCH T>
                  <SCORE-UPD 3>
-                 <TELL "Der Riegel hebt sich. Der Einspeisungsweg ist bis zur Anlegestelle vollständig frei." CR>)>)>>
+                 <TELL "Der Riegel gleitet nach oben. Im Osten ist der Weg zur Versorgungsebene frei." CR>)>)>>
 
 <ROUTINE MD-FEEDER-HANDSET-F ()
- <COND (<VERB? EXAMINE LISTEN> <TELL "Benutzen Sie das Handgerät, um der Übergabestation mitzuteilen, dass Sie den Einspeiser geprüft haben. Die Übergabebelegschaft öffnet die Treppe nach unten." CR>)
-       (<VERB? USE TALK PUSH>
-        <COND (,MD-CLEAR <TELL "Die Übergabestation ist für Sie bereit. Die Treppe nach unten zur Konsole ist frei." CR>)
+ <COND (<VERB? EXAMINE LISTEN>
+        <COND (,MD-CLEAR <TELL "Die Leitstelle hat die Treppe zum Relais freigegeben." CR>)
+              (T <TELL "Im Hörer knistert eine Stimme. »Hier Leitstelle. Wir brauchen noch deine Meldung zur Hauptleitung, bevor wir die Treppe öffnen.«" CR>)>)
+       (<VERB? USE TALK PUSH TAKE TELL MD-REPORT>
+        <COND (,MD-CLEAR <TELL "Die Treppe führt jetzt hinunter zur Relaiskonsole." CR>)
               (T <SETG MD-CLEAR T>
                  <SCORE-UPD 3>
-                 <TELL "»Beide Bezirke sicher, Einspeiser stabil«, melden Sie der Leitstelle. Die Treppe zur Übergabestation öffnet sich. An der Konsole können Sie die Stadt wieder ins Netz bringen." CR>)>)>>
+                 <TELL "»Beide Bezirke sicher, Hauptleitung stabil«, meldest du. Die Treppe hinunter zur Relaisstation öffnet sich. Unten leuchtet der Hebel an der Konsole auf." CR>)>)>>
 
 <ROUTINE MD-INSPECTION-BENCH-F ()
  <COND (<AND <EQUAL? ,PRSI ,MD-INSPECTION-BENCH> <VERB? PUT PUT-ON>>
@@ -702,38 +842,44 @@
 <ROUTINE MD-X-CHAIN-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-X-CHAIN>> <RFALSE>)
        (<VERB? EXAMINE> <TELL "Die Kette verläuft unter dem Pflaster, nicht in den Fluss." CR>)
-       (<VERB? MOVE PULL> <TELL "Du hebst eine Handvoll Kette. Das Ticken des Pollers hört auf, bis du sie zurücklegst." CR>)
+       (<AND <VERB? MD-DETACH> <NOT <EQUAL? ,PRSI ,MD-X-BOLLARD>>> <RFALSE>)
+       (<VERB? MOVE PULL TAKE MD-DETACH>
+        <TELL "Du hebst die Kette an. Sie ist unter dem Pflaster verankert. Als das Klappern verstummt, hörst du die Pumpe hinter dem Lesesaal im Norden." CR>)
        (<VERB? RUB> <TELL "Schwarzes Fett bleibt an deinem Handschuh. Jemand hat das vor dem Regen geölt." CR>)>>
 
 <ROUTINE MD-X-SLATE-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-X-SLATE>> <RFALSE>)
-       (<VERB? EXAMINE> <TELL "Kreidestriche enden bei einer kleinen Zeichnung des Pumpwegs." CR>)
-       (<VERB? READ>
+       (<VERB? EXAMINE READ>
         <SETG MD-X-RIVER-READY T>
         <SETG MD-GAUGE T>
-        <TELL "Der letzte Eintrag gilt für eine steigende Flut: Hebe den roten Fußriegel, damit das Pumpbecken abläuft und die Fährplattform bis zum Anleger steigt." CR>)
-       (<VERB? RUB> <TELL "Der Regen hat alles abgewaschen, außer den tiefen Linien im Stein." CR>)>>
+        <TELL "Bei steigendem Wasser zeigt die Zeichnung den roten Riegel oben. Das Tor öffnet sich, das Wasser fließt ab und die Plattform steigt auf Höhe des Anlegers." CR>)
+       (<VERB? RUB> <TELL "Der Regen hat die Kreide fast abgewaschen." CR>)>>
 
 <ROUTINE MD-RIVER-PENNANT-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-RIVER-PENNANT>> <RFALSE>)
+       (<VERB? TAKE> <MD-TAKE-TOOL "Du fasst den Wimpel an der Schlaufe. Selbst im Nebel hebt er sich weiß vom Stein ab.">)
        (<VERB? EXAMINE>
-        <TELL "Das weiße Tuch ist von hier aus klar zu sehen, aber du kannst gerade noch eine Ausbesserung in der Ecke sehen, in einer anderen Farbe als der Rest." CR>)
+        <TELL "Ein weißer Wimpel mit einer Schlaufe und einer blau geflickten Stelle. Im Nebel ist das Weiß gut zu sehen." CR>)
        (<VERB? RUB TOUCH>
-        <TELL "Das Wasser hat nicht alles Weiße ausgewaschen. Eine Ecke ist mit blauem Faden vernäht, Schlaufe und alles, von jemandem, der damit gerechnet hat, es wieder zu benutzen." CR>)>>
+        <TELL "Der Stoff ist feucht. Die blauen Fäden sind dichter gewebt als das weiße Tuch." CR>)>>
 
 <ROUTINE MD-X-FOOTBOLT-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-X-FOOTBOLT>> <RFALSE>)
        (<VERB? EXAMINE>
-        <COND (,MD-X-RIVER-OPEN <TELL "Der Übergang ist offen und hält." CR>)
-              (T <TELL "Der Fußbolzen hält das Pumpentor geschlossen. Die Gezeitentafel im Lesesaal zeigt an, wann es sicher ist, ihn zu heben." CR>)>)
-       (<VERB? MOVE PULL USE>
-        <COND (,MD-X-RIVER-OPEN <TELL "Der Übergang ist bereits offen." CR>)
-              (<NOT ,MD-X-RIVER-READY> <TELL "Überprüfe zuerst die Gezeitentafel im Lesesaal." CR>)
+        <COND (,MD-X-RIVER-OPEN <TELL "Der Riegel ruht in der oberen Kerbe. Das Tor ist offen und die Plattform oben." CR>)
+              (T <TELL "Wasserdruck hält den roten Riegel fest. Seine Markierungen gleichen denen auf der Gezeitentafel im Lesesaal westlich von hier." CR>)>)
+       (<VERB? MOVE PULL USE RAISE>
+        <COND (,MD-X-RIVER-OPEN
+               <TELL "Der Riegel steht schon oben. Über der Arkade ist die Plattform wieder auf Höhe des Anlegers." CR>)
+              (<NOT ,MD-X-RIVER-READY>
+               <TELL "Der Riegel bewegt sich kaum. Die Markierungen auf dem Gehäuse entsprechen der Schrift auf der Gezeitentafel im Westen." CR>)
               (T <SETG MD-PLATFORM T>
                  <SETG MD-X-RIVER-OPEN T>
                  <SCORE-UPD 3>
-                 <TELL "Der rote Fußriegel steigt hoch und bleibt oben. Das Pumpbecken läuft leer, und die Fährplattform steigt bis zum Anleger." CR>)>)
-       (<VERB? LISTEN> <TELL "Unter dem Tor hörst du Wasser, das ohne Unterbrechung fließt." CR>)>>
+                 <TELL "Der Riegel rastet oben ein. Das Wasser läuft ab. Über der Arkade hebt sich die Plattform bis zum Anleger." CR>)>)
+       (<VERB? LISTEN>
+        <COND (,MD-X-RIVER-OPEN <TELL "Das Wasser rauscht durch das offene Tor." CR>)
+              (T <TELL "Wasser hämmert gegen das geschlossene Tor." CR>)>)>>
 
 <ROUTINE MD-X-BASKET-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-X-BASKET>> <RFALSE>)
@@ -745,7 +891,7 @@
  <COND (<AND ,MD-CLINIC-REPORT ,MD-MARKET-REPORT <NOT ,MD-ROOFS>>
         <SETG MD-ROOFS T>
         <SCORE-UPD 2>
-        <TELL "Beide Dächer haben sich gemeldet. Die Treppe hinauf von der Triagekreuzung ist frei." CR>)>
+        <TELL "Beide Bezirke haben Entwarnung gegeben. Am Triagepunkt ist die Treppe zur Höhenstation jetzt frei." CR>)>
  <RTRUE>>
 
 <ROUTINE MD-EXTRA-ENDING ()
@@ -755,39 +901,54 @@
  <COND (,MD-X-CIVIC-OPEN <TELL "Eine Reihe kleiner Kreidesonnen führt die Schutzraumfreiwilligen bis zur Kreuzung." CR>)>
  <COND (,MD-X-HEIGHTS-OPEN <TELL "Der erste Schutzraumzettel hat zwei verschwommene Ohren, die neben dem Datum gestempelt sind." CR>)>>
 
+<ROUTINE MD-TAKE-TOOL (DETAIL)
+ <COND (<EQUAL? <ITAKE> T> <TELL .DETAIL CR>)>
+ <RTRUE>>
+
+
 <ROUTINE MD-CHALK-TUBE-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Das Rohr hält eine schmale Stange Vermessungskreide trocken. Eine flache Stelle auf einer Seite würde verhindern, dass sie auf der oberen Vermessungsbank rollt." CR>)>>
-
-<ROUTINE MD-CAGE-PIN-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "OPT" CR>)>>
-
-<ROUTINE MD-PRACTICE-BELL-F ()
- <COND (<AND <EQUAL? ,PRSI ,MD-PRACTICE-BELL> <VERB? PUT PUT-ON>>
-        <COND (<NOT <EQUAL? ,PRSO ,MD-FELT-PAD>>
-               <TELL "Nur der Filzhalbmond passt unter den Glockenrand." CR>)
-              (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
-               <TELL "Der Filzhalbmond liegt bereits um den Rand." CR>)
-              (T <MOVE ,MD-FELT-PAD ,MD-PRACTICE-BELL>
-                 <TELL "Der Filzhalbmond schmiegt sich um den Rand, ohne den Klöppel zu blockieren." CR>)>)
+ <COND (<VERB? TAKE> <MD-TAKE-TOOL "Das Kreiderohr rollt in deiner Hand, bis die flache, abgenutzte Seite aufliegt.">)
        (<VERB? EXAMINE>
-        <TELL "Eine kleine Probenglocke mit glattem Griff. Der Rand ist blankes Metall." CR>
+        <TELL "Eine glatte, flache Seite hält das Kreiderohr auf einer Werkbank fest. Der Deckel hält die Kreide trocken." CR>)>>
+<ROUTINE MD-CAGE-PIN-F ()
+ <COND (<VERB? TAKE> <MD-TAKE-TOOL "Du hebst den Haltestift auf. Zwei blanke Ringe liegen so weit auseinander wie die Ösen an der Sicherung.">)
+       (<VERB? EXAMINE>
+        <TELL "Ein kleiner Haltestift aus Messing. Zwei blanke Ringe zeigen, wo er in den Ösen sitzt." CR>)>>
+<ROUTINE MD-PRACTICE-BELL-F ()
+ <COND (<AND <EQUAL? ,PRSI ,MD-PRACTICE-BELL> <VERB? PUT PUT-ON USE>>
+        <COND (<NOT <EQUAL? ,PRSO ,MD-FELT-PAD>>
+               <TELL "Das drückt gegen den Klöppel. Die schmale Rille am Rand bleibt leer." CR>)
+              (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
+               <TELL "Der Filzhalbmond sitzt schon in der Rille." CR>)
+              (<NOT <HELD? ,PRSO>>
+               <TELL "Du hast den Filz nicht in der Hand. Die Rille am Glockenrand bleibt leer." CR>)
+              (T <MOVE ,MD-FELT-PAD ,MD-PRACTICE-BELL>
+                 <TELL "Der Filzhalbmond schmiegt sich in die Rille. Der Klöppel kann frei schwingen." CR>)>)
+       (<NOT <EQUAL? ,PRSO ,MD-PRACTICE-BELL>> <RFALSE>)
+       (<VERB? TAKE>
+        <MD-NOTICE-PRACTICE-BELL>
+        <COND (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
+               <MD-TAKE-TOOL "Du hebst die Glocke am Griff an. Der Filz dämpft das erste Antippen des Klöppels.">)
+              (T <MD-TAKE-TOOL "Du hebst die Glocke am Griff an. Dein Daumen findet am Rand eine halbmondförmige Rille.">)>)
+       (<VERB? EXAMINE>
+        <COND (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
+               <TELL "In der kleinen Übungsglocke sitzt ein Filzhalbmond dicht am Rand. Der Klöppel hat Platz." CR>)
+              (T <TELL "Eine kleine Übungsglocke mit glattem Griff. In ihrem blanken Rand verläuft eine halbmondförmige Rille." CR>)>
         <MD-NOTICE-PRACTICE-BELL>)
        (<VERB? LISTEN>
-        <TELL "Ein klarer Ton mit einer scharfen Kante am Ende." CR>)
+        <TELL "Der Klöppel steht still." CR>)
        (<VERB? RING KNOCK>
+        <MD-NOTICE-PRACTICE-BELL>
         <COND (<NOT <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
-               <TELL "Der blanke Rand erzeugt einen dünnen, scharfen Ton. Er wäre in der Klinik zu durchdringend." CR>)
+               <TELL "Der blanke Rand gibt einen dünnen, scharfen Ton von sich. Er übertönt sogar deine Schuhe." CR>)
               (<NOT <EQUAL? ,HERE ,MD-COMMON-LANDING>>
-               <TELL "Der Filz dämpft den Ton. Mina kann ihn von hier aus nicht hören." CR>)
+               <TELL "Der Filz dämpft den Ton. Er verklingt vor dem Probenpodest." CR>)
               (T <SETG MD-PRACTICE-HEARD T>
-                 <TELL "Der Filz nimmt dem Rand die Schärfe. Mina schlägt die Glocke einmal tief an und wartet, bis du ihre Schritte auf dem Podest hörst." CR>)>)>>
-
+                 <TELL "Du schlägst die Glocke einmal an. Nach dem tiefen Ton hörst du Minas Schuhe scharren. »Ich höre meine Füße«, sagt sie." CR>)>)>>
 <ROUTINE MD-FELT-PAD-F ()
- <COND (<VERB? EXAMINE>
-        <TELL "Es ist ein Halbmond aus Filz mit gerade genug Federkraft, um unter den Rand einer kleinen Glocke zu passen." CR>)>>
-
+ <COND (<VERB? TAKE> <MD-TAKE-TOOL "Du drückst den Filz zwischen zwei Fingern zusammen. Er federt in seine Halbmondform zurück.">)
+       (<VERB? EXAMINE>
+        <TELL "Ein Halbmond aus dickem Filz mit abgeschrägtem Außenrand. Er gibt unter deinem Daumen nach und federt zurück." CR>)>>
 <ROUTINE MD-SORTING-HOOKS-F ()
  <COND (<VERB? EXAMINE SEARCH>
         <TELL "Jeder Haken hat zwei Zettel: eine Nummer für den Mantel und einen Namen für die Person. Ein leerer Haken hat noch einen blauen Faden um seinen Hals." CR>)
@@ -796,49 +957,46 @@
 
 <ROUTINE MD-WET-CLOTHESLINE-F ()
  <COND (<VERB? EXAMINE LOOK-UNDER>
-        <TELL "Die Mäntel hängen mit den Ärmeln nach innen gekrempelt, damit das Wasser an den Manschetten vorbeiläuft. Die Leine neigt sich zu einer einzelnen nassen Planke.">
-        <COND (<IN? ,MD-COAT-CLAIM ,HERE> <TELL " Etwas Flaches und Blaues klebt an den Brettern darunter.">)
-              (T <TELL " Der feuchte Umriss eines rechteckigen Zettels ist noch zu sehen.">)>
+        <TELL "Von den Ärmeln tropft Wasser auf ein einziges Brett.">
+        <COND (<IN? ,MD-COAT-CLAIM ,HERE> <TELL " An den Dielen darunter klebt flaches blaues Papier. Es ist ein Mantelschein.">)
+              (T <TELL " Der feuchte Umriss des rechteckigen Zettels ist noch zu sehen.">)>
         <CRLF>)
        (<VERB? PULL MOVE>
         <COND (<IN? ,MD-COAT-CLAIM ,HERE>
-               <TELL "Die Leine zittert. Ihr Schatten hebt sich kurz von " CR>)
-              (T <TELL "." CR>)>)>>
-
+               <TELL "Die Leine zittert. Ihr Schatten gibt kurz den blauen Mantelschein frei." CR>)
+              (T <TELL "Die Leine zittert. Wasser tropft auf die leere Stelle." CR>)>)>>
 <ROUTINE MD-COAT-CLAIM-F ()
- <COND (<EQUAL? ,PRSI ,MD-RETURN-CLIPS>
-        <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSO ,MD-COAT-CLAIM>>
-               <COND (<NOT ,MD-CLAIM-DRY>
-                      <TELL "OPT" CR>)
-                     (<NOT <HELD? ,MD-COAT-CLAIM>>
-                      <TELL "Ein blauer " CR>)
-                     (T <MOVE ,MD-COAT-CLAIM ,MD-RETURN-CLIPS>
-                        <TELL " klebt an den Brettern unter " CR>)>)>)
-       (<NOT <EQUAL? ,PRSO ,MD-COAT-CLAIM>> <RFALSE>)
+ <COND (<NOT <EQUAL? ,PRSO ,MD-COAT-CLAIM>> <RFALSE>)
+       (<AND <VERB? TAKE> <IN? ,MD-COAT-CLAIM ,MD-SORTING-LOFT> <NOT ,MD-CLAIM-DRY>>
+        <COND (<EQUAL? <ITAKE> T>
+               <TELL "Du löst einen nassen blauen Mantelschein von den Dielen. Die Tinte scheint stellenweise durch." CR>)>
+        <RTRUE>)
        (<VERB? READ EXAMINE>
-        <COND (<NOT ,MD-CLAIM-DRY> <SCORE-UPD 1>)>
-        <SETG MD-CLAIM-DRY T>
         <COND (,MD-CLAIM-DRY
-               <TELL "." CR>)
-              (T <TELL "Blauer Mantel, ROTER KNOPF. Darunter, in einer anderen Handschrift: ER KANN DRINNEN WARTEN." CR>)>)>>
-
+               <TELL "Auf dem Mantelschein steht: Mantel Nr. 14, EIN ROTER KNOPF." CR>)
+              (<NOT <HELD? ,MD-COAT-CLAIM>>
+               <TELL "Der blaue Mantelschein liegt in einer Pfütze. Das Wasser verwischt die Tinte." CR>)
+              (T <SETG MD-CLAIM-DRY T>
+                 <SCORE-UPD 1>
+                 <TELL "Du tupfst den Schein mit deinem trockenen Ärmel ab. Jetzt kannst du ihn lesen: Mantel Nr. 14, EIN ROTER KNOPF." CR>)>)>>
 <ROUTINE MD-RETURN-CLIPS-F ()
  <COND (<EQUAL? ,PRSI ,MD-RETURN-CLIPS>
-        <COND (<VERB? PUT PUT-ON>
+        <COND (<VERB? PUT PUT-ON USE>
                <COND (<NOT <EQUAL? ,PRSO ,MD-COAT-CLAIM>>
-                      <TELL "Hier werden nur Papierbelege aufbewahrt; alles andere würde durchfallen." CR>)
+                      <TELL "Die Klammern halten nur Papier. Alles andere würde durchfallen." CR>)
                      (<NOT ,MD-CLAIM-DRY>
-                      <TELL "Die Klammer würde das nasse Papier glatt durchreißen. Trockne den Beleg zuerst." CR>)
+                      <TELL "Die Klammer würde das nasse Papier zerreißen. Ein Tropfen zittert direkt über der Schrift." CR>)
+                     (<IN? ,MD-COAT-CLAIM ,MD-RETURN-CLIPS>
+                      <TELL "Der blaue Schein hängt schon so, dass die Wartenden ihn lesen können." CR>)
                      (<NOT <HELD? ,MD-COAT-CLAIM>>
-                      <TELL "Nimm den Beleg zuerst auf, bevor du ihn an die Klammern hängst." CR>)
+                      <TELL "Du hast den Mantelschein nicht in der Hand." CR>)
                      (T <MOVE ,MD-COAT-CLAIM ,MD-RETURN-CLIPS>
-                        <TELL "Du klemmst den alten Beleg neben die Lücke in der Wand, mit dem ROTEN KNOPF zur Warteschlange gewandt. Die nächste Person muss nicht über den Regen hinaus sprechen, um verstanden zu werden." CR>)>)>)
+                        <TELL "Du klemmst den alten Schein an die Luke. EIN ROTER KNOPF ist auch von der Schlange aus zu lesen. Niemand muss sich mehr gegen den Regen Gehör verschaffen." CR>)>)>)
        (<NOT <EQUAL? ,PRSO ,MD-RETURN-CLIPS>> <RFALSE>)
        (<VERB? EXAMINE SEARCH LOOK-ON>
         <COND (<IN? ,MD-COAT-CLAIM ,MD-RETURN-CLIPS>
-               <TELL "Nur der trockene blaue Beleg ist hier. Sein Roter-Knopf-Zeichen weist zur Warteschlange." CR>)
-              (T <TELL "Jede Klammer hält einen trockenen Beleg, den jemand auf beiden Seiten der Luke lesen kann. Die letzte Klammer ist leer." CR>)>)>>
-
+               <TELL "Der blaue Schein hängt an einer Klammer. EIN ROTER KNOPF ist zur Warteschlange hin zu lesen." CR>)
+              (T <TELL "In jeder Klammer hängt ein trockener Schein, von beiden Seiten der Luke lesbar. Die letzte Klammer ist frei." CR>)>)>>
 <ROUTINE MD-LOW-CALL-F () <MD-HOIST-CALL <>>>
 <ROUTINE MD-HIGH-CALL-F () <MD-HOIST-CALL T>>
 
@@ -855,45 +1013,48 @@
 
 <ROUTINE MD-CAGE-CONTROL-F ()
  <COND (<VERB? EXAMINE>
-        <TELL "Die Feder hinter dem Griff gibt ihn erst frei, wenn der Käfig an einem Ende eben ist. Daran zu ziehen schickt die Wiege zur anderen Plattform." CR>)
+        <COND (<0? ,MD-CAGE-PHASE>
+               <TELL "Eine Feder hebt den Fahrgriff aus der Kerbe. Ein eingestanzter Pfeil zeigt entlang seines Schlitzes." CR>)
+              (T <TELL "Während die Kabine fährt, sitzt der Fahrgriff bündig im Schlitz." CR>)>)
+       (<VERB? PUSH>
+        <TELL "Auf dieser Seite endet der Schlitz. Auf der anderen ist er blank gerieben." CR>)
        (<VERB? PULL MOVE USE>
         <COND (<0? ,MD-CAGE-PHASE>
-               <TELL "Salma hebt ihren Stiefel vom Brett. »Los. Finger drin, bitte.«" CR>
+               <TELL "Salma hebt ihren Stiefel von der Diele. »Los geht’s. Finger drinlassen.«" CR>
                <MD-HOIST-START ,MD-CAGE-LOW>)
-              (T <TELL "Der Griff wird gehalten, bis die Hebevorrichtung andockt." CR>)>)>>
-
+              (T <TELL "Der Fahrgriff bleibt im Schlitz, bis die Kabine die Schwelle erreicht." CR>)>)>>
 <ROUTINE MD-CAGE-KEEPER-F ()
- <COND (<AND <EQUAL? ,PRSI ,MD-CAGE-KEEPER> <VERB? PUT PUT-ON>>
+ <COND (<AND <EQUAL? ,PRSI ,MD-CAGE-KEEPER> <VERB? PUT PUT-ON USE>>
         <COND (<NOT <EQUAL? ,PRSO ,MD-CAGE-PIN>>
-               <TELL "Die beiden Löcher brauchen einen Stift, nicht etwas, das darauf balanciert." CR>)
+               <TELL "Nur ein Stift passt durch beide Ösen." CR>)
+              (<IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>
+               <TELL "Der Haltestift steckt bereits in beiden Ösen." CR>)
               (<NOT <0? ,MD-CAGE-PHASE>>
-               <TELL "Messing schlägt gegen Messing. Warte, bis der Kipphebel stillsteht, bevor du den Stift einsetzt." CR>)
+               <TELL "Die Messingösen klackern gegeneinander. Solange die Kabine fährt, fluchten sie nicht." CR>)
               (<NOT <HELD? ,PRSO>>
-               <TELL "Du musst den Stift zuerst in der Hand halten." CR>)
+               <TELL "Du hast den Haltestift nicht in der Hand." CR>)
               (T <MOVE ,PRSO ,PRSI>
-                 <TELL "Der Stift geht durch beide Löcher. Die Sicherung schließt sich über das Ende der Werkzeugschale." CR>)>)
+                 <TELL "Der Stift gleitet durch beide Ösen. Die Sicherung hält die Werkzeugschale zu." CR>)>)
        (<AND <EQUAL? ,PRSO ,MD-CAGE-KEEPER> <VERB? EXAMINE SEARCH>>
         <COND (<IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>
-               <TELL "Du kannst durch beide Messinglöcher Stahl sehen. Die Sicherung hält den Inhalt der Werkzeugschale." CR>)
-              (T <TELL "VOR DER BEWEGUNG SICHERN ist in die Messingsicherung gestempelt. Zwei leere Löcher richten sich über der Schale aus. Ohne einen Stift hält nichts die Sicherung davon ab, sich in der Kurve zu öffnen." CR>)>)>>
-
+               <TELL "Durch beide Ösen läuft der Stift. Die Sicherung hält den Inhalt der Werkzeugschale fest." CR>)
+              (T <TELL "Im Messing steht VOR DER FAHRT SICHERN. Über der Schale liegen zwei leere Ösen übereinander. In der Kurve kann die Sicherung aufschwingen." CR>)>)>>
 <ROUTINE MD-TOOL-CUP-F ()
  <COND (<AND <EQUAL? ,PRSO ,MD-TOOL-CUP> <VERB? EXAMINE SEARCH>>
         <COND (<IN? ,MD-CHALK-TUBE ,MD-TOOL-CUP>
-               <TELL "Das Kreiderohr liegt mit der flachen Seite nach außen in der Schale, rollbereit, wenn die Sicherung es nicht hält." CR>)
-              (T <TELL "Am Rand ist eine Kreideline, wo das Rohr früher lag." CR>)>)>>
-
+               <TELL "Das Kreiderohr liegt mit der flachen Seite nach außen in der Schale. Eine bewegliche Sicherung liegt quer vor der Öffnung." CR>)
+              (T <TELL "Eine Kreidespur markiert die Stelle, an der das Rohr lag." CR>)>)>>
 <ROUTINE MD-HOIST-NET-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <COND (<IN? ,MD-CHALK-TUBE ,MD-HOIST-NET>
                <TELL "Das Kreiderohr hängt im Sicherheitsnetz fest." CR>
                <THIS-IS-IT ,MD-CHALK-TUBE>)
-              (T <TELL "Das Sicherheitsnetz hängt lose am Balken." CR>)>
+              (T <TELL "Das Sicherheitsnetz hängt lose." CR>)>
         <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<AND <EQUAL? ,PRSO ,MD-HOIST-NET> <VERB? EXAMINE SEARCH LOOK-INSIDE>>
         <COND (<IN? ,MD-CHALK-TUBE ,MD-HOIST-NET>
-               <TELL "In der unteren Ecke des Sicherheitsnetzes ist das Kreiderohr an seinem Deckel verheddert. Du kannst es vom Balken aus erreichen." CR>)
+               <TELL "In der unteren Ecke des Sicherheitsnetzes hat sich der Deckel des Kreiderohrs verfangen. Von der Kabine aus ist das Rohr in Reichweite." CR>)
               (T <TELL "Der Wind hebt das Netz. In seiner untersten Ecke bildet ein Knoten eine kleine Schale. Jetzt ist nichts darin." CR>)>)
        (<AND <EQUAL? ,PRSO ,MD-HOIST-NET> <VERB? TAKE MOVE>>
         <TELL "Wenn du das Netz löst, fällt das nächste, was es auffängt, direkt in den Fluss." CR>)>>
@@ -929,10 +1090,9 @@
 
 <ROUTINE MD-BELL-MOULD-F ()
  <COND (<VERB? EXAMINE TOUCH>
-        <TELL "Edda hat beide Schraubstockbacken mit blassem Filz ausgekleidet. Die kleine Glocke könnte auf dieselbe Weise ausgekleidet werden. Nur ein Halbmond würde unter ihren Rand passen." CR>)
+        <TELL "In die Form ist ein kleiner Kreis geschnitten. Wo am Schraubstock Metall auf Metall trifft, hat Edda hellen Filz eingelegt." CR>)
        (<VERB? OPEN PULL>
-        <TELL "Die Schraube macht eine Vierteldrehung und stoppt an ihrem Stift. Sie schließt sich so leise wie zuvor." CR>)>>
-
+        <TELL "Die Schraube dreht sich ein Viertel weiter und stößt an den Stift. Der Schraubstock schließt wieder fast geräuschlos." CR>)>>
 <ROUTINE MD-FELT-CUTTER-F ()
  <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE>
         <TELL "Jemand hat einen Halbmond gegen die Faser geschnitten. Er passt unter eine abgerundete Kante und lässt die Mitte frei, um sich zu bewegen." CR>)
@@ -956,23 +1116,25 @@
               (T <TELL "Auf dieser Seite des Vorhangs kannst du gerade noch das Knarren des Abflusses ausmachen. Das Geräusch folgt dir nicht." CR>)>)>>
 
 <ROUTINE MD-REHEARSAL-HOOK-F ()
- <COND (<AND <EQUAL? ,PRSI ,MD-REHEARSAL-HOOK> <VERB? PUT PUT-ON>>
+ <COND (<AND <EQUAL? ,PRSI ,MD-REHEARSAL-HOOK> <VERB? PUT PUT-ON USE>>
         <COND (<EQUAL? ,PRSO ,MD-PRACTICE-BELL> <MD-HANG-PRACTICE-BELL>)
-              (T <TELL "Dieser Haken nimmt eine Glocke an ihrem Griff. Alles andere würde dort landen, wo Füße hin sollen." CR>)>)
+              (T <TELL "Der Haken trägt die Glocke am Griff. Alles andere würde auf den Weg fallen." CR>)>)
        (<VERB? EXAMINE SEARCH>
         <COND (<IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
-               <TELL "Die Übungsglocke hängt gerade noch in Minas Reichweite. Der Haken lässt Platz für ihre Knöchel." CR>)
-              (T <TELL "Der leere Haken ist niedrig genug für Minas Hand, ohne sich zu strecken. Es ist Platz, eine Glocke an ihrem Griff auf- und abzuhängen." CR>)>)>>
-
+               <TELL "Die Übungsglocke hängt so tief, dass Mina sie erreicht." CR>)
+              (T <TELL "Der Haken ist leer. Mina erreicht ihn, ohne sich auf die Zehen zu stellen." CR>)>)>>
 <ROUTINE MD-HANG-PRACTICE-BELL ()
- <COND (<NOT <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
-        <TELL "Mina hört, wie der blanke Rand gegen den Haken klickt. »Nicht so. Kannst du ihn am Rand leise machen?« Du behältst die Glocke." CR>)
+ <COND (<IN? ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
+        <TELL "Die Glocke hängt schon in Minas Reichweite." CR>)
+       (<NOT <HELD? ,MD-PRACTICE-BELL>>
+        <TELL "Mina hält beide Hände für die Glocke hin." CR>)
+       (<NOT <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
+        <TELL "Mina zuckt zusammen, als der blanke Rand gegen den Haken klickt. Du behältst die Glocke." CR>)
        (<NOT ,MD-PRACTICE-HEARD>
-        <TELL "Mina wölbt eine Hand unter die Glocke, nimmt sie aber nicht. »Läute sie zuerst am Vorhang. Ich möchte wissen, ob ich meine Füße noch hören kann.«" CR>)
+        <TELL "Mina hält eine Hand darunter, ohne sie zu nehmen. »Hier klingen meine Schritte anders. Ich will sie nach dem Glockenton hören.«" CR>)
        (T <MOVE ,MD-PRACTICE-BELL ,MD-REHEARSAL-HOOK>
-          <TELL "Mina nimmt sie mit beiden Händen und hängt sie dorthin, wo sie sie erreichen kann. Sie tippt auf den Haken, nur um zu prüfen, ob sie ihn auch ohne Licht finden wird." CR>)>
+          <TELL "Mina nimmt die Glocke mit beiden Händen und hängt sie in Reichweite auf. Sie tippt an den Haken, damit sie ihn auch ohne Licht findet." CR>)>
  <RTRUE>>
-
 <ROUTINE MD-RAIL-CORD-F ()
  <COND (<VERB? EXAMINE TOUCH RUB>
         <TELL "Der Knoten hält eine Schlaufe frei, gerade groß genug für zwei nasse Finger. Er markiert die Seite des Geländers, wo noch Steine unter den Füßen sind." CR>)
@@ -986,23 +1148,29 @@
         <TELL "Das Innere des Schlitzes ist von Leuten in Eile glattgeschliffen worden." CR>)>>
 
 <ROUTINE MD-SIGNAL-ARM-F ()
- <COND (<AND <EQUAL? ,PRSI ,MD-SIGNAL-ARM> <VERB? PUT PUT-ON>>
+ <COND (<AND <EQUAL? ,PRSI ,MD-SIGNAL-ARM> <VERB? PUT PUT-ON USE>>
         <COND (<NOT <EQUAL? ,PRSO ,MD-RIVER-PENNANT>>
-               <TELL "Nur eine Wimpel wird den Wind auf der fernen Seite des Pfeilersteins auffangen." CR>)
+               <TELL "Das klemmt schon am Rand. Der Schlitz hält gerade eine Schlaufe." CR>)
+              (<IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM>
+               <TELL "Der Wimpel weht bereits über dem Pfeilerstein." CR>)
+              (<NOT <HELD? ,PRSO>>
+               <TELL "Du hast den Wimpel nicht in der Hand. Der Schlitz bleibt leer." CR>)
               (T <MOVE ,PRSO ,PRSI>
-                 <TELL "Die nasse Schlaufe liegt eng am Ausleger. Der Wind zieht das weiße Tuch über den Pfeilerstein, so dass jemand jenseits des Tors es sehen kann." CR>
+                 <TELL "Die nasse Schlaufe liegt dicht am Ausleger an. Der Wind zieht das weiße Tuch über den Pfeilerstein, wo man es jenseits des Tors sehen kann." CR>
                  <MD-ARM-LOW-WALK> <RTRUE>)>)
        (<VERB? EXAMINE SEARCH LOOK-INSIDE>
         <COND (<IN? ,MD-RIVER-PENNANT ,MD-SIGNAL-ARM>
-               <TELL "Das weiße Tuch ist das einzige helle Ding jenseits des Pfeilersteins. Seine blaue Reparatur ist zu klein, als dass jemand jenseits des Bogens sie sehen könnte." CR>)
-              (T <TELL "Auf dem alten Signalausleger ist kein Tuch. Ein Schlitz an der Spitze würde eine Schlaufe in der richtigen Höhe halten, um vom Wendbogen aus gesehen zu werden." CR>)>)>>
-
+               <TELL "Das weiße Tuch leuchtet über dem Pfeilerstein. Der blaue Flicken ist aus dieser Entfernung kaum zu sehen." CR>)
+              (T <TELL "Der leere Ausleger reicht über den Pfeilerstein. An der Spitze ist ein Schlitz blank gerieben, wo früher eine Schlaufe saß." CR>)>)
+       (<VERB? PUSH PULL TURN>
+        <TELL "Der Ausleger ist im Stein verankert. Nur seine Spitze ragt aus dem Schatten des Bogens." CR>)>>
 <ROUTINE MD-TURN-GATE-F ()
- <COND (<VERB? EXAMINE OPEN PULL PUSH>
+ <COND (<VERB? EXAMINE OPEN PULL PUSH CROSS THROUGH>
         <COND (,MD-LOW-WALK-OPEN
-               <TELL "Nabil hat das offene Tor an der Wand festgebunden. Es lässt genug Platz, eine Person zu wenden, die seitlich hindurchwill." CR>)
-              (T <TELL "Das Tor bleibt verriegelt, bis der Wächter bestätigen kann, dass die niedrige Stufe frei ist. Der Signalausleger ist dort, wo er es von dieser Seite sehen kann." CR>)>)>>
-
+               <TELL "Nabil hat das offene Tor an der Wand festgebunden. Dahinter liegt die niedrige Stufe für die Ankommenden. Der Gezeitengang hat im Süden einen eigenen Durchgang." CR>)
+              (<VERB? EXAMINE>
+               <TELL "Auf Nabils Seite sichert ein Riegel das Tor vor der überspülten Stufe. Der Ausleger ragt für ihn sichtbar über den Pfeilerstein." CR>)
+              (T <TELL "Das Tor ruckt gegen den Riegel. Dahinter schwappt Flusswasser über die Stufe." CR>)>)>>
 <ROUTINE MD-MASONS-STONE-F ()
  <COND (<VERB? EXAMINE SEARCH>
         <TELL "Das Zeichen ist ein Daumenabdruck, bis hinunter zu seinen Rillen. Darunter gehört eine zweite Reihe abgenutzter Stellen zu Menschen, die kleiner sind als der Maurer." CR>)
@@ -1019,113 +1187,121 @@
 
 <ROUTINE MD-HANDOVER-SLATE-F ()
  <COND (<VERB? EXAMINE READ>
-        <TELL "Unter den ausradierten Namen hat jemand geschrieben: BETT STOPPT AUF DER LUKE UM ES TROCKEN ZU HALTEN. FUSSBREMSE LOESEN UM ES ZU BEWEGEN. HANDRAD NACH GEBRAUCH ZURUECKLEGEN." CR>)
+        <TELL "Unter der Passagierliste steht: TRAGE DECKT LUKE AB. HANDRAD BLEIBT TROCKEN. RETTUNGSMANNSCHAFT WARTET AN DER DIENSTTÜR." CR>)
        (<VERB? RUB TOUCH>
-        <TELL "Kreidestaub haftet dicker, wo jemand einen Namen in großen Buchstaben geschrieben hat." CR>)>>
-
+        <TELL "In den Vertiefungen der Tafel hängt Kreidestaub. Hier hat jemand einen Namen besonders groß geschrieben." CR>)>>
 <ROUTINE MD-SUPPLY-WELL-CONT ()
- ;"Zork invokes this on a direct object inside the hatch."
+ ;"Zork ruft dies für direkte Objekte in der Luke auf."
  <COND (<AND <IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
              <NOT <EQUAL? ,PRSO ,MD-RESCUE-COT>>>
         <COND (<VERB? EXAMINE>
-               <TELL "Zwischen den Schienen des Bettes kann man drei Speichen erkennen. Es ist kein Platz für eine Hand." CR>)
-              (T <TELL "Der belegte Eingang der Luke ist zu eng. Löse die Fußbremse und rolle das Bett frei. Danach erreichst du den Gegenstand." CR>)>
+               <TELL "Zwischen den Holmen der Trage siehst du drei Speichen. Deine Hand passt kaum dazwischen." CR>)
+              (T <TELL "Dein Handgelenk bleibt zwischen dem Holm der Trage und dem Rand der Luke hängen." CR>)>
         <RTRUE>)>>
-
 <ROUTINE MD-SUPPLY-WELL-F ()
  <COND (<AND <EQUAL? ,PRSI ,MD-SUPPLY-WELL> <VERB? PUT PUT-ON>>
         <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
-               <TELL "Das Bett bedeckt die Öffnung der Luke. Beweg es, bevor du etwas hineinlegst." CR>)
-              (<EQUAL? ,PRSO ,MD-ESCAPE-WHEEL>
+               <TELL "Die Trage deckt die Luke ab. Zwischen den Holmen ist kein Platz." CR>)
+              (<AND <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <HELD? ,PRSO>>
                <MOVE ,PRSO ,PRSI>
-               <TELL "Das Handrad setzt sich in seine drei alten Markierungen. Es wird hier sein, wenn jemand anderes es braucht." CR>)
-              (T <TELL "Das ist eine schmale Werkzeugaussparung, kein Platz für loses Gerät." CR>)>)
+               <TELL "Das Handrad liegt wieder in seinen drei Druckstellen. Wer es als Nächstes braucht, findet es hier." CR>)
+              (T <TELL "Das Fach hat nur Platz für das Handrad." CR>)>)
        (<VERB? OPEN CLOSE>
         <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
-               <TELL "Es gibt keinen Deckel zum Heben oder Senken. Das Bett ist das Einzige, was die Aussparung abdeckt." CR>)
-              (T <TELL "Die Aussparung hat keinen Deckel. Stell das Bett darüber, wenn du sie abdecken willst." CR>)>)
+               <TELL "Die Trage deckt das Fach ab. Die Luke hat keinen Deckel." CR>)
+              (T <TELL "Vom Bogen tropft es in das offene Fach. Die Luke hat keinen Deckel." CR>)>)
        (<VERB? EXAMINE LOOK-INSIDE SEARCH>
         <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
-                      <TELL "Das Bett liegt quer über der Luke. Die hintere Kante zeigt eine rote Eisenspeiche, aber man kann sie von oben nicht erreichen." CR>)
-                     (T <TELL "Das Bett bedeckt die Luke. An der hinteren Kante kann man das leere Regal sehen, wo das Handrad gewesen war." CR>)>)
+                      <TELL "Die Trage steht quer über der Luke. Am hinteren Rand siehst du eine rote Speiche, an die du nicht herankommst." CR>)
+                     (T <TELL "Die Trage deckt die Luke ab. Am Rand siehst du das leere Fach, in dem das Handrad lag." CR>)>)
               (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
-               <TELL "Die offene Luke ist flacher als sie aussieht. Ein rotes Handrad liegt darin." CR>)
-              (T <TELL "Die Aussparung ist leer. Ihre drei Dellen markieren die Stellen, wo das Rad früher ruhte." CR>)>)>>
-
+               <TELL "Die offene Luke ist flacher als gedacht. Ein rotes Handrad liegt darin." CR>)
+              (T <TELL "Das Fach ist leer. In den drei Dellen hat einmal das Handrad geruht." CR>)>)>>
 <ROUTINE MD-RESCUE-COT-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-BEG>
         <COND (<VERB? WALK>
-               <TELL "Steig vom Bett, bevor du in den nächsten Raum gehst." CR> <RTRUE>)>)
+               <TELL "Steig von der Trage, bevor du den Raum verlässt." CR> <RTRUE>)>)
        (.CONTEXT <RFALSE>)
        (<AND <EQUAL? ,PRSI ,MD-RESCUE-COT> <VERB? PUT PUT-ON>>
         <COND (<EQUAL? ,PRSO ,ADVENTURER>
-               <TELL "Du kannst direkt auf dem Bett stehen." CR>)
+               <TELL "Du kannst direkt auf der Trage stehen." CR>)
               (T <RFALSE>)>)
        (<VERB? OPEN CLOSE>
-        <TELL "Dieses Bett rollt, wie es ist. Eine Fußbremse hält die nächste Laufrolle an der Schiene." CR>)
+        <TELL "Die Trage passt gerade in die Rillen der Dielen. Die Fußbremse greift an einer der Rollen." CR>)
        (<VERB? EXAMINE>
         <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
-               <TELL "Die gefaltete Kante der Leinwand reicht über die scharfe Lippe der Luke. Eine Fußbremse hält die nächste der alten Eisenbahnrollen." CR>)
-              (T <TELL "Das Bett ist frei von der Luke. Die Räder reihen sich auf der trockenen Spur auf, die zurück zu ihr führt." CR>)>)
+               <TELL "Die gefaltete Plane reicht über den scharfen Rand der Luke. ">)
+              (T <TELL "Die Trage steht neben der Luke. Die Rollen liegen noch in ihren Rillen. ">)>
+        <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT>
+               <TELL "Die Fußbremse ist oben und gibt die Rolle frei." CR>)
+              (T <TELL "Der Klotz der Fußbremse drückt fest gegen eine der Eisenrollen." CR>)>)
        (<VERB? LOOK-UNDER LOOK-BEHIND>
         <COND (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
-                      <TELL "Von dieser Seite kann man eine rote Speiche durch den Rahmen sehen. Das Bett ist bündig mit der Luke und deine Hand passt nicht hinein." CR>)
-                     (T <TELL "Durch den Rahmen siehst du eine leere Ecke der Luke. Das Bett bedeckt den Rest davon." CR>)>)
-              (T <TELL "Der Raum unter der Leinwand ist völlig leer und unerwartet warm." CR>)>)
+                      <TELL "Durch den Rahmen siehst du eine rote Speiche. Die Trage sitzt so dicht auf der Luke, dass deine Hand nicht dazwischenpasst." CR>)
+                     (T <TELL "Durch den Rahmen siehst du eine leere Ecke der Luke. Den Rest deckt die Trage ab." CR>)>)
+              (T <TELL "Unter der Plane ist es leer und erstaunlich warm." CR>)>)
        (<AND <EQUAL? ,PRSO ,MD-RESCUE-COT> <VERB? MD-MOUNT BOARD CLIMB-ON>>
         <COND (<IN? ,WINNER ,MD-RESCUE-COT>
-               <TELL "Du bist bereits auf dem Bett." CR>)
+               <TELL "Du stehst schon auf der Trage." CR>)
               (T <MOVE ,WINNER ,MD-RESCUE-COT>
-                 <TELL "Du stellst einen Fuß auf die Schiene und steigst auf. Die Leinwand hört langsam auf zu zittern." CR>)>)
+                 <TELL "Du setzt einen Fuß auf den Holm und steigst auf. Die Plane hört langsam auf zu zittern." CR>)>)
        (<AND <EQUAL? ,PRSO ,MD-RESCUE-COT> <VERB? EXIT DISEMBARK>>
         <COND (<IN? ,WINNER ,MD-RESCUE-COT>
-               <MOVE ,WINNER ,HERE> <TELL "Du steigst auf die trockenen Planken." CR>)
-              (T <TELL "Beide Füße sind bereits auf den Planken." CR>)>)
+               <MOVE ,WINNER ,HERE> <TELL "Du steigst auf die trockenen Dielen." CR>)
+              (T <TELL "Beide Füße stehen schon auf den Dielen." CR>)>)
        (<VERB? CROSS>
         <COND (<IN? ,WINNER ,MD-RESCUE-COT>
-               <TELL "Du machst zwei vorsichtige Schritte und die Leinwand gibt kaum nach. Du bist noch auf dem Bett." CR>)
-              (T <TELL "Du steigst über die niedrige Seite des Bettes und zurück auf die Planken, ohne es zu stören." CR>)>)
-       (<AND <EQUAL? ,PRSO ,MD-RESCUE-COT> <VERB? PUSH MOVE>>
+               <TELL "Du machst zwei vorsichtige Schritte. Die Plane gibt kaum nach. Du stehst noch auf der Trage." CR>)
+              (T <TELL "Du steigst über den niedrigen Holm auf die Dielen, ohne die Trage zu verschieben." CR>)>)
+       (<AND <EQUAL? ,PRSO ,MD-RESCUE-COT> <VERB? PUSH PULL MOVE>>
         <COND (<IN? ,WINNER ,MD-RESCUE-COT>
-               <TELL "Du kannst das Bett nicht bewegen, während du darauf stehst. Steig zuerst ab." CR>)
+               <TELL "Die Trage lässt sich nicht verschieben, solange du darauf stehst." CR>)
               (<NOT <FSET? ,MD-COT-BRAKE ,OPENBIT>>
-               <TELL "Das nächste Rad versucht sich zu drehen und die Fußbremse stoppt es." CR>)
+               <TELL "Die Rolle dreht sich ein Stück und stößt gegen die Fußbremse." CR>)
               (<IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                <MOVE ,MD-RESCUE-COT ,HERE>
-               <FSET ,MD-ESCAPE-WHEEL ,TAKEBIT>
-               <FCLEAR ,MD-ESCAPE-WHEEL ,NDESCBIT>
-               <TELL "Die Rollen folgen ihren Rillen und die alte Luke ist frei." CR>)
+               <TELL "Die Rollen laufen in ihren Rillen. Die Luke ist frei.">
+               <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
+                      <FSET ,MD-ESCAPE-WHEEL ,TAKEBIT>
+                      <FCLEAR ,MD-ESCAPE-WHEEL ,NDESCBIT>
+                      <TELL " Ein rotes Handrad liegt in der Vertiefung.">)>
+               <CRLF> <RTRUE>)
               (T <MOVE ,MD-RESCUE-COT ,MD-SUPPLY-WELL>
                  <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
                         <FCLEAR ,MD-ESCAPE-WHEEL ,TAKEBIT>
                         <FSET ,MD-ESCAPE-WHEEL ,NDESCBIT>)>
-                 <TELL "Das Bett schiebt sich an seinen alten Platz über der Luke, wo die Leinwand das Wasser abhält." CR>)>)
+                 <TELL "Die Trage rollt zurück über die Luke. Die Plane hält das Wasser ab." CR>)>)
        (<VERB? TAKE>
-        <TELL "Es ist ein Rollbett, nichts, das man unter den Arm nimmt. Löse die Bremse, wenn du es bewegen willst." CR>)>>
-
+        <TELL "Die Trage ist zu sperrig zum Tragen. Ihre Räder laufen in Rillen in den Dielen." CR>)>>
 <ROUTINE MD-COT-BRAKE-F ()
  <COND (<VERB? EXAMINE>
-        <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT> <TELL "Das Pedal ist oben. Das Rad ist frei." CR>)
-              (T <TELL "Das Pedal ist unten. Wenn du es hochziehst, kann das Bett rollen." CR>)>)
-       (<VERB? PUSH>
+        <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT> <TELL "Das Pedal ist oben. Die Rolle kann sich drehen." CR>)
+              (T <TELL "Das Pedal ist unten. Sein Bremsklotz drückt gegen die Eisenrolle." CR>)>)
+       (<VERB? PUSH LOCK>
         <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT>
                <FCLEAR ,MD-COT-BRAKE ,OPENBIT>
-               <TELL "Das Pedal klickt auf das Rad." CR>)
-              (T <TELL "Das Pedal ist bereits unten; das Rad kann sich nicht drehen." CR>)>)
-       (<VERB? PULL MOVE RAISE USE>
+               <TELL "Das Pedal rastet ein. Der Klotz drückt auf die Rolle." CR>)
+              (T <TELL "Das Pedal ist schon unten. Die Rolle sitzt fest." CR>)>)
+       (<VERB? PULL MOVE RAISE USE UNTIE>
         <COND (<FSET? ,MD-COT-BRAKE ,OPENBIT>
-               <TELL "Das Pedal ist bereits oben. Das Bett kann rollen." CR>)
+               <TELL "Das Pedal ist schon oben. Die Trage kann rollen." CR>)
               (T <FSET ,MD-COT-BRAKE ,OPENBIT>
-                 <TELL "Das Pedal kommt mit einem harten Klick hoch. Das Bett ist bereit zu rollen." CR>)>)>>
-
+                 <TELL "Das Pedal rastet oben ein. Der Klotz gibt die Rolle frei." CR>)>)>>
 <ROUTINE MD-ESCAPE-WHEEL-F ()
- <COND (<AND <VERB? TAKE> <IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM>>
-        <TELL "Der Kreis hat gerade genug Platz für einen Finger zwischen den Speichen. Es gibt keinen Entriegelungsknopf, nur ein quadratisches Loch, das genau dem Schaft neben der trockenen Tür entspricht." CR>)
+ <COND (<NOT <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL>> <RFALSE>)
+       (<AND <VERB? TAKE> <IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>
+             <IN? ,MD-RESCUE-COT ,MD-SUPPLY-WELL>>
+        <TELL "Am Holm der Trage bleibt dein Handgelenk hängen, kurz bevor du das Rad erreichst." CR>)
+       (<VERB? TAKE>
+        <MD-TAKE-TOOL "Du hebst das rote Handrad an. Seine Vierkantaufnahme hat vier blanke Flächen.">)
+       (<AND <VERB? TURN MOVE> <IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM>>
+        <MD-TURN-ESCAPE-STEM>)
+       (<VERB? TURN MOVE>
+        <TELL "Das Rad dreht sich frei. In der Vierkantaufnahme steckt nichts." CR>)
        (<VERB? EXAMINE>
-        <TELL "Das Rad funktioniert nur am quadratischen Schaft neben der trockenen Tür." CR>)>>
-
+        <TELL "Ein rotes Handrad aus Eisen. Die vier Flächen in der Aufnahme sind blank gerieben." CR>)>>
 <ROUTINE MD-FOLDED-BLANKETS-F ()
  <COND (<VERB? EXAMINE SEARCH>
         <TELL "Einige Decken wurden zu kleinen Quadraten gefaltet, andere lang genug zum Teilen. Der Stapel wartet auf die Menschen, die die Treppe herunterkommen." CR>)
@@ -1181,82 +1357,86 @@
         <TELL "Die trockene Seite der Bank ist gerade warm genug, um dich zum Bleiben zu verleiten." CR>)>>
 
 <ROUTINE MD-DOOR-STEM-F ()
- <COND (<AND <EQUAL? ,PRSI ,MD-DOOR-STEM> <VERB? PUT PUT-ON>>
-        <COND (<EQUAL? ,PRSO ,MD-ESCAPE-WHEEL>
+ <COND (<AND <EQUAL? ,PRSI ,MD-DOOR-STEM> <VERB? PUT PUT-ON USE>>
+        <COND (<IN? ,PRSO ,MD-DOOR-STEM>
+               <TELL "Das Handrad sitzt bereits auf dem Vierkantdorn." CR>)
+              (<AND <EQUAL? ,PRSO ,MD-ESCAPE-WHEEL> <HELD? ,PRSO>>
                <MOVE ,PRSO ,PRSI>
-               <TELL "Das rote Handrad passt auf alle vier Seiten des quadratischen Schafts." CR>)
-              (T <TELL "Der quadratische Schaft braucht das separate Handrad, kein anderes Werkzeug." CR>)>)
+               <TELL "Das rote Handrad gleitet über die vier Flächen des Dorns." CR>)
+              (T <TELL "An den vier flachen Seiten des Vierkantdorns findet das keinen Halt." CR>)>)
        (<VERB? EXAMINE READ>
-        <TELL "." CR>)
+        <COND (<IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM>
+               <TELL "Das Handrad sitzt über den vier Flächen des Dorns. Die Speichen stehen frei vor der Tür." CR>)
+              (T <TELL "Rund um die vier flachen Seiten der Achse hat jemand die Tür blank gescheuert. Der Vierkantdorn liegt frei." CR>)>)
        (<VERB? TURN MOVE USE>
         <MD-TURN-ESCAPE-STEM>)>>
-
 <ROUTINE MD-TURN-ESCAPE-STEM ()
  <COND (,MD-UNDERBRIDGE-OPEN
-        <TELL "Die Stange ist bereits aufgeklinkt; sie kann nicht mehr zurück über den Türdurchgang fallen." CR>)
+        <TELL "Die Diensttür steht offen. Der Balken ist oben eingerastet." CR>)
        (<NOT <IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM>>
-        <TELL "Der blanke Schaft dreht sich nicht von Hand. Die quadratischen Flächen brauchen etwas zum Greifen." CR>)
+        <TELL "Der blanke Dorn lässt sich nicht von Hand drehen. Die vier Flächen bieten kaum Halt." CR>)
        (<NOT ,MD-RELAY>
-        <TELL "Du spürst, wie sich die Stange bewegt. Die Schmierkarte warnte, dass die Nottreppe zuerst frei sein muss; lass die Relaismannschaft die Freigabe geben." CR>)
+        <TELL "Der Balken bewegt sich bis zur Sicherung. Die Freigabeleuchte der Relaisstation ist dunkel." CR>)
        (T
         <SETG MD-UNDERBRIDGE-OPEN T>
         <SCORE-UPD 2>
         <FSET ,MD-UNDERBRIDGE-DOOR ,OPENBIT>
         <MOVE ,MD-YELLOW-BOY ,MD-HANDWHEEL-ARCH>
-        <TELL "Die Stange hebt sich schwer und nimmt dann ihr eigenes Gewicht. Ein Riegel klinkt sie an die Wand. Der trockene Weg zur Flussstreppe ist offen." CR>)>
+        <TELL "Der Balken hebt sich und rastet senkrecht ein. Von der Diensttreppe ruft die Mannschaft: »Jetzt können wir sie durchbringen!«" CR>)>
  <RTRUE>>
-
 <ROUTINE MD-UNDERBRIDGE-DOOR-F ()
- <COND (<VERB? EXAMINE LOOK-AT>
+ <COND (<VERB? EXAMINE LOOK-AT THROUGH CROSS>
         <COND (,MD-UNDERBRIDGE-OPEN
-               <TELL "Die Stange ist aufrecht eingeklinkt, damit sie nicht fallen kann, während jemand eine Hand an der Tür hat." CR>)
+               <TELL "Der Balken ist oben eingerastet. Die Mannschaft hält die offene Tür für die Passagiere von der Diensttreppe frei." CR>)
               (<EQUAL? ,HERE ,MD-HANDWHEEL-ARCH>
-               <TELL "Die horizontale Stange wirkt wie ein Riegel. Sie wird sich heben, wenn du den quadratischen Schaft drehst, ohne deinen Griff zu verlieren." CR>)
-              (T <TELL "Die Stange ist auf der anderen Seite. Von hier aus kann man nur das glatte Brett erreichen." CR>)>)
+               <TELL "Der Sperrbalken liegt waagerecht in zwei Haltern. Ein kurzes Gestänge verbindet ihn mit dem Vierkantdorn." CR>)
+              (T <TELL "Der Balken ist auf der anderen Seite. Von hier erreichst du nur die glatte Türfläche." CR>)>)
        (<VERB? OPEN PULL MOVE>
-        <COND (,MD-UNDERBRIDGE-OPEN <TELL "Es ist offen und sicher an die Wand geklinkt." CR>)
-              (<EQUAL? ,HERE ,MD-HANDWHEEL-ARCH> <MD-TURN-ESCAPE-STEM>)
-              (T <TELL "Das Getriebe ist unter der Brücke. Von der Flussstreppe aus kann man es nicht erreichen." CR>)>)
+        <COND (,MD-UNDERBRIDGE-OPEN <TELL "Die Tür ist offen. Der Balken ist an der Wand eingerastet." CR>)
+              (<EQUAL? ,HERE ,MD-HANDWHEEL-ARCH>
+               <TELL "Die Tür gibt einen Spalt nach. Dann stößt der Balken an die Halter." CR>)
+              (T <TELL "Das Gestänge liegt unter der Brücke. Von der Diensttreppe aus kommst du nicht daran heran." CR>)>)
        (<VERB? CLOSE>
         <COND (,MD-UNDERBRIDGE-OPEN
-               <TELL "Lass den trockenen Weg offen; der Riegel ist zurückgesetzt, wo er nicht angestoßen werden kann." CR>)
-              (T <TELL "Die Tür wird bereits durch die Stange geschlossen gehalten." CR>)>)
+               <TELL "Der Balken bleibt oben eingerastet. Wer hindurchgeht, kann ihn mit der Schulter nicht herunterstoßen." CR>)
+              (T <TELL "Der Sperrbalken hält die Tür bereits zu." CR>)>)
        (<VERB? KNOCK>
         <COND (,MD-UNDERBRIDGE-OPEN
-               <TELL "Es klingt nur von der Seite, auf der sich deine Hand befindet. Mit dem offenen Weg könntest du einfach hindurchrufen." CR>)
-              (T <TELL "Der dicke Riegel sendet seinen eigenen tieferen Klopfton zurück." CR>)>)>>
-
+               <TELL "Jemand auf der Diensttreppe antwortet mit zwei Schlägen." CR>)
+              (T <TELL "Der dicke Balken wirft ein dumpfes Klopfen zurück." CR>)>)>>
 <ROUTINE MSG-TRAM-EXAMINE-RESCUED ()
  <TELL "Der leere Wagen knarrt an seinem Kabel. Niemand ist jetzt drinnen." CR>>
 
 <ROUTINE MSG-TRAM-EXAMINE ()
- <TELL "Der vordere Wagen hängt mit der Nase nach unten; sein Gewicht liegt auf dem Oberkabel. Gesichter drücken sich ans obere Ende. ">
+ <TELL "Der Wagen hängt schräg am Kabel. Neben der Tür ragt eine Haltestange hervor. ">
  <COND (<MD-STRAP-TAUT?> <TELL "Der Gurt verhindert, dass die Straßenbahn schwingt.">)
-       (T <TELL "Mit jedem Schwung spannt sich das Oberkabel weiter.">)>
+       (T <TELL "Das Kabel spannt sich bei jedem Schwung weiter.">)>
  <CRLF>>
 
 <ROUTINE MSG-TRAM-LISTEN-RESCUED ()
- <TELL "Nur das Kabel, knarrend." CR>>
+ <TELL "Nur das Kabel knarrt." CR>>
 
 <ROUTINE MSG-TRAM-LISTEN ()
- <TELL "Through the rain you hear a child crying and someone counting loudly to stay calm." CR>>
+ <TELL "Ein Kind weint. Jemand zählt laut die Sekunden zwischen den Böen." CR>>
 
 <ROUTINE MSG-TRAM-PUSH ()
- <COND (,RESCUED <TELL "Der Wagen verschiebt sich gerade genug, um das Kabel wieder straff zu ziehen. Lassen Sie ihn für die Reparaturbelegschaft." CR>)
-       (T <TELL "Schieben Sie ihn, und er fällt. Die Fahrgäste brauchen, dass er gehalten wird, nicht geschoben." CR>)>>
+ <COND (,RESCUED <TELL "Das Kabel spannt sich. Den leeren Wagen übernimmt der Reparaturtrupp." CR>)
+       (T <TELL "Beim kleinsten Stoß schwingt der Wagen weiter hinaus. Er braucht Halt von der Brücke aus." CR>)>>
 
 <ROUTINE MSG-TRAM-ATTACK ()
- <COND (,RESCUED <TELL "Niemand ist jetzt an Bord, aber es gibt noch immer Menschen unter der Brücke. Lassen Sie den Wagen hängen." CR>)
+ <COND (,RESCUED <TELL "Unter dem leeren Wagen stehen noch Menschen am Ufer." CR>)
        (T <TELL "Darin sind Menschen." CR>)>>
 
 <ROUTINE MSG-TRAM-TRY-RESCUE ()
- <TELL "Der ganze Wagen würde einen Ruck machen. RETTEN SIE DIE FAHRGÄSTE und reichen Sie sie der Mannschaft einzeln herunter." CR>>
+ <COND (<MD-STRAP-TAUT?> <TELL "Der Wagen steht still. Die Fahrgäste warten auf deine Hilfe beim Aussteigen." CR>)
+       (T <TELL "Mit jedem Fahrgast, der aussteigt, würde der Wagen ausschlagen. Neben dem Geländer liegt ein Gurt." CR>)>>
 
 <ROUTINE MSG-TRAM-RESCUE-RESCUED ()
  <TELL "Alle sind bereits in Sicherheit." CR>>
 
 <ROUTINE MSG-RAILS-EXAMINE ()
- <TELL "Die Stahlschienen sind nach außen gebogen, wo der Wagen hindurchging. Jenseits der Lücke gibt es nur Regen und den Fluss." CR>>
+ <COND (<MD-STRAP-TAUT?> <TELL "Das Geländer hält der Last stand. Der Gurt ist straff." CR>)
+       (T <TELL "Die Schienen sind verbogen. Das Geländer daneben sitzt fest im Beton. Seine Streben sind so dick wie die Haltestange am Wagen." CR>)>>
 
 <ROUTINE MSG-RAILS-CLIMB-ON ()
  <TELL "Sie lehnen sich über die Lücke. Es ist ein weiter Weg hinunter zum Fluss." CR>>
@@ -1297,19 +1477,22 @@
 
 <ROUTINE MSG-CONSOLE-EXAMINE ()
  <COND (,MD-CLEAR
-        <TELL "Die Klinik- und Marktanzeigen leuchten beide grün. Der Verteiler hat sich gemeldet. Der manuelle Bypasshebel summt.">)
+        <TELL "Klinik und Markt leuchten grün. Die Stadt hat wieder Strom." CR>)
+       (,MD-ROOFS <TELL "Klinik und Markt leuchten grün. Oben an der Höhenstation wartet die Umschaltung." CR>)
+       (,MD-CLINIC-REPORT <TELL "Die Klinik leuchtet grün. Vom Markt fehlt noch die Entwarnung." CR>)
+       (,MD-MARKET-REPORT <TELL "Der Markt leuchtet grün. Aus der Klinik fehlt noch die Entwarnung." CR>)
        (,MD-RELAY
-        <TELL "Der manuelle Bypasshebel ist aktiv. Die Klinik- und Marktanzeigen zeigen noch Rot.">)
-       (T <TELL "Die Bereitschaftslampe leuchtet über einem einzigen manuellen Bypasshebel. Die Bezirksanzeigen sind dunkel.">)>>
+        <TELL "Der Hebel ist eingerastet. Zwei rote Felder zeigen Klinik und Markt." CR>)
+       (T <TELL "Über dem langen Hebel brennt die Bereitschaftslampe." CR>)>>
 
 <ROUTINE MSG-CONSOLE-EXAMINE-NOT-DISABLED ()
- <TELL " Die Wachdrohne schwebt genau dort, wo du stehen musst. Ihr Auge dreht sich jedes Mal, wenn sich die Prüflampe bewegt.">>
+ <TELL "Die Wachdrohne schwebt vor dem Hebel. Ihr Auge folgt dem Licht der Prüflampe.">>
 
 <ROUTINE MSG-CONSOLE-RUB ()
  <TELL "Es ist warm und zittert unter der Last, die es nicht tragen sollte." CR>>
 
 <ROUTINE MSG-CONSOLE-TAKE ()
- <TELL "Es ist in den Beton geschraubt." CR>>
+ <TELL "Der Hebel ist im Beton verankert. Sein Griff hat Spiel." CR>>
 
 <ROUTINE MSG-CONSOLE-ATTACK ()
  <TELL "Zerstöre die Konsole und die Stadt bleibt wochenlang dunkel. Der Hebel wird es tun." CR>>
@@ -1318,13 +1501,14 @@
  <TELL "Das Kit hängt offen und leer." CR>>
 
 <ROUTINE MSG-KIT-EXAMINE ()
- <TELL "Ein roter Notfallkoffer, an der Wand befestigt. Er wirkt einmal." CR>>
+ <TELL "Im roten Notfallkoffer an der Wand liegt ein einziges Schmerzpflaster." CR>>
 
 <ROUTINE MSG-KIT-OPEN ()
- <TELL "Durch die durchsichtige Klappe siehst du eine einzelne Dosis. Du kannst es inspizieren, ohne das Siegel zu brechen." CR>>
+ <TELL "Durch die Klappe siehst du ein Schmerzpflaster. Das Siegel ist noch unversehrt." CR>>
 
 <ROUTINE MSG-KIT-TAKE ()
- <TELL "Es ist an der Wand befestigt. Benutze es dort, wo es hängt." CR>>
+ <COND (,BOOSTED <MSG-KIT-EXAMINE-BOOSTED>)
+       (T <TELL "Der Koffer ist festgeschraubt. Das Pflaster klebt schon an der Lasche. Du kannst es gleich hier benutzen." CR>)>>
 
 <ROUTINE MSG-KIT-ATTACK ()
  <TELL "Du könntest brauchen, was darin ist." CR>>
@@ -1393,7 +1577,10 @@
  <TELL "Es ist beschädigt und lässt sich nicht schließen." CR>>
 
 <ROUTINE MSG-STATION-DOOR-OPEN ()
- <TELL "Es ist bereits offen und wird so bleiben." CR>>
+ <COND (<AND <EQUAL? ,HERE ,BRIDGE> <NOT ,RESCUED>>
+        <COND (<MD-STRAP-TAUT?> <TELL "Die Wagentür steht offen. Der Junge hält dir die Hand hin." CR>)
+              (T <TELL "Die Wagentür steht offen, schwingt aber immer wieder am Netz vorbei." CR>)>)
+       (T <TELL "Die Stationstür steht schon offen." CR>)>>
 
 <ROUTINE MSG-STATION-DOOR-KNOCK ()
  <TELL "Niemand drinnen wird antworten." CR>>

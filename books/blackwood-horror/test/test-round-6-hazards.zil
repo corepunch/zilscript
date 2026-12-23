@@ -11,7 +11,7 @@
     <MOVE ,STRANGE-SERUM ,MEDICAL-BAG>
     <MOVE ,SYRINGE ,WINNER>
     <FCLEAR ,MEDICAL-BAG ,OPENBIT>
-    <ASSERT-TEXT "But something still binds it" <CO-RESUME ,CO "say hello">>
+    <ASSERT-TEXT "The serum from the morgue had that number on its label." <CO-RESUME ,CO "say hello">>
     <ASSERT "Serum sealed in the bag cannot finish the story" <NOT ,GAME-WON>>
     <ASSERT-TEXT "chamber is empty" <CO-RESUME ,CO "inject patient with syringe">>
     <ASSERT "Explicit injection also respects access to the serum" <NOT ,GAME-WON>>

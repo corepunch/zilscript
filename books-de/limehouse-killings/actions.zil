@@ -5,6 +5,7 @@
         <TELL "Eine Klappe an der Halterung gibt eine Kreidenotiz frei: Vom Ufer auf den kurzen Schlag antworten, nie auf den langen." CR> <RTRUE>)>>
 
 ;"Main manor and investigation."
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
 <SYNTAX TURN OBJECT = V-SPIN>
 
 ; === ACTION ROUTINES ===
@@ -126,7 +127,7 @@
                  (,LOCKED-BOX-OPENED
                   <TELL "Der Deckel ist entriegelt. Du kannst ihn anheben und hineinschauen." CR>)
                  (T
-                  <TELL "Ein Schlüsselloch gibt es nicht. Der Verschluss ist die Namensscheibe. Untersuche das Kästchen und stell die Scheibe auf einen Namen." CR>)>
+                  <TELL "Ein Schlüsselloch gibt es nicht. Die Namensscheibe rastet bei jedem der drei Namen kurz ein. Am Rand des Kästchens sind winzige Gravuren zu erkennen." CR>)>
            <RTRUE>)
           (<VERB? LOOK-INSIDE>
            <COND (<NOT <FSET? ,LOCKED-BOX ,OPENBIT>> <TELL "Das Kästchen ist geschlossen." CR>)
@@ -248,7 +249,7 @@
            <TELL "In der Lederrolle stecken feine Stahldietriche. Ihre dünnen Spitzen können einen festsitzenden Fensterriegel anheben. Für das tiefe Schloss am Arbeitszimmer taugen sie nicht." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Du nimmst " THE ,LOCKPICK-SET ,PERIOD>
+           <TELL "Du nimmst den Satz Dietriche." CR>
            <MOVE ,LOCKPICK-SET ,WINNER>
            <FSET ,LOCKPICK-SET ,TOUCHBIT>
            <RTRUE>)
@@ -274,7 +275,7 @@
            <TELL "Das Laternenglas ist sauber, der Behälter voll. Unten sind verschiedene Initialen eingeritzt. Die ältesten haben viele Hände beinahe glatt gerieben." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Du nimmst " THE ,LANTERN ,PERIOD>
+           <TELL "Du nimmst die Laterne." CR>
            <MOVE ,LANTERN ,WINNER>
            <FSET ,LANTERN ,TOUCHBIT>
            <FCLEAR ,LANTERN ,NDESCBIT>
@@ -296,9 +297,9 @@
            <RTRUE>)
           (<VERB? TAKE>
            <COND (<IN? ,KEYRING ,WINNER>
-                  <TELL "Du hast schon " THE ,KEYRING ,PERIOD>)
+                  <TELL "Du hast schon den Schlüsselbund." CR>)
                  (,HUDSON-KEY-GIVEN
-                  <TELL "Du nimmst " THE ,KEYRING ,PERIOD>
+                  <TELL "Du nimmst den Schlüsselbund." CR>
                   <MOVE ,KEYRING ,WINNER>
                   <FSET ,KEYRING ,TOUCHBIT>)
                  (T
@@ -315,10 +316,10 @@
 
 <ROUTINE TORN-PAGE-F ()
     <COND (<VERB? EXAMINE READ>
-           <TELL "Auf der Seite steht: „Drücke die markierten Bücher in der Reihenfolge des Regenbogens: Rot, Gelb, Grün, Blau. Erst dann öffnet sich der Weg.“" CR>
+           <TELL "Auf der Seite steht: „Die markierten Bücher rasten in der Reihenfolge des Regenbogens ein: Rot, Gelb, Grün, Blau. Nur dann öffnet sich der Gang.“" CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Du nimmst " THE ,TORN-PAGE ,PERIOD>
+           <TELL "Du nimmst die herausgerissene Seite." CR>
            <MOVE ,TORN-PAGE ,WINNER>
            <FSET ,TORN-PAGE ,TOUCHBIT>
            <FCLEAR ,TORN-PAGE ,NDESCBIT>
@@ -383,7 +384,7 @@
            <CRLF>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Du nimmst " THE ,FOOTPRINT-CAST ,PERIOD>
+           <TELL "Du nimmst den Gipsabdruck." CR>
            <MOVE ,FOOTPRINT-CAST ,WINNER>
            <FSET ,FOOTPRINT-CAST ,TOUCHBIT>
            <FCLEAR ,FOOTPRINT-CAST ,NDESCBIT>
@@ -408,7 +409,7 @@
            <TELL "Ein schmales M ist in das Wachs gedrückt. Auf der Rückseite steckt ein gerissener Faden. Das Siegel hielt ein kleines Paket zusammen." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Du nimmst " THE ,WAX-SEAL ,PERIOD>
+           <TELL "Du nimmst das Wachssiegel." CR>
            <MOVE ,WAX-SEAL ,WINNER>
            <FSET ,WAX-SEAL ,TOUCHBIT>
            <FCLEAR ,WAX-SEAL ,NDESCBIT>
@@ -430,7 +431,7 @@
                    <CHECK-CASE-PROGRESS>)>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Du nimmst " THE ,BANK-STATEMENT ,PERIOD>
+           <TELL "Du nimmst den Kontoauszug." CR>
            <MOVE ,BANK-STATEMENT ,WINNER>
            <FCLEAR ,BANK-STATEMENT ,NDESCBIT>
            <FSET ,BANK-STATEMENT ,TOUCHBIT>
@@ -538,7 +539,7 @@ examined or searched."
                  (<==? ,HERE ,STUDY>
                   <TELL "Die massive Eichentür ist zu. Auf deiner Seite sitzt ein schwerer Riegel. Beim Öffnen kannst du ihn zurückziehen." CR>)
                  (T
-                  <TELL "Die massive Eichentür ist verschlossen. Das Schlüsselloch liegt auf der Flurseite, der Riegel innen im Arbeitszimmer." CR>)>
+                  <TELL "Die massive Eichentür ist verschlossen. Das Schlüsselloch liegt auf der Flurseite, der Riegel innen im Arbeitszimmer. Gleich neben der Tür läuft der Glockendraht an der Wand entlang." CR>)>
            <RTRUE>)
           (<VERB? OPEN>
            <COND (<FSET? ,STUDY-DOOR ,OPENBIT>
@@ -985,7 +986,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
            <TELL "Auf dem Etikett steht „Digitalis“, daneben eine genaue Arzneidosierung und ein Totenschädel. Von der Menge hängt ab, ob der Fingerhut hilft oder das Herz zum Stillstand bringt." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Du nimmst " THE ,FOXGLOVE ,PERIOD>
+           <TELL "Du nimmst den Fingerhut." CR>
            <MOVE ,FOXGLOVE ,WINNER>
            <FSET ,FOXGLOVE ,TOUCHBIT>
            <FCLEAR ,FOXGLOVE ,NDESCBIT>
@@ -1002,7 +1003,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
            <TELL "Auf dem Etikett steht „sofort nach Verschlucken von Gift einnehmen“. Die gemahlene Holzkohle kann Schlimmeres verhüten. Bei der Suche nach dem Täter hilft sie dir wenig." CR>
            <RTRUE>)
           (<VERB? TAKE>
-           <TELL "Du nimmst " THE ,CHARCOAL ,PERIOD>
+           <TELL "Du nimmst die Holzkohle." CR>
            <MOVE ,CHARCOAL ,WINNER>
            <FSET ,CHARCOAL ,TOUCHBIT>
            <FCLEAR ,CHARCOAL ,NDESCBIT>
@@ -1310,7 +1311,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                   <COND (,HUDSON-KEY-GIVEN
 				  <TELL "„Der Schlüssel zum Arbeitszimmer hängt an dem Bund, den ich Ihnen gegeben habe, Sir.“" CR>)
 				 (T
-				  <TELL "„Sie brauchen den Schlüssel zum Arbeitszimmer, Sir.“ Er reicht dir " THE ,KEYRING ,PERIOD>
+				  <TELL "„Sie brauchen den Schlüssel zum Arbeitszimmer, Sir.“ Er reicht dir den Schlüsselbund." CR>
 				  <SETG HUDSON-KEY-GIVEN T>
 				  <MOVE ,KEYRING ,WINNER>
 				  <FSET ,KEYRING ,TOUCHBIT>)>
@@ -1352,7 +1353,7 @@ player has had the lid up, a closed trunk stays closed to a glance."
                          <SETG HUDSON-KEY-GIVEN T>
                          <MOVE ,KEYRING ,WINNER>
                          <FSET ,KEYRING ,TOUCHBIT>
-                         <TELL "„Den Schlüsselbund? Den werden Sie wohl brauchen, Sir.“ Er reicht dir " THE ,KEYRING ,PERIOD>)>
+                         <TELL "„Den Schlüsselbund? Den werden Sie wohl brauchen, Sir.“ Er reicht dir den Schlüsselbund." CR>)>
                   <RTRUE>)
                  (T
                   <TELL "„Darüber weiß ich nichts, Sir“, sagt Hudson." CR>
@@ -1413,6 +1414,8 @@ player has had the lid up, a closed trunk stays closed to a glance."
                           <SCORE-UPD 5>
                           <CHECK-CASE-PROGRESS>)>
                    <RTRUE>)
+                 (<EQUAL? ,PRSI ,TELEGRAM>
+                  <TELL "„Ja, das ist meine Handschrift.“ Lady Ashworth streicht die Falte glatt. „Er beschriftete alles, was nur für eine bestimmte Person gedacht war. Suchen Sie nach einem Namen.“" CR>)
                  (<EQUAL? ,PRSI ,CASE-TOPIC>
                   <TELL "„Nennen Sie es ruhig einen Fall, wenn Sie den Abstand brauchen“, sagt Lady Ashworth. „Für mich ist es der Mord an meinem Mann. Finden Sie heraus, wer diese verschlossene Tür passiert hat.“" CR>
                   <RTRUE>)
@@ -1450,7 +1453,9 @@ player has had the lid up, a closed trunk stays closed to a glance."
                   <TELL "„Davon weiß ich nichts“, sagt Lady Ashworth." CR>
                   <RTRUE>)>)
           (<VERB? SHOW GIVE>
-           <COND (<EQUAL? ,PRSO ,DEAD-LETTER>
+           <COND (<EQUAL? ,PRSO ,TELEGRAM>
+                  <TELL "„Ja, das ist meine Handschrift.“ Lady Ashworth streicht die Falte glatt. „Er beschriftete alles, was nur für eine bestimmte Person gedacht war. Suchen Sie nach einem Namen.“" CR>)
+                 (<EQUAL? ,PRSO ,DEAD-LETTER>
                   <COND (,LADY-CONFRONTED
                          <TELL "Lady Ashworth legt einen Finger auf die alte Falte. „Im ersten Entwurf stand auch etwas von der Laborrechnung. Ich erinnere mich an die Summe: fünfhundert Pfund.“" CR>)
                         (T
@@ -1496,6 +1501,8 @@ player has had the lid up, a closed trunk stays closed to a glance."
            <COND (<NOT ,PRSI>
                   <TELL "Moriarty schlägt den Folianten zu. „Meine Experimente? Oder wollen Sie nach Gift fragen?“ Das letzte Wort spricht er merklich schärfer aus." CR>
                   <RTRUE>)
+                 (<EQUAL? ,PRSI ,CASE-TOPIC>
+                  <TELL "„Ein verschlossener Raum beweist nur, dass jemand den Riegel vorgeschoben hat“, sagt Moriarty. „Vorausgesetzt, er war wirklich vorgeschoben.“" CR>)
                  (<EQUAL? ,PRSI ,EXPERIMENTS-TOPIC>
                   <TELL "Ich forsche an Heilpflanzen. Lord Ashworth hat einen Teil meiner Arbeit bezahlt." CR>
                   <RTRUE>)
@@ -1687,8 +1694,10 @@ player has had the lid up, a closed trunk stays closed to a glance."
     <COND (<FSET? ,PRSO ,TAKEBIT>
            <MOVE ,PRSO ,WINNER>
            <FCLEAR ,PRSO ,NDESCBIT>
+           <COND (<AND <EQUAL? ,PRSO ,TELEGRAM> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+                  <TELL "Du ziehst das Telegramm unter dem Stein hervor. Lady Ashworth hat unter den gedruckten Zeilen etwas mit Bleistift ergänzt." CR>)
+                 (T <TELL "Genommen." CR>)>
            <FSET ,PRSO ,TOUCHBIT>
-           <TELL "Genommen." CR>
            <RTRUE>)
           (T
            <TELL "Das kannst du nicht mitnehmen." CR>
@@ -1769,6 +1778,13 @@ pantry charcoal restores a step, and the third taste ends the story."
            <TELL "Du kannst das nicht schließen." CR>
            <RTRUE>)>>
 
+<GLOBAL AWAITING-EVIDENCE <>>
+
+<ROUTINE V-OPEN-CASE ()
+    <COND (<AND ,AWAITING-EVIDENCE <IN? ,INSPECTOR ,HERE> <IN? ,DR-MORIARTY ,HERE>>
+           <PERFORM ,V?ACCUSE ,DR-MORIARTY ,PRSO>)
+          (T <TELL "Erst muss Lestrade wissen, wen du beschuldigst und welche Beweise den Verdacht stützen." CR>)>>
+
 <ROUTINE V-ACCUSE ()
     <COND (<EQUAL? ,PRSO ,DR-MORIARTY>
            <COND (<NOT ,INSPECTOR-PRESENT>
@@ -1786,7 +1802,8 @@ pantry charcoal restores a step, and the third taste ends the story."
                   <TELL "Lestrade klappt sein Notizbuch zu. „Sie haben Fundstücke. Was mir fehlt, ist die Verbindung. Zeigen Sie mir die Drohung, das Gift und das finanzielle Motiv.“" CR>
                   <RTRUE>)
                  (<NOT ,PRSI>
-                  <TELL "Lestrade nickt zu den Beweisstücken. „Womit beginnen Sie die Anklage?“ Tippe „Beschuldige Moriarty mit dem Brief“, um Ashworth selbst zu Wort kommen zu lassen, oder „Beschuldige Moriarty mit der Giftflasche“, um mit dem Gift zu beginnen." CR>
+                  <SETG AWAITING-EVIDENCE T>
+                  <TELL "Lestrade nickt zu den Beweisstücken. „Womit beginnen Sie die Anklage? Mit Ashworths Brief oder mit der Giftflasche?“" CR>
                   <RTRUE>)
                  (<OR <EQUAL? ,PRSI ,DEAD-LETTER>
                       <EQUAL? ,PRSI ,POISON-BOTTLE>>
@@ -1859,30 +1876,107 @@ pantry charcoal restores a step, and the third taste ends the story."
                  <PUTP .OBJ ,P?VALUE 0>
                  <FSET .OBJ ,TOUCHBIT>)>)>>
 
-"Hints follow the case in order and name the next step, never the whole
-solution at once."
+<GLOBAL LH-HINT-KEY 0>
+<GLOBAL LH-HINT-LEVEL 0>
+
+<ROUTINE LH-SHOW-HINT (KEY OBSERVATION PLACE CONNECTION)
+    <COND (<EQUAL? ,LH-HINT-KEY .KEY>
+           <COND (<L? ,LH-HINT-LEVEL 3>
+                  <SETG LH-HINT-LEVEL <+ ,LH-HINT-LEVEL 1>>)>)
+          (T <SETG LH-HINT-KEY .KEY> <SETG LH-HINT-LEVEL 1>)>
+    <TELL "Hinweis " N ,LH-HINT-LEVEL " von 3: ">
+    <COND (<EQUAL? ,LH-HINT-LEVEL 1> <TELL .OBSERVATION CR>)
+          (<EQUAL? ,LH-HINT-LEVEL 2> <TELL .PLACE CR>)
+          (T <TELL .CONNECTION CR>)>
+    <RTRUE>>
 
 <ROUTINE V-HINTS ()
-    <COND (<AND <NOT ,CIPHER-SOLVED> <NOT ,STUDY-UNLOCKED>>
-           <TELL "Hinweis: Vom Flur aus kommst du ohne Schlüssel nicht ins Arbeitszimmer. Mr. Hudson verwahrt die Schlüssel. Vielleicht gibt es einen anderen Weg. Lies die herausgerissene Seite in der Bibliothek und achte auf die farbigen Bänder." CR>)
+    <COND (<AND <NOT ,CIPHER-SOLVED> <NOT ,STUDY-UNLOCKED> <HELD? ,KEYRING>>
+           <LH-SHOW-HINT 1
+              "Die Eichentür ist noch verschlossen."
+              "An Hudsons Ring hängt ein Schlüssel, der länger als die anderen ist."
+              "Die tiefen Zacken des langen Schlüssels passen ins Schloss des Arbeitszimmers.">)
+          (<AND <NOT ,CIPHER-SOLVED> <NOT ,STUDY-UNLOCKED> <EQUAL? ,HERE ,LIBRARY>>
+           <LH-SHOW-HINT <+ 20 ,CIPHER-STAGE>
+              <COND (<0? ,CIPHER-STAGE> "Vier Bücher stehen ein Stück aus dem Regal hervor.")
+                    (T "Die eingerasteten Buchrücken bleiben zurückgesetzt. Die übrigen stehen noch vor.")>
+              "Auf der herausgerissenen Seite am Lesepult steht eine Folge von Farben."
+              "Jedes Band entspricht einer Farbe auf der Seite. Die markierten Buchrücken geben nach innen nach.">)
+          (<AND <NOT ,CIPHER-SOLVED> <NOT ,STUDY-UNLOCKED>>
+           <LH-SHOW-HINT 3
+              "Die Eichentür ist vom Flur aus verriegelt. Daneben verläuft ein Glockendraht."
+              "Der Draht führt zur Bibliothek, östlich der Eingangshalle."
+              "Hinter dem Regal in der Bibliothek ist Platz für einen Zugang zum Arbeitszimmer.">)
           (<NOT ,DEAD-LETTER-FOUND>
-           <TELL "Hinweis: Untersuche den Mahagonischreibtisch im Arbeitszimmer. Unter den Papieren liegt etwas, das Lord Ashworth schrieb und nie abschickte." CR>)
+           <LH-SHOW-HINT 4
+              "Ashworth hat auf seinem Schreibtisch etwas zurückgelassen, das er nie abschickte."
+              "Auf dem Mahagonischreibtisch im Arbeitszimmer liegen lose Papiere."
+              "In dem unvollendeten Brief unter den Papieren hält Ashworth eine Drohung fest.">)
+          (<AND <NOT ,POISON-BOTTLE-FOUND> <NOT ,POISON-IDENTIFIED>>
+           <LH-SHOW-HINT 5
+              "Auf dem Kaminsims im Arbeitszimmer steht ein Glasfläschchen."
+              "Eine Ecke seines Papieretiketts hat sich gelöst."
+              "Die übrigen Zeichen auf dem Etikett könnten verraten, was in dem Fläschchen war.">)
           (<NOT ,POISON-IDENTIFIED>
-           <TELL "Hinweis: Vergleiche die Giftflasche mit den Pflanzen im Gewächshaus." CR>)
+           <LH-SHOW-HINT 6
+              "Auf dem Etikett des Fläschchens steht nur ein Teil eines Namens."
+              "Im Gewächshaus nördlich des Gartens sind die Pflanzen beschriftet."
+              "Eines der Pflanzenetiketten ergänzt den Namen auf dem Fläschchen.">)
           (<NOT ,MORIARTY-INTERVIEWED>
-           <TELL "Hinweis: Frage Moriarty nach Gift. Seine Versuche erklären, warum er es vorrätig hatte." CR>)
+           <LH-SHOW-HINT 7
+              "Moriartys Aussage fehlt noch."
+              "Für seine Versuche bewahrte er die Stoffe selbst auf."
+              "Sein Umgang mit Gift erklärt, wie er an den Stoff gelangen konnte.">)
           (<NOT ,LADY-INTERVIEWED>
-           <TELL "Hinweis: Frage Lady Ashworth nach dem Alibi. Du findest sie im Speisezimmer." CR>)
+           <LH-SHOW-HINT 8
+              "Lady Ashworths Aussage fehlt noch."
+              "Sie hält sich im Speisezimmer westlich der Eingangshalle auf."
+              "Ihr Alibi würde klären, wo sie zur Zeit von Ashworths Tod war.">)
           (<NOT ,HUDSON-INTERVIEWED>
-           <TELL "Hinweis: Frage Hudson nach dem Alibi. Er hält sich im Dienerquartier auf." CR>)
+           <LH-SHOW-HINT 9
+              "Hudsons Aussage fehlt noch."
+              "Sein Quartier liegt südlich des Gartens."
+              "Sein Alibi würde erklären, wo er war, als oben keine Schritte mehr zu hören waren.">)
           (<NOT ,INSPECTOR-PRESENT>
-           <TELL "Hinweis: Lestrade kommt, sobald du alle drei Verdächtigen befragt und mindestens drei Beweisstücke gefunden hast. Sieh in den Gartenhecken und auf dem Lesepult nach." CR>)
+           <LH-SHOW-HINT 10
+              "Lestrade braucht die drei Aussagen und mindestens drei Beweisstücke, bevor er hinzukommt."
+              "In der Gartenhecke und auf dem Lesepult in der Bibliothek liegen noch Beweisstücke."
+              "In der aufgewühlten Hecke steckt eine Klinge. Das Kontobuch hält Ashworths Geldgeschäfte fest.">)
+          (<AND <NOT ,BANK-STATEMENT-FOUND> ,LOCKED-BOX-OPENED>
+           <LH-SHOW-HINT 11
+              "Der Kontoauszug liegt noch im entriegelten Kästchen."
+              "Das Kästchen steht im Kamin des Arbeitszimmers."
+              "Der Kontoauszug belegt Schulden, die Ashworth niemandem zeigen wollte.">)
+          (<AND <NOT ,BANK-STATEMENT-FOUND> <NOT ,SECRET-LEDGER-FOUND>>
+           <LH-SHOW-HINT 12
+              "Die Drehscheibe des Kästchens zeigt eine Gravur mit Schuldposten."
+              "Die Bücher am Lesepult in der Bibliothek halten Ashworths Konten fest."
+              "In einem Konto steht ein Name, der auch zur Drohung und zum Gift passt.">)
           (<NOT ,BANK-STATEMENT-FOUND>
-           <TELL "Hinweis: Untersuche das Kästchen im Kamin des Arbeitszimmers. Ein Brief, eine violette Blüte und Schulden weisen auf denselben Namen." CR>)
-          (<NOT <AND ,LETTER-PRESENTED ,POISON-PRESENTED ,MOTIVE-PRESENTED>>
-           <TELL "Hinweis: Konfrontiere Lestrade nacheinander mit dem Brief, der Giftflasche und dem Kontoauszug. Sie belegen die Drohung, die Tatmethode und das Motiv." CR>)
+           <LH-SHOW-HINT 13
+              "Im Kamin des Arbeitszimmers steht ein verschlossenes Kästchen."
+              "Auf der Scheibe sind ein Brief, eine violette Blüte und Schuldposten eingraviert."
+              "Nur ein Name passt zu Ashworths Brief, zur Herkunft des Gifts und zum Eintrag im Kontobuch.">)
+          (<NOT ,LETTER-PRESENTED>
+           <LH-SHOW-HINT 14
+              "Lestrade fehlt noch ein Beleg für die Drohung."
+              "Ashworth hielt die Drohung in seinem unvollendeten Brief fest."
+              "Der Brief bringt die Drohung in Ashworths eigenen Worten mit einer Person in Verbindung.">)
+          (<NOT ,POISON-PRESENTED>
+           <LH-SHOW-HINT 15
+              "Lestrade fehlt noch ein Beleg für die Tatmethode."
+              "Das Fläschchen im Arbeitszimmer und die Probe im Gewächshaus weisen auf dasselbe Gift."
+              "Das Fläschchen verbindet den Stoff, den Ashworth schluckte, mit der Pflanze im Gewächshaus.">)
+          (<NOT ,MOTIVE-PRESENTED>
+           <LH-SHOW-HINT 16
+              "Lestrade fehlt noch ein Beleg für das Motiv."
+              "Der versteckte Kontoauszug zeigt, wer Schulden hatte."
+              "Ashworths Tod konnte verhindern, dass diese Schulden öffentlich wurden.">)
           (T
-           <TELL "Hinweis: Beschuldige Moriarty vor Lestrade mit dem Brief oder der Giftflasche." CR>)>
+           <LH-SHOW-HINT 17
+              "Lestrade hat alle drei Beweisstücke angenommen."
+              "Die Drohung und die Tatmethode weisen auf dieselbe Person."
+              "Am Anfang der Anklage kann der Brief oder die Giftflasche stehen. Jedes Beweisstück belegt etwas anderes.">)>
     <RTRUE>>
 
 ; === HELPER ROUTINES ===
@@ -1964,6 +2058,9 @@ had been pressed correctly."
 <SYNTAX USE OBJECT (HELD CARRIED ON-GROUND IN-ROOM) = V-USE>
 <SYNTAX USE OBJECT (HELD CARRIED ON-GROUND IN-ROOM) ON OBJECT (HELD CARRIED ON-GROUND IN-ROOM) = V-USE-ON>
 <SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<SYNTAX SHOW OBJECT (HAVE) AN OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HAVE) = V-SHOW-TO>
+<ROUTINE V-SHOW-TO () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
 <SYNTAX ALIGN OBJECT (FIND TURNBIT) (ON-GROUND IN-ROOM) TO OBJECT = V-ALIGN>
 <SYNTAX COMPARE OBJECT WITH OBJECT = V-COMPARE-EVIDENCE>
 <SYNTAX COMPARE OBJECT TO OBJECT = V-COMPARE-EVIDENCE>
@@ -1974,9 +2071,12 @@ had been pressed correctly."
 <SYNTAX ATTACK OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) = V-ATTACK>
 <SYNTAX ACCUSE OBJECT (FIND ACTORBIT) (IN-ROOM) = V-ACCUSE>
 <SYNTAX ACCUSE OBJECT (FIND ACTORBIT) (IN-ROOM) WITH OBJECT (HAVE) = V-ACCUSE>
+<SYNTAX BEGINNE WITH OBJECT (HAVE) = V-OPEN-CASE>
+<SYNONYM BEGINNE BEGINN>
 <SYNTAX LOOK AT OBJECT (HELD CARRIED ON-GROUND IN-ROOM) = V-EXAMINE>
 <SYNTAX SEARCH OBJECT (HELD CARRIED ON-GROUND IN-ROOM) = V-EXAMINE>
 <SYNTAX PULL OBJECT (ON-GROUND IN-ROOM) = V-MOVE PRE-LIMEHOUSE-MOVE>
+<SYNTAX PULL TO OBJECT (ON-GROUND IN-ROOM) = V-MOVE PRE-LIMEHOUSE-MOVE>
 <SYNTAX LISTEN = V-LISTEN-AROUND>
 <SYNTAX HEAR = V-LISTEN-AROUND>
 <SYNONYM HEAR LISTEN>
@@ -1986,7 +2086,7 @@ had been pressed correctly."
 <SYNONYM ALIGN STELLE STELL>
 <SYNONYM ACCUSE BESCHULDIGE>
 <SYNONYM USE BENUTZE VERWENDE>
-<SYNONYM HINTS HILFE TIPP>
+<SYNONYM HINTS HILFE TIPP HINWEIS>
 
 <ROUTINE V-CONFRONT-WITH-EVIDENCE ()
 	<PERFORM ,V?SHOW ,PRSI ,PRSO>>
@@ -2040,12 +2140,11 @@ had been pressed correctly."
 	<VOC-EXACT "INVESTIGATION" "CASE">
 	<VOC-EXACT "PFLANZENETIKETTEN" "ETIKETTEN">
 	<VOC-EXACT "PFLANZTISCH" "TOPFTISCH">
-	<VOC-EXACT "INSPEKTOR" "LESTRADE">
 	<VOC-EXACT "ZEUGENKASTEN" "EINWURF">
 	<VOC-EXACT "Strauß" "STRAUSS">
 	<VOC-EXACT "Straßenreflektor" "REFLEKTOR">
 	<MOVE ,WINNER ,HERE>
-	<TELL "London, November 1888. Lady Ashworth hat dich beauftragt, den Tod ihres Mannes aufzuklären. Jemand hat ihn im Arbeitszimmer erstochen. Die Tür war von innen verriegelt." CR CR>
+	<TELL "London, November 1888. Lady Ashworth bittet dich, den Mord an ihrem Mann aufzuklären. Sein Arbeitszimmer war von innen verriegelt. Am Tor wartet ihr Telegramm." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK>
 	<MAIN-LOOP>>
@@ -2396,3 +2495,19 @@ witness is asked about, shown or accused while they are in another room."
            <TELL "Durch das beschlagene Glas erkennst du grüne Blätter und einen violetten Farbfleck." CR>
            <RTRUE>)>>
 
+<ROUTINE LH-FOG-LANDING-NAME-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (<HERE? LH-FOG-LANDING>
+               <TELL "Der Nebel hängt dicht über den nassen Bohlen. Am Geländer steht eine Schiffslaterne." CR>)
+              (T <TELL "Der Nebelsteg liegt südlich vom Tor, unten am Fluss." CR>)>)>>
+
+<ROUTINE LH-LIBRARY-EXIT-F ()
+ <COND (<VERB? EXAMINE FIND>
+        <TELL "Die Bibliothek liegt östlich der Eingangshalle. Durch den offenen Durchgang siehst du die Bücherregale." CR>)>>
+
+<ROUTINE LH-DINING-EXIT-F ()
+ <COND (<VERB? EXAMINE FIND>
+        <TELL "Das Speisezimmer liegt westlich der Eingangshalle. Durch die Tür siehst du den gedeckten Tisch." CR>)>>
+
+<ROUTINE LH-LIBRARY-NAME-F ()
+ <COND (<VERB? EXAMINE> <LIBRARY-FCN ,M-LOOK>)>>

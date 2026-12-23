@@ -120,7 +120,7 @@ do
 	assert(walk.env.POISON_IDENTIFIED, "the labels identify the poison")
 	walk:command("inventory")
 	has(walk:command("use poison bottle on purple flowers"), "once more", "a second comparison is not told as the first")
-	has(say(walk, "hint"), "interview every suspect")
+	has(say(walk, "hint"), "Moriarty’s account is still missing")
 	has(say(walk, "examine knife"), "can't see any", "the hidden knife is not in scope before the hedge is searched")
 end
 
@@ -153,7 +153,7 @@ do
 	-- "i" was a dead word: INVENTORY as a noun of the wine-cabinet entry split
 	-- it from its verb, so "i" printed "There was no verb in that sentence!"
 	has(say(walk, "i"), "You are carrying")
-	has(say(walk, "help"), "Hint:")
+	has(say(walk, "help"), "Hint 1 of 3:")
 	for _, c in ipairs({ "north" }) do say(walk, c) end
 	-- OPEN was also an adjective, so after the parser asked "unlock ... with
 	-- what?", "open study door" was taken as the answer.
@@ -205,23 +205,48 @@ do
 	assert(walk.env.GAME_LOST and walk.finishes == 1, "death ends the story")
 end
 
--- 12. Hints name the next step of the case, not one generic line.
+-- 12. The parser advances each hint stage, caps it, and resets after progress.
 do
 	local walk = new()
-	has(say(walk, "hint"), "study is locked")
-	walk.env.STUDY_UNLOCKED = true
-	has(say(walk, "hint"), "study desk")
-	walk.env.DEAD_LETTER_FOUND = true
-	walk.env.POISON_IDENTIFIED = true
-	has(say(walk, "hint"), "ask him about poison")
-	walk.env.MORIARTY_INTERVIEWED, walk.env.LADY_INTERVIEWED, walk.env.HUDSON_INTERVIEWED = true, true, true
-	has(say(walk, "hint"), "at least three pieces of evidence")
-	walk.env.INSPECTOR_PRESENT = true
-	has(say(walk, "hint"), "box in the study fireplace")
-	walk.env.BANK_STATEMENT_FOUND = true
-	has(say(walk, "hint"), "show him the threat")
-	walk.env.LETTER_PRESENTED, walk.env.POISON_PRESENTED, walk.env.MOTIVE_PRESENTED = true, true, true
-	has(say(walk, "hint"), "accuse Dr. Moriarty")
+	local env = walk.env
+	local function hints(first, second, third)
+		has(say(walk, "hint"), "Hint 1 of 3: " .. first)
+		has(say(walk, "hint"), "Hint 2 of 3: " .. second)
+		has(say(walk, "hint"), "Hint 3 of 3: " .. third)
+		has(say(walk, "hint"), "Hint 3 of 3: " .. third)
+	end
+
+	hints("The study is locked", "The wire runs", "There is space")
+	walk:play({"north", "east"})
+	hints("Four books stand out", "The torn page", "Each ribbon matches")
+	env.STUDY_UNLOCKED = true
+	hints("Ashworth left something", "Loose papers", "The unfinished letter")
+	env.DEAD_LETTER_FOUND = true
+	hints("A glass vial", "One corner", "The remaining marks")
+	env.POISON_BOTTLE_FOUND = true
+	hints("The vial’s label", "There are labeled specimens", "One of the labels")
+	env.POISON_IDENTIFIED = true
+	hints("Moriarty’s account", "His experiments", "Knowing why")
+	env.MORIARTY_INTERVIEWED = true
+	hints("Lady Ashworth’s account", "She is in the dining room", "Her alibi")
+	env.LADY_INTERVIEWED = true
+	hints("Hudson’s account", "His quarters", "His alibi")
+	env.HUDSON_INTERVIEWED = true
+	hints("Lestrade needs", "The garden hedges", "The disturbed hedge")
+	env.INSPECTOR_PRESENT = true
+	hints("The dial on the box", "The books on the library desk", "One account")
+	env.SECRET_LEDGER_FOUND = true
+	hints("There is a locked box", "The three marks", "Only one name")
+	env.LOCKED_BOX_OPENED = true
+	hints("The bank statement is still inside", "The box is in the study", "The statement is the record")
+	env.BANK_STATEMENT_FOUND = true
+	hints("Lestrade is missing evidence of the threat", "Ashworth’s unfinished letter", "The letter links")
+	env.LETTER_PRESENTED = true
+	hints("Lestrade is missing evidence of the method", "The study vial", "The vial connects")
+	env.POISON_PRESENTED = true
+	hints("Lestrade is missing evidence of the motive", "The hidden bank statement", "Ashworth’s death")
+	env.MOTIVE_PRESENTED = true
+	hints("Lestrade has accepted", "The threat and the method", "Either the letter or the poison")
 end
 
 -- 13. The right order opens the shelf without the torn page in hand, and the

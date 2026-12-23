@@ -20,11 +20,14 @@ start gently at every stage, and an ending that keeps a way back to Nutmeg."
     <ASSERT "EASY switches it off again" <NOT ,TIMER-ACTIVE>>
 
     ;"Every hint stage starts at its gentlest hint."
+    <ASSERT-TEXT "will not rise" <CO-RESUME ,CO "hint">>
+    <CO-RESUME ,CO "east">
     <CO-RESUME ,CO "hint">
     <CO-RESUME ,CO "hint">
     <CO-RESUME ,CO "hint">
-    <ASSERT-TEXT "WIND NUTCRACKER" <CO-RESUME ,CO "hint">>
+    <ASSERT-TEXT "tension his spring" <CO-RESUME ,CO "hint">>
     <SETG BERTRAND-WOUND T>
+    <CO-RESUME ,CO "west">
     <ASSERT-TEXT "will not rise" <CO-RESUME ,CO "hint">>
     <ASSERT-NOT-TEXT "LUBRICATE" <CO-RESUME ,CO "look">>
     <SETG LADDER-OILED T>

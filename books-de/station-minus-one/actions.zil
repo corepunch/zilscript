@@ -1,46 +1,62 @@
 <SYNTAX WALK ACROSS OBJECT (IN-ROOM ON-GROUND) = V-CROSS>
+<SYNTAX KICK ON OBJECT (IN-ROOM ON-GROUND) = V-CROSS>
+<SYNONYM KICK TRETE>
+<SYNTAX KALIBRIERE OBJECT = V-CALIBRATE>
+<SYNONYM KALIBRIERE KALIBRIER>
+
+<ROUTINE V-CALIBRATE ()
+ <COND (<EQUAL? ,PRSO ,GAUGE-DIALS ,GAUGE-CONSOLE ,CALIBRATION-STUD>
+        <PERFORM ,V?PUSH ,CALIBRATION-STUD> <RTRUE>)
+       (T <TELL "Das Messgerät mit dem Kalibrierknopf steht im Messraum." CR>)>>
+
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX LISTEN = V-STATION-LISTEN>
+<SYNONYM LISTEN LAUSCHE LAUSCH HORCH HORCHE>
 <SYNTAX SMELL = V-STATION-SMELL>
 <SYNTAX HINT = V-HINTS>
-<SYNONYM HINT HINTS HELP>
+<SYNONYM HINT HINTS HELP HINWEIS TIPP TIPPS HILFE>
 
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
-          (T
-           <SETG HINT-KEY .KEY>
-           <SETG HINT-LEVEL 1>)>
+          (T <SETG HINT-KEY .KEY> <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
  <COND (<NOT ,LOOP-OBSERVED>
-        <COND (<NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>
+        <COND (<AND <HELD? ,TEST-PUCK> <NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>>
+               <SHOW-HINT 4
+                <COND (<EQUAL? ,HERE ,GAUGE-ROOM> "Das Messgerät wartet auf ein Referenzgewicht. Du hast eines bei dir.")
+                      (T "Du hast die Keramikscheibe. Das Messgerät mit der Aufnehmerschale steht im Messraum östlich der Schalterhalle.")>
+                "Der Messraum liegt östlich der Schalterhalle."
+                "Die Kerbe am Rand der Keramikscheibe passt zur Aufnehmerschale.">)
+              (<IN? ,TEST-PUCK ,HERE>
+               <TELL "Die Keramikscheibe liegt hier. Die Kerbe passt zur Schale im Messraum." CR>)
+              (<AND <NOT <IN? ,TEST-PUCK ,STAFF-ROOM>>
+                    <NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>>
+               <TELL "Das Referenzgewicht fehlt. Es ist die Keramikscheibe, die du abgelegt hast." CR>)
+              (<NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>
                <SHOW-HINT 1
                 "Das Messgerät hat kein Referenzgewicht. Es kann nicht messen, was sich auf dem Gleis befindet."
                 "Der Personalraum wurde vor der Schließung für Routineprüfungen genutzt."
-                "Finde die Keramikscheibe und setze sie in die Aufnehmerschale."
-                "LEGE SCHEIBE IN SCHALE">)
+                "Die Keramikscheibe liegt beim Betriebsbuch im Personalraum, westlich der Schalterhalle. Ihre Kerbe passt zur Aufnehmerschale.">)
               (T
                <SHOW-HINT 2
                 "Die Schale hält ein Referenzgewicht. Das Messgerät ist bereit."
                 "Der Kalibrierknopf neben der Schale führt den Vergleich durch."
-                "Drücke den Knopf, um zu wiegen, was sich auf dem Gleis befindet."
-                "DRÜCKE KNOPF">)>)
+                "Der Knopf startet eine Wägung. Im Fenster darüber erscheint das Gewicht vom Gleis.">)>)
        (<EQUAL? ,STATION-END 0>
         <SHOW-HINT 3
          "Das Messgerät hat bewiesen, dass sich etwas Echtes auf dem Gleis befindet. Die Bahnsteigsteuerung ist aktiv."
          "Ein Schalter lässt den Zug herein. Der andere hält ihn, wo er ist."
-         "Wähle den Rettungsschalter oder den Quarantäneriegel am Steuerpfosten."
-         "DRÜCKE RETTUNGSSCHALTER oder DRÜCKE QUARANTÄNERIEGEL">)
+         "Rettungsschalter und Quarantäneriegel sitzen nebeneinander am Steuerpfosten.">)
        (T <TELL "Die Station hat ihre Entscheidung getroffen." CR>)>>
 
 <GLOBAL LOOP-OBSERVED <>>
@@ -57,7 +73,9 @@
         <COND (<FSET? ,SN-GOODBYE-BAG ,INVISIBLE>
                <TELL "Die Scheibe hat noch keine Stimme. Du kannst die Station rings um sie herum hören." CR>)
               (T <PERFORM ,V?LISTEN ,SN-GOODBYE-BAG>)>)
-       (<EQUAL? ,HERE ,LOWER-PLATFORM> <PERFORM ,V?LISTEN ,PLATFORM-TRACK>)>
+       (<EQUAL? ,HERE ,LOWER-PLATFORM> <PERFORM ,V?LISTEN ,PLATFORM-TRACK>)
+       (<EQUAL? ,HERE ,SN-RING> <PERFORM ,V?LISTEN ,SN-RING-PROP>)
+       (T <TELL "Du hörst in der Ferne die Lüftung der Station." CR>)>
  <RTRUE>>
 
 <ROUTINE V-STATION-SMELL ()
@@ -71,7 +89,7 @@
 
 <ROUTINE STATION-CLOCK-F ()
  <COND (<VERB? EXAMINE READ>
-  <TELL "Der Sekundenzeiger streicht nach oben zur Zwölf, und jedesmal wenn er sie überquert, zuckt die Uhr zurück und liegt wieder eine Sekunde vor Mitternacht. Seit einer Stunde ist es eine Sekunde vor Mitternacht. Darunter hängt " THE ,ARRIVALS-BOARD ,PERIOD>)
+  <TELL "Der Sekundenzeiger streicht nach oben zur Zwölf, und jedesmal wenn er sie überquert, zuckt die Uhr zurück und liegt wieder eine Sekunde vor Mitternacht. Seit einer Stunde ist es eine Sekunde vor Mitternacht. Darunter hängt die Ankunftstafel." CR>)
        (<VERB? LISTEN>
   <TELL "Sie tickt gleichmäßig, und dann, genau zur vollen Minute, gibt es einen Doppelschlag, wie ein Absatz, der an einer Treppenstufe hängen bleibt." CR>)
        (<VERB? RUB TAKE MOVE>
@@ -79,7 +97,7 @@
        (<VERB? WIND>
   <TELL "Es gibt keinen Schlüssel und kein Aufzugswerk. Die Uhr bezieht ihre Zeit vom Schienensignal, und das Schienensignal ist das, was schiefgelaufen ist." CR>)
        (<VERB? LOOK-BEHIND>
-  <TELL "Nur ein dicker grauer Kabel, der von der Uhr an der Decke entlang zum Bahnsteig läuft." CR>)
+  <TELL "Nur ein dickes graues Kabel, das von der Uhr an der Decke entlang zum Bahnsteig läuft." CR>)
        (<VERB? SPIN>
   <TELL "Die Zeiger sind hinter Glas, hoch über den Schranken. Die Uhr bezieht ihre Zeit von der Schiene, nicht von jemandes Fingern." CR>)>>
 
@@ -168,6 +186,8 @@
  <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,RECEIVER-CRADLE> <HELD? ,TEST-PUCK>>
   <MOVE ,TEST-PUCK ,RECEIVER-CRADLE>
   <TELL "Die Scheibe sinkt mit einem keramischen Klick in die Schale. Daneben leuchtet der Kalibrierknopf einmal auf: das Messgerät hat sein Referenzgewicht." CR>)
+       (<VERB? TAKE>
+        <COND (<ITAKE> <TELL "Du nimmst die Keramikscheibe. Am Rand steht STANDARDLAST, gleich neben der Kerbe für die Schale im Messraum." CR>)> <RTRUE>)
        (<VERB? EXAMINE>
   <TELL "Eine weiße Keramikscheibe in Handflächengröße, schwerer als sie aussieht und schwach warm, selbst hier. STANDARDLAST ist rund um ihren Rand eingeprägt, und eine Seite hat eine Kerbe, die zur Aufnehmerschale im Messraum passt." CR>)
        (<VERB? SMELL>
@@ -177,7 +197,7 @@
        (<VERB? LISTEN>
   <TELL "Ans Ohr gehalten summt sie sehr schwach, die gleiche Note wie der Boden des Messraums." CR>)
        (<VERB? READ>
-  <TELL "STANDARDLAST. Die Buchstaben sind rund um den Rand eingeprägt, außer an einer Lücke, wo die Kerbe auf " THE ,RECEIVER-CRADLE " ausgerichtet ist." CR>)
+  <TELL "STANDARDLAST. Die Buchstaben sind rund um den Rand eingeprägt, außer an einer Lücke, wo die Kerbe zur Aufnehmerschale passt." CR>)
        (<VERB? SHAKE>
   <TELL "Nichts rasselt. Sie ist durchgehend massiv." CR>)
        (<VERB? TURN SPIN>
@@ -214,11 +234,11 @@
               (,LOOP-OBSERVED
                <TELL "Wieder steigt die Nadel auf das Gewicht eines Zuges, und wieder schwankt sie, als jemand an Bord von einem Fuß auf den anderen tritt." CR>)
               (T <SETG LOOP-OBSERVED T> <SCORE-UPD 8>
-                 <TELL "Die Nadel schwingt zweimal. Erste Messung: nichts. Zweite Messung: das volle Gewicht eines Zuges, auf einem Gleis, wo du keinen Zug siehst. Dann flackern die letzten Ziffern um ein paar Kilogramm, so wie eine Waage es tut, wenn eine Person von einem Fuß auf den anderen tritt. Ein Echo kann das nicht. Jemand ist an Bord." CR>)>)
+                 <TELL "Die Nadel schwingt zweimal. Erste Messung: nichts. Zweite Messung: das volle Gewicht eines Zuges, auf einem Gleis, wo du keinen Zug siehst. Dann flackern die letzten Ziffern um ein paar Kilogramm, so wie eine Waage es tut, wenn eine Person von einem Fuß auf den anderen tritt. Ein Echo kann das nicht. Jemand ist an Bord. Am Steuerpfosten auf dem unteren Bahnsteig kannst du jetzt antworten." CR>)>)
        (<VERB? RUB>
   <TELL "Das Messing ist warm und ganz leicht klebrig, als ob jemand ihn mit einer Tasse Tee in der anderen Hand gedrückt hätte." CR>)
        (<VERB? MOVE>
-  <TELL "Er zieht nicht und dreht sich nicht. Er drückt sich nur." CR>)
+  <TELL "Der Knopf gibt nur nach innen nach." CR>)
        (<VERB? KICK>
   <TELL "Nicht das eine Instrument in der Station, das dir vielleicht die Wahrheit sagen könnte." CR>)>>
 
@@ -340,7 +360,7 @@
 
 <ROUTINE STATION-END-POSSIBLE ()
  <COND (,LOOP-OBSERVED <RTRUE>)
-       (T <TELL "Deine Hand hält inne. Eine leere Spiegelung auf der Schiene würde genau wie ein ankommender Zug aussehen. Nichts hat dir bisher gesagt, ob dieser Zug real ist." CR> <RFALSE>)>>
+       (T <TELL "Deine Hand hält inne. Eine leere Spiegelung auf der Schiene würde genau wie ein ankommender Zug aussehen. Nichts hat dir bisher gesagt, ob dieser Zug real ist. Das Messgerät östlich der Schalterhalle kann ihn wiegen." CR> <RFALSE>)>>
 
 <ROUTINE RESCUE-SWITCH-F ()
  <COND (<VERB? EXAMINE>
@@ -360,14 +380,14 @@
 
 <ROUTINE QUARANTINE-LATCH-F ()
  <COND (<VERB? EXAMINE>
-  <TELL "Ein grauer Riegel mit der Aufschrift QUARANTÄNE. Ihn zu drücken schließt das Berth und sendet ein Signal zurück die Schiene entlang, das dem Fahrer sagt zu bremsen und in gestern zu bleiben. Der Zug wäre dort sicher, aber er würde hier nie ankommen">
+  <TELL "Ein grauer Riegel mit der Aufschrift QUARANTÄNE. Wenn du ihn drückst, sperrst du das Einfahrgleis. Über die Schiene geht ein Signal an den Fahrer: bremsen und im gestrigen Tag bleiben. Der Zug wäre dort sicher, aber er würde hier nie ankommen">
   <COND (,SN-GOODBYE-MET
          <TELL ". Du würdest weder Nella noch das Kind an dieser Station aussteigen sehen." CR>)
         (T <TELL ", und du würdest nie sehen, wer an Bord ist." CR>)>)
        (<VERB? PUSH>
         <COND (<STATION-END-POSSIBLE>
           <SETG STATION-END 2> <SCORE-UPD 10>
-          <TELL "Du drückst den Riegel, und das Berth schließt. Eine einzelne Note reist die Schiene entlang unter dem Frost; nach einer langen Pause kommt eine andere zurück. Der Fahrer hat dich gehört und bremst, sicher in gestern. Die Wärme schwindet von den Schienen. Du hältst deine Hand am Riegel, bis die antwortende Note verklungen ist, damit das Letzte, was du dem Fahrer gibst, nicht Stille ist. Später, zurück im Personalraum, zeichnest du zwei kleine Kreise ins Betriebsbuch für die zwei Signale, damit wer auch immer morgen hier allein arbeitet, wissen wird, dass es eine Antwort gab." CR CR "ENDE: AUSSERHALB DES FAHRPLANS" CR>
+          <TELL "Du drückst den Riegel. Das Einfahrgleis ist gesperrt. Eine einzelne Note reist die Schiene entlang unter dem Frost; nach einer langen Pause kommt eine andere zurück. Der Fahrer hat dich gehört und bremst, sicher in gestern. Die Wärme schwindet von den Schienen. Du hältst deine Hand am Riegel, bis die antwortende Note verklungen ist, damit das Letzte, was du dem Fahrer gibst, nicht Stille ist. Später, zurück im Personalraum, zeichnest du zwei kleine Kreise ins Betriebsbuch für die zwei Signale, damit wer auch immer morgen hier allein arbeitet, wissen wird, dass es eine Antwort gab." CR CR "ENDE: AUSSERHALB DES FAHRPLANS" CR>
           <SN-END-CODA> <FINISH>)>
         <RTRUE>)
        (<VERB? RUB>
@@ -381,7 +401,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,TICKET-HALL> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Die Bahnsteigsglocke läutet. Ein Zug fragt, ob er halten darf. Du bist allein im Nachtdienst, und der Fahrplan sagt, er war gestern fällig." CR CR>
+ <TELL "Die Bahnsteigglocke läutet. Der Zug von gestern bittet um Einfahrt. Du bist allein im Nachtdienst. Ist da draußen wirklich ein Zug auf dem Gleis?" CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -835,7 +855,13 @@
         <TELL "Das Signal trägt ihre Stimme, nicht den Rest von ihr." CR>)>>
 
 <ROUTINE SN-RING-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Eine einzelne Leitung führt zum Messkreis. Ziehst du am Griff, ertönt ein tiefer Ton. Die Gleissperre bleibt davon unberührt." CR>)
+ <COND (<VERB? LISTEN>
+        <COND (,SN-CALLED <PERFORM ,V?LISTEN ,SN-NELLA-VOICE>)
+              (T <TELL "Aus dem Hörer kommt kein Laut." CR>)>)
+       (<AND <VERB? TELL HELLO> <EQUAL? ,PRSO ,SN-RING-PROP>>
+        <COND (,SN-CALLED <TELL "Nella ist in der Leitung. Du kannst direkt mit ihr sprechen." CR>)
+              (T <TELL "Der Signalgriff kann einen Ruf senden. Im Hörer ist noch keine Stimme." CR>)>)
+       (<VERB? EXAMINE> <TELL "Eine einzelne Leitung führt zum Messkreis. Ziehst du am Griff, ertönt ein tiefer Ton. Die Gleissperre bleibt davon unberührt." CR>)
        (<VERB? MOVE>  <SN-DO-CALL>)>>
 
 <ROUTINE SN-PANEL-PROP-F ()
@@ -859,7 +885,8 @@
        (<VERB? READ> <TELL "Jemand hat den diagonalen Einschnitt gelöscht. Die sicherere Formulierung verwendet zwei kurze Rufe und wartet auf eine Antwort, ohne ein Berth zu versprechen." CR>)>>
 
 <ROUTINE SN-BOXED-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "Die Schlaufe hält eine Münze mit dem Gründungsjahr dieser Station. Sie ist nicht Teil des Tarifsystems." CR>)
+ <COND (<VERB? TAKE> <TELL "Die Messingmünze klemmt fest in der Wechseltasche." CR>)
+       (<VERB? EXAMINE> <TELL "Die Schlaufe hält eine Münze mit dem Gründungsjahr dieser Station. Sie ist nicht Teil des Tarifsystems." CR>)
        (<VERB? RUB> <TELL "Du polierst sie hell genug, um einen Namen zu lesen, der durch den Rand gestanzt wurde. Nella ist diese Route schon lange gefahren." CR>)
        (<VERB? LISTEN KNOCK> <SN-HEAR-COIN>)>>
 
@@ -1116,7 +1143,8 @@
 ;"A claim tag is visible evidence before it can be filed. Showing leaves
   it in hand; giving leaves the real tag on Venn's side of the record."
 <SYNTAX SHOW OBJECT (HELD CARRIED HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SN-SHOW>
-
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HELD CARRIED HAVE) = V-SN-SHOW-TO>
+<ROUTINE V-SN-SHOW-TO () <PERFORM ,V?SN-SHOW ,PRSI ,PRSO> <RTRUE>>
 <GLOBAL SN-CLAIM-CHECKED <>>
 <GLOBAL SN-CLAIM-OFFERED <>>
 <GLOBAL SN-CLAIM-TAG-SHOWN <>>

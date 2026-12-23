@@ -8,39 +8,43 @@
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
-          (T
-           <SETG HINT-KEY .KEY>
-           <SETG HINT-LEVEL 1>)>
+          (T <SETG HINT-KEY .KEY> <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
  <COND (<NOT ,LOOP-OBSERVED>
-        <COND (<NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>
+        <COND (<AND <HELD? ,TEST-PUCK> <NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>>
+               <SHOW-HINT 4
+                "The gauge needs a reference weight. You’re carrying one."
+                "The gauge room is east of the ticket hall."
+                "The notch in the ceramic puck matches the receiver cradle.">)
+              (<IN? ,TEST-PUCK ,HERE>
+               <TELL "The ceramic puck is here. Its notch matches the cradle in the gauge room." CR>)
+              (<AND <NOT <IN? ,TEST-PUCK ,STAFF-ROOM>>
+                    <NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>>
+               <TELL "The gauge needs the ceramic reference puck you set down." CR>)
+              (<NOT <IN? ,TEST-PUCK ,RECEIVER-CRADLE>>
                <SHOW-HINT 1
                 "The gauge has no reference weight. It cannot measure what is on the track."
                 "The staff room was used for routine checks before the station closed."
-                "Find the ceramic test puck and seat it in the receiver cradle."
-                "PUT PUCK IN CRADLE">)
+                "The ceramic puck beside the shift log has a notch shaped like the receiver cradle.">)
               (T
                <SHOW-HINT 2
                 "The cradle holds a reference weight. The gauge is ready."
                 "The calibration stud beside the cradle runs the comparison."
-                "Press the stud to weigh whatever is on the track."
-                "PUSH STUD">)>)
+                "The stud starts the weighing. The window above it shows the weight on the track.">)>)
        (<EQUAL? ,STATION-END 0>
         <SHOW-HINT 3
          "The gauge has proved something real is on the track. The platform controls are live."
          "One switch brings the train in. The other holds it where it is."
-         "Choose the rescue switch or the quarantine latch on the platform post."
-         "PUSH RESCUE SWITCH or PUSH QUARANTINE LATCH">)
+         "The rescue switch and quarantine latch are side by side on the platform post.">)
        (T <TELL "The station has made its decision." CR>)>>
 
 <GLOBAL LOOP-OBSERVED <>>
@@ -57,7 +61,9 @@
         <COND (<FSET? ,SN-GOODBYE-BAG ,INVISIBLE>
                <TELL "The pane has no voice yet. You can hear the station around it." CR>)
               (T <PERFORM ,V?LISTEN ,SN-GOODBYE-BAG>)>)
-       (<EQUAL? ,HERE ,LOWER-PLATFORM> <PERFORM ,V?LISTEN ,PLATFORM-TRACK>)>
+       (<EQUAL? ,HERE ,LOWER-PLATFORM> <PERFORM ,V?LISTEN ,PLATFORM-TRACK>)
+       (<EQUAL? ,HERE ,SN-RING> <PERFORM ,V?LISTEN ,SN-RING-PROP>)
+       (T <TELL "You hear the station’s ventilation in the distance." CR>)>
  <RTRUE>>
 
 <ROUTINE V-STATION-SMELL ()
@@ -168,6 +174,8 @@
  <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,RECEIVER-CRADLE> <HELD? ,TEST-PUCK>>
   <MOVE ,TEST-PUCK ,RECEIVER-CRADLE>
   <TELL "The puck settles into the cradle with a ceramic click. Beside it, the calibration stud glows once: the gauge has its reference weight." CR>)
+       (<VERB? TAKE>
+        <COND (<ITAKE> <TELL "You take the ceramic puck. STANDARD LOAD is stamped beside the notch that fits the cradle in the gauge room." CR>)> <RTRUE>)
        (<VERB? EXAMINE>
   <TELL "A white ceramic disc the size of your palm, heavier than it looks and faintly warm, even here. STANDARD LOAD is stamped around its rim, and one side is notched to fit the receiver cradle in the gauge room." CR>)
        (<VERB? SMELL>
@@ -214,7 +222,7 @@
               (,LOOP-OBSERVED
                <TELL "Again the needle climbs to a train's weight, and again it wavers as someone aboard shifts from one foot to the other." CR>)
               (T <SETG LOOP-OBSERVED T> <SCORE-UPD 8>
-                 <TELL "The needle sweeps twice. First reading: nothing. Second reading: the full weight of a train, on a track where you can see no train. Then the last digits flicker by a few kilos, the way a scale does when a person shifts from one foot to the other. A reflection cannot do that. Someone is aboard." CR>)>)
+                 <TELL "The needle sweeps twice. First reading: nothing. Second reading: the full weight of a train, on a track where you can see no train. Then the last digits flicker by a few kilos, the way a scale does when a person shifts from one foot to the other. A reflection cannot do that. Someone is aboard. You can answer the train from the control post on the lower platform." CR>)>)
        (<VERB? RUB>
   <TELL "The brass is warm, and very slightly sticky, as though someone pressed it with a cup of tea in the other hand." CR>)
        (<VERB? MOVE>
@@ -381,7 +389,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,TICKET-HALL> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "The platform bell rings. A train is asking to stop. You're alone on the night shift, and the timetable says it was due yesterday." CR CR>
+ <TELL "The platform bell rings. Yesterday’s train is asking to stop. You’re alone on nights. Before you answer, is there really a train on the track?" CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -714,7 +722,13 @@
         <TELL "The signal carries her voice, not the rest of her." CR>)>>
 
 <ROUTINE SN-RING-PROP-F ()
- <COND (<VERB? EXAMINE> <TELL "A single lead runs to the gauge circuit. Pulling the handle sends a low signal without changing the berth interlock." CR>)
+ <COND (<VERB? LISTEN>
+        <COND (,SN-CALLED <PERFORM ,V?LISTEN ,SN-NELLA-VOICE>)
+              (T <TELL "The mouthpiece is quiet." CR>)>)
+       (<AND <VERB? TELL HELLO> <EQUAL? ,PRSO ,SN-RING-PROP>>
+        <COND (,SN-CALLED <TELL "Nella is on the line. You can speak to her directly." CR>)
+              (T <TELL "The handle sends a call. There’s no voice in the mouthpiece yet." CR>)>)
+       (<VERB? EXAMINE> <TELL "A single lead runs to the gauge circuit. Pulling the handle sends a low signal without changing the berth interlock." CR>)
        (<VERB? MOVE>  <SN-DO-CALL>)>>
 
 <ROUTINE SN-PANEL-PROP-F ()
@@ -993,8 +1007,9 @@
               (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
               (T <TELL "She notices what you're looking at. “Only got one sleeve left that fits,” she says." CR>)>)
        (<VERB? TELL HELLO>
-        <COND (<NOT ,SN-CLAIM-OFFERED> <SN-CLAIM-INVITE>)
-              (T <TELL "Venn sets the pen on the counter. “The slot takes one hand at a time. Pass it to me if you want me to keep it.”" CR>)>)
+        <COND (<IN? ,SN-BOGIE-TWILL ,SN-CLAIM-PORTER>
+               <TELL "“The thread just reaches,” Venn says without looking up. She draws the torn edges together." CR>)
+              (T <SN-CLAIM-INVITE>)>)
        (<VERB? TAKE ATTACK RUB>
         <TELL "Your hand meets glass. Venn's doesn't." CR>)>>
 

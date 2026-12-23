@@ -2,6 +2,7 @@ local Walk = require("tests.story_walk")
 local walk = Walk.new("books-de.house-of-the-ebb.house-of-the-ebb", 71)
 local env = walk.env
 walk:play({
+	{ "schau dir Kit an", expect = "Ölzeug" },
 	"Norden", "Nordosten", { "untersuche modell", expect = "ein Licht" },
 	"nimm die Übungskarte", "Osten",
 	"stecke die Übungskarte in die Sichthaube",
@@ -28,7 +29,8 @@ walk:play({
 	{ "schau durch die Sichthaube", expect = "Gewebe" },
 	"Süden", "öffne den Leinwandschirm", "Norden", "schau durch die Sichthaube",
 	"nimm die Übungskarte", "Westen", "Südwesten",
-	{ "zeige Übungskarte zu Kit", expect = "Ich habe ihm einen Platz freigehalten" },
+	{ "zeige Kit die Übungskarte", expect = "Ich habe ihm einen Platz freigehalten" },
+	{ "zeige Übungskarte zu Kit", expect = "Kit gibt die Karte zurück" },
 })
 assert(env.EBB_SIGHT_SHARED and env.EBB_SIGHT_SAW_REFLECTION)
 print("Das Haus der Ebbe: Licht und Spiegelbild im Sichtkasten geprüft")

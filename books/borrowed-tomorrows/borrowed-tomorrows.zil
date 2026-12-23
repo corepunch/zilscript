@@ -10,7 +10,7 @@
 <PROPDEF CAPACITY 0>
 <PROPDEF VALUE 0>
 <PROPDEF TVALUE 0>
-<GLOBAL SNAPSHOT-LAYOUT "borrowed-tomorrows:last-fitting-wedge-1">
+<GLOBAL SNAPSHOT-LAYOUT "borrowed-tomorrows:en-conversation-7">
 <INSERT-FILE "zork.main">
 <INSERT-FILE "zork.clock">
 <INSERT-FILE "zork.parser">

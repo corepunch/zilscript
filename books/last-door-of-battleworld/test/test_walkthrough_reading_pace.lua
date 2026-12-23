@@ -17,6 +17,10 @@ local function includes(output, fragment)
 end
 
 local c = cases
+for _, name in ipairs({ "storm", "spider-man", "ironman", "choose iron man", "choose spider man" }) do
+	local game = Walk.new("books.last-door-of-battleworld.last-door-of-battleworld", 97)
+	game:play({ { name, expect = c.coil }, { "storm", expect = "already chosen" } })
+end
 do
 	local walk = Walk.new("books.last-door-of-battleworld.last-door-of-battleworld", 97)
 	local env = walk.env
@@ -24,7 +28,7 @@ do
 	local opening = walk:command(c.choose)
 	local _, words = opening:gsub("%S+", "")
 	assert(words <= c.limit, string.format("opening: %d words, limit %d", words, c.limit))
-	includes(setup, c.choose)
+	includes(setup, "Pick your hero: Spider-Man, Storm or Iron Man.")
 	includes(opening, c.help)
 	includes(opening, c.coil)
 	assert(not opening:find(c.lore, 1, true) and not opening:find(c.origin, 1, true))
@@ -37,18 +41,29 @@ do
 	walk:play({c.repair, c.north, c.north})
 	includes(walk:command(c.north), c.spanBlock)
 	assert(env.HERE == env.SPAN)
+	includes(walk:command("examine bridge"), "A small boat hangs below the broken bridge")
 	walk:command(c.handle)
 	assert(env.EVACUATED)
+	includes(walk:command("examine bridge"), "The empty boat taps against the bridge")
 
 	walk:command(c.north)
 	includes(walk:command(c.tags), c.joke)
 	Evacuation.readyVillage(walk, 1)
 	walk:command(c.north)
 	includes(walk:command(c.doom), c.doomText)
-	includes(walk:command(c.door), c.home)
+	local door = walk:command(c.door)
+	includes(door, c.home)
+	includes(door, "keeps the door from opening any farther")
+	includes(walk:command("refuse doom"), "haven't read the terms yet")
 	assert(not env.BW_OFFER_SEEN, "Doom's conversation is separate from his written offer")
 	includes(walk:command(c.sign), c.terms)
 	assert(env.BW_OFFER_SEEN and not env.BW_WON)
+	local offerScore = env.SCORE
+	walk:command("accept loom")
+	assert(not env.BW_WON and walk:running())
+	includes(walk:command("refuse doom"), "Home isn't a gift")
+	includes(walk:command("refuse offer"), "already refused")
+	assert(env.BW_OFFER_REFUSED and env.SCORE == offerScore)
 
 	walk:play({c.north, c.north})
 	includes(walk:command(c.lever), c.converterBlock)

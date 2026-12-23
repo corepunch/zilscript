@@ -16,29 +16,26 @@ answer erases the work on the other side.
 
 | Beat | Opens or changes | Where the next beat reads it |
 | --- | --- | --- |
-| Meridian Bridge | The rescue strap steadies the tram; rescuing the passengers opens the east route. | Conditional exit from `BRIDGE`; `TRAM-F`. |
-| Bridge → relay | Aim the inspection lamp so the drone looks away; use the lever to take control. | `MD-RELAY` opens the river stairs. This is clearance, not victory. |
-| Riverbank → Triage Junction | Raise the platform, secure the ferry line, rescue Inez, and send one signal. | `MD-CREW` chooses clinic or market; Inez physically travels before she can help. Read the quay manifest for both rescues. |
-| Clinic and market, either order | Raise the ramp and evacuate the ward; clear the loaded cart and bring down the stallholders. Each roof must report. | The clinic releases the insulated link, the market the buffer cell; the two reports open the Heights. |
+| Meridian Bridge | The strap steadies the tram. The passengers still need help reaching the net. | Conditional exit from `BRIDGE`; `TRAM-F`. |
+| Bridge → relay | The drone follows the inspection lamp, leaving the lever clear. | `MD-RELAY` opens the route west to the ferry. |
+| Riverbank → Triage Junction | The tide slate explains the pump. The hook secures the ferry once the platform rises. | Inez can answer one call. Her notes in the quay manifest matter in both districts. |
+| Clinic and market, either order | Raise the ramp and brake the ward trolley. Brace the bench below the high stalls. | The bay intercom and roof beacon carry the all-clears. The link is in the ward and the cell is on the market roof. |
 | Heights → relay | Seat both supplies, confirm the horn, test the transfer, and report from the feeder. | `MD-CLEAR` allows the final lever. `MD-CITY-ENDING` reports who received help and any earned side beats. |
 
-The two crew routes are alternatives, not separate campaigns. The
-clinic's pump and market's wheel chock keep the district without a
-crew playable. The prepared main routes show no numeric status or
-rolls. The older risky rescue/combat and explicit status requests are
-still available; don't put them back into mandatory play.
+The crew can lift the receiving ramp or clear the market aisle. The hand
+pump and rescue bench remain usable without them. The dispatch changes
+where Inez appears, what she says and which crew answers first at the lookout.
 
 ## Districts and scenes
 
 | Area / entrance | What belongs here | Optional handoff or consequence |
 | --- | --- | --- |
-| Lower bridge, down after the tram rescue | Handover porch, rescue cot, recessed hatch, and handwheel arch. The boy wants to be the one offering a hand. | Moving the unoccupied cot exposes the same wheel; only relay clearance permits the dry River Stairs shortcut. |
-| Relay south | Inspection cradle, two sills, retaining pin, tool cup, and foot stair. Salma has work to do even without the player. | The real chalk can fall into the upper net and be recovered. A mark is recorded only if it is left at the survey bench. |
-| River Stairs down / Eel Steps east | Tide level, maintenance gate, flood-rail walk and drifting pennant. | The same pennant can be caught early or recovered downstream; hanging it calls Nabil to open a dry route. |
-| Ambulance Bay east | Clinic's optional stair/roof loop and the rehearsal below Toy Repair and Recovery Nook. | The felt changes the practice bell; Mina chooses a note and can keep it on the hook. Showing the bell is not giving it away. |
-| Market Arcade up | Working balconies, packing nursery, cold-store crossing. | Stallholders' safety precedes the crossing; a real brace and an open route can change the final view. |
-| Footway Arch down | The civic shelter, coat ramp, sorting loft and return nook. | An overheard exchange can be missed; Jude can still explain. Heat dries a real claim which can be filed or taken back. |
-| Heights Steps up | Watch posts and dry catwalk around the main transfer route. | The Watch can use the extra link once the transfer is tested; never make it a second feeder sequence. |
+| Bridge, down after the rescue | Handover Porch and Handwheel Arch | The cot blocks the hatch. After relay clearance the wheel can open the service door for the crew. |
+| Relay, south | Inspection Cradle | The keeper protects the chalk tube during travel. The net catches it if loose. The inspection bench is at Feeder Landing. |
+| Ferry Landing, south | Tide Arcade, Drowned Reading Room and Pump Walk | The library pennant fits the signal arm at Turn Arch. Nabil checks the low step for people coming ashore. |
+| Quay Shelter, west | Sorting Loft | The wet claim identifies a missing coat. The return clips let the queue see it. |
+| Ambulance Bay, east | Bell Bench and Rehearsal Landing | The felt changes the bell's sound. Mina can reach it on the low hook. |
+| Triage Junction, up after both reports | Heights Steps through Feeder Landing | The ledger identifies the two parts. Both crews answer at the lookout before the transfer test. |
 
 ## State and boundaries
 
@@ -48,9 +45,8 @@ still available; don't put them back into mandatory play.
 - `MD-DISPATCH-CREW` and `I-MD-CREW-WALK` own travel. `MD-CREW` is the
   chosen destination, while `MD-CREW-PHASE` records arrival. A missed
   spoken update never moves the crew back or grants help too early.
-- `I-MD-INSPECTION-CRADLE`, `I-MD-PENNANT-DRIFT` and
-  `I-MD-CLAIM-DRY` are separate processes. Logic reads where the real
-  object is; text follows that state and only prints within earshot.
+- `I-MD-INSPECTION-CRADLE` moves the cradle and `I-MD-LOW-WALK`
+  gives Nabil time to check the step. The coat claim dries when handled.
 - The coat clips, signal arm, bell hook, and survey bench are real
   supports. Check contents rather than adding a parallel outcome flag
   just to print the ending. The rescue chain never requires these gifts.
@@ -60,10 +56,11 @@ still available; don't put them back into mandatory play.
 | Work | Source and search anchors |
 | --- | --- |
 | Move a route or improve an entrance | [places.zil](places.zil): `BRIDGE`, `MD-TRIAGE`, `MD-HANDWHEEL-ARCH`, `MD-INSPECTION-CRADLE`. The actual exit properties drive navigation. |
-| Change how a thing responds or how access is blocked | [things.zil](things.zil): `TRAM-F`, `MD-SEND-CREW`, `MD-SUPPLY-WELL-CONT`, `MD-TURN-ESCAPE-STEM`. Portable wheel, felt and pennant in [rarities.zil](rarities.zil). |
+| Change how a thing responds or how access is blocked | [things.zil](things.zil): `TRAM-F`, `MD-SEND-CREW`, `MD-SUPPLY-WELL-CONT`, `MD-TURN-ESCAPE-STEM`. The rescue strap is in [rarities.zil](rarities.zil). |
 | Change who is present, what they want, or what they say | [people.zil](people.zil): `MD-DECKHAND-F`, `MD-INEZ-APPEARANCE`, `MD-YELLOW-BOY-F`, `MD-JUDE-F`. Drone in [monsters.zil](monsters.zil). |
 | Change timing or the ending | [events.zil](events.zil): `MD-DISPATCH-CREW`, `I-MD-CREW-WALK`, `MD-CITY-ENDING`. State declarations in [constants.zil](constants.zil). |
 | Add a genuinely supported parser phrase | [syntax.zil](syntax.zil) binds the phrase, [verbs.zil](verbs.zil) is for generic local verb handling, and the target object's action performs the work. Don't add parallel choice menus. |
+| Change a clue | [verbs.zil](verbs.zil) handles the main route. [misc.zil](misc.zil) selects optional scenes by room in `MD-OPTIONAL-HINT`. |
 
 ## Reuse and regressions
 

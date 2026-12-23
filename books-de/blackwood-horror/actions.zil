@@ -163,10 +163,10 @@ der Spieler nie im Dunkeln steht."
     <COND (<EQUAL? .RARG ,M-LOOK>
            <TELL "Jeder Schritt hallt in der weiten überfluteten Kammer.">
            <COND (,STEAM-DOOR-OPEN
-                  <TELL " Dampf kräuselt sich aus der offenen Tür zum gekachelten Raum östlich.">)
+                  <TELL " Durch die offene Tür im Osten siehst du die Kacheln des Hydrotherapieraums.">)
                  (T
-                  <TELL " Rost versiegelt die Metalltür östlich.">)>
-           <TELL " Der Gang wird nördlich enger. Der Flur liegt südlich." CR>)>>
+                  <TELL " Die rostige Metalltür im Osten trägt die Aufschrift HYDROTHERAPIE.">)>
+           <TELL " Im Norden führt ein enger Gang zur Isolierstation. Im Süden geht es zum Kellerflur." CR>)>>
 
 
 <ROUTINE OAK-DESK-DESC-F (RARG)
@@ -177,7 +177,7 @@ der Spieler nie im Dunkeln steht."
 
 <ROUTINE DIRECTORS-OFFICE-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
-           <TELL "Der Schreibtisch des Direktors ist noch immer poliert.">
+           <TELL "Auf dem blanken Schreibtisch des Direktors fällt ein dickes rotes Buch auf.">
            <COND (<FSET? ,WALL-SAFE ,INVISIBLE> <TELL " Dr. Mordecais Porträt hängt darüber.">)
                  (T <TELL " Darüber hängt das Porträt auf seinem Scharnier zur Seite geschwungen und zeigt ">
                     <COND (<FSET? ,WALL-SAFE ,OPENBIT> <TELL "einen offenen">) (T <TELL "einen">)>
@@ -188,20 +188,65 @@ der Spieler nie im Dunkeln steht."
 
 <SYNTAX SAY HELLO = V-SAY-HELLO>
 <SYNTAX SAGE HALLO = V-SAY-HELLO>
+;"Die Schlösser stehen im Raum, die passenden Werkzeuge trägt der Spieler.
+  Bei gleichen Wortanfängen trennt der zweite Suchlauf die beiden Bereiche."
+<SYNTAX UNLOCK OBJECT (ON-GROUND IN-ROOM) WITH OBJECT (HELD CARRIED HAVE) = V-UNLOCK>
+<SYNTAX OPEN OBJECT (ON-GROUND IN-ROOM) WITH OBJECT (HELD CARRIED HAVE) = V-OPEN>
+<SYNTAX OPEN OBJECT (ON-GROUND IN-ROOM) = V-OPEN>
 <SYNTAX HINT = V-HINTS>
-<SYNONYM HINT HINTS>
+<SYNONYM DIG GRABE SCHÖPFE SCHOEPFE>
+<SYNTAX BENUTZE OBJECT WITH OBJECT (ON-GROUND IN-ROOM) = V-BH-USE-PAIR>
+<SYNTAX FÜLLE OBJECT WITH OBJECT = V-BH-PREPARE>
+<SYNTAX FÜLLE OBJECT IN OBJECT = V-BH-PREPARE>
+<SYNTAX FÜLLE OBJECT FROM OBJECT = V-BH-PREPARE>
+<SYNTAX PULL OBJECT WITH OBJECT = V-BH-PREPARE>
+<SYNONYM FÜLLE FÜLL FUELLE>
+<SYNTAX TAKE OBJECT WITH OBJECT = V-BH-PREPARE>
+<SYNONYM BENUTZE BENUTZ VERWENDE>
+<ROUTINE V-BH-USE-PAIR ()
+    <COND (<AND <EQUAL? ,PRSO ,ANCIENT-RELIC> <EQUAL? ,PRSI ,PATIENT-189>>
+           <COND (<BLACKWOOD-AT-HAND? ,PRSO> <PERFORM ,V?SHOW ,PRSO ,PRSI>)
+                 (T <TELL "Du hast die Reliquie nicht zur Hand." CR>)>)
+          (T <V-BH-PREPARE>)>>
+
+<ROUTINE V-BH-PREPARE ()
+    <COND (<OR <AND <EQUAL? ,PRSO ,SYRINGE> <EQUAL? ,PRSI ,STRANGE-SERUM>>
+               <AND <EQUAL? ,PRSO ,STRANGE-SERUM> <EQUAL? ,PRSI ,SYRINGE>>>
+           <COND (<NOT <AND <BLACKWOOD-AT-HAND? ,SYRINGE> <BLACKWOOD-AT-HAND? ,STRANGE-SERUM>>>
+                  <TELL "Du brauchst die Spritze und die Phiole griffbereit." CR>)
+                 (T <TELL "Du hältst Spritze und Phiole bereit. Erst wenn der Patient beim Anblick des silbernen Kreuzes stillhält, ist Zeit für die Dosis." CR>)>)
+          (<OR <AND <EQUAL? ,PRSO ,COAL-SHOVEL> <EQUAL? ,PRSI ,COAL-BIN ,LUMP-OF-COAL>>
+               <AND <EQUAL? ,PRSI ,COAL-SHOVEL> <EQUAL? ,PRSO ,COAL-BIN ,LUMP-OF-COAL>>>
+           <COND (<NOT <IN? ,LUMP-OF-COAL ,COAL-BIN>> <TELL "Im Behälter ist nur noch nasser Staub." CR>)
+                 (T <UNCOVER ,COAL-BIN> <PERFORM ,V?TAKE ,LUMP-OF-COAL>)>)
+          (T <TELL "So passen die beiden nicht zusammen." CR>)>>
+<SYNONYM HINT HINTS HILFE TIPP HINWEIS>
 <SYNTAX PEEL OBJECT = V-MOVE PRE-MOVE>
 <SYNTAX SCRAPE OBJECT = V-SCRAPE>
 <SYNTAX SCRAPE OBJECT WITH OBJECT = V-SCRAPE>
 <SYNTAX INJECT OBJECT WITH OBJECT = V-INJECT>
-<SYNTAX SHOW OBJECT (HELD CARRIED HAVE) TO OBJECT = V-SHOW>
+;"Patient und Patientenakte haben denselben Wortanfang. Die angesprochene
+  Person steht im Raum, auch wenn die Akte im Gepäck ist."
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) ABOUT OBJECT = V-TELL>
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) = V-TELL>
+<SYNTAX TALK WITH OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) = V-TELL>
+<SYNTAX SHOW OBJECT (HELD CARRIED HAVE) TO OBJECT (ON-GROUND IN-ROOM) = V-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) OBJECT (HELD CARRIED HAVE) = V-BH-SHOW-TO>
+<SYNTAX SHOW OBJECT (HELD CARRIED HAVE) AN OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) = V-SHOW>
+<SYNTAX SEARCH OBJECT IN OBJECT = V-BLACKWOOD-INDEX-LOOKUP>
 <SYNTAX KINDLE OBJECT WITH OBJECT = V-IGNITE>
 <SYNTAX ENTZÜNDE OBJECT WITH OBJECT = V-IGNITE>
+<SYNTAX ENTZÜNDE OBJECT = V-LAMP-ON>
+<SYNTAX ENTZÜNDE AN OBJECT = V-LAMP-ON>
+<SYNONYM ENTZÜNDE ZÜNDE ZUENDE>
 <SYNTAX SCHALTE OBJECT = V-LAMP-ON>
+<SYNTAX SCHALTE AN OBJECT = V-LAMP-ON>
+<SYNTAX LOOK AN OBJECT (HELD CARRIED ON-GROUND IN-ROOM MANY) = V-EXAMINE>
 <SYNTAX DREHE OBJECT (FIND TURNBIT) (HELD CARRIED ON-GROUND IN-ROOM) = V-TURN-BARE>
 <SYNTAX INJIZIERE OBJECT WITH OBJECT = V-INJECT>
 <SYNTAX TURN OBJECT (FIND TURNBIT) (HELD CARRIED ON-GROUND IN-ROOM) = V-TURN-BARE>
 <SYNTAX LISTEN = V-LISTEN-AROUND>
+<SYNTAX LISTEN ON OBJECT = V-LISTEN>
 <SYNTAX SMELL = V-SMELL-AROUND>
 <SYNTAX SITDOWN = V-SIT-DOWN>
 <SYNTAX SITDOWN ON OBJECT = V-CLIMB-ON>
@@ -499,7 +544,7 @@ sodass das Untersuchen die Tür weit öffnet, wie das Öffnen es tut."
                 <COND (,BOILER-LIT
                        <TELL "Der Kessel brüllt mit neuem Leben. Seine Drucknadel zittert im gelben Band, und Wärme pulsiert durch die Rohre zum überfluteten Flügel." CR>)
                       (<IN? ,LUMP-OF-COAL ,IRON-BOILER>
-                       <TELL "Die offene Feuerkammer des Kessels enthält frische Kohle. Sie braucht eine gleichmäßige Flamme zum Brennen." CR>)
+                       <TELL "Die offene Feuerkammer des Kessels enthält frische Kohle. Am Rand zeichnet sich im Ruß der Abdruck einer Laterne ab. Ihre Flamme würde bis an die Kohle reichen." CR>)
                       (T
                        <TELL "Der Kessel ist ein massiges Eisenbiest. Seine offene Feuerkammer ist schwarz vor Ruß und leer von brauchbarem Brennstoff.">
                        <COND (<IN? ,COAL-SHOVEL ,IRON-BOILER>
@@ -513,7 +558,7 @@ sodass das Untersuchen die Tür weit öffnet, wie das Öffnen es tut."
                 <COND (,BOILER-LIT
                        <TELL "Der Kessel brennt bereits gleichmäßig." CR>)
                       (T
-                       <TELL "Der Kessel hat keinen Schalter. Er muss befeuert und mit einer Flamme entzündet werden." CR>)>
+                       <TELL "Die Feuerkammer braucht eine Flamme. Der Docht einer brennenden Laterne würde reichen." CR>)>
                 <RTRUE>)
           (<VERB? KNOCK KICK>
            <COND (,BOILER-LIT <TELL "Das Eisen ist jetzt viel zu heiß zum Anfassen. Selbst deine Knöchel in der Nähe spüren die Hitze." CR>)
@@ -529,7 +574,7 @@ sodass das Untersuchen die Tür weit öffnet, wie das Öffnen es tut."
          <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH OPEN>
                 <UNCOVER ,COAL-BIN>
                 <COND (<IN? ,LUMP-OF-COAL ,COAL-BIN>
-                       <TELL "Das meiste Kohle ist zu nassem schwarzem Staub zusammengebrochen, aber ein festes Kohlestück könnte noch brennen. Eine Schaufel würde die schmutzige Feinkohe von deinen Händen fernhalten." CR>)
+                       <TELL "Unter einer Schicht aus nassem Staub steckt ein Stück Kohle. Neben dem Stück ist gerade genug Platz für ein Schaufelblatt." CR>)
                       (T
                        <TELL "Im Kohlebehälter bleibt nur nasser Kohlestaub übrig. Das letzte Stück hinterließ ein Quadrat nackten Zinns am Boden." CR>)>
                 <RTRUE>)
@@ -544,7 +589,7 @@ sodass das Untersuchen die Tür weit öffnet, wie das Öffnen es tut."
                 <RTRUE>)
                (<AND <VERB? TAKE> <IN? ,LUMP-OF-COAL ,COAL-BIN>
                      <NOT <IN? ,COAL-SHOVEL ,WINNER>>>
-                <TELL "Die Kohle liegt unter nassem, öligem Feinkohle. Du brauchst etwas Breites genug, um sie herauszuschaufeln." CR>
+                <TELL "Unter dem nassen Staub bekommst du die Kohle nicht zu fassen. Du brauchst ein breites Schaufelblatt." CR>
                 <RTRUE>)
                (<AND <VERB? TAKE> <IN? ,LUMP-OF-COAL ,COAL-BIN>>
                 <TELL "Mit der Schaufel hebelst du ein festes Stück aus der verdichteten Kohle und nimmst es." CR>
@@ -684,7 +729,7 @@ sodass das Untersuchen die Tür weit öffnet, wie das Öffnen es tut."
                (<AND <VERB? OPEN>
                      <NOT ,STEAM-DOOR-OPEN>
                      ,VALVE-TURNED-FLAG>
-                <TELL "Der Dampf aus dem Ventil im Kellerflur hat die Korrosion gelöst. Mit Kraft reiß du die " D ,SEALED-DOOR " auf. Dahinter liegt östlich ein Hydrotherapieraum." CR>
+                <TELL "Der Dampf aus dem Ventil im Kellerflur hat die Korrosion gelöst. Du reißt die Metalltür mit beiden Händen auf. Dahinter liegt östlich ein Hydrotherapieraum." CR>
                 <SETG STEAM-DOOR-OPEN T>
                 <RTRUE>)
           (<VERB? KNOCK KICK>
@@ -928,7 +973,7 @@ sodass das Untersuchen die Tür weit öffnet, wie das Öffnen es tut."
                 <RTRUE>)
                (<AND <VERB? OPEN>
                      <NOT <FSET? ,HOLLOW-BOOK ,OPENBIT>>>
-                <TELL "Du betätigst den Messingsriegel und öffnest das Buch. Die Seiten sind fest verklebt -- es ist gar kein Buch, sondern ein hohles Versteck. Darin findest du einen kleinen Schlüssel." CR>
+                <TELL "Du betätigst den Messingsriegel und öffnest das Buch. Die Seiten sind fest verklebt -- es ist gar kein Buch, sondern ein hohles Versteck. Darin findest du einen kleinen Tresorschlüssel." CR>
                 <FSET ,HOLLOW-BOOK ,OPENBIT>
                 <RTRUE>)
                (<VERB? READ>
@@ -940,7 +985,7 @@ sodass das Untersuchen die Tür weit öffnet, wie das Öffnen es tut."
           (<VERB? RUB>
            <TELL "Das Leder ist glatt und warm, seltsam warm." CR>)>>
 
-"Der Tresor ist INVISIBLE hinter dem Porträt, bis das Porträt untersucht oder
+"Der Wandtresor ist INVISIBLE hinter dem Porträt, bis das Porträt untersucht oder
 bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf einem Scharnier."
 
 <ROUTINE REVEAL-SAFE ()
@@ -961,7 +1006,7 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
                        <REVEAL-SAFE>
                        <TELL "Das Porträt schwingt auf einem versteckten Scharnier beiseite und enthüllt einen in die Verkleidung eingelassenen Wandtresor." CR>)
                       (T
-                       <TELL "Das Porträt hängt bereits vom Tresor weggeklappt." CR>)>
+                       <TELL "Hinter dem aufgeklappten Porträt liegt der Wandtresor frei." CR>)>
                 <RTRUE>)
                (<VERB? RUB>
                 <TELL "Du streckst die Hand aus, um das Porträt zu berühren. Die Farbe fühlt sich seltsam warm an. Du könntest schwören, dass sich die Augen bewegt haben." CR>
@@ -981,22 +1026,22 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
                 <RTRUE>)
                (<AND <VERB? EXAMINE>
                      <FSET? ,WALL-SAFE ,OPENBIT>>
-                <TELL "Der Tresor ist offen. Seine grüne Filzauskleidung ist rund um die Schlüsselhaken abgenutzt." CR>
+                <TELL "Der Wandtresor ist offen. Seine grüne Filzauskleidung ist rund um die Schlüsselhaken abgenutzt." CR>
                 <RTRUE>)
                (<AND <VERB? EXAMINE> ,SAFE-UNLOCKED>
-                <TELL "Der Tresor ist geschlossen, aber aufgeschlossen. Der Griff dreht sich ohne Schlüssel." CR>)
+                <TELL "Der Wandtresor ist geschlossen, aber aufgeschlossen. Der Griff dreht sich ohne Schlüssel." CR>)
                (<VERB? EXAMINE>
-                <TELL "Der Tresor ist verschlossen. Kratzer laufen vom Schlüsselloch herunter, als hätte jemand immer wieder versucht, es im Dunkeln zu finden." CR>
+                <TELL "Der Wandtresor ist verschlossen. Kratzer laufen vom Schlüsselloch herunter, als hätte jemand immer wieder versucht, es im Dunkeln zu finden." CR>
                 <RTRUE>)
                (<AND <VERB? OPEN UNLOCK>
                      <FSET? ,WALL-SAFE ,OPENBIT>>
-                <TELL "Der Tresor ist bereits offen." CR>
+                <TELL "Der Wandtresor ist bereits offen." CR>
                 <RTRUE>)
                (<VERB? CLOSE>
                 <COND (<FSET? ,WALL-SAFE ,OPENBIT>
                        <FCLEAR ,WALL-SAFE ,OPENBIT>
                        <TELL "Du schließt den Tresor. Der Riegel ist noch zurückgezogen." CR>)
-                      (T <TELL "Der Tresor ist bereits geschlossen." CR>)>)
+                      (T <TELL "Der Wandtresor ist bereits geschlossen." CR>)>)
                (<AND <VERB? OPEN UNLOCK> ,SAFE-UNLOCKED>
                 <FSET ,WALL-SAFE ,OPENBIT>
                 <TELL "Der Tresor schwingt wieder auf." CR>
@@ -1005,12 +1050,12 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
                 <RTRUE>)
                (<AND <VERB? OPEN UNLOCK>
                      <NOT <AND <HELD? ,SAFE-KEY> <ACCESSIBLE? ,SAFE-KEY>>>>
-                <TELL "Der Tresor ist verschlossen. Du brauchst den Schlüssel." CR>
+                <TELL "Der Wandtresor ist verschlossen. Ein kleiner Schlüssel mit der Nummer S-001 passt ins Schloss." CR>
                 <RTRUE>)
                (<AND <VERB? OPEN UNLOCK>
                      <NOT <FSET? ,WALL-SAFE ,OPENBIT>>
                      <AND <HELD? ,SAFE-KEY> <ACCESSIBLE? ,SAFE-KEY>>>
-                <TELL "Du schließt " D ,WALL-SAFE " mit " D ,SAFE-KEY " auf. Darin befinden sich Dr. Mordecais private Notizen und ein Kapellenschlüssel." CR>
+                <TELL "Du schließt den Wandtresor mit dem Tresorschlüssel auf. Darin befinden sich Dr. Mordecais private Notizen und ein Kapellenschlüssel." CR>
                 <SETG SAFE-UNLOCKED T>
                 <FSET ,WALL-SAFE ,OPENBIT>
                 <RTRUE>)
@@ -1096,7 +1141,7 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
                (<AND <VERB? OPEN UNLOCK>
                      <NOT ,CHAPEL-UNLOCKED>
                      <IN? ,CHAPEL-KEY ,WINNER>>
-                <TELL "Du steckst " D ,CHAPEL-KEY " ins Schloss. Er dreht sich mit einem schweren Klonk. Die Tür schwingt langsam auf und enthüllt Dunkelheit dahinter. Ein übler Wind weht heraus, der den Geruch von Verfall trägt." CR>
+                <TELL "Du steckst den Kapellenschlüssel ins Schloss. Er dreht sich mit einem schweren Klonk. Die Tür schwingt langsam auf und enthüllt Dunkelheit dahinter. Ein übler Wind weht heraus, der den Geruch von Verfall trägt." CR>
                 <SETG CHAPEL-UNLOCKED T>
                 <RTRUE>)
                (<VERB? READ>
@@ -1149,56 +1194,99 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
            <TELL "Patient 189 neigt den Kopf. Grünes Licht lodert in seinen Augen auf. Etwas Kaltes greift in deine Brust. Du bist nicht bereit." CR>
            <RTRUE>)>>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
           (T
            <SETG HINT-KEY .KEY>
            <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
-    <COND (<NOT ,CHAINS-CUT-FLAG>
+    <COND (<AND <NOT ,PATIENT-FILE-LORE> <NOT ,CHAINS-CUT-FLAG>
+                <NOT <HERE? OPERATING-THEATER PATIENT-WARD MORGUE>>>
+           <SHOW-HINT 7
+              "Die Stimme aus deinem Traum hat eine Nummer genannt."
+              "Das Empfangszimmer liegt westlich der Eingangshalle. Dort könnten noch Unterlagen liegen."
+              "Zwischen den Papieren auf dem Boden des Empfangszimmers glänzt etwas. Sieh dort nach.">)
+          (<NOT ,CHAINS-CUT-FLAG>
            <SHOW-HINT 1
-              "Die gekettetete Leichenhallentür soll geöffnet werden."
-              "Das Operationstheater enthält ein Schneidinstrument."
-              "Nimm das Skalpell und benutze es an den Ketten."
-              "GREIFE KETTEN MIT SKALPELL AN">)
+              "Vor der Leichenhalle hält etwas die Griffe zusammen."
+              "Im Operationssaal steht ein Schrank mit Instrumenten."
+              "Das Eisen hängt lose. Eine schmale Klinge könnte unter den Lederriemen gleiten.">)
+          (<AND <IN? ,STRANGE-SERUM ,REFRIGERATED-DRAWERS> <HERE? MORGUE>
+                <FSET? ,REFRIGERATED-DRAWERS ,OPENBIT>>
+           <TELL "Auf der leuchtenden Serumphiole steht die Nummer 237. Jemand hat daneben die Nummer des Patienten eingeritzt." CR>)
+          (<AND <IN? ,STRANGE-SERUM ,REFRIGERATED-DRAWERS>
+                <HERE? PATIENT-WARD MORGUE>>
+           <TELL "Hinter der geöffneten Tür liegt die Leichenhalle. Aus dem Rand einer Kühlschublade dringt schwaches grünes Licht." CR>)
           (<NOT ,VALVE-TURNED-FLAG>
            <SHOW-HINT 2
               "Die versiegelte Osttür braucht mehr als Muskelkraft."
               "Folge den Kellerrohren zurück zu ihrem Ventil."
-              "Öffne das Ventil im Kellerflur, um Dampf freizusetzen."
-              "DREHE VENTIL">)
+              "Das Ventil im Kellerflur sitzt am Dampfrohr vor der versiegelten Tür.">)
+          (<AND <NOT ,CABINET-THAWED> ,BOILER-LIT>
+           <TELL "Der Kessel brennt. Die Wärme wandert durch die Rohre nach Norden. Am Medizinschrank zeigt die Frostschicht, wie weit sie schon gekommen ist." CR>)
+          (<AND <NOT ,CABINET-THAWED> <IN? ,LUMP-OF-COAL ,IRON-BOILER>>
+           <TELL "Frische Kohle liegt in der Feuerkammer. In der Abstellkammer westlich des Kellerflurs steht eine Öllaterne." CR>)
+          (<AND <NOT ,CABINET-THAWED> <HELD? ,LUMP-OF-COAL>>
+           <TELL "Die Kohle ist trocken genug. Hinter der offenen Feuerkammer des Kessels verlaufen die Heizrohre." CR>)
           (<NOT ,CABINET-THAWED>
            <SHOW-HINT 3
-              "Die Spritze ist sichtbar, aber der gefrorene Schrank öffnet sich nicht."
+              "Der Medizinschrank im Hydrotherapieraum braucht anhaltende Wärme."
               "Die Heizungskellerrohre führen zum Hydrotherapieraum."
-              "Benutze die Schaufel, um Kohle zu holen, leg sie in den Kessel, dann entzünde ihn mit der beleuchteten Laterne."
-              "NIMM SCHAUFEL; NIMM KOHLE; LEGE KOHLE IN KESSEL; LICHTE LATERNE; ENTFACHE KESSEL MIT LATERNE; WARTE">)
+              "Die Kohle sitzt tief im Behälter. Neben dem Kessel liegt eine Schaufel.">)
+          (<AND <NOT ,STEAM-DOOR-OPEN> <IN? ,SYRINGE ,MEDICINE-CABINET> <HERE? FLOODING-CHAMBER BASEMENT-CORRIDOR BOILER-ROOM>>
+           <TELL "Nördlich des Kellerflurs liegt die überflutete Kammer. Der Dampf hat den Rost an der östlichen Metalltür gelöst. Dahinter liegt der Hydrotherapieraum." CR>)
+          (<AND <IN? ,SYRINGE ,MEDICINE-CABINET> <HERE? HYDROTHERAPY-ROOM FLOODING-CHAMBER BASEMENT-CORRIDOR BOILER-ROOM>>
+           <SHOW-HINT 8
+              "Das Eis am Medizinschrank ist geschmolzen. Hinter der Scheibe glänzt Glas."
+              "Nördlich des Kellerflurs liegt die überflutete Kammer. Ihre östliche Tür führt zur Hydrotherapie."
+              "Im Medizinschrank liegt die Spritze für die Behandlung von Patient 189.">)
+          (<AND <NOT ,CHAPEL-UNLOCKED> <IN? ,CHAPEL-KEY ,WINNER>>
+           <COND (<HERE? STAFF-QUARTERS>
+                  <TELL "Das Kreuz am Kopf des Eisenschlüssels passt genau zur Gravur im Schloss der nördlichen Eichentür." CR>)
+                 (T <TELL "Vom Direktionsbüro führt eine Treppe nach Norden zu den Personalunterkünften. Dahinter liegt die Kapelle. Der Schlüssel trägt ein Kreuz." CR>)>)
+          (<AND <NOT ,CHAPEL-UNLOCKED> ,SAFE-UNLOCKED <IN? ,CHAPEL-KEY ,WALL-SAFE>>
+           <TELL "Im Wandtresor des Direktors liegt unter den Notizen noch ein schwerer Eisenschlüssel mit einem Kreuz." CR>)
+          (<AND <NOT ,CHAPEL-UNLOCKED> <HELD? ,SAFE-KEY>>
+           <TELL "Auf dem kleinen Messingschlüssel steht S-001. Hinter dem schwenkbaren Porträt im Direktionsbüro steckt das passende Schloss." CR>)
           (<NOT ,CHAPEL-UNLOCKED>
            <SHOW-HINT 4
-              "Den Kapellenschlüssel bewahrte jemand auf, den nur Mordecai erreichen konnte."
-              "Durchsuche das Direktionsbüro sorgfältig."
-              "Ein auffälliges Buch verbirgt den Tresorschlüssel; der Tresor enthält den Kapellenschlüssel."
-              "ÖFFNE BUCH; NIMM TRESORSCHLÜSSEL; SCHLIESSE TRESOR MIT TRESORSCHLÜSSEL AUF; NIMM KAPELLENSCHLÜSSEL">)
+              "Der Kapellenschlüssel lag an einem Ort, den nur Mordecai erreichen konnte."
+              "Nördlich der Isolierstation beginnt der Elektroschocksaal. Seine Osttreppe führt zum Beobachtungsraum, nördlich davon liegt das Direktionsbüro."
+              "Im dicken roten Buch ist eine Aussparung für einen kleinen Schlüssel. Das Porträt daneben hängt an Scharnieren.">)
+          (<AND <HERE? STAFF-QUARTERS> <NOT <FSET? ,WOODEN-BOX ,OPENBIT>>>
+           <TELL "Hinter der offenen Eichentür im Norden fällt grünes Licht auf den Altar." CR>)
           (<NOT <FSET? ,WOODEN-BOX ,OPENBIT>>
            <SHOW-HINT 5
               "Patient 189 schaut immer wieder zum Altar hin."
-              "Untersuche die Holzschatulle darunter."
-              "Das Skalpell kann den verrosteten Verschluss aufhebeln."
-              "ÖFFNE SCHATULLE">)
+              "Über die Holzschatulle darunter zieht sich eine Rostspur."
+              "Das Skalpell kann den verrosteten Verschluss aufhebeln.">)
+          (<IN? ,ANCIENT-RELIC ,WOODEN-BOX>
+           <TELL "Das silberne Kreuz in der offenen Schatulle zieht den Blick des Patienten an." CR>)
+          (<IN? ,STRANGE-SERUM ,REFRIGERATED-DRAWERS>
+           <SHOW-HINT 9
+              "Mordecais Notizen nennen eine zweite Dosis der Verbindung 237."
+              "Das Serum blieb in der Leichenhalle. Östlich der Eingangshalle liegt die Patientenstation. Im Norden schließt sich die Leichenhalle an."
+              "Von der Kapelle geht es zweimal nach Süden, nach Westen zum Beobachtungsraum und nach Westen in den Elektroschocksaal. Drei Räume weiter südlich führt die Kellertreppe hinauf zur Eingangshalle.">)
+          (<IN? ,SYRINGE ,MEDICINE-CABINET>
+           <TELL "Die Spritze liegt im Medizinschrank. Vom Elektroschocksaal geht es zweimal nach Süden in die überflutete Kammer, dann nach Osten zur Hydrotherapie." CR>)
+          (<AND <NOT <HERE? CHAPEL>> <BLACKWOOD-AT-HAND? ,ANCIENT-RELIC>
+                <BLACKWOOD-AT-HAND? ,STRANGE-SERUM> <BLACKWOOD-AT-HAND? ,SYRINGE>>
+           <SHOW-HINT 10
+              "Kreuz, Serum und Spritze sind beisammen. Patient 189 wartet in der Kapelle."
+              "Von der Leichenhalle geht es nach Süden und Westen zur Eingangshalle. Unter ihr führt die Treppe hinab zum Kellerflur."
+              "Vom Kellerflur führt der Nordgang bis zum Elektroschocksaal. Im Osten liegt der Beobachtungsraum. Von dort geht es immer nach Norden bis zur Kapelle.">)
           (<NOT ,GAME-WON>
            <SHOW-HINT 6
               "Drei Gegenstände verbinden Mordecais Experiment mit Patient 189."
               "Du brauchst die Reliquie, das Serum und die Spritze."
-              "Trage alle drei zu Patient 189 und benutze die Spritze."
-              "INJIZIERE PATIENT MIT SPRITZE">)
+              "Patient 189 blickt beim Anblick der Reliquie vom Altar auf. Die Spritze hat eine leere Glaskammer, und das Serum stammt aus seiner Behandlung.">)
           (T
            <TELL "Die gewöhnliche Nachtluft ist Antwort genug." CR>)>>
 
@@ -1212,8 +1300,13 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
            <TELL "Das Kratzen bewirkt nichts." CR>)>
     <RTRUE>>
 
+<ROUTINE V-BH-SHOW-TO ()
+    <COND (<BLACKWOOD-AT-HAND? ,PRSI> <PERFORM ,V?SHOW ,PRSI ,PRSO>)
+          (T <TELL "Das hast du nicht zur Hand." CR>)>
+    <RTRUE>>
+
 <ROUTINE V-SHOW ()
-    <TELL "Niemand hier ist in der Lage, " THE ,PRSO " anzuschauen." CR>
+    <TELL "Hier ist niemand, dem du das zeigen kannst." CR>
     <RTRUE>>
 
 <ROUTINE V-INJECT ()
@@ -1239,8 +1332,11 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
     <RTRUE>>
 
 <ROUTINE V-IGNITE ()
-    <COND (<NOT <EQUAL? ,PRSO ,IRON-BOILER>>
-           <TELL "Du kannst " THE ,PRSO " nicht sicher entzünden." CR>)
+    <COND (<AND <EQUAL? ,PRSO ,LUMP-OF-COAL>
+                <NOT <IN? ,LUMP-OF-COAL ,IRON-BOILER>>>
+           <TELL "Die Kohle gehört zum Anzünden in die Feuerkammer des Kessels." CR>)
+          (<NOT <EQUAL? ,PRSO ,IRON-BOILER ,LUMP-OF-COAL>>
+           <TELL "Das lässt sich nicht sicher entzünden." CR>)
           (<NOT <EQUAL? ,PRSI ,OIL-LANTERN>>
            <TELL "Das liefert keine gleichmäßige Flamme." CR>)
           (<NOT <IN? ,LUMP-OF-COAL ,IRON-BOILER>>
@@ -1267,7 +1363,7 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
     <V-SAY-HELLO>>
 
 <ROUTINE V-BARE-HELLO ()
-    <TELL "Dein Gruß bekommt keine Antwort, aber wenigstens verwechselt das Gebäude ihn nicht mit einem Abschied. Wenn du jemanden ansprechen möchtest, versuche SAGER HALLO." CR>
+    <TELL "Dein Gruß bekommt keine Antwort, aber wenigstens verwechselt das Gebäude ihn nicht mit einem Abschied." CR>
     <RTRUE>>
 
 <ROUTINE V-GREET-OBJECT ()
@@ -1320,7 +1416,7 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
                         (T <TELL ", und der Platz davor steht leer.">)>
                   <TELL " Die Personalunterkünfte liegen südlich." CR>)
                  (T
-                  <TELL "Grünes Kerzenlicht lässt deine Hände tot aussehen. Faule Bänke stehen einem Steinaltar gegenüber." CR>
+                  <TELL "Grünes Kerzenlicht lässt deine Hände tot aussehen. Morsche Kirchenbänke stehen einem Steinaltar gegenüber." CR>
                   <COND (<NOT <IN? ,PATIENT-189 ,CHAPEL>>
                          <TELL "Der Platz vor dem Altar steht leer.">)
                         (<NOT ,PATIENT-STATE>
@@ -1342,7 +1438,7 @@ bewegt wird: Sein Rahmen steht hervor aus der Verkleidung, und er schwingt auf e
          <COND (<VERB? EXAMINE>
                 <TELL "Die Bänke sind alt und verrottend. Seltsame Symbole sind ins Holz gekerbt -- Symbole, die wehtun anzuschauen.">
                 <COND (<AND <IN? ,WOODEN-BOX ,CHAPEL> <NOT <FSET? ,WOODEN-BOX ,TOUCHBIT>>>
-                       <TELL " Von der vorderen Bank aus kannst du gerade eine Holzschatulle erspähen, die unter dem Altar steht.">)>
+                       <TELL " Von der vorderen Bank aus fällt dein Blick in eine niedrige Nische unter dem Altar. Darin steht eine Holzschatulle.">)>
                 <CRLF>
                 <RTRUE>)
                (<VERB? CLIMB-ON SIT>
@@ -1477,7 +1573,7 @@ verlorenen Namen."
                      <EQUAL? .TOPIC ,TOPIC-MORDECAI>>
                 <COND (<NOT <FSET? ,TOPIC-MORDECAI ,TOUCHBIT>>
                        <FSET ,TOPIC-MORDECAI ,TOUCHBIT>
-                       <TELL "Du nennst Mordecais Namen. Patient 189s Augen lodert auf, das Grün intensiviert sich. Sein Kiefer arbeitet lautlos, als würde er versuchen, lange vergessene Worte zu formen." CR>
+                       <TELL "Du nennst Mordecais Namen. Die Augen von Patient 189 leuchten heller grün auf. Sein Kiefer arbeitet lautlos, als würde er versuchen, lange vergessene Worte zu formen." CR>
                        <SETG PATIENT-LORE <+ ,PATIENT-LORE 1>>)
                       (T
                        <TELL "Patient 189 reagiert erneut auf den Namen -- ein Krampf, schnell unterdrückt, als wäre selbst das Erinnern schmerzhaft." CR>)>
@@ -1600,7 +1696,10 @@ verlorenen Namen."
            <TELL "Das geschwollene Leder gibt unter deinen Fingern nach wie etwas Lebendes." CR>)>>
 
 <ROUTINE SCALPEL-F ()
-         <COND (<VERB? EXAMINE>
+         <COND (<AND <VERB? TAKE> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+           <COND (<EQUAL? <ITAKE> T> <TELL "Du nimmst das Skalpell am Griff. Trotz des Rosts ist die Schneide scharf; die Spitze ist schmal und fest." CR>)>
+           <RTRUE>)
+          (<VERB? EXAMINE>
                 <TELL "Die Klinge des Skalpells ist rostig, aber an einer Kante noch rasiermesserscharf. Der Griff ist mit etwas Dunklem gefärbt." CR>
                 <RTRUE>)
                (<VERB? RUB>
@@ -1666,7 +1765,9 @@ verlorenen Namen."
            <TELL "Das Glas ist kalt wie Eis, und das Licht innen scheint sich zu deiner Fingerkuppe hinzuneigen." CR>)>>
 
 <ROUTINE SHOVEL-F ()
-         <COND (<VERB? EXAMINE>
+         <COND (<AND <VERB? DIG> <EQUAL? ,PRSI ,COAL-SHOVEL> <EQUAL? ,PRSO ,COAL-BIN ,LUMP-OF-COAL>>
+                <V-BH-PREPARE>)
+               (<VERB? EXAMINE>
                 <TELL "Eine schwere Kohleschaufel mit einem Holzgriff. Das Blatt ist mit altem Kohlestaub verkrustet." CR>
                 <RTRUE>)
                (<VERB? SWING>
@@ -1751,7 +1852,7 @@ verlorenen Namen."
          <COND (<VERB? EXAMINE>
                 <TELL "Eine Medizinspritze mit einer scharfen Stahlnadel. Die Glaskammer ist leer.">
                 <COND (<BLACKWOOD-AT-HAND? ,STRANGE-SERUM>
-                       <TELL " Du kannst eine Dosis direkt aus der Phiole ziehen, wenn du sie benutzt.">)>
+                       <TELL " Die Dosis muss warten, bis der Patient stillhält. Dann reicht ein Griff zur Phiole.">)>
                 <CRLF>
                 <RTRUE>)
           (<VERB? RUB>
@@ -1969,6 +2070,20 @@ verlorenen Namen."
 ;"CLOCKER stoppt ein mehrzügiges WAIT beim ersten gemeldeten Ereignis. Stille
    Neuplanung oder eine Änderung, die der Spieler nicht wahrnehmen kann, ist kein Ereignis."
 
+<ROUTINE BH-WHISPER-F ()
+ <COND (<AND <EQUAL? ,PRSO ,BH-WHISPER> <VERB? LISTEN TELL HELLO EXAMINE>>
+        <COND (,GAME-WON
+               <TELL "Das Flüstern ist verstummt. Nur der Wind antwortet." CR>)
+              (<EQUAL? ,HERE ,SANITARIUM-ENTRANCE>
+               <TELL "Im Osten stockt ein Atemzug, irgendwo hinter dem Durchgang zur Station. Von hier aus verstehst du die Worte nicht." CR>)
+              (<EQUAL? ,HERE ,PATIENT-WARD>
+               <TELL "Aus einem Rohr neben dem Bett dringt ein Flüstern. »Die Kapelle. Hinter den Personalräumen.« Die nächsten Worte gehen in einem metallischen Rasseln unter." CR>)
+              (<EQUAL? ,HERE ,MORGUE>
+               <TELL "Ein Flüstern dringt durch die Rohre in der Decke. »Der Direktor hatte den Schlüssel.« Dann hörst du nichts mehr." CR>)
+              (<IN? ,PATIENT-189 ,CHAPEL>
+               <TELL "Das Geräusch verstummt am Altar. Die Gestalt dort steht nahe genug, um sie anzusprechen." CR>)
+              (T <TELL "Die Stimme ist verstummt. In der Kapelle hörst du nur noch deinen eigenen Atem." CR>)>)>>
+
 <ROUTINE I-WHISPER ()
 	<QUEUE I-WHISPER 8>
 	<COND (<AND <NOT ,GAME-WON>
@@ -2077,7 +2192,7 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
 
 <ROUTINE GO ()
 	<V-VERSION> <CRLF>
-	<TELL "Drei Wochen lang hast du von diesen Toren geträumt und einer Stimme, die dich bat, dich zu erinnern." CR CR>
+	<TELL "Drei Wochen lang hast du von diesen Toren geträumt und einer Stimme, die dich bat, dich zu erinnern. Heute Nacht hat sie zum ersten Mal eine Nummer geflüstert: 189." CR CR>
 	<SETG COMPACT-ROOM-LISTS T>
 	<SETG HERE ,SANITARIUM-GATE>
 	<SETG VERBOSE T>
@@ -2311,12 +2426,17 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
 	<COND (<VERB? READ EXAMINE>
 		<COND (,BLACKWOOD-TRANSFER-READ
 			<SETG BLACKWOOD-ASH-IDENTIFIED T>
-			<TELL "Das schwarze Dreieck auf dem Verlegungsschein stimmt mit dem Randeintrag vom 1. November überein. Patient 189 wurde nach dem Entlassungsantrag als ASH eingetragen. In kleinerer Schrift: »Stationsquittung unter Alias. Die Quittung aus der Akte heraushalten.«" CR>)
+			<TELL "Das schwarze Dreieck auf dem Verlegungsschein stimmt mit dem Randeintrag vom 1. November überein. Patient 189 wurde nach dem Entlassungsantrag als ASH eingetragen. In kleinerer Schrift: »Stationsquittung hinter der Trennkarte ASH im Karteikartenkatalog. Die Quittung aus der Akte heraushalten.«" CR>)
 		      (T <TELL "Das Hauptbuch listet Hunderte von Daten. Einige Einträge haben Dreiecke statt Namen daneben. Du brauchst eine Verlegungsreferenz, um zu wissen, welchem du folgen sollst." CR>)>)>>
+
+<ROUTINE V-BLACKWOOD-INDEX-LOOKUP ()
+	<COND (<AND <EQUAL? ,PRSO ,BLACKWOOD-ASH-DIVIDER> <EQUAL? ,PRSI ,BLACKWOOD-CARD-INDEX>>
+		<PERFORM ,V?SEARCH ,BLACKWOOD-CARD-INDEX>)
+	      (T <TELL "Dort findest du dazu keinen Eintrag." CR>)>>
 
 <ROUTINE BLACKWOOD-INDEX-F ()
 	<COND (<VERB? EXAMINE>
-		<TELL "Der Index läuft von ACRE bis YEW. Die Karten bedecken dasselbe Jahr immer wieder. Das Verteilungsbrett im Annex könnte erklären, wonach zu suchen ist." CR>)
+		<TELL "Der Karteikartenkatalog läuft von ACRE bis YEW. Jede Trennkarte trägt ein Stichwort. Die Karten dahinter decken dasselbe Jahr immer wieder ab. Auf dem Verteilungsbrett im Annex steht, unter welchen Stichwörtern das Personal seine Belege ablegte." CR>)
 	      (<VERB? SEARCH LOOK-INSIDE OPEN>
 		<COND (<NOT ,BLACKWOOD-ASH-IDENTIFIED>
 			<TELL "Du versuchst Patientennummern und Daten. Keines ist eine Überschrift. Eine Stationsquittung wäre unter dem Alias im Aufnahmeregister eingetragen worden." CR>)
@@ -2362,3 +2482,23 @@ vergeben wurden; der WERT, der auf Null gesetzt wird, ist es."
         <CHOICE-DETAILS "group" "move">
         <CHOICE "deck.stairs" "Die Treppen zurück zum Theater versuchen" "west" ,CHOICE-RETURN 70>
         <CHOICE-DETAILS "group" "move">)>>
+
+<SYNTAX WALK ZURÜCK OBJECT = V-WALK-TO>
+<ROUTINE BH-GATE-EXIT-F ()
+ <COND (<VERB? EXAMINE FIND> <TELL "Durch den Regen siehst du im Süden das Tor." CR>)
+       (<VERB? WALK-TO THROUGH> <DO-WALK ,P?SOUTH>)>>
+
+<ROUTINE BH-RECEPTION-EXIT-F ()
+ <COND (<VERB? EXAMINE FIND>
+        <TELL "Der offene Durchgang im Westen führt ins Empfangszimmer." CR>)>>
+
+<ROUTINE BH-PAPER-GLINT-F ()
+ <COND (<VERB? EXAMINE>
+        <PERFORM ,V?SEARCH ,RECEPTION-PAPERS>
+        <RTRUE>)
+       (<VERB? TAKE>
+        <COND (<FSET? ,BRASS-KEY ,INVISIBLE>
+               <PERFORM ,V?SEARCH ,RECEPTION-PAPERS>)>
+        <COND (<IN? ,BRASS-KEY ,HERE> <PERFORM ,V?TAKE ,BRASS-KEY>)
+              (T <TELL "Zwischen den Papieren glänzt nichts mehr." CR>)>
+        <RTRUE>)>>

@@ -244,4 +244,18 @@ do
 end
 
 assert(#failures == 0, "\n" .. table.concat(failures, "\n"))
+
+local whisper = Walk.new("books.blackwood-horror.blackwood-horror", 97)
+whisper:play({
+	"north",
+	{ "talk to the voice", expect = "doorway to the ward" },
+	{ "listen to the whisper", expect = "somewhere east" },
+	"north", "open cabinet", "take scalpel", "south", "east",
+	{ "ask the voice about the door", expect = "Beyond the staff quarters" },
+	{ "ask the voice about the chapel", expect = "Beyond the staff quarters" },
+	"cut chain with scalpel", "north",
+	{ "listen to the whisper", expect = "The director kept the key" },
+})
+assert(not whisper.env.CHAPEL_UNLOCKED)
+
 print(string.format("ok - blackwood-horror story regressions (%d checks)", checks))

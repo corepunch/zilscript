@@ -31,7 +31,7 @@
  <CO-RESUME ,CO "open weatherbox"> <ASSERT "box physically open" <FSET? ,WEATHERBOX ,OPENBIT>>
  <CO-RESUME ,CO "take report"> <ASSERT "report held" <HELD? ,REPORT>>
  <ASSERT-TEXT "Warm steam" <CO-RESUME ,CO "read report">>
- <ASSERT-TEXT "hold the report over the kettle" <CO-RESUME ,CO "examine report">>
+ <ASSERT-TEXT "warm steam rises from the kitchen kettle" <CO-RESUME ,CO "examine report">>
  <ASSERT "flower still hidden" <FSET? ,FLOWER ,INVISIBLE>>
  <CO-RESUME ,CO "north"> <CO-RESUME ,CO "west">
  <ASSERT-TEXT "folded report could be held over it" <CO-RESUME ,CO "examine kettle">>

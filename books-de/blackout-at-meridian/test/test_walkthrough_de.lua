@@ -27,7 +27,7 @@ assert(env.MD_FERRY and env.MD_CREW == 1 and env.HERE == env.MD_TRIAGE,
 
 play({
 	"norden", "benutze gegensprechanlage", "norden", "schiebe wagen",
-	"rette patienten", "nimm verbindung", "süden", "benutze gegensprechanlage",
+	"rette patienten", "nimm verbindung", "süden", "sprich in die Gegensprechanlage",
 	"süden",
 })
 assert(env.MD_CLINIC_REPORT and env.HERE == env.MD_TRIAGE,

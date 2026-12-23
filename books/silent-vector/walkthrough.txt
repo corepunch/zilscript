@@ -61,11 +61,12 @@ Two shapes are cut into the insulation below the protocol. The long slot is empt
 round slot is empty.
 
 > read protocol card
-RECEIVE ISOLATION / COOL STORAGE. Restore coolant with the torque wrench. FIT SPOOL TO
-BUS, then CUT BUS WITH SHEARS. The spool absorbs discharge; ceramic blades cannot feed
-it into your nervous system. Only then OPEN RECEIVER. Compare physical witness foil in
-the laboratory before accepting autobiographical evidence. Store a recovered wafer in
-the cold archive. A mechanical rendezvous beacon is safe; radio is not.
+RECEIVE ISOLATION / COOL STORAGE. The torque wrench fits the coolant pump. A sketch
+shows the null spool seated in the bus socket, a cut on the station side. The spool
+takes the discharge. Only ceramic shears insulate the operator. The receiver unlocks
+when the line goes dead. The archive recorder holds the witness strip for the lab
+comparator. Store the wafer cold. Rescue can see a mechanical beacon without opening
+a radio link.
 
 > east
 The Habitat Junction tastes faintly of its copper rail. The ladder climbs to the

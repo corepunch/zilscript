@@ -26,7 +26,7 @@ local file = os.tmpname()
 local ok, failure = pcall(function()
 	assert(env.SAVE(file))
 	walk:play({
-		{"take pin", expect = "Taken."},
+		{"take pin", expect = "keeper's lugs"},
 		{"wait", expect = "drops toward the net"},
 		{"wait", expect = "upper sill is level now"},
 	})

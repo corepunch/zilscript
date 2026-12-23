@@ -1,3 +1,16 @@
+;"Showing a possession brings it into the conversation. Only GIVE offers it."
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
+<SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<SYNTAX SHOW OBJECT (HAVE) AN OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<ROUTINE V-SHOW ()
+ <COND (<AND <EQUAL? ,PRSI ,MAGNETO> <EQUAL? ,PRSO ,COIL>>
+        <PERFORM ,V?TELL ,PRSI ,PRSO>)
+       (<FSET? ,PRSI ,ACTORBIT> <TELL "Das weckt kein besonderes Interesse." CR>)
+       (T <TELL "Wem möchtest du das zeigen?" CR>)>
+ <RTRUE>>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HAVE) = V-SHOW-TO>
+<ROUTINE V-SHOW-TO () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
+
 ;"Character state and rules."
 
 ;"Battleworld character identity and setup.
@@ -148,83 +161,107 @@
 ;"In this story, breaking scenery uses the hero attack action."
 <SYNTAX DESTROY OBJECT = V-RPG-ATTACK>
 <SYNTAX RESCUE OBJECT = V-RPG-RESCUE>
+<SYNONYM RESCUE RETTE>
 <SYNTAX DISABLE OBJECT = V-RPG-DISABLE>
-<SYNONYM DISABLE BYPASS HACK>
+<SYNONYM DISABLE BYPASS HACK DEAKTIVIERE>
 <SYNTAX CHOOSE OBJECT = V-RPG-CHOOSE>
 <SYNONYM CHOOSE SELECT WÄHLE WAEHLE>
+<SYNTAX SPIDER-MAN = V-BW-PICK-SPIDER>
+<SYNONYM SPIDER-MAN SPIDERMAN>
+<SYNTAX STORM = V-BW-PICK-STORM>
+<SYNTAX IRON = V-BW-PICK-IRONMAN>
+<SYNTAX IRONMAN = V-BW-PICK-IRONMAN>
+
+<ROUTINE BW-PICK-CARD (CARD)
+ <COND (<EQUAL? ,HERE ,SETUP-DESK> <PERFORM ,V?RPG-CHOOSE .CARD> <RTRUE>)
+       (T <TELL "Dein Held steht bereits fest." CR>)>>
+<ROUTINE V-BW-PICK-SPIDER () <BW-PICK-CARD ,CARD-SPIDER>>
+<ROUTINE V-BW-PICK-STORM () <BW-PICK-CARD ,CARD-STORM>>
+<ROUTINE V-BW-PICK-IRONMAN () <BW-PICK-CARD ,CARD-IRON>>
 <SYNTAX FOCUS OBJECT = V-RPG-POWER>
 
 <SYNTAX NAME OBJECT = V-RPG-NAME>
 <SYNTAX DIAGNOSE = V-RPG-DIAGNOSE>
 <SYNONYM DIAGNOSE CHECKUP>
 <SYNTAX HINT = V-HINTS>
-<SYNONYM HINT HINTS HELP TIPP TIPPS HILFE>
+<SYNONYM HINT HINTS HELP TIPP TIPPS HILFE HINWEIS>
 
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
-          (T
-           <SETG HINT-KEY .KEY>
-           <SETG HINT-LEVEL 1>)>
+          (T <SETG HINT-KEY .KEY> <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
-    <COND (<NOT ,BW-SHIELD>
+    <COND (<EQUAL? ,HERE ,SETUP-DESK> <TELL "Spider-Man fängt Stürzende mit Netzen auf. Storm trägt Menschen im Wind, und Iron Man kann Lasten im Flug bewegen." CR>)
+          (<AND <NOT ,BW-SHIELD> <HELD? ,COIL>>
+           <SHOW-HINT 7
+              "Das Schildzeichen auf der Spule passt zu der Ausrüstung am Kamm."
+              "Das Schildrelais steht nördlich der Ebene auf dem Kamm."
+              "Der leere Schlitz am Relais hat die Form der Spule.">)
+          (<NOT ,BW-SHIELD>
            <SHOW-HINT 1
-              "Der Weg ins Lager wird beschossen."
+              "Die Hilferufe kommen von jenseits des Kamms. Wer dort feststeckt, braucht Deckung."
               "Auf dem Plateau fiel etwas aus dem Wrack."
-              "Nimm die Kupferspule und stecke sie in das Schildrelais am Kamm."
-              "NIMM SPULE dann LEG SPULE IN RELAIS">)
+              "Der Stecker der Kupferspule trägt dasselbe Schildzeichen wie das Relais.">)
           (<NOT ,EVACUATED>
            <SHOW-HINT 2
-              "Menschen sitzen in einem Boot fest, das von der Brücke hängt."
-              "Neben dem Seil gibt es eine Handwinde."
-              "Zieh die Winde, um das Boot sicher heraufzuziehen."
-              "ZIEH WINDE">)
+              "Menschen sitzen in einem Boot an der Brücke fest. Vom Kamm geht es nach Norden durchs Lager zur Brücke."
+              "Die Handwinde steht bei dem Boot an der Brücke nördlich des Lagers."
+              "Die Winde trägt das Gewicht des Boots. Auch deine Kraft könnte es anheben.">)
           (<NOT ,BW-EVAC-ROUTE>
            <COND (<NOT ,BW-PASSENGERS-READ>
                   <SHOW-HINT 3
                      "Die geretteten Passagiere brauchen einen Ort, wohin sie gehen können."
                      "Der Versandhof liegt nördlich der Reparaturwerkstatt."
-                     "Lies die Fahrgasttafel, um Namen für das Dorf zu registrieren."
-                     "LIES FAHRGASTTAFEL">)
+                     "Die Fahrgasttafel hält die Namen der Geretteten für das Dorf fest.">)
                  (<NOT ,BW-SIGNAL-ROUTE>
                   <SHOW-HINT 4
                      "Die Besatzung wartet auf eine Richtungsanweisung."
                      "Das Torhaus hat zwei Hebel: Kamm und Kanal."
-                     "Zieh den Hebel für welche Route du bevorzugst."
-                     "ZIEH KAMMHEBEL oder ZIEH KANALHEBEL">)
-                 (<NOT ,BW-RATIONS-READY>
+                     "Die beiden Hebel tragen die Namen der Routen.">)
+                 (<NOT ,BW-FAMILIES-MATCHED>
                   <SHOW-HINT 5
-                     "Die Familien brauchen Essen für den Übergang."
-                     "Die Dorfgemeinschaft, Kornkammer und der Versammlungsraum liegen nördlich des Dorfes."
-                     "Ordne Familien auf der Tafel zu, fülle Getreidesäcke, dann öffne die Rationentruhe."
-                     "LIES FAMILIENTAFEL; ZIEH GETREIDESCHAUFEL; ÖFFNE RATIONENTRUHE">)
-                 (T <SHOW-HINT 6
-                     "Alle müssen erfasst sein."
-                     "Der Musterungshof und das Empfangshaus liegen am nördlichen Ende der Route."
-                     "Lies die Musterungsrolle, dann öffne das Empfangstor."
-                     "LIES MUSTERUNGSROLLE dann ÖFFNE EMPFANGSTOR">)>)
+                     "Die Namen der Geretteten sind erfasst. Einige Haushalte sind noch ungeklärt."
+                     "Die Familientafel steht nördlich des Dorfes."
+                     "Auf der Tafel können sich Angehörige zuordnen.">)
+                 (<NOT ,BW-GRAIN-READY>
+                  <SHOW-HINT 11
+                     "Die Haushalte stehen fest. Für sie sind noch keine Säcke gefüllt."
+                     "Nördlich der Familientafel liegt die Kornkammer."
+                     "Am Getreidetrog steht eine Schaufel neben leeren Säcken.">)
+                 (<NOT ,BW-RATIONS-READY>
+                  <SHOW-HINT 12
+                     "Die Säcke sind gefüllt. Die Familien warten auf ihre Päckchen."
+                     "Der Versammlungsraum liegt nördlich der Kornkammer."
+                     "Die Päckchen in der Truhe gehören jeweils zu einem Haushalt.">)
+                 (<NOT <EQUAL? ,BW-MUSTER-ROUTE ,BW-SIGNAL-ROUTE>>
+                  <SHOW-HINT 6
+                     "Die Namensliste muss zum Signal am Torhaus passen."
+                     "Der Musterungshof liegt nördlich des Versammlungsraums."
+                     "Die Musterungsrolle hält fest, wer auf der aktuell signalisierten Route unterwegs ist.">)
+                 (T
+                  <SHOW-HINT 13
+                     "Alle sind auf der richtigen Route erfasst."
+                     "Das Empfangshaus liegt östlich des Musterungshofs."
+                     "Hinter dem Eisentor stehen die Familien endlich unter Dach.">)>)
           (<AND <NOT ,BW-ALIGNED> <NOT ,BW-CHARGED>>
            <SHOW-HINT 9
               "Dooms Webstuhl hält die letzte Tür geschlossen."
               "Zwei Zeichnungen am Webstuhl zeigen, wie man ihn befreit."
-              "Richte entweder den Marktspiegel aus oder steck die Energiezelle in die Notsteckdose."
-              "UNTERSUCHE SPIEGEL dann DREH SPIEGEL, oder LEG ZELLE IN STECKDOSE">)
+              "Ein Diagramm zeigt, wie der Marktspiegel den Faden ablenken kann. Das andere zeigt eine Reserveleitung aus der Werkstatt.">)
           (<NOT ,BW-WON>
            <SHOW-HINT 10
-              "Der Webstuhl ist bereit angehalten zu werden."
+              "Jetzt kann der Webstuhl angehalten werden."
               "Die Turmtreppe führt vom Markt zum Webstuhl."
-              "Benutze den Webstuhl mit deiner Kraft oder der vorbereiteten Methode."
-              "BENUTZ WEBSTUHL oder FOKUSSIERE WEBSTUHL">)
+              "Der Faden ist gespannt. Hier kann ihn deine Kraft oder die vorbereitete Vorrichtung erreichen.">)
           (T <TELL "Es gibt nichts mehr herauszufinden." CR>)>>
 
 <ROUTINE STATUS-PROFILE () <TELL "Profil: ">>
@@ -270,6 +307,10 @@
 
 <ROUTINE BW-CAMP-F (RARG) <COND (<EQUAL? .RARG ,M-LOOK> <MSG-CAMP> <RTRUE>)>>
 <ROUTINE BW-MARKET-EXIT () <COND (,EVACUATED ,MARKET) (T <MSG-SPAN-BLOCK> <RFALSE>)>>
+<ROUTINE BW-SPAN-BRIDGE-F ()
+ <COND (<VERB? EXAMINE>
+        <COND (,EVACUATED <MSG-SPAN-CLEAR>) (T <MSG-SPAN>)> <RTRUE>)>>
+
 <ROUTINE BW-SPAN-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK>
         <COND (,EVACUATED <MSG-SPAN-CLEAR>) (T <MSG-SPAN>)> <RTRUE>)>>
@@ -279,7 +320,24 @@
 
 <ROUTINE BW-HELPER-F ()
  <COND (<VERB? EXAMINE TALK TELL HELLO ANSWER ASK LISTEN>
-        <MSG-HELPER> <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
+        <COND
+              (<EQUAL? ,PRSI ,DOOM ,LOOM> <TELL "»Doom will selbst bestimmen, wer heimkommt«, sagt Ms. Marvel. »Sein Webstuhl zieht die Tür schon zu.«" CR>)
+              (<EQUAL? ,PRSI ,BEACON> <TELL "»Das Funkfeuer ist für Rettungsrufe gedacht«, sagt Ms. Marvel. »Doom hat sich auf die Frequenz geschaltet.«" CR>)
+              (<EQUAL? ,PRSI ,BW-DISPATCH-CREW ,BWX-CAMP-STEPS> <TELL "»Die Besatzung braucht die Namen auf der Fahrgasttafel«, sagt Ms. Marvel. »Du findest sie im Hof nördlich der Reparaturwerkstatt.«" CR>)
+              (T <MSG-HELPER>)>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
+
+<ROUTINE BW-DISPATCH-CREW-F ()
+ <COND (<AND <VERB? EXAMINE TALK TELL HELLO ANSWER ASK LISTEN>
+              <OR <EQUAL? ,PRSO ,BW-DISPATCH-CREW> <EQUAL? ,WINNER ,BW-DISPATCH-CREW>>>
+        <COND (,BW-PASSENGERS-READ <TELL "»Die Namen sind eingetragen. Die Stufen sind frei.«" CR>)
+              (T <TELL "»Lies zuerst die Fahrgasttafel im Hof nördlich der Reparaturwerkstatt. Wir brauchen die Namen, bevor wir jemanden losschicken.«" CR>)>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
+
+<ROUTINE BW-CRIES-F ()
+ <COND (<VERB? EXAMINE LISTEN>
+        <COND (,BW-SHIELD <TELL "Von jenseits des Kamms hörst du jetzt Stimmen aus dem Lager." CR>)
+              (T <TELL "Hinter dem Kamm ruft jemand um Hilfe." CR>)>)>>
 
 <ROUTINE BW-BEACON-F ()
  <COND (<EQUAL? ,PRSO ,BEACON>
@@ -331,6 +389,9 @@
 <ROUTINE BW-CELL-F ()
  <COND (<VERB? EXAMINE READ LISTEN> <MSG-CELL> <RTRUE>)>>
 
+<ROUTINE BW-BENCH-F ()
+ <COND (<VERB? EXAMINE> <TELL "Die Werkzeuge hängen über der Werkbank. Neben der Notsteckdose sitzt ein kleines Wartungslicht." CR> <RTRUE>)>>
+
 <ROUTINE BW-SOCKET-F ()
  <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,SOCKET> <EQUAL? ,PRSO ,CELL>>
         <BW-INSTALL-CELL> <RTRUE>)
@@ -347,7 +408,8 @@
 
 <ROUTINE BW-DOOM-F ()
  <COND (<EQUAL? ,PRSO ,DOOM>
-        <COND (<VERB? RPG-ATTACK RPG-POWER TAKE PUSH> <MSG-DOOM-STRIKE> <RTRUE>)
+        <COND (<VERB? BW-REFUSE> <BW-REFUSE-OFFER> <RTRUE>)
+              (<VERB? RPG-ATTACK RPG-POWER TAKE PUSH> <MSG-DOOM-STRIKE> <RTRUE>)
               (<VERB? EXAMINE ASK TELL TALK LISTEN HELLO ANSWER>
                <MSG-DOOM> <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>)>>
 
@@ -389,17 +451,30 @@
 <ROUTINE BW-CAMP-EXIT () <COND (,BW-SHIELD ,CAMP) (T <MSG-ATTACK> <RFALSE>)>>
 <ROUTINE BW-MAGNETO-F ()
  <COND (<VERB? EXAMINE TALK TELL HELLO ANSWER ASK LISTEN RPG-ATTACK RPG-POWER>
-        <MSG-MAGNETO> <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
+        <COND
+              (<EQUAL? ,PRSI ,BW-CRIES> <TELL "»Hör auf die Stimmen«, sagt Magneto. »Sie kommen von der anderen Seite des Kamms.«" CR>)
+              (<EQUAL? ,PRSI ,BW-WRECK> <TELL "»Der Ring hat uns hierhergebracht«, sagt Magneto. »Als er zerbrach, fiel die Kupferspule heraus.«" CR>)
+              (<EQUAL? ,PRSI ,RIDGE-ATTACK> <TELL "»Kang beschießt den Weg zum Lager. Ein Schild würde den Leuten genug Zeit geben, hinüberzulaufen.«" CR>)
+              (<EQUAL? ,PRSI ,COIL ,RELAY> <TELL "»Siehst du das Schildzeichen am Stecker? Das Relais auf dem Kamm trägt dasselbe Zeichen.«" CR>)
+              (T <MSG-MAGNETO>)>
+        <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
 <ROUTINE BW-WRECK-F ()
  <COND (<VERB? EXAMINE SEARCH LOOK-INSIDE TOUCH TAKE> <MSG-WRECK> <RTRUE>)>>
-<ROUTINE BW-COIL-F () <COND (<VERB? EXAMINE READ SEARCH> <MSG-COIL> <RTRUE>)>>
+<ROUTINE BW-COIL-F ()
+ <COND (<VERB? TAKE>
+        <COND (<ITAKE> <TELL "Du hebst die Kupferspule auf. Auf dem Stecker ist ein kleines Schild eingeprägt." CR>)> <RTRUE>)
+       (<VERB? EXAMINE READ SEARCH> <MSG-COIL> <RTRUE>)
+       (<VERB? USE BW-INSERT>
+        <COND (<EQUAL? ,HERE ,RIDGE> <BW-FIX-RELAY>)
+              (T <TELL "Der Stecker der Kupferspule passt zum Schildrelais auf dem Kamm." CR>)>
+        <RTRUE>)>>
 <ROUTINE BW-RELAY-F ()
  <COND (<AND <VERB? PUT PUT-ON BW-FIT> <EQUAL? ,PRSI ,RELAY> <EQUAL? ,PRSO ,COIL>>
         <BW-FIX-RELAY> <RTRUE>)
        (<EQUAL? ,PRSO ,RELAY>
         <COND (<VERB? EXAMINE READ SEARCH OPEN LOOK-INSIDE> <MSG-RELAY> <RTRUE>)
               (<VERB? RPG-POWER> <BW-POWER-SHIELD> <RTRUE>)
-              (<VERB? USE PUSH> <BW-FIX-RELAY> <RTRUE>)>)>>
+              (<VERB? USE PUSH BW-REPAIR> <BW-FIX-RELAY> <RTRUE>)>)>>
 <ROUTINE BW-FIX-RELAY ()
  <COND (,BW-SHIELD <MSG-RELAY-DONE>)
        (<IN? ,COIL ,WINNER> <SETG BW-SHIELD T> <SCORE-UPD 5> <REMOVE ,COIL> <MSG-RELAY-FIXED>)
@@ -468,10 +543,12 @@
          <COND (<NOT ,BW-OFFER-SEEN> <MSG-BW-OFFER-FIRST>)
                (,BW-OFFER-REFUSED <MSG-BW-ALREADY-REFUSED>)
                (T <SETG BW-WON 4> <MSG-BW-ACCEPT-END> <FINISH>)> <RTRUE>)
-        (<VERB? BW-REFUSE>
-         <COND (<NOT ,BW-OFFER-SEEN> <MSG-BW-OFFER-FIRST>)
-               (,BW-OFFER-REFUSED <MSG-BW-ALREADY-REFUSED>)
-               (T <SETG BW-OFFER-REFUSED T> <MSG-BW-REFUSED>)> <RTRUE>)>)>>
+        (<VERB? BW-REFUSE> <BW-REFUSE-OFFER> <RTRUE>)>)>>
+
+<ROUTINE BW-REFUSE-OFFER ()
+ <COND (<NOT ,BW-OFFER-SEEN> <MSG-BW-OFFER-FIRST>)
+       (,BW-OFFER-REFUSED <MSG-BW-ALREADY-REFUSED>)
+       (T <SETG BW-OFFER-REFUSED T> <MSG-BW-REFUSED>)>>
 <ROUTINE BW-WORLDSHIP-F (RARG) <COND (<EQUAL? .RARG ,M-LOOK> <MSG-BW-WORLDSHIP> <RTRUE>)>>
 <ROUTINE BW-CONVERTER-F (RARG) <COND (<EQUAL? .RARG ,M-LOOK> <MSG-BW-CONVERTER> <RTRUE>)>>
 <ROUTINE BW-KLAW-F ()
@@ -515,12 +592,19 @@
 <GLOBAL BW-MUSTER-ROUTE <>>
 <GLOBAL BW-EVAC-ROUTE <>>
 
+<ROUTINE BWX-CAMP-STEPS-F ()
+ <COND (<VERB? EXAMINE SEARCH>
+        <COND (,BW-PASSENGERS-READ <TELL "Die Treppe ist frei. Über der obersten Stufe ragen zwei bemalte Hebel auf." CR>)
+              (T <TELL "Die Besatzung wartet auf die Namen von der Fahrgasttafel. Der Versandhof liegt nördlich der Reparaturwerkstatt." CR>)>)
+       (<VERB? CLIMB-FOO CLIMB-UP CLIMB-ON THROUGH ENTER>
+        <DO-WALK ,P?UP> <RTRUE>)>>
+
 <ROUTINE BWX-PASSENGERS-F ()
- <COND (<VERB? READ EXAMINE>
+ <COND (<VERB? READ EXAMINE USE>
         <COND (,EVACUATED
                <COND (<NOT ,BW-PASSENGERS-READ> <SCORE-UPD 2>)>
                <SETG BW-PASSENGERS-READ T>
-               <TELL "Alle Ruderbootpassagiere stehen auf der Tafel. Eine von ihnen, Ren, hat darum gebeten, bei ihrem Großvater zu bleiben. Schreib ihre Namen für das Dorf ab. Der Kamm ist zu Fuß schneller. Die Kanalfähre kann Menschen befördern, die Rast brauchen." CR>)
+               <TELL "Alle Ruderbootpassagiere stehen auf der Tafel. Eine von ihnen, Ren, hat darum gebeten, bei ihrem Großvater zu bleiben. Schreib ihre Namen für das Dorf ab. Der Kamm ist zu Fuß schneller. Die Kanalfähre kann Menschen befördern, die Rast brauchen. Mit den Namen von der Tafel lässt dich die Besatzung im Lager zum Torhaus hinauf." CR>)
               (T <TELL "Hier ist Platz für die Leute vom Rettungsboot. Bring sie ans Ufer und ihre Namen können hier eingetragen werden." CR>)>)>>
 
 
@@ -530,7 +614,7 @@
         <COND (<EQUAL? .ROUTE 1>
                <TELL "Der Kammhebel ist mit MÜHLENWEG in blauen Buchstaben gestempelt." CR>)
               (T <TELL "Der Kanalhebel ist mit SCHILFPFAD in bernsteinfarbenen Buchstaben gestempelt." CR>)>)
-       (<VERB? MOVE PUSH BW-PULL BW-TURN USE>
+       (<VERB? MOVE PUSH PULL BW-PULL BW-TURN USE>
         <COND (,BW-EVAC-ROUTE <TELL "Das Empfangstor ist offen. Die Leute sind bereits auf der Route, der sie zugestimmt haben." CR>)
               (<NOT ,BW-PASSENGERS-READ> <TELL "Die Besatzung hat keinen Ort, wohin sie Leute schicken kann. Noch sind keine Namen auf der Tafel." CR>)
               (<EQUAL? .ROUTE ,BW-SIGNAL-ROUTE> <TELL "Diese Route wird bereits angezeigt." CR>)
@@ -542,11 +626,11 @@
 
 
 <ROUTINE BWX-FAMILY-F ()
- <COND (<VERB? READ EXAMINE>
+ <COND (<VERB? READ EXAMINE USE>
         <COND (,BW-PASSENGERS-READ
                <COND (<NOT ,BW-FAMILIES-MATCHED>
                       <SETG BW-FAMILIES-MATCHED T> <SCORE-UPD 3>)>
-               <TELL "Du ordnest die Familien den Namen auf der Fahrgasttafel zu. Ren hat einen Kreis um sich und ihren Großvater gezeichnet. Du lässt ihre Namen zusammen für " THE ,BWX-MUSTER-ROLL ,PERIOD>)
+               <TELL "Du ordnest die Familien den Namen auf der Fahrgasttafel zu. Ren hat einen Kreis um sich und ihren Großvater gezeichnet. Ihre Namen bleiben auch auf der Musterungsrolle beieinander." CR>)
               (T <TELL "Die Familientafel hat Lücken neben mehreren Namen. Die Fahrgasttafel im Versandhof sagt dir, wer vom Rettungsboot gekommen ist." CR>)>)>>
 
 
@@ -575,7 +659,7 @@
               (,BW-SIGNAL-ROUTE
                <SETG BW-MUSTER-ROUTE ,BW-SIGNAL-ROUTE>
                <TELL "Alle sind erfasst. Das Empfangstor kann öffnen." CR>)
-              (T <TELL "Der Musterungsraum wartet auf das Torhaussignal." CR>)>)>>
+              (T <TELL "Die Namen sind da, doch die Spalte für den Weg ist leer. Über dem Lager jenseits der Brücke hängen beide Fahnen schlaff am Torhaus." CR>)>)>>
 
 <ROUTINE BWX-RECEIVE-F ()
  <COND (<VERB? EXAMINE> <TELL "Das Empfangstor ist schweres Eisen, von dieser Seite gesichert." CR>)
@@ -585,7 +669,7 @@
        (<VERB? OPEN MOVE PUSH USE>
         <COND (,BW-EVAC-ROUTE <TELL "Das Empfangstor ist offen. Die Familien warten unter Dach." CR>)
               (<NOT ,BW-MUSTER-ROUTE>
-               <TELL "Das Tor ist schwer und kalt. Noch nicht alle sind erfasst." CR>)
+               <TELL "Noch nicht alle sind erfasst. Die Wache wartet auf die Musterungsrolle vom Platz im Westen." CR>)
               (<NOT <EQUAL? ,BW-MUSTER-ROUTE ,BW-SIGNAL-ROUTE>>
                <TELL "Das Tor bleibt geschlossen. Die Namen auf der Musterungsrolle gehören zu einer anderen Route als der, die das Torhaus signalisiert." CR>)
               (T <SETG BW-EVAC-ROUTE ,BW-MUSTER-ROUTE>
@@ -597,7 +681,7 @@
 
 <ROUTINE MSG-BW-EVACUATION-BLOCK ()
  <COND (<NOT ,BW-SIGNAL-ROUTE>
-        <TELL "Die Tür jetzt zu öffnen würde die Familien zerstreuen. Sie brauchen zuerst eine Route und eine Besatzung." CR>)
+        <TELL "Die Familien würden sich unterwegs verlieren. Die Besatzung wartet auf ein Signal vom Torhaus über dem Lager südlich der Brücke." CR>)
        (T <TELL "Die Versandbesatzung arbeitet, aber die Familien sind noch auf den Wegen. Sie sind noch nicht in Sicherheit." CR>)>>
 
 <ROUTINE MSG-BW-EVACUATION-END ()
@@ -749,7 +833,17 @@
 
 ;"Book messages, description routines and companion choices."
 
+<SYNTAX REPARIERE OBJECT = V-BW-REPAIR>
+<SYNONYM REPARIERE REPARIER>
+<ROUTINE V-BW-REPAIR () <TELL "Hier fehlt ein passendes Ersatzteil." CR>>
+
+<SYNTAX SETZE EIN OBJECT = V-BW-INSERT>
+<SYNONYM SETZE SETZ>
+<ROUTINE V-BW-INSERT () <TELL "Worin möchtest du das einsetzen?" CR>>
+
 <SYNTAX USE OBJECT = V-USE>
+<SYNTAX USE OBJECT WITH OBJECT = V-BW-FIT>
+<SYNONYM USE BENUTZE BENUTZ VERWENDE>
 <SYNTAX STOP OBJECT = V-BW-STOP>
 <ROUTINE V-BW-STOP () <MSG-THEME>>
 <SYNTAX USE OBJECT ON OBJECT = V-BW-FIT>
@@ -770,11 +864,12 @@
        (T <TELL "Setze Rüstungsflug und Präzisionsschubdüsen ein. Für fast alles gibt es ein Werkzeug.">)>>
 
 <ROUTINE MSG-SETUP ()
- <TELL "Wähle deinen Helden: Spider-Man, Storm oder Iron Man. Gib 'wähle spider-man' ein oder wähle einen Namen aus dem Menü." CR>>
+ <TELL "Wähle deinen Helden: Spider-Man, Storm oder Iron Man. Schreib WÄHLE und danach den Namen." CR>>
 
 <ROUTINE MSG-CAMP ()
  <TELL "Ms. Marvel leitet das Lager auf einer halben Schulhoffläche. Ein Messingfunkfeuer knistert neben ihr. Die Brücke liegt im Norden und der geschützte Kamm im Süden." CR>
- <COND (,BW-SIGNAL-ROUTE <TELL "Die Stufen zum Torhaus sind offen." CR>)>>
+ <COND (,BW-PASSENGERS-READ <TELL "Die Stufen hinauf zum Torhaus sind frei." CR>)
+       (T <TELL "Die Besatzung bewacht die Stufen hinauf zum Torhaus." CR>)>>
 
 <ROUTINE MSG-SPAN ()
  <TELL "Ein kleines Boot hängt unterhalb der zerstörten Brücke. Seine Passagiere sitzen sehr still. Eine Handwinde hält das Seil. Das Boot versperrt den Weg nach Norden zum Markt. Das Lager liegt im Süden." CR>>
@@ -799,7 +894,7 @@
  <TELL "Der Webstuhl zieht einen hellen Faden aus einer halb geöffneten Tür. Doktor Doom flackert daneben. Die Treppe im Süden führt zum Markt. Eine Brücke im Norden führt zu Galactus' Schiff." CR>>
 
 <ROUTINE MSG-HOME-DOOR ()
- <TELL "Durch den Spalt siehst du einen Küchentisch zurück auf der Erde. Der Faden des Webstuhls hält die Tür fest geschlossen." CR>>
+ <TELL "Durch den Spalt siehst du einen Küchentisch zurück auf der Erde. Der Faden des Webstuhls verhindert, dass sich die Tür weiter öffnet." CR>>
 
 <ROUTINE MSG-HELPER ()
  <COND (,EVACUATED
@@ -951,7 +1046,7 @@
 
 ;"Landing and ridge."
 <ROUTINE MSG-EARLY-OPENING ()
- <TELL "Eine Maschine im Central Park hat euch von der Erde gerissen. Jetzt seid ihr auf Battleworld und hört Hilferufe." CR>>
+ <TELL "Eine Maschine im Central Park hat euch von der Erde gerissen. Jetzt seid ihr auf Battleworld und hört Hilferufe. Erst müsst ihr die Menschen hinter dem Kamm in Sicherheit bringen." CR>>
 <ROUTINE MSG-LANDING ()
  <TELL "Gras weicht rotem Stein auf dieser weiten Ebene. Magneto steht am Wrack. Die Rufe kommen von jenseits des Kamms im Norden." CR>>
 <ROUTINE MSG-MAGNETO ()
@@ -1002,8 +1097,10 @@
        (T <TELL "Die Marktwaage hängt waagerecht. ">)>
  <TELL "Das Dorf liegt im Westen." CR>>
 <ROUTINE MSG-FOUND-CLAPPER ()
- <TELL "Ihr hebt die schiefe Schale an. Ein Messing-Klöppel rollt darunter hervor, schwankend in immer kleineren Kreisen. Seine abgegriffene Schlaufe ist viel zu groß für ein Händlergewicht." CR>>
-<ROUTINE MSG-EMPTY-SCALES () <TELL "Die Waagschalen hängen jetzt waagerecht. Ein einziger Apfel lässt die Nadel schwingen." CR>>
+ <TELL "Ihr hebt die schiefe Schale an. Ein Messing-Klöppel rollt darunter hervor und bleibt neben der Waage liegen. Seine Schlaufe ist innen blank gerieben, als hätte sie jahrelang an einem Haken geschwungen." CR>>
+<ROUTINE MSG-EMPTY-SCALES ()
+ <COND (<IN? ,CLAPPER ,MARKET> <TELL "Die Waage steht wieder gerade. Neben ihr liegt der Messing-Klöppel mit der blanken Schlaufe." CR>)
+       (T <TELL "Die Waagschalen hängen jetzt waagerecht. Ein einziger Apfel lässt die Nadel schwingen." CR>)>>
 <ROUTINE MSG-CLAPPER () <TELL "Eine Schlaufe an einem Ende, eine polierte Stelle auf jeder Seite. Dieser kleine Klöppel hat Jahre damit verbracht, in etwas zu schwingen." CR>>
 <ROUTINE MSG-VILLAGE ()
  <TELL "Roter Staub fegt durch das Dorf. Zsaji steht bei einer Glocke. Der Markt liegt im Osten, der Dorfplatz im Norden und der Kreidehof im Westen." CR>
@@ -1037,6 +1134,9 @@
 
 ;"Taa II."
 <SYNTAX ACCEPT OBJECT = V-BW-ACCEPT>
+<SYNTAX TAKE AN OBJECT = V-BW-ACCEPT>
+<SYNTAX LEHNE AB OBJECT = V-BW-REFUSE>
+<SYNONYM LEHNE LEHN>
 <SYNTAX REFUSE OBJECT = V-BW-REFUSE>
 <SYNONYM TURN REVERSE>
 
@@ -1044,7 +1144,7 @@
  <COND (,BW-OFFER-REFUSED <TELL "Dooms abgelehntes Angebot leuchtet noch." CR>)
        (T <TELL "Dooms Angebot leuchtet auf einem Schild." CR>)>>
 <ROUTINE MSG-BW-OFFER ()
- <TELL "»Ich kann euch alle nach Hause schicken«, sagt Doom. »Im Gegenzug müsst ihr mir stets gehorchen.«" CR "Schreibt »accept offer«, um das Angebot anzunehmen und die Geschichte zu beenden, oder »refuse offer«, um weiter nach eurem eigenen Weg zu suchen." CR>>
+ <TELL "»Ich kann euch alle nach Hause schicken«, sagt Doom. »Im Gegenzug müsst ihr mir stets gehorchen.«" CR "Doom wartet auf eure Antwort. Wenn ihr ablehnt, müsst ihr selbst einen Weg nach Hause finden." CR>>
 <ROUTINE MSG-BW-OFFER-FIRST ()
  <TELL "Ihr habt die Bedingungen noch nicht gelesen." CR>>
 <ROUTINE MSG-BW-ALREADY-REFUSED () <TELL "Ihr habt bereits abgelehnt, eure Freiheit aufzugeben. Doom hat eure Antwort gehört." CR>>
@@ -1068,7 +1168,7 @@
 <ROUTINE MSG-BW-FREE ()
  <TELL "Das Prisma öffnet sich wie eine Blume. Klaw tritt heraus und spielt eine Dankmelodie. »Lest Dooms Pläne im nächsten Raum. Ihr könnt die Kraft an Battleworld zurückgeben.«" CR>>
 <ROUTINE MSG-BW-PLANS ()
- <TELL "Doom plante, die Kraft zu stehlen, die Galactus aus Battleworld gesogen hat. Die Zeichnung zeigt einen Weg, sie zurückzuschicken: dreht den Hebel auf RÜCKKEHR." CR>>
+ <TELL "Doom hat die Leitung von Battleworld zu seinem Turm in Rot eingezeichnet. Ein zweiter Pfeil führt zum Planeten zurück. Die Kerbe am Hebel trägt dasselbe Zeichen." CR>>
 <ROUTINE MSG-BW-PLANS-HINT () <TELL "Die Pläne sind unter Glas befestigt. Ihr könnt das Diagramm lesen, ohne sie mitzunehmen." CR>>
 <ROUTINE MSG-BW-REVERSE ()
  <TELL "Eine Markierung zeigt zum Planeten, die andere weg. Lest Dooms Pläne, um die richtige Einstellung zu finden." CR>>
@@ -1081,10 +1181,10 @@
  <TELL "Die Passagiere überqueren den Heimweg, während die Lampen des Weltenschiffs in ein ruhiges Leuchten übergehen. Dooms Versprechen von Wünschen hat seine Macht über sie verloren: Sie haben ihren eigenen Weg nach Hause gewählt." CR CR "DAS ENDE: DIE LETZTE TÜR BLEIBT OFFEN" CR>>
 <ROUTINE BW-LATE-CHOICES ()
  <COND (<EQUAL? ,HERE ,TOWER>
-        <COND (<NOT ,BW-OFFER-SEEN> <CHOICE "bw.offer.hear" "Dooms Angebot lesen" "read offer" ,CHOICE-INVESTIGATE 98>)
+        <COND (<NOT ,BW-OFFER-SEEN> <CHOICE "bw.offer.hear" "Dooms Angebot lesen" "lies das Angebot" ,CHOICE-INVESTIGATE 98>)
               (<NOT ,BW-OFFER-REFUSED>
-               <CHOICE "bw.offer.accept" "Das Angebot annehmen und die Geschichte beenden" "accept offer" ,CHOICE-PROGRESS 70>
-               <CHOICE "bw.offer.refuse" "Dooms Handel ablehnen" "refuse offer" ,CHOICE-PROGRESS 90>)>
+               <CHOICE "bw.offer.accept" "Dooms Handel annehmen" "nimm das Angebot an" ,CHOICE-PROGRESS 70>
+               <CHOICE "bw.offer.refuse" "Dooms Handel ablehnen" "lehne das Angebot ab" ,CHOICE-PROGRESS 90>)>
         <CHOICE "bw.tower.ship" "Zu Galactus' Weltenschiff übersetzen" "norden" ,CHOICE-INVESTIGATE 85>)
        (<EQUAL? ,HERE ,BW-WORLDSHIP>
         <CHOICE "bw.ship.klaw" "Klaw zuhören" "examine klaw" ,CHOICE-INVESTIGATE 90>
@@ -1130,4 +1230,3 @@
  <RPG-PRESET-TITLE ,RPG-PRESET-INDEX>
  <SHEET-IDENTITY .NAME <TAKE-OUTPUT>>
  <RTRUE>>
-

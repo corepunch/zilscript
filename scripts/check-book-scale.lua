@@ -4,22 +4,22 @@ local parser = require("zilscript.parser")
 local Story = require("zilscript.reader.Story")
 assert(#arg == 0, "Usage: lua scripts/check-book-scale.lua")
 local expected = {
-	["bell-grew-leaves"] = {17, 39, 38},
-	["blackout-at-meridian"] = {27, 77, 77},
-	["blackwood-horror"] = {23, 119, 115},
-	["borrowed-tomorrows"] = {19, 36, 36},
-	["house-of-the-ebb"] = {12, 29, 29},
+	["bell-grew-leaves"] = {17, 40, 39},
+	["blackout-at-meridian"] = {27, 79, 79},
+	["blackwood-horror"] = {23, 121, 117},
+	["borrowed-tomorrows"] = {19, 37, 37},
+	["house-of-the-ebb"] = {12, 31, 29},
 	["last-broadcast"] = {20, 80, 78},
-	["last-door-of-battleworld"] = {25, 45, 42},
+	["last-door-of-battleworld"] = {25, 50, 47},
 	["limehouse-killings"] = {12, 94, 94},
-	["museum-unsent-signals"] = {16, 32, 31},
+	["museum-unsent-signals"] = {16, 36, 34},
 	["night-signal"] = {20, 24, 24},
-	["pocket-weather"] = {20, 64, 64},
-	["silent-vector"] = {14, 49, 49},
+	["pocket-weather"] = {20, 66, 66},
+	["silent-vector"] = {14, 51, 51},
 	["station-minus-one"] = {27, 59, 57},
-	["the-midnight-ledger"] = {7, 32, 32},
+	["the-midnight-ledger"] = {7, 33, 32},
 	["the-water-that-answers"] = {19, 26, 23},
-	["wondertown"] = {20, 102, 100},
+	["wondertown"] = {20, 106, 104},
 }
 local setupOnly = {
 	["last-door-of-battleworld"] = { ["SETUP-DESK"] = true },

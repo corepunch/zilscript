@@ -39,7 +39,7 @@
 <ROOM SANITARIUM-GATE
       (IN ROOMS)
       (DESC "Sanitarium Gate")
-      (LDESC "A brass plaque hangs loose on the rusted gates of Blackwood Sanitarium. Crows crowd the dead oak without a sound. Gravel leads north under the building's black windows. The service road runs south to a ticket lodge.")
+      (LDESC "A brass plaque hangs loose on the rusted gates of Blackwood Sanitarium. Crows crowd the dead oak without a sound. Gravel leads north under the building's black windows.")
       (NORTH TO SANITARIUM-ENTRANCE)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL SANITARIUM-BUILDING DEAD-OAK-TREE)>
@@ -55,7 +55,7 @@
       (DOWN TO BASEMENT-STAIRS)
       (UP "The grand staircase ends at a collapsed landing. There is no way up.")
       (FLAGS RLANDBIT ONBIT)
-      (GLOBAL SANITARIUM-BUILDING DEAD-OAK-TREE)>
+      (GLOBAL BH-WHISPER SANITARIUM-BUILDING DEAD-OAK-TREE)>
 
 <ROOM RECEPTION-ROOM
       (IN ROOMS)
@@ -80,7 +80,8 @@
       (ACTION PATIENT-WARD-FCN)
       (WEST TO SANITARIUM-ENTRANCE)
       (NORTH TO MORGUE IF CHAINS-CUT-FLAG ELSE "The heavy door at the far end is still bound shut.")
-      (FLAGS RLANDBIT ONBIT)>
+      (FLAGS RLANDBIT ONBIT)
+      (GLOBAL BH-WHISPER TOPIC-CHAPEL)>
 
 <ROOM MORGUE
       (IN ROOMS)
@@ -88,7 +89,8 @@
       (ACTION MORGUE-FCN)
       (SOUTH TO PATIENT-WARD)
       (FLAGS RLANDBIT ONBIT)
-      (VALUE 10)>
+      (VALUE 10)
+      (GLOBAL BH-WHISPER TOPIC-CHAPEL)>
 
 <ROOM BASEMENT-STAIRS
       (GLOBAL STONE-STEPS)
@@ -200,9 +202,17 @@
       (SOUTH TO STAFF-QUARTERS)
       (FLAGS RLANDBIT ONBIT)
       (VALUE 15)
-      (GLOBAL TOPIC-MORDECAI TOPIC-TREATMENT TOPIC-IDENTITY TOPIC-SANITARIUM TOPIC-CHAPEL)>
+      (GLOBAL BH-WHISPER TOPIC-MORDECAI TOPIC-TREATMENT TOPIC-IDENTITY TOPIC-SANITARIUM TOPIC-CHAPEL)>
 
 ; === OBJECTS ===
+
+<OBJECT BH-WHISPER
+        (IN LOCAL-GLOBALS)
+        (DESC "whisper")
+        (SYNONYM VOICE WHISPER WHISPERS)
+        (ADJECTIVE CHILD CHILDISH FAINT DISTANT)
+        (FLAGS ACTORBIT NDESCBIT)
+        (ACTION BH-WHISPER-F)>
 
 <OBJECT IRON-GATES
         (IN SANITARIUM-GATE)
@@ -1038,7 +1048,7 @@
     (IN LOCAL-GLOBALS)
     (SYNONYM CHAPEL ALTAR)
     (DESC "chapel")
-    (FLAGS NDESCBIT) (TEXT "Green wax has pooled in the cuts on the altar stone. From here you can trace the same marks back along the pews.") (ACTION TOPIC-CHAPEL-F)>
+    (FLAGS NDESCBIT) (TEXT "Green wax has pooled in the cuts on the altar stone. The same marks run along the pews. One thread of wax vanishes under the altar's lower lip.") (ACTION TOPIC-CHAPEL-F)>
 
 <OBJECT BOTTOM-DRAWER
         (IN OAK-DESK)
@@ -1235,6 +1245,10 @@
 	(IN INDEX-ROOM) (DESC "card index") (SYNONYM INDEX CARDS) (ADJECTIVE CARD)
 	(FLAGS NDESCBIT) (ACTION BLACKWOOD-INDEX-F)>
 
+<OBJECT BLACKWOOD-ASH-DIVIDER
+	(IN INDEX-ROOM) (DESC "ASH divider") (SYNONYM ASH)
+	(FLAGS NDESCBIT) (ACTION BLACKWOOD-INDEX-F)>
+
 <OBJECT BLACKWOOD-WARD-RECEIPT
 	(IN INDEX-ROOM) (DESC "ward receipt") (SYNONYM RECEIPT) (ADJECTIVE WARD)
 	(FLAGS INVISIBLE TAKEBIT READBIT) (ACTION BLACKWOOD-RECEIPT-F)>
@@ -1246,4 +1260,3 @@
 <OBJECT BLACKWOOD-CARBON-ORDER
 	(IN READING-ROOM) (DESC "carbon order") (SYNONYM ORDER) (ADJECTIVE CARBON)
 	(FLAGS INVISIBLE TAKEBIT READBIT) (ACTION BLACKWOOD-ORDER-F)>
-

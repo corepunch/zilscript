@@ -2,25 +2,25 @@
 local Walk = require("tests.story_walk")
 local story = "books-de.wondertown.wondertown"
 local route = {
-	{ "guck dir die werkbank an", expect = "Ölkännchen" }, "hebe die ölkanne auf",
+	{ "guck dir die werkbank an", expect = "Ölkännchen" }, { "hebe das ölkännchen auf", expect = "rostiges Scharnier" },
 	{ "untersuche leiter", expect = "verrostet" },
 	{ "benutze die ölkanne für den mechanismus", expect = "Klappleiter ausfahren" },
-	{ "klettere leiter", expect = "Dachboden" },
+	{ "klettere die leiter hoch", expect = "Dachboden" },
 	{ "kurble uhr", expect = "nur die Füchsin weiß" },
 	{ "öffne karton", expect = "Puppenarm" }, "nimm puppenarm", "unten", "osten",
-	{ "kurble nussknacker", expect = "zu Diensten" }, "klettere stufen", "nimm knopf",
-	{ "gib knopf zu puppe", expect = "verborgenen Riegel" }, "mach die vitrine auf", { "guck in die vitrine", expect = "Zinnsoldaten und eine silberne Musikbox" }, "nimm soldat", "nimm spieldose",
+	{ "zieh den nussknacker auf", expect = "zu Diensten" }, "klettere stufen", "nimm knopf",
+	{ "gib der puppe den knopf", expect = "verborgenen Riegel" }, "mach die vitrine auf", { "guck in die vitrine", expect = "Zinnsoldaten und eine silberne Musikbox" }, "nimm soldat", "nimm spieldose",
 	"unten", "westen", "norden", "osten", "kurble mechanismus", "osten", "untersuche briefkasten", "nimm schal",
 	"westen", "süden", { "untersuche haufen", expect = "Porzellanpuppenkopf" }, "nimm puppenkopf",
 	{ "gib puppenkopf zu wagen", expect = "rollt zur Seite" }, "osten", "untersuche bett", "nimm ball",
 	{ "gib ball zu fuchs", expect = "Wollknäuel" },
 	{ "gib schal zu fuchs", expect = "Niemand hat mir jemals" },
-	{ "nimm schlüssel", expect = "Versprich, dass du zurückkommst" },
+	{ "nimm schlüssel", expect = "Komm bitte wieder" },
 	"westen", "norden", "westen", "süden", "klettere leiter",
 	{ "kurble uhr", expect = "zweimal aufgezogen" }, "unten", "betritt uhr", "untersuche schreibtisch",
-	{ "lies die pläne", expect = "Kurble das Herz mit dem Werkstattschlüssel" }, "unten",
-	{ "kurble das herz mit dem werkstattschlüssel", expect = "PLATZIERE SOLDAT" },
-	{ "platziere spieldose", expect = "Nutmeg tritt aus dem Schatten" },
+	{ "lies die pläne", expect = "Werkstattschlüssel neben das Schlüsselloch" }, "unten",
+	{ "kurble das herz mit dem werkstattschlüssel", expect = "Lücken für die Spielsachen, die Pip bei sich trägt" },
+	{ "stell die spieldose neben das herz", expect = "Nutmeg tritt aus dem Schatten" },
 }
 local blocked = Walk.new(story, 97)
 blocked:play({
@@ -29,7 +29,10 @@ blocked:play({
 	{ "klettere leiter", expect = "rostig" },
 })
 local full = Walk.new(story, 97):play(route)
-full:play({ { "platziere soldat", expect = "Pip hat das Herz von Wrenfold wiederhergestellt" } })
+local ending = full:command("platziere soldat")
+assert(ending:find("Pip hat das Herz von Wrenfold wiederhergestellt", 1, true))
+assert(ending:find("Aber hier ist Platz für mich", 1, true))
+assert(not ending:find("Du hast dein Versprechen gehalten", 1, true))
 assert(full.env.GAME_WON and full.env.ENDING_TIER == 3 and full.env.COMPANION_COUNT == 3)
 assert(full.env.KEY_FOUND and full.env.KEY_WOUND and full.env.NUTMEG_SAVED)
 assert(full.finishes == 1 and not full:running())
@@ -46,13 +49,14 @@ assert(partial.env.GAME_WON and partial.env.ENDING_TIER == 1 and partial.env.COM
 assert(partial.finishes == 1 and not partial:running())
 print("ok - German Wondertown full and partial endings")
 local hints = Walk.new(story, 97)
-assert(hints:command('hinweis'):find('Nussknacker', 1, true))
+assert(hints:command('hilfe'):find('verrostet', 1, true))
 hints:command('hinweis')
 hints:command('hinweis')
-assert(hints:command('hinweis'):find('KURBLE NUSSKNACKER', 1, true))
-assert(hints:command('osten'):find('Nussknacker', 1, true))
+assert(hints:command('hinweis'):find('rostigen Gelenke', 1, true))
+hints:command('osten')
+assert(hints:command('tipp'):find('Nussknacker', 1, true))
 assert(hints:command('kurble nussknacker'):find('zu Diensten', 1, true))
-print('ok - deutsche Hinweise und ihr Befehl')
+print('ok - deutsche Hinweise wechseln mit dem aktuellen Hindernis')
 local timer = Walk.new(story, 97)
 assert(timer:command('einfach'):find('Countdown bis zur Morgendämmerung läuft', 1, true))
 assert(timer.env.TIMER_ACTIVE)
@@ -111,7 +115,7 @@ print('ok - Zustand des Schrottwagens auf Deutsch')
 
 local oilhint=Walk.new(story,97)
 assert(oilhint:command('schau unter werkbank'):find('späht unter die Werkbank',1,true))
-assert(oilhint:command('nimm ölkanne'):find('Genommen',1,true))
+assert(oilhint:command('nimm ölkanne'):find('rostiges Scharnier',1,true))
 assert(oilhint:command('öle mechanismus'):find('Klappleiter ausfahren',1,true))
 print('ok - deutscher Hinweis zur Leiter funktioniert')
 

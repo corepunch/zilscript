@@ -29,13 +29,14 @@ walk:play({
 	"nord",
 	{ "lies register", expect = "Verlegungsreferenz" },
 	"ost",
-	{ "durchsuche katalog", expect = "im Aufnahmeregister eingetragen" },
+	{ "untersuche Trennkarte ASH", expect = "Jede Trennkarte trägt ein Stichwort" },
+	{ "suche ASH in karteikartenkatalog", expect = "im Aufnahmeregister eingetragen" },
 	"west", "süd",
 	{ "lies schein", expect = "Patient 189 beantragte Entlassung" },
 	"nord",
 	{ "lies register", expect = "als ASH eingetragen" },
 	"ost",
-	{ "durchsuche katalog", expect = "Stationsquittung" },
+	{ "suche ASH in karteikartenkatalog", expect = "Stationsquittung" },
 	{ "nimm quittung", expect = "Genommen" },
 })
 print("ok - Sanatorium: Vorschläge, Empfang und Aufnahmeermittlung")

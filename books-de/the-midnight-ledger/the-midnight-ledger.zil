@@ -24,6 +24,6 @@
 <INSERT-FILE "zork-de.extra-verbs">
 <INSERT-FILE "zork-de.scenery">
 <INSERT-FILE "zork-de.book-banner">
-<GLOBAL SNAPSHOT-LAYOUT "the-midnight-ledger:witness-passage-1">
+<GLOBAL SNAPSHOT-LAYOUT "the-midnight-ledger:de-grammar-8">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

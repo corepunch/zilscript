@@ -47,7 +47,7 @@ PLAYTEST_EXCERPTS = {
 
     "blackout-at-meridian": (
         ("Clear the cot hatch and open the dry route", "underbridge",
-         "examine equipment hatch", "turn square stem"),
+         "examine equipment hatch", "turn handwheel"),
     ),
     "pocket-weather": (
         ("Give Curl room to choose", "curl_garden", "look under packet roof", "examine woodlouse"),

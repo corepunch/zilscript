@@ -1,16 +1,30 @@
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
 <SYNTAX ATTACK OBJECT (FIND ACTORBIT) = V-ATTACK>
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX PLAY WITH OBJECT = V-PLAY>
 <SYNTAX FIT OBJECT (HELD HAVE) ON OBJECT = V-PUT-ON PRE-PUT>
+<SYNONYM FIT SETZE>
+<SYNTAX WALK OUT = V-EXIT>
+<SYNTAX CLIMB IN OBJECT = V-THROUGH>
 <SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) = V-SHOW>
-
-; === CUSTOM SYNTAX ===
-
+<SYNTAX SHOW OBJECT (HAVE) AN OBJECT (FIND ACTORBIT) = V-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HAVE) = V-WT-SHOW-TO>
+<ROUTINE V-WT-SHOW-TO () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
 <SYNTAX WIND OBJECT = V-WIND>
+<SYNTAX PULL ON OBJECT = V-WIND>
+<SYNTAX PULL ON OBJECT WITH OBJECT (HELD CARRIED) = V-WIND>
+<SYNTAX CLIMB UP OBJECT (FIND CLIMBBIT) (ON-GROUND IN-ROOM) = V-CLIMB-UP>
 <SYNTAX WIND OBJECT WITH OBJECT (HELD CARRIED) = V-WIND>
 <SYNTAX LUBRICATE OBJECT = V-OIL>
 <SYNTAX LUBRICATE OBJECT WITH OBJECT (HELD CARRIED) = V-OIL>
+<SYNTAX LOOK AN OBJECT (HELD CARRIED ON-GROUND IN-ROOM MANY) = V-EXAMINE>
+<SYNTAX BENUTZ OBJECT (HELD HAVE) = V-USE-ON>
 <SYNTAX BENUTZ OBJECT (HELD HAVE) FÜR OBJECT = V-USE-ON>
+<SYNTAX BENUTZ OBJECT (HELD HAVE) TO OBJECT = V-USE-ON>
+<SYNTAX BENUTZ OBJECT (HELD HAVE) AN OBJECT = V-USE-ON>
+<SYNTAX BENUTZ OBJECT (HELD HAVE) AM OBJECT = V-USE-ON>
+<SYNTAX BENUTZ OBJECT (HELD HAVE) BEI OBJECT = V-USE-ON>
+<SYNTAX BENUTZ OBJECT (HELD HAVE) WITH OBJECT = V-USE-ON>
 <SYNONYM BENUTZ BENUTZE>
 <SYNONYM FÜR FUER>
 <SYNTAX HINT = V-HINTS>
@@ -19,9 +33,8 @@
 <SYNTAX FINISH REWIND = V-FINISH-REWIND>
 <SYNTAX VOLLENDE = V-FINISH-REWIND>
 <SYNONYM WIND KURBLE>
-<SYNONYM LUBRICATE ÖLE OELE SCHMIERE SCHMIER>
-<SYNONYM CLIMB KLETTERE>
-<SYNONYM HINT HINTS HINWEIS HINWEISE>
+<SYNONYM LUBRICATE ÖLE OELE ÖL OEL SCHMIERE SCHMIER>
+<SYNONYM HINT HINTS HINWEIS HINWEISE TIPP HILFE>
 <SYNONYM PUSH SCHIEBE DRÜCKE DRUECKE>
 <SYNONYM SCORE PUNKTZAHL PUNKTE>
 <SYNONYM SQUEEZE HUG CUDDLE>
@@ -80,9 +93,9 @@
            <ENABLE <QUEUE I-TICK 1>>
            <ENABLE <QUEUE I-DAWN-WARNING 25>>)>
     <ENABLE <QUEUE I-NUTMEG-AUTONOMY 8>>
-    <TELL "Du bist Pip, Tollivers Lehrling. Die Spielzeuge werden still. Finde den Schlüssel und ziehe das Herz der Werkstatt vor Sonnenaufgang auf." CR CR>
+    <TELL "Du bist Pip, Tollivers Lehrling. Das Werkstattherz schlägt langsamer. Der Messingschlüssel zum Aufziehen ist verschwunden. Bleibt das Herz stehen, verstummen alle Spielzeuge." CR CR>
     <COND (<NOT ,TIMER-ACTIVE>
-           <TELL "Gib EINFACH ein, um den optionalen Wettlauf gegen die Morgendämmerung zu starten." CR CR>)>
+           <TELL "EINFACH schaltet den optionalen Countdown ein." CR CR>)>
     <TELL D ,HERE CR>
     <V-LOOK>
     <MAIN-LOOP>
@@ -183,14 +196,14 @@
 <ROUTINE SCRAP-YARD-FCN (RARG)
     <COND (<EQUAL? .RARG ,M-LOOK>
            <COND (<AND <FSET? ,DOLL-HEAD ,INVISIBLE> <IN? ,DOLL-HEAD ,SCRAP-YARD>>
-                  <TELL "Zwischen schneebedecktem Schrott scheint etwas Helles hervor.">)
+                  <TELL "Zwischen den verschneiten Haufen aus Spielzeugschrott scheint etwas Helles hervor.">)
                  (<AND <IN? ,DOLL-HEAD ,SCRAP-YARD> <FSET? ,DOLL-HEAD ,NDESCBIT>>
                   <TELL "Ein Porzellanpuppenkopf ruht auf dem verschneiten Schrott.">)
                  (T <TELL "Schnee bedeckt die Haufen zerbrochener Spielzeuge.">)>
            <TELL " Im Norden liegt der Uhrenplatz.">
            <COND (,CART-MOVED <TELL " Das eiserne Tor im Osten steht jetzt offen." CR>)
                  (T <TELL " Ein eisernes Tor führt nach Osten, doch der Weg ist versperrt." CR>)>
-        <TELL "Eine Treppe mit einer kleinen Stufe führt nach Westen. Ein trockener Durchgang führt hinunter." CR>)>>
+        <TELL "Ein trockener Durchgang führt hinunter zur Spänestufe." CR>)>>
 
 "The doll head lies INVISIBLE in the scrap piles until Pip searches them."
 
@@ -315,12 +328,12 @@
            <COND (<NOT ,KEY-FOUND>
                   <TELL "Der Herzmechanismus ist still. Sein Schlüsselloch ist dunkel und leer. Nur der Werkstattschlüssel kann ihn wieder zum Leben erwecken." CR>)
                  (,KEY-WOUND
-                  <TELL "Das Herz dreht sich bereits. Seine Zahnräder bewegen sich, aber zu langsam. Stelle Gefährten neben das Herz, zum Beispiel mit PLATZIERE SOLDAT." CR>)
+                  <TELL "Das Herz dreht sich bereits. Die leeren Stellen im Kreis auf dem Boden leuchten bei jedem Schlag kurz auf. Hier neben dem Herzen können die mitgebrachten Spielsachen stehen." CR>)
                  (<NOT <IN? ,WORKSHOP-KEY ,WINNER>>
                   <TELL "Pip muss den Werkstattschlüssel in der Hand halten, um das Herz aufzuziehen." CR>)
                  (T
                   <TELL "Pip steckt den Werkstattschlüssel in das Messingschlüsselloch. Er passt genau. Ein Klicken, dann läuft ein tiefes Beben durch die Kammer. Zahnräder beginnen sich zu drehen, erst langsam, dann schneller. Das Herz schlägt." CR>
-                   <TELL "Aber etwas fehlt noch. Das Herz dreht sich, doch es braucht mehr als mechanische Kraft, um wirklich zu schlagen. Es braucht die Liebe der Spielzeuge – der Gefährten, die Pip unterwegs gefunden hat. Jeder Freund, dem Pip geholfen hat, kann Kraft spenden. Stelle die mitgebrachten Spielzeuge neben das Herz, zum Beispiel mit PLATZIERE SOLDAT.">
+                   <TELL "Auf dem Boden neben dem Werkstattherz schimmern kleine Fußspuren. Sie bilden einen Kreis mit Lücken für die Spielsachen, die Pip bei sich trägt.">
                    ;"Name what Pip carries that can stand by the heart, so the
                      next step is in the prose and not only in the inventory."
                    <COND (<IN? ,TIN-SOLDIER ,WINNER>
@@ -345,8 +358,13 @@
 ; === V-OIL HANDLER ===
 
 <ROUTINE V-USE-ON ()
-    <COND (<EQUAL? ,PRSO ,OIL-CAN>
-           <PERFORM ,V?OIL ,PRSI>)
+    <COND (<AND <EQUAL? ,PRSO ,OIL-CAN> ,PRSI>
+           <PERFORM ,V?OIL ,PRSI> <RTRUE>)
+          (<AND <EQUAL? ,PRSO ,BERTRAND-KEY> <EQUAL? ,PRSI ,BERTRAND>>
+           <PERFORM ,V?WIND ,BERTRAND ,BERTRAND-KEY> <RTRUE>)
+          (<AND <EQUAL? ,PRSO ,SWEEP-BROOM> <EQUAL? ,HERE ,WORKSHOP-FLOOR>
+                <OR <NOT ,PRSI> <EQUAL? ,PRSI ,SAWDUST>>>
+           <TELL "Pip fegt ein Häufchen Sägemehl zusammen. Ein paar Späne hängen noch in den Borsten." CR>)
           (T <TELL "Sag genauer, was du tun willst. Versuche zum Beispiel GIB, LEG oder DREH." CR>)>>
 
 <ROUTINE V-OIL ()
@@ -385,8 +403,8 @@
                (,KEY-WOUND 4)
                (<AND ,KEY-FOUND ,STUDY-ACCESS> 5)
                (<AND ,KEY-FOUND ,LADDER-OILED> 6)
-               (<NOT ,BERTRAND-WOUND> 7)
-               (<NOT ,LADDER-OILED> 8)
+               (<AND <EQUAL? ,HERE ,TOOL-BENCH> <NOT ,BERTRAND-WOUND>> 7)
+               (<AND <EQUAL? ,HERE ,WORKSHOP-FLOOR> <NOT ,LADDER-OILED>> 8)
                (<NOT ,KEY-FOUND> 9)
                (T 10)>>
     <COND (<NOT <EQUAL? .STAGE ,HINT-KEY>>
@@ -396,49 +414,59 @@
            <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>
     <COND (<EQUAL? .STAGE 1>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Nutmeg hat Angst. Ein verängstigter Freund braucht ein sanftes Wort." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Pip kann sich entschuldigen. Sprich dazu mit ihr." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Sprich mit Nutmeg. Eine Entschuldigung stellt das Vertrauen wieder her, das Pips Geschenke gewonnen hatten." CR>)
-                 (T <TELL "ERZÄHL FUCHS ÜBER TOLLIVER. Gib ihr danach ein Geschenk, wenn sie noch eines braucht." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Nutmeg hört noch zu, obwohl sie vor Pip zurückweicht." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Eine Entschuldigung kann das Vertrauen zurückbringen, das Pip mit Geschenken gewonnen hatte." CR>)
+                 (T <TELL "Nutmeg kann erst wieder zuhören, wenn sie hört, dass Pip ihr nicht wehtun will. Etwas Vertrautes könnte sie danach beruhigen." CR>)>)
           (<EQUAL? .STAGE 2>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Die Füchsin ist schon sehr lange allein. Sie braucht Freundlichkeit statt Forderungen." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Gib ihr etwas: den roten Schal aus der Briefkastenecke oder das Wollknäuel in ihrem Bau." CR>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Der rote Schal aus der Briefkastenecke würde Nutmeg wärmen. In ihrem Bau liegt auch ein Wollknäuel." CR>)
                  (<EQUAL? ,HINT-LEVEL 3> <TELL "Geschenke und freundliche Worte schaffen Vertrauen. Sie muss wissen, dass sich jemand um sie kümmert." CR>)
-                 (T <TELL "GIB SCHAL ZU FUCHS. ERZÄHL FUCHS ÜBER TOLLIVER. NIMM dann den SCHLÜSSEL." CR>)>)
+                 (T <TELL "Der Schlüssel ist für Nutmeg Gesellschaft. Sobald sie Pip vertraut, darf er nach dem Schlüssel greifen." CR>)>)
           (<EQUAL? .STAGE 3>
-           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Der Wagen ist nicht unfreundlich. Sieh ihn dir genauer an." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Der Wagen trägt zerbrochenes Spielzeug. Einer Puppe fehlt der Kopf. Durchsuche die Haufen." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Gib dem Wagen den Puppenkopf. Freundlichkeit bewegt ihn, nicht Drücken." CR>)
-                 (T <TELL "DURCHSUCHE HAUFEN. NIMM PUPPENKOPF. GIB PUPPENKOPF ZU WAGEN." CR>)>)
+           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Der Wagen hält neben dem zerbrochenen Spielzeug seine Räder still." CR>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Der Wagen trägt zerbrochenes Spielzeug. Einer Puppe fehlt der Kopf." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Der Wagen wartet auf das fehlende Stück der Puppe." CR>)
+                 (T <TELL "Der Puppenkopf liegt in einem der Haufen. Der Wagen sammelt verlorene Spielzeuge und gibt ihnen einen Platz." CR>)>)
           (<EQUAL? .STAGE 4>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Das Herz dreht sich, aber es braucht mehr als mechanische Kraft." CR>)
                  (<EQUAL? ,HINT-LEVEL 2> <TELL "Die Spielzeuge, denen du geholfen hast, können ihm ihre Kraft leihen." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Stelle deine Gefährten um das Herz. Jeder schenkt der Magie seine Liebe. Der Zinnsoldat, die Spieldose und der Puppenarm können alle helfen." CR>)
-                 (T <TELL "PLATZIERE SOLDAT. PLATZIERE SPIELDOSE. PLATZIERE PUPPENARM. Nutmeg hilft mit, wenn du freundlich zu ihr warst." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Der Schlag stockt, bis ein anderes Spielzeug seine Kraft dazugibt. Pips Gefährten tragen die Magie, die er ihnen zurückgegeben hat." CR>)
+                 (T <TELL "Die Spielzeuge spenden ihre Kraft vom Boden neben dem Herzen.">
+                    <COND (<OR <IN? ,TIN-SOLDIER ,WINNER> <IN? ,MUSIC-BOX ,WINNER>
+                               <IN? ,DOLL-ARM ,WINNER> <IN? ,BUTTON ,WINNER>>
+                           <TELL " Pip hat schon etwas Passendes dabei.">)
+                          (T
+                           <COND (<OR <IN? ,TIN-SOLDIER ,DISPLAY-CASE> <IN? ,MUSIC-BOX ,DISPLAY-CASE>>
+                                  <TELL " Die Vitrine auf der Arbeitsplatte über der Werkzeugbank enthält Spielzeug.">)>
+                           <COND (<IN? ,DOLL-ARM ,TOY-BOX>
+                                  <TELL " Im Karton auf dem Dachboden liegt ein Puppenarm.">)>)>
+                    <TELL CR>)>)
           (<EQUAL? .STAGE 5>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Im Arbeitszimmer hinter der offenen Uhr liegen Großvaters Pläne." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Lies die Zeichnung im Arbeitszimmer und folge dann dem Ticken hinunter zum Herzen." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Kurble das Herz in der Herzkammer mit dem Werkstattschlüssel auf." CR>)
-                 (T <TELL "Gib auf dem Werkstattboden BETRITT UHR ein, dann UNTEN und schließlich KURBLE HERZ." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Die Zeichnung im Arbeitszimmer zeigt eine Kammer darunter. Von dort kommt das Ticken." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Das Werkstattherz ist ein riesiges Uhrwerk mit einer kleinen Aufziehöffnung aus Messing." CR>)
+                 (T <TELL "Durch die offene Wanduhr auf dem Werkstattboden gelangt Pip ins Arbeitszimmer. Von dort führt eine Treppe hinunter zum Herzen, das sich mit dem Werkstattschlüssel aufziehen lässt." CR>)>)
           (<EQUAL? .STAGE 6>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Jetzt, da du den Schlüssel hast, scheint die Kuckucksuhr anders zu sein. Der Weg zum Herzen liegt dahinter." CR>)
                  (<EQUAL? ,HINT-LEVEL 2> <TELL "Old Tick, die Uhr auf dem Dachboden, sprach von einem Riegel hinter sich." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Kurble Old Tick auf dem Dachboden. Nutmeg kann den versteckten Riegel erreichen; wenn sie nicht hilft, kann es der Zinnsoldat." CR>)
-                 (T <TELL "Klettere nach OBEN auf den Dachboden und gib KURBLE UHR ein." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Old Ticks Feder ist entspannt. Nur eine Füchsin oder ein Zinnsoldat kommt an den Riegel dahinter heran." CR>)
+                 (T <TELL "Die Kuckucksuhr und Old Tick auf dem Dachboden sind verbunden. Old Tick kennt den verborgenen Riegel." CR>)>)
           (<EQUAL? .STAGE 7>
-           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Der Nussknacker auf der Werkzeugbank versperrt die Stufen. Er sieht aus, als stecke er fest." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Untersuche den Nussknacker genau. In seinem Rücken steckt etwas." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Drehe den kleinen Schlüssel in seinem Rücken, um ihn aufzuziehen." CR>)
-                 (T <TELL "Geh nach OSTEN zur Werkzeugbank und gib KURBLE NUSSKNACKER ein." CR>)>)
+           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Der Nussknacker versperrt die Stufen zur Arbeitsplatte. Seine Beine stehen reglos auf der untersten Stufe." CR>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Die Werkzeugbank im Osten ist der Weg zu Marzipans Vitrine. Der Nussknacker steht vor der Treppe." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Im Rücken des Nussknackers sitzt ein Aufziehschlüssel. Seine Beine sind so steif wie eine Feder, die zu lange stillstand." CR>)
+                 (T <TELL "Der kleine Schlüssel im Rücken kann die Feder wieder spannen. Dann kann Bertrand von der Treppe weggehen." CR>)>)
           (<EQUAL? .STAGE 8>
            <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Die Klappleiter zum Dachboden fährt nicht aus. Etwas ist verrostet." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Der Hebemechanismus braucht Öl. Sieh unter der Werkbank nach." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Nimm die Ölkanne unter der Werkbank und öle den Mechanismus." CR>)
-                 (T <TELL "SCHAU UNTER WERKBANK. NIMM ÖLKANNE. ÖLE MECHANISMUS." CR>)>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Der Hebemechanismus ist trocken. Unter der Werkbank glänzt etwas Kupferfarbenes." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "In dem Kupferkännchen unter der Werkbank ist noch Öl." CR>)
+                 (T <TELL "Die Tülle des Kupferkännchens ist dünn genug, um Öl zwischen die rostigen Gelenke zu träufeln." CR>)>)
           (<EQUAL? .STAGE 9>
-           <COND (<EQUAL? ,HINT-LEVEL 1> <TELL "Jemand Kleines hat den Schlüssel genommen. Sieh dir den leeren Haken an und folge dann draußen der Spur." CR>)
-                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Winzige Fußspuren in der verschneiten Gasse führen zum Uhrenplatz. Der Briefkasten an der Ecke hat gesehen, wohin sie gingen." CR>)
-                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Die Füchsin versteckt sich hinter dem Schrottplatz, südlich des Uhrenplatzes. Hilf zuerst dem Schrottwagen aus dem Weg." CR>)
-                 (T <TELL "Geh NORDEN, OSTEN und SÜDEN zum Schrottplatz. DURCHSUCHE HAUFEN, NIMM PUPPENKOPF und GIB PUPPENKOPF ZU WAGEN. Geh dann OSTEN zur Füchsin." CR>)>)
+           <COND (,CART-MOVED <TELL "Das eiserne Tor ist offen. Der Fuchsbau liegt östlich vom Schrottplatz." CR>)
+                 (<EQUAL? ,HINT-LEVEL 1> <TELL "Jemand Kleines hat den Schlüssel genommen. Unter dem leeren Haken und draußen im Schnee sind Spuren zu sehen." CR>)
+                 (<EQUAL? ,HINT-LEVEL 2> <TELL "Vom Werkstattboden geht es durch die Tierklappe nach Norden in die verschneite Gasse. Ihre Fußspuren führen zum Uhrenplatz. Östlich vom Platz steht der Briefkasten." CR>)
+                 (<EQUAL? ,HINT-LEVEL 3> <TELL "Die Füchsin versteckt sich hinter dem Schrottplatz. Ein schwerer Wagen steht vor dem Weg zu ihrem Bau." CR>)
+                 (T <TELL "Die Gasse führt nach Osten zum Uhrenplatz; von dort liegt der Schrottplatz südlich. Der Schrottwagen sperrt dort den Weg zum Fuchsbau." CR>)>)
           (T
            <TELL "Großvaters Zeichnung ist jetzt die beste Anleitung. Jedes Spielzeug, dem Pip geholfen hat, kann am Herzen stehen." CR>)>
     <RTRUE>>
@@ -512,7 +540,9 @@
            <TELL "Pip drückt mit aller Kraft. Die Werkbank ist für Pip so groß wie ein Haus und bewegt sich keinen Millimeter." CR>)>>
 
 <ROUTINE OIL-CAN-F ()
-    <COND (<VERB? EXAMINE>
+    <COND (<AND <VERB? TAKE> <NOT <FSET? ,OIL-CAN ,TOUCHBIT>> <NOT <HELD? ,OIL-CAN>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "Pip nimmt das Ölkännchen. Öl schwappt darin, und die Tülle ist dünn genug für ein rostiges Scharnier." CR>)> <RTRUE>)
+       (<VERB? EXAMINE>
            <TELL "Ein winziges Ölkännchen aus Kupfer, nicht größer als Pips Daumen. Es ist ungefähr halb voll. Auf dem Etikett steht: „Tollivers Bestes – gegen Quietschen und steife Gelenke.“" CR>)
           (<VERB? SHAKE>
            <TELL "Pip schüttelt das Kännchen sanft. Darin schwappt Öl – genug für ein paar Anwendungen." CR>)
@@ -556,6 +586,14 @@
            <TELL "Der Stiel ist an zwei Stellen glatt abgenutzt, genau dort, wo Pips Hände ihn immer halten." CR>)
           (<VERB? SHAKE>
            <TELL "Pip schüttelt den Besen. Goldenes Sägemehl fällt wie Schnee von den Borsten." CR>)>>
+
+<ROUTINE WT-SQUARE-LADDER-F ()
+    <COND (<VERB? CLIMB-FOO CLIMB-UP CLIMB-ON THROUGH> <DO-WALK ,P?UP> <RTRUE>)
+          (<VERB? EXAMINE> <TELL "Die Leiter führt vom Uhrenplatz hinauf zu den Zinnlaternen." CR>)>>
+
+<ROUTINE WT-FOX-TOPIC-F ()
+    <COND (<AND <EQUAL? ,PRSO ,TOPIC-FOX> <VERB? EXAMINE TELL HELLO>>
+           <TELL "Hier ist keine Füchsin zu sehen. Ihre Spuren führen durch den Schnee zum Schrottplatz. Hinter den Kisten liegt ihr Bau." CR>)>>
 
 <ROUTINE WT-KEY-TOPIC-F ()
     <COND (<OR <VERB? ASK TELL> <NOT <==? ,PRSO ,TOPIC-KEY>>> <RFALSE>)
@@ -704,7 +742,7 @@ coat, and the pages in his handwriting."
                          <TELL "„Der Schlüssel des Meisters? Er fehlt am Haken, das habe ich bemerkt. Höchst ungewöhnlich. Ich hätte selbst nachgeforscht, aber ...“ Er deutet auf seine Holzbeine. „Meine Beweglichkeit ist leider eingeschränkt.“" CR>)
                         (<EQUAL? ,PRSI ,BERTRAND-KEY>
                          <TELL "„Mein Aufziehschlüssel! Bewahre ihn gut auf, kleiner Lehrling. Ein Kapitän ist nur so gut wie seine Feder, und Großvater ist nicht hier, um mich um sechs aufzuziehen.“" CR>)
-                        (<EQUAL? ,PRSI ,HEART-MECH>
+                        (<EQUAL? ,PRSI ,HEART-MECH ,TOPIC-WORKSHOP-HEART>
                          <TELL "„Das Herz braucht Gesellschaft, wenn es schlägt“, sagt Bertrand. „Großvater stellte immer ein Spielzeug daneben, nachdem er es aufgezogen hatte.“" CR>)
                         (<TOLLIVER-TOPIC? ,PRSI>
                          <TELL "„Der Großvater? Der beste Spielzeugmacher in drei Landkreisen. Er hat mich jeden Abend um sechs selbst aufgezogen.“ Seine Stimme wird weicher. „Heute ist er nicht heruntergekommen. Ich mache mir ... Sorgen.“" CR>)
@@ -840,7 +878,9 @@ coat, and the pages in his handwriting."
                   <COND (<AND <IN? ,BUTTON ,COUNTERTOP> <NOT <FSET? ,BUTTON ,TOUCHBIT>>> <TELL " An ihrem Fuß liegt ein Ersatzknopf.">)>
                   <CRLF>)>)
           (<VERB? ASK TELL>
-           <COND (,MARZIPAN-BUTTON
+           <COND (<TOLLIVER-TOPIC? ,PRSI>
+                  <TELL "„Großvater hat mir das Lied beigebracht“, sagt Marzipan. „Er summte es, wenn er mir die Flicken aufnähte.“" CR>)
+                 (,MARZIPAN-BUTTON
                   <COND (<EQUAL? ,PRSI ,NUTMEG ,TOPIC-FOX ,FOOTPRINTS>
                          <TELL "Marzipan singt: „Füchslein, Füchslein, ganz allein, / frierst im Schnee und kalten Stein. / Schenk ihr etwas Warmes, Rot, / dann vertraut sie dir in Not.“" CR>)
                         (<OR <EQUAL? ,PRSI ,WORKSHOP-KEY ,TOPIC-KEY> <EQUAL? ,PRSI ,KEY-HOOK ,KEY-STRING>>
@@ -1358,7 +1398,7 @@ coat, and the pages in his handwriting."
                   <COND (,KEY-FOUND
                          <TELL "Nutmeg blickt auf den Schlüssel bei Pip. „Er gehört zu den anderen. Es ... es war falsch, ihn zu nehmen.“ Nachdem sie es ausgesprochen hat, wirkt sie erleichtert." CR>)
                         (<G? ,NUTMEG-TRUST 0>
-                         <TELL "Nutmeg drückt den Schlüssel näher an sich. „Ich weiß, dass er nicht mir gehört. Aber er ist das Einzige, was je für mich getickt hat. Weißt du, wie das ist? Ein Spielzeug zu sein, das niemand wollte?“" CR>)
+                         <TELL "Nutmeg drückt den Schlüssel näher an sich. „Ich weiß, dass er nicht mir gehört. Aber er ist das Einzige, was je für mich getickt hat. Weißt du, wie das ist? Ein Spielzeug zu sein, das niemand wollte?“ Sie hält Pip den Schlüssel zögernd hin." CR>)
                         (T
                          <TELL "„Warum sollte ich ihn zurückgeben?“ Ihre Stimme klingt scharf. „Niemand hat mir je etwas geschenkt. Warum sollte ich das Einzige hergeben, was je mir gehört hat?“" CR>)>)
                   (<TOLLIVER-TOPIC? ,PRSI>
@@ -1369,7 +1409,7 @@ coat, and the pages in his handwriting."
                  (<AND ,KEY-FOUND <NOT ,STUDY-ACCESS>>
                   <TELL "Nutmeg berührt Pips Ärmel. „Die alte Uhr auf dem Dachboden – zieh sie noch einmal auf. Ihr Vogel kann mich zum Riegel rufen. Ich treffe dich dort.“" CR>)
                  (,KEY-FOUND
-                  <TELL "„Du hast dein Versprechen gehalten“, sagt Nutmeg. „Ich komme mit. Ich will nicht mehr allein warten.“" CR>)
+                  <TELL "„Ich kenne einen kürzeren Weg“, sagt Nutmeg. „Sobald das erste Spielzeug neben dem Herzen steht, komme ich aus meinem Versteck.“" CR>)
                  (<G? ,NUTMEG-TRUST 0>
                   <TELL "Nutmeg rollt sich ein wenig auf. „Du kannst mich jetzt nach dem Schlüssel fragen“, sagt sie. „Oder mir etwas vom Spielzeugmacher zeigen. Ich glaube, ich kann über ihn sprechen.“" CR>)
                  (T
@@ -1397,7 +1437,7 @@ coat, and the pages in his handwriting."
 <ROUTINE WORKSHOP-KEY-F ()
     <COND (<VERB? SPIN>
            <COND (<EQUAL? ,HERE ,WORKSHOP-HEART> <PERFORM ,V?WIND ,HEART-MECH>)
-                 (T <TELL "Der Schlüssel dreht sich zwischen Pips Fingern. Er gehört in die Aufziehöffnung von " THE ,HEART-MECH ,PERIOD>)>)
+                 (T <TELL "Der Schlüssel dreht sich zwischen Pips Fingern. Er gehört in die Aufziehöffnung des Werkstattherzens." CR>)>)
           (<AND <VERB? TAKE> ,KEY-WOUND>
            <TELL "Die ineinandergreifenden Zähne halten ihn fest. Pip lässt den Schlüssel mit dem Herzen drehen." CR>)
           (<VERB? LISTEN>
@@ -1422,7 +1462,7 @@ coat, and the pages in his handwriting."
           (<AND <VERB? TAKE>
                 <NOT ,KEY-FOUND>
                 <G? ,NUTMEG-TRUST 0>>
-           <TELL "Nutmeg schweigt lange. Dann streift sie langsam den Schlüssel mit der Pfote vom Hals und legt ihn vor Pip. „Nimm ihn“, sagt sie mit brüchiger Stimme. „Es tut mir leid, dass ich ihn genommen habe. Ich wollte nur nicht allein sein, wenn das Ticken aufhört. Aber du bist den ganzen Weg gekommen. Ich bin dir wirklich wichtig, nicht wahr?“ Sie blickt Pip mit ihren ungleichen Knopfaugen an. „Versprich, dass du zurückkommst. Bitte.“" CR>
+           <TELL "Nutmeg schweigt lange. Dann streift sie langsam den Schlüssel mit der Pfote vom Hals und legt ihn vor Pip. „Nimm ihn“, sagt sie mit brüchiger Stimme. „Es tut mir leid, dass ich ihn genommen habe. Ich wollte nur nicht allein sein, wenn das Ticken aufhört. Aber du bist den ganzen Weg gekommen. Ich bin dir wirklich wichtig, nicht wahr?“ Sie blickt Pip mit ihren ungleichen Knopfaugen an. „Komm bitte wieder.“" CR>
            <SETG KEY-FOUND T>
            <SETG NUTMEG-KEY-METHOD 1>
            <MOVE ,WORKSHOP-KEY ,WINNER>
@@ -1504,7 +1544,7 @@ coat, and the pages in his handwriting."
            <COND (<NOT ,DIAGRAM-READ>
                   <SETG DIAGRAM-READ T>
                   <SCORE-UPD 3>)>
-           <TELL "Eine handgezeichnete Skizze des Innenlebens der Werkstatt. Tolliver hat die Herzkammer sorgfältig eingezeichnet. Darunter steht: „Kurble das Herz mit dem Werkstattschlüssel. Umgib das Herz mit Gefährten – je mehr Liebe, desto stärker die Magie. Jedes Spielzeug trägt Erinnerungen an die Kinder, die es geliebt haben. Diese Erinnerungen sind Kraft.“" CR>)>>
+           <TELL "Tolliver hat den Werkstattschlüssel neben das Schlüsselloch im Herzen gezeichnet. Ringsum markieren kleine Fußabdrücke die Plätze der Spielzeuge. Am Rand steht in seiner Handschrift „Jedes Spielzeug erinnert sich an die Kinder, die es geliebt haben. Vielleicht geben diese Erinnerungen dem Herzen Kraft.“" CR>)>>
 
 <ROUTINE STUDY-JOURNAL-F ()
     <COND (<VERB? READ EXAMINE>
@@ -1525,7 +1565,7 @@ coat, and the pages in his handwriting."
 
 ; === WORKSHOP-HEART OBJECT HANDLERS ===
 
-<ROUTINE HEART-DESC-F (RARG "AUX" TOY (COUNT 0))
+<ROUTINE HEART-DESC-F (RARG "AUX" TOY)
     <COND (<EQUAL? .RARG ,M-OBJDESC>
            <COND (,KEY-WOUND <TELL "Das Messingherz schlägt mit dem Werkstattschlüssel in seinem Schlüsselloch">
                   <SET TOY <FIRST? ,WORKSHOP-HEART>>
@@ -1534,12 +1574,10 @@ coat, and the pages in his handwriting."
                       <COND (<AND <OR <EQUAL? .TOY ,TIN-SOLDIER ,MUSIC-BOX>
                                       <EQUAL? .TOY ,DOLL-ARM ,BUTTON>>
                                   <NOT <FSET? .TOY ,TAKEBIT>>>
-                             <COND (<0? .COUNT> <TELL " während ">) (T <TELL " und ">)>
-                             <TELL THE .TOY>
-                             <COND (<EQUAL? .TOY ,MUSIC-BOX> <TELL " spielt mit">)
-                                   (<EQUAL? .TOY ,TIN-SOLDIER> <TELL " steht Wache">)
-                                   (T <TELL " ruht an seiner Basis">)>
-                             <SET COUNT <+ .COUNT 1>>)>
+                             <COND (<EQUAL? .TOY ,MUSIC-BOX> <TELL ". Die silberne Spieldose spielt mit">)
+                                   (<EQUAL? .TOY ,TIN-SOLDIER> <TELL ". Der Zinnsoldat steht Wache">)
+                                   (<EQUAL? .TOY ,BUTTON> <TELL ". Der Ersatzknopf liegt am Fuß des Herzens">)
+                                   (T <TELL ". Der Porzellanpuppenarm liegt am Fuß des Herzens">)>)>
                       <SET TOY <NEXT? .TOY>>>
                   <TELL "." CR>)
                  (T <TELL "In der Mitte des Messingherzens wartet ein Schlüsselloch." CR>)>
@@ -1547,6 +1585,12 @@ coat, and the pages in his handwriting."
 
 <ROUTINE HEART-MECH-F ()
     <COND (<VERB? WIND SPIN> <V-WIND>)
+          (<AND <VERB? PUT> <EQUAL? ,PRSO ,WORKSHOP-KEY> <EQUAL? ,PRSI ,HEART-MECH>>
+           <TELL "Der Werkstattschlüssel passt in das Schlüsselloch. Eine Drehung würde das Herz aufziehen." CR>)
+          (<AND <VERB? PUT-ON PUT> <EQUAL? ,PRSI ,HEART-MECH>
+                <OR <EQUAL? ,PRSO ,DOLL-ARM ,BUTTON>
+                    <EQUAL? ,PRSO ,TIN-SOLDIER ,MUSIC-BOX>>>
+           <TELL "Die Zahnräder brauchen Platz. Auf dem Boden neben dem Herzen kann das Spielzeug seine Kraft spenden." CR>)
           (<VERB? EXAMINE>
            <COND (,KEY-WOUND
                   <TELL "Das Werkstattherz dreht sich jetzt - langsam, aber stetig. Seine Messingzahnräder fangen das Kerzenlicht. Ein tiefes, resonantes Ticken füllt die Kammer. Es klingt wie Hoffnung.">
@@ -1571,7 +1615,9 @@ coat, and the pages in his handwriting."
            <TELL "Pip stemmt sich mit seinem ganzen Gewicht gegen das Herz. Für Pip ist es größer als ein Haus und rührt sich nicht. Nur sein Schlüssel kann es drehen." CR>)>>
 
 <ROUTINE KEY-SLOT-F ()
-    <COND (<VERB? EXAMINE>
+    <COND (<AND <VERB? PUT> <EQUAL? ,PRSO ,WORKSHOP-KEY> <EQUAL? ,PRSI ,KEY-SLOT>>
+           <TELL "Der Werkstattschlüssel passt in das Schlüsselloch. Eine Drehung würde das Herz aufziehen." CR>)
+          (<VERB? EXAMINE>
            <COND (,KEY-WOUND
                   <TELL "Der Werkstattschlüssel befindet sich im Schlüsselloch und dreht sich stetig. Das Messing leuchtet mit neuer Wärme." CR>)
                   (T
@@ -1581,13 +1627,20 @@ coat, and the pages in his handwriting."
           (<VERB? RUB>
            <TELL "Die Ränder des Schlüssellochs sind glatt und glänzend, blank gerieben durch Großvaters jahrelanges sorgfältiges Aufziehen." CR>)>>
 
+<ROUTINE WT-HEART-PRINTS-F ()
+    <COND (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,WT-HEART-PRINTS>>
+           <V-PLACE-HEART> <RTRUE>)
+          (<VERB? EXAMINE SEARCH>
+           <COND (,KEY-WOUND <TELL "Die leeren Plätze im Kreis leuchten auf. Hier können Pips Spielsachen neben dem Herzen stehen." CR>)
+                 (T <TELL "Die Fußspuren sind fast unsichtbar. In der Mitte wartet das Messingschlüsselloch." CR>)>)>>
+
 <ROUTINE SILENT-TOYS-F ()
     <COND (<VERB? EXAMINE>
            <COND (,KEY-WOUND
                   <COND (,GAME-WON
                          <TELL "Die Spielzeuge um das Herz herum bewegen sich. Ihre Farben leuchten wieder. Die Gelenke lockern sich. Sie wachen auf." CR>)
                         (T
-                         <TELL "Die stillen Spielzeuge stehen an den Wänden der Kammer. Ihre gemalten Augen scheinen Pip zu folgen. Sie warten und hoffen, dass die Magie zurückkehrt." CR>)>)
+                         <TELL "Die Augen der Spielzeuge sind auf die Lücken im Kreis gerichtet. In jede Lücke passt genau ein Spielzeug." CR>)>)
                   (T
                    <TELL "Dutzende Spielzeugfiguren stehen um die Herzkammer herum. Soldaten, Puppen, hölzerne Tiere - alle bewegungslos. Ihre Farbe ist stumpf. Ihre Gelenke sind steif. Sie warten darauf, dass das Herz wieder schlägt." CR>)>)
           (<VERB? RUB>
@@ -1635,13 +1688,19 @@ coat, and the pages in his handwriting."
 ; === GIVE HANDLER OVERRIDES ===
 
 <SYNTAX GIVE OBJECT TO OBJECT = V-GIVE-TO>
+<SYNTAX GIVE OBJECT AN OBJECT = V-GIVE-TO>
+<SYNTAX GIVE OBJECT (ON-GROUND IN-ROOM) OBJECT (HELD HAVE) = V-WT-GIVE-FROM>
+
+<ROUTINE V-WT-GIVE-FROM ()
+    <PERFORM ,V?GIVE-TO ,PRSI ,PRSO>
+    <RTRUE>>
 
 <ROUTINE V-GIVE-TO ()
     <COND (<AND <OR <AND <EQUAL? ,PRSO ,BUTTON> <EQUAL? ,PRSI ,MARZIPAN>>
                     <AND <EQUAL? ,PRSO ,SCARF ,STRING-BALL> <EQUAL? ,PRSI ,NUTMEG>>
                     <AND <EQUAL? ,PRSO ,DOLL-HEAD> <EQUAL? ,PRSI ,SCRAP-CART ,HEADLESS-DOLL>>>
                 <NOT <HELD? ,PRSO>>>
-           <TELL "Pip muss den Gegenstand zuerst aufnehmen: " THE ,PRSO "." CR>)
+           <TELL "Pip muss das erst aufheben (" D ,PRSO ")." CR>)
           (<AND <EQUAL? ,PRSO ,BUTTON>
                 <EQUAL? ,PRSI ,MARZIPAN>>
            <COND (,MARZIPAN-BUTTON
@@ -1704,12 +1763,15 @@ coat, and the pages in his handwriting."
 ; === PLACE HANDLER FOR FINAL REWIND ===
 
 <SYNTAX POSITION OBJECT = V-PLACE-HEART>
-<SYNONYM POSITION PLATZIERE>
+<SYNONYM POSITION PLATZIERE STELL STELLE>
+<SYNTAX POSITION OBJECT (HELD HAVE) BESIDE OBJECT (IN-ROOM) = V-PLACE-HEART>
+<SYNTAX DROP OBJECT (HELD HAVE) BESIDE OBJECT (IN-ROOM) = V-PLACE-HEART>
+<SYNONYM BESIDE NEBEN>
 <SYNTAX PUT OBJECT (HELD HAVE) BESIDE OBJECT (IN-ROOM) = V-PLACE-HEART>
 
 <ROUTINE V-PLACE-HEART ()
     <COND (<OR <NOT <EQUAL? ,HERE ,WORKSHOP-HEART>>
-               <AND ,PRSI <NOT <EQUAL? ,PRSI ,HEART-MECH>>>>
+               <AND ,PRSI <NOT <EQUAL? ,PRSI ,HEART-MECH ,WT-HEART-PRINTS>>>>
            <TELL "Es gibt keinen Grund, das hier zu platzieren." CR>)
           (,GAME-WON
      <TELL "Das Herz schlägt schon kräftig. Pip hat hier alles getan." CR>)
@@ -1799,7 +1861,7 @@ coat, and the pages in his handwriting."
                   <TELL "Nutmeg rollt sich zu Pips Füßen zusammen. Ihr geflicktes Fell ist warm">
                   <COND (<IN? ,SCARF ,NUTMEG>
                          <TELL " und ihr neuer roter Schal leuchtet im Kerzenlicht">)>
-                  <TELL ". „Du hast dein Versprechen gehalten“, sagt sie. „Noch nie hat jemand sein Versprechen mir gegenüber gehalten.“" CR CR>)
+                  <TELL ". „Ich dachte, ich müsste wieder allein warten“, sagt sie. „Aber hier ist Platz für mich.“" CR CR>)
                  (T
                   ;"A reader who frightened Nutmeg still ends on a way back."
                   <TELL "Weit weg in ihrer Höhle hinter dem Schrottplatz hebt Nutmeg beim Klang der Glockenspiele den Kopf. Morgen, so beschließt Pip, wird er sie als erstes besuchen und sich richtig entschuldigen." CR CR>)>
@@ -1865,7 +1927,7 @@ coat, and the pages in his handwriting."
     <COND (<VERB? CLIMB-FOO CLIMB-DOWN> <DO-WALK ,P?DOWN>)>>
 
 <ROUTINE STUDY-STAIRS-F ()
-    <COND (<VERB? CLIMB-FOO CLIMB-DOWN> <DO-WALK ,P?OUT>)>>
+    <COND (<VERB? CLIMB-FOO CLIMB-DOWN THROUGH> <DO-WALK ,P?OUT>)>>
 
 <ROUTINE RACK-TOOL-F ()
     <COND (<VERB? TAKE>
@@ -1913,7 +1975,7 @@ coat, and the pages in his handwriting."
           (<VERB? SMELL>
            <TELL "Die Lampe riecht nach warmem Messing und ein wenig nach Lampenöl. So riecht es, wenn Großvater bis spät arbeitet." CR>)
           (<VERB? MOVE PUSH>
-           <TELL "Der Gelenkarm schwingt ein wenig, und der goldene Lichtkreis gleitet über " THE ,HALF-FINISHED-TOYS ,PERIOD>)>>
+           <TELL "Der Gelenkarm schwingt ein wenig, und der goldene Lichtkreis gleitet über das halbfertige Spielzeug." CR>)>>
 
 <ROUTINE HEART-CHAMBER-F ()
     <COND (<VERB? RUB>
@@ -1939,7 +2001,7 @@ coat, and the pages in his handwriting."
     <COND (<EQUAL? .RARG ,M-LOOK>
            <TELL "Spielzeuge stehen im Kreis um die große Messingmaschine.">
            <COND (,KEY-WOUND
-                  <TELL " Die Rohre summen. Ein Spielzeug zuckt.">)
+                  <TELL " Die Rohre summen. Zwischen den Spielzeugen sind Plätze auf dem Boden neben dem Herzen frei.">)
                  (T
                   <TELL " Die Messingrohre sind still und kalt.">)>
            <TELL " Der enge Gang führt zurück ins Arbeitszimmer." CR>)>>
@@ -1993,10 +2055,10 @@ coat, and the pages in his handwriting."
 
 
 <ROUTINE WT-WOVEN-HASP-F ()
- <COND (<AND <VERB? EXAMINE RAISE> <FSET? ,WT-WOVEN-HASP ,TOUCHBIT>>
+ <COND (<AND <VERB? EXAMINE RAISE OPEN> <FSET? ,WT-WOVEN-HASP ,TOUCHBIT>>
         <TELL "Die Wollzunge liegt frei. Noch immer duftet es nach Zimt." CR> <RTRUE>)
-       (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOVEN-HASP> <TELL "Die Zunge besteht aus Wolle statt aus Eisen. Wer die Kiste verschließen wollte, rechnete damit, dass der Deckel etwas nachgibt." CR> <RTRUE>)
-       (<VERB? RAISE> <THIS-IS-IT ,WT-WOVEN-HASP>
+       (<VERB? EXAMINE> <THIS-IS-IT ,WT-WOVEN-HASP> <TELL "Eine geflochtene Zunge aus Wolle hält den Deckel der Truhe zu. Sie lässt sich anheben." CR> <RTRUE>)
+       (<VERB? RAISE OPEN> <THIS-IS-IT ,WT-WOVEN-HASP>
         <FSET ,WT-WOVEN-HASP ,TOUCHBIT>
         <TELL "Pip hebt die Zunge. Der Deckel öffnet sich einen Spalt und duftet nach Zimt." CR> <RTRUE>)>>
 
@@ -3261,7 +3323,7 @@ coat, and the pages in his handwriting."
 <ROUTINE WT-PURL-DESC (CONTEXT)
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
-               <TELL "Purl hat eine Papierpfote unter den Teppich gesteckt. Die andere liegt noch draußen, als hätte er sich noch nicht ganz entschieden, mit der Arbeit aufzuhören." CR>)
+               <TELL "Purl ruht am Kleiderhaken. Eine Papierpfote steckt unter dem Teppich, die andere hält die zusammengerollte Lieferliste fest." CR>)
               (T <TELL "Purl wiegt sich am Ende der Latten auf den Fersen." CR>)>
         <RTRUE>)>>
 
@@ -3270,8 +3332,17 @@ coat, and the pages in his handwriting."
         <TELL "Purl ist aus einer alten Lieferliste gefaltet. Ein halbes Dutzend Namen steht auf seinem weißen Rücken; eine Falte läuft genau durch seinen eigenen." CR> <RTRUE>)
        (<VERB? TAKE RUB>
         <TELL "Purl macht einen halben Schritt zurück. „Ich kann ein Paket tragen. Ich möchte nicht das Paket sein.“" CR> <RTRUE>)
-       (<VERB? TELL>
-        <COND (<IN? ,WT-PURL ,WT-GROUND-REST>
+       (<VERB? ASK TELL>
+        <COND (<TOLLIVER-TOPIC? ,PRSI>
+               <TELL "„Tolliver hat mich gefaltet“, sagt Purl. „Er ließ meinen Namen auf dem Papier stehen.“" CR>)
+              (<EQUAL? ,PRSI ,TOPIC-WORKSHOP-HEART>
+               <TELL "„Ich höre das Herz sonst bis zur Trägerbank ticken“, sagt Purl. „Heute ist es ganz leise.“" CR>)
+              (<EQUAL? ,PRSI ,WT-REST-CARPET ,WT-COAT-PEG>
+               <TELL "„Auf dem Teppich ist Platz für beide Pfoten. Und der Haken hängt so tief, dass ich drankomme.“" CR>)
+              (<EQUAL? ,PRSI ,TOPIC-KEY>
+               <TELL "„Bei mir wurde kein Schlüssel abgegeben“, sagt Purl. Er wirft einen Blick auf die Lieferliste." CR>)
+              (,PRSI <TELL "„Ich kenne meine Lieferliste“, sagt Purl. „Frag mich nach Tolliver oder dem Schlüssel.“" CR>)
+              (<IN? ,WT-PURL ,WT-GROUND-REST>
                <TELL "Purl blickt zum Fenster und schiebt auch die zweite Pfote unter den Teppich. „Das kann bis morgen warten. Briefe gibt es dann immer noch.“" CR>)
               (T <MOVE ,WT-PURL ,WT-GROUND-REST>
                  <TELL "Purl setzt erst einen Fuß auf den Teppich, dann den anderen. „Ich darf hier aufhören, ohne jemandem etwas schuldig zu bleiben.“ Aus eigener Kraft geht er zum Kleiderhaken." CR>)>
@@ -3282,5 +3353,5 @@ coat, and the pages in his handwriting."
         <TELL "Der Haken ist stark genug für einen Papiermantel. Sein Ende ist weich, weil jemand es umgefaltet hat, damit der Mantel nicht reißt." CR> <RTRUE>)>>
 
 <ROUTINE V-SHOW ()
- <TELL "Pip zeigt " THE ,PRSI ": " THE ,PRSO ". Der Gegenstand bleibt bei Pip." CR>
+ <TELL D ,PRSI " schaut kurz hin. Der Gegenstand bleibt bei Pip." CR>
  <RTRUE>>

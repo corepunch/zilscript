@@ -2,10 +2,12 @@
 local Walk = require("tests.story_walk")
 local walk = Walk.new("books-de.bell-grew-leaves.bell-grew-leaves")
 walk:play({
+	{ "hilfe", expect = "bemalte Tafel" },
 	{ "läute glocke", expect = "Festeres Läuten hilft nicht" },
-	"osten", { "lese signaltafel", expect = "drei Bilder" }, "nimm docht",
-	"westen", "norden", { "drehe hahn", expect = "Wasser strömt" },
-	{ "lege docht in schale", expect = "saugt sich voll" }, "osten",
+	"osten", { "lese signaltafel", expect = "drei Bilder" }, { "heb den schilfdocht auf", expect = "Halm ist innen hohl" },
+	"westen", "norden", { "dreh den hahn auf", expect = "Wasser strömt" },
+	{ "dreh den hahn auf", expect = "bereits in die Schale" },
+	{ "weiche den docht ein", expect = "saugt sich voll" }, "osten",
 	{ "öffne laden", expect = "Nebel kommt herein" }, "westen", "süden",
 	{ "lege docht in glocke", expect = "Wurzel hält ihn fest" },
 	{ "läute glocke", expect = "DREI BLÄTTER FÜR JA" },

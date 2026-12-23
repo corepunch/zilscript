@@ -23,6 +23,10 @@ test.describe("German parser vocabulary", function(t)
 		assert.assert_match(game:resume("untersuche bäcker"), "erste Markierung")
 		assert.assert_match(game:resume("untersuche bäckes"), "zweite Markierung")
 		assert.assert_match(game:resume("norden"), "ummauerter Garten")
+		assert.assert_match(game:resume("s"), "Stube")
+		assert.assert_match(game:resume("o"), "Garten")
+		assert.assert_match(game:resume("w"), "Stube")
+		assert.assert_match(game:resume("n"), "Garten")
 	end)
 	t.it("understands everyday commands without conflating their actions", function(assert)
 		local game, env = story("tests.fixtures.parser-german.parser-german")
@@ -31,7 +35,7 @@ test.describe("German parser vocabulary", function(t)
 		local examine = env.PRSA
 		game:resume("guck in die Kiste")
 		assert.assert_false(env.PRSA == examine)
-		for _, verb in ipairs({ "prüf", "prüfe", "pruef", "pruefe" }) do
+		for _, verb in ipairs({ "untersuch", "prüf", "prüfe", "pruef", "pruefe" }) do
 			game:resume(verb .. " die Kiste")
 			assert.assert_equal(env.PRSA, examine)
 		end
@@ -103,10 +107,25 @@ test.describe("German parser vocabulary", function(t)
 	t.it("understands natural German direction abbreviations and stair cues", function(assert)
 		local game, env = story("tests.fixtures.parser-german.parser-german")
 		for i, command in ipairs({ "o", "westen", "hinunter", "rauf", "runter", "herauf", "herunter",
-			"hinauf", "geh nach norden", "gehe nach süden", "geh nach unten", "gehe nach oben" }) do
+			"hinauf", "geh nach norden", "gehe nach süden", "geh nach unten", "gehe nach oben",
+			"nach norden", "s", "steig unten", "klettere oben", "runter", "hoch" }) do
 			game:resume(command)
 			assert.assert_equal(env.HERE, i % 2 == 1 and env.GARDEN or env.PARLOUR, command)
 		end
+	end)
+	t.it("asks for an explicit direction and respects the exit condition", function(assert)
+		local game, env = story("tests.fixtures.parser-german.parser-german")
+		assert.assert_match(game:resume("zurück"), "Bitte gib eine Richtung an")
+		game:resume("westen")
+		game:resume("schau auf den Boden")
+		assert.assert_match(game:resume("geh zurück"), "Bitte gib eine Richtung an")
+		assert.assert_equal(env.HERE, env.YARD)
+		assert.assert_match(game:resume("osten"), "Tür ist zugefallen")
+		assert.assert_equal(env.HERE, env.YARD)
+		env.GATE_OPEN = true
+		game:resume("osten")
+		assert.assert_equal(env.HERE, env.PARLOUR)
+		assert.assert_match(game:resume("frage Ruth nach Ada"), "Ada pflegt")
 	end)
 	t.it("understands both German spellings of touch", function(assert)
 		local first, firstEnv = story("tests.fixtures.parser-german.parser-german")

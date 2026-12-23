@@ -27,7 +27,7 @@ assert(env.CIPHER_SOLVED, "the four books open the passage")
 -- The first interview: the topic Moriarty names is in his own menu.
 walk:play({
 	{ "tell dr moriarty", expect = "poison" },
-	{ "tell dr moriarty about poison", expect = "walks out to the entrance hall" },
+	{ "tell Dr. Moriarty about poison", expect = "walks out to the entrance hall" },
 })
 assert(env.MORIARTY_INTERVIEWED, "asking about poison is Moriarty's interview")
 assert(env.LOC(env.DR_MORIARTY) == env.ASHWORTH_ENTRANCE_HALL, "Moriarty waits by the front door")
@@ -63,7 +63,7 @@ walk:play({
 	"south",
 	"south",
 	{ "tell mr hudson", expect = "The master, my alibi" },
-	{ "tell mr hudson about alibi", expect = "Scotland Yard has arrived" },
+	{ "tell Mr. Hudson about alibi", expect = "Scotland Yard has arrived" },
 	"north",
 	"east",
 	{ "up", expect = "Inspector Lestrade has arrived" },
@@ -77,6 +77,7 @@ walk:play({
 	{ "read bank statement", expect = "overdrawn" },
 	"south",
 	{ "accuse dr moriarty", expect = "not yet an argument" },
+	{ "choose letter", expect = "before he can ask" },
 	{ "show unsent letter to inspector lestrade", expect = "first link" },
 	{ "show poison bottle to inspector lestrade", expect = "second link" },
 	{ "show bank statement to inspector lestrade", expect = "chain is complete" },
@@ -87,7 +88,7 @@ assert(env.LETTER_PRESENTED and env.POISON_PRESENTED and env.MOTIVE_PRESENTED)
 assert(walk:running() and not env.GAME_WON, "the charge still needs its leading proof")
 
 walk:play({
-	{ "accuse dr moriarty with unsent letter", expect = "THE LIMEHOUSE KILLINGS -- SOLVED" },
+	{ "choose letter", expect = "THE LIMEHOUSE KILLINGS -- SOLVED" },
 })
 assert(walk.output:find("under arrest for the murder of Lord Ashworth", 1, true), "the arrest is told")
 assert(walk.output:find("Score: 65 of 65", 1, true), "the ending reports the full score")

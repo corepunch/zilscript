@@ -3,7 +3,7 @@ local cases={
  {'HALF_FINISHED_TOYS','halbfertiges spielzeug'},{'OIL_CAN','ölkännchen'},
  {'DOLL_ARM','porzellanpuppenarm'},{'DOLL_HEAD','porzellanpuppenkopf'},{'SCARF','wollschal'},
  {'MAILBOX','roter briefkasten'},{'NUTMEG','füchsin'},{'LETTER','brief'},{'STRING_BALL','garnkugel'},{'SHOP_WINDOW','schaufenster'},
- {'TOOL_RACK','werkzeugständer'},{'COBWEBS','spinnweben'},{'WORKSHOP_BUILDING','werkstattgebäude'},
+ {'TOOL_RACK','wandregal'},{'BENCH_SHELF','werkzeugbank'},{'COBWEBS','spinnweben'},{'WORKSHOP_BUILDING','werkstattgebäude'},
  {'STREETLAMP','straßenlampe'},{'KEY_HOOK','schlüsselhaken'},{'MOON','wintermond'},
  {'KEY_SLOT','schlüsselloch'},{'SNOW','schnee'},{'VARNISH_POT','lack'},
  {'SCRAP_PILES','stapel'},{'MAKESHIFT_STEPS','steigstufen'},{'STUDY_DESK','holzschreibtisch'},

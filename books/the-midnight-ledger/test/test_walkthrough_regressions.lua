@@ -79,9 +79,9 @@ assert(walk.env.REG_READ)
 has(walk, "restore", "Ok")
 assert(not walk.env.REG_READ, "restore rewinds the register reading")
 has(walk, "south", "hearing chamber")
-has(walk, "hint", "The crate lost weight at a specific time")
+has(walk, "hint", "The sealed crate changed weight")
 has(walk, "hint", "weigh room")
-has(walk, "hint", "Compare the scale")
+has(walk, "hint", "paper strip records")
 -- Collect WHO, then WHERE, then WHEN. Early accusations should not become
 -- available, and the best-grounded finding still works after a wrong tab.
 local reverse = Walk.new(MODULE, 97)
@@ -106,7 +106,19 @@ has(reverse, "west", "hearing chamber")
 has(reverse, "turn panel", "three columns together")
 has(reverse, "turn ives tab", "finding unsigned")
 assert(not reverse.env.CASE_DONE)
-has(reverse, "turn orr tab", "THE END: THE WEIGHT OF THE RECORD")
+has(reverse, "choose the Orr tab", "THE END: THE WEIGHT OF THE RECORD")
 assert(reverse.finishes == 1 and not reverse:running())
+
+
+local testimony = Walk.new(MODULE, 97)
+testimony:play({
+    "east", "search coat",
+    { "show chalk to Ives", expect = "Check the lid" },
+    "west", "north",
+    { "ask Venn about Lot 9", expect = "The astrolabe and its tray are missing" },
+    { "ask Venn about paper strip", expect = "both readings" },
+    { "show panel to Venn", expect = "Each needs its own evidence" },
+})
+assert(testimony.env.SCORE == 0 and not testimony.env.CASE_READY)
 
 print("ok - the-midnight-ledger regressions")

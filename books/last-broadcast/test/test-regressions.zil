@@ -73,6 +73,12 @@
 	<ASSERT "Premature charge never wins" <NOT ,LB-WON>>
 	<ASSERT-TEXT "still a gap" <CO-RESUME ,CO "reconstruct casebook">>
 	<ASSERT "Incomplete casebook stays incomplete" <NOT ,LB-RECONSTRUCTED>>
+	<MOVE ,LB-LEDGER ,WINNER>
+	<CO-RESUME ,CO "read ledger">
+	<ASSERT-TEXT "Ada might remember what Vane told her" <CO-RESUME ,CO "reconstruct casebook">>
+	<ASSERT "Motive clue leaves the evidence gate closed" <NOT ,LB-MOTIVE>>
+	<CO-RESUME ,CO "show ledger to ada">
+	<ASSERT "Ada's account establishes the motive" ,LB-MOTIVE>
 	<SETG HERE ,LB-TELEGRAPH> <MOVE ,WINNER ,HERE>
 	<ASSERT-TEXT "accusation fails" <CO-RESUME ,CO "accuse tomas">>
 	<ASSERT "Wrong charge never ends case" <NOT ,LB-WON>>

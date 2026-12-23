@@ -1,5 +1,7 @@
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
 <SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-EBB-SHOW>
-
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HAVE) = V-EBB-SHOW-TO>
+<ROUTINE V-EBB-SHOW-TO () <PERFORM ,V?EBB-SHOW ,PRSI ,PRSO> <RTRUE>>
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
     <TELL "Punkte: " N ,SCORE " von " N ,SCORE-MAX " in " N ,MOVES>
     <COND (<1? ,MOVES> <TELL " Zug.">) (T <TELL " Zügen.">)>
@@ -11,12 +13,20 @@
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T> <SETG HERE ,CAUSEWAY> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Vor neun Wintern ging die letzte Fähre unter. Seither seid ihr beide nicht mehr hier gewesen, du und dein Bruder Kit." CR CR> <TELL D ,HERE CR>
+ <TELL "Vor neun Wintern sank die letzte Fähre. »Ob meine Tasse noch im Fluthaus steht?«, fragt dein Bruder Kit. Du hast versprochen, mit ihm nachzusehen." CR CR> <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
-<SYNTAX HINWEIS = V-BOOK-HINT>
+<SYNTAX HINT = V-BOOK-HINT>
+<SYNONYM HINT HINWEIS TIPP TIPPS HILFE>
 <SYNTAX LAUSCHEN = V-EBB-LISTEN>
 <SYNTAX RIECHEN = V-EBB-SMELL>
+<SYNTAX PULL WEG OBJECT = V-OPEN>
+<SYNTAX PUT OBJECT (HELD CARRIED ON-GROUND IN-ROOM MANY) IN OBJECT = V-EBB-PUT>
+
+<ROUTINE V-EBB-PUT ()
+ <COND (<AND <EQUAL? ,PRSO ,EBB-FACE> <EQUAL? ,PRSI ,EBB-SIGHT-HOOD>>
+        <PERFORM ,V?LOOK-INSIDE ,EBB-SIGHT-HOOD> <RTRUE>)
+       (T <PERFORM ,V?PUT ,PRSO ,PRSI>)>>
 
 <ROUTINE V-EBB-LISTEN ()
  <COND (<EQUAL? ,HERE ,CAUSEWAY> <PERFORM ,V?LISTEN ,ECAUSE>)
@@ -40,58 +50,51 @@
        (T <TELL "Nichts ändert sich, während du stillstehst." CR>)>
  <RTRUE>>
 <SYNTAX DREHE OBJECT = V-SPIN>
+<SYNTAX MACH ON OBJECT (IN-ROOM) = V-OPEN>
+<SYNTAX MACH TO OBJECT (IN-ROOM) = V-CLOSE>
 <SYNTAX SITZ ON OBJECT = V-CLIMB-ON>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
-          (T
-           <SETG HINT-KEY .KEY>
-           <SETG HINT-LEVEL 1>)>
+          (T <SETG HINT-KEY .KEY> <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-BOOK-HINT ()
  <COND (<NOT ,MUG-SEEN>
         <SHOW-HINT 1
-           "Kit hat eine Geschichte, aber etwas in der Küche gehörte dazu."
-           "Der Becher steht dort, wo ihn jemand hingestellt hat."
-           "Sieh dir den Becher an — die Gewohnheiten des Fährmanns erzählen mehr als Kit."
-           "UNTERSUCHE BECHER in der Küche.">)
+           "Kit will wissen, was im Fluthaus von ihm geblieben ist."
+           "Kits Tasse steht noch in der Küche, westlich der Wartehalle."
+           "Am Becher sind Gebrauchsspuren zu sehen, die Kit von früher kennen könnte.">)
        (<NOT ,TALLY-READ>
         <SHOW-HINT 2
            "Jede Fähre führte Buch."
            "Das Büro enthält die offizielle Aufzeichnung."
-           "Lies das Zählblatt, um zu sehen, wer gezählt wurde und wer nicht."
-           "LIES ZÄHLBLATT im Büro.">)
+           "Auf dem Zählblatt fällt auf, wer bei der Rückkehr fehlt.">)
        (<NOT ,PLATE-READ>
         <SHOW-HINT 3
            "Das Licht war auf einen Liegeplatz gerichtet."
            "Die Ladeanweisungen erklären die Positionen."
-           "Lies das Signalschild, um zu erfahren, welcher Liegeplatz wichtig war."
-           "LIES SCHILD auf dem Absatz.">)
+           "Auf dem Signalschild sind die Markierungen der Liegeplätze erklärt.">)
        (<NOT <FSET? ,ESHUT ,OPENBIT>>
         <SHOW-HINT 4
-           "Der Strahl hat keinen Weg zu scheinen."
+           "Der Fensterladen hält den Lichtstrahl im Haus."
            "Die Laternenkammer hat ein Fenster."
-           "Öffne den Laden, um dem Signal einen Weg zu geben."
-           "ÖFFNE LADEN in der Laternenkammer.">)
+           "Der Fensterladen sitzt zwischen der Linse und dem Meer.">)
        (<NOT ,LENS-READY>
         <SHOW-HINT 5
            "Das Glas kann sich drehen."
            "Jede Kerbe entspricht einem Liegeplatz aus der Geschichte der Fähre."
-           "Drehe die Linse bis zum Liegeplatz, zu dem kein Boot zurückgekehrt ist."
-           "DREHE LINSE.">)
+           "Die zusätzliche Kerbe gehört zu dem Liegeplatz, an dem das Boot nie wieder angelegt hat.">)
        (T
         <SHOW-HINT 6
-           "Jemand wartet draußen."
+           "Kit wartet jetzt auf der Galerie."
            "Die Galerie ist östlich der Laternenkammer."
-           "Läute die Glocke oder ziehe die Bremse, um zu antworten, was du gelernt hast."
-           "LÄUTE GLOCKE oder ZIEHE BREMSE auf der Galerie.">)>>
+           "Die Glocke ruft das Ufer als Zeugen. Die Bremse hält den Klöppel still.">)>>
 
 <ROUTINE CAUSEWAY-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY>> <MOVE ,EKIT ,CAUSEWAY> <MOVE ,EBAG ,CAUSEWAY> <RFALSE>)
@@ -113,13 +116,13 @@
  <TELL " Im Norden die Treppe, im Westen die Küche, im Osten das Zählbüro, im Süden der Damm. Nordöstlich glänzt ein Modellboot, nordwestlich ein Namensschild." CR>)>>
 
 <ROUTINE KITCHEN-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Mondlicht fällt über den kalten eisernen Herd. Ein Kinderbecher steht auf dem staubigen Regal. Die Wartehalle liegt östlich." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Mondlicht fällt über den kalten eisernen Herd. Auf dem staubigen Regal steht eine kleine Tasse mit weißer Glasur. Die Wartehalle liegt östlich." CR>)>>
 
 <ROUTINE OFFICE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Essiggeruch hängt in der Luft. Ein altes Zählblatt rollt sich an der Wand ein. Die Halle liegt westlich." " Eine Stufe nach Norden führt zum Sichtfenster." CR>)>>
 
 <ROUTINE EBB-LANTERN-LANDING-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Wassertropfen kriechen an der Wand an einer Messingtafel vorbei. Die Treppe steigt südlich zur Halle hinab, und eine Leiter führt zur Laternenkammer hinauf." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Wassertropfen kriechen an der Wand an einer Messingtafel vorbei. Die Treppe führt im Süden zur Halle hinab, und eine Leiter führt zur Laternenkammer hinauf." CR>)>>
 
 <ROUTINE LANTERN-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Die Signallinse lässt den Regen auf dem Glas violett erscheinen.">
@@ -134,7 +137,7 @@
         <COND (<FSET? ,EBELL ,TOUCHBIT> <TELL " Kit steht neben der Glocke, seine Hand weg von der Klöppelbremse.">)
               (<FSET? ,EBRAKE ,TOUCHBIT> <TELL " Kit steht neben dir. Seine Hand liegt ruhig neben der Bremse.">)
               (T <TELL " Kit hält seinen Daumen auf der Klöppelbremse.">)>)>
- <TELL " Die Laternenkammer liegt westlich." " Die Galerie führt östlich an der Zeugenreling weiter." CR>)>>
+ <TELL " Die Laternenkammer liegt westlich." " Die Galerie führt östlich zur Zeugenreling." CR>)>>
 
 <ROUTINE EBENCH-F ()
  <COND
@@ -151,6 +154,12 @@
 
 <ROUTINE EKIT-F ()
  <COND
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,EMUG>>
+   <TELL "„Mein Becher? Er müsste noch in der Küche stehen.“ Kit zieht die Ärmel über die Finger. „Lass ihn da. Ich weiß, wo ich ihn finde.“" CR>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-PROMISE>>
+   <TELL "„Du hast gesagt, du würdest auf mich warten.“ Kit schaut zur Tür. „Das habe ich mir gemerkt.“" CR>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-MODEL-FERRY>>
+   <TELL "Kit schaut zum Wasser. „Die letzte Fähre. Wir nannten sie damals nicht so.“" CR>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-SIGHT-CARD>>
    <COND (,EBB-SIGHT-SHARED
           <TELL "Kit drückt seinen Daumen gegen seinen Zeigefinger und hinterlässt eine Naht, die nicht breiter ist als die Falte auf der alten Karte. „Ein Licht. Man kann sicher darüber sein, ohne über alles sicher zu sein.“" CR>)
@@ -195,7 +204,7 @@ hall, never from the gallery or an empty room."
 <ROUTINE EMUG-F ()
  <COND
   (<VERB? EXAMINE SEARCH READ LOOK-UNDER> <COND (<NOT ,MUG-SEEN> <SCORE-UPD 3>)> <SETG MUG-SEEN T> <TELL "Die weiße Glasur ist am Rand sauber und dort abgeplatzt, wo Kit seine Zähne immer dagegen gestoßen hat. Jemand hat seine Initialen von der Seite abgekratzt. Aber unter dem Henkel, wo sonst niemand hinschaut, hat er sie selbst wieder eingeritzt: K. R." CR>)
-  (<VERB? TAKE> <TELL "Du hebst ihn hoch und stellst ihn dann genau auf seinen sauberen Ring zurück. Er gehört auf das Regal." CR>)
+  (<VERB? TAKE> <TELL "Du hebst die Tasse hoch und stellst sie dann genau auf ihren sauberen Ring zurück." CR> <PERFORM ,V?EXAMINE ,EMUG> <RTRUE>)
   (<VERB? SMELL> <TELL "Schwach, unmöglich, nach warmem Kakao." CR>)
   (<VERB? RUB> <TELL "Der Rand ist glatt und leicht warm, als wäre er gerade erst hingestellt worden." CR>)
   (<VERB? LOOK-INSIDE> <TELL "Er ist leer, trocken und sauber. In neun Wintern hat sich kein Staub darin niedergelassen." CR>)
@@ -517,7 +526,7 @@ hall, never from the gallery or an empty room."
               (T <COND (<NOT ,EBB-SIGHT-SAW-NORMAL> <SCORE-UPD 5>)> <SETG EBB-SIGHT-SAW-NORMAL T>
                  <TELL "Ein heller Punkt füllt das Nadelloch, direkt über dem schwarzen Wasser. Wenn du den Kopf bewegst, bleibt der ferne Punkt, wo er war." CR>)>)
        (<VERB? EXAMINE>
-        <TELL "Zwei Nuten stehen einem einzelnen Lichtpunkt vom Fenster gegenüber. Um zu schauen, steck dein Gesicht in die Haube; um die Aussicht zu ändern, drehe die Schwenkklappe." CR>)>>
+        <TELL "Zwei schmale Nuten halten eine Karte vor dem Lichtpunkt vom Fenster. Durch die Haube siehst du, ob er auf das Nadelloch trifft. Die Schwenkklappe kann den Blick aufs Wasser oder auf ihre eigene Scheibe richten." CR>)>>
 
 <ROUTINE EBB-SIGHT-FLAP-F ()
  <COND (<VERB? EXAMINE>

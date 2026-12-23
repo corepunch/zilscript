@@ -372,7 +372,7 @@
 	<SETG FUMBLE-PROB 0>
 	<SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER>
 	<MOVE ,WINNER ,HERE>
-	<TELL "You came to value Saint Bride's transmitter. Now Vane is dead and a gale has cut off the island. You noted the last broadcast in your casebook." CR CR>
+	<TELL "A gale has cut off Saint Bride’s. Vane lies dead beside a stopped clock in the office. Your casebook records the time of his last broadcast." CR CR>
 	<TELL D ,HERE CR>
 	<V-LOOK> <MAIN-LOOP>>
 
@@ -392,86 +392,80 @@
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
           (T
            <SETG HINT-KEY .KEY>
            <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
- <COND (<NOT ,LB-CLOCK>
+ <COND (<AND <NOT ,LB-CLOCK> <HELD? ,LB-CHART>>
+        <TELL "The dip in the chart and the stopped hands of the office clock may record the same moment." CR>)
+       (<NOT ,LB-CLOCK>
         <SHOW-HINT 1
-           "The stopped office clock may be recording a different event."
+           "The clock on the landing is still running. In Vane’s office, another clock has stopped."
            "The generator room has a voltage chart."
-           "Compare the chart with the office clock to date the power fault."
-           "TAKE CHART in the generator room; COMPARE CHART WITH CLOCK in the office.">)
+           "An electric clock can stop during a power failure. The voltage chart would record the failure.">)
+       (<AND <NOT ,LB-SOUND> <IN? ,LB-DISC ,LB-PLAYER> <IN? ,LB-STYLUS ,LB-PLAYER>>
+        <TELL "The disc is on the platter. The stylus is fitted. The gramophone is ready for playback." CR>)
        (<NOT ,LB-SOUND>
         <SHOW-HINT 2
            "The appeal is six minutes you heard but have not examined."
-           "The archive above the studio holds a recording sleeve."
-           "Find the disc and a playback stylus, then play the disc on the control-room gramophone."
-           "OPEN SLEEVE; TAKE DISC; TAKE STYLUS in workshop; FIT STYLUS; PUT DISC IN GRAMOPHONE; PLAY DISC.">)
+           "East of the cutting room, the archive holds the station recordings."
+           "The archive sleeve holds a disc. There is a sapphire stylus in the workshop that fits the control-room gramophone.">)
        (<NOT ,LB-PROVENANCE>
         <SHOW-HINT 3
            "Anyone could have cut a disc. Whose voice is on this one?"
            "The cutting room logs every recording."
-           "Take the disc to the cutting register and compare them."
-           "COMPARE DISC WITH REGISTER in the cutting room.">)
+           "The number and running time on the rim have a matching entry in the cutting register.">)
        (<NOT ,LB-ROUTE>
-        <SHOW-HINT 4
+         <COND (<FSET? ,LB-HATCH ,OPENBIT> <TELL "Below the open office hatch, a passage bypasses the studio." CR>)
+              (T <SHOW-HINT 4
            "Someone reached the office without passing through the studio."
            "A hatch connects two rooms, but it is bolted."
-           "Use the workshop spanner on the office hatch, then go through it."
-           "USE SPANNER ON HATCH in the office; go through HATCH.">)
+           "The hatch bolt has four sides like the opening in the workshop spanner.">)>)
        (<NOT ,LB-WEAPON>
         <SHOW-HINT 5
            "Vane was struck with something heavy and round."
            "The cutting room has a machine with moving parts."
-           "Examine the disc cutter; take its loose counterweight to the body and compare the rim with the wound."
-           "EXAMINE CUTTER; TAKE WEIGHT; COMPARE WEIGHT WITH WOUND.">)
+           "On the disc cutter, the loose counterweight has a brass rim the size of the bruise.">)
        (<NOT ,LB-TRACE>
         <SHOW-HINT 6
            "Blood marks the service passage."
            "One witness has repaired boots."
-           "Bring the boots to the passage and compare the heel repair with the print."
-           "TAKE BOOTS; COMPARE BOOTS WITH STAIN in the passage.">)
+           "One edge of the print follows the shape of a repaired heel.">)
        (<NOT ,LB-RUTH-CLEARED>
         <SHOW-HINT 7
            "Ruth was near a microphone. She was not the voice."
-           "Show her what you heard."
-           "Show the disc to Ruth and test her account of the red lamp."
-           "SHOW DISC TO RUTH.">)
+           "Her account depends on a red lamp beside the microphone."
+           "Ruth would recognize a rehearsal from the recorded voice and the two coughs.">)
        (<NOT ,LB-EDITH-CLEARED>
         <SHOW-HINT 8
            "Edith treated a cut. Whose blood is on that dressing?"
-           "Open her medical bag."
-           "Examine the dressing inside and show it to Edith."
-           "OPEN BAG; EXAMINE DRESSING; SHOW DRESSING TO EDITH.">)
+           "Her medical bag is still by her side."
+           "The bloodied dressing in her bag has a time, but no name. Edith can identify the wound.">)
        (<NOT ,LB-TOMAS-CLEARED>
         <SHOW-HINT 9
            "Tomas was at the telegraph. Someone was at the other end."
            "A receipt names a mainland correspondent."
-           "Read the telegraph receipt and show it to Tomas."
-           "READ RECEIPT; SHOW RECEIPT TO TOMAS.">)
+           "The time stamps on the receipt cover the period when Tomas says he was at his key.">)
        (<NOT ,LB-MOTIVE>
         <SHOW-HINT 10
            "Ada has a reason, but a reason is not a proof."
            "The archive wage ledger tells a history."
-           "Read the wage ledger and show it to Ada."
-           "READ LEDGER; SHOW LEDGER TO ADA.">)
+           "The archive wage ledger contains a name that means more to Ada than to the other witnesses.">)
+       (,LB-RECONSTRUCTED <TELL "The sequence is in the casebook. The person with the means, the route and the time has yet to answer for it." CR>)
        (T
         <SHOW-HINT 11
            "The evidence is complete."
            "The casebook can be reconstructed."
-           "Reconstruct the casebook, then confront a suspect in person."
-           "RECONSTRUCT CASEBOOK; then ACCUSE a suspect.">)>>
+           "The casebook now has enough evidence for a continuous account.">)>>
 <ROUTINE V-RECONSTRUCT () <TELL "Reconstruct the evidence in your casebook." CR>>
 <ROUTINE V-SHOW () <TELL "That exhibit does not answer this person's difficulty." CR>>
 <ROUTINE V-ACCUSE () <LB-ACCUSE>>
@@ -520,6 +514,9 @@
 		(<VERB? LOOK-UNDER> <TELL "Under the bench are crates of spare valves, packed in straw." CR> <RTRUE>)>>
 <ROUTINE LB-STYLUS-F ()
 	<COND (<AND <VERB? TAKE> <IN? ,LB-STYLUS ,LB-PLAYER>> <LB-STOP-PLATTER>)
+          (<AND <VERB? TAKE> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+           <COND (<EQUAL? <ITAKE> T> <TELL "You lift the stylus by its shaft. The sapphire tip is intact." CR>)>
+           <RTRUE>)
           (<VERB? EXAMINE>
 		<TELL "A sapphire playback stylus, kept apart from the cutter to prevent a costly confusion. Its sapphire fits the control-room gramophone pickup. It is small enough to lose a fortune." CR> <RTRUE>)
 		(<VERB? USE-ON>
@@ -675,7 +672,10 @@
 		(<VERB? KICK> <TELL "You would only hurt your foot, and every light in the station hangs on this engine." CR> <RTRUE>)>>
 
 <ROUTINE LB-CHART-F ()
-	<COND (<VERB? EXAMINE READ>
+	<COND (<AND <VERB? TAKE> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+           <COND (<EQUAL? <ITAKE> T> <TELL "You take the chart. There is one deep notch in the voltage trace." CR>)>
+           <RTRUE>)
+          (<VERB? EXAMINE READ>
 		<TELL "The voltage chart records a brief fall below clock-running voltage at 9:12 and normal supply at 9:13. Every later minute is steady. The mechanical recorder and the station clock agree on the minute. The office hands have a different story to tell." CR> <RTRUE>)
 		(<VERB? COMPARE> <LB-COMPARE>)
 		(<VERB? SMELL> <TELL "Violet recorder ink and warm machine oil." CR> <RTRUE>)
@@ -791,7 +791,10 @@
 		<TELL "At 9:17 Ada's voice began the six-minute appeal. Ruth found Vane at 9:21. The investigation must distinguish the continuing voice from the continuing presence of its owner. Your casebook can reconstruct the evidence when the experiments are complete." CR> <RTRUE>)>>
 
 <ROUTINE LB-SPANNER-F ()
-	<COND (<VERB? EXAMINE> <TELL "A square-socket service spanner, made for the office hatch. There is only one; it is quite large enough to be absent conspicuously." CR> <RTRUE>)
+	<COND (<AND <VERB? TAKE> <NOT <FSET? ,PRSO ,TOUCHBIT>>>
+           <COND (<EQUAL? <ITAKE> T> <TELL "You take the spanner. Its square socket is worn bright." CR>)>
+           <RTRUE>)
+          (<VERB? EXAMINE> <TELL "A square-socket service spanner, made for the office hatch. There is only one; it is quite large enough to be absent conspicuously." CR> <RTRUE>)
 		(<VERB? USE-ON>
 			<COND (<EQUAL? ,PRSI ,LB-HATCH> <LB-OPEN-HATCH>)
 				(T <TELL "The spanner operates the service hatch, not that." CR> <RTRUE>)>)
@@ -819,6 +822,10 @@
 			<RTRUE>)
 		(<VERB? LISTEN> <LB-HATCH-AUDIO>)
 		(<VERB? RUB> <TELL "The iron is cold. The square spindle stands proud of the plate, its corners worn bright." CR> <RTRUE>)>>
+<ROUTINE LB-DESK-F ()
+ <COND (<VERB? EXAMINE>
+        <TELL "A chained fountain pen rests in a felt groove in the blotter." CR>)>>
+
 <ROUTINE LB-PEN-F ()
 	<COND (<VERB? EXAMINE>
 		<TELL "A black fountain pen on a short desk chain. The blotter has a felt groove the right size for it. ">
@@ -874,7 +881,7 @@
 	<COND (<NOT <AND <HELD? ,LB-SPANNER> <ACCESSIBLE? ,LB-SPANNER> <ACCESSIBLE? ,LB-HATCH>>>
 		<TELL "Hold the service spanner within reach of the hatch." CR>)
 		(<FSET? ,LB-HATCH ,OPENBIT> <TELL "The hatch is already open." CR>)
-		(T <FSET ,LB-HATCH ,OPENBIT> <TELL "The bolt turns. You lift the hatch on its counterbalanced hinges. Warm air rises, carrying oil and wet brick." CR>
+		(T <FSET ,LB-HATCH ,OPENBIT> <TELL "The bolt turns. You lift the hatch on its counterbalanced hinges. A ladder joins Vane’s office to the cable passage." CR>
 		   <ENABLE <QUEUE I-LB-GOVERNOR 3>>)>
 	<RTRUE>>
 
@@ -908,7 +915,11 @@
 			<COND (<EQUAL? ,PRSI ,LB-TEA-TOPIC ,LB-BLUE-CUP> <LB-RUTH-TEA-TOPIC>)
 				(<EQUAL? ,PRSI ,LB-MICROPHONE>
 				<TELL "“Ada asked me to leave the lamp on. I did. Vane wouldn’t come: at 9:16 I left him alive, then broke a glass in the kitchen. Edith dressed my hand.” Ruth rubs a fleck of felt from the stamped plate. “I thought the red meant live. It says HEATER. Funny how small a word can get when you don’t want to read it.”" CR>)
-				(<EQUAL? ,PRSI ,LB-DISC ,LB-BROADCAST>
+				(<EQUAL? ,PRSI ,LB-EDITH>
+				 <TELL "“Edith dressed my hand in the kitchen. There was still glass in it.” Ruth curls her fingers into her palm." CR>)
+				(<EQUAL? ,PRSI ,LB-LEDGER>
+				 <TELL "“Vane owed us all money. Ada saw the figures in the wage ledger. Ask her what he said about them.”" CR>)
+				(<EQUAL? ,PRSI ,LB-DISC ,LB-BROADCAST ,LB-ADA>
 					<COND (,LB-RUTH-CLEARED <TELL "Ruth leans to the grille, then steps away from it. “Six minutes of her voice. I never saw her at the microphone during the appeal; I only heard her. That leaves her enough time to go below and come back. Put that in your notes, not ‘Ruth saw Ada.’”" CR>)
 						(T <TELL "“I heard Ada all through the appeal.” Ruth turns towards the microphone as if someone were about to speak into it. “I was in the kitchen. If you bring me the recording, ask me what I recognise. Don’t ask me where she sat.”" CR>)>)
 				(<EQUAL? ,PRSI ,LB-VANE> <TELL "“At 9:16 I left him alive in the office. Edith saw me enter the kitchen straight away. At 9:21 I left her there and found him dead. He owed us wages. That doesn't make what happened a pay rise.”" CR>)
@@ -1017,25 +1028,13 @@
 		(T <TELL "That exhibit does not resolve this witness's contradiction. Each survivor has something specific to explain." CR>)>
 	<RTRUE>>
 
-<ROUTINE LB-NEXT ()
-	<COND (<NOT ,LB-CLOCK> <TELL "The office clock may date a power fault. Bring the generator room's voltage chart to it and compare them." CR>)
-		(<NOT ,LB-SOUND> <TELL "Test the voice. Open the archive sleeve; take its disc and the workshop stylus to the control room. Fit the stylus, put the disc in the gramophone, and play it." CR>)
-		(<NOT ,LB-PROVENANCE> <TELL "Authenticate the heard recording: take the disc to the cutting register and compare them." CR>)
-		(<NOT ,LB-ROUTE> <TELL "Test the service route. Use the workshop spanner on the office hatch, then go through it to verify where the passage leads." CR>)
-		(<NOT ,LB-WEAPON> <TELL "Examine the disc cutter and take its loose counterweight to the body. Compare the brass rim with the wound." CR>)
-		(<NOT ,LB-TRACE> <TELL "Examine the passage stain. Bring Ada's boots there and compare their heel repair with the print." CR>)
-		(<NOT ,LB-RUTH-CLEARED> <TELL "Show the heard disc to Ruth. Test her interpretation of the microphone's red lamp." CR>)
-		(<NOT ,LB-EDITH-CLEARED> <TELL "Open Edith's medical bag, examine its dressing, and show it to her. Learn whose blood it carries." CR>)
-		(<NOT ,LB-TOMAS-CLEARED> <TELL "Read the telegraph receipt and show it to Tomas. A remote witness can verify a local alibi." CR>)
-		(<NOT ,LB-MOTIVE> <TELL "Read the archive wage ledger and show it to Ada. Her reply belongs to the case, though a motive alone never does." CR>)
-		(T <TELL "The evidence is sufficient. Reconstruct the casebook, then confront a suspect in person. A wrong accusation will not close the investigation." CR> <RFALSE>)>
-	<RTRUE>>
 <ROUTINE LB-COMPLETE? ()
 	<AND ,LB-CLOCK ,LB-SOUND ,LB-PROVENANCE ,LB-ROUTE ,LB-WEAPON ,LB-TRACE
 		,LB-RUTH-CLEARED ,LB-EDITH-CLEARED ,LB-TOMAS-CLEARED ,LB-MOTIVE>>
 <ROUTINE LB-RECONSTRUCT ()
 	<COND (<NOT <LB-COMPLETE?>>
-		<TELL "There is still a gap in the reconstruction. The casebook records established observations; an unanswered measurement or untested witness cannot become a fact by being written neatly. The casebook's optional hint gives explicit guidance if you want it." CR>)
+		<TELL "There is still a gap in the reconstruction. The casebook records established observations; an unanswered measurement or untested witness cannot become a fact by being written neatly. The blank in the casebook is still there." CR>
+		<COND (<AND ,LB-LEDGER-SEEN <NOT ,LB-MOTIVE>> <TELL "The Mercer entry tells you what was deducted. Ada might remember what Vane told her about the accounts." CR>)>)
 		(T <COND (<NOT ,LB-RECONSTRUCTED> <SCORE-UPD 5>)> <SETG LB-RECONSTRUCTED T>
 		<TELL "You draw two lines in the casebook: SOUND and PERSON.|Fixed points: the office hands stopped at 9:12 for an electrical reason. Vane was alive at 9:16 and found at 9:21. A six-minute appeal began at 9:17; the sound existed before that interval.|Physical facts: the notched brass rim matches the wound. Blood crossed the service route, away from the office, inside the stitching of a distinctive repaired heel. The route never enters the studio.|Witnesses: a dated dressing tests the kitchen pair's account; unpredictable mainland challenges test the operator's. The wage accounts explain what was at stake, but anger does not identify a hand.|Leave the last line blank. Which claimed presence survives only as sound, while the physical evidence places its owner elsewhere? Decide whose name belongs there. Accuse that person in person; the casebook will not choose for you." CR>)>
 	<RTRUE>>

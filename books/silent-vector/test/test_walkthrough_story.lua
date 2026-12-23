@@ -28,10 +28,10 @@ local function prepare()
 	step(walk, "west", "tool recesses")
 
 	step(walk, "examine tool recesses", "long slot")
-	step(walk, "take torque wrench", "Taken")
+	step(walk, "take torque wrench", "fits the coolant pump")
 	step(walk, "take null spool", "Taken")
 	step(walk, "examine tool recesses", "round slot is empty", "fills the round one")
-	step(walk, "read protocol card", "FIT SPOOL TO BUS")
+	step(walk, "read protocol card", "null spool seated in the bus socket", "FIT SPOOL TO BUS")
 	step(walk, "east")
 
 	-- Galley: a topic is asked about, not read.
@@ -53,7 +53,9 @@ local function prepare()
 	-- Clinic and laboratory.
 	step(walk, "north", "exam bed")
 	step(walk, "examine exam bed", "ceramic shears")
+	step(walk, "look under exam bed", "ceramic shears")
 	step(walk, "take ceramic shears", "Taken")
+	step(walk, "look under exam bed", "only dust")
 	step(walk, "north", "comparator")
 	step(walk, "examine optical comparator", "Comparing a witness strip", "COMPARE STRIP")
 	step(walk, "compare optical comparator with witness strip", "Four breath loads")
@@ -67,6 +69,7 @@ local function prepare()
 
 	-- Coolant well.
 	step(walk, "down", "draught")
+	step(walk, "examine streamer", "drum in the archive")
 	step(walk, "west", "pump")
 	step(walk, "turn coolant pump with ceramic shears", "calibrated torque wrench", "TURN PUMP")
 	step(walk, "turn coolant pump with torque wrench", "calibrated click")
@@ -121,8 +124,9 @@ local function prepare()
 	step(walk, "take memory wafer", "Taken")
 	step(walk, "put memory wafer in cold archive", "Frost")
 	step(walk, "examine decision console", "PRESERVE seals")
-	assert(walk.output:find("PRESERVE CONSOLE or ERASE CONSOLE", 1, true), "The console shows both valid commands")
-	step(walk, "push decision console", "Choose PRESERVE CONSOLE or ERASE CONSOLE")
+	assert(walk.output:find("PRESERVE on the left and ERASE on the right", 1, true), "The console describes both physical keys")
+	step(walk, "push decision console", "two separate keys")
+	step(walk, "preserve wafer", "two recessed keys")
 	step(walk, "preserve decision console", "Arm the rendezvous beacon")
 	assert(walk.finishes == 0 and not env.RESOLVED, "A premature commitment does not end the story")
 
@@ -144,7 +148,7 @@ local function prepare()
 end
 
 local preserve = prepare()
-step(preserve, "preserve decision console", "ENDING: THE UNPLAYED WITNESS")
+step(preserve, "press the preserve key", "ENDING: THE UNPLAYED WITNESS")
 assert(preserve.output:find("next watch.\n\nEventually", 1, true), "The ending's last paragraph is its own paragraph")
 assert(preserve.finishes == 1, "Preservation ends the story once")
 assert(preserve.env.RESOLVED, "Preservation resolves the story")
@@ -152,7 +156,7 @@ assert(preserve.env.LOC(preserve.env.WAFER) == preserve.env.COLD_ARCHIVE, "The p
 local preserveSteps = preserve.steps
 
 local erase = prepare()
-step(erase, "erase decision console", "ENDING: FOUR PULSES")
+step(erase, "press the erase key", "ENDING: FOUR PULSES")
 assert(erase.finishes == 1, "Erasure ends the story once")
 assert(erase.env.RESOLVED, "Erasure resolves the story")
 assert(erase.env.LOC(erase.env.WAFER) ~= erase.env.COLD_ARCHIVE, "The erased wafer is gone from the archive")

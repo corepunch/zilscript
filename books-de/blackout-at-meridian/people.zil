@@ -2,29 +2,30 @@
 
 <OBJECT CREW (IN BRIDGE) (FLAGS ACTORBIT) (DESCFCN CREW-F) (ACTION CREW-F)
  (DESC "Rettungsteam")
- (SYNONYM CREW RESCUERS NET CHIEF RETTER NETZ CHEFIN)
+ (SYNONYM CREW RESCUERS NET CHIEF RETTER NETZ CHEFIN TEAM EINSATZLEITERIN HELFER)
  (ADJECTIVE RESCUE)>
 
-<OBJECT MD-DECKHAND (IN MD-FERRY-LANDING) (DESC "Decksfrau")
- (SYNONYM DECKHAND INEZ PASSENGER DECKSFRAU PASSAGIER) (ADJECTIVE STRANDED FERRY)
+<OBJECT MD-DECKHAND (IN MD-FERRY-LANDING) (DESC "Matrosin")
+ (SYNONYM DECKHAND INEZ PASSENGER DECKSFRAU PASSAGIER MATROSIN FRAU) (ADJECTIVE STRANDED FERRY)
  (FLAGS ACTORBIT NDESCBIT) (DESCFCN MD-DECKHAND-F) (ACTION MD-DECKHAND-F)>
 
 <OBJECT MD-PATIENTS (IN MD-CLINIC-WARD) (DESC "Klinikpatienten")
- (SYNONYM PATIENT PATIENTS PEOPLE PATIENTEN PERSONEN LEUTE) (ADJECTIVE CLINIC WARD)
+ (SYNONYM PATIENT PATIENTS PEOPLE PATIENTEN PERSONEN LEUTE MARA PATIENTINNEN KRANKE KRANKEN MENSCHEN) (ADJECTIVE CLINIC WARD)
  (FLAGS NDESCBIT) (ACTION MD-PATIENTS-F)>
 
 <OBJECT MD-STALLHOLDERS (IN MD-MARKET-HALL) (DESC "Standbetreiber")
- (SYNONYM STALLHOLDERS VENDORS PEOPLE HAENDLER VERKAEUFER PERSONEN) (ADJECTIVE MARKET)
+ (SYNONYM STALLHOLDERS VENDORS PEOPLE HAENDLER VERKAEUFER PERSONEN HÄNDLER HÄNDLERN HAENDLERN STANDBETREIBER TOMAS VERKÄUFER LEUTE) (ADJECTIVE MARKET)
  (FLAGS NDESCBIT) (ACTION MD-STALLHOLDERS-F)>
 
 <ROUTINE CREW-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <COND (,RESCUED <TELL "Das Rettungsteam ist unter der Brücke." CR>)
-              (T <TELL "Das Rettungsteam hält ein Netz unter der Straßenbahn." CR>)>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <COND (,RESCUED <TELL "Die Retter bringen die Fahrgäste am Ufer in Sicherheit." CR>)
+              (<MD-STRAP-TAUT?> <TELL "Das Team hält das Netz unter die Tür. Oben brauchen die Fahrgäste eine helfende Hand." CR>)
+              (T <TELL "Unten spannen die Retter ein Netz." CR>)>)
        (.CONTEXT <RFALSE>)
        (<VERB? EXAMINE>
         <COND (,RESCUED <MSG-CREW-EXAMINE-RESCUED>)
               (T <MSG-CREW-EXAMINE>)>)
-       (<VERB? TELL HELLO ANSWER YELL>
+       (<OR <AND <VERB? TELL> <EQUAL? ,PRSO ,CREW>> <VERB? HELLO ANSWER YELL>>
         <COND (<AND <VERB? TELL> ,PRSI> <MSG-CREW-TOPIC ,PRSI>)
               (,RESCUED <MSG-CREW-TELL-RESCUED>)
               (T <MSG-CREW-TELL>)>
@@ -38,76 +39,93 @@
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <MD-INEZ-APPEARANCE>)
        (.CONTEXT <RFALSE>)
        (<AND <VERB? RPG-RESCUE PULL MOVE> <EQUAL? ,PRSO ,MD-DECKHAND>>
-        <COND (,MD-FERRY <TELL "Inez ist bereits an Land. Ihr Team kann auf eines der Signale in der Kabine reagieren." CR>)
-              (<NOT ,MD-PLATFORM> <TELL "Das Boot liegt noch unterhalb der Anlegestelle. Nutze den Pumpengang, um die Fährplattform zuerst anzuheben." CR>)
-              (<NOT ,MD-LINE> <TELL "Die Fähre gleitet außer Reichweite. Sichere die Leine erst mit dem Haken aus dem Pumpenhaus." CR>)
+        <COND (,MD-FERRY <TELL "Inez steht längst auf festem Boden." CR>)
+              (<NOT ,MD-PLATFORM> <TELL "Die Matrosin kann die Plattform nicht erreichen. Unter dem Anleger staut sich das Wasser." CR>)
+              (<NOT ,MD-LINE> <TELL "Die Fähre treibt ab. Eine eiserne Öse tanzt am Ende der Leine." CR>)
               (T <SETG MD-FERRY T>
                  <SCORE-UPD 5>
                  <FCLEAR ,MD-DECKHAND ,NDESCBIT>
                  <MOVE ,MD-DECKHAND ,MD-QUAY>
-                 <TELL "Du hilfst der Decksfrau über den letzten Streifen bewegten Wassers. »Inez«, sagt sie, während sie klettert. »Mein Team kann einen Bezirk in Bewegung bringen. Signal aus der Kabine. Ich schaue zuerst am Kaiunterststand vorbei.«" CR>)>)
+                 <TELL "Du ziehst die Matrosin auf den Steg. »Inez«, sagt sie und schüttelt dir die Hand. »Meine Leute schaffen nur einen Einsatz. Im Signalhaus im Westen laufen beide Rufe ein.«" CR>)>)
        (<AND <EQUAL? ,PRSI ,MD-DECKHAND> <EQUAL? ,PRSO ,MD-CHALK-TUBE> <VERB? MD-SHOW>>
-        <TELL "Inez schaut zu, wie sich der Kreidestaub in der Fuge ihres Daumens sammelt. »Die alten Markierungen haben uns von der falschen Stufe ferngehalten, bevor sie Lampen entlang des Kais aufstellten.« Sie drückt ihre saubere Hand auf deinen Ärmel. »Halte sie trocken.«" CR>)
+        <TELL "Inez betrachtet die Kreide. »Damit zeichnen wir die Wege für die nächste Schicht an.«" CR>)
        (<AND <EQUAL? ,PRSO ,MD-DECKHAND> <VERB? EXAMINE TELL TALK LISTEN HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <COND (<AND ,MD-CREW <L? ,MD-CREW-PHASE 3>>
                <COND (<EQUAL? ,MD-CREW 1>
-                      <TELL "Inez geht zügig genug, um die anderen zusammenzuhalten. »Klinik«, sagt sie, ohne den Schritt zu unterbrechen. »Maras Straßenbahn ist ein Trolley und braucht eine Rampe.«" CR>)
-                     (T <TELL "Inez signalisiert mit einem nassen Fäustling nach links. »Wir werden die Last am Markt übernehmen. Wenn du zuerst dort ankommst, lies die Ladetafel, bevor du die Bremse anfasst.«" CR>)>)
+                      <TELL "Inez ist schon unterwegs. »Wir übernehmen die Rampe. Du kümmerst dich um die Patienten!«" CR>)
+                     (T <TELL "Inez winkt nach links. »Wir räumen den Marktgang. Die Leute oben brauchen dich!«" CR>)>)
               (<EQUAL? ,MD-CREW 1>
-               <COND (,MD-CLINIC <TELL "Inez schüttelt Wasser aus den Stationsdecken und faltet die trockenen Seiten nach innen. »Mara hat alle gezählt. Ich warte darauf, dass Tomas dasselbe tut.«" CR>)
-                     (,MD-RAMP <TELL "Inez stützt eine Hand auf die hochgefahrene Rampe. »Sie hält. Mara wird dich drinnen brauchen, wo die Einschnitte im Handlauf sind.«" CR>)
-                     (T <TELL "Inez ist beim Klinikruf. Ihr Team ist über die Station verteilt." CR>)>)
+               <COND (,MD-CLINIC <TELL "Inez wringt die Ärmel aus. »Mara hat alle gezählt. Im Hof wartet die Leitstelle auf Nachricht.«" CR>)
+                     (,MD-RAMP <TELL "Inez hält die Rampe. »Der Wagen rollt noch. Schau nach der Bremse!«" CR>)
+                     (T <TELL "Inez stemmt sich gegen die Rampe. »Die Pumpe hilft uns hoch.«" CR>)>)
               (<EQUAL? ,MD-CREW 2>
-               <COND (,MD-MARKET <TELL "Inez steckt die Papiertüte der Bäckerin in ihre Jacke. »Ich halte den Sauerteig nur warm, bis Tomas die Öfen anschmeißt.«" CR>)
-                     (,MD-CART <TELL "Inez' Team hat den Lagerweg geöffnet. Tomas wartet in der Markthalle auf dich." CR>)
-                     (T <TELL "Inez' Team hat den Karren gesichert. Zieh seine Bremse, wenn du " THE ,MD-LOAD-BOARD " gelesen hast" ,PERIOD>)>)
-              (,MD-FERRY <TELL "Inez ist in Sicherheit. Ihr Team kann einen Ruf aus der Signalkabine entgegennehmen." CR>)
-              (,MD-LINE <TELL "»Die Leine hält«, sagt die Decksfrau. »Kannst du mir auf die Anlegestelle helfen?«" CR>)
-              (T <TELL "Die Decksfrau hält einen Fuß gegen das Fährengeländer gestemmt. Das Boot gleitet jedes Mal weg, wenn sie nach der Anlegestelle greift." CR>)>)>>
+               <COND (,MD-MARKET <TELL "Inez legt den Arm um die Bäckerin. »Alle oben. Die Bake ist noch dunkel.«" CR>)
+                     (,MD-BENCH <TELL "Das Team hält den Gang frei. »Die Bank hält. Hol sie da runter!«" CR>)
+                     (T <TELL "Das Team hat den Gang geräumt. »Die Bank reicht bis an die Stände, wenn sie fest sitzt.«" CR>)>)
+              (,MD-FERRY <TELL "Inez zeigt zum Signalhaus. »Wir können nur einen Ruf beantworten.«" CR>)
+              (<NOT ,MD-PLATFORM>
+               <TELL "Die Matrosin klammert sich an die Reling. »Die Pumpe unter dem Steg! Schau nach dem Wasserstand!«" CR>)
+              (,MD-LINE <TELL "»Die Leine hält! Hilfst du mir rüber?«" CR>)
+              (T <TELL "Die Matrosin zeigt auf die Leine. »Unser langer Haken liegt noch im Pumpengang!«" CR>)>)>>
 
 <ROUTINE MD-INEZ-APPEARANCE ()
  <COND (<EQUAL? ,HERE ,MD-QUAY>
-        <TELL "Inez wringt den Fluss aus einem Fäustling und wartet auf einen Ruf aus der Kabine." CR>)
+        <TELL "Inez wringt am Kai die Ärmel aus." CR>)
        (<EQUAL? ,HERE ,MD-TRIAGE>
-        <TELL "Inez wartet beim Einsatzschild, bis die letzte Person die Kreuzung erreicht hat." CR>)
+        <TELL "Inez wartet, bis ihr Team aufgeschlossen hat." CR>)
        (<EQUAL? ,HERE ,MD-AMBULANCE-BAY>
-        <COND (,MD-RAMP <TELL "Inez hält Abstand von der hochgefahrenen Rampe, damit Mara ihre volle Breite hat." CR>)
-              (T <TELL "Inez schiebt eine Schulter unter die Hebelschiene der Rampe und wartet auf eine Stimme auf der Gegensprechanlage." CR>)>)
+        <COND (,MD-RAMP <TELL "Inez hält die Rampe frei." CR>)
+              (T <TELL "Inez stemmt sich gegen die abgesackte Rampe." CR>)>)
        (<EQUAL? ,HERE ,MD-MARKET-HALL>
-        <COND (,MD-CART <TELL "Inez hat jetzt beide Hände vom Karren. Sie prüft den Lagerdurchgang mit einem Stiefel." CR>)
-              (T <TELL "Inez stellt ihre Absätze gegen die Straße, während die anderen das Gewicht des Karrens übernehmen." CR>)>)
+        <COND (,MD-BENCH <TELL "Inez sichert den Weg über die Bank." CR>)
+              (T <TELL "Inez räumt den Gang zwischen den Ständen." CR>)>)
        (<EQUAL? ,HERE ,MD-MARKET-ROOF>
-        <TELL "Inez hält ihre Jacke um die Papiertüte der Bäckerin geschlossen, als würde das Brot darin bereits gehen." CR>)
+        <TELL "Inez behält die Bäckerin im Auge." CR>)
        (T <RFALSE>)>
  <RTRUE>>
 
 <ROUTINE MD-PATIENTS-F ()
- <COND (<VERB? EXAMINE LISTEN>
-        <COND (,MD-CLINIC <TELL "Mara nimmt oben Namen auf. Alle haben es aus der Station geschafft." CR>)
-              (T <TELL "Mara hält eine Hand am Wagen. Sie braucht einen freien Weg nach oben und Inez' Namen vom Kaiverzeichnis." CR>)>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-CLINIC <TELL "Die Patienten sind in Sicherheit." CR>)
+              (,MD-TROLLEY <TELL "Mara legt eine Decke um die Schultern des letzten Patienten. Der Wagen steht fest." CR>)
+              (T <TELL "Mara hält den rollenden Wagen mit beiden Händen fest." CR>)>)
+       (<VERB? TELL TALK HELLO LISTEN>
+        <COND (,MD-CLINIC-REPORT <TELL "»Die Höhenstation hat unsere Meldung bestätigt.«" CR>)
+              (,MD-CLINIC <TELL "»Alle sind draußen. Im Hof hängt die Gegensprechanlage für die Meldung.«" CR>)
+              (<NOT ,MD-RAMP> <TELL "»Die Rampe im Hof hängt schief. So kommen wir da nie hinunter.«" CR>)
+              (<NOT ,MD-TROLLEY> <TELL "»Er rollt immer wieder weg. Unten am Rad ist eine Bremse!«" CR>)
+              (<NOT ,MD-MANIFEST-READ> <TELL "»Ich muss erst die Namen mit dem Kaiverzeichnis abgleichen.«" CR>)
+              (T <TELL "»Alle Namen stimmen. Wir können los.«" CR>)>)
        (<VERB? RPG-RESCUE PULL MOVE>
-        <COND (,MD-CLINIC <TELL "Die Patienten sind bereits in Sicherheit." CR>)
-              (<NOT ,MD-MANIFEST-READ> <TELL "Mara lässt niemanden zurück. Lies Inez' Kaiverzeichnis am Kai." CR>)
-              (<NOT ,MD-RAMP> <TELL "Die Rampe muss zuerst oben sein. Nutze die Gegensprechanlage oder die Handpumpe im Hof." CR>)
-              (<NOT ,MD-TROLLEY> <TELL "Der Trolley könnte rutschen. Stell seine Sperre ein, bevor du jemanden bewegst." CR>)
+        <COND (,MD-CLINIC <TELL "Die Patienten sind schon draußen." CR>)
+              (<NOT ,MD-RAMP> <TELL "Der Wagen bleibt oben an der schiefen Rampe hängen. Unten im Hof steht eine Handpumpe." CR>)
+              (<NOT ,MD-TROLLEY> <TELL "Der Wagen rutscht seitwärts. Mara zeigt auf die Bremse am Rad." CR>)
+              (<NOT ,MD-MANIFEST-READ> <TELL "»Ich lasse niemanden zurück. Im Kaiverzeichnis stehen alle Namen.«" CR>)
               (T <SETG MD-CLINIC T>
                  <SCORE-UPD 5>
                  <COND (<EQUAL? ,MD-CREW 1> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
-                 <TELL "Mara ruft jeden Namen, während du den Patienten nach oben hilfst. Auf dem letzten Absatz fragt ein Junge, ob er für die Decken zuständig sein kann. Mara gibt ihm zwei und kehrt für mehr zurück. Der Schrank im Wäschelager hat jetzt eine isolierte Verbindung abzugeben." CR>)>)>>
+                 <TELL "Mara ruft jeden Namen auf. Du hilfst den Patienten über die Rampe. »Im Hof wartet die Leitstelle auf Entwarnung. Die Verbindung im Regal wird oben am Verstärker gebraucht.«" CR>)>)>>
 
 <ROUTINE MD-STALLHOLDERS-F ()
- <COND (<VERB? EXAMINE LISTEN>
-        <COND (,MD-MARKET <TELL "Tomas hat die Standbetreiber nach oben geführt und ist zurückgekehrt, um leere Stände zu zählen." CR>)
-              (T <TELL "Tomas nimmt Namen von Personen auf, die über dem Wasser warten. Er braucht einen Weg nach unten und eine freie Route hinaus." CR>)>)
+ <COND (<VERB? EXAMINE>
+        <COND (,MD-MARKET <TELL "Tomas blickt vom Dach herab. Alle sind oben." CR>)
+              (,MD-BENCH <TELL "Der erste Händler setzt vorsichtig einen Fuß auf die Bank. Sie hält." CR>)
+              (T <TELL "Tomas zählt die Händler. Zwischen ihren Ständen und dem trockenen Gang fehlt eine Stufe." CR>)>)
+       (<VERB? TELL TALK HELLO LISTEN>
+        <COND (,MD-MARKET-REPORT <TELL "»Sogar die Bäckerin hat es geschafft. Die Bake blinkt schon.«" CR>)
+              (,MD-MARKET <TELL "»Alle sind oben. Vom Dach aus sieht man die Höhenstation.«" CR>)
+              (<NOT ,MD-BENCH> <TELL "»Der Schritt ist zu groß. Wir brauchen eine feste Stufe unter den Ständen.«" CR>)
+              (<NOT ,MD-MANIFEST-READ> <TELL "»Ich will die Namen mit dem Kaiverzeichnis abgleichen.«" CR>)
+              (T <TELL "Tomas zählt an den Fingern ab. »Alle da. Die Bank hält uns aus.«" CR>)>)
        (<VERB? RPG-RESCUE PULL MOVE>
-        <COND (,MD-MARKET <TELL "Die Standbetreiber sind oben und trocken." CR>)
-              (<NOT ,MD-MANIFEST-READ> <TELL "Tomas möchte seine Namen mit Inez' Manifest im Kaiuntestand abgleichen." CR>)
-              (<NOT ,MD-BENCH> <TELL "Die Standbetreiber brauchen einen Abstieg. Die Rettungsbank ist in der Nähe." CR>)
+        <COND (,MD-MARKET <TELL "Die Händler sind schon in Sicherheit." CR>)
+              (<NOT ,MD-BENCH> <TELL "Die Bank kippt unter deinem Fuß weg. Auf der Lastentafel ist eine sichere Stellung eingezeichnet." CR>)
+              (<NOT ,MD-MANIFEST-READ> <TELL "Tomas will die Namen mit dem Kaiverzeichnis vergleichen, bevor jemand aufbricht." CR>)
               (T <SETG MD-MARKET T>
                  <SCORE-UPD 5>
                  <COND (<EQUAL? ,MD-CREW 2> <MOVE ,MD-DECKHAND ,MD-MARKET-ROOF>)>
-                 <TELL "Du stützt die Bank, während Tomas den ersten Namen aufruft. Die Leute kommen paarweise herunter. Eine Bäckerin kommt zuletzt, eine Papiertüte über dem Kopf. »Sauerteig für morgen«, sagt sie. »Damit können wir die Leute versorgen.« Im Kühlraum ist jetzt eine Pufferzelle abzugeben." CR>)>)>>
+                 <TELL "Du hältst die Bank, während die Händler hinabsteigen. Tomas führt alle aufs Dach im Norden. »Die Bake dort oben muss der Höhenstation Entwarnung geben.«" CR>)>)>>
 
 <ROUTINE MSG-CREW-EXAMINE-RESCUED ()
  <TELL "Das Team wickelt die Passagiere in Folienmäntel am Flussufer ein. Die Chefin hebt den Daumen." CR>>
@@ -119,10 +137,11 @@
  <COND (,MD-RELAY
         <TELL "»Hörst du das?« Die Chefin hält mitten beim Falten des Netzes inne. Einen Atemzug lang gibt es nur Regen. »Keine Rotoren. Meine Leute können jetzt die Flusstreppe benutzen.«" CR>)
        (T
-        <TELL "»Alle sind draußen«, ruft die Chefin und wringt Flusswasser aus einem Handschuh. »Die Drohne kam von der Relaisstation. Geh und schalte sie ab. Ich zähle sie noch einmal.«" CR>)>>
+        <TELL "»Alle sind draußen«, ruft die Chefin und wringt Flusswasser aus einem Handschuh. »Im Osten bewacht eine Drohne das Relais. Ich zähle hier noch mal alle durch.«" CR>)>>
 
 <ROUTINE MSG-CREW-TELL ()
- <TELL "»Wir haben das Netz«, ruft die Chefin. Sie wickelt ein Stück nasses Seil um ihr Handgelenk. »Das Kabel hält nicht mehr lange. Bring die Leute raus; überlass die Straßenbahn dem Fluss.«" CR>>
+ <COND (<MD-STRAP-TAUT?> <TELL "»Der Wagen hält!«, ruft die Chefin. »Zum Netz ist es nur ein Schritt. Die Leute brauchen oben eine Hand.«" CR>)
+       (T <TELL "»Wir halten das Netz!«, ruft die Chefin. »Aber die Tür schwingt immer wieder weg. Bei dir oben ist das Geländer noch fest.«" CR>)>>
 
 <ROUTINE MSG-CREW-TOPIC (TOPIC)
  <COND (<EQUAL? .TOPIC ,TRAM>
@@ -137,7 +156,7 @@
                <TELL "Die Chefin prüft die Netzleine, dann nimmt sie sie vom Handgelenk. »Niemand mehr am Kabel. Wir können eine Hand nach der anderen loslassen.«" CR>)
               (<MD-STRAP-TAUT?>
                <TELL "»Das hält es«, ruft die Chefin, als das Netz gerade hochkommt. »Lass den Gurt dort. Reiche sie einzeln herunter.«" CR>)
-              (T <TELL "»Zieh nicht am Kabel«, sagt die Chefin. Sie zeigt daran vorbei, zur nächsten Schiene. »Klipp den orangefarbenen Gurt daran. Die Straßenbahn muss aufhören zu schwingen, bevor kleine Füße die Stufe finden können.«" CR>)>)
+              (T <TELL "»Das Kabel hält kaum noch«, ruft die Chefin. »Aber das Geländer da oben sitzt fest im Beton.«" CR>)>)
        (<EQUAL? .TOPIC ,STATION ,STATION-DOOR>
         <COND (,MD-RELAY <MSG-CREW-TELL-RESCUED>)
               (,RESCUED
@@ -161,63 +180,65 @@
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-JUDE " sortiert Mäntel." CR>)
        (.CONTEXT <RFALSE>)
        (<VERB? EXAMINE>
-        <TELL "Jude hat einen Bleistift hinter jedem Ohr und nirgendwo, um seine Ärmel zu trocknen. Er schaut über die Kleiderhaken, als ob er die Lücken zählen würde." CR>)
+        <TELL "Jude hat hinter jedem Ohr einen Bleistift. Seine Ärmel sind nass. Er geht die Kleiderhaken durch und zählt offenbar die Lücken." CR>)
        (<VERB? TELL HELLO>
         <COND (<EQUAL? ,PRSI ,MD-COAT-CLAIM>
                <COND (,MD-CLAIM-DRY
-                      <TELL "Jude drückt seinen Bleistift, bis die Spitze abbricht. »Roter Knopf. Ich weiß, wessen das ist. Leg das Ticket auf die Rückgabeklammern; jemand sollte sagen dürfen, dass der Mantel ihm gehört.«" CR>)
-                     (T <TELL "Jude fängt die aufgeweichte Ecke auf, bevor sie reißt. »Nicht über dem Kessel. Unter dem Tropfteppich gibt es trockene Wärme. Gib dem Papier Zeit, bevor du es wieder anfasst.«" CR>)>)
+                      <TELL "Jude hält den Bleistift mitten in der Bewegung an. »Roter Knopf. Das Mädchen an der Luke hat zweimal danach gefragt. Es schaut immer wieder zu den Rückgabeklammern.«" CR>)
+                     (T <TELL "Jude hält seine Finger von der nassen Ecke fern. »Nasse Tinte klebt am Daumen. Mein Ärmel war nach der ersten Nacht ganz blau.«" CR>)>)
               (<EQUAL? ,PRSI ,MD-SORTING-HOOKS>
-               <TELL "Jude fährt mit dem Finger die leeren Haken entlang. »Die Etiketten zählen Mäntel beim Eingang. Die Scheine sagen mir, wer zurückgekommen ist.«" CR>)
+               <TELL "Jude streicht über die leeren Haken. »Die Zettel zählen die Mäntel, die reinkommen. Die Scheine zeigen mir, wer zurückkommt.«" CR>)
               (T
-               <TELL "Jude zieht seinen Ärmel unter einem Bügel hervor. »Versuch die Haken oder den nassen Schein auf der Brücke. Ich halte den leeren Haken für sie frei.«" CR>)>
+               <TELL "Jude zieht seinen Ärmel unter einem Bügel hervor. »Die Mäntel sind sortiert. Jetzt muss ich die Stimmen an der Luke den Scheinen zuordnen.«" CR>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
-
 <OBJECT MD-SALMA (IN MD-INSPECTION-CRADLE) (DESC "Salma")
  (SYNONYM SALMA OPERATOR BEDIENER) (ADJECTIVE HOIST CRADLE)
  (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-SALMA-F) (ACTION MD-SALMA-F)>
 
 <ROUTINE MD-SALMA-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL "Salma steht neben dem Werkzeugbecher." CR>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL "Salma stemmt sich gegen das Geländer." CR>)
        (.CONTEXT <RFALSE>)
        (<VERB? EXAMINE>
-        <TELL "Eine Fettlinie zieht sich von Salmas kleinem Finger bis zur Naht ihres Ärmels. Sie hält einen Stiefel auf einer losen Diele und sucht nach etwas, woran sie sich festhalten kann, ohne die Hand nach außen zu strecken." CR>)
+        <TELL "Eine Fettspur zieht sich von Salmas kleinem Finger bis zur Ärmelnaht. Mit einem Stiefel hält sie ein loses Brett fest. Sie sucht einen Griff, ohne aus der Kabine zu greifen." CR>)
        (<VERB? TELL HELLO>
         <COND (<EQUAL? ,PRSI ,MD-CAGE-KEEPER ,MD-CHALK-TUBE>
                <COND (<IN? ,MD-CAGE-PIN ,MD-CAGE-KEEPER>
-                      <TELL "Salma schnippt den Stift mit einem Finger an. »Jetzt kann der Träger klopfen. Er kann die Kreide nicht mitnehmen.«" CR>)
-                     (T <TELL "Salma hält zwei Finger hoch, so weit auseinander wie die Stiftlöcher. »Wir haben einen Haltestift im Fach. Ohne ihn macht alles in diesem Becher die Reise ohne uns.«" CR>)>)
+                      <TELL "Salma schnippt gegen den Haltestift. »Jetzt kann der Träger ruhig ruckeln. Die Kreide bleibt in der Schale.«" CR>)
+                     (T <TELL "Salma lässt die lose Sicherung gegen die Schale klappern. »Das Gelenk klappt genau da auf, wo wir unter dem Balken durchfahren.«" CR>)>)
               (<NOT <0? ,MD-CAGE-PHASE>>
-               <TELL "»Warte, bis du auf gleicher Höhe bist«, sagt Salma. Sie hält die Augen auf die Stützen gerichtet, nicht auf dich." CR>)
-              (T <TELL "Salma probiert eine Kreideflake gegen ihren Daumennagel; sie pulvert weiß. »Ich brauche eine frische Markierung am oberen Träger, keine im Dunkeln geratene.«" CR>)>
+               <TELL "»Warte, bis wir auf Höhe der Schwelle sind«, sagt Salma und behält die Führungsschiene im Blick." CR>)
+              (,MD-CAGE-HIGH <TELL "Salma peilt über die Schwelle. »Hier sehe ich nur die Unterseite. Die Markierung gehört auf den Balken. Die Prüfbank steht auf der Versorgungsebene.«" CR>)
+              (T <TELL "Salma schaut an der Führungsschiene hinauf. »Ich muss oben am Balken eine neue Markierung machen. Die Reservekreide hilft mir hier unten wenig.«" CR>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>> <RTRUE>)>>
-
 <OBJECT MD-EDDA (IN MD-BELL-BENCH) (DESC "Edda")
  (SYNONYM EDDA CARPENTER TISCHLER) (ADJECTIVE CLINIC)
  (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-EDDA-F) (ACTION MD-EDDA-F)>
 
 <ROUTINE MD-EDDA-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-EDDA " ist an der Glockenbank." CR>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
+        <COND (<IN? ,MD-EDDA ,MD-BELL-BENCH> <TELL "Edda prüft die Backen des Schraubstocks." CR>)
+              (T <TELL "Edda steht neben dem Probenvorhang." CR>)>)
        (.CONTEXT <RFALSE>)
        (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? EXAMINE>>
-        <TELL "Edda benutzt die Seite ihrer Hand, um eine Fläche zu prüfen, wie jemand, der gelernt hat, keine Splitter dorthin zu bringen, wo sie ein Werkzeug greifen." CR>)
+        <TELL "Edda prüft die Oberfläche mit der Handkante, damit sie an den Fingern keine Splitter bekommt." CR>)
        (<AND <EQUAL? ,PRSO ,MD-EDDA> <VERB? TELL HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <COND (<EQUAL? ,PRSI ,MD-PRACTICE-BELL ,MD-FELT-PAD>
-               <TELL "»Es ist nicht der Klang, den wir verlieren wollen«, sagt Edda. »Nur der Biss am Ende davon. Versuch ein Halbmond aus Filz innen in der Glocke.«" CR>)
+               <TELL "Edda drückt den Filz am Schraubstock zusammen. »In der Klinik sollen sie den Ton hören und danach noch einander verstehen.«" CR>)
               (<EQUAL? ,PRSI ,MD-REHEARSAL-CURTAIN>
-               <TELL "»Der Vorhang ist keine Tür. Er ist eine Absicherung dagegen, dass eine laute Stimme die einzige ist, die du hörst.«" CR>)
+               <TELL "»Der Vorhang schluckt das Echo. Sonst hört man nur noch die lauteste Stimme.«" CR>)
               (T
-               <TELL "Edda legt ihre Handfläche gegen die Wand. »Versuch die kleine Glocke, nicht eine Alarmglocke. Wir bringen der Klinik bei, wie man hinausgeht, nicht wie man flieht.«" CR>)>)
+               <TELL "Edda legt die Hand an die Wand. »Wir üben, wie alle aus der Klinik kommen. Beim letzten Alarm sind die Leute einfach am Podest vorbeigerannt.«" CR>)>)
        (<AND <EQUAL? ,PRSI ,MD-EDDA> <VERB? MD-SHOW GIVE>>
         <COND (<NOT <EQUAL? ,PRSO ,MD-PRACTICE-BELL>>
-               <TELL "Edda wischt ihre Hände ab und wartet, was du mit dem Gegenstand vorhast." CR>)
+               <TELL "Edda wischt sich die Hände ab und wartet auf eine Erklärung." CR>)
               (<VERB? GIVE>
-               <TELL "»Gib sie mir nicht. Ich habe eine Erwachsenenreichweite.« Edda zeigt nach unten. »Lass Mina entscheiden, was sie selbst läuten kann.«" CR>)
+               <TELL "»Ich erreiche die Glocke sowieso.« Edda zeigt nach unten. »Mina kann selbst prüfen, ob sie drankommt.«" CR>)
+              (<AND ,MD-PRACTICE-HEARD <IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>>
+               <TELL "Edda wartet, bis Minas Schuhe scharren. »Genau den Ton haben wir gebraucht.«" CR>)
               (<IN? ,MD-FELT-PAD ,MD-PRACTICE-BELL>
-               <TELL "Edda fährt mit einem Finger knapp neben dem Halbmond entlang, ohne ihn zu berühren. »Versuch jetzt ein Läuten hier. Hörst du danach noch etwas?«" CR>)
-              (T <TELL "Edda lehnt sich gerade weit genug vor, um den blanken Rand zu sehen. »Diese Kante wird schreien. Steck den Filzstreifen zuerst rein.«" CR>)>)>>
-
+               <TELL "Edda fährt mit dem Finger knapp über dem Filz entlang. »Der Klöppel hat noch Platz. Wie das wohl am Vorhang klingt?«" CR>)
+              (T <TELL "Edda beugt sich zum blanken Rand. »Genau da hat sie das letzte Mal so geschrillt.«" CR>)>)>>
 <OBJECT MD-MINA (IN MD-COMMON-LANDING) (DESC "Mina")
  (SYNONYM MINA GIRL MAEDCHEN) (ADJECTIVE PATIENT)
  (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-MINA-F) (ACTION MD-MINA-F)>
@@ -246,40 +267,41 @@
  (FLAGS ACTORBIT ARTICLEBIT) (DESCFCN MD-NABIL-F) (ACTION MD-NABIL-F)>
 
 <ROUTINE MD-NABIL-F ("OPT" (CONTEXT <>))
- <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-NABIL " beobachtet den Signalarm." CR>)
+ <COND (<EQUAL? .CONTEXT ,M-OBJDESC> <TELL D ,MD-NABIL " beobachtet den Signalausleger." CR>)
        (.CONTEXT <RFALSE>)
        (<AND <EQUAL? ,PRSO ,MD-NABIL> <VERB? EXAMINE>>
-        <TELL "Am Knie von Nabils Hose ist ein Fleck trockenen Staubs. Wo immer die Flut gereicht hat, hat er einen Platz gefunden, um zu knien und ihr in die Augen zu sehen." CR>)
+        <TELL "An einem Knie von Nabils Hose klebt trockener Staub. Wo immer das Hochwasser hinreicht, hat er noch eine Stelle gefunden, an der er auf Augenhöhe damit war." CR>)
        (<AND <EQUAL? ,PRSO ,MD-NABIL> <VERB? TELL HELLO>>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <COND (,MD-LOW-WALK-OPEN
-               <TELL "»Er bleibt offen«, sagt Nabil. »Ich habe die letzte Stufe selbst geprüft. Lass die Wimpel, wenn du kannst; vom Wasser aus sieht man kein Tor.«" CR>)
+               <TELL "»Das Tor bleibt offen«, sagt Nabil. »Ich war selbst auf der untersten Stufe. Lass den Wimpel hängen, wenn du kannst. Vom Wasser aus sieht man das Tor kaum.«" CR>)
               (T
-               <TELL "Er zeigt auf den weißen Pfeilerkstein. »Ich sehe eine Wimpel am Signalarm von hier. Wenn ich sehe, dass jemand den Weg braucht, prüfe ich die Stufe und öffne ihn.«" CR>)>)
+               <TELL "Nabil lässt das Wasser nicht aus dem Blick. »Die niedrige Stufe ist für die Leute von der Fähre. Ein weißes Tuch über dem Pfeilerstein sehe ich von hier früher als einen Passagier.«" CR>)>)
        (<AND <EQUAL? ,PRSO ,MD-RIVER-PENNANT> <EQUAL? ,PRSI ,MD-NABIL>
              <VERB? MD-SHOW GIVE>>
         <COND (<VERB? GIVE>
-               <TELL "Er hält die Handflächen hoch. »Halte sie so hoch wie möglich. Der Arm am Pfeilerstein ist hoch genug.«" CR>)
+               <TELL "Er hebt die Hände. »So hoch wie möglich. Der Ausleger am Pfeilerstein reicht aus.«" CR>)
               (T
-               <TELL "Nabil findet den verblichenen blauen Faden, ohne das Tuch umzudrehen. »Deine Nachtwimpel der Fähre. Weiß für Stehplätze; blau für Sitzplätze. Sie wurde ausgebessert, seit ich derjenige war, dem erlaubt war, sie zu binden.«" CR>)>)>>
-
+               <TELL "Nabil findet den blauen Faden, ohne das Tuch umzudrehen. »Der Nachtwimpel eurer Fähre. Weiß für Stehplätze, blau für Sitzplätze. Den hat jemand geflickt, seit ich ihn zuletzt hissen durfte.«" CR>)>)>>
 <GLOBAL MD-BOY-TAPPED <>>
 <ROUTINE MD-BOY-FROM-BRIDGE-F ()
  <COND (<NOT <EQUAL? ,PRSO ,MD-YELLOW-BOY>> <RFALSE>)
+       (<VERB? RPG-RESCUE LOWER MOVE PULL> <PERFORM ,V?RPG-RESCUE ,TRAM> <RTRUE>)
        (<VERB? EXAMINE>
-        <COND (,RESCUED <TELL "Der Junge ist mit dem Team hinuntergegangen. Von hier oben siehst du nicht unter die Brücke." CR>)
-              (T <TELL "Ein nasser gelber Ärmel ist über das hohe Fenster der Straßenbahn gefaltet. Manchmal siehst du, wie sich die Hand bewegt." CR>)>)
+        <COND (,RESCUED <TELL "Der Junge ist mit den anderen in Sicherheit." CR>)
+              (<MD-STRAP-TAUT?> <TELL "Der Junge streckt die Hand nach dir aus. Unter ihm halten die Retter das Netz." CR>)
+              (T <TELL "Ein gelber Ärmel klemmt in der Tür. Der Junge kann erst heraus, wenn der Wagen stillsteht." CR>)>)
        (<AND <VERB? WAVE> <NOT ,RESCUED>>
-        <TELL "Ein gelber Ärmel hebt sich vom Fensterbrett. Der Junge beobachtet deine Hände." CR>)
+        <TELL "Ein gelber Ärmel hebt sich zum Gruß." CR>)
        (<AND <VERB? WAVE TELL HELLO YELL> ,RESCUED>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
-        <TELL "Er ist jetzt unter dem Brückendeck, außer Sicht. Neben dem Netz führt eine Treppe hinunter." CR>)
+        <TELL "Er ist schon unten am Ufer." CR>)
        (<VERB? TELL HELLO YELL>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
-        <TELL "Der Wind trägt eine sprechende Stimme hier oben weg. Die Chefin neben dem Netz hält eine Hand ans Ohr." CR>)>>
+        <TELL "»Kommst du uns holen?« Seine Stimme geht fast im Wind unter." CR>)>>
 
 <OBJECT MD-YELLOW-BOY (IN TRAM) (DESC "Junge im gelben Regenmantel")
- (SYNONYM BOY CHILD PASSENGER JUNGE KIND PASSAGIER) (ADJECTIVE YELLOW SMALL)
+ (SYNONYM BOY CHILD PASSENGER JUNGE KIND PASSAGIER JUNGEN JUNGS) (ADJECTIVE YELLOW SMALL)
  (FLAGS ACTORBIT) (DESCFCN MD-YELLOW-BOY-F) (ACTION MD-YELLOW-BOY-F)>
 <ROUTINE MD-YELLOW-BOY-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>

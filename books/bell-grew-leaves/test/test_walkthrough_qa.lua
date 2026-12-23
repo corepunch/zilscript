@@ -33,10 +33,10 @@ end
 do
   local env, game = new_game()
   play(game, {
-    { "hint", "The bell has been silent a long time" },
+    { "hint", "the dry roots" },
     { "hint", "Something in the reed store" },
     { "hint", "painted tile" },
-    { "hint", "EXAMINE TILE" },
+    { "hint", "what makes a wooden bell answer" },
     { "south", "stay up here" },
     { "strike bell", "would never hurt" },
     { "hit bell", "would never hurt" },

@@ -7,7 +7,7 @@ assert(runtime.load_modules(env, { "books.wondertown.wondertown" }, { silent = t
 local game = runtime.create_game(env, true)
 local opening = game:start()
 assert(opening:find("You are Pip", 1, true), "Opening introduces the player")
-assert(opening:find("before dawn", 1, true), "Opening explains the immediate goal")
+assert(opening:find("its brass key is gone", 1, true), "Opening explains the immediate goal")
 local _, openingWords = opening:gsub("%S+", "")
 assert(openingWords <= 170, "Count everything the child reads before the first choice: a short intro and one room")
 local failures = {}

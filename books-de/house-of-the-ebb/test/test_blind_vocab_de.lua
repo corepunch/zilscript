@@ -1,0 +1,26 @@
+local game = require("tests.story_walk").new("books-de.house-of-the-ebb.house-of-the-ebb", 97)
+game:play({
+	"nord",
+	"west",
+	{ "untersuche Tasse", expect = "K. R." },
+	{ "nimm Tasse", expect = "Du hebst die Tasse hoch und stellst sie" },
+	"ost",
+	"nordost",
+	"nimm Übungskarte",
+	"ost",
+	{ "untersuche sichtkasten", expect = "Zwei schmale Nuten" },
+	{ "untersuche Glasstück", expect = "Scharnier der Klappe" },
+	{ "steck dein Gesicht in die Haube", expect = "eine deiner eigenen Wimpern" },
+	{ "stecke übungskarte in sichtkasten", expect = "weiße Kante gleitet" },
+	"süd",
+	{ "schließe Leinwandschirm", expect = "schneidet das Licht" },
+	{ "zieh Leinwandschirm weg", expect = "Du ziehst die Leinwand zurück" },
+	"nord",
+	{ "steck dein Gesicht in die Haube", expect = "Ein heller Punkt" },
+	"westen", "südwesten", "norden", "oben",
+	{ "untersuche laterne", expect = "Ring aus violettem Glas" },
+	"osten", "osten",
+	{ "untersuche Zeugenreling", expect = "Die Kerbe wurde" },
+	{ "untersuche Zeugengeländer", expect = "Die Kerbe wurde" },
+})
+print("ok - natural mug, hood and screen vocabulary")

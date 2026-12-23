@@ -12,7 +12,9 @@
  <ASSERT "The compact route reaches the live sorting loft"
          <EQUAL? ,HERE ,MD-SORTING-LOFT>>
  <ASSERT-TEXT "Every hook has two slips" <CO-RESUME ,CO "examine coat hooks">>
- <CO-RESUME ,CO "take claim">
+ <ASSERT-TEXT "Water blurs the ink" <CO-RESUME ,CO "examine claim">>
+ <ASSERT "Examining the paper on the wet boards does not dry it" <NOT ,MD-CLAIM-DRY>>
+ <ASSERT-TEXT "peel a wet blue ticket" <CO-RESUME ,CO "take claim">>
  <ASSERT-TEXT "clip would tear the wet paper" <CO-RESUME ,CO "put claim on clips">>
  <ASSERT "A wet claim cannot be filed" <NOT ,MD-CLAIM-DRY>
          <IN? ,MD-COAT-CLAIM ,WINNER>>

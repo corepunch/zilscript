@@ -24,6 +24,6 @@
 <INSERT-FILE "zork-de.extra-verbs">
 <INSERT-FILE "zork-de.scenery">
 <INSERT-FILE "zork-de.book-banner">
-<GLOBAL SNAPSHOT-LAYOUT "house-of-the-ebb:night-return-1">
+<GLOBAL SNAPSHOT-LAYOUT "house-of-the-ebb:de-grammar-9">
 <INSERT-FILE "dungeon">
 <INSERT-FILE "actions">

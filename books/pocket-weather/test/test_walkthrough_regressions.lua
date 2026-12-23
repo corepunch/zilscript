@@ -36,7 +36,7 @@ check(walk.game:resume("examine forecast card"):find("blank weather card", 1, tr
 lacks(says("show weather card to postmaster mica", "write it on the card"), "WRITE CARD")
 
 walk:play({ "south", "search brass weatherbox", "take folded report" })
-lacks(says("examine folded report", "hold the report over the kettle"), "STEAM REPORT")
+lacks(says("examine folded report", "warm steam rises from the kitchen kettle"), "STEAM REPORT")
 walk:play({ "north", "west" })
 
 -- The kitchen puts the report's Steam action on screen without an inventory detour.
@@ -129,6 +129,17 @@ walk:play({ "west", "north" })
 lacks(says("tell nimbus cloud about promise", "choose a drizzle or a shower"), "let Mica approve it")
 says("shower nimbus cloud", "THE END -- A FORECAST YOU CAN KEEP")
 check(walk.finishes == 1 and not walk:running(), "the shower ending is terminal")
+
+
+local conversation = require("tests.story_walk").new("books.pocket-weather.pocket-weather")
+conversation:play({
+    { "ask Mica about the parade", expect = "setting out chairs" },
+    "west", "take spoon",
+    { "show spoon to Pip", expect = "clear the garden gutter" },
+    "west", "search apron", "take ribbon", "east", "east", "north", "north",
+    "tie ribbon to chime", "east",
+    { "ask Nimbus about the garden", expect = "before the seedlings are underwater" },
+})
 
 print("ok - pocket-weather walkthrough regressions: " .. checks .. " checks")
 

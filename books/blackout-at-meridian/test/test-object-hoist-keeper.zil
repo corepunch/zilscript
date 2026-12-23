@@ -16,7 +16,7 @@
  <ASSERT-TEXT "upper sill is level now" <CO-RESUME ,CO "wait">>
  <ASSERT "Pinned cargo stays in the real cup at the upper sill"
          ,MD-CAGE-HIGH <IN? ,MD-CHALK-TUBE ,MD-TOOL-CUP>>
- <ASSERT-TEXT "Taken" <CO-RESUME ,CO "take tube">>
+ <ASSERT-TEXT "flat, worn side" <CO-RESUME ,CO "take tube">>
  <ASSERT-TEXT "Fingers in" <CO-RESUME ,CO "pull travel handle">>
  <CO-RESUME ,CO "wait"> <CO-RESUME ,CO "wait">
  <ASSERT "The same cradle returns to its lower sill"

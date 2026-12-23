@@ -8,7 +8,7 @@
     
     ;"Observed during organic play: 'take oil can' returns
     ;  'You can't see any oil can here!' even though the oil can is right there.
-    ;Expected: 'Taken.' — the object is described as 'a tiny copper oil can'
+    ;The pickup identifies the oil can's narrow nozzle.
     ;and players naturally try 'oil can' as the noun phrase."
     ;"Root cause: OIL-CAN has (SYNONYM CAN OIL OILCAN OIL-CAN) and
     ;  (ADJECTIVE TINY COPPER OIL). The parser treats 'oil' as a noun

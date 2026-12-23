@@ -228,13 +228,14 @@ test-catalog-look:
 	@lua5.4 tests/test_catalog_look.lua $(BOOK_DIRS)
 
 test-book-walkthroughs: test-catalog-look
+	@lua5.4 tests/test_name_periods.lua
 	@lua5.4 tests/test_young_reader_commands.lua
 	@lua5.4 tests/test_take_indirect.lua
 	@lua5.4 tests/test_catalog_stress.lua
 	@lua5.4 tests/test_discovery_actions.lua
 	@lua5.4 tests/test_playtest_interactions.lua
 	@lua5.4 tests/test_completion_verbs.lua
-	@set -e; for test in books/*/test/test-walkthrough.zil; do \
+	@set -e; for test in books/*/test/test-walkthrough.zil books/*/test/test-conversation-topics.zil; do \
 		lua5.4 run-zil-test.lua "$${test%.zil}"; \
 	done
 	@set -e; for test in books/*/test/test_walkthrough_*.lua; do \
@@ -243,6 +244,9 @@ test-book-walkthroughs: test-catalog-look
 
 test-german-walkthroughs:
 	@lua5.4 tests/test_parser_german.lua
+	@set -e; for test in books-de/*/test/test-*.zil; do \
+		lua5.4 run-zil-test.lua "$${test%.zil}"; \
+	done
 	@set -e; for test in books-de/*/test/test_*.lua; do \
 		lua5.4 "$$test"; \
 	done

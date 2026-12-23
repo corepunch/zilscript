@@ -1,3 +1,19 @@
+;"Showing a possession brings it into the conversation. Only GIVE offers it."
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
+<SYNTAX SHOW OBJECT (HAVE) TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<SYNTAX SHOW OBJECT (HAVE) ZU OBJECT (FIND ACTORBIT) (IN-ROOM) = V-SHOW>
+<ROUTINE V-SHOW ()
+ <COND (<AND <EQUAL? ,PRSI ,BT-IVO> <EQUAL? ,PRSO ,LEAF>>
+        <COND (,WIDE-LOAN <TELL "Ivo zeigt auf den Platz neben deinem Namen. „Und wer darf da noch hin?“" CR>)
+              (T <TELL "Ivo sieht sich das kleine Kästchen an. „Da passt ja nur dein Name rein. Und wo soll meiner hin?“" CR>)>)
+       (<AND <EQUAL? ,PRSI ,BT-EDDA> <EQUAL? ,PRSO ,LEAF ,BT-RED-BOOT>>
+        <PERFORM ,V?TELL ,PRSI ,PRSO>)
+       (<FSET? ,PRSI ,ACTORBIT> <TELL "Das weckt kein besonderes Interesse." CR>)
+       (T <TELL "Wem möchtest du das zeigen?" CR>)>
+ <RTRUE>>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT (HAVE) = V-SHOW-TO>
+<ROUTINE V-SHOW-TO () <PERFORM ,V?SHOW ,PRSI ,PRSO> <RTRUE>>
+
 <SYNTAX WINKE OBJECT = V-WAVE>
 <SYNTAX WINKE ZU OBJECT = V-WAVE>
 <SYNONYM WINKE WINK WINKEN>
@@ -5,14 +21,25 @@
 <SYNTAX UNFOLD OUT OBJECT = V-UNFOLD>
 <SYNONYM UNFOLD SPREAD FLATTEN ENTFALTE ENTFALTEN>
 <SYNTAX FOLD OBJECT = V-FOLD>
+<SYNTAX FOLD ON OBJECT = V-UNFOLD>
+<SYNTAX FOLD AUSEINANDER OBJECT = V-UNFOLD>
+<SYNTAX READ VOR OBJECT (FIND READBIT) (HELD CARRIED ON-GROUND IN-ROOM) = V-READ>
 <SYNONYM FOLD FALTE>
 <SYNTAX UNCLIP OBJECT = V-UNCLIP>
 <SYNTAX CLIP OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
 <SYNTAX CLIP OBJECT (HELD HAVE) TO OBJECT = V-PUT PRE-PUT>
+<SYNTAX BENUTZE OBJECT WITH OBJECT = V-BT-USE>
+<SYNONYM BENUTZE BENUTZ VERWENDE>
+<ROUTINE V-BT-USE ()
+ <COND (<AND <EQUAL? ,PRSO ,LEAF> <EQUAL? ,PRSI ,BOARD>>
+        <PERFORM ,V?UNFOLD ,LEAF>)
+       (<AND <EQUAL? ,PRSO ,LEAF> <EQUAL? ,PRSI ,FRAME>>
+        <PERFORM ,V?PUT ,LEAF ,FRAME>)
+       (T <TELL "Wie sollen die beiden zusammenpassen?" CR>)>>
 <SYNTAX OFFER OBJECT TO OBJECT = V-BT-GIVE-TAG>
 <SYNTAX ATTACK OBJECT = V-ATTACK>
 <SYNTAX HINT = V-BOOK-HINT>
-<SYNONYM HINT HINTS HELP HILFE TIPP>
+<SYNONYM HINT HINTS HELP HILFE TIPP HINWEIS>
 <ROUTINE V-UNFOLD ()
  <COND (<NOT <EQUAL? ,PRSO ,LEAF>> <TELL "Das lässt sich nicht entfalten." CR>)
        (,WIDE-LOAN <TELL "Das Blatt ist schon so weit ausgebreitet wie deine Arme." CR>)
@@ -30,7 +57,7 @@
         <PERFORM ,V?TAKE ,LEAF> <RTRUE>)
        (T <TELL "Dort ist nichts eingeklemmt, was du herausnehmen könntest." CR>)>>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
            <COND (<L? ,HINT-LEVEL 4>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
@@ -40,7 +67,7 @@
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
           (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-BOOK-HINT ()
@@ -50,65 +77,70 @@
         <SHOW-HINT 1
            "In der Ausleihhalle liegt etwas für den Markt bereit."
            "Der Ausleihschrank hat ein kleines Türchen."
-           "Öffne den Schrank. Darin liegt das Blatt für morgen."
-           "ÖFFNE SCHRANK.">)
+           "Die kleine Tür hat einen Griff, aber kein Schlüsselloch."
+           "Das goldene Licht fällt durch die Fuge am Türchen des Ausleihschranks.">)
        (<IN? ,LEAF ,CASE>
         <SHOW-HINT 2
-           "Das Blatt liegt schon bereit."
-           "Im offenen Schrank kannst du es sehen."
-           "Nimm das Morgenblatt mit in die Bibliothek."
-           "NIMM MORGENBLATT.">)
+           "Das Morgenblatt liegt noch im offenen Ausleihschrank in der Ausleihhalle."
+           "Auf dem Regalbrett im offenen Schrank kannst du es sehen und herausnehmen."
+           "Das Papier sieht gefaltet aus."
+           "Das Morgenblatt ist das einzige, was im Schrank liegt. Es hat dieselbe Farbe wie das goldene Licht.">)
        (<IN? ,LEAF ,FRAME>
         <SHOW-HINT 8
            "Das Blatt ist für den ganzen Markt aufgespannt."
            "Die Leseterrasse zeigt zum Marktplatz."
-           "Lies das Blatt vom Leserahmen aus vor."
-           "LIES RAHMEN.">)
+           "Der Rahmen hält das Blatt genau auf Augenhöhe für jemanden, der vor Publikum steht."
+           "Vom eingespannten Blatt aus trägt deine Stimme bis auf den Markt.">)
        (<AND <NOT ,WIDE-LOAN> <NOT ,RECEIPT-READ>>
         <SHOW-HINT 3
            "Das Morgenblatt ist alt und steif."
            "Beim trockenen Becken findest du einen Hinweis darauf, was mit dem Blatt passiert ist."
-           "Lies den Leihschein, um herauszufinden, was schiefging."
-           "LIES LEIHSCHEIN im Becken.">)
+           "Auf dem Leihschein steht, wem das Tageslicht zuletzt gehörte."
+           "Auf dem Leihschein am Becken steht, wem ein einzeln ausgeliehener Tag gehört.">)
        (<NOT <HELD? ,LEAF>>
         <SHOW-HINT 4
            "Du hast das Blatt irgendwo abgelegt."
            "Geh den Weg zurück, den du durch die Bibliothek gegangen bist."
-           "Such das Morgenblatt und nimm es wieder mit."
-           "NIMM MORGENBLATT.">)
+           "Sein Licht ist heller als das der umliegenden Dinge."
+           "Ohne das Blatt in der Hand gibt es in der Bibliothek keinen anderen Vorrat an Morgenlicht.">)
        (<AND <NOT ,WIDE-LOAN> <NOT ,BOARD-READ>>
         <SHOW-HINT 5
            "Die Falten wollen sich nicht öffnen lassen."
            "Im Faltzimmer gibt es eine Unterlage für Papier."
-           "Lies, was auf dem Faltbrett steht."
-           "LIES FALTBRETT im Faltzimmer.">)
+           "Am Rand des Faltbretts verlaufen winzige Buchstaben."
+           "Im Holz des Faltbretts steht, wie die alten Falten nachgeben.">)
        (<NOT ,WIDE-LOAN>
         <SHOW-HINT 6
            "Das Papier braucht eine feste, ebene Fläche."
            "Dafür ist das Faltbrett gedacht."
-           "Lege das Morgenblatt darauf, um die Falten zu öffnen."
-           "LEGE MORGENBLATT AUF FALTBRETT.">)
+           "Das Brett ist breiter als das gefaltete Blatt. Die Ecken hätten Platz, sich auszubreiten."
+           "Auf dem Brett wäre Platz für alle vier Ecken des Blatts zugleich.">)
        (T
         <SHOW-HINT 7
            "Das Blatt ist schon weit aufgefaltet."
            "Die Leseterrasse liegt über dem Markt."
-           "Trage das breite Blatt zur Terrasse und spann es dort in den Leserahmen."
-           "STECKE MORGENBLATT IN RAHMEN auf der Leseterrasse.">)>>
+           "Am Leserahmen auf der Terrasse sitzt links und rechts je eine Klammer."
+           "Die beiden Klammern am Rahmen sind so weit auseinander wie die Ränder des entfalteten Blatts.">)>>
 
 <ROUTINE GO ()
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T>
  <SETG HERE ,LENDING> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "„Bis morgen“, sagte die Bäckerin, als sie heute früh den ersten Stuhl auf den Markt stellte. Du hast versprochen, das Morgen aus der Bibliothek zu holen, für alle. Damals war der Ofen noch warm und das Versprechen leicht. Jetzt rufst du nach der Bibliothekarin. Nicht einmal ein Echo antwortet." CR CR>
+ <TELL "Du hast der Bäckerin versprochen, das Morgenblatt aus der Bibliothek zu holen. Der ganze Markt soll sich den Tag teilen. Auf deinen Ruf antwortet niemand." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
+
+<ROUTINE BT-STEP-FROM-HALL ()
+ <COND (<VERB? EXAMINE LOOK-INSIDE SEARCH>
+        <TELL "Im Westen siehst du einen kleinen Hocker auf der Schreiberstufe." CR>)
+       (<VERB? WALK-TO THROUGH> <DO-WALK ,P?WEST>)>>
 
 <ROUTINE LENDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
         <TELL "Der Ausleihschrank steht vor dem großen Fenster. ">
         <COND (,ON-LOAN <TELL "Nur das Sonnenlicht von heute fällt noch auf die Dielen.">)
-              (T <TELL "Neben dem heutigen Sonnenlicht liegt ein schmaler goldener Streifen. Das muss das Licht von morgen sein.">)>
+              (T <TELL "Neben dem heutigen Sonnenlicht liegt ein schmaler goldener Streifen. Das goldene Licht fällt durch die Fuge im Schranktürchen.">)>
         <TELL " Im Osten führt ein Bogen ins Faltzimmer, im Norden liegt das Becken und im Westen die Schreiberstufe." CR>)>>
 <ROUTINE FOLDING-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
@@ -127,6 +159,12 @@
               (T <TELL " Unten auf dem Markt werden die Schatten länger.">)>
         <TELL " Im Süden geht es die Treppe hinunter ins Faltzimmer. Das Becken liegt im Westen und die Mondkehre im Osten." CR>)>>
 
+<ROUTINE BT-CASE-HANDLE-F ()
+ <COND (<VERB? EXAMINE> <TELL "Der kleine Holzgriff sitzt außen am Schranktürchen. Ein Schlüsselloch gibt es nicht." CR>)
+       (<VERB? MOVE OPEN> <PERFORM ,V?OPEN ,CASE> <RTRUE>)
+       (<VERB? PUSH CLOSE> <PERFORM ,V?CLOSE ,CASE> <RTRUE>)
+       (<VERB? TAKE> <TELL "Der Griff ist fest am Türchen verschraubt." CR>)>>
+
 <ROUTINE CASE-F ()
  <COND
        (<VERB? CLOSE>
@@ -137,8 +175,9 @@
         <TELL "Unter deinem Finger fühlt sich das Holz halbmondförmig glatt an. Viele Daumen haben hier geruht, ehe jemand die Tür aufzog." CR>)
        (<AND <VERB? OPEN SEARCH LOOK-INSIDE> <NOT <FSET? ,CASE ,OPENBIT>>>
         <FSET ,CASE ,OPENBIT>
-        <COND (<IN? ,LEAF ,CASE> <TELL "Du öffnest das Türchen. Auf dem Regalbrett liegt ein einzelnes Morgenblatt." CR>)
+        <COND (<IN? ,LEAF ,CASE> <TELL "Du öffnest das Türchen. Auf dem Regalbrett liegt ein einzelnes Morgenblatt, das du herausnehmen kannst." CR>)
               (T <TELL "Du öffnest den leeren Schrank." CR>)>)
+       (<VERB? OPEN> <TELL "Das Türchen ist schon offen." CR>)
        (<VERB? EXAMINE SEARCH>
         <COND (<FSET? ,CASE ,OPENBIT>
                <COND (<IN? ,LEAF ,CASE> <TELL "Im offenen Schrank liegt ein Morgenblatt. Es wäre Platz für viele Blätter, aber diesmal ist es nur eins." CR>)
@@ -170,7 +209,7 @@
 <ROUTINE STRIPES-F ()
  <COND (<VERB? EXAMINE>
         <COND (,ON-LOAN <TELL "Das gewöhnliche gelbe Sonnenlicht von heute liegt auf dem Boden. Daneben, wo der schmale goldene Streifen lag, sehen die Dielen grau und kalt aus." CR>)
-              (T <TELL "Ein breiter gelber Streifen ist das Sonnenlicht von heute. Aus demselben Fenster fällt gleich daneben ein schmaler Streifen aus dunklerem Gold. Da ist morgen ein bisschen zu früh aufgegangen." CR>)>)
+              (T <TELL "Das Fenster wirft das breite gelbe Sonnenlicht von heute auf die Dielen. Der schmale Streifen daneben ist dunkler und kommt aus dem Schrank. Das muss das Licht von morgen sein." CR>)>)
        (<VERB? RUB>
         <COND (,ON-LOAN <TELL "Du legst die Hand dorthin, wo der zweite Lichtstreifen war. Der Boden ist kalt wie ein Stuhl, auf dem noch niemand saß." CR>)
               (T <TELL "Du hältst die Hand in den goldenen Streifen. Er wärmt mehr als das heutige Licht, wie ein Versprechen, das jemand wirklich halten will." CR>)>)
@@ -187,13 +226,13 @@
        (<VERB? EXAMINE READ>
         <COND (<NOT ,BOARD-READ> <SCORE-UPD 3>)>
         <SETG BOARD-READ T>
-        <TELL "Die Kanten glänzen von all den Ellbogen, die hier gelegen haben. Im Holz steht: LEGE EIN BLATT MIT DER GOLDSEITE NACH OBEN AUF DAS BRETT. WENN DU DEINEN TAG TEILEN WILLST, ÖFFNE DIE ALTEN FALTEN. Verboten hat es niemand.">
+        <TELL "Die Kanten glänzen von all den Ellbogen, die hier gelegen haben. Ein goldenes Blatt ist ins Holz geschnitzt. Darunter steht NUR DAS GEWICHT EINES GANZEN TAGES ÖFFNET DIE ALTEN FALTEN. Verboten hat es niemand.">
         <COND (<HELD? ,LEAF> <TELL " Du hältst das Morgenblatt in der Hand.">)>
         <CRLF>)
        (<AND <VERB? PUT PUT-ON> <EQUAL? ,PRSI ,BOARD> <EQUAL? ,PRSO ,LEAF>>
         <COND (,WIDE-LOAN <TELL "Du hast schon alle Falten geöffnet." CR>)
               (T <COND (<NOT ,BT-WIDE-SCORED> <SETG BT-WIDE-SCORED T> <SCORE-UPD 5>)> <SETG WIDE-LOAN T>
-                 <TELL "Du legst das Morgenblatt mit der goldenen Seite nach oben aufs Brett und streichst die alten Falten mit der Hand glatt. Eine nach der anderen gibt nach, bis das kleine Quadrat so weit offen ist wie deine ausgebreiteten Arme. Dein Name steht noch in seiner Ecke, mit viel Platz daneben. Vorsichtig hebst du das Blatt wieder an." CR>)>)
+                 <TELL "Du legst das Morgenblatt mit der goldenen Seite nach oben aufs Brett und streichst die alten Falten mit der Hand glatt. Eine nach der anderen gibt nach, bis das kleine Quadrat so weit offen ist wie deine ausgebreiteten Arme. Dein Name steht noch in seiner Ecke, mit viel Platz daneben. Vorsichtig hebst du das Blatt wieder an. Durch das Treppenfenster nach Norden siehst du die Brüstung der Leseterrasse über dem Markt." CR>)>)
        (<VERB? RUB>
         <TELL "Die Kanten sind von tausend Händen glatt gerieben. Die Mitte fühlt sich noch rau und neu an. Gefaltet hat man hier schon viele Dinge. Auseinandergefaltet wohl nur wenige." CR>)
        (<VERB? KNOCK>
@@ -208,7 +247,7 @@
  <COND (<VERB? EXAMINE READ>
         <COND (<NOT ,RECEIPT-READ> <SCORE-UPD 3>)>
         <SETG RECEIPT-READ T>
-        <TELL "In sorgfältigen Buchstaben steht auf dem Leihschein: EINZELN GELIEHENE SONNE SCHEINT NICHT FÜRS DORF. FÜR ALLE: DAS BLATT AUFFALTEN, IN DEN RAHMEN SPANNEN UND VON DORT VORLESEN. Darunter steht in krakeliger Schrift: Ich war zuerst da." CR>)
+        <TELL "In sorgfältigen Buchstaben steht auf dem Leihschein: EINZELN GELIEHENE SONNE SCHEINT NICHT FÜRS DORF. DER TAG GEHÖRT ALLEN, DIE SEINE GESCHICHTE VON DER TERRASSE HÖREN. Darunter steht in krakeliger Schrift: Ich war zuerst da." CR>)
        (<VERB? TAKE MOVE>
         <TELL "Er sitzt fest. So lange klebt der Leihschein schon am Stein, dass er fast zur Wand gehört." CR>)
        (<VERB? RUB>
@@ -383,7 +422,7 @@ in the frame when she looks up, not what the player was carrying earlier."
        (<AND <VERB? TAKE> <IN? ,LEAF ,CASE>>
         <COND (<FSET? ,CASE ,OPENBIT>
                <MOVE ,LEAF ,WINNER> <COND (<NOT ,BT-LOAN-SCORED> <SETG BT-LOAN-SCORED T> <SCORE-UPD 6>)> <SETG ON-LOAN T>
-               <TELL "Du hebst das Morgenblatt heraus. Im kleinen Kästchen erscheint dein Name in Gold. Im selben Augenblick erlischt der schmale Streifen Sonnenlicht so sanft, dass du glaubst, du hättest geblinzelt. Morgen ist jetzt ausgeliehen. Der Tag gehört dir allein." CR>)>)
+               <TELL "Du hebst das Morgenblatt heraus. Im kleinen Kästchen erscheint dein Name in Gold. Im selben Augenblick erlischt der schmale Streifen Sonnenlicht so sanft, dass du glaubst, du hättest geblinzelt. Morgen ist jetzt ausgeliehen. Der Tag gehört dir allein. Im Kästchen ist nur Platz für diesen einen Namen, doch unter deinem Daumen spürst du die übrigen Falten." CR>)>)
        (<VERB? EXAMINE>
         <COND (,WIDE-LOAN <TELL "Das goldene Blatt ist so breit wie deine ausgebreiteten Arme. In einer Ecke steht dein Name. Der Rest des Blatts ist leer und wartet." CR>)
               (T <TELL "Goldenes Papier, wieder und wieder zu einem kleinen Quadrat gefaltet. Vorne ist ein einziges Feld, gerade groß genug für einen Namen." CR>)>)
@@ -562,7 +601,7 @@ in the frame when she looks up, not what the player was carrying earlier."
         <COND (<IN? ,BT-WAITING-CUSHION ,HERE>
                <TELL "Aus Stücken verschiedener Mäntel wurde ein Sitzkissen zusammengenäht.">)
               (T <TELL "Ein sauberes Quadrat im Holz verrät, wo das Sitzkissen lag.">)>
-        <TELL " Im Osten liegt das trockene Becken. Im Süden arbeitet eine Schusterin." CR>
+        <TELL " Im Osten liegt das trockene Becken. Im Süden arbeitet eine Schuhmacherin." CR>
         <RTRUE>)>>
 
 <ROUTINE BT-WAITING-CUSHION-F ()
@@ -915,7 +954,7 @@ in the frame when she looks up, not what the player was carrying earlier."
         <TELL "Edda fährt mit dem Daumen über die Stiche. „Sieh mal. Es ist sogar noch ein bisschen Nachmittag übrig.“" CR>)
        (<VERB? EXAMINE TELL>
         <COND (<AND <VERB? TELL> <EQUAL? ,PRSI ,LEAF>>
-               <TELL "„Wenn ich deinen ganzen Nachmittag nehme, kann jemand anderes seinen nicht beenden“, sagt Edda. Sie schiebt einen nassen Lockensträhnen von der Stiefelabsatz. „Kannst du stattdessen eine Hand halten?“" CR>)
+               <TELL "„Wenn ich deinen ganzen Nachmittag nehme, kann jemand anderes seinen nicht beenden“, sagt Edda. Sie streicht eine nasse Locke aus dem Gesicht. „Hast du eine Hand frei? Die Bank wackelt beim Nähen.“" CR>)
               (T <TELL "„Ich habe meinen Namen für mehr Nachmittag eingetragen“, sagt Edda. Sie klemmt die rote Sohle mit dem Daumen fest. „Dazu braucht man beim Nähen zwei Hände und noch eine dritte, damit die Bank ruhig bleibt. Wenn du Zeit hast, am kurzen Ende zu sitzen, würde das reichen.“" CR>)>
         <SETG P-CONT <>> <SETG QUOTE-FLAG <>>
         <RTRUE>)
@@ -935,4 +974,5 @@ in the frame when she looks up, not what the player was carrying earlier."
 ;"Das kurze Bein und das Kissen bestimmen diese Handlung. KLEMME ist
   eine weitere natürliche Schreibweise für das Schieben von etwas unter ein Objekt."
 <SYNTAX WEDGE OBJECT (HELD CARRIED HAVE) UNDER OBJECT = V-PUT-UNDER>
+<SYNTAX WEDGE OBJECT (HELD HAVE) IN OBJECT = V-PUT PRE-PUT>
 <SYNONYM WEDGE KEILE KLEMME>

@@ -15,10 +15,14 @@
  (GLOBAL FOG HOLLOW) (ACTION LANDING-F)>
 
 
-<OBJECT BELL (IN COURT) (DESC "root bell") (SYNONYM BELL ROOT ROOTS SOCKET WOOD RIM HOLE BEAM LEAF LEAVES)
+<OBJECT BELL (IN COURT) (DESC "root bell") (SYNONYM BELL ROOT ROOTS SOCKET WOOD RIM HOLE BEAM LEAF)
  (ADJECTIVE ROOT THIN OLD HOLLOW)
  (FLAGS NDESCBIT CONTBIT SEARCHBIT OPENBIT SURFACEBIT) (CAPACITY 20)
  (INTERACTIONS "ring,listen,rub,smell,knock") (ACTION BELL-F)>
+
+<OBJECT BL-COURT-LEAVES (IN COURT) (DESC "pale roof leaves")
+ (SYNONYM LEAVES) (ADJECTIVE PALE ROOF)
+ (FLAGS NDESCBIT PLURALBIT) (ACTION BL-COURT-LEAVES-F)>
 
 <OBJECT WICK (IN STORE) (DESC "reed wick") (SYNONYM WICK WICKS REED)
  (ADJECTIVE REED DRY WET DAMP)
@@ -84,7 +88,8 @@
 
 <ROOM BL-ASH-BAKEHOUSE (IN ROOMS) (DESC "Ash Bakehouse") (FLAGS RLANDBIT ONBIT)
  (LDESC "Warm ash smells sweeter than bread. An iron peel rests across the oven. The kneading room is west, and the worn stair leads east back to Bell Court.")
- (WEST TO BL-KNEADING-ROOM) (EAST TO COURT)>
+ (WEST TO BL-KNEADING-ROOM) (EAST TO COURT)
+ (PSEUDO "OVEN" BL-OVEN-F)>
 
 ; === ROOF GARDENS ===
 
@@ -205,11 +210,12 @@
  (INTERACTIONS "PUT:BL-TAP-BLOCK") (ACTION BL-FELT-TONGUE-F)>
 
 <ROOM BL-KNOCKING-ARCH (IN ROOMS) (DESC "Knocking Arch") (FLAGS RLANDBIT ONBIT)
- (LDESC "A tapping block sits in the curve of this child-sized arch. The reed store is north, and the dry cubby is south.")
+ (GLOBAL HOLLOW)
+ (LDESC "A tapping block sits in the curve of this child-sized arch. Three little holes face the village across the hollow. The reed store is north, and the dry cubby is south.")
  (NORTH TO STORE) (SOUTH TO BL-DRY-CUBBY)>
 
 <OBJECT BL-TAP-BLOCK (IN BL-KNOCKING-ARCH) (DESC "tapping block")
- (SYNONYM BLOCK SOCKET WOOD) (ADJECTIVE TAPPING TAP PEARWOOD)
+ (SYNONYM BLOCK SOCKET WOOD) (ADJECTIVE TAPPING PEARWOOD)
  (FLAGS NDESCBIT CONTBIT OPENBIT) (CAPACITY 6) (ACTION BL-TAP-BLOCK-F)>
 
 ;"The corner where bread cools slowly."

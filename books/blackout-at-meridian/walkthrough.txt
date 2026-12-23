@@ -1,12 +1,12 @@
 Blackout at Meridian
 ====================
 
-27 playable rooms; 68 objects exercised through the parser (28 with two or more verbs).
+27 playable rooms.
 
 SPOILERS: a solved route and separate room samples follow.
 
 
-Play: lua5.4 main.lua --text books.blackout-at-meridian.blackout-at-meridian
+Play: lua main.lua --text books.blackout-at-meridian.blackout-at-meridian
 
 A COMPLETE ROUTE (60 commands)
 --------------------------------
@@ -20,28 +20,33 @@ Your radio crackles. "The city's dark. Get those passengers out."
 
 Meridian Bridge
 Rain lashes the bridge. The wreck cuts off the relay station to the east.
-The rescue crew holds a net below.
-A tram full of passengers swings over the river.
-An orange rescue strap lies beside the rail.
+The rescue crew braces below.
+A tram full of passengers swings clear of their net.
+"We need it steady!" the chief shouts.
+An orange rescue strap lies beside a sturdy railing.
 
 > take rescue strap
-Taken.
+You pick up the orange strap. A steel hook swings from each end. Either would fit
+around the bridge railing.
 
 > tie strap to rails
-You hook one end to the tram's grab rail and loop the other around one of the rails.
-The carriage stops swinging. Below you, the chief slides the net under the children
-and gives you a thumbs-up.
+You clip one hook to the tram and the other to the bridge railing. The strap snaps
+taut. The carriage stops swinging.
+The crew slides the net under the door. A boy in a yellow raincoat reaches for your
+hand.
+"We're ready!" the chief calls. "One at a time!"
 
 > rescue passengers
-You steady the tram and pass the passengers down, one by one, to the rescue crew's
-net. The last of them, a boy in a yellow raincoat, holds your hand until both his
-boots are on the ground. Then he taps your glove twice.
+You pass the passengers down, one by one, to the rescue crew's net. The boy in the
+yellow raincoat holds your hand until both his boots are on the ground. Then he taps
+your glove twice.
 The way east to the relay station is open.
 
 > east
-A relay console lights the concrete hall. An inspection lamp and an emergency kit
-flank the bridge door west. A gate blocks the stairs up.
-A guard drone hovers by the console.
+A relay console lights the concrete hall. A hinged inspection lamp and an emergency
+kit flank the bridge door west. The inspection cradle is south. A gate blocks the
+stairs up.
+A guard drone blocks the lever. Its eye follows the light.
 
 > examine console
 A ready lamp burns above a single manual bypass lever. The district indicators are
@@ -55,70 +60,79 @@ red eye follows it, then stays there, searching the wall. The lever is free.
 > pull lever
 You reach the lever while the drone searches the wall. As the bypass takes the load,
 it folds its rotors and sits down without a shot.
-The console wakes. The guardian's last order was to hold the relay until the streets
-were clear. Two district lines still show red on the board.
+The console wakes. Two district lines still show red on the board. A call breaks
+through from the ferry landing, west across the bridge.
+"Our deckhand's still aboard! We can't send a crew without her."
 
 > west
-Rain lashes the bridge. The relay station lies east.
+Rain lashes the bridge. The relay station lies east. Steps lead down to the porch. The
+ferry landing is west.
 The rescue crew is below the bridge.
 The empty tram still hangs over the river.
 
 > west
-The ferry line rises and falls at your feet. A deckhand is stranded aboard. The signal
-cabin is west.
+A deckhand waits aboard the ferry, below the sunken platform. The bridge is east, the
+signal cabin west. Steps south descend to the tide arcade under the landing.
 
 > south
-A chain ticks against a mooring bollard. Drowned Reading Room is north.
+A chain ticks against a mooring bollard below the landing. The steps lead back up, the
+old reading room lies north, and the turn arch opens south.
 
 > north
-A tide slate hangs in the old ferry library. The arcade opens south.
+A tide slate hangs above the drowned library shelves. A metal walkway east leads to
+the ferry pumps. The tide arcade is south.
 There is a ferry pennant here.
 
 > read tide slate
-The last entry is for a rising flood: Lift the red foot bolt to drain the pump bay and
-raise the ferry platform.
+The rising-water diagram shows the red bolt drawn up and the pump gate open. With the
+bay drained, the ferry platform rides high on its guides.
 
 > east
-The last span springs underfoot. A red foot bolt and A wicker basket are here.
+The red foot bolt pins the pump gate above backed-up water. A wicker basket hangs
+above the spray. The reading room is west and the quay shelter east.
 There is a ferry hook here.
 
 > pull red foot bolt
-The red foot bolt rises and holds. The pump bay drains; the ferry platform lifts level
-with the landing.
+The red foot bolt catches in its upper notch. The pump bay drains and the ferry
+platform lifts level with the landing, up from the tide arcade.
 
 > take ferry hook
-Taken.
+You lift the long ferry hook. Its curve is narrow enough to slip through a mooring
+eye, and the handle has a notch to brace against the landing.
 
 > west
-A tide slate hangs in the old ferry library. The arcade opens south.
+A tide slate hangs above the drowned library shelves. A metal walkway east leads to
+the ferry pumps. The tide arcade is south.
 There is a ferry pennant here.
 
 > south
-A chain ticks against a mooring bollard. Drowned Reading Room is north.
+A chain ticks against a mooring bollard below the landing. The steps lead back up, the
+old reading room lies north, and the turn arch opens south.
 
 > up
-The ferry line rises and falls at your feet. A deckhand is stranded aboard. The signal
-cabin is west.
+The platform is level, but the ferry drifts away on its loose line. The bridge is
+east, the signal cabin west. Steps south descend to the tide arcade under the landing.
 
 > put ferry hook in ferry line
-You catch the loose eye with the hook. The boat comes alongside. Now you can RESCUE
-THE DECKHAND.
+You catch the loose eye with the hook. The ferry draws alongside. The deckhand reaches
+for your arm.
 
 > rescue deckhand
-You bring the deckhand over the last strip of moving water. 'Inez,' she says as she
-climbs. 'My crew can get one district moving. Signal from the cabin. I'll check in at
-the quay shelter first.'
+You brace your boots as the deckhand steps off the ferry. 'Inez,' she says, wringing
+one mitt. 'My crew can get one district moving. The signal cabin is west. I'll wait in
+the quay shelter just south of it.'
 
 > west
-The cabin faces two dark districts. The clinic lever and market lever stand side by
-side. The ferry landing is east and the quay shelter south.
+The clinic and market levers share a single signal wire. The ferry landing is east and
+the quay shelter south.
 
 > pull clinic lever
-Inez answers from the quay. Her crew is heading to the clinic. When you get there, use
-the bay intercom to coordinate the ramp lift.
+Inez answers from the quay: 'Clinic. We'll take the ramp.' 'I'll leave the district
+notes in the manifest, in the shelter south of here.'
 
 > south
-Rain ticks on the shelter roof above the quay manifest. The signal cabin is north.
+Inez's signature is fresh on the quay manifest. The signal cabin is north, Triage
+Junction east, the sorting loft west, and the turn arch south.
 Inez is wringing the river out of one mitt, waiting for a call from the cabin.
 
 The last pair of boots leaves the quay. Inez walks at the head, calling the junction.
@@ -126,154 +140,165 @@ The last pair of boots leaves the quay. Inez walks at the head, calling the junc
 > read quay manifest
 Inez has signed in. Her notes say Mara is holding the clinic together and Tomas is
 managing the market. The clinic has its patients on the ward trolley. The market needs
-something to bridge the last gap under the high stalls.
+something to bridge the last gap under the high stalls. Both entries are marked for
+Triage Junction, east of the shelter.
 
 > east
-An incident board faces the clinic north. The market is west and the quay south. The
-Heights steps up are closed.
-Inez waits beside the incident board until the last person has reached the junction.
+An incident board stands where the clinic road runs north. The market is west and the
+quay south. The Heights steps up are closed pending both all-clears.
+Inez waits while her crew catches up.
 
 A wet sleeve brushes the incident board. Inez checks that the last of the crew has
 made the junction, then points north.
 
 > read incident board
-Crew: clinic (en route). Clinic roof: unconfirmed. Market roof: unconfirmed.
+Crew: clinic (en route).
+Clinic: ramp down at the ambulance bay.
+Market: stallholders stranded in the hall.
+
 
 From the bay, one clean knock on the ramp rail. The crew has reached the clinic.
 
 > north
-A bay intercom and a hand pump flank the receiving area. The ward is north, rehearsal
-east and Triage Junction south.
-Inez puts a shoulder beneath the ramp's lifting rail and waits for a voice on the
-intercom.
+The receiving ramp sags. A hand pump stands by a bay intercom. The ward is north, the
+bell bench east and Triage Junction south.
+Inez shoulders the ramp rail.
 
 > use bay intercom
 Inez answers through the intercom. The crew lifts the ramp together. You can hear Mara
 clearing a path for the first trolley.
 
 > north
-The clinic patients wait beside the ward trolley as water creeps across the ward. The
-switch hall is south.
+The clinic patients wait beside a trolley that keeps rolling on the wet tiles. The
+ambulance bay is south.
+An insulated link lies on a ward shelf.
 
 > push ward trolley
-You set the catch on the outer wheel. The trolley turns away from the open edge.
+You press the catch down over the outer wheel. The trolley stops sliding, and Mara
+lets go of the handle.
 
 > rescue clinic patients
-Mara calls each name as you help the patients upstairs. At the last landing a boy asks
-if he can be in charge of the blankets. Mara gives him two and goes back for more. The
-cabinet in the linen store can now spare its insulated link.
+Mara calls each name as you help the patients upstairs. She puts a boy in charge of
+two blankets. 'That's everyone. The Heights is waiting on the bay intercom.' She
+points out the ward's spare insulated link on the shelf.
 
 > take insulated link
-Taken.
+You take the insulated link by its rubber sleeve. A tag on one contact reads 'Heights
+booster mount.'
 
 > south
-A bay intercom and a hand pump flank the receiving area. The ward is north, rehearsal
-east and Triage Junction south.
+The receiving ramp sits level. A hand pump stands by a bay intercom. The ward is
+north, the bell bench east and Triage Junction south.
 
 > use bay intercom
-The clinic calls its all-clear over the intercom. A voice from the Heights repeats it
-back. The ward can spare its insulated link now.
+You call in the clinic all-clear. A voice from the Heights repeats it back and asks
+you to bring the ward's insulated link for their booster.
 
 > south
-An incident board faces the clinic north. The market is west and the quay south. The
-Heights steps up are closed.
+An incident board stands where the clinic road runs north. The market is west and the
+quay south. The Heights steps up are closed pending both all-clears.
 
 > west
-Stallholders call from the high stalls above the rescue bench. The roof is north and
-Triage Junction east.
+Stallholders huddle on the raised stalls. A rescue bench stands across the floodwater.
+A load board stands by the roof stair north. The exit east leads to Triage Junction.
 
 > read load board
-A chalk sketch shows the loaded cart braced at the wheel before the brake is released.
-Without something under the wheel, the full weight rolls free.
+A chalk sketch shows a bench across the gap between the high stalls and the dry aisle.
+Beside it Tomas has marked the names of people still to be counted.
 
 > push rescue bench
-The bench comes to its feet, close enough for two people to support a third stepping
-down.
+You shove the bench until its far end wedges against the stall ledge. The first
+stallholder tests it with one foot.
 
 > rescue stallholders
-You steady the bench while Tomas calls the first name. People come down in pairs. A
-baker comes last with a paper bag held over her head. 'Tomorrow's starter,' she says.
-'We can feed people with that.' The cold store can spare its buffer cell now.
+You steady the bench while Tomas calls each name. A baker comes last with a bag held
+over her head. 'Tomorrow's starter,' she says. 'We can feed people with that.' Tomas
+counts her onto the roof stair. 'That's everyone. The beacon's up there, with the
+spare buffer cell.'
 
 > north
-The roof beacon offers a little shelter from the wind. The market hall is south.
-Inez holds her jacket closed around the baker's paper bag, as if the bread were
-already rising inside.
+The roof beacon faces the Heights. The stallholders crowd around its dark lamp. The
+market hall is south.
+A buffer cell rests beside the beacon.
+Inez keeps the baker's starter warm inside her jacket.
 
 > take buffer cell
-Taken.
+You lift the charged buffer cell by its handle. A label beside the terminals reads
+'Accumulator Hall, Heights.'
 
 > pull roof beacon
-The beacon flashes across the roofs. The Heights repeats the signal. Tomas says the
-word 'all' quietly, as if he has just reached that number.
+The beacon flashes across the roofs. An answering lamp blinks in the Heights. Tomas
+says 'all' quietly, as if he has just reached that number. He asks you to bring the
+buffer cell to Accumulator Hall.
 Both roofs have reported. The steps up from Triage Junction are clear.
 
 > south
-The high stalls are empty above the rescue bench. The roof is north and Triage
-Junction east.
+The high stalls are empty above the braced bench. A load board stands by the roof
+stair north. The exit east leads to Triage Junction.
 
 > east
-An incident board faces the clinic north. The market is west and the quay south. Steps
-run up to the Heights.
+An incident board stands where the clinic road runs north. The market is west and the
+quay south. Steps run up to the Heights.
 
 > up
 The last warm air rises past a circuit ledger. The gallery is north and the junction
 down.
 
 > read circuit ledger
-The clinic has sent an insulated link for the Heights booster mount. The market cell
-belongs in Accumulator Hall. When both are in, listen at the lookout for an answer.
-The answer tells you when to turn the transfer drum.
+Two circuits feed the lookout horn. The clinic link fits the booster mount. The market
+cell fits the socket in Accumulator Hall.
 
 > north
-The booster mount is at eye level. To the north, light leaks from Accumulator Hall.
-The lookout opens to the east.
+The booster mount has an empty slot marked CLINIC. Accumulator Hall is north, the
+lookout east and the Heights steps south.
 
 > put insulated link in booster mount
 The clinic link seats in its mount. Warm light spreads toward the clinic roof.
 
 > north
-The buffer socket glows in the dark hall. Wind blows in from the lookout to the north.
-The hall narrows south toward the booster.
+The empty buffer socket flickers. MARKET is stamped above it. Wind blows in from the
+lookout to the north. The hall narrows south toward the booster.
 
 > put buffer cell in buffer socket
 The buffer cell drops into the socket and takes the load. The hall holds its light
 through the next gust.
+A voice crackles from the lookout to the north.
 
 > north
-Both district roofs are visible beside the crossover horn. Accumulator Hall is south,
+Voices break through the static in the crossover horn. Accumulator Hall is south,
 Booster Gallery west and Transfer House north.
 
 > listen to crossover horn
 Mara comes through first. She has Inez's radio. 'Clinic is clear. Stand by for Tomas.'
 A second voice answers from the market. Both roofs are ready.
-The two short tones are the signal: turn the transfer drum.
+Two short tones sound. In Transfer House to the north, the drum clicks free.
 
 > north
 The floor vibrates beneath a transfer drum. The lookout is south and Line Walk east.
 
 > turn transfer drum
-The drum engages on the second tone. The feeder holds under load. Walk east along Line
-Walk to the inspection latch.
+The drum engages on the second tone. The feeder holds under load. A green light comes
+on above the inspection latch to the east.
 
 > east
-You are above the bridge approach. An inspection latch guards Feeder Landing east.
-Transfer House is west.
+A green light shines above the loose inspection latch at the gate to Feeder Landing
+east. Transfer House is west.
 
 > pull inspection latch
 The latch rises. The feeder path is completely clear to the landing.
 
 > east
-A feeder handset hangs above the relay steps. Line Walk is west. The relay steps down
-are closed.
+A feeder handset crackles above the inspection bench. Line Walk is west. The relay
+steps down are closed.
 
 > use feeder handset
-'Both districts safe, feeder stable,' you report to the exchange. The stair to the
-transfer station opens. At the console you can restore power to the city.
+'Both districts safe, feeder stable,' you report to the exchange. The stairs down to
+the relay open. Far below, the bypass lever lights up.
 
 > down
-A relay console lights the concrete hall. An inspection lamp and an emergency kit
-flank the bridge door west. Stairs lead up to the feeder.
+A relay console lights the concrete hall. A hinged inspection lamp and an emergency
+kit flank the bridge door west. The inspection cradle is south. Stairs lead up to the
+feeder.
 The guard drone lies dark on the floor.
 
 > disable console
@@ -284,8 +309,8 @@ Under the bridge, the ferry crew hangs blankets along the whole dry pump walk.
 From the Heights, the two roofs answer each other one last time. The whole skyline
 comes back a window at a time.
 
-On the bridge, the boy in the yellow raincoat points up at the first lit window, and
-the rescue crew cheers.
+Below the bridge, the boy in the yellow raincoat points up at the first lit window,
+and the rescue crew cheers.
 
 Your radio crackles. “Dispatch to the bridge. We can see the lights.”
 
@@ -299,27 +324,31 @@ OPTIONAL SCENE: Save the passengers and reach the relay without a roll
 Start a new game for this separate route.
 
 > examine rescue strap
-The rescue strap has a hook at each end. One fits the tram's grab rail. The other
-could loop around one of the intact rails.
+The rescue strap has a hook at each end. They're wide enough for the tram's grab rail
+and the bridge railing.
 
 > take rescue strap
-Taken.
+You pick up the orange strap. A steel hook swings from each end. Either would fit
+around the bridge railing.
 
 > tie rescue strap to rails
-You hook one end to the tram's grab rail and loop the other around one of the rails.
-The carriage stops swinging. Below you, the chief slides the net under the children
-and gives you a thumbs-up.
+You clip one hook to the tram and the other to the bridge railing. The strap snaps
+taut. The carriage stops swinging.
+The crew slides the net under the door. A boy in a yellow raincoat reaches for your
+hand.
+"We're ready!" the chief calls. "One at a time!"
 
 > rescue passengers
-You steady the tram and pass the passengers down, one by one, to the rescue crew's
-net. The last of them, a boy in a yellow raincoat, holds your hand until both his
-boots are on the ground. Then he taps your glove twice.
+You pass the passengers down, one by one, to the rescue crew's net. The boy in the
+yellow raincoat holds your hand until both his boots are on the ground. Then he taps
+your glove twice.
 The way east to the relay station is open.
 
 > east
-A relay console lights the concrete hall. An inspection lamp and an emergency kit
-flank the bridge door west. A gate blocks the stairs up.
-A guard drone hovers by the console.
+A relay console lights the concrete hall. A hinged inspection lamp and an emergency
+kit flank the bridge door west. The inspection cradle is south. A gate blocks the
+stairs up.
+A guard drone blocks the lever. Its eye follows the light.
 
 > examine inspection lamp
 It throws a sharp oval across the threshold. The drone's red eye flicks to the beam at
@@ -332,8 +361,9 @@ red eye follows it, then stays there, searching the wall. The lever is free.
 > pull lever
 You reach the lever while the drone searches the wall. As the bypass takes the load,
 it folds its rotors and sits down without a shot.
-The console wakes. The guardian's last order was to hold the relay until the streets
-were clear. Two district lines still show red on the board.
+The console wakes. Two district lines still show red on the board. A call breaks
+through from the ferry landing, west across the bridge.
+"Our deckhand's still aboard! We can't send a crew without her."
 
 PLAYTEST EXCERPT: Clear the cot hatch and open the dry route
 ------------------------------------------------------------
@@ -343,6 +373,9 @@ This excerpt starts in Handwheel Arch, not at the start of a new game.
 The cot lies across the hatch. The rear edge shows a red iron spoke, but you cannot
 reach it from above.
 
+> open underbridge door
+The door shifts a finger's width before the bar catches in its brackets.
+
 > push rescue cot
 The next wheel tries to turn and the foot brake stops it.
 
@@ -350,20 +383,24 @@ The next wheel tries to turn and the foot brake stops it.
 The pedal comes up with a hard click. The cot is ready to roll.
 
 > push rescue cot
-The castors follow their grooves and the old hatch is free.
+The castors follow their grooves and the old hatch is free. A red handwheel lies in
+the recess.
 
 > examine equipment hatch
 The open hatch is shallower than it looks. A red handwheel lies inside.
 
 > take red handwheel
-Taken.
+You lift the red handwheel. Its square socket has four polished faces.
 
 > put red handwheel on square stem
 The red handwheel fits all four sides of the square stem.
 
-> turn square stem
-The bar lifts slowly and takes its own weight. A latch pins it to the wall. The dry
-way to the river stair is open.
+> examine square stem
+The handwheel covers the stem's four flat sides. Its spokes sit clear of the door.
+
+> turn handwheel
+The bar lifts and catches upright. From the service stair, the river crew calls, 'We
+can bring them through now!'
 
 ROOM SAMPLER
 ------------
@@ -382,9 +419,10 @@ Your radio crackles. "The city's dark. Get those passengers out."
 
 Meridian Bridge
 Rain lashes the bridge. The wreck cuts off the relay station to the east.
-The rescue crew holds a net below.
-A tram full of passengers swings over the river.
-An orange rescue strap lies beside the rail.
+The rescue crew braces below.
+A tram full of passengers swings clear of their net.
+"We need it steady!" the chief shouts.
+An orange rescue strap lies beside a sturdy railing.
 
 > listen to rescue crew
 Two knocks climb the rail from below. The boy in the yellow raincoat has his knuckles
@@ -393,9 +431,10 @@ on a rail post. He waits, looking up at you.
 Relay Station
 ~~~~~~~~~~~~~
 > east
-A relay console lights the concrete hall. An inspection lamp and an emergency kit
-flank the bridge door west. A gate blocks the stairs up.
-A guard drone hovers by the console.
+A relay console lights the concrete hall. A hinged inspection lamp and an emergency
+kit flank the bridge door west. The inspection cradle is south. A gate blocks the
+stairs up.
+A guard drone blocks the lever. Its eye follows the light.
 
 > examine console
 A ready lamp burns above a single manual bypass lever. The district indicators are
@@ -405,40 +444,48 @@ the inspection lamp moves.
 Ferry Landing
 ~~~~~~~~~~~~~
 > west
-The ferry line rises and falls at your feet. A deckhand is stranded aboard. The signal
-cabin is west.
+A deckhand waits aboard the ferry, below the sunken platform. The bridge is east, the
+signal cabin west. Steps south descend to the tide arcade under the landing.
+
+> examine ferry
+The ferry is afloat, but its deck is a full step below the landing. The submerged
+platform rides on guides that run down to the pump bay.
 
 Tide Arcade
 ~~~~~~~~~~~
 > south
-A chain ticks against a mooring bollard. Drowned Reading Room is north.
+A chain ticks against a mooring bollard below the landing. The steps lead back up, the
+old reading room lies north, and the turn arch opens south.
 
 Drowned Reading Room
 ~~~~~~~~~~~~~~~~~~~~
 > north
-A tide slate hangs in the old ferry library. The arcade opens south.
+A tide slate hangs above the drowned library shelves. A metal walkway east leads to
+the ferry pumps. The tide arcade is south.
 There is a ferry pennant here.
 
 > read tide slate
-The last entry is for a rising flood: Lift the red foot bolt to drain the pump bay and
-raise the ferry platform.
+The rising-water diagram shows the red bolt drawn up and the pump gate open. With the
+bay drained, the ferry platform rides high on its guides.
 
 Pump Walk
 ~~~~~~~~~
 > east
-The last span springs underfoot. A red foot bolt and A wicker basket are here.
+The red foot bolt pins the pump gate above backed-up water. A wicker basket hangs
+above the spray. The reading room is west and the quay shelter east.
 There is a ferry hook here.
 
 Signal Cabin
 ~~~~~~~~~~~~
 > west
-The cabin faces two dark districts. The clinic lever and market lever stand side by
-side. The ferry landing is east and the quay shelter south.
+The clinic and market levers share a single signal wire. The ferry landing is east and
+the quay shelter south.
 
 Quay Shelter
 ~~~~~~~~~~~~
 > south
-Rain ticks on the shelter roof above the quay manifest. The signal cabin is north.
+Inez's signature is fresh on the quay manifest. The signal cabin is north, Triage
+Junction east, the sorting loft west, and the turn arch south.
 Inez is wringing the river out of one mitt, waiting for a call from the cabin.
 
 The last pair of boots leaves the quay. Inez walks at the head, calling the junction.
@@ -446,53 +493,66 @@ The last pair of boots leaves the quay. Inez walks at the head, calling the junc
 > read quay manifest
 Inez has signed in. Her notes say Mara is holding the clinic together and Tomas is
 managing the market. The clinic has its patients on the ward trolley. The market needs
-something to bridge the last gap under the high stalls.
+something to bridge the last gap under the high stalls. Both entries are marked for
+Triage Junction, east of the shelter.
 
 Triage Junction
 ~~~~~~~~~~~~~~~
 > east
-An incident board faces the clinic north. The market is west and the quay south. The
-Heights steps up are closed.
-Inez waits beside the incident board until the last person has reached the junction.
+An incident board stands where the clinic road runs north. The market is west and the
+quay south. The Heights steps up are closed pending both all-clears.
+Inez waits while her crew catches up.
 
 A wet sleeve brushes the incident board. Inez checks that the last of the crew has
 made the junction, then points north.
 
 > read incident board
-Crew: clinic (en route). Clinic roof: unconfirmed. Market roof: unconfirmed.
+Crew: clinic (en route).
+Clinic: ramp down at the ambulance bay.
+Market: stallholders stranded in the hall.
+
 
 From the bay, one clean knock on the ramp rail. The crew has reached the clinic.
 
 Ambulance Bay
 ~~~~~~~~~~~~~
 > north
-A bay intercom and a hand pump flank the receiving area. The ward is north, rehearsal
-east and Triage Junction south.
-Inez puts a shoulder beneath the ramp's lifting rail and waits for a voice on the
-intercom.
+The receiving ramp sags. A hand pump stands by a bay intercom. The ward is north, the
+bell bench east and Triage Junction south.
+Inez shoulders the ramp rail.
+
+> examine ramp
+The ramp hangs a wheel's width below the ward floor. A piston under it runs to the
+hand pump.
 
 Isolation Ward
 ~~~~~~~~~~~~~~
 > north
-The clinic patients wait beside the ward trolley as water creeps across the ward. The
-switch hall is south.
+The clinic patients wait beside a trolley that keeps rolling on the wet tiles. The
+ambulance bay is south.
+An insulated link lies on a ward shelf.
+
+> examine catch
+The trolley slides sideways on the wet tiles. A metal catch stands up over the outer
+wheel.
 
 Market Hall
 ~~~~~~~~~~~
 > west
-Stallholders call from the high stalls above the rescue bench. The roof is north and
-Triage Junction east.
+Stallholders huddle on the raised stalls. A rescue bench stands across the floodwater.
+A load board stands by the roof stair north. The exit east leads to Triage Junction.
 
 > read load board
-A chalk sketch shows the loaded cart braced at the wheel before the brake is released.
-Without something under the wheel, the full weight rolls free.
+A chalk sketch shows a bench across the gap between the high stalls and the dry aisle.
+Beside it Tomas has marked the names of people still to be counted.
 
 Market Roof
 ~~~~~~~~~~~
 > north
-The roof beacon offers a little shelter from the wind. The market hall is south.
-Inez holds her jacket closed around the baker's paper bag, as if the bread were
-already rising inside.
+The roof beacon faces the Heights. The stallholders crowd around its dark lamp. The
+market hall is south.
+A buffer cell rests beside the beacon.
+Inez keeps the baker's starter warm inside her jacket.
 
 Heights Steps
 ~~~~~~~~~~~~~
@@ -501,32 +561,31 @@ The last warm air rises past a circuit ledger. The gallery is north and the junc
 down.
 
 > read circuit ledger
-The clinic has sent an insulated link for the Heights booster mount. The market cell
-belongs in Accumulator Hall. When both are in, listen at the lookout for an answer.
-The answer tells you when to turn the transfer drum.
+Two circuits feed the lookout horn. The clinic link fits the booster mount. The market
+cell fits the socket in Accumulator Hall.
 
 Booster Gallery
 ~~~~~~~~~~~~~~~
 > north
-The booster mount is at eye level. To the north, light leaks from Accumulator Hall.
-The lookout opens to the east.
+The booster mount has an empty slot marked CLINIC. Accumulator Hall is north, the
+lookout east and the Heights steps south.
 
 Accumulator Hall
 ~~~~~~~~~~~~~~~~
 > north
-The buffer socket glows in the dark hall. Wind blows in from the lookout to the north.
-The hall narrows south toward the booster.
+The empty buffer socket flickers. MARKET is stamped above it. Wind blows in from the
+lookout to the north. The hall narrows south toward the booster.
 
 Heights Lookout
 ~~~~~~~~~~~~~~~
 > north
-Both district roofs are visible beside the crossover horn. Accumulator Hall is south,
+Voices break through the static in the crossover horn. Accumulator Hall is south,
 Booster Gallery west and Transfer House north.
 
 > listen to crossover horn
 Mara comes through first. She has Inez's radio. 'Clinic is clear. Stand by for Tomas.'
 A second voice answers from the market. Both roofs are ready.
-The two short tones are the signal: turn the transfer drum.
+Two short tones sound. In Transfer House to the north, the drum clicks free.
 
 Transfer House
 ~~~~~~~~~~~~~~
@@ -536,52 +595,55 @@ The floor vibrates beneath a transfer drum. The lookout is south and Line Walk e
 Line Walk
 ~~~~~~~~~
 > east
-You are above the bridge approach. An inspection latch guards Feeder Landing east.
-Transfer House is west.
+A green light shines above the loose inspection latch at the gate to Feeder Landing
+east. Transfer House is west.
 
 Feeder Landing
 ~~~~~~~~~~~~~~
 > east
-A feeder handset hangs above the relay steps. Line Walk is west. The relay steps down
-are closed.
+A feeder handset crackles above the inspection bench. Line Walk is west. The relay
+steps down are closed.
 
 Handover Porch
 ~~~~~~~~~~~~~~
 > down
-A handover slate hangs beside the wet coats.
+A handover slate hangs where the crew receives passengers beneath the bridge. The
+stair leads up to the span. The handwheel arch is east.
 The boy in the yellow raincoat is trying to turn his wet sleeve back without letting
 go of the rail.
 
 > examine handover slate
-Under erased names someone has written: COT STOPS ON HATCH TO KEEP IT DRY. RELEASE
-FOOT BRAKE TO MOVE IT. RETURN HANDWHEEL AFTER USE.
+Under the passenger tally: COT PARKED OVER HATCH TO KEEP HANDWHEEL DRY. RIVER CREW
+WAITING AT SERVICE DOOR.
 
 Handwheel Arch
 ~~~~~~~~~~~~~~
 > east
-A square stem projects from the underbridge door. The door is barred.
+Under the bridge, the equipment hatch and rescue cot share a narrow track. A square
+stem projects from the barred service door. The handover porch is west.
 
-> examine equipment hatch
-The cot lies across the hatch. The rear edge shows a red iron spoke, but you cannot
-reach it from above.
+> listen to tram
+A wheel ticks overhead. Between ticks, the steel carries the soft slap of an empty
+seat folding back.
 
 Inspection Cradle
 ~~~~~~~~~~~~~~~~~
 > south
-the brass keeper, tool cup and travel handle are within reach. The relay is north.
-Salma stands beside the tool cup.
+The cradle rests at the lower sill. The travel handle stands beside the brass keeper.
+The relay is north.
+Salma braces herself against the rail.
 A chalk tube is in the tool cup.
 There is a retaining pin here.
-The safety net hangs loose from the beam.
+The safety net hangs loose.
 
 > examine pin
-A small brass retaining pin. It goes through the keeper to hold the tool cup's
-contents during the cradle's curve.
+A small brass retaining pin with a bright wear mark where it passes between two lugs.
 
 Sorting Loft
 ~~~~~~~~~~~~
 > west
-A slanted sorting table catches the light beside the coat hooks. The quay is east.
+In the coat loft, a wet clothesline drips onto the boards. Return clips hang in the
+hatch where people claim their coats. The quay is east.
 Jude is sorting coats.
 
 > examine coat hooks
@@ -591,39 +653,45 @@ hook still has a blue thread around its neck.
 Turn Arch
 ~~~~~~~~~
 > south
-The arch narrows to one shoulder's width. The turn gate is here.
+The turn gate bars the ferry crew's low step. A signal arm reaches past the pier
+stone. The quay is north, the tide arcade south.
 Nabil watches the signal arm.
 
 > examine signal arm
-No cloth on the old signal boom. A slot at the tip would hold a loop at the right
-height to be seen from the turn arch.
+The empty arm reaches above the pier stone. A slot at the tip has been polished smooth
+where a loop once rubbed.
 
 Bell Bench
 ~~~~~~~~~~
 > east
-A vise holds a bell mould.
-Edda is at the bell bench.
+A vise holds a bell mould in this clinic workshop. The ambulance bay is west. A ramp
+leads north to the rehearsal landing.
+Edda checks the jaws of the vise.
 There is a practice bell here.
 There is a felt pad here.
 
 > examine practice bell
-A small practice bell with a smooth handle. Its rim is bare metal.
+A small practice bell with a smooth handle. A crescent groove follows the bare metal
+rim.
 The practice bell is empty.
 
 Rehearsal Landing
 ~~~~~~~~~~~~~~~~~
 > north
-The handrail ends in a tin bird beside a low bell hook.
+A rehearsal curtain cuts the echo from this clinic landing. The handrail ends beside a
+low bell hook. The ramp returns south to the bell bench.
 Mina waits by the green stripe.
 
-> examine bell hook
-The practice bell hangs just within Mina's reach. The hook leaves room for her
-knuckles.
+> examine practice bell
+A small practice bell. A felt crescent sits snug around the rim, clear of the clapper.
+The practice bell contains:
+  A felt pad
 
 Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_anonymous_rescue.lua
   books/blackout-at-meridian/test/test_walkthrough_city.lua
   books/blackout-at-meridian/test/test_walkthrough_coat_ramp.lua
+  books/blackout-at-meridian/test/test_walkthrough_districts.lua
   books/blackout-at-meridian/test/test_walkthrough_endings.lua
   books/blackout-at-meridian/test/test_walkthrough_exploration.lua
   books/blackout-at-meridian/test/test_walkthrough_faserip.lua
@@ -635,5 +703,6 @@ Source: real deterministic parser runs. Test commands not shown here are in:
   books/blackout-at-meridian/test/test_walkthrough_river_pennant.lua
   books/blackout-at-meridian/test/test_walkthrough_rules.lua
   books/blackout-at-meridian/test/test_walkthrough_story.lua
+  books/blackout-at-meridian/test/test_walkthrough_tram_views.lua
   books/blackout-at-meridian/test/test_walkthrough_underbridge.lua
   books/blackout-at-meridian/test/test_walkthrough_world.lua

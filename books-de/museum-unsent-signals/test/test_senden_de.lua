@@ -5,28 +5,30 @@ local function play(ending, title, outcome)
 	local walk = Walk.new(story, 97)
 	local env = walk.env
 	assert(walk.output:find("Das Museum der ungesendeten Signale", 1, true))
-	local function hint(command)
+	local function hint(clue)
 		for _ = 1, 3 do walk:command("Tipp") end
-		walk:play({ { "Tipp", expect = command } })
+		walk:play({ { "Tipp", expect = clue } })
 	end
 
-	hint("KIPPE PRÜFLUPE")
+	hint("Ritzungen vom Glas")
 	walk:play({
 		{ "lies die Messingtafel", expect = "vierzig Jahre lang" },
-		"Osten", "nimm die Holzspule", "Westen", "Norden",
+		"Osten", { "nimm die Holzspule", expect = "drei gleichmäßige Kerben" }, "Westen", "Norden",
 		"stecke die Holzspule in die Abspielmulde",
 		{ "drücke die Abhörtaste", expect = "ÖFFENTLICH ODER PRIVAT" },
 		{ "drücke die Antworttaste", expect = "Die Tasten bleiben dunkel" },
 	})
 	assert(not env.SIGNAL_HEARD and env.MUSEUM_END == 0)
 	walk:play({
-		"Süden", "Osten", { "kippe die Prüflupe", expect = "NUR ZURÜCKSENDEN" },
+		"Süden", "Osten", { "neige die Prüflupe zum Licht", expect = "NUR ZURÜCKSENDEN" },
 		"Westen", "Norden",
 	})
-	hint("DRÜCKE ABHÖRTASTE")
-	walk:play({ { "drücke die Abhörtaste", expect = "privaten Rücksenderegister" } })
+	hint("bis dahin dunkel")
+	walk:play({ { "drücke Antworttaste", expect = "erst beim Abspielen" } })
+	assert(not env.SIGNAL_HEARD and env.MUSEUM_END == 0)
+	walk:play({ { "spiel die Spule ab", expect = "privaten Rücksenderegister" } })
 	assert(env.SIGNAL_HEARD)
-	hint("DRÜCKE ANTWORTTASTE")
+	hint("wahrt die Stille")
 	walk:play({
 		{ "nimm die Holzspule", expect = "beide Sendetasten werden dunkel" },
 		{ "drücke die Gedenktaste", expect = "Die Tasten bleiben dunkel" },

@@ -17,8 +17,12 @@
  <ASSERT "Rolling the cot exposes the same handwheel"
          <EQUAL? ,HERE ,MD-HANDWHEEL-ARCH> <IN? ,MD-RESCUE-COT ,MD-HANDWHEEL-ARCH>
          <FSET? ,MD-ESCAPE-WHEEL ,TAKEBIT>>
- <ASSERT-TEXT "Taken" <CO-RESUME ,CO "take red handwheel">>
+ <ASSERT-TEXT "square socket" <CO-RESUME ,CO "take red handwheel">>
  <ASSERT-TEXT "fits all four sides" <CO-RESUME ,CO "put red handwheel on square stem">>
- <ASSERT-TEXT "dry way to the river stair is open" <CO-RESUME ,CO "turn square stem">>
+ <ASSERT-TEXT "bring them through" <CO-RESUME ,CO "turn square stem">>
  <ASSERT "The optional route opens only after relay clearance"
-         ,MD-UNDERBRIDGE-OPEN <IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM>>>
+         ,MD-UNDERBRIDGE-OPEN <IN? ,MD-ESCAPE-WHEEL ,MD-DOOR-STEM>>
+ <CO-RESUME ,CO "take red handwheel">
+ <CO-RESUME ,CO "put handwheel in equipment hatch">
+ <ASSERT "The wheel goes back to its recess" <IN? ,MD-ESCAPE-WHEEL ,MD-SUPPLY-WELL>>
+ <ASSERT "Returning the wheel leaves the bar pinned up" ,MD-UNDERBRIDGE-OPEN>>

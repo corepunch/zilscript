@@ -1,4 +1,18 @@
 local Walk = require("tests.story_walk")
+Walk.new("books-de.station-minus-one.station-minus-one"):play({
+  { "schau dir die Bahnhofsuhr an", expect = "Der Sekundenzeiger" },
+  "westen", "nimm Keramikscheibe", "osten", "osten", "lege Keramikscheibe in Aufnehmerschale",
+  "drücke Kalibrierknopf", "nimm Keramikscheibe", "westen", "norden", "osten", "norden", "norden",
+  { "zeige Venn die Keramikscheibe", expect = "blauen Köper" },
+  { "zeige die Keramikscheibe zu Venn", expect = "blauen Köper" },
+  "süden", "süden", "westen", "süden", "osten", "osten", "osten", "osten",
+  "drehe Kontaktschraube", "westen", "westen", "westen", "westen", "westen",
+  "norden", "osten", "süden", "ziehe Signalgriff",
+  { "frage Nella nach dem Signalgriff", expect = "Ich kann über den Halt oder die Fahrgäste reden" },
+  { "zeige Nella Vale die Keramikscheibe", expect = "Durch Kupfer" },
+  { "zeige Vale die Keramikscheibe", expect = "Durch Kupfer" },
+  { "zeige Nellas Stimme die Keramikscheibe", expect = "Durch Kupfer" },
+})
 local w = Walk.new("books-de.station-minus-one.station-minus-one")
 local e = w.env
 local function at(room)

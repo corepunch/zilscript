@@ -2,17 +2,22 @@
 
 <OBJECT DRONE (IN RELAY) (FLAGS ACTORBIT) (DESCFCN DRONE-F) (ACTION DRONE-F)
  (DESC "guard drone")
- (SYNONYM DRONE EYE)
+ (SYNONYM DRONE EYE GUARD ROBOT)
  (ADJECTIVE GUARD RED)>
 
 <ROUTINE DRONE-F ("OPT" (CONTEXT <>))
  <COND (<EQUAL? .CONTEXT ,M-OBJDESC>
         <COND (,DISABLED <TELL CTHE ,DRONE " lies dark on the floor.">)
-              (<MD-DRONE-WATCHING-WALL?> <TELL CTHE ,DRONE " watches the far wall.">)
-              (T <TELL CA ,DRONE " hovers by the console.">)>
+              (<MD-DRONE-WATCHING-WALL?> <TELL CTHE ,DRONE " watches the far wall. The lever is clear.">)
+              (T <TELL CA ,DRONE " blocks the lever. Its eye follows the light.">)>
         <CRLF> <RTRUE>)
        (.CONTEXT <RFALSE>)
        (<NOT <EQUAL? ,PRSO ,DRONE>> <RFALSE>)
+       (<VERB? MD-DISTRACT>
+        <COND (,DISABLED <MSG-DRONE-EXAMINE-DISABLED>)
+              (<EQUAL? ,PRSI ,MD-INSPECTION-LAMP> <MD-AIM-LAMP>)
+              (<MD-DRONE-WATCHING-WALL?> <TELL "Its eye is fixed on the wall. The lever is clear." CR>)
+              (T <TELL "It ignores your voice. A glint from the lamp makes its red eye twitch." CR>)>)
        (<VERB? EXAMINE>
         <COND (,DISABLED <MSG-DRONE-EXAMINE-DISABLED>)
               (<MD-DRONE-WATCHING-WALL?>
@@ -34,7 +39,7 @@
         <COND (<MD-DRONE-WATCHING-WALL?>
                <TELL "You strike the drone while it watches the far wall. It crashes to the floor and its red eye goes dark. The console is unguarded." CR>
                <SETG DISABLED T>)
-              (T <TELL "The drone slides aside and its stun beam catches you. You stagger back through the doorway." CR>
+              (T <TELL "The drone slides aside and its stun beam catches you. You stagger back onto the bridge. Through the doorway its eye follows the light." CR>
                  <WALK-TO-BRIDGE>)>
         <RTRUE>)>>
 

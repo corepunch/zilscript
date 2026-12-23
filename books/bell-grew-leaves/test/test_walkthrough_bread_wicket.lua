@@ -6,7 +6,9 @@ local function sees(command, phrase)
 end
 
 -- Enter the bakehouse from the court, then follow its west door to the family.
-w:play({"west", "west"})
+w:play({"west"})
+sees("examine oven", "iron peel")
+w:play({"west"})
 sees("talk to mother", "Keep the crust for yourself")
 sees("break loaf", "Pick up the loaf first")
 w:play({"take loaf", "north"})

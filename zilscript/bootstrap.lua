@@ -1979,7 +1979,10 @@ function DEFINE_ROUTINE(name, routine)
 		if ref.kind == "exit" or ref.kind == "property-offset" then
 			local ptr = GETPT(ref.object, ref.property)
 			assert(ptr, "Missing deferred routine property: "..tostring(name))
-			mem:write(makeword(routine_index), ptr + (ref.offset or 0))
+			-- PSEUDO entries are copied into ACTION by the Zork parser.
+			-- Match PSEUDO_TABLE's property encoding even for forward references.
+			local value = ref.kind == "exit" and makeword(routine_index) or mem:stringprop(routine_index)
+			mem:write(value, ptr + (ref.offset or 0))
 		else
 			PUTP(ref.object, ref.property, routine)
 		end

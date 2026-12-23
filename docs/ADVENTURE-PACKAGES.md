@@ -51,9 +51,9 @@ The shared Zork code derives from the MIT-licensed November 2025 Zork I release.
 Keep the notices shipped with the sources.
 
 
-The reader's command-based checkpoints still use the same book and preset
-IDs, including across the map consolidation. Raw VM saves contain addresses
-that depend on the world declarations. Meridian, Battleworld and Blackwood
-use a new snapshot layout ID after consolidating their maps. They reject
-older raw saves before changing the running game. The Water That Answers
-retains its existing layout ID.
+The reader's command-based checkpoints keep their book and preset IDs.
+Raw VM saves contain addresses, action IDs and a copy of the dictionary.
+The English and German editions of the 14 published originals have distinct
+snapshot layout IDs after the vocabulary and scene revisions. They reject
+older raw saves before changing the running game. The German edition of The Water That Answers also uses the revised
+German grammar and has a separate layout ID from its English edition.

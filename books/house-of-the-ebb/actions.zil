@@ -11,12 +11,19 @@
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T> <SETG HERE ,CAUSEWAY> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "You and your brother Kit haven't been back since the last ferry was lost. That was nine winters ago." CR CR> <TELL D ,HERE CR>
+ <TELL "Nine winters since the last ferry sank. “Think my mug’s still in the tide-house?” asks your brother Kit. You promised to go inside with him." CR CR> <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
 <SYNTAX HINT = V-BOOK-HINT>
+<SYNONYM HINT HINTS HELP>
 <SYNTAX LISTEN = V-EBB-LISTEN>
 <SYNTAX SMELL = V-EBB-SMELL>
+<SYNTAX PUT OBJECT (HELD CARRIED ON-GROUND IN-ROOM MANY) IN OBJECT = V-EBB-PUT>
+
+<ROUTINE V-EBB-PUT ()
+ <COND (<AND <EQUAL? ,PRSO ,EBB-FACE> <EQUAL? ,PRSI ,EBB-SIGHT-HOOD>>
+        <PERFORM ,V?LOOK-INSIDE ,EBB-SIGHT-HOOD> <RTRUE>)
+       (<NOT <PRE-PUT>> <PERFORM ,V?PUT ,PRSO ,PRSI>)>>
 
 <ROUTINE V-EBB-LISTEN ()
  <COND (<EQUAL? ,HERE ,CAUSEWAY> <PERFORM ,V?LISTEN ,ECAUSE>)
@@ -41,56 +48,47 @@
  <RTRUE>>
 <SYNTAX TURN OBJECT = V-SPIN>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
-          (T
-           <SETG HINT-KEY .KEY>
-           <SETG HINT-LEVEL 1>)>
+          (T <SETG HINT-KEY .KEY> <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-BOOK-HINT ()
  <COND (<NOT ,MUG-SEEN>
         <SHOW-HINT 1
-           "Kit has a story, but something in the kitchen was part of it."
+           "Kit wants to know what the tide-house still has of his."
            "The mug stands where someone left it."
-           "Look at the mug — the ferryman's habits tell more than Kit does."
-           "EXAMINE MUG in the kitchen.">)
+           "Wear on the mug records a habit Kit might remember.">)
        (<NOT ,TALLY-READ>
         <SHOW-HINT 2
            "Every ferry kept a count."
            "The office holds the official record."
-           "Read the tally sheet to see who was counted and who was not."
-           "READ TALLY in the office.">)
+           "The tally sheet accounts for who came back. One person is missing.">)
        (<NOT ,PLATE-READ>
         <SHOW-HINT 3
            "The light was aimed at a berth."
            "The landing instructions explain the positions."
-           "Read the signal plate to learn which berth mattered."
-           "READ PLATE on the landing.">)
+           "The signal plate explains the markings for the berths.">)
        (<NOT <FSET? ,ESHUT ,OPENBIT>>
         <SHOW-HINT 4
            "The beam has nowhere to shine."
            "The lantern room has a window."
-           "Open the shutter to give the signal a path."
-           "OPEN SHUTTER in the lantern room.">)
+           "The shutter sits between the lens and the sea.">)
        (<NOT ,LENS-READY>
         <SHOW-HINT 5
            "The glass can turn."
            "Each notch matches a berth from the ferry's history."
-           "Turn the lens to the berth no boat returned to."
-           "TURN LENS.">)
+           "The extra notch marks the berth no boat returned to.">)
        (T
         <SHOW-HINT 6
-           "Someone is waiting outside."
+           "Kit is waiting on the gallery now."
            "The gallery is east of the lantern room."
-           "Ring the bell or pull the brake to answer what you have learned."
-           "RING BELL or PULL BRAKE on the gallery.">)>>
+           "The bell calls the shore to witness. The brake holds the clapper still.">)>>
 
 <ROUTINE CAUSEWAY-F (RARG)
  <COND (<AND <EQUAL? .RARG ,M-ENTER> <NOT ,LENS-READY>> <MOVE ,EKIT ,CAUSEWAY> <MOVE ,EBAG ,CAUSEWAY> <RFALSE>)
@@ -150,6 +148,12 @@
 
 <ROUTINE EKIT-F ()
  <COND
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,EMUG>>
+   <TELL "“My mug? It should still be in the kitchen.” Kit pulls his sleeves over his fingers. “Leave it there. I know where to find it.”" CR>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-PROMISE>>
+   <TELL "“You said you’d wait for me.” Kit looks toward the door. “I remembered that.”" CR>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-MODEL-FERRY>>
+   <TELL "Kit looks out at the water. “The last ferry. We didn’t call it that then.”" CR>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,EBB-SIGHT-CARD>>
    <COND (,EBB-SIGHT-SHARED
           <TELL "Kit presses his thumb against his forefinger, leaving a seam no wider than the crease on the old card. “One light. You can be sure about that without being sure about everything else.”" CR>)
@@ -194,7 +198,7 @@ hall, never from the gallery or an empty room."
 <ROUTINE EMUG-F ()
  <COND
   (<VERB? EXAMINE SEARCH READ LOOK-UNDER> <COND (<NOT ,MUG-SEEN> <SCORE-UPD 3>)> <SETG MUG-SEEN T> <TELL "The white glaze is clean around the lip and chipped where Kit always knocked his teeth on it. Someone has scraped his initials off the side. But under the handle, where no one else would think to look, he scratched them in again himself: K. R." CR>)
-  (<VERB? TAKE> <TELL "You lift it, and then set it back exactly on its clean ring. It belongs on that ledge." CR>)
+  (<VERB? TAKE> <TELL "You lift it off its clean ring and set it back again." CR> <PERFORM ,V?EXAMINE ,EMUG> <RTRUE>)
   (<VERB? SMELL> <TELL "Faintly, impossibly, of warm cocoa." CR>)
   (<VERB? RUB> <TELL "The lip is smooth and slightly warm, as if it has only just been put down." CR>)
   (<VERB? LOOK-INSIDE> <TELL "It is empty, dry and clean. No dust has settled in it in nine winters." CR>)

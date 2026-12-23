@@ -2,6 +2,9 @@
 
 <SYNTAX TILT OBJECT = V-TILT-LENS>
 <SYNONYM TILT ADJUST ANGLE>
+<SYNTAX TILT OBJECT TOWARD OBJECT = V-TILT-TOWARD>
+<SYNTAX TILT OBJECT TO OBJECT = V-TILT-TOWARD>
+<SYNONYM TOWARD TOWARDS>
 <SYNTAX TURN OBJECT = V-SPIN>
 <SYNTAX SIT ON OBJECT = V-MUSEUM-SIT>
 <SYNTAX PRESS OBJECT = V-PUSH>
@@ -14,7 +17,7 @@
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
            <COND (<L? ,HINT-LEVEL 4>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
@@ -24,7 +27,7 @@
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
           (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-HINTS ()
@@ -32,26 +35,26 @@
         <SHOW-HINT 1
          "Something in Dead Letters catches the light only at a certain angle."
          "The inspection lens has never been tilted toward the ceiling."
-         "Tilt the brass lens to read the scratched instruction on its glass."
-         "TILT LENS">)
+         "The marks are in the glass. They disappear when the light shines straight through it."
+         "The lens moves in its brass collar. With the light at an angle, the fine scratches in the glass stand out.">)
        (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
         <SHOW-HINT 2
          "The wooden spool has a private address. It needs to speak."
          "The signal booth has a reading basin for playback."
-         "Set the spool into the basin to prepare it."
-         "PUT SPOOL IN BASIN">)
+         "There is a small hole through the middle of the spool."
+         "The spindle in the reading basin fits the hole through the center of the spool.">)
        (<NOT ,SIGNAL-HEARD>
         <SHOW-HINT 3
          "Someone's voice is waiting on this tape."
          "The audition stud beside the basin controls playback."
-         "Press the stud to hear the recorded message."
-         "PRESS STUD">)
+         "Only one control on the panel is lit. The two sending keys are still dark."
+         "The lit audition stud plays the recording into the booth. Until then, both sending keys stay dark.">)
        (<ROUTE-ARMED?>
         <SHOW-HINT 4
          "Two sending keys are lit. Neither will send her voice."
          "The return key answers one person. The memorial key shares silence with the room."
-         "Press whichever key matches what you believe she intended."
-         "PRESS RETURN KEY or PRESS MEMORIAL KEY">)
+         "She left a private address. Who was meant to hear from her?"
+         "The return key sends a reply to the private register. The memorial key shares silence with the hall.">)
        (T <TELL "The museum has told you everything it can tonight." CR>)>>
 
 <GLOBAL LENS-READ <>>
@@ -142,7 +145,7 @@
 <ROUTINE RETURN-LENS-F ()
  <COND (<VERB? EXAMINE LOOK-INSIDE>
   <COND (,LENS-READ <TELL "Still tilted toward the light, the lens shows the scratched instruction clearly: three cuts on the wooden edge of a spool mean RETURN ONLY. No public forwarding." CR>)
-        (T <TELL "Looking straight through, you see the catalogue card of the empty case swim up large and clear. The spool's line says only BLANK. The rim of the lens isn't fixed, though: it hangs loose in its brass collar, and you could tilt it toward the light." CR>)>)
+        (T <TELL "Looking straight through, you see the catalogue card of the empty case swim up large and clear. The spool's line says only BLANK. The brass collar sits on a loose hinge. Fine scratches on the glass rim lie in the shadow of the ceiling light." CR>)>)
        (<AND <VERB? TILT-LENS MOVE PUSH PULL SPIN> ,LENS-READ>
   <TELL "The lens is already tilted toward the light, and the scratched instruction still shines: three cuts on the wooden edge mean RETURN ONLY." CR>)
        (<VERB? TILT-LENS MOVE PUSH PULL SPIN>
@@ -165,6 +168,8 @@
                <SETG SIGNAL-HEARD <>>
                <TELL "You lift the spool. The reel stops, the address indicator clears, and both sending keys go dark." CR>)>
         <RTRUE>)
+       (<AND <VERB? TAKE> <NOT <FSET? ,MESSAGE-SPOOL ,TOUCHBIT>> <NOT <HELD? ,MESSAGE-SPOOL>>>
+        <COND (<EQUAL? <ITAKE> T> <TELL "You pick up the wooden spool. Your thumb brushes three evenly spaced cuts on its rim. There is a narrow hole through the center." CR>)> <RTRUE>)
        (<AND <VERB? MUSEUM-PLAY> <EQUAL? ,PRSO ,MESSAGE-SPOOL>>
         <COND (<IN? ,MESSAGE-SPOOL ,READING-BASIN>
                <PERFORM ,V?PUSH ,AUDITION-STUD>)
@@ -291,7 +296,12 @@
 
 <ROUTINE ROUTING-READY ()
  <COND (<ROUTE-ARMED?> <RTRUE>)
-       (T <TELL "The keys stay dark. The address register has nothing to route." CR> <RFALSE>)>>
+       (<NOT <IN? ,MESSAGE-SPOOL ,READING-BASIN>>
+        <TELL "The keys stay dark. The spindle in the empty basin turns without a tape." CR>)
+       (<NOT ,LENS-READ>
+        <TELL "The keys stay dark. The indicator flashes PUBLIC OR PRIVATE? Three cuts on the spool catch the light, like the scratches on the inspection lens." CR>)
+       (T <TELL "The keys stay dark. You know what the three cuts mean now. The address register only reads them as the tape plays. The audition stud is lit." CR>)>
+ <RFALSE>>
 
 <ROUTINE RETURN-KEY-F ()
  <COND (<VERB? EXAMINE READ>
@@ -329,7 +339,7 @@
  <V-VERSION> <CRLF>
  <SETG HERE ,ADMISSIONS> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "The museum is closing for good. The relay goes dark at dawn. “You don't have to make everything speak,” the caretaker told you." CR CR>
+ <TELL "At dawn the museum closes forever. The caretaker’s last request concerns a wooden spool in Dead Letters. What should the signal booth do with it?" CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
@@ -339,6 +349,10 @@
     <CRLF>
     <TELL "Rank: " <GET ,RANKINGS <+ </ ,SCORE 10> 1>> "." CR>
     ,SCORE>
+
+<ROUTINE V-TILT-TOWARD ()
+ <COND (<EQUAL? ,PRSI ,MS-CEILING-LIGHT> <PERFORM ,V?TILT-LENS ,PRSO> <RTRUE>)
+       (T <TELL "Only the ceiling light reaches the glass." CR>)>>
 
 <ROUTINE V-TILT-LENS ()
  <TELL "That won't tilt. The inspection lens sits in a movable collar." CR>>
@@ -378,6 +392,16 @@
         <COND (,MS-RETURN-DONE <TELL "You know now how a reply can differ without erasing what came first." CR>)>
         <COND (,MS-DOME-DONE <TELL "The interval is measured without sending another person's silence through the city." CR>)>)>>
 
+<ROUTINE MS-RACK-WEIGHT-F ()
+ <COND (<VERB? EXAMINE TAKE PULL MOVE>
+        <TELL "The weight is fixed to a rail. It once held the address books shut. The back reads: ADDRESS-FREE TEST CIRCUIT, CABLE CABINET TO THE SOUTH." CR>)>>
+
+<ROUTINE MS-CABLE-CABINET-F ()
+ <COND (<VERB? EXAMINE SEARCH OPEN LOOK-INSIDE>
+        <TELL "The cabinet doors stand open.">
+        <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL " A practice lead lies in the recess.">)>
+        <TELL " A diagram connects the return socket to the east with the verification bell to the south." CR>)>>
+
 <ROUTINE MS-REGISTER-RACK-F ()
  <COND (<VERB? EXAMINE> <TELL "Address books were kept flat here so a curled edge could not expose a name." CR>)
        (<VERB? SEARCH> <TELL "A divider reads DEPOSIT IS NOT PERMISSION. Under it are trays for learning the equipment, without touching a real destination." CR>)
@@ -385,8 +409,8 @@
 
 <ROUTINE MS-LEAD-LOCKER-F (R)
  <COND (<EQUAL? .R ,M-LOOK>
-        <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL "A practice lead lies in a shallow recess. Its protective sleeve has been repaired with a paper label.">)
-              (T <TELL "The recess is empty apart from the outline of two connectors.">)>
+        <COND (<IN? ,MS-PRACTICE-LEAD ,HERE> <TELL "A practice lead lies in the open cable cabinet. Its protective sleeve has been repaired with a paper label.">)
+              (T <TELL "The open cable cabinet is empty apart from the outline of two connectors.">)>
         <TELL " North leads to Register Landing. East leads to Circuit Bay. South leads to Tone Fold." CR>)>>
 
 <ROUTINE MS-PRACTICE-LEAD-F ()
@@ -580,7 +604,12 @@
        (<VERB? HELLO>
         <TELL "“Evening.” She pulls the last bit of tape up with both thumbs. “Sorry. It had forty years to get good at sticking.”" CR>)
        (<VERB? TELL>
-        <COND (<EQUAL? ,PRSI ,MS-LOAN-TOPIC>
+        <COND (<EQUAL? ,PRSI ,MESSAGE-SPOOL>
+               <COND (,MS-MIRA-BENCH <TELL "“I recognize the fold,” Mira says. “I couldn’t tell you who spoke into the recorder.”" CR>)
+                     (T <TELL "“The catalogue says blank. If you want to know whether I recognize the spool, show it to me.”" CR>)>)
+              (<AND ,MS-MIRA-BENCH <EQUAL? ,PRSI ,MS-SISTER-TOPIC>>
+               <TELL "“She used to lay her hands flat on that bench. I could have just stayed there beside her.”" CR>)
+              (<EQUAL? ,PRSI ,MS-LOAN-TOPIC>
                <TELL "Mira brushes the last grey crumbs into her palm. “The loan came back in time. The table is what's left of the evening.” She goes back to her scraping." CR>)
               (<EQUAL? ,PRSI ,MS-RETURN-SLIP>
                <TELL "“A tick for the thing. A blank for the borrower.” Mira taps the unprinted edge with a knuckle. “An empty line can be work done properly.”" CR>)
@@ -607,6 +636,9 @@
  <COND (<EQUAL? .RARG ,M-LOOK>
         <TELL "An earcap left a pale oval on the display felt. The label reads RETURNED. The Receiving Table is to the east." CR>
         <RTRUE>)>>
+
+<ROUTINE MS-EARCAP-MARK-F ()
+ <COND (<VERB? EXAMINE SEARCH TAKE RUB> <TELL "The earcap is gone. Only its pale outline in the felt and the enamel label remain." CR>)>>
 
 <ROUTINE MS-CUSTODY-LABEL-F ()
  <COND (<VERB? EXAMINE READ>

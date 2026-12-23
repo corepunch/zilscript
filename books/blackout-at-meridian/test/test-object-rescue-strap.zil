@@ -4,7 +4,7 @@
 <ROUTINE RUN-TEST ()
  <CO-RESUME ,CO "look" T>
  <ASSERT-TEXT "orange rescue strap" <CO-RESUME ,CO "look">>
- <ASSERT-TEXT "Pick up" <CO-RESUME ,CO "tie strap to rails">>
+ <ASSERT-TEXT "still lying" <CO-RESUME ,CO "tie strap to rails">>
  <CO-RESUME ,CO "take rescue strap">
  <ASSERT-TEXT "something fixed" <CO-RESUME ,CO "tie strap to cable">>
  <ASSERT "Wrong target leaves strap in hand" <IN? ,MD-RESCUE-STRAP ,WINNER>>

@@ -143,14 +143,14 @@ Zork describes objects by physical state. The sword is "of great antiquity" — 
 
 ### The HINT command
 
-Every book has a HINT command using the progressive 4-level SHOW-HINT pattern:
+Each request can reveal one more useful fact. For a guarded lever, four levels of SHOW-HINT might read as follows.
 
-1. **Attention** — what to notice ("The chained door is meant to be opened.")
-2. **Direction** — where to look ("The operating theater contains a cutting instrument.")
-3. **Action** — what to do in natural language ("Take the scalpel and use it on the chains.")
-4. **Command** — exact parser input ("ATTACK CHAINS WITH SCALPEL")
+1. **Attention** — “The drone is between you and the lever.”
+2. **Direction** — “Its eye follows the brightest thing in the hall.”
+3. **Connection** — “The lamp is fixed to a hinge.”
+4. **Inference** — “The beam can reach the wall well away from the lever.”
 
-Typing HINT repeatedly for the same puzzle advances through the levels. Moving to a new puzzle resets to level 1. The V-HINTS routine checks game state flags to determine which puzzle the player is currently stuck on.
+Give each live obstacle its own key. Repeated requests advance to the last clue and stop there. A change of obstacle resets the sequence, even within one room. Once the drone turns away, the lever is within reach. If the player swings the lamp back, the original obstacle returns. Keep the final clue free of a command or a spelled-out sequence of actions.
 
 ### Verification
 

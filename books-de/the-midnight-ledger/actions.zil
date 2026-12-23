@@ -9,15 +9,21 @@
  <V-VERSION> <CRLF>
  <SETG COMPACT-ROOM-LISTS T> <SETG HERE ,VESTIBULE> <SETG VERBOSE T> <SETG LIT T>
  <SETG WINNER ,ADVENTURER> <SETG PLAYER ,WINNER> <MOVE ,WINNER ,HERE>
- <TELL "Lot 9 ist aus einer versiegelten Kiste verschwunden. Das Auktionshaus macht Porter Ives dafür verantwortlich. Du wurdest herbeigerufen, um herauszufinden, wer es genommen hat, wann und wie." CR CR>
+ <TELL "Los 9 ist aus einer versiegelten Kiste verschwunden. Das Auktionshaus beschuldigt Ives. Venn will Beweise. Auf ihrer Tafel fehlen Ort, Zeit und Name." CR CR>
  <TELL D ,HERE CR>
  <V-LOOK> <MAIN-LOOP> <AGAIN>>
 
+<SYNTAX TELL OBJECT (FIND ACTORBIT) (IN-ROOM) FROM OBJECT = V-TELL>
 <SYNTAX HINT = V-BOOK-HINT>
-<SYNONYM HINT TIPP HINWEIS>
+<SYNONYM HINT TIPP HINWEIS HILFE>
 <GLOBAL HINT-KEY 0>
 <GLOBAL HINT-LEVEL 0>
 <SYNTAX TURN OBJECT = V-SPIN>
+<SYNTAX CHOOSE OBJECT (IN-ROOM) = V-CHOOSE-FINDING>
+<SYNONYM CHOOSE WÄHLE WÄHL WAEHLE WAEHL>
+<SYNTAX KLAPP UM OBJECT = V-SPIN>
+<SYNTAX LOOK UM = V-LOOK>
+<SYNONYM KLAPP KLAPPE>
 ; The classic rules only know ATTACK WITH a weapon; a hearing has none, so
 ; a bare "attack ives" reaches the actor's own reply.
 <SYNTAX ATTACK OBJECT (FIND ACTORBIT) (ON-GROUND IN-ROOM) = V-ATTACK>
@@ -29,50 +35,54 @@
  <COND (<EQUAL? ,HERE ,CHAMBER> <PERFORM ,V?CLIMB-ON ,MTABLE> <RTRUE>)
        (T <TELL "Es gibt hier nichts zum Sitzen oder Klettern, und die Anhörung wartet." CR>)>>
 
-<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION ACTION COMMAND)
+<ROUTINE SHOW-HINT (KEY ATTENTION DIRECTION INFERENCE)
     <COND (<EQUAL? ,HINT-KEY .KEY>
-           <COND (<L? ,HINT-LEVEL 4>
+           <COND (<L? ,HINT-LEVEL 3>
                   <SETG HINT-LEVEL <+ ,HINT-LEVEL 1>>)>)
           (T
            <SETG HINT-KEY .KEY>
            <SETG HINT-LEVEL 1>)>
     <COND (<EQUAL? ,HINT-LEVEL 1> <TELL .ATTENTION CR>)
           (<EQUAL? ,HINT-LEVEL 2> <TELL .DIRECTION CR>)
-          (<EQUAL? ,HINT-LEVEL 3> <TELL .ACTION CR>)
-          (T <TELL .COMMAND CR>)>
+          (T <TELL .INFERENCE CR>)>
     <RTRUE>>
 
 <ROUTINE V-BOOK-HINT ()
- <COND (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>>
+ <COND (<NOT ,SCALE-SEEN>
         <SHOW-HINT 1
-           "Die Kiste hat zu einem bestimmten Zeitpunkt Gewicht verloren."
-           "Waagenraum und Aktenraum haben jeweils eine Art Uhr."
-           "Vergleiche den Waagenstreifen im Waagenraum mit dem Mitternachtsregister im Aktenraum."
-           "UNTERSUCHE WAAGE im Waagenraum; LIES REGISTER im Aktenraum.">)
-       (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>>
+           "Das Gewicht der versiegelten Kiste hat sich verändert."
+           "Der Waagenraum liegt westlich der Anhörungskammer."
+           "Der Papierstreifen an der Waage hält jede Wägung fest.">)
+       (<NOT ,LEDGER-READ>
+        <SHOW-HINT 6
+           "Die elf Pfund verschwanden zwischen den letzten beiden Wägungen."
+           "Der Aktenraum liegt östlich der Anhörungskammer."
+           "Im Mitternachtsregister stehen die Wiegezeiten.">)
+       (<NOT ,SEAL-SEEN>
         <SHOW-HINT 2
-           "Etwas hat die Kiste geöffnet, ohne eine Spur zu hinterlassen."
-           "Der Transitkäfig und seine Aufzeichnungen erklären wie."
-           "Untersuche das Siegel und den Schlüsselschrank, um zu erfahren, wie die Kiste ungestört verändert werden konnte."
-           "UNTERSUCHE SIEGEL und UNTERSUCHE SCHRANK im Transitkäfig.">)
+           "Ein Siegel erfasst nur die Fuge, über der es sitzt."
+           "Der Transitkäfig liegt nördlich des Aktenraums."
+           "Die Kiste trägt zwei verschiedene Markierungen.">)
+       (<NOT ,CAB-SEEN>
+        <SHOW-HINT 7
+           "Das Prüfscharnier hat einen eigenen Riegel."
+           "Die Schlüssel zum Transitkäfig hängen im Aktenraum."
+           "Die Schlüssel hängen einzeln an beschrifteten Haken.">)
        (<NOT ,REG-READ>
         <SHOW-HINT 3
            "Die Anhörung braucht einen Namen und eine Uhrzeit."
            "Die öffentliche Registratur verzeichnet, wer sich ein- und ausgetragen hat."
-           "Lies das Schichtregister, um zu sehen, wer während des Verlustzeitraums gegangen ist."
-           "LIES REGISTER in der Registratur.">)
+           "Nur wer zwischen den beiden Wägungen ging, kommt infrage. Im Schichtregister stehen die Uhrzeiten.">)
        (<NOT ,CASE-READY>
         <SHOW-HINT 4
-           "Das Beweispanel hat drei Spalten."
+           "Die Beweistafel hat drei Spalten."
            "Jede Spalte muss ausgefüllt sein, bevor du ein Ergebnis vorlegen kannst."
-           "Drehe das Beweispanel, wenn WO, WANN und WER alle feststehen."
-           "DREHE PANEL in der Anhörungskammer.">)
+           "Die Scharnierseite der Tafel hält die Rekonstruktion für die Anhörung bereit.">)
        (T
         <SHOW-HINT 5
            "Das Ergebnis liegt bei dir."
            "Zwei Karten hängen am Panel."
-           "Wähle die Karte, deren Namen die Beweise stützen."
-           "DREHE IVES-KARTE oder DREHE ORR-KARTE.">)>>
+           "Auf beiden Karten steht ein Name. Der passende Name erklärt, mit welchem Schlüssel sich die Kiste öffnen ließ.">)>>
 
 <SYNTAX LISTEN = V-LEDGER-LISTEN>
 <SYNTAX SMELL = V-LEDGER-SMELL>
@@ -102,8 +112,10 @@
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Nasse Fußspuren überqueren die Auktionsvorhalle vorbei an einem Aushang und einem Kaffeekessel. Stimmen murmeln in der Anhörungskammer nördlich. Ives ist in der Garderobe östlich." CR>)>>
 
 <ROUTINE CHAMBER-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In der Anhörungskammer wartet Schreiberin Venn neben dem Beweispanel.">
- <COND (,CASE-READY <TELL " Karten bieten Urteile für Ives und Orr.">)>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "In der Anhörungskammer wartet Schreiberin Venn neben der Beweistafel.">
+ <COND (,CASE-READY <TELL " Die Karten für Ives und Orr hängen zur Entscheidung an der Tafel.">)
+       (<AND ,SCALE-SEEN ,LEDGER-READ ,SEAL-SEEN ,CAB-SEEN ,REG-READ>
+        <TELL " Venn hat neben jeder Spalte einen Beleg liegen. Sie legt die Hand an das Scharnier.">)>
  <TELL " Der Waagenraum liegt westlich und der Aktenraum östlich. Die Registratur liegt nördlich, die Auktionsvorhalle südlich." CR>)>>
 
 <ROUTINE CLOAKROOM-F (RARG)
@@ -113,7 +125,7 @@
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Eine Uhr tickt über der Waage des Waagenraums und ihrem Papierstreifen. Die Anhörungskammer liegt östlich." CR>)>>
 
 <ROUTINE RECORDS-F (RARG)
- <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Der Aktenraum tropft um ein offenes Mitternachtsregister herum. Ein Schlüsselschrank hängt neben dem offenen Gitter nördlich zum Transitkäfig. Die Anhörungskammer liegt westlich." CR>)>>
+ <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Wasser tropft im Aktenraum von der Decke. Das Mitternachtsregister liegt offen. Ein Schlüsselschrank hängt neben dem offenen Gitter nördlich zum Transitkäfig. Die Anhörungskammer liegt westlich." CR>)>>
 
 <ROUTINE CAGE-F (RARG)
  <COND (<EQUAL? .RARG ,M-LOOK> <TELL "Der Transitkäfig wirft Schatten auf ein Syndikatsiegel und eine Kiste, die">
@@ -152,7 +164,9 @@
 
 <ROUTINE MIVES-F ()
  <COND
-  (<AND <VERB? TELL> <EQUAL? ,PRSI ,MCOAT ,MPOCKETS>>
+   (<AND <VERB? TELL> <EQUAL? ,PRSO ,MIVES> <EQUAL? ,PRSI ,MLOT>>
+   <TELL "»Ich habe den Deckel markiert, bevor die Kiste zur Waage kam«, sagt Ives. »Die Markierung war noch da, als sie die Kiste leer fanden.«" CR>)
+ (<AND <VERB? TELL> <EQUAL? ,PRSI ,MCOAT ,MPOCKETS>>
    <TELL "»Ein Stück Kreide für eine ganze Schicht.« Ives hält Daumen und Zeigefinger einen Zentimeter auseinander. »Wenn ich die Kiste auseinandergenommen hätte, glaubst du nicht, ich hätte mehr als das in meinen Taschen gehabt?«" CR>)
   (<AND <VERB? TELL> <EQUAL? ,PRSI ,MRADIATOR>>
    <TELL "»Er schlägt die ganze Nacht,« sagt Ives. »Die Uhr geht falsch, die Rohre klagen. Irgendwie wird nur der Portier je notiert.«" CR>)
@@ -165,7 +179,13 @@
 
 <ROUTINE MVENN-F ()
  <COND
-  (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL "»Das Ergebnis kommt auf Papier unter deinem Namen, nicht meinem,« sagt Venn. »Drehe die Karte, die dazu passt.«" CR>)
+   (<AND <VERB? TELL> <EQUAL? ,PRSO ,MVENN> <EQUAL? ,PRSI ,MLEDGER>>
+   <TELL "»Zwei Wägungen im Register«, sagt Venn. »Prüf genau, was Ives da unterschrieben hat.«" CR>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSO ,MVENN> <EQUAL? ,PRSI ,MSCALE>>
+   <TELL "»Sieh dir beide Wägungen auf dem Papierstreifen an«, sagt Venn. »Auf den Unterschied kommt es an.«" CR>)
+  (<AND <VERB? TELL> <EQUAL? ,PRSO ,MVENN> <EQUAL? ,PRSI ,MLOT>>
+   <TELL "»Das Astrolabium und seine Einlage fehlen«, sagt Venn. »Fang mit den beiden Gewichten der Kiste an.«" CR>)
+ (<VERB? EXAMINE TELL> <COND (,CASE-READY <TELL "»Das Ergebnis kommt auf Papier unter deinem Namen, nicht meinem,« sagt Venn. »Drehe die Karte, die dazu passt.«" CR>)
   (,SEAL-SEEN <TELL "»Ein geliehenes Siegel kann einen von uns schuldig aussehen lassen,« sagt Venn. »Finde heraus, wer die Kiste tatsächlich hätte erreichen können, als sie Gewicht verlor.«" CR>)
   (T <TELL "Venn verschließt ihren Stift. »Die Papiere liegen alle für dich bereit,« sagt sie. »Drehe das Panel, wenn du zeigen kannst, wo, wann und wer, so eindeutig, dass ein Lügner dieselbe Geschichte damit nicht erzählen könnte.«" CR>)>)
   (<VERB? LISTEN> <TELL "Ihr Stift kratzt gleichmäßig. Sie schreibt alles auf, was jemand sagt, auch du." CR>)
@@ -174,7 +194,9 @@
 
 <ROUTINE MORR-F ()
  <COND
-  (<AND <VERB? TELL> <EQUAL? ,PRSI ,MREG>>
+   (<AND <VERB? TELL> <EQUAL? ,PRSO ,MORR> <EQUAL? ,PRSI ,MLOT>>
+   <TELL "»Ein Astrolabium aus Messing«, sagt Orr. »Das kann dir jeder sagen, der bei der Besichtigung war.«" CR>)
+ (<AND <VERB? TELL> <EQUAL? ,PRSI ,MREG>>
    <COND (,REG-READ
           <TELL "Orr legt einen Finger knapp über seine 11:55-Unterschrift. »Das verzeichnet, wann ich den Raum verlassen habe, nicht wohin ich gegangen bin.« Er lässt eine saubere Lücke zwischen seinem Finger und der Zeile für den fehlenden Schlüssel." CR>)
          (T <TELL "Orr dreht das Schichtregister zu dir hin. »Die Einträge sind öffentlich. Lies die Zeiten selbst.«" CR>)>)
@@ -353,9 +375,13 @@
   (<VERB? CLOSE> <TELL "Du hältst die Einbände einen Moment zusammen. Die feuchten Seiten beginnen zu kleben, also lässt du die Unterschriften offen an der Luft." CR>)
   (<VERB? TAKE> <TELL "Das Register ist an seinen Tisch gekettet, wie es bei öffentlichen Registern üblich ist." CR>)>>
 
+<ROUTINE V-CHOOSE-FINDING ()
+ <COND (<EQUAL? ,PRSO ,MIVES-TAB ,MORR-TAB> <PERFORM ,V?SPIN ,PRSO> <RTRUE>)
+       (T <TELL "Venn nimmt nur eine der beiden Karten an der Beweistafel als Entscheidung entgegen." CR>)>>
+
 <ROUTINE MPANEL-F ()
  <COND
-  (<VERB? EXAMINE> <TELL "Das Panel ist eine Scharnierplatte mit drei Spalten, überschrieben WO, WANN und WER. Wenn alle drei ausgefüllt werden können, legt das Drehen eine Rekonstruktion des Diebstahls für den ganzen Raum offen, bevor jemand ein Ergebnis unterschreibt." CR>)
+  (<VERB? EXAMINE READ> <TELL "Die Beweistafel hängt an einem Scharnier. Sie hat drei Spalten: WO, WANN und WER. Wenn alle drei ausgefüllt werden können, legt das Drehen eine Rekonstruktion des Diebstahls für den ganzen Raum offen, bevor jemand ein Ergebnis unterschreibt." CR>)
   (<VERB? TURN SPIN> <COND (,CASE-READY <TELL "Die Ives-Karte und die Orr-Karte hängen schon daran. Die Entscheidung liegt noch bei dir." CR>)
      (<OR <NOT ,SCALE-SEEN> <NOT ,LEDGER-READ>> <TELL "WANN ist leer. Die Kiste hat Gewicht verloren, aber du hast keinen Zeitraum vorzuweisen." CR>)
      (<OR <NOT ,SEAL-SEEN> <NOT ,CAB-SEEN>> <TELL "WO ist unvollständig. Etwas hat die Kiste geöffnet, ohne die Kreidemarkierung zu verwischen." CR>)
@@ -417,7 +443,7 @@
 
 <ROUTINE MDUST-F ()
  <COND
-  (<VERB? EXAMINE> <TELL "Grauer Staub überall, außer in sauberen Quadraten, wo Kisten standen, bis sie bewegt wurden. Ein Quadrat, das nächste an der Waage, hat noch scharfe Kanten." CR>)
+  (<VERB? EXAMINE LOOK-ON> <TELL "Grauer Staub überall, außer in sauberen Quadraten, wo Kisten standen, bis sie bewegt wurden. Ein Quadrat, das nächste an der Waage, hat noch scharfe Kanten." CR>)
   (<VERB? RUB> <TELL "Es kommt an deiner Fingerspitze ab, fein und grau. Darunter sind die Bretter von Kistenkanten geritzt." CR>)>>
 
 <ROUTINE MSHELVES-F ()
@@ -492,3 +518,32 @@
    <CHOICE "registry.smell" "Tritt nah genug, um Orrs Geruch aufzufangen" "rieche taxator orr" ,CHOICE-INVESTIGATE 97>
    <CHOICE "registry.3" "Kehre zur Anhörung zurück" "süd" ,CHOICE-INVESTIGATE 97>)
  >>
+
+<ROUTINE M-RECORDS-NAME-F ()
+ <COND (<VERB? EXAMINE> <RECORDS-F ,M-LOOK>)>>
+
+<ROUTINE M-ASTROLABE-F ()
+ <COND (<VERB? EXAMINE TAKE FIND>
+        <TELL "Das Messing-Astrolab ist verschwunden. Hier steht nur die Transitkiste, in der es verpackt war." CR>)>>
+
+<ROUTINE M-PANEL-LOCATION-F ()
+ <COND (<VERB? EXAMINE TURN SPIN FIND>
+        <TELL "Die Beweistafel hängt in der Anhörungskammer. Durch den Aktenraum im Süden kommst du zurück dorthin." CR>)>>
+
+<SYNTAX SHOW OBJECT TO OBJECT (FIND ACTORBIT) = V-LEDGER-SHOW>
+<SYNTAX SHOW OBJECT (FIND ACTORBIT) (IN-ROOM) OBJECT = V-LEDGER-SHOW-TO>
+<ROUTINE V-LEDGER-SHOW-TO () <PERFORM ,V?LEDGER-SHOW ,PRSI ,PRSO> <RTRUE>>
+
+<ROUTINE V-LEDGER-SHOW ()
+ <COND (<NOT <FSET? ,PRSI ,ACTORBIT>>
+        <TELL "Wem willst du das zeigen?" CR>)
+       (<NOT <ACCESSIBLE? ,PRSO>>
+        <TELL "Dieser Beleg ist außer Reichweite." CR>)
+       (<AND <EQUAL? ,PRSI ,MIVES> <EQUAL? ,PRSO ,MCOAT ,MPOCKETS>>
+        <TELL "»Die Kreide war für die Versandmarkierung«, sagt Ives. »Schau dir den Deckel an, wenn du mir nicht glaubst.«" CR>)
+       (<AND <EQUAL? ,PRSI ,MVENN> <EQUAL? ,PRSO ,MPAPERS ,MPANEL>>
+        <TELL "Venn fährt mit dem Finger über die Überschriften. »Ort, Zeit und Name. Für jeden Punkt brauchen wir einen Beleg.«" CR>)
+       (<AND <EQUAL? ,PRSI ,MORR> <EQUAL? ,PRSO ,MREG>>
+        <TELL "Orr legt einen Finger neben seine Unterschriften. »Da steht nur, wann ich ging und wann ich zurückkam.«" CR>)
+       (T
+        <TELL "Auf den Beleg, den du zeigst, bekommst du keine Antwort." CR>)>>

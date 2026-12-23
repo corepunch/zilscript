@@ -31,10 +31,10 @@
         <TELL "Nabil führt die letzten zwei Personen entlang des Tiefgangs. Eine hält dort inne, wo die Wimpel am Pfeiler klopft. Die andere legt eine Hand in seinen Rücken, bis er sich bewegt." CR>)>
  <COND (,MD-UNDERBRIDGE-OPEN
         <TELL "Unter der Brücke hält ein Junge eine Hand an der unteren Leinenschlaufe, reicht sie an jemand Kleineres weiter, geht dann zurück und findet sie selbst erneut." CR>)>
- <TELL "Vom Höhenbereich antworten sich die beiden Dächer ein letztes Mal. Die ganze Skyline kehrt Fenster für Fenster zurück." CR CR>>
+ <TELL "Die Signale auf den Dächern blinken ein letztes Mal. Fenster für Fenster geht in Meridian das Licht an." CR CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
- <TELL "Du stabilisierst die Straßenbahn und übergibst die Passagiere einzeln an das Netz des Rettungsteams. Der Letzte von ihnen, ein Junge im gelben Regenmantel, hält deine Hand, bis beide Stiefel auf dem Boden sind. Dann klopft er zweimal auf deinen Handschuh." CR>
+ <TELL "Du hilfst den Fahrgästen einzeln ins Netz. Der Junge im gelben Regenmantel hält deine Hand, bis beide Stiefel sicher auf dem Netz stehen. Dann klopft er zweimal auf deinen Handschuh." CR>
  <TELL "Der Weg nach Osten zur Relaisstation ist offen." CR>
  <RTRUE>>
 
@@ -54,7 +54,7 @@
         <DISABLE <INT I-MD-COAT-VOICES>> <RFALSE>)>
  <SETG MD-COAT-VOICES <+ ,MD-COAT-VOICES 1>>
  <COND (<EQUAL? ,MD-COAT-VOICES 1>
-        <TELL CR "Jemand lässt in " THE ,MD-SORTING-LOFT " einen Holzbügel fallen. »Ein blauer Mantel, mit einem roten Knopf«, sagt ein Mädchen. Jude schiebt den Bügel über den Tisch. »Ich kann einen Mantel als verloren verzeichnen. Was trage ich ein, wenn die Person zurückkommt?«" CR>
+        <TELL CR "Auf dem Sortierboden lässt jemand einen Holzbügel fallen. »Ein blauer Mantel, mit einem roten Knopf«, sagt ein Mädchen. Jude schiebt den Bügel über den Tisch. »Ich kann einen Mantel als verloren verzeichnen. Was trage ich ein, wenn die Person zurückkommt?«" CR>
         <QUEUE I-MD-COAT-VOICES 3>)
        (T
         <TELL CR "Das Mädchen ist jetzt nah genug, dass du ihre Schritte hörst. »Schreib zuerst die Person auf.« Es folgt eine Pause, dann das Kratzen von Judes Bleistift." CR>
@@ -144,7 +144,7 @@
         <MOVE ,MD-DECKHAND ,MD-TRIAGE>
         <QUEUE I-MD-CREW-WALK 2>
         <COND (<EQUAL? ,HERE ,MD-QUAY ,MD-TRIAGE>
-               <TELL CR "Das letzte Paar Stiefel verlässt den Kai. Inez geht an der Spitze und ruft die Kreuzung an." CR> <RTRUE>)>
+               <TELL CR "Stiefel klappern über die Planken. Inez führt das Team zum Triagepunkt." CR> <RTRUE>)>
         <RFALSE>)
        (<EQUAL? ,MD-CREW-PHASE 1>
         <SETG MD-CREW-PHASE 2>
@@ -152,17 +152,17 @@
         <COND (<EQUAL? ,MD-CREW 1>
                <MOVE ,MD-DECKHAND ,MD-AMBULANCE-BAY>
                <COND (<EQUAL? ,HERE ,MD-AMBULANCE-BAY ,MD-TRIAGE>
-                      <TELL CR "Ein nasser Ärmel streift das Einsatzschild. Inez prüft, ob das letzte Mitglied des Teams die Kreuzung erreicht hat, und zeigt dann nördlich." CR> <RTRUE>)>)
+                      <TELL CR "An der Einsatztafel zählt Inez ihre Leute durch und zeigt nach Norden." CR> <RTRUE>)>)
               (T <MOVE ,MD-DECKHAND ,MD-MARKET-HALL>
                  <COND (<EQUAL? ,HERE ,MD-MARKET-HALL ,MD-TRIAGE>
-                        <TELL CR "Ein nasser Ärmel streift das Einsatzschild. Inez prüft, ob das letzte Mitglied des Teams die Kreuzung erreicht hat, und zeigt dann zum Markt." CR> <RTRUE>)>)>
+                        <TELL CR "An der Einsatztafel zählt Inez ihre Leute durch und zeigt zum Markt." CR> <RTRUE>)>)>
         <RFALSE>)
        (<EQUAL? ,MD-CREW-PHASE 2>
         <SETG MD-CREW-PHASE 3>
         <DISABLE <INT I-MD-CREW-WALK>>
         <COND (<EQUAL? ,MD-CREW 1>
                <COND (<EQUAL? ,HERE ,MD-AMBULANCE-BAY ,MD-TRIAGE>
-                      <TELL CR "Vom Wartehof ein sauberer Klopfer am Rampengeländer. Das Team hat die Klinik erreicht." CR> <RTRUE>)>)
+                      <TELL CR "Im Krankenwagenhof klopft jemand ans Geländer. Das Team ist da." CR> <RTRUE>)>)
               (T <COND (<EQUAL? ,HERE ,MD-MARKET-HALL ,MD-TRIAGE>
                         <TELL CR "Ein Scharren kommt von den Marktstufen. Inez hat kurz vor dem beladenen Karren angehalten, um den Boden zu prüfen." CR> <RTRUE>)>)>)>
  <RFALSE>>

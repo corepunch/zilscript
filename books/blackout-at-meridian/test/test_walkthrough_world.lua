@@ -13,7 +13,7 @@ h:expect("use kit", "You can't see")
 
 h:expect("knock on tram", "taps back twice")
 assert(not h:state().rescued, "a reassuring knock is not a rescue attempt")
-h:expect("hint", "tram is hanging by a cable")
+h:expect("hint", "the tram swings away")
 for _, step in ipairs({
 	{ "examine crew", "yellow coats" }, { "talk to crew", "won't hold for long" }, { "ask crew about tram", "won't hold for long" },
 	{ "examine rails", "bent outward" }, { "climb rails", "long way down" }, { "take rails", "bolted" },

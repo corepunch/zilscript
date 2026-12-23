@@ -34,7 +34,7 @@
  <TELL "From the Heights, the two roofs answer each other one last time. The whole skyline comes back a window at a time." CR CR>>
 
 <ROUTINE MSG-TRAM-RESCUED-NOW ()
- <TELL "You steady " THE ,TRAM " and pass the passengers down, one by one, to " THE ,CREW "'s net. The last of them, a boy in a yellow raincoat, holds your hand until both his boots are on the ground. Then he taps your glove twice." CR>
+ <TELL "You pass the passengers down, one by one, to " THE ,CREW "'s net. The boy in the yellow raincoat holds your hand until both his boots are on the ground. Then he taps your glove twice." CR>
  <TELL "The way " DIR ,P?EAST " to " THE ,STATION " is open." CR>
  <RTRUE>>
 
@@ -101,7 +101,7 @@
         <DISABLE <INT I-MD-INSPECTION-CRADLE>>
         <COND (<OR <EQUAL? ,HERE ,MD-INSPECTION-CRADLE>>
                <TELL CR "The cradle settles. “Watch the gap,” says Salma, putting two fingers across the join.">
-               <COND (,MD-CAGE-HIGH <TELL " The upper sill is level now.">)
+               <COND (,MD-CAGE-HIGH <TELL " The upper sill is level now. The beam is still above your head.">)
                      (T <TELL " The lower sill is level now.">)>
                <CRLF> <RTRUE>)>)>
  <RFALSE>>
@@ -116,7 +116,7 @@
  <COND (<NOT <IN? ,MD-EDDA ,MD-BELL-BENCH>> <RFALSE>)>
  <MOVE ,MD-EDDA ,MD-COMMON-LANDING>
  <COND (<EQUAL? ,HERE ,MD-BELL-BENCH ,MD-COMMON-LANDING>
-        <TELL CR "Edda tests the ramp with the flat of her boot. “I'll wait by the curtain. If you find a note we can bear, try it there.” She takes the turn, leaving the bench empty." CR>
+        <TELL CR "Edda tests the ramp with the flat of her boot. “Mina's waiting by the curtain. I want to hear what the bell sounds like from where she stands.”" CR>
         <RTRUE>)
        (T <RFALSE>)>>
 
@@ -131,7 +131,7 @@
  <SETG MD-LOW-WALK-OPEN T>
  <SCORE-UPD 2>
  <COND (<EQUAL? ,HERE ,MD-TURN-ARCH>
-        <TELL CR "Nabil sees the white pennant clear the pier stone. The latch knocks against the arch. He comes through the turn gate, walks it once and leaves it open." CR> <RTRUE>)
+        <TELL CR "Nabil sees the white pennant clear the pier stone. He tests the low step with one boot, ties back the gate and offers his hand to the first person coming ashore." CR> <RTRUE>)
        (T <RFALSE>)>>
 
 <ROUTINE MD-DISPATCH-CREW (ROUTE)
@@ -165,5 +165,5 @@
                <COND (<EQUAL? ,HERE ,MD-AMBULANCE-BAY ,MD-TRIAGE>
                       <TELL CR "From the bay, one clean knock on the ramp rail. The crew has reached the clinic." CR> <RTRUE>)>)
               (T <COND (<EQUAL? ,HERE ,MD-MARKET-HALL ,MD-TRIAGE>
-                        <TELL CR "A scrape comes from the market steps. Inez has stopped short of the loaded cart to test the ground." CR> <RTRUE>)>)>)>
+                        <TELL CR "Boots ring on the market tiles. Inez and the crew are at the dry aisle below the stalls." CR> <RTRUE>)>)>)>
  <RFALSE>>

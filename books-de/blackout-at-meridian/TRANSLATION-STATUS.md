@@ -1,24 +1,19 @@
-# Übersetzungsstand: Stromausfall in Meridian
+# Stromausfall in Meridian
 
-Deutsche Ausgabe von „Blackout at Meridian".
+Die deutsche Ausgabe von „Blackout at Meridian“ steht in [books-de/Catalog.lua](../Catalog.lua). Sie verwendet die gemeinsame deutsche Zork-Grammatik in [zork-de](../../zork-de). Die [Syntax der Geschichte](syntax.zil) ergänzt sie um Verben und Satzformen für die Rettung.
 
-## Dateien
+## Hinweise und Wortwahl
 
-| Datei | Status | Anmerkungen |
-|-------|--------|-------------|
-| `blackout-at-meridian.zil` | Fertig | Ruft `zork-de.*`-Dateien ein |
-| `game.json` | Fertig | Titel, Beschreibungen, Genre übersetzt |
-| `constants.zil` | Fertig | Rankings übersetzt; alle Flags unverändert |
-| `misc.zil` | Fertig | 62 Zeilen; Spielstart und Hilfsnachrichten übersetzt |
-| `verbs.zil` | Fertig | 186 Zeilen; Aktionsroutinen und Hinweise übersetzt |
-| `syntax.zil` | Fertig | 62 Zeilen; deutsche Synonyme für STRIKE, RESCUE, DISABLE, FOCUS, RING usw. ergänzt |
-| `events.zil` | Fertig | 205 Zeilen; Ereignisroutinen und Szenensequenzen übersetzt |
-| `people.zil` | Fertig | 303 Zeilen; NPC-Dialoge und -Aktionen übersetzt |
-| `monsters.zil` | Fertig | 66 Zeilen; Drohne und Reaktionen übersetzt |
-| `rarities.zil` | Fertig | 172 Zeilen; Sondergegenstandsroutinen übersetzt |
-| `places.zil` | Fertig | 1148 Zeilen; Räume und Raumroutinen übersetzt |
-| `things.zil` | Fertig | 2364 Zeilen; Objektroutinen übersetzt; deutsche Einträge aus ADJECTIVE-Listen entfernt (Z-Maschinen-Limit 255) |
+Die Hinweise folgen dem Zustand der Rettung. Auf der Brücke unterscheiden sie etwa zwischen einem losen Gurt, einem gesicherten Wagen und einer abgeschlossenen Evakuierung. [verbs.zil](verbs.zil) enthält die Hinweise für die Hauptroute, [misc.zil](misc.zil) die für die Nebenwege. Die vierte Stufe nennt den entscheidenden Zusammenhang, ohne eine Eingabe vorzugeben.
 
-## Im Katalog
+Die Tests verwenden die Wörter aus den Szenen, auch in gebeugter Form. Zu den Beispielen gehören „Fahrgäste“ und „Fahrgästen“, „Händler“ und „Händlern“ sowie trennbare Verben wie „anheben“ und „abnehmen“.
 
-Ladetest bestanden. Katalogeintrag in `books-de/Catalog.lua` ergänzt.
+## Spieltests
+
+| Test | Abdeckung |
+|---|---|
+| [Ladetest](test/test_ladetest_de.lua) | Spielstart |
+| [Hinweise](test/test_hinweise_de.lua) | Stufen, Obergrenze und Wechsel nach Fortschritt |
+| [Klinik zuerst](test/test_walkthrough_de.lua) | Hauptweg über beide Bezirke bis zum Ende |
+| [Markt zuerst](test/test_markt_zuerst_de.lua) | Zweite Reihenfolge, natürliche Befehle und wiederholtes Hören am Horn |
+| [Nebenwege](test/test_nebenwege_de.lua) | Sieben Nebenräume mit Kabine, Sortierboden, Glocke, Drehbogen und Handrad |
